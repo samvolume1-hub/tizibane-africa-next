@@ -650,3 +650,12 @@ Copy and complete this section after each work session.
 - **Limitations:** This is a static first-pass map. The complete action-to-table/RPC-to-RLS/trigger trace, two-account privacy tests, full form-state coverage and rendered visual tests remain open. No application source was changed.
 - **Production impact:** None. No production app, database, Storage, Auth, secrets, Render settings or deployments changed.
 - **Next step:** Trace each server action and route handler to its exact database policies/triggers/functions and confirm the live schema/migration mapping before starting UI implementation.
+
+
+### 28 November 2026 — Targeted schema verification of migration drift
+
+- **Scope:** Read-only catalog checks for profile/group cover fields, Spotlight publication tables, business-directory usage and database-level comment moderation objects.
+- **Confirmed migration effects:** Live `public.profiles.cover_path` exists; live `spotlight_submissions` and `spotlight_company_reviews` tables exist. These features are present in the live schema despite different or absent exact migration version IDs.
+- **Confirmed comment-protection gap:** Live database does not contain `public.tizibane_normalize_comment(text)` or `public.tizibane_guard_comment_content()`; neither `public.comments` nor `public.announcement_comments` has the smart-comment guard trigger. Existing app source performs moderation in server actions, but the source-only migration `20261116140000_smart_comment_protection.sql` adds a separate database-level guard that is not present in the live catalog. Treat this as a defence-in-depth gap; validate the migration on an isolated staging schema and test bypass paths before any production deployment. Do not apply it to production as part of this audit.
+- **Business directory:** Live `public.businesses` has four RLS policies. Static source search found no direct query/action against this table; its current use is not established. The feature matrix records it for dependency/legacy review rather than assuming it is active.
+- **No changes:** No SQL writes, migration applications, policy/grant changes, Edge Function changes, Auth setting changes or deployment occurred.
