@@ -637,3 +637,16 @@ Copy and complete this section after each work session.
 - **Verification attempt:** `npm ci` was attempted using Node v22.16.0/npm 10.9.2 but did not complete within the execution window. The process was stopped; dependencies were not installed. Typecheck, tests and production build were not run.
 - **Production impact:** No database writes, migrations, policies, grants, functions, buckets, Auth settings, cron jobs, Realtime publication, secrets, hosting configuration or deployments changed. No Supabase branch/project was created.
 - **Next step:** Reconcile live migration history to source SQL and actual schema; inspect the two live-only Edge Functions safely; verify Auth settings, integration secret names, Render deployment boundary and backup/restore feasibility. Keep application implementation gated until the backend compatibility map is complete.
+
+
+### 28 November 2026 — First-pass route and server-action dependency map
+
+- **Contributor:** ChatGPT
+- **Repository/branch:** `samvolume1-hub/tizibane-africa-next` / `rebuild/tizibane-africa-2.0`.
+- **Scope:** Static source tracing of all 24 page files, 8 route handlers and 17 server-action modules from the Library source archive.
+- **Findings:** Documented public/auth routes, authenticated page routes, legacy message deep-link redirect, calls APIs, Spotlight feed/publication APIs, auth callback paths, page-level direct table/view/bucket references and exported server-action groups. Confirmed the Home composer uses `createPost` from `auth-actions.ts`; it is not dead code. The `/home/messages/[id]` route intentionally redirects to the canonical split-pane inbox with a validated UUID.
+- **Critical contracts captured:** Signup/resend -> `/auth/confirm` -> OTP/code exchange -> session cookie -> admin-aware safe destination; legacy `/auth/callback` remains; middleware matcher is restricted to `/home/:path*`; calls are gated by conversation/group membership; JaaS token signing is server-side; Spotlight RSS feed, member publication and notification sync are separate paths.
+- **Documentation added:** `docs/TIZIBANE-2.0-ROUTE-DEPENDENCY-MAP.md`; the phased plan now links the map.
+- **Limitations:** This is a static first-pass map. The complete action-to-table/RPC-to-RLS/trigger trace, two-account privacy tests, full form-state coverage and rendered visual tests remain open. No application source was changed.
+- **Production impact:** None. No production app, database, Storage, Auth, secrets, Render settings or deployments changed.
+- **Next step:** Trace each server action and route handler to its exact database policies/triggers/functions and confirm the live schema/migration mapping before starting UI implementation.
