@@ -207,3 +207,12 @@ The audit runtime currently has Node.js 22.16.0 and npm 10.9.0, but no Docker ex
 8. Record restore duration, data loss window, missing external configuration/secrets, Storage recovery result and test evidence. Only then define a release/rollback runbook.
 
 No backup export, restore, branch creation, project creation, database write or production configuration change was performed during this audit.
+
+
+## 16. Source migration archive is not a complete database bootstrap
+
+A static DDL inventory of all 37 SQL files in the supplied source archive found only 12 `CREATE TABLE` statements across the tracked migrations (including private worker queues/state, Spotlight tables and web-push subscriptions). The archive contains no `CREATE TABLE` or base-schema definition for `businesses`, `ad_campaigns`, `premium_products` or `premium_entitlements`. Several migrations instead alter or attach policies/triggers/functions to pre-existing application tables, including `premium_products` and `ad_campaigns`.
+
+Consequently, the 37-file migration directory is an incremental change set, not a self-contained bootstrap capable of recreating the live application database from an empty Postgres instance. The live 64-entry migration history also does not map one-to-one to the source filenames. A faithful 2.0 environment therefore requires a separately captured, reviewed schema baseline (tables, types, constraints, indexes, grants, RLS/policies, functions, triggers, extensions, publication memberships and cron definitions), followed by explicitly ordered, individually reconciled migrations. The baseline must not contain production member rows or secret values.
+
+This is a release-blocking reproducibility gap, not a reason to run ad hoc DDL against production. Do not create a blank hosted project or branch to discover the missing schema. First generate and review a logical schema-only export through a controlled CLI environment, compare it with the source migrations, and produce a deterministic bootstrap package. A restore rehearsal must prove the package can recreate the required schema before application rebuild code is connected to it.
