@@ -78,6 +78,18 @@ This aligns with the preservation rule that an old image must not be deleted bef
 
 The current profile upload limit is 2 MiB and accepts JPEG, PNG and WebP. Keep the 2 MiB storage ceiling; client-side compression should target a smaller size where image quality permits.
 
+
+## 5A. Comment moderation coverage finding
+
+A focused scan of all comment mutation actions found that:
+
+- Main-feed comments (`comments`) call `moderateComment` on create and edit in `home/post-actions.ts`.
+- Group-feed comments (`comments`) call `moderateComment` on create and edit in `home/group-feed-actions.ts`.
+- Announcement comments (`announcement_comments`) validate ID and length, and constrain edits to the author, but `commentOnAnnouncement` and `updateAnnouncementComment` do **not** call `moderateComment`.
+- The live-backend audit separately confirms that the database-level `tizibane_guard_comment_content` trigger/function is absent on both comment tables.
+
+This means announcement comments currently have a weaker moderation path than ordinary and group comments, and there is no database trigger to close the gap for direct API writes. Treat this as a confirmed source-level coverage gap and a staging security test priority. Do not hot-patch production as part of the audit. Before any release, decide whether the same moderation policy should apply to announcement comments, implement the approved rule in the action and database layers, and test create/edit/direct-write bypass cases in an isolated environment.
+
 ## 6. Cross-check against live backend
 
 The existing live-backend audit establishes that the active project contains the core application tables, private image buckets, call/message Realtime publication, notification queues, worker functions and cron schedules. It also records the migration-history drift and the absent database-level smart-comment guard.
