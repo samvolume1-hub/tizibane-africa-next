@@ -150,3 +150,15 @@ References: [Supabase changelog](https://supabase.com/changelog?types=breaking-c
 - **Comment moderation gap:** Read-only catalog checks confirmed public.tizibane_normalize_comment(text) and public.tizibane_guard_comment_content() are absent, and no comment-guard trigger is attached to comments or announcement_comments. Existing application server-action moderation is not equivalent to the missing database-level defence-in-depth. This is a release/security gap to design and test in isolated staging; no production DDL was run.
 - **Announcement broadcast function:** The live public.broadcast_platform_announcement(uuid) is SECURITY DEFINER and executable by authenticated, but the deployed definition includes auth.uid() and private.is_platform_admin checks and an empty search path. The advisor warning still warrants a deliberate privilege review; no grants or function body were changed.
 - **Live-only one-time functions:** brevo-admin-test-once and tizibane-thank-you-broadcast-once currently return HTTP 410. Preserve until their owner/retention status is decided; do not redeploy or delete them during rebuild work.
+
+
+## 13. Full public application-table RLS inventory (read-only catalog, 28 November 2026)
+
+A fresh catalog query enumerated persistent application tables in the `public` schema and counted their policies:
+
+- Every public application table returned by the inventory has Row Level Security enabled.
+- `public.premium_entitlements` is the only listed public application table with zero policies. Preserve this as a service-role/server-only boundary until its actual access paths and grants are verified; do not add an authenticated policy simply to remove the advisor warning.
+- All other listed public application tables have one or more policies. The policy inventory covers posts/comments/reactions, profiles, friendships/follows/blocks, groups/members, events/attendance, conversations/messages, calls/participants, notifications, announcements/comments/reactions, Spotlight, premium products, safety reports, business directory, advertising campaigns, community activity, member preferences, stories/views and web-push subscriptions.
+- The catalog reports `FORCE ROW LEVEL SECURITY` disabled on these tables. This is not by itself a client-access bypass: table owners and privileged server roles have different RLS behaviour from ordinary API roles. Verify the actual Data API grants and service-role boundaries; do not turn FORCE RLS on globally without testing functions, workers, migrations and owner-managed operations.
+
+This confirms broad RLS coverage but does not prove each policy is correct. The per-table policy expressions and two-account tests remain required. No grants or RLS settings were changed.
