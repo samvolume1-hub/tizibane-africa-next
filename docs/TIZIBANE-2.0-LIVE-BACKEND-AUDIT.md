@@ -130,7 +130,8 @@ References: [Supabase changelog](https://supabase.com/changelog?types=breaking-c
 
 - [ ] Reconcile all 64 live migration-history entries with the 37 source SQL files and actual schema state.
 - [ ] Produce a full schema snapshot for a non-production restore/staging target without exporting member content unnecessarily.
-- [x] Confirm profile cover photos and Spotlight publication tables exist in the live schema despite migration-version mismatch.\n- [ ] Review and test the missing database-level smart-comment protection migration in isolated staging before any production cutover.
+- [x] Confirm profile cover photos and Spotlight publication tables exist in the live schema despite migration-version mismatch.
+- [ ] Review and test the missing database-level smart-comment protection migration in isolated staging before any production cutover.
 - [ ] Trace `public.businesses` and add it to the feature matrix if active.
 - [ ] Review the two live-only Edge Functions and establish whether they are temporary or required.
 - [ ] Verify Auth URL/redirect/password settings without changing them.
