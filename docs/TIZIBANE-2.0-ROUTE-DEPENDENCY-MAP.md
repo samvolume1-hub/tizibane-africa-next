@@ -59,7 +59,7 @@ Middleware currently refreshes Supabase sessions only for `/home/:path*`. Preser
 
 | Action module | Exported capabilities |
 |---|---|
-| `auth-actions.ts` | `signIn`, `signUp`, `resendConfirmation`, `signOut`, legacy `createPost`. |
+| `auth-actions.ts` | `signIn`, `signUp`, `resendConfirmation`, `signOut`, `createPost` (used by the Home composer). |
 | `home/announcements/announcement-actions.ts` | Create/edit/status/pin/delete/broadcast announcements; create/edit/delete comments; react to announcements. |
 | `home/event-actions.ts` | Create/update/delete events; update/cancel attendance. |
 | `home/group-actions.ts` | Create/join/leave groups; moderate join requests; change roles/remove members; update group settings. |
@@ -92,7 +92,7 @@ Each action must be checked for: authentication, resource ownership, role/entitl
 
 - [ ] Trace every page import to exact action calls and all client components.
 - [ ] Trace every action to table/RPC/function, RLS policy and trigger.
-- [ ] Check the `auth-actions.ts` legacy `createPost` action for current call sites and decide whether it remains part of the supported contract.
+- [x] Confirm `auth-actions.ts` `createPost` is actively used by the Home composer; keep it in the supported contract unless a tested consolidation is approved.
 - [ ] Trace the `businesses` table to a page/action or classify it after dependency review.
 - [ ] Add route-specific loading, empty, error, permission-denied and success acceptance cases.
 - [ ] Run two-account privacy checks for profiles, posts, groups, messages, calls, stories, premium and blocked users.
