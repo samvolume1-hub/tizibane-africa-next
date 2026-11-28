@@ -68,11 +68,42 @@ Match the overall composition, responsive structure, navigation, spacing, typogr
 - Run automated tests, typecheck, lint, production build and desktop/tablet/mobile visual checks.
 - Cut over only after owner approval and a verified rollback path.
 
-## 6. Kickoff audit findings
+## 6. Implementation sequence after audit sign-off
+
+Application implementation begins only after the audit, architecture, backup and staging gates are explicitly signed off. Build in independently testable vertical slices; do not replace the whole application in one unreviewable change.
+
+| Phase | Scope | Required exit evidence |
+|---|---|---|
+| 0. Baseline freeze | Verify main SHA, working branch, current app behaviour, repository handover, deployment boundary and locked-page exclusions. | Baseline commit recorded; production boundary confirmed; no unreviewed source drift. |
+| 1. Foundation | App shell, route protection, theme bootstrap, design tokens, responsive breakpoints, shared typography/surfaces and accessible navigation. | Four reference layouts reviewed at phone/tablet/desktop sizes; light/dark; keyboard/touch checks; locked welcome/sign-in/background scope explicitly protected. |
+| 2. Identity and continuity | Registration, confirmation, resend, sign-in/out, recovery, session restore, profile bootstrap, admin role resolution. | Existing test account signs in without replacement; new-account flow and expired-link recovery pass; two-account privacy checks. |
+| 3. Social graph and profiles | Profiles, profile media, People, friendships, follows, blocks, member preferences and profile visibility. | Ownership and RLS checks pass across at least two accounts; no private profile leakage. |
+| 4. Publishing and community | Home feed, posts, photo compression/upload, reactions, comments, stories, groups, group feed, events and announcements. | Every create/edit/delete/join/RSVP/report path has loading, empty, error and success tests; image constraints and storage cleanup verified. |
+| 5. Communication | Direct/group messaging, unread state, realtime refresh, notification centre, web push, email queues, sound preferences and calls. | Conversation membership isolation, notification dedupe, push opt-in/out, email queue retries and JaaS call lifecycle pass. |
+| 6. Spotlight and discovery | Existing Spotlight hub/publication/article feed; approved-source article ingestion; People You May Know; Content You May Be Interested In; topic image carousels. | Source allowlist and editorial policy approved; source attribution/dedupe/freshness verified; privacy-safe recommendations; reduced-motion and lazy-load checks. |
+| 7. Premium and administration | Premium advertising/products, admin review tools, announcements management, moderation and source-management interfaces. | Server-authorised admin access and private entitlement boundaries verified; no client-side role trust. |
+| 8. Platform packaging | PWA manifest/service worker, install UX, Android TWA metadata/signing workflow, Render build/start configuration and CI. | Offline/cache behaviour reviewed; install checks and Android package identity preserved; secrets absent from client bundle and repository. |
+| 9. Release candidate | Full regression, performance, accessibility, security, cross-device and rollback rehearsals. | CI green; production build; two-account privacy tests; screenshots at required viewports/themes; backup restore and rollback demonstrated. |
+| 10. Controlled cutover | Owner-reviewed deployment plan, migration compatibility, monitored release and rollback readiness. | Explicit owner approval for each production change; no cutover until all release gates are evidenced. |
+
+### Architecture guardrails
+
+- Prefer the existing Next.js App Router, Supabase SSR and current server-action/API boundaries unless the audit demonstrates a concrete reason to change them.
+- Keep authorization in server actions, route handlers, database RLS and narrowly scoped RPCs; UI visibility is never the security boundary.
+- Treat database migrations as additive and backwards-compatible where possible. Never replay the historical migration directory against production or reset existing data.
+- Reuse existing Supabase identities and storage object paths. Any unavoidable schema transformation needs a dry-run, backup, validation query and rollback plan.
+- Use one shared source of truth for route metadata, feature entitlements and design tokens. Avoid global CSS overrides and avoid coupling page feature styles to the app shell.
+- New discovery logic must operate only on data the member is permitted to see. Private message contents are excluded from recommendation signals.
+- Spotlight ingestion uses an allowlisted source registry and canonical URL deduplication; sensitive or uncertain material is human-reviewed. AI summaries must link to and remain subordinate to the original source.
+- Keep public static Spotlight imagery in optimised static assets rather than member-upload buckets unless a documented need proves otherwise.
+- Every new animation must pause off-screen, honour reduced motion, avoid motion overload and preserve a useful static presentation.
+- No music uploads, video-story uploads, call recording, call transcription or new paid infrastructure.
+
+## 7. Kickoff audit findings
 
 See the dated entry in `AI-INSPECTION-REPORT.md`. At kickoff the Supabase project was healthy; existing migrations and active Edge Functions were present. Security/performance advisor findings require review, not automatic production changes. The owner-supplied source and asset archives are now available in the Library and have been materialised for read-only inspection. See `docs/TIZIBANE-2.0-SOURCE-AUDIT.md`. The archive inventory is not a substitute for the remaining live configuration and feature-by-feature audits.
 
-## 7. Mapping documents\n\n- Feature preservation and acceptance matrix: `docs/TIZIBANE-2.0-FEATURE-PRESERVATION-MATRIX.md`.\n- Complete 40-file asset manifest: `docs/TIZIBANE-2.0-ASSET-MANIFEST.md`.\n- Audit log and evidence: `AI-INSPECTION-REPORT.md`.\n\nThe mapping is a documented baseline, not a claim that all acceptance tests have passed. Filename-level image assignments and secondary candidates still require full-size review and rights/placement confirmation.\n\n## 8. Current state
+## 8. Mapping documents\n\n- Feature preservation and acceptance matrix: `docs/TIZIBANE-2.0-FEATURE-PRESERVATION-MATRIX.md`.\n- Complete 40-file asset manifest: `docs/TIZIBANE-2.0-ASSET-MANIFEST.md`.\n- Audit log and evidence: `AI-INSPECTION-REPORT.md`.\n\nThe mapping is a documented baseline, not a claim that all acceptance tests have passed. Filename-level image assignments and secondary candidates still require full-size review and rights/placement confirmation.\n\n## 9. Current state
 
 - [x] User approved the preservation-first TIZIBANE 2.0 start.
 - [x] Dedicated rebuild branch created from the verified current main commit.
