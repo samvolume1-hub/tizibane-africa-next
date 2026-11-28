@@ -28,7 +28,7 @@ Three source migrations need particular reconciliation because no obvious same-p
 - `20261113053000_spotlight_publication_workflow.sql`
 - `20261116140000_smart_comment_protection.sql`
 
-The live schema may already contain equivalent changes applied under other migration identifiers or by a manual process. Verify actual columns, constraints, triggers, functions and policies before concluding any feature is absent.
+The live schema may already contain equivalent changes applied under other migration identifiers or by a manual process. Catalog checks confirm `profiles.cover_path` exists and both Spotlight publication tables exist, so those two migration effects are present despite the version mismatch. By contrast, the live database does not contain `public.tizibane_normalize_comment(text)` or `public.tizibane_guard_comment_content()`, and neither `comments` nor `announcement_comments` has the database-level smart-comment guard trigger. The app source does have server-action moderation, but the database-level defence-in-depth migration is not present in the live schema. Verify actual columns, constraints, triggers, functions and policies before concluding any other feature is absent.
 
 **Hard rule:** Never run the repository migration folder wholesale against the live project. Never reset the production database, replay the historical migration list, or create a new migration based only on version-number comparison. First reconcile each migration's SQL effect against the current catalog and source behaviour. Build a complete, reproducible baseline for isolated testing before schema work.
 
@@ -115,7 +115,7 @@ Unused-index reports can reflect low or recent traffic; do not drop indexes blin
 
 ## 9. Additional feature-matrix gap
 
-The live `public.businesses` table is present with RLS policies, but it is not clearly represented as a distinct capability in the current feature-preservation matrix. Trace its columns, policies, references and user-facing routes/actions. Decide whether it is an active product feature, a legacy table or a dependency of Premium advertising before freezing the 2.0 data model.
+The live `public.businesses` table is present with four RLS policies. A static search of the source archive found no direct `from("businesses")` query or server action using this table; current source mentions businesses in copy and Spotlight topics only. Trace its columns, policies, foreign keys and any indirect consumers. Decide whether it is an active product feature, a legacy table or a dependency of Premium advertising before freezing the 2.0 data model.
 
 ## 10. Current Supabase platform changes relevant to future work
 
@@ -130,7 +130,7 @@ References: [Supabase changelog](https://supabase.com/changelog?types=breaking-c
 
 - [ ] Reconcile all 64 live migration-history entries with the 37 source SQL files and actual schema state.
 - [ ] Produce a full schema snapshot for a non-production restore/staging target without exporting member content unnecessarily.
-- [ ] Confirm the three unmatched migration topics (profile cover photos, Spotlight publication workflow, smart comment protection) against live columns/functions/triggers.
+- [x] Confirm profile cover photos and Spotlight publication tables exist in the live schema despite migration-version mismatch.\n- [ ] Review and test the missing database-level smart-comment protection migration in isolated staging before any production cutover.
 - [ ] Trace `public.businesses` and add it to the feature matrix if active.
 - [ ] Review the two live-only Edge Functions and establish whether they are temporary or required.
 - [ ] Verify Auth URL/redirect/password settings without changing them.
