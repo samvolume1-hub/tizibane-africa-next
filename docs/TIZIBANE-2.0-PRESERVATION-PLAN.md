@@ -103,17 +103,32 @@ Application implementation begins only after the audit, architecture, backup and
 
 See the dated entry in `AI-INSPECTION-REPORT.md`. At kickoff the Supabase project was healthy; existing migrations and active Edge Functions were present. Security/performance advisor findings require review, not automatic production changes. The owner-supplied source and asset archives are now available in the Library and have been materialised for read-only inspection. See `docs/TIZIBANE-2.0-SOURCE-AUDIT.md`. The archive inventory is not a substitute for the remaining live configuration and feature-by-feature audits.
 
-## 8. Mapping documents\n\n- Feature preservation and acceptance matrix: `docs/TIZIBANE-2.0-FEATURE-PRESERVATION-MATRIX.md`.\n- Complete 40-file asset manifest: `docs/TIZIBANE-2.0-ASSET-MANIFEST.md`.\n- Audit log and evidence: `AI-INSPECTION-REPORT.md`.\n\nThe mapping is a documented baseline, not a claim that all acceptance tests have passed. Filename-level image assignments and secondary candidates still require full-size review and rights/placement confirmation.\n\n## 9. Current state
+## 8. Mapping documents
+
+- Feature preservation and acceptance matrix: `docs/TIZIBANE-2.0-FEATURE-PRESERVATION-MATRIX.md`.
+- Owner asset-to-section manifest: `docs/TIZIBANE-2.0-ASSET-MANIFEST.md`.
+- Source archive and route inventory: `docs/TIZIBANE-2.0-SOURCE-AUDIT.md`.
+- Live Supabase schema, migration, Storage, Realtime, cron and advisor audit: `docs/TIZIBANE-2.0-LIVE-BACKEND-AUDIT.md`.
+- Audit log and dated evidence: `AI-INSPECTION-REPORT.md`.
+
+These documents record evidence and planned acceptance gates; they do not claim that unrun tests or unverified live flows have passed.
+
+## 9. Current state
 
 - [x] User approved the preservation-first TIZIBANE 2.0 start.
 - [x] Dedicated rebuild branch created from the verified current main commit.
 - [x] Four design references inspected and recorded.
-- [x] Initial read-only GitHub/Supabase inventory completed.
-- [ ] Full source and route audit.
-- [ ] Reconcile the 64 live migration-history entries against the 37 source SQL files and live schema.\n- [ ] Trace live-only Edge Functions, business directory and security-advisor findings.\n- [ ] Complete external integration and deployment-boundary inventory.
+- [x] Existing source archive located in Library, extracted read-only and inventoried.
+- [x] 40-image asset archive inventoried and reviewed in contact sheets; placement and rights approvals remain pending.
+- [x] Initial read-only GitHub/Supabase inventory and feature-preservation matrix prepared.
+- [x] Source archive inventory and route list recorded.
+- [x] Read-only live Supabase metadata/catalog audit completed; migration and Edge Function drift documented.
+- [ ] Full route-to-component/action/database trace and feature-by-feature audit.
+- [ ] Reconcile the 64 live migration-history entries against the 37 source SQL files and live schema.
+- [ ] Trace live-only Edge Functions, business directory and security-advisor findings.
+- [ ] Complete external integration and deployment-boundary inventory.
 - [ ] Backup and rollback plan.
-- [ ] Asset folder inventory.
-- [ ] Feature parity and acceptance test matrix.
+- [ ] Final image selections, crop review and publication-rights confirmation.
 - [ ] Staging strategy and explicit approval.
 - [ ] Implementation and verification.
 - [ ] Production cutover approval.
