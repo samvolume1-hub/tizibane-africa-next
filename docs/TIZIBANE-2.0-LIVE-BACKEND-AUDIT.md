@@ -216,3 +216,103 @@ A static DDL inventory of all 37 SQL files in the supplied source archive found 
 Consequently, the 37-file migration directory is an incremental change set, not a self-contained bootstrap capable of recreating the live application database from an empty Postgres instance. The live 64-entry migration history also does not map one-to-one to the source filenames. A faithful 2.0 environment therefore requires a separately captured, reviewed schema baseline (tables, types, constraints, indexes, grants, RLS/policies, functions, triggers, extensions, publication memberships and cron definitions), followed by explicitly ordered, individually reconciled migrations. The baseline must not contain production member rows or secret values.
 
 This is a release-blocking reproducibility gap, not a reason to run ad hoc DDL against production. Do not create a blank hosted project or branch to discover the missing schema. First generate and review a logical schema-only export through a controlled CLI environment, compare it with the source migrations, and produce a deterministic bootstrap package. A restore rehearsal must prove the package can recreate the required schema before application rebuild code is connected to it.
+
+
+## 17. Source migration effect inventory versus live catalog (28 November 2026)
+
+### Static source inventory
+
+A fresh scan of all 37 SQL files in the supplied source archive found these statement counts (counts are syntax occurrences, not unique final objects):
+
+| Effect class | Source occurrences |
+|---|---:|
+| CREATE TABLE | 12 |
+| ALTER TABLE | 28 |
+| CREATE / DROP POLICY | 50 / 47 |
+| CREATE FUNCTION | 46 |
+| CREATE / DROP TRIGGER | 19 / 19 |
+| CREATE / DROP INDEX | 14 / 1 |
+| INSERT / UPDATE / DELETE statements | 22 / 85 / 1 |
+| Storage bucket mutations | 2 |
+| Realtime publication references | 10 |
+| pg_cron references | 5 |
+
+The 12 created tables are: private.spotlight_feed_items, private.spotlight_sync_state, private.spotlight_scheduled_feed_items, private.spotlight_email_queue, private.spotlight_digest_pending, private.spotlight_digest_state, private.activity_email_queue, private.web_push_queue, private.platform_announcement_broadcasts, public.spotlight_company_reviews, public.spotlight_submissions and public.web_push_subscriptions.
+
+This inventory confirms the source archive is primarily an incremental security/behaviour migration set. It does not create the core application tables (profiles, posts, comments, groups, messaging, calls, events, notifications, businesses, campaigns, premium products or entitlements).
+
+### Current live catalog snapshot
+
+Read-only catalog inspection returned:
+
+| Object class | Live count |
+|---|---:|
+| Public base tables | 32 |
+| Private base tables | 10 |
+| Public/private views | 3 |
+| Public/private functions | 66 |
+| Public/private non-internal triggers | 37 |
+| Public/private RLS policies | 109 |
+| Realtime publication table memberships | 12 |
+| pg_cron jobs | 4 |
+| Database enum types in public/private | 7 |
+| Installed extensions | 7 |
+
+The live public tables include the core social/application tables plus Spotlight review/submission, web-push subscriptions, Premium marketplace/entitlements and legacy business/campaign tables. The private tables include platform-admin state, announcement broadcast state, Spotlight feed/sync/digest/email queues, activity email queue and web-push queue. This list is a catalog snapshot, not a schema dump.
+
+### Migration-history comparison
+
+The source archive contains 37 timestamped migration files. The live `supabase_migrations.schema_migrations` ledger contains 64 version entries. Earlier exact version-set comparison found 22 shared versions, 15 source versions absent from the live ledger, and 42 live versions absent from the source archive. A missing ledger version does **not** prove its SQL effect is absent: migrations may have been applied manually, squashed, renamed or superseded. Conversely, a matching version string does not prove the current object definition still matches the migration's intended result.
+
+### Runtime effects confirmed and outstanding
+
+- Confirmed present in live catalog: profile/group/post/story photo ownership guards; event-group immutability; announcement-comment parent immutability; messaging broadcast/edit/delete triggers; call lifecycle trigger; Spotlight email and activity email queue triggers; web-push queue triggers; Premium-product push trigger; current publication memberships and four cron jobs.
+- Confirmed absent: `public.tizibane_normalize_comment(text)`, `public.tizibane_guard_comment_content()`, and both `tizibane_comment_content_guard` / `tizibane_announcement_comment_content_guard` triggers. The source migration `20261116140000_smart_comment_protection.sql` is therefore a known source/live behavioural gap, irrespective of ledger status. Do not apply it to production before staging validation and bypass-path tests.
+- Confirmed present under both private implementation and public wrapper: `can_view_photo_object(text)`; it is a live dependency for Storage object visibility and legacy campaign photo paths.
+- Function overloads exist for worker claim/complete RPCs with and without token arguments. A baseline must capture exact signatures, bodies, owners, SECURITY DEFINER flags, search_path settings and grants; function names alone are insufficient.
+- Realtime includes the five app tables (call_participants, call_sessions, conversation_members, messages, notifications) plus seven partitioned message relations in a separate publication. A bootstrap must reproduce publication definitions and partition membership rules, not merely the five main tables.
+- Four cron jobs exist. Capture exact job names, schedules, command bodies and enabled state; treat command text as sensitive because it may reference credentials or Vault secrets. Never put secret values in Git.
+
+### Required reconciliation method before any migration replay
+
+For every one of the 37 source files, build a machine-readable ledger with: filename/version; ordered DDL/DML effects; referenced pre-existing objects; expected postconditions; observed live postconditions; ledger-version status; data impact; security impact; rollback/forward-fix plan; and disposition (already equivalent, missing, drifted, superseded, or not safe to replay). Compare normalized catalog definitions, not only object names. Any migration containing data backfills, policy replacement, trigger replacement, Storage mutations, Realtime publication changes, cron changes or SECURITY DEFINER code requires individual review. No bulk replay.
+
+## 18. Reproducible TIZIBANE Africa 2.0 database baseline manifest
+
+The baseline must be a versioned, deterministic, reviewed schema package created from a controlled logical schema export and reconciled against the source migrations. It must not be a production data dump or contain secrets.
+
+### A. PostgreSQL structural baseline (required)
+
+- PostgreSQL major version and compatible Supabase platform assumptions; database encoding, collation, schemas and schema ownership.
+- All application schemas and their ownership/USAGE/CREATE grants, including public, private, extensions and any application-specific namespaces. Explicitly document why each object is exposed or private.
+- All 42 live application base tables (32 public + 10 private): column order/types, defaults, nullability, identity/generated attributes, collations, primary/unique/foreign/check/exclusion constraints, partition parents/children, inheritance, storage settings and table/column comments.
+- All 3 application views, including exact SQL, owner and security_invoker/security_barrier options.
+- All enum/domain/composite types, sequences, sequence ownership/default links, custom operators/casts/collations and required extensions with versions and target schemas.
+- Every index including expressions, predicates, included columns, opclasses, sort/null ordering and validity. Record unused/overlapping indexes as evidence, but do not automatically omit them from a faithful baseline.
+- All 66 public/private functions and procedures: exact identity arguments, return types, language, volatility, strictness, parallel safety, owner, SECURITY DEFINER/INVOKER, configuration/search_path, body and EXECUTE grants. Include overloads.
+- All 37 non-internal triggers, their exact timing/events/conditions/function bindings and enabled state; include event triggers if any are later found.
+- All 109 RLS policies, including permissive/restrictive mode, command, role targets, USING and WITH CHECK; table RLS and FORCE RLS flags; grants must be exported and reviewed alongside policies.
+- All foreign keys and dependency ordering; all publication definitions and the 12 observed publication memberships; all four cron jobs with schedule/command/active state; all relevant replication identity settings.
+- Required roles/role memberships and ownership mapping without copying production credentials. Supabase-managed roles and schemas must be provisioned by the supported platform, not recreated as ordinary application roles.
+
+### B. Supabase platform configuration (separate from SQL baseline)
+
+- Auth: site URL, redirect allow-list, email confirmation and password policy, provider toggles, session settings, rate limits, SMTP/Brevo integration identifiers and hook configuration. Record values only where safe; secrets remain in the secret manager.
+- Storage: bucket names, public/private flag, size and MIME restrictions, Storage policies, object-path conventions, helper functions and required object inventory. The two private buckets are community-photos and premium-marketplace. Object bytes require a separate encrypted backup; SQL dumps do not contain them.
+- Realtime: publication definitions, table memberships, replica identities and channel authorization assumptions.
+- Edge Functions: names, source commit/hash, entrypoint, verify_jwt setting, runtime/import-map config and required secret *names*. Never export secret values to Git. Preserve live-only/closed 410 functions as an explicit decision, not accidental omission.
+- Vault/cron integration: secret identifiers and ownership, cron schedules and function URLs/commands, without exposing secret values.
+- External services: Brevo, JaaS, Render, push/VAPID and any other provider identifiers, callback URLs, expected quotas and operational owner. Store credentials only in approved secret storage.
+
+### C. Data and recovery package (separate, access-restricted)
+
+- A consistent logical data export only where necessary and legally/operationally approved; minimize personal data in test fixtures. Use synthetic identities for validation.
+- A separate encrypted Storage object backup, preserving bucket, path, content type, size and metadata.
+- Auth user recovery/identity plan, including confirmation state and provider identity limitations; do not assume a public-schema dump restores Auth.
+- Explicit secret/configuration inventory by key name and source, never secret values.
+- Backup timestamp, PostgreSQL version, export command/tool version, checksum, encryption/key custody, retention and restore-test evidence.
+- Restore rehearsal report: schema parity, row/object counts where applicable, RLS test identities, key feature tests, measured restore time, recovery point and missing external dependencies.
+
+### D. Release gate
+
+Do not call the baseline reproducible until a schema-only export has been generated, reviewed, restored into an isolated local/approved target, and compared against this live catalog inventory. Then run each source migration only in a disposable copy, one at a time, verifying its expected postconditions and recording any conflict with the captured baseline. No production DDL, DML, policy, grant, Storage, cron, Auth or Edge Function changes are authorized by this audit.
