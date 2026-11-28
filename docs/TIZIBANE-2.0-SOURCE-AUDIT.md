@@ -104,3 +104,16 @@ Before any preview deployment or cutover, verify the Render service's linked rep
 - [ ] Freeze the architecture and acceptance criteria before implementation.
 
 **Current conclusion:** The required source and asset archives are now available from the Library; a fresh upload is not required. This is an audit baseline, not a claim that feature parity, live configuration, visual fidelity, or release readiness has passed.
+
+
+## 7. Baseline automated test result
+
+After the static inventory, the five Node test files were run together from the extracted archive using:
+
+```bash
+node --experimental-strip-types --test tests/*.test.mjs
+```
+
+**Result:** 34 tests passed, 0 failed. Coverage includes safe auth destinations and URL-fragment parsing, comment moderation categories/evasion cases, navigation route contracts, push onboarding and notification vibration.
+
+The initial attempt without `--experimental-strip-types` failed because Node 22 does not load the imported TypeScript files by default; the repository's individual npm scripts correctly include this flag. `npm ci` did not complete within the available execution window, so dependencies were not installed. TypeScript typecheck and Next.js production build remain unverified. Do not treat the passing unit tests as proof of a passing build or full feature parity.
