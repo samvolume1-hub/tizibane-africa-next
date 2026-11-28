@@ -614,3 +614,26 @@ Copy and complete this section after each work session.
 - **Baseline test attempt:** Node v22.16.0 and npm 10.9.2 are available in the working container. `npm ci` did not complete within the available execution window; the process was stopped. Dependencies were not installed, so typecheck, test suites and production build were not run. Do not report a passing build from this session.
 - **Production impact:** No application code, Supabase data/schema/Auth/Storage/Realtime/cron/secrets, Render configuration, member records or deployment changed. The only GitHub writes were documentation commits on `rebuild/tizibane-africa-2.0`.
 - **Next step:** Complete page-to-action-to-schema/RLS tracing and reconcile live Supabase configuration with all 37 migrations. Then verify Render branch/deployment boundary, external integration configuration names and backup/restore feasibility. Only after those gates are closed should implementation begin.
+
+
+### 28 November 2026 — Live Supabase schema and operational inventory
+
+- **Contributor:** ChatGPT
+- **Project:** TIZIBANE Africa / `pqgqdhzcpaugxcfokjrk`, region `eu-west-1`, PostgreSQL `17.11.0.003`, status `ACTIVE_HEALTHY`.
+- **Scope:** Read-only project metadata, schema inventory, migration history, Edge Function inventory, Storage bucket metadata, cron schedules, Realtime publication, views, triggers, RLS policy counts and Supabase security/performance advisors. No user rows, emails, credentials, message content, Storage object contents or secret values were read.
+- **Live inventory findings:**
+  - 95 relations across managed and application schemas; existing Auth records are present (metadata count 15 only).
+  - Live migration history contains 64 entries; the source ZIP contains 37 migration files. By exact version ID, 22 overlap, 15 source-file versions are not in live history, and 42 live history versions are not represented by the same ID in the archive. Several appear to be the same logical migration with different timestamp/version identifiers. This must be reconciled against actual schema effects; it is not proof that every unmatched version is a missing feature.
+  - Five active Edge Functions are live; only three are present in the source archive. The two live-only functions are `brevo-admin-test-once` and `tizibane-thank-you-broadcast-once`. Their purpose/permissions must be confirmed before any retirement or version-control decision.
+  - Two private Storage buckets exist: `community-photos` and `premium-marketplace`; both are limited to 2 MiB and accept JPEG/PNG/WebP.
+  - Four active cron jobs were confirmed: call invite expiry every minute; Spotlight notification sync every 30 minutes; activity email worker every 5 minutes; web-push worker every 5 minutes.
+  - Realtime publication includes `call_participants`, `call_sessions`, `conversation_members`, `messages` and `notifications`.
+  - Three public views use `security_invoker=true`: `conversation_unread_counts`, `group_member_counts` and `profile_social_counts`.
+  - Live `public.businesses` table exists and has RLS policies; the feature matrix was updated to include it as an audit item.
+- **Security advisor findings:** 11 RLS-enabled tables have no policies (10 private worker/admin tables and `public.premium_entitlements`); `pg_net` is installed in `public`; `public.broadcast_platform_announcement(uuid)` is SECURITY DEFINER and executable by authenticated role; leaked-password protection is disabled. The repository migration for the broadcast function contains an explicit `auth.uid()` and `private.is_platform_admin(...)` guard with an empty search path; deployed function body/grants still require confirmation. Do not auto-remediate any finding without understanding its intended trust boundary.
+- **Performance advisor findings:** 3 unindexed foreign keys, 27 unused indexes and 3 overlapping permissive-policy groups on conversation/call access. Do not drop indexes or consolidate policies without workload and authorization tests.
+- **Supabase platform note:** Current changelog documents CLI v3 local-by-default/hosted-confirmation behaviour and the new explicit Data API exposure requirement for public tables. Future CI/local workflows must pin/adapt CLI behaviour and explicitly pair Data API grants with RLS for new exposed tables.
+- **Documentation added/updated on rebuild branch:** `docs/TIZIBANE-2.0-LIVE-BACKEND-AUDIT.md`; updated feature matrix and phased preservation plan. Documentation only.
+- **Verification attempt:** `npm ci` was attempted using Node v22.16.0/npm 10.9.2 but did not complete within the execution window. The process was stopped; dependencies were not installed. Typecheck, tests and production build were not run.
+- **Production impact:** No database writes, migrations, policies, grants, functions, buckets, Auth settings, cron jobs, Realtime publication, secrets, hosting configuration or deployments changed. No Supabase branch/project was created.
+- **Next step:** Reconcile live migration history to source SQL and actual schema; inspect the two live-only Edge Functions safely; verify Auth settings, integration secret names, Render deployment boundary and backup/restore feasibility. Keep application implementation gated until the backend compatibility map is complete.
