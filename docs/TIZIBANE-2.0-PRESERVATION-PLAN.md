@@ -110,7 +110,7 @@ See the dated entry in `AI-INSPECTION-REPORT.md`. At kickoff the Supabase projec
 - [x] Four design references inspected and recorded.
 - [x] Initial read-only GitHub/Supabase inventory completed.
 - [ ] Full source and route audit.
-- [ ] Complete backend/integration inventory.
+- [ ] Reconcile the 64 live migration-history entries against the 37 source SQL files and live schema.\n- [ ] Trace live-only Edge Functions, business directory and security-advisor findings.\n- [ ] Complete external integration and deployment-boundary inventory.
 - [ ] Backup and rollback plan.
 - [ ] Asset folder inventory.
 - [ ] Feature parity and acceptance test matrix.
