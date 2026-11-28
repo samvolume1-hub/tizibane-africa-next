@@ -66,3 +66,14 @@ Official references:
 ## Session result
 
 No application source, production database, Auth setting, Storage policy/object, Edge Function, cron job, Render setting, environment secret, or member record was changed during this addendum. No deployment or production release was performed.
+
+
+## Additional blockers confirmed in the continued audit
+
+- **Database bootstrap is incomplete:** the 37 tracked source migrations contain only 12 table-creation statements and do not define the base `businesses`, `ad_campaigns`, `premium_products` or `premium_entitlements` tables. The source migration folder is not sufficient to provision an empty database. A reviewed schema-only baseline is required before isolated rebuild validation.
+- **Legacy advertising dependency:** the current Premium marketplace uses `premium_products`; `businesses` and `ad_campaigns` are older tables still referenced by the deployed `can_view_photo_object` SECURITY DEFINER helper. Preserve them until a dependency-safe deprecation decision is made.
+- **Premium entitlement grant review:** `premium_entitlements` has RLS enabled and no policies, but `authenticated` still has SELECT/INSERT/UPDATE/DELETE table grants. RLS currently denies row access; do not call this grant-level server-only protection. Review and test grants in a separate approved security change.
+- **Free-tier recovery:** Supabase documentation says automatic daily backups are for paid plans; Free projects should make regular CLI logical exports and keep off-site copies. Database backups exclude Storage object bytes. PITR is paid and is not approved for this project.
+- **Local restore not yet executable in this audit runtime:** Docker and Supabase CLI are absent. No backup export or restore rehearsal has been completed. This is an explicit release gate, not a passed check.
+
+Updated evidence: [Live backend audit, sections 14–16](TIZIBANE-2.0-LIVE-BACKEND-AUDIT.md).
