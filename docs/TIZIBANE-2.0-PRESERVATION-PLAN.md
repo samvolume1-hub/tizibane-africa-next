@@ -70,7 +70,7 @@ Match the overall composition, responsive structure, navigation, spacing, typogr
 
 ## 6. Kickoff audit findings
 
-See the dated entry in `AI-INSPECTION-REPORT.md`. At kickoff the Supabase project was healthy; existing migrations and active Edge Functions were present. Security/performance advisor findings require review, not automatic production changes. The local asset folder is not accessible to this environment until uploaded or provided as an archive.
+See the dated entry in `AI-INSPECTION-REPORT.md`. At kickoff the Supabase project was healthy; existing migrations and active Edge Functions were present. Security/performance advisor findings require review, not automatic production changes. The owner-supplied source and asset archives are now available in the Library and have been materialised for read-only inspection. See `docs/TIZIBANE-2.0-SOURCE-AUDIT.md`. The archive inventory is not a substitute for the remaining live configuration and feature-by-feature audits.
 
 ## 7. Mapping documents\n\n- Feature preservation and acceptance matrix: `docs/TIZIBANE-2.0-FEATURE-PRESERVATION-MATRIX.md`.\n- Complete 40-file asset manifest: `docs/TIZIBANE-2.0-ASSET-MANIFEST.md`.\n- Audit log and evidence: `AI-INSPECTION-REPORT.md`.\n\nThe mapping is a documented baseline, not a claim that all acceptance tests have passed. Filename-level image assignments and secondary candidates still require full-size review and rights/placement confirmation.\n\n## 8. Current state
 
