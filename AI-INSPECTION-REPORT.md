@@ -566,3 +566,17 @@ Copy and complete this section after each work session.
 - **Deployment:** No deployment performed or verified.
 - **Production/data impact:** None.
 - **Risks/next step:** Continue auditing Spotlight providers and scheduled ingestion separately from notification jobs; inspect all existing routes and feature components; verify Render deployment/configuration and JaaS/Brevo/push secret names without revealing values; establish backups and a safe staging plan before any implementation.
+
+
+### 28 November 2026 — Owner-supplied 2.0 photo archive received and inventoried
+
+- **Asset:** `TIZIBANE AFRICA 2.0 ASSETS.zip` (14,579,777 bytes; 40 image files; 14,992,319 bytes uncompressed).
+- **Library source:** `libfile_3bf5fd9a688c81918cf13c58584ba2fd`.
+- **Inspection:** Archive extracted into the temporary working container for inventory and visual contact-sheet inspection. No archive contents were uploaded to production or committed to Git.
+- **Contents:** 40 JPEG/PNG images, including the four design references (LIGHT MODE.png, DARK MODE.jpg, TABLET MODE.png, DESKTOP.png); Spotlight/topic images for Music Reviews, Sports Feed, Chipata Activities, Zambian Politics, Business and Learn Online Trading; additional topic imagery and screenshots; Royalty Music Hub Spotlight artwork; and general studio/music/community imagery.
+- **Notable filenames:** `1. Music Reviews.jpg`, `1. Music Reviews2.jpg`, `2. Sports Feed.jpg`, `3. Chipata Activities.jpg`, `4. Zambian Politics.jpg`, `5. Business.jpg`, `5. Learn Online Trading.jpg`, `Business.jpg`, `Business2.jpg`, `Business3.jpg`, `chipata activities.jpg`, `chipata activities 2.jpg`, `chipata activities3.jpg`, `ONLINE TRADING.jpg`, `ONLINE TRADING2.jpg`, `ZAMBIAN POLITICS.jpg`, `ZAMBIAN POLITICS2.jpg`, `SPOTLIGHT.jpg`, `SPOTLIGHT2.jpg`, `SPOTLIGHT (2).jpg`, `Spots.jpg`, `Spots2.jpg`, `Spots3.jpg`, `studio.jpg`, `ROYALTY MUSIC COMPANY.jpg`, `Royalty Music Hub Spotlight.png`, plus the four design reference images and screenshots.
+- **Asset decisions:** Treat the archive as the owner-supplied source-of-truth asset set for TIZIBANE 2.0. Before implementation, map every image to its intended topic/section, verify visual suitability and rights, deduplicate near-identical assets, and generate responsive optimised derivatives. Do not overwrite originals. Do not assume every image belongs in Spotlight; several are reference screenshots or general brand imagery.
+- **Privacy/rights:** Archive includes people in photographs. Use only for the intended TIZIBANE application content and after owner confirms the images are approved for publication. No facial recognition, identity inference or unnecessary metadata collection.
+- **Files changed:** Audit documentation only on the isolated rebuild branch. No app source, production storage, database, hosting or member data changed.
+- **Deployment/tests:** No deployment or application tests performed.
+- **Next step:** Create a topic-to-image manifest and optimisation policy after confirming the six current Spotlight topics and intended image assignments.
