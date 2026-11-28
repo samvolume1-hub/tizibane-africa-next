@@ -118,3 +118,11 @@ The four owner-supplied reference images remain the visual authority: `LIGHT MOD
 7. Only then freeze the 2.0 architecture and begin application implementation.
 
 **Important:** This matrix records current evidence and required tests; it does not claim any unrun test has passed.
+
+## J. Verified current-source gaps to carry into 2.0 implementation
+
+- **People You May Know:** The current /home/people page fetches up to 80 profiles ordered by display name and supports search. The heading says “People you may know”, but the source does not calculate mutual-connection/shared-interest recommendations, explain suggestion reasons, or apply the full recommendation exclusion/dismissal contract. Treat the recommendation engine as a genuine 2.0 addition, not completed functionality.
+- **Content You May Be Interested In:** No dedicated recommendation ranking or dismissal flow was found in the current source. Build this only from permitted public/eligible content and explicit interests; never use private messages.
+- **Spotlight current feed:** /api/spotlight-feed already performs bounded request-time RSS aggregation: Google News RSS across the six topics and additional direct music RSS providers. It has request timeouts, byte limits, recency filtering, source labels, URL deduplication and cache headers. It does not persist a source registry or ingestion history, provide source-health/admin management, or offer a controlled editorial queue for uncertain/sensitive stories. The existing six-topic UI displays one static topic image per card; the 3–4 image topic carousel and motion controls remain 2.0 additions.
+- **Business directory:** The live public.businesses table is not queried by any current app page/action found in the source scan. Preserve the live records and RLS; determine its product ownership and future route only after the Premium/ad-campaign relationship is explicitly mapped.
+- These are source-level findings. No current production workflow was modified and no new functionality is represented as complete.
