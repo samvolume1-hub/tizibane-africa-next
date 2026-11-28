@@ -108,7 +108,7 @@ See the dated entry in `AI-INSPECTION-REPORT.md`. At kickoff the Supabase projec
 - Feature preservation and acceptance matrix: `docs/TIZIBANE-2.0-FEATURE-PRESERVATION-MATRIX.md`.
 - Owner asset-to-section manifest: `docs/TIZIBANE-2.0-ASSET-MANIFEST.md`.
 - Source archive and route inventory: `docs/TIZIBANE-2.0-SOURCE-AUDIT.md`.
-- Live Supabase schema, migration, Storage, Realtime, cron and advisor audit: `docs/TIZIBANE-2.0-LIVE-BACKEND-AUDIT.md`.
+- Live Supabase schema, migration, Storage, Realtime, cron and advisor audit: `docs/TIZIBANE-2.0-LIVE-BACKEND-AUDIT.md`.\n- Page/API/server-action route dependency map: `docs/TIZIBANE-2.0-ROUTE-DEPENDENCY-MAP.md`.
 - Audit log and dated evidence: `AI-INSPECTION-REPORT.md`.
 
 These documents record evidence and planned acceptance gates; they do not claim that unrun tests or unverified live flows have passed.
