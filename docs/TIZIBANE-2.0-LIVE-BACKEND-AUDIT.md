@@ -178,3 +178,32 @@ A source-to-live comparison distinguishes the active Premium marketplace from an
 **Important grant correction for `premium_entitlements`:** Although it has RLS enabled and no policies, the live role-grant catalog shows `authenticated` has SELECT, INSERT, UPDATE and DELETE table privileges (as well as service_role and postgres). RLS currently blocks authenticated row access because there are no policies, but the table is not protected by grants alone and must not be described as service-role-only. Treat this as a latent exposure risk if a policy is ever added; explicitly review intended server-side access and revoke unnecessary authenticated grants only in a separately approved, tested security change. No grants or policies were changed in this audit.
 
 The live campaign helper and grant findings are catalog evidence, not proof that the old advertising workflow should be revived. Preserve both models separately until product ownership and intended 2.0 advertising behaviour are settled.
+
+
+## 15. Backup, restore and isolated-test readiness (28 November 2026)
+
+### Backup facts and constraints
+
+- The organization/project is on the Free tier. Supabase documentation states that automatic daily database backups are provided for Pro, Team and Enterprise projects; Free projects should regularly export logical backups with `supabase db dump` and store them off-site. Do not assume a scheduled Supabase backup exists for this project.
+- Supabase database backups do not include Storage object bytes. They include database metadata/pointers only. A recovery plan must separately preserve required Storage objects and verify object paths, MIME types, sizes and bucket policies.
+- Point-in-Time Recovery is a paid add-on and is not part of the zero-unnecessary-spend plan. Do not enable it without an explicit cost review and owner approval.
+- A restore into the existing production project causes downtime and can roll the database back, losing subsequent writes. Never use production restore as a rehearsal. Use a separate isolated target and sanitized test data.
+
+References: [Supabase database backups](https://supabase.com/docs/guides/platform/backups) · [Supabase CLI db dump](https://supabase.com/docs/reference/cli/supabase-db-dump) · [PITR pricing](https://supabase.com/docs/guides/platform/manage-your-usage/point-in-time-recovery)
+
+### Current execution-environment limitation
+
+The audit runtime currently has Node.js 22.16.0 and npm 10.9.0, but no Docker executable and no Supabase CLI. Therefore a local Supabase stack/restore has not been run. This is an environment limitation, not a test pass. Do not claim the project has a verified backup or restore until an actual export and restore rehearsal are completed.
+
+### Zero-cost staged procedure (proposed; not yet executed)
+
+1. Confirm the Supabase project plan and available dashboard backup/export controls; do not change plan or add-ons.
+2. On an owner-controlled machine with Docker and a pinned, verified Supabase CLI, run the CLI help/version checks first, then create a logical schema/data dump using the documented CLI workflow. Keep the dump encrypted at rest and outside the public repository. Do not place database passwords, access tokens, service-role keys or secret values in the repo or logs.
+3. Export only the database scope required for a recovery rehearsal. Preserve schema, roles/grants, RLS policies, functions, triggers, extensions, publications and cron definitions. Handle Auth identity restoration and secret/configuration dependencies as separate explicit recovery steps.
+4. Inventory and separately back up Storage objects if recovery requires them; a database dump alone cannot restore object bytes. Keep member-upload content private and minimize copies of personal data.
+5. Restore into a local Supabase stack or another already-approved isolated target. Do not create a hosted Supabase branch/project until the exact cost is known and the owner has approved it.
+6. Apply no source migration blindly. Reconcile the restored schema against the live catalog and the repository migration effects; validate policies using distinct test identities and service-role/server paths.
+7. Test critical flows: sign-up/confirmation, profile/photo access, post/comment visibility and moderation, group membership/roles, direct/group messaging, calls and invite lifecycle, notifications/email/web push, announcements, Spotlight, Premium product publication and image access, and admin authorization.
+8. Record restore duration, data loss window, missing external configuration/secrets, Storage recovery result and test evidence. Only then define a release/rollback runbook.
+
+No backup export, restore, branch creation, project creation, database write or production configuration change was performed during this audit.
