@@ -1,6 +1,6 @@
 # TIZIBANE Africa 2.0 — Preservation-First Rebuild Plan
 
-**Status:** Kickoff / audit in progress  
+**Status:** Preservation audit and mapping in progress; no application implementation started  
 **Working branch:** `rebuild/tizibane-africa-2.0`  
 **Baseline:** `main` at `6b04b5e0153512d7610f1f3db961da4717cbf92a`  
 **Production rule:** Do not merge, deploy, change production configuration, apply production migrations, or modify production data without separate explicit approval.
@@ -72,7 +72,7 @@ Match the overall composition, responsive structure, navigation, spacing, typogr
 
 See the dated entry in `AI-INSPECTION-REPORT.md`. At kickoff the Supabase project was healthy; existing migrations and active Edge Functions were present. Security/performance advisor findings require review, not automatic production changes. The local asset folder is not accessible to this environment until uploaded or provided as an archive.
 
-## 7. Current state
+## 7. Mapping documents\n\n- Feature preservation and acceptance matrix: `docs/TIZIBANE-2.0-FEATURE-PRESERVATION-MATRIX.md`.\n- Complete 40-file asset manifest: `docs/TIZIBANE-2.0-ASSET-MANIFEST.md`.\n- Audit log and evidence: `AI-INSPECTION-REPORT.md`.\n\nThe mapping is a documented baseline, not a claim that all acceptance tests have passed. Filename-level image assignments and secondary candidates still require full-size review and rights/placement confirmation.\n\n## 8. Current state
 
 - [x] User approved the preservation-first TIZIBANE 2.0 start.
 - [x] Dedicated rebuild branch created from the verified current main commit.
