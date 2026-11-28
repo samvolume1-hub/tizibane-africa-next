@@ -316,3 +316,28 @@ The baseline must be a versioned, deterministic, reviewed schema package created
 ### D. Release gate
 
 Do not call the baseline reproducible until a schema-only export has been generated, reviewed, restored into an isolated local/approved target, and compared against this live catalog inventory. Then run each source migration only in a disposable copy, one at a time, verifying its expected postconditions and recording any conflict with the captured baseline. No production DDL, DML, policy, grant, Storage, cron, Auth or Edge Function changes are authorized by this audit.
+
+
+### Exact source versions absent from the live migration ledger
+
+These 15 source migration IDs are absent from the live ledger at audit time (their effects may nevertheless exist through manual application, renamed/squashed migrations or equivalent later definitions):
+
+- `20261105150000` — profile cover photo support / photo-object visibility helper
+- `20261110160000` — private messaging Realtime publication, member read-state and message broadcast wiring
+- `20261110170000` — redundant messaging index removal
+- `20261112030000` — call Realtime publication
+- `20261112031000` — group-call access policies
+- `20261112032000` — unique group-call channel index
+- `20261112040000` — separate call Realtime topic policies
+- `20261112050000` — notification Realtime publication
+- `20261112060000` — notification fallback and call lifecycle/expiry
+- `20261112194500` — Spotlight email queue and notification trigger
+- `20261113013000` — Spotlight 12-hour digest queues/state and processing
+- `20261113053000` — Spotlight submission and company-review publication workflow
+- `20261113090000` — Web Push subscriptions, queue, RPCs and triggers
+- `20261116140000` — smart comment normalization/content guard functions and triggers
+- `20261116173000` — platform announcement broadcast state and RPC
+
+The 22 source IDs present in the live ledger are: `20261105180016`, `20261106105509`, `20261106110827`, `20261106111009`, `20261106111751`, `20261106131033`, `20261106131412`, `20261106133459`, `20261106133647`, `20261106133924`, `20261110124901`, `20261111015435`, `20261112173039`, `20261112182244`, `20261112182413`, `20261112190600`, `20261112191628`, `20261112192130`, `20261112192540`, `20261113001459`, `20261113001717`, `20261113072252`.
+
+This is ledger membership only. The smart-comment migration is a concrete example where the version is absent and the expected functions/triggers are also absent. Other absent-version entries must be checked individually against their expected live objects and definitions; do not infer either success or failure from the version set alone.
