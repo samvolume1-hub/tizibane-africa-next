@@ -698,3 +698,14 @@ Copy and complete this section after each work session.
 - **Tests/checks:** No code, SQL, Storage, Auth, Edge Function, cron, Render or production setting changed. The 34 unit tests above passed. Current main GitHub Actions typecheck/build check remains green.
 - **Blockers:** Render service linked repo/branch/deployed SHA and environment-variable names cannot be confirmed from the supplied dashboard URL alone; Auth URL/redirect/password settings still require an authenticated settings view; source/live integration and migration differences still need a row-by-row compatibility record; backup/restore and rollback rehearsal are not yet established; image rights remain unconfirmed.
 - **Next safe step:** Finish the row-by-row migration and route/action/RLS trace, reconcile live-only utilities, and obtain the missing read-only hosting/Auth evidence. Keep application implementation gated until architecture, staging and recovery gates are explicitly closed.
+
+### 28 November 2026 — Update 2.0 parity and backend audit documents
+
+- **Contributor:** ChatGPT
+- **Repository / branch:** `samvolume1-hub/tizibane-africa-next` / `rebuild/tizibane-africa-2.0`.
+- **Changes:** Updated `docs/TIZIBANE-2.0-FEATURE-PRESERVATION-MATRIX.md` with verified gaps in People You May Know, content recommendations, Spotlight ingestion and the unused business directory. Updated `docs/TIZIBANE-2.0-LIVE-BACKEND-AUDIT.md` with the business-table schema/RLS, public-table RLS coverage, Storage object policy shape, missing database comment guard, announcement broadcast function checks and the closed 410 live-only utilities.
+- **Commits:** `002eb17a1b550d69a5f6c983ec365773ad228aaf` and `79add5d3c10ba9072a7dd44ed38ea907e41a8ea8`.
+- **Branch comparison:** `rebuild/tizibane-africa-2.0` remains isolated from `main`; all changes on this branch are documentation/audit files only. No application source was changed.
+- **Tests/checks:** No application code changed; no tests rerun for documentation-only edits. The independently observed 34/34 source test result and latest green main CI remain the current baseline.
+- **Production impact:** None. No main merge, PR merge, Render deploy, Supabase schema/settings, Auth, Storage, Edge Function, cron or member-data changes.
+- **Next safe step:** Close remaining Auth/Render evidence, backup/restore, migration-effect reconciliation and final staging/recovery gates before application implementation.
