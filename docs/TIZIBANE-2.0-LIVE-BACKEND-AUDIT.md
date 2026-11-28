@@ -1,0 +1,142 @@
+# TIZIBANE Africa 2.0 — Live Supabase Backend Audit
+
+**Audit date:** 28 November 2026  
+**Project:** TIZIBANE Africa (`pqgqdhzcpaugxcfokjrk`)  
+**Region / database:** `eu-west-1` / PostgreSQL `17.11.0.003`  
+**Status:** Read-only metadata and catalog audit. No SQL writes, migrations, settings, Auth records, Storage objects, secrets or deployments were changed.
+
+## 1. Project and identity baseline
+
+- Project status returned `ACTIVE_HEALTHY`.
+- Existing Supabase Auth identities are present. The catalog reported 15 Auth user records; no user rows, email addresses, credentials or profile content were read.
+- Preserve the existing Auth project and every user UUID. A rebuild must not require existing members to register again.
+- No Supabase development branches currently exist. No branch or additional project was created and no branch/project cost was incurred.
+
+## 2. Live schema and repository migration drift
+
+The live project lists 95 relations across managed and application schemas (including Auth, Storage, Realtime, cron, net, vault, public and private objects). The source archive contains 37 SQL migration files, while the live migration history contains 64 entries.
+
+A version-ID comparison gives:
+- 22 exact migration version IDs present in both the source archive and live history.
+- 15 source-file version IDs not present in live migration history.
+- 42 live migration version IDs not represented by the same version ID in the source archive.
+
+This is a version comparison, not proof that 57 distinct schema changes are missing: several changes have matching logical names but different version identifiers. Examples include private messaging Realtime, call Realtime/access, unique group call channels, notification Realtime/lifecycle, the Brevo Spotlight queue, Spotlight digest, web push and platform announcement broadcasts.
+
+Three source migrations need particular reconciliation because no obvious same-purpose live migration name was identified in the history list:
+- `20261105150000_profile_cover_photos.sql`
+- `20261113053000_spotlight_publication_workflow.sql`
+- `20261116140000_smart_comment_protection.sql`
+
+The live schema may already contain equivalent changes applied under other migration identifiers or by a manual process. Verify actual columns, constraints, triggers, functions and policies before concluding any feature is absent.
+
+**Hard rule:** Never run the repository migration folder wholesale against the live project. Never reset the production database, replay the historical migration list, or create a new migration based only on version-number comparison. First reconcile each migration's SQL effect against the current catalog and source behaviour. Build a complete, reproducible baseline for isolated testing before schema work.
+
+## 3. Live Edge Functions versus repository source
+
+The live project currently lists five active Edge Functions:
+
+| Live function | Present in source archive? | Audit note |
+|---|---|---|
+| `activity-email-notification-worker` | Yes | Preserve queue claim/complete semantics and Brevo delivery behaviour. |
+| `spotlight-notification-sync` | Yes | This is a notification synchroniser, not the automated article-ingestion pipeline. |
+| `web-push-notification-worker` | Yes | Preserve opt-in subscriptions, queue delivery and invalid-endpoint handling. |
+| `brevo-admin-test-once` | No | Live-only function; establish whether it is a temporary admin diagnostic before any retirement decision. |
+| `tizibane-thank-you-broadcast-once` | No | Live-only function; establish whether this is a one-time broadcast/utility and whether it must remain available. |
+
+The two live-only functions must be reviewed for purpose, invocation permissions, schedule/callers and secret *names* before deciding whether to bring their source into version control, retain them as controlled utilities, or retire them. Do not deploy replacements or delete either function during the audit. Do not copy secret values into code or documentation.
+
+## 4. Storage configuration — verified live metadata
+
+Two buckets are configured:
+
+| Bucket | Visibility | Object limit | Accepted MIME types |
+|---|---|---:|---|
+| `community-photos` | Private | 2 MiB | JPEG, PNG, WebP |
+| `premium-marketplace` | Private | 2 MiB | JPEG, PNG, WebP |
+
+The Storage objects table has eight RLS policies. Preserve the existing bucket names, private visibility, object paths and access semantics. The 2 MiB ceiling is a hard maximum, not an upload target; client-side compression should aim smaller where quality allows. For image replacement, keep the old object until the new upload and database reference are confirmed, then clean up the old object.
+
+Do not move the 40 static Spotlight archive images into these member-upload buckets by default. Use optimised static app assets unless a separately justified need is approved.
+
+## 5. Scheduled jobs
+
+Four active `pg_cron` jobs were observed:
+
+| Job | Schedule | Responsibility to preserve |
+|---|---|---|
+| `tizibane-expire-stale-call-invites` | Every minute | Call invite expiry/lifecycle cleanup |
+| `tizibane-spotlight-notification-sync` | Every 30 minutes | Spotlight notification synchronisation |
+| `tizibane-activity-email-notification-worker` | Every 5 minutes | Activity email queue delivery |
+| `tizibane-web-push-notification-worker` | Every 5 minutes | Web push queue delivery |
+
+The Spotlight job is not evidence of automated external news/article ingestion. New Spotlight ingestion needs a separate, explicitly designed and monitored pipeline.
+
+## 6. Realtime and views
+
+The live `supabase_realtime` publication includes:
+- `public.call_participants`
+- `public.call_sessions`
+- `public.conversation_members`
+- `public.messages`
+- `public.notifications`
+
+Three public views were observed and all currently specify `security_invoker=true`:
+- `conversation_unread_counts`
+- `group_member_counts`
+- `profile_social_counts`
+
+Preserve these publication memberships and invoker-security semantics. Any new view must be reviewed for RLS behaviour and whether it leaks counts or records from private rows.
+
+## 7. Security advisor findings — review, do not auto-remediate
+
+The current security advisor returned the following items:
+
+1. **11 tables have RLS enabled but no policies.** Ten are in the private worker/admin schema (email queues, web-push queue, Spotlight feed/sync/digest state, platform admin/broadcast tables); `public.premium_entitlements` is also in this set. This may be intentional for service-role-only access. Verify table grants, schema exposure, function execution paths and service-role boundaries. Do not add broad client policies simply to silence the advisor.
+2. **`pg_net` is installed in `public`.** Several scheduled jobs may depend on `net.http_post`; do not move the extension or rewrite jobs without a dependency review and tested migration.
+3. **`public.broadcast_platform_announcement(uuid)` is SECURITY DEFINER and executable by `authenticated`.** The repository migration includes a server-side `auth.uid()` check and `private.is_platform_admin(...)` authorization guard, plus an empty search path. Confirm the deployed function body and grants match that source before changing anything. The advisor warning alone does not prove an exploitable path, but the function deserves explicit review because it can broadcast to all members.
+4. **Leaked-password protection is disabled in Supabase Auth.** Record as a security hardening decision requiring owner approval and a user-impact review; do not silently change live Auth settings during a rebuild.
+
+The advisor links are:
+- [RLS enabled without policies](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy)
+- [Extension in public schema](https://supabase.com/docs/guides/database/database-linter?lint=0014_extension_in_public)
+- [Authenticated SECURITY DEFINER execution](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable)
+- [Leaked password protection](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection)
+
+## 8. Performance advisor findings — review with workload evidence
+
+- Three unindexed foreign keys were reported: `private.platform_announcement_broadcasts.sent_by`, `private.web_push_queue.actor_id` and `private.web_push_queue.recipient_id`.
+- Twenty-seven indexes were reported as unused.
+- Three overlapping permissive-policy groups were reported on conversation/call access tables.
+
+Unused-index reports can reflect low or recent traffic; do not drop indexes blindly. Overlapping policies may intentionally separate ordinary conversation access from group-call access. Preserve call and messaging access semantics and benchmark before consolidating policies. The three missing foreign-key indexes should be evaluated against queue volume and write cost.
+
+[Unindexed foreign-key guidance](https://supabase.com/docs/guides/database/database-linter?lint=0001_unindexed_foreign_keys) · [Unused-index guidance](https://supabase.com/docs/guides/database/database-linter?lint=0005_unused_index) · [Multiple permissive policies](https://supabase.com/docs/guides/database/database-linter?lint=0006_multiple_permissive_policies)
+
+## 9. Additional feature-matrix gap
+
+The live `public.businesses` table is present with RLS policies, but it is not clearly represented as a distinct capability in the current feature-preservation matrix. Trace its columns, policies, references and user-facing routes/actions. Decide whether it is an active product feature, a legacy table or a dependency of Premium advertising before freezing the 2.0 data model.
+
+## 10. Current Supabase platform changes relevant to future work
+
+The current Supabase changelog includes two changes that affect the rebuild workflow:
+
+- Supabase CLI v3 now targets the local stack by default and asks for confirmation before hosted changes. CI scripts and local instructions must be pinned/adapted deliberately; never assume an unqualified CLI command targets the intended project.
+- New public-schema tables are no longer automatically exposed to the Data API by default (enforced for all projects from 30 October 2026). For any new API-facing table, explicitly review schema exposure, grants and RLS together.
+
+References: [Supabase changelog](https://supabase.com/changelog?types=breaking-change) · [CLI v3 change](https://supabase.com/changelog?next=Y3Vyc29yOnYyOpK0MjAyNC0wMy0wNlQyMTo1NDo0MlrOAGClUw%3D%3D&restPage=2) · [Data API exposure change](https://supabase.com/changelog?types=breaking-change)
+
+## 11. Required next steps
+
+- [ ] Reconcile all 64 live migration-history entries with the 37 source SQL files and actual schema state.
+- [ ] Produce a full schema snapshot for a non-production restore/staging target without exporting member content unnecessarily.
+- [ ] Confirm the three unmatched migration topics (profile cover photos, Spotlight publication workflow, smart comment protection) against live columns/functions/triggers.
+- [ ] Trace `public.businesses` and add it to the feature matrix if active.
+- [ ] Review the two live-only Edge Functions and establish whether they are temporary or required.
+- [ ] Verify Auth URL/redirect/password settings without changing them.
+- [ ] Verify the deployed announcement SECURITY DEFINER function body and effective grants.
+- [ ] Confirm private-schema table grants and worker-only access boundaries.
+- [ ] Capture Storage policies, bucket settings, cron schedules and Realtime publication as a versioned baseline.
+- [ ] Design backup/restore and staging with zero unapproved spend. No Supabase branch/project should be created until cost and owner approval are clear.
+
+**Conclusion:** The live Supabase project is not a blank target. It contains existing member identities, data relationships, queues, jobs, functions and security boundaries. TIZIBANE 2.0 must be built as a compatibility-preserving application replacement, not as a fresh database reset.
