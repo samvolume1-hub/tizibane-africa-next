@@ -102,6 +102,53 @@ Important consequences:
 - Treat worker queues and private-schema tables as service-role boundaries unless catalog evidence proves otherwise.
 - Keep the missing database-level comment guard as a staging-only remediation candidate until tested through direct API writes and every relevant mutation path.
 
+
+## 6A. Live RLS and trigger cross-check (read-only catalog, 28 November 2026)
+
+The following policies and trigger definitions were queried directly from the live project catalog. This is metadata inspection only; no member rows were selected and no database writes were run.
+
+### Confirmed live policy boundaries
+
+- **Announcement comments:** authenticated inserts require `author_id = auth.uid()` and a published, unexpired parent announcement. Reads are limited to published/unexpired announcements or platform admins. Updates require the author in both USING and WITH CHECK. Deletes are author-only or platform-admin. These policies constrain ownership and parent visibility, but they do not inspect comment text for prohibited content.
+- **Ordinary comments:** inserts require the authenticated author and a parent post visible through `private.can_view_post`. Reads use the same post-visibility helper. Updates are author-only; deletes are author or group manager.
+- **Messages:** insert requires the sender to be the current user, membership in the conversation, and no blocked participant in a direct conversation. Read requires conversation membership; update/delete are sender-only and membership-constrained.
+- **Conversation membership:** reads are scoped to conversation/group membership. Direct-conversation inserts require creator authority, friendship, no block, and no existing other member; group inserts require active group membership or the separate group-owner call-conversation path. Leaving is limited to the current member; read-state updates retain the current user identity.
+- **Calls:** call creation requires the caller to be the starter, a ringing status, conversation membership, and no block in direct conversations. Participant invites must be sent by the starter and match the session/conversation. Participant response is limited to that participant and an allowed status set. Session end is limited to the starter and valid terminal/active statuses.
+- **Groups:** member joins require the caller's own user ID and the role `member`, with status constrained by public/open or private/approval group settings. Manager updates cannot target the group owner; owner and manager capabilities are separately constrained. A database trigger also guards role changes.
+- **Profiles:** create/update policies bind the row ID to `auth.uid()`; reads pass through `private.can_view_profile` (with an explicit self-read condition).
+
+These are positive catalog observations, not a substitute for adversarial two-account testing or inspection of every helper function body.
+
+### Confirmed live triggers relevant to preserving behaviour
+
+The live catalog includes triggers for:
+- group-owner membership creation and group-member role-change enforcement;
+- immutable post/comment/story ownership and parent placement;
+- profile/post/group updated timestamps;
+- 24-hour story expiry;
+- profile, post and story photo-path owner guards;
+- message inbox broadcasts, edited timestamps and delete broadcasts;
+- notifications for friendship, messages, comments, reactions, follows, event attendance and group membership;
+- activity recording for posts, comments, reactions, groups, events and attendance;
+- notification-to-email and notification-to-web-push queueing;
+- call participant/session lifecycle synchronisation;
+- event group reassignment protection and announcement-comment ownership/parent reassignment protection.
+
+The catalog does **not** show either `tizibane_comment_content_guard` on `public.comments` or `tizibane_announcement_comment_content_guard` on `public.announcement_comments`.
+
+### Smart-comment migration clarification
+
+The source migration `20261116140000_smart_comment_protection.sql` defines one shared normalizer/guard function and installs two triggers: one on `comments`, and one on `announcement_comments`. The live catalog has neither trigger/function installed. The migration is therefore designed to cover both comment tables, but its absence leaves both without that database-level text guard. Separately, the announcement comment server actions do not invoke the shared application moderation helper. Keep this as a staging-only test/remediation gate; do not apply the migration to production as part of this audit.
+
+### Function privilege observations
+
+The live catalog confirms:
+- `public.broadcast_platform_announcement(uuid)` is SECURITY DEFINER, has an empty search path, and is executable by `authenticated` (as well as postgres/service_role). Its deployed body was separately checked in the earlier backend audit and includes `auth.uid()` plus `private.is_platform_admin` authorization. Preserve the authorization guard and explicitly review whether authenticated EXECUTE is the intended interface before any privilege change.
+- `private.is_platform_admin(uuid)` and `private.is_group_manager(uuid)` are SECURITY DEFINER with an empty search path and have authenticated EXECUTE grants. They are used as authorization helpers in RLS. Verify schema exposure and function body semantics before any change; do not revoke or broaden grants blindly.
+- Web-push batch claim/complete functions are SECURITY DEFINER with empty search paths and are granted to service_role/postgres, not authenticated. The member registration function is separately exposed through the public invoker wrapper; the private SECURITY DEFINER implementation is executable by authenticated and must remain bound to `auth.uid()` internally.
+
+No function body, grant, policy, trigger or schema setting was changed.
+
 ## 7. Release-gate checklist
 
 - [ ] Map each table in this trace to its live RLS policies, constraints and triggers.
