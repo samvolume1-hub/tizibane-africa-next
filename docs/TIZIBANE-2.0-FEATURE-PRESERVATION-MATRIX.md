@@ -71,6 +71,12 @@
 | Spotlight image carousel | **2.0 addition**. | 3–4 optimised images max per topic; topic-level mix of horizontal scroll and gentle spring/pop-up; pause offscreen; reduced-motion support; no simultaneous frantic motion. |
 | Premium advertising/products | `ad_campaigns`, `premium_products`, `premium_entitlements`, existing premium routes and private marketplace bucket. | Campaign submission/review, entitlement visibility, product management and image privacy pass. No paid payment gateway assumed without audit. |
 
+### Business directory / business ownership
+
+| Capability | Existing evidence / preserved contract | 2.0 acceptance gate |
+|---|---|---|
+| Businesses | Live Supabase includes `public.businesses` with RLS policies. The current source/route inventory does not yet establish its complete UI/action ownership. | Trace the schema, ownership policies, relationships to ad campaigns and Premium, and all routes/actions. Preserve it if active; classify as legacy only after owner and dependency review. |
+
 ## F. Discovery recommendations — 2.0 additions
 
 ### Content You May Be Interested In
