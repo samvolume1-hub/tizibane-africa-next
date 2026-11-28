@@ -77,3 +77,12 @@ No application source, production database, Auth setting, Storage policy/object,
 - **Local restore not yet executable in this audit runtime:** Docker and Supabase CLI are absent. No backup export or restore rehearsal has been completed. This is an explicit release gate, not a passed check.
 
 Updated evidence: [Live backend audit, sections 14–16](TIZIBANE-2.0-LIVE-BACKEND-AUDIT.md).
+
+
+## Migration-effect reconciliation and baseline definition update
+
+The live backend audit now records the 37-file source DDL/DML inventory, the exact 15 source migration IDs absent from the 64-entry live migration ledger, the 22 shared IDs, and the live catalog snapshot (32 public + 10 private tables, 3 views, 66 functions, 37 triggers, 109 policies, 12 Realtime memberships and 4 cron jobs). These are inventory facts; object-definition parity is still being reconciled and no migration replay is approved.
+
+The reproducible baseline specification is now explicit: PostgreSQL schemas/ownership, all application tables and dependent types/sequences/constraints/indexes, views, function bodies and security attributes, triggers, RLS and grants, publication memberships, cron jobs, Storage policies/bucket configuration and object bytes, Auth configuration, Edge Function source/runtime settings, secret names (never values), and a separately protected data/recovery package. The baseline remains unproven until a schema-only export is restored and verified in an isolated environment.
+
+Updated evidence: [Live backend audit, sections 17–18](TIZIBANE-2.0-LIVE-BACKEND-AUDIT.md).
