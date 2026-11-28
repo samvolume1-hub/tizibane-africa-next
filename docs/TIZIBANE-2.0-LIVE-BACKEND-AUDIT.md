@@ -162,3 +162,19 @@ A fresh catalog query enumerated persistent application tables in the `public` s
 - The catalog reports `FORCE ROW LEVEL SECURITY` disabled on these tables. This is not by itself a client-access bypass: table owners and privileged server roles have different RLS behaviour from ordinary API roles. Verify the actual Data API grants and service-role boundaries; do not turn FORCE RLS on globally without testing functions, workers, migrations and owner-managed operations.
 
 This confirms broad RLS coverage but does not prove each policy is correct. The per-table policy expressions and two-account tests remain required. No grants or RLS settings were changed.
+
+
+## 14. Premium advertising and legacy business dependency trace (28 November 2026)
+
+A source-to-live comparison distinguishes the active Premium marketplace from an older campaign model:
+
+- The current `/home/premium` and `/home/premium/admin` application reads and writes `public.premium_products`; its server actions require an authenticated user and `is_current_platform_admin()`. Listing photos use the private `premium-marketplace` bucket. The live product table has an insert/update push-queue trigger. Current source does not query `public.businesses` or `public.ad_campaigns` directly.
+- The live `public.businesses` table has four authenticated policies (read; owner-only create, update and delete). `public.ad_campaigns` has three authenticated policies (read; owner submission; owner edit while pending/unpaid). Its foreign key `business_id` references `businesses(id)` with ON DELETE CASCADE; `created_by` references profiles.
+- Both legacy tables remain referenced by the deployed `public.can_view_photo_object(text)` SECURITY DEFINER helper. That helper treats a campaign photo as visible only when the campaign is approved, paid and within its start/end window. Removing or renaming either table would break a live function dependency and potentially photo visibility.
+- The live constraints enforce campaign budget >= ZMW 20, valid time window, owner-prefixed photo path and bounded title; the campaign delivery index covers status/payment/start/end. The businesses table has owner index and bounded name/description.
+- Read-only row counts at audit time: `businesses` 0, `ad_campaigns` 0, `premium_products` 0, `premium_entitlements` 0. Zero rows do not prove a table is obsolete; keep schema and helper dependencies until a deliberate deprecation plan is approved.
+- The current source Premium product flow is distinct from the legacy campaign schema. Do not silently migrate its user-facing UI to `ad_campaigns`, and do not drop legacy tables just because static source search finds no direct query.
+
+**Important grant correction for `premium_entitlements`:** Although it has RLS enabled and no policies, the live role-grant catalog shows `authenticated` has SELECT, INSERT, UPDATE and DELETE table privileges (as well as service_role and postgres). RLS currently blocks authenticated row access because there are no policies, but the table is not protected by grants alone and must not be described as service-role-only. Treat this as a latent exposure risk if a policy is ever added; explicitly review intended server-side access and revoke unnecessary authenticated grants only in a separately approved, tested security change. No grants or policies were changed in this audit.
+
+The live campaign helper and grant findings are catalog evidence, not proof that the old advertising workflow should be revived. Preserve both models separately until product ownership and intended 2.0 advertising behaviour are settled.
