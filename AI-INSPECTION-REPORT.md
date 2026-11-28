@@ -543,3 +543,26 @@ Copy and complete this section after each work session.
 - **Production, hosting, Supabase, authentication, environment or member data changes:** None. No database queries modifying data, migrations, settings, secrets, storage objects, Render configuration or production code were changed. Only the new GitHub branch and branch-scoped documentation are being created.
 - **Blockers/risks:** Need a complete route/source audit; inspect actual auth and integration implementation; inventory storage buckets/policies, Auth settings, realtime, triggers, RPCs, cron/jobs, Render service/environment variable NAMES (never values), Brevo/JaaS/push setup, workflows and current deployment commit. The local photo folder is not directly accessible; user will need to upload it or provide an archive when asset inventory begins. No staging Supabase project has been created; any paid staging resource requires cost review first.
 - **Next safe step:** Continue the read-only application and backend preservation audit; reconcile deployment boundaries; produce a feature-by-feature preservation matrix and backup/rollback plan before implementation or any production-connected staging tests.
+
+
+### 28 November 2026 — TIZIBANE 2.0 backend and feature inventory expansion
+
+- **Contributor:** ChatGPT
+- **Repository/branch:** `samvolume1-hub/tizibane-africa-next` / `rebuild/tizibane-africa-2.0`
+- **Baseline:** Current isolated branch head before this report entry; production `main` was not modified.
+- **Scope:** Continue read-only inventory of application routes, server actions, Spotlight feed, authentication, calling, Supabase Storage, Realtime, database triggers and scheduled jobs.
+- **Files inspected:** `src/app/api/spotlight-feed/route.ts`, `src/app/api/spotlight-publication/route.ts`, `src/app/auth-actions.ts`, `src/app/api/calls/route.ts`, `src/app/api/calls/[id]/token/route.ts`, `docs/BREVO-EMAIL-SETUP.md`, route/action tree, package scripts and CI workflow inventory.
+- **Findings and decisions:**
+  - The source tree currently exposes 31 route/page handlers (including API/auth routes) and 18 server-action-related files; exact route ownership and coverage still need a full page-by-page matrix.
+  - Authentication source implements email/password sign-in, registration, email confirmation callback, resend confirmation, sign-out, and an admin redirect via the database RPC `is_current_platform_admin`. Registration uses the existing Supabase Auth project and a confirmation redirect to `/auth/confirm?next=/home`. The current photo upload action enforces a 2 MiB cap.
+  - The live Storage inventory contains two private buckets: `community-photos` and `premium-marketplace`. Both currently have a 2 MiB object limit and accept JPEG, PNG and WebP. This resolves the earlier README 8 MiB statement as stale documentation; the live bucket metadata and current application upload code agree on 2 MiB for community photos.
+  - The `supabase_realtime` publication includes `call_participants`, `call_sessions`, `conversation_members`, `messages` and `notifications`. Preserve these publication memberships and their corresponding user flows.
+  - Four active scheduled database jobs were observed: call-invite expiry every minute; Spotlight notification sync every 30 minutes; activity-email worker every 5 minutes; web-push worker every 5 minutes. The Spotlight job is specifically a notification synchroniser, not proof of automatic source-article ingestion.
+  - The current Spotlight article feed is a Next.js RSS-fetching route with a 5-minute route revalidation, 8-second provider timeout, bounded response size/candidate count, URL validation and a 45-day age limit. Its topic list currently contains Music Reviews, Sports Feed, Chipata Activities, Zambian Politics, Learn Online Trading and Business Hub. The inspected provider list begins with four music publishers. Full provider coverage, source reliability, feed health and topic-specific fetching must be audited next. The existing separate Spotlight publication endpoint handles member submissions and company reviews; it is not the automated article ingestion engine.
+  - Existing calling API uses authenticated Supabase sessions, verifies conversation/group membership, creates call sessions/participants and signs JaaS tokens server-side. Do not change call architecture or credentials during the audit.
+  - Brevo documentation confirms API-key based HTTPS delivery through the existing Supabase Edge Function queue; secrets are intended to remain in Supabase Edge Function secrets, not browser code or repository files.
+- **Files changed:** No application source, database, Storage, Auth, Realtime, scheduled jobs, secrets or hosting settings changed. Only this audit report is being extended on the isolated rebuild branch.
+- **Tests/checks:** Read-only code and metadata inspection only. No end-to-end tests or live service calls were run.
+- **Deployment:** No deployment performed or verified.
+- **Production/data impact:** None.
+- **Risks/next step:** Continue auditing Spotlight providers and scheduled ingestion separately from notification jobs; inspect all existing routes and feature components; verify Render deployment/configuration and JaaS/Brevo/push secret names without revealing values; establish backups and a safe staging plan before any implementation.
