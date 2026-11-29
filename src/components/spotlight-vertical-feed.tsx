@@ -181,8 +181,8 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
           return (
             <Fragment key={topic.id}>
             <article className={styles.card} id={"spotlight-card-" + topic.id} key={topic.id}>
-              <div className={styles.imageFrame} data-carousel-style={index % 2 === 0 ? "flow" : "lift"}>
-                <div className={styles.imageTrack} role="group" aria-label={topic.label + " photo carousel"} tabIndex={0}>
+              <div className={styles.imageFrame} data-carousel-style={index % 2 === 0 ? "flow" : "lift"} role="group" aria-label={topic.label + " photo carousel"} tabIndex={0}>
+                <div className={styles.imageTrack}>
                   {[...topic.images, ...(index % 2 === 0 ? topic.images : [])].map((image, imageIndex) => {
                     const duplicate = imageIndex >= topic.images.length;
                     const originalIndex = imageIndex % topic.images.length;
