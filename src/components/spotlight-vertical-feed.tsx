@@ -101,9 +101,9 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
           const track = frame.querySelector<HTMLElement>("[data-carousel-track]");
           if (!track) return;
           const loopWidth = track.scrollWidth / 2;
-          if (loopWidth <= frame.clientWidth) return;
-          frame.scrollLeft += elapsed * 0.012;
-          if (frame.scrollLeft >= loopWidth) frame.scrollLeft -= loopWidth;
+          if (loopWidth <= track.clientWidth) return;
+          track.scrollLeft += elapsed * 0.012;
+          if (track.scrollLeft >= loopWidth) track.scrollLeft -= loopWidth;
         });
       }
       previousTime = time;
