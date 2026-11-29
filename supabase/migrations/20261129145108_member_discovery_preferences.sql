@@ -33,7 +33,6 @@ create policy member_discovery_preferences_update_own
   using ((select auth.uid()) = user_id)
   with check ((select auth.uid()) = user_id);
 
-grant select, insert, update
-  on public.member_discovery_preferences to authenticated;
-
-revoke delete on table public.member_discovery_preferences from authenticated;
+revoke all on table public.member_discovery_preferences from anon;
+revoke all on table public.member_discovery_preferences from authenticated;
+grant select, insert, update on table public.member_discovery_preferences to authenticated;
