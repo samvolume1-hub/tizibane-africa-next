@@ -104,17 +104,17 @@
 
 
 /* Spotlight-only carousel motion: alternate a gentle loop with a soft image lift. */
-.imageFrame[data-carousel-style]{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
-.imageFrame[data-carousel-style]::-webkit-scrollbar{display:none}
-.imageTrack{display:flex;width:100%;height:100%;min-height:100%;gap:0}
-.imageSlide{position:relative;flex:0 0 100%;width:100%;height:100%;min-width:100%;overflow:hidden;scroll-snap-align:start}
+.imageFrame[data-carousel-style]{overflow:hidden}
+.imageTrack{display:flex;width:100%;height:100%;min-height:100%;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.imageTrack::-webkit-scrollbar{display:none}
+.imageSlide{position:relative;flex:0 0 100%;width:100%;height:100%;min-width:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
 .imageSlide img{width:100%;height:100%;object-fit:cover}
-.imageFrame[data-carousel-style="lift"]{scroll-snap-type:x mandatory;scroll-behavior:smooth}
-.imageFrame[data-carousel-style="flow"]{scroll-snap-type:none;scroll-behavior:auto}
+.imageFrame[data-carousel-style="lift"] .imageTrack{scroll-snap-type:x mandatory;scroll-behavior:smooth}
+.imageFrame[data-carousel-style="flow"] .imageTrack{scroll-snap-type:none;scroll-behavior:auto}
 .imageFrame[data-carousel-style="lift"][data-in-view="true"] .imageSlide img{animation:spotlight-soft-lift 6.8s cubic-bezier(.22,.72,.25,1) infinite alternate}
 .imageFrame[data-carousel-style="lift"][data-in-view="true"] .imageSlide:nth-child(even) img{animation-delay:1.1s}
 @keyframes spotlight-soft-lift{0%{transform:scale(1)}58%{transform:scale(1.026) translateY(-1px)}78%{transform:scale(1.018) translateY(0)}100%{transform:scale(1.012)}}
 @media(prefers-reduced-motion:reduce){
-  .imageFrame[data-carousel-style]{scroll-behavior:auto;scroll-snap-type:x mandatory}
+  .imageTrack{scroll-behavior:auto;scroll-snap-type:x mandatory}
   .imageFrame[data-carousel-style="lift"] .imageSlide img{animation:none!important;transform:none!important}
 }
