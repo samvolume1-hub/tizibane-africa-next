@@ -74,7 +74,6 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
       });
     };
     applyMotionPreference();
-    motionPreference.addEventListener("change", applyMotionPreference);
 
     frames.forEach((frame) => {
       frame.addEventListener("pointerdown", pauseForInteraction, { passive: true });
@@ -120,7 +119,6 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
         animationFrame = window.requestAnimationFrame(animate);
       }
     };
-    motionPreference.removeEventListener("change", applyMotionPreference);
     motionPreference.addEventListener("change", handleMotionChange);
     if (!motionPreference.matches) animationFrame = window.requestAnimationFrame(animate);
 
