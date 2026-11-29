@@ -1,0 +1,70 @@
+export const INTEREST_KEYWORDS: Record<string, string[]> = {
+  "Music": ["music","song","songs","artist","album","concert","musician","singing","singer"],
+  "Sports": ["sport","sports","football","soccer","basketball","athletics","match","team","player","cricket","tennis"],
+  "Business & Entrepreneurship": ["business","entrepreneur","startup","company","market","trade","trading","investment","investing","sales","finance"],
+  "Politics & Current Affairs": ["politics","political","government","election","president","policy","parliament","minister","governance"],
+  "Technology": ["technology","tech","software","coding","programming","computer","developer","app","digital"],
+  "Education & Learning": ["education","learning","school","university","course","study","student","teaching","training"],
+  "Arts & Culture": ["art","culture","dance","film","movie","theatre","fashion","design","heritage"],
+  "Community & Local Events": ["community","event","festival","volunteer","charity","local","gathering"],
+  "Health & Wellness": ["health","wellness","fitness","nutrition","mental","exercise","medical"],
+  "Travel & Tourism": ["travel","tourism","tourist","hotel","destination","trip","tour"],
+  "Agriculture": ["agriculture","farming","farmer","crops","livestock","agro","harvest"],
+  "Gaming": ["gaming","game","games","esports","console","gamer"],
+  "Food & Cooking": ["food","cooking","recipe","restaurant","cuisine","chef"],
+  "Fashion & Beauty": ["fashion","beauty","clothing","style","makeup"],
+  "Relationships & Family": ["family","parenting","relationship","marriage","children"],
+};
+
+const IGNORED_WORDS = new Set(["about","after","again","also","and","are","because","been","being","but","can","could","did","does","for","from","have","here","how","into","its","just","like","more","most","not","our","out","over","same","some","than","that","the","their","them","then","there","these","they","this","those","through","too","very","was","were","what","when","where","which","who","will","with","would","you","your"]);
+export const wordsIn = (value: string) => (value.toLowerCase().match(/[a-z0-9]{3,}/g) ?? []).filter((word) => !IGNORED_WORDS.has(word));
+
+export type DiscoveryPost = { id: string; body: string; created_at: string };
+export type DiscoveryReaction = { post_id: string; user_id: string };
+export type DiscoveryComment = { post_id: string; author_id: string };
+
+export type DiscoveryContext = {
+  interests?: string[] | null;
+  country?: string | null;
+  location?: string | null;
+  reactions?: DiscoveryReaction[];
+  comments?: DiscoveryComment[];
+  memberId?: string;
+  now?: number;
+};
+
+export function scoreDiscoveryPost(post: DiscoveryPost, context: DiscoveryContext = {}): number {
+  const reactions = context.reactions ?? [];
+  const comments = context.comments ?? [];
+  const memberId = context.memberId ?? "";
+  const engagedPostIds = new Set([
+    ...reactions.filter((reaction) => reaction.user_id === memberId).map((reaction) => reaction.post_id),
+    ...comments.filter((comment) => comment.author_id === memberId).map((comment) => comment.post_id),
+  ]);
+  const interestWords = new Set(
+    [...engagedPostIds].flatMap((postId) => {
+      const engaged = context.posts?.find((candidate) => candidate.id === postId);
+      return engaged ? wordsIn(engaged.body) : [];
+    }),
+  );
+  const selectedInterests = (context.interests ?? []).filter((interest) => interest in INTEREST_KEYWORDS);
+  const countryNeedle = String(context.country ?? "").trim().toLocaleLowerCase();
+  const locationNeedles = String(context.location ?? "").split(/[,;]/).map((part) => part.trim().toLocaleLowerCase()).filter((part) => part.length >= 3);
+  const body = post.body.toLocaleLowerCase();
+  const postWords = new Set(wordsIn(post.body));
+  const learnedWordMatches = new Set([...postWords].filter((word) => interestWords.has(word))).size;
+  const profileInterestMatches = selectedInterests.filter((interest) => INTEREST_KEYWORDS[interest].some((keyword) => postWords.has(keyword))).length;
+  const countryMatch = countryNeedle.length >= 3 && body.includes(countryNeedle) ? 1 : 0;
+  const locationMatch = locationNeedles.some((location) => body.includes(location)) ? 1 : 0;
+  const engagement = reactions.filter((reaction) => reaction.post_id === post.id).length
+    + comments.filter((comment) => comment.post_id === post.id).length * 1.5;
+  const ageDays = Math.max(0, ((context.now ?? Date.now()) - new Date(post.created_at).getTime()) / 86400000);
+  const freshness = Math.max(0, 2 - ageDays * 0.2);
+  return learnedWordMatches * 3 + profileInterestMatches * 4 + countryMatch * 2.5 + locationMatch * 3 + engagement * 0.35 + freshness;
+}
+
+export function rankDiscoveryPosts<T extends DiscoveryPost>(posts: T[], context: DiscoveryContext = {}): T[] {
+  const completeContext = { ...context, posts };
+  return [...posts].sort((a, b) => scoreDiscoveryPost(b, completeContext) - scoreDiscoveryPost(a, completeContext)
+    || new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
+}
