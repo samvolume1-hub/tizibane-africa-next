@@ -6,15 +6,15 @@ import styles from "./spotlight-vertical-feed.module.css";
 
 type FeedItem = { title: string; source: string; publishedAt: string; summary: string; extendedSummary?: string; articleUrl?: string };
 type Feed = { id: string; label: string; items: FeedItem[] };
-type Topic = { id: string; label: string; image: string; fallbackHeadline: string; fallbackPassage: string };
+type Topic = { id: string; label: string; images: string[]; fallbackHeadline: string; fallbackPassage: string };
 
 const topics: Topic[] = [
-  { id: "music-reviews", label: "Music Reviews", image: "/images/1.%20Music%20Reviews.jpg", fallbackHeadline: "Discover the latest music, artists and releases.", fallbackPassage: "Explore new Zambian releases, emerging artists, music videos and the creative work shaping the local sound. When a current publisher story is available, open it here to read the full report." },
-  { id: "sports-feed", label: "Sports Feed", image: "/images/2.%20Sports%20Feed.jpg", fallbackHeadline: "The sporting stories and moments everyone is talking about.", fallbackPassage: "Follow Zambian and international sport, including football, athletics and other major competitions. A current publisher report will appear here when available." },
-  { id: "chipata-activities", label: "Chipata Activities", image: "/images/3.%20Chipata%20Activities.jpg", fallbackHeadline: "What's happening in Chipata and across Eastern Province.", fallbackPassage: "Discover community developments, local events, people and opportunities around Chipata and Eastern Province. A current local report will appear here when available." },
-  { id: "zambian-politics", label: "Zambian Politics", image: "/images/4.%20Zambian%20Politics.jpg", fallbackHeadline: "The latest developments shaping Zambia.", fallbackPassage: "Read about public policy, parliament, government decisions and civic affairs affecting Zambia. A current publisher report will appear here when available." },
-  { id: "learn-trading", label: "Learn Online Trading", image: "/images/5.%20Learn%20Online%20Trading.jpg", fallbackHeadline: "Build your understanding of markets and responsible trading.", fallbackPassage: "Learn the basics of markets, trading terminology, risk and responsible decision-making. Educational content is not financial advice, and trading can result in losses. A relevant learning article will appear here when available." },
-  { id: "business-hub", label: "Business Hub", image: "/images/5.%20Business.jpg", fallbackHeadline: "Zambian enterprise, local businesses and new opportunities.", fallbackPassage: "Explore Zambian entrepreneurs, small businesses, markets, services and practical opportunities. A current business report will appear here when available." },
+  { id: "music-reviews", label: "Music Reviews", images: ["/images/1.%20Music%20Reviews.jpg", "/images/1.%20Music%20Reviews2.jpg"], fallbackHeadline: "Discover the latest music, artists and releases.", fallbackPassage: "Explore new Zambian releases, emerging artists, music videos and the creative work shaping the local sound. When a current publisher story is available, open it here to read the full report." },
+  { id: "sports-feed", label: "Sports Feed", images: ["/images/2.%20Sports%20Feed.jpg", "/images/Spots.jpg", "/images/Spots2.jpg", "/images/Spots3.jpg"], fallbackHeadline: "The sporting stories and moments everyone is talking about.", fallbackPassage: "Follow Zambian and international sport, including football, athletics and other major competitions. A current publisher report will appear here when available." },
+  { id: "chipata-activities", label: "Chipata Activities", images: ["/images/3.%20Chipata%20Activities.jpg", "/images/chipata%20activities.jpg", "/images/chipata%20activities%202.jpg", "/images/chipata%20activities3.jpg", "/images/CHIPATA%20ACTIVITY.jpg"], fallbackHeadline: "What's happening in Chipata and across Eastern Province.", fallbackPassage: "Discover community developments, local events, people and opportunities around Chipata and Eastern Province. A current local report will appear here when available." },
+  { id: "zambian-politics", label: "Zambian Politics", images: ["/images/4.%20Zambian%20Politics.jpg", "/images/ZAMBIAN%20POLITICS.jpg", "/images/ZAMBIAN%20POLITICS2.jpg"], fallbackHeadline: "The latest developments shaping Zambia.", fallbackPassage: "Read about public policy, parliament, government decisions and civic affairs affecting Zambia. A current publisher report will appear here when available." },
+  { id: "learn-trading", label: "Learn Online Trading", images: ["/images/5.%20Learn%20Online%20Trading.jpg", "/images/ONLINE%20TRADING.jpg", "/images/ONLINE%20TRADING2.jpg", "/images/trade.jpg"], fallbackHeadline: "Build your understanding of markets and responsible trading.", fallbackPassage: "Learn the basics of markets, trading terminology, risk and responsible decision-making. Educational content is not financial advice, and trading can result in losses. A relevant learning article will appear here when available." },
+  { id: "business-hub", label: "Business Hub", images: ["/images/5.%20Business.jpg", "/images/Business.jpg", "/images/Business2.jpg", "/images/Business3.jpg"], fallbackHeadline: "Zambian enterprise, local businesses and new opportunities.", fallbackPassage: "Explore Zambian entrepreneurs, small businesses, markets, services and practical opportunities. A current business report will appear here when available." },
 ];
 
 function storyParagraphs(value: string) {
@@ -132,9 +132,16 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
                 aria-controls={"spotlight-expanded-" + topic.id}
                 onClick={() => openTopic(topic.id)}
               >
-                <span className={styles.imageFrame}>
-                  <img src={topic.image} alt={topic.label} loading={index === 0 ? "eager" : "lazy"} decoding="async" />
-                  <span className={styles.imageCount}>{String(index + 1).padStart(2, "0")} / 06</span>
+                <span className={styles.imageFrame} aria-label={topic.label + " image carousel"}>
+                  <span className={styles.imageTrack}>
+                    {topic.images.map((image, imageIndex) => (
+                      <span className={styles.imageSlide} key={image}>
+                        <img src={image} alt={topic.label + " " + (imageIndex + 1)} loading={index === 0 && imageIndex === 0 ? "eager" : "lazy"} decoding="async" />
+                        <span className={styles.imageCount}>{String(imageIndex + 1).padStart(2, "0")} / {String(topic.images.length).padStart(2, "0")}</span>
+                      </span>
+                    ))}
+                  </span>
+                  {topic.images.length > 1 && <span className={styles.carouselHint}>Swipe to see more photos →</span>}
                 </span>
                 <span className={styles.cardCopy}>
                   <span className={styles.topicLabel}>{topic.label}</span>
@@ -194,7 +201,7 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
               <span className={styles.readerEyebrow}>TIZIBANE SPOTLIGHT · IN-APP READING</span>
               <button type="button" className={styles.readerClose} onClick={closeReader}>← Back to Spotlight</button>
             </div>
-            {topic && <img className={styles.readerImage} src={topic.image} alt={topic.label} loading="lazy" />}
+            {topic && <img className={styles.readerImage} src={topic.images[0]} alt={topic.label} loading="lazy" />}
             <div className={styles.readerBody}>
               <span className={styles.readerTopic}>{topic?.label || "Spotlight"}</span>
               <h2 id="spotlight-reader-title">{reader.item.title}</h2>
