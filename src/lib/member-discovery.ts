@@ -30,6 +30,7 @@ export type DiscoveryContext = {
   reactions?: DiscoveryReaction[];
   comments?: DiscoveryComment[];
   memberId?: string;
+  posts?: DiscoveryPost[];
   now?: number;
 };
 
