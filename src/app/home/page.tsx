@@ -84,7 +84,7 @@ export default async function Home({
   const upcomingEvents = (eventPreviewResult.data ?? []) as HomeEvent[];
   const recentActivity = ((activityPreviewResult.data ?? []) as HomeActivity[]).filter((item) => !item.actor_id || !mutedMemberIds.has(item.actor_id));
   const announcementPreviews = (announcementPreviewResult.data ?? []) as HomeAnnouncement[];
-  const posts = ((postResult.data ?? []) as Post[]).filter((post) => !mutedMemberIds.has(post.author_id));
+  let posts = ((postResult.data ?? []) as Post[]).filter((post) => !mutedMemberIds.has(post.author_id));
   const postIds = posts.map((post) => post.id);
 
   let reactions: Reaction[] = [];
@@ -129,6 +129,26 @@ export default async function Home({
   for (const comment of comments) {
     (commentsByPost[comment.post_id] ??= []).push(comment);
   }
+
+  // Learn from posts the member has reacted to or commented on. When there is
+  // not enough personal activity yet, recent community engagement is the fallback.
+  const engagedPostIds = new Set([
+    ...reactions.filter((reaction) => reaction.user_id === user.id).map((reaction) => reaction.post_id),
+    ...comments.filter((comment) => comment.author_id === user.id).map((comment) => comment.post_id),
+  ]);
+  const ignoredWords = new Set(["about","after","again","also","and","are","because","been","being","but","can","could","did","does","for","from","have","here","how","into","its","just","like","more","most","not","our","out","over","same","some","than","that","the","their","them","then","there","these","they","this","those","through","too","very","was","were","what","when","where","which","who","will","with","would","you","your"]);
+  const wordsIn = (value: string) => (value.toLowerCase().match(/[a-z0-9]{3,}/g) ?? []).filter((word) => !ignoredWords.has(word));
+  const interestWords = new Set(posts.filter((post) => engagedPostIds.has(post.id)).flatMap((post) => wordsIn(post.body)));
+  const recommendationScore = (post: Post) => {
+    const matches = new Set(wordsIn(post.body).filter((word) => interestWords.has(word))).size;
+    const engagement = reactions.filter((reaction) => reaction.post_id === post.id).length
+      + (commentsByPost[post.id]?.length ?? 0) * 1.5;
+    const ageDays = Math.max(0, (Date.now() - new Date(post.created_at).getTime()) / 86400000);
+    const freshness = Math.max(0, 2 - ageDays * 0.2);
+    return matches * 3 + engagement * 0.35 + freshness;
+  };
+  posts = [...posts].sort((a, b) => recommendationScore(b) - recommendationScore(a)
+    || new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
 
   const photoUrls: Record<string, string> = {};
   const avatarUrls: Record<string, string> = {};
@@ -255,8 +275,8 @@ export default async function Home({
           {params.error && <div className="notice" role="alert">{params.error}</div>}
 
           <div className="feed-heading home-feed-heading">
-            <div><span className="eyebrow">THE COMMUNITY</span><h2>What's happening</h2></div>
-            <span className="muted">Latest posts</span>
+            <div><span className="eyebrow">CONTENT YOU MIGHT BE INTERESTED IN</span><h2>What's happening</h2></div>
+            <span className="muted">Suggested from your activity and community engagement</span>
           </div>
 
           {postResult.error ? (
