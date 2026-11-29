@@ -52,18 +52,29 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
   const [storiesRead, setStoriesRead] = useState(0);
   const [unavailableStory, setUnavailableStory] = useState<{ title: string; url: string } | null>(null);
   const deepLinkHandled = useRef(false);
+  const feedRoot = useRef<HTMLElement | null>(null);
   const feedById = useMemo(() => new Map(feeds.map((feed) => [feed.id, feed])), [feeds]);
 
   useEffect(() => {
-    const frames = Array.from(document.querySelectorAll<HTMLElement>("[data-carousel-style]"));
+    const root = feedRoot.current;
+    if (!root) return;
+    const frames = Array.from(root.querySelectorAll<HTMLElement>("[data-carousel-style]"));
     if (!frames.length) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const visibleFrames = new Set<HTMLElement>();
     const pauseForInteraction = (event: Event) => {
       const frame = event.currentTarget as HTMLElement;
       frame.dataset.userPausedUntil = String(performance.now() + 7000);
     };
+
+    const applyMotionPreference = () => {
+      frames.forEach((frame) => {
+        frame.dataset.reducedMotion = motionPreference.matches ? "true" : "false";
+      });
+    };
+    applyMotionPreference();
+    motionPreference.addEventListener("change", applyMotionPreference);
 
     frames.forEach((frame) => {
       frame.addEventListener("pointerdown", pauseForInteraction, { passive: true });
@@ -84,11 +95,13 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
     let animationFrame = 0;
     let previousTime = 0;
     const animate = (time: number) => {
-      if (previousTime && !document.hidden && !reducedMotion) {
+      if (previousTime && !document.hidden && !motionPreference.matches) {
         const elapsed = Math.min(time - previousTime, 48);
         visibleFrames.forEach((frame) => {
           if (frame.dataset.carouselStyle !== "flow" || Number(frame.dataset.userPausedUntil || 0) > time) return;
-          const loopWidth = frame.scrollWidth / 2;
+          const track = frame.querySelector<HTMLElement>("[data-carousel-track]");
+          if (!track) return;
+          const loopWidth = track.scrollWidth / 2;
           if (loopWidth <= frame.clientWidth) return;
           frame.scrollLeft += elapsed * 0.012;
           if (frame.scrollLeft >= loopWidth) frame.scrollLeft -= loopWidth;
@@ -97,11 +110,12 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
       previousTime = time;
       animationFrame = window.requestAnimationFrame(animate);
     };
-    if (!reducedMotion) animationFrame = window.requestAnimationFrame(animate);
+    animationFrame = window.requestAnimationFrame(animate);
 
     return () => {
       window.cancelAnimationFrame(animationFrame);
       observer.disconnect();
+      motionPreference.removeEventListener("change", applyMotionPreference);
       frames.forEach((frame) => {
         frame.removeEventListener("pointerdown", pauseForInteraction);
         frame.removeEventListener("wheel", pauseForInteraction);
@@ -163,7 +177,7 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
   }, [feeds, feedById]);
 
   return (
-    <section className={styles.feed} id="spotlight-vertical-feed" aria-label="Six Spotlight topics">
+    <section ref={feedRoot} className={styles.feed} id="spotlight-vertical-feed" aria-label="Six Spotlight topics">
       <header className={styles.feedIntro}>
         <div>
           <span className={styles.eyebrow}>SIX TOPICS · ONE PLACE TO DISCOVER</span>
@@ -182,7 +196,7 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
             <Fragment key={topic.id}>
             <article className={styles.card} id={"spotlight-card-" + topic.id} key={topic.id}>
               <div className={styles.imageFrame} data-carousel-style={index % 2 === 0 ? "flow" : "lift"} role="group" aria-label={topic.label + " photo carousel"} tabIndex={0}>
-                <div className={styles.imageTrack}>
+                <div className={styles.imageTrack} data-carousel-track>
                   {[...topic.images, ...(index % 2 === 0 ? topic.images : [])].map((image, imageIndex) => {
                     const duplicate = imageIndex >= topic.images.length;
                     const originalIndex = imageIndex % topic.images.length;
