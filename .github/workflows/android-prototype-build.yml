@@ -4,9 +4,6 @@ on:
   push:
     branches:
       - build/three-platform-installation
-  pull_request:
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
