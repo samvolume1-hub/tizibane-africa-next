@@ -1,0 +1,122 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { rankDiscoveryPosts, scoreDiscoveryPost } from "../src/lib/member-discovery.ts";
+import { ALLOWED_INTERESTS, saveDiscoveryPreferences, saveProfileAndPreferences, validateProfileDiscoveryInput } from "../src/lib/profile-discovery.ts";
+
+const NOW = Date.parse("2026-11-29T12:00:00.000Z");
+const post = (id, body, daysAgo = 1) => ({ id, body, created_at: new Date(NOW - daysAgo * 86400000).toISOString() });
+
+test("interest keywords match complete words, not accidental substrings", () => {
+  const music = post("music", "A new Zambian music album and singer announced");
+  const unrelated = post("other", "The sportsmanship of the community is admirable");
+  assert.ok(scoreDiscoveryPost(music, { interests: ["Music"], now: NOW }) > scoreDiscoveryPost(unrelated, { interests: ["Music"], now: NOW }));
+});
+
+test("different member interest combinations produce different recommendation order", () => {
+  const posts = [
+    post("music", "Music artist releases a new album"),
+    post("sports", "Football team wins the match"),
+    post("tech", "Technology developer launches a new app"),
+  ];
+  const musicOrder = rankDiscoveryPosts(posts, { interests: ["Music"], now: NOW }).map((item) => item.id);
+  const sportsOrder = rankDiscoveryPosts(posts, { interests: ["Sports"], now: NOW }).map((item) => item.id);
+  const techOrder = rankDiscoveryPosts(posts, { interests: ["Technology"], now: NOW }).map((item) => item.id);
+  assert.equal(musicOrder[0], "music");
+  assert.equal(sportsOrder[0], "sports");
+  assert.equal(techOrder[0], "tech");
+  assert.notDeepEqual(musicOrder, sportsOrder);
+});
+
+test("country and each location segment add their documented score", () => {
+  const baseline = post("base", "A community gathering is happening today");
+  const country = post("country", "A community gathering is happening in Zambia today");
+  const location = post("location", "A community gathering is happening in Chipata today");
+  const context = { now: NOW };
+  assert.equal(scoreDiscoveryPost(country, { ...context, country: "Zambia" }) - scoreDiscoveryPost(baseline, { ...context, country: "Zambia" }), 2.5);
+  assert.equal(scoreDiscoveryPost(location, { ...context, location: "Chipata, Eastern Province" }) - scoreDiscoveryPost(baseline, { ...context, location: "Chipata, Eastern Province" }), 3);
+});
+
+test("missing or empty preferences are safe and retain freshness ordering", () => {
+  const older = post("older", "A general community post", 8);
+  const newer = post("newer", "Another general community post", 1);
+  assert.doesNotThrow(() => rankDiscoveryPosts([older, newer], undefined));
+  assert.equal(rankDiscoveryPosts([older, newer], { interests: [], country: "", location: "", now: NOW })[0].id, "newer");
+});
+
+test("reactions and comments teach lightweight content-word overlap", () => {
+  const liked = post("liked", "Zambian football community tournament");
+  const similar = post("similar", "Football tournament updates for Chipata");
+  const different = post("different", "Music album review and singer interview");
+  const context = { interests: [], reactions: [{ post_id: "liked", user_id: "member-1" }], comments: [], memberId: "member-1", now: NOW };
+  assert.ok(scoreDiscoveryPost(similar, { ...context, posts: [liked, similar, different] }) > scoreDiscoveryPost(different, { ...context, posts: [liked, similar, different] }));
+});
+
+test("profile validation accepts optional fields and rejects invalid selections", () => {
+  const valid = { displayName: "Sam", bio: "", location: "", country: "", interests: [], visibility: "public" };
+  assert.equal(validateProfileDiscoveryInput(valid), null);
+  assert.equal(validateProfileDiscoveryInput({ ...valid, interests: ALLOWED_INTERESTS.slice(0, 13) }), "Choose up to 12 valid interests.");
+  assert.equal(validateProfileDiscoveryInput({ ...valid, interests: ["Not a real interest"] }), "Choose up to 12 valid interests.");
+  assert.equal(validateProfileDiscoveryInput({ ...valid, country: "x".repeat(81 }), "Your country must be 80 characters or fewer.");
+});
+
+test("profile save orchestration stops after a failed profile write", async () => {
+  let preferencesCalled = false;
+  const result = await saveProfileAndPreferences(async () => ({ ok: false, code: "42501" }), async () => {
+    preferencesCalled = true;
+    return { ok: true };
+  });
+  assert.equal(result.status, "profile_failed");
+  assert.equal(preferencesCalled, false);
+});
+
+test("profile save orchestration reports preference failure without claiming full success", async () => {
+  const result = await saveProfileAndPreferences(async () => ({ ok: true }), async () => ({ ok: false }));
+  assert.equal(result.status, "preferences_failed");
+});
+
+test("profile save orchestration confirms success only after both writes", async () => {
+  const order = [];
+  const result = await saveProfileAndPreferences(async () => { order.push("profile"); return { ok: true }; }, async () => {
+    order.push("preferences");
+    return { ok: true };
+  });
+  assert.equal(result.status, "saved");
+  assert.deepEqual(order, ["profile", "preferences"]);
+});
+
+test("discovery preferences upsert uses the authenticated member id and confirms a returned row", async () => {
+  let captured;
+  const supabase = { from(table) {
+    assert.equal(table, "member_discovery_preferences");
+    return { upsert(values, options) {
+      captured = { values, options };
+      return { select() { return { async maybeSingle() { return { data: { user_id: values.user_id }, error: null }; } }; } };
+    } };
+  } };
+  const result = await saveDiscoveryPreferences(supabase, "member-1", ["Music", "Sports"], "Zambia");
+  assert.equal(result.ok, true);
+  assert.equal(captured.values.user_id, "member-1");
+  assert.deepEqual(captured.values.interests, ["Music", "Sports"]);
+  assert.equal(captured.values.country, "Zambia");
+  assert.deepEqual(captured.options, { onConflict: "user_id" });
+});
+
+test("Spotlight retains six touch-scroll carousels and all referenced image files", async () => {
+  const source = await readFile(resolve("src/components/spotlight-vertical-feed.tsx"), "utf8");
+  const css = await readFile(resolve("src/components/spotlight-vertical-feed.module.css"), "utf8");
+  const topicBlock = source.match(/const topics: Topic\[\] = \[(.*?)\n\];/s)?.[1] ?? "";
+  const topicIds = [...topicBlock.matchAll(/id: "([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(topicIds, ["music-reviews", "sports-feed", "chipata-activities", "zambian-politics", "learn-trading", "business-hub"]);
+  const imagePaths = [...topicBlock.matchAll(/"\/images\/([^"]+)"/g)].map((match) => decodeURIComponent(match[1]));
+  assert.ok(imagePaths.length >= 20, "expected all supplied carousel images");
+  for (const imagePath of imagePaths) assert.ok(existsSync(resolve("public/images", imagePath)), "missing Spotlight image: " + imagePath);
+  assert.match(source, /role="group" aria-label=\{topic\.label \+ " photo carousel"\} tabIndex=\{0\}/);
+  assert.match(source, /loading=\{index === 0 && imageIndex === 0 \? "eager" : "lazy"\}/);
+  assert.match(css, /overflow-x:auto/);
+  assert.match(css, /scroll-snap-type:x mandatory/);
+  assert.match(css, /-webkit-overflow-scrolling:touch/);
+  assert.match(css, /\.imageTrack:focus-visible/);
+});
