@@ -110,12 +110,24 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
       previousTime = time;
       animationFrame = window.requestAnimationFrame(animate);
     };
-    animationFrame = window.requestAnimationFrame(animate);
+    const handleMotionChange = () => {
+      applyMotionPreference();
+      previousTime = 0;
+      if (motionPreference.matches) {
+        window.cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+      } else if (!animationFrame) {
+        animationFrame = window.requestAnimationFrame(animate);
+      }
+    };
+    motionPreference.removeEventListener("change", applyMotionPreference);
+    motionPreference.addEventListener("change", handleMotionChange);
+    if (!motionPreference.matches) animationFrame = window.requestAnimationFrame(animate);
 
     return () => {
       window.cancelAnimationFrame(animationFrame);
       observer.disconnect();
-      motionPreference.removeEventListener("change", applyMotionPreference);
+      motionPreference.removeEventListener("change", handleMotionChange);
       frames.forEach((frame) => {
         frame.removeEventListener("pointerdown", pauseForInteraction);
         frame.removeEventListener("wheel", pauseForInteraction);
