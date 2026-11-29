@@ -34,8 +34,8 @@ export default async function PeoplePage({searchParams}:{searchParams:Promise<{q
  const ownLocation=String(ownProfileResult.data?.location??"").trim().toLocaleLowerCase();
  const ownBioWords=new Set((String(ownProfileResult.data?.bio??"").toLocaleLowerCase().match(/[a-z0-9]{4,}/g)??[]));
  const recommendationScore=(profile:Profile)=>{
-  let score=ownLocation&&profile.location.trim().toLocaleLowerCase()===ownLocation?5:0;
-  const candidateWords=new Set((profile.bio.toLocaleLowerCase().match(/[a-z0-9]{4,}/g)??[]));
+  let score=ownLocation&&String(profile.location??"").trim().toLocaleLowerCase()===ownLocation?5:0;
+  const candidateWords=new Set((String(profile.bio??"").toLocaleLowerCase().match(/[a-z0-9]{4,}/g)??[]));
   for(const word of candidateWords)if(ownBioWords.has(word))score+=1;
   return score;
  };
