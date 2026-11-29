@@ -5,6 +5,12 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
+const ALLOWED_INTERESTS = new Set([
+  "Music", "Sports", "Business & Entrepreneurship", "Politics & Current Affairs",
+  "Technology", "Education & Learning", "Arts & Culture", "Community & Local Events",
+  "Health & Wellness", "Travel & Tourism", "Agriculture", "Gaming", "Food & Cooking",
+  "Fashion & Beauty", "Relationships & Family",
+]);
 const MIME_TO_EXTENSION: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
@@ -19,11 +25,16 @@ export async function updateProfile(formData: FormData) {
   const displayName = String(formData.get("display_name") ?? "").trim();
   const bio = String(formData.get("bio") ?? "").trim();
   const location = String(formData.get("location") ?? "").trim();
+  const country = String(formData.get("country") ?? "").trim();
+  const submittedInterests = formData.getAll("interests").map((value) => String(value));
+  const interests = [...new Set(submittedInterests)];
   const visibility = String(formData.get("visibility") ?? "public");
 
   if (!displayName || displayName.length > 80) fail("Your display name must be between 1 and 80 characters.");
   if (bio.length > 240) fail("Your bio must be 240 characters or fewer.");
   if (location.length > 120) fail("Your location must be 120 characters or fewer.");
+  if (country.length > 80) fail("Your country must be 80 characters or fewer.");
+  if (interests.length > 12 || interests.some((interest) => !ALLOWED_INTERESTS.has(interest))) fail("Choose up to 12 valid interests.");
   if (!["public", "members", "friends", "private"].includes(visibility)) fail("Choose a valid profile visibility setting.");
 
   const supabase = await createClient();
@@ -86,6 +97,15 @@ export async function updateProfile(formData: FormData) {
   }
 
 
+
+  const { data: savedPreferences, error: preferencesError } = await supabase
+    .from("member_discovery_preferences")
+    .upsert({ user_id: user.id, interests, country, updated_at: new Date().toISOString() }, { onConflict: "user_id" })
+    .select("user_id")
+    .maybeSingle();
+  if (preferencesError || !savedPreferences) {
+    fail("Your main profile was saved, but your interests and country were not confirmed. Please save again.");
+  }
 
   revalidatePath("/home");
   revalidatePath("/home/profile");
