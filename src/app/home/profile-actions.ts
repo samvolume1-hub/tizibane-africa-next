@@ -3,14 +3,9 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { ALLOWED_INTERESTS, saveDiscoveryPreferences, saveProfileAndPreferences, validateProfileDiscoveryInput } from "@/lib/profile-discovery";
 
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
-const ALLOWED_INTERESTS = new Set([
-  "Music", "Sports", "Business & Entrepreneurship", "Politics & Current Affairs",
-  "Technology", "Education & Learning", "Arts & Culture", "Community & Local Events",
-  "Health & Wellness", "Travel & Tourism", "Agriculture", "Gaming", "Food & Cooking",
-  "Fashion & Beauty", "Relationships & Family",
-]);
 const MIME_TO_EXTENSION: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
@@ -30,12 +25,8 @@ export async function updateProfile(formData: FormData) {
   const interests = [...new Set(submittedInterests)];
   const visibility = String(formData.get("visibility") ?? "public");
 
-  if (!displayName || displayName.length > 80) fail("Your display name must be between 1 and 80 characters.");
-  if (bio.length > 240) fail("Your bio must be 240 characters or fewer.");
-  if (location.length > 120) fail("Your location must be 120 characters or fewer.");
-  if (country.length > 80) fail("Your country must be 80 characters or fewer.");
-  if (interests.length > 12 || interests.some((interest) => !ALLOWED_INTERESTS.has(interest))) fail("Choose up to 12 valid interests.");
-  if (!["public", "members", "friends", "private"].includes(visibility)) fail("Choose a valid profile visibility setting.");
+  const validationError = validateProfileDiscoveryInput({ displayName, bio, location, country, interests, visibility });
+  if (validationError) fail(validationError);
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -60,50 +51,40 @@ export async function updateProfile(formData: FormData) {
     initials: displayName.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase().slice(0, 3) || "TZ",
   };
 
-  let savedProfileId: string | null = null;
-  let saveError: { code?: string; message?: string } | null = null;
+  const saveResult = await saveProfileAndPreferences(
+    async () => {
+      if (previousProfile?.id) {
+        const { data: saved, error } = await supabase
+          .from("profiles")
+          .update(update)
+          .eq("id", user.id)
+          .select("id")
+          .maybeSingle();
+        return { ok: Boolean(saved?.id) && !error, code: error?.code };
+      }
+      const { data: saved, error } = await supabase
+        .from("profiles")
+        .insert({ id: user.id, ...update })
+        .select("id")
+        .maybeSingle();
+      return { ok: Boolean(saved?.id) && !error, code: error?.code };
+    },
+    async () => {
+      const result = await saveDiscoveryPreferences(supabase, user.id, interests, country);
+      return { ok: result.ok };
+    },
+  );
 
-  if (previousProfile?.id) {
-    const { data: saved, error } = await supabase
-      .from("profiles")
-      .update(update)
-      .eq("id", user.id)
-      .select("id")
-      .maybeSingle();
-    savedProfileId = saved?.id ?? null;
-    saveError = error;
-  } else {
-    const { data: saved, error } = await supabase
-      .from("profiles")
-      .insert({ id: user.id, ...update })
-      .select("id")
-      .maybeSingle();
-    savedProfileId = saved?.id ?? null;
-    saveError = error;
-  }
-
-  // Supabase can return no error when row-level security filters an UPDATE.
-  // Verify that a row was actually returned before telling the member it saved.
-  if (saveError || !savedProfileId) {
-
-
-    if (saveError?.code === "23505") {
+  if (saveResult.status === "profile_failed") {
+    if (saveResult.profile.code === "23505") {
       fail("A profile value conflicts with an existing record. Please check your details and try again.");
     }
-    if (saveError?.code === "42501") {
+    if (saveResult.profile.code === "42501") {
       fail("Your profile could not be saved because the database denied the change. Please contact support.");
     }
     fail("Your profile was not confirmed as saved. Please refresh and try again; your existing details have been kept.");
   }
-
-
-
-  const { data: savedPreferences, error: preferencesError } = await supabase
-    .from("member_discovery_preferences")
-    .upsert({ user_id: user.id, interests, country, updated_at: new Date().toISOString() }, { onConflict: "user_id" })
-    .select("user_id")
-    .maybeSingle();
-  if (preferencesError || !savedPreferences) {
+  if (saveResult.status === "preferences_failed") {
     fail("Your main profile was saved, but your interests and country were not confirmed. Please save again.");
   }
 
