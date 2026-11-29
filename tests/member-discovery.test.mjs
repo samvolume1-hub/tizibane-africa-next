@@ -104,9 +104,17 @@ test("discovery preferences upsert uses the authenticated member id and confirms
   assert.deepEqual(captured.options, { onConflict: "user_id" });
 });
 
+test("preference save is not reported as successful when Supabase returns no row or an error", async () => {
+  const noRow = { from: () => ({ upsert: () => ({ select: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) }) }) };
+  const failed = { from: () => ({ upsert: () => ({ select: () => ({ maybeSingle: async () => ({ data: null, error: { message: "denied" } }) }) }) }) };
+  assert.equal((await saveDiscoveryPreferences(noRow, "member-1", [], "")).ok, false);
+  assert.equal((await saveDiscoveryPreferences(failed, "member-1", [], "")).ok, false);
+});
+
 test("Spotlight retains six touch-scroll carousels and all referenced image files", async () => {
   const source = await readFile(resolve("src/components/spotlight-vertical-feed.tsx"), "utf8");
   const css = await readFile(resolve("src/components/spotlight-vertical-feed.module.css"), "utf8");
+  const profileCss = await readFile(resolve("src/app/home/profile/profile-discovery.module.css"), "utf8");
   const topicBlock = source.match(/const topics: Topic\[\] = \[(.*?)\n\];/s)?.[1] ?? "";
   const topicIds = [...topicBlock.matchAll(/id: "([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(topicIds, ["music-reviews", "sports-feed", "chipata-activities", "zambian-politics", "learn-trading", "business-hub"]);
