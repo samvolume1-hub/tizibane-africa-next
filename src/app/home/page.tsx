@@ -165,8 +165,9 @@ export default async function Home({
   const recommendationScore = (post: Post) => {
     const body = post.body.toLocaleLowerCase();
     const matches = new Set(wordsIn(post.body).filter((word) => interestWords.has(word))).size;
-    const profileInterestMatches = selectedInterests.filter((interest) => interestKeywords[interest].some((keyword) => body.includes(keyword))).length;
-    const countryMatch = countryNeedle && body.includes(countryNeedle) ? 1 : 0;
+    const postWords = new Set(wordsIn(post.body));
+    const profileInterestMatches = selectedInterests.filter((interest) => interestKeywords[interest].some((keyword) => postWords.has(keyword))).length;
+    const countryMatch = countryNeedle.length >= 3 && body.includes(countryNeedle) ? 1 : 0;
     const locationMatch = locationNeedles.some((location) => body.includes(location)) ? 1 : 0;
     const engagement = reactions.filter((reaction) => reaction.post_id === post.id).length
       + (commentsByPost[post.id]?.length ?? 0) * 1.5;
@@ -303,7 +304,7 @@ export default async function Home({
 
           <div className="feed-heading home-feed-heading">
             <div><span className="eyebrow">CONTENT YOU MIGHT BE INTERESTED IN</span><h2>What's happening</h2></div>
-            <span className="muted">Suggested from your activity and community engagement</span>
+            <span className="muted">Based on your interests, location, country and community activity</span>
           </div>
 
           {postResult.error ? (
