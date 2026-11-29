@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { saveDiscoveryPreferences, saveProfileAndPreferences, validateProfileDiscoveryInput } from "@/lib/profile-discovery";
 
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
 const MIME_TO_EXTENSION: Record<string, string> = {
@@ -19,12 +20,13 @@ export async function updateProfile(formData: FormData) {
   const displayName = String(formData.get("display_name") ?? "").trim();
   const bio = String(formData.get("bio") ?? "").trim();
   const location = String(formData.get("location") ?? "").trim();
+  const country = String(formData.get("country") ?? "").trim();
+  const submittedInterests = formData.getAll("interests").map((value) => String(value));
+  const interests = [...new Set(submittedInterests)];
   const visibility = String(formData.get("visibility") ?? "public");
 
-  if (!displayName || displayName.length > 80) fail("Your display name must be between 1 and 80 characters.");
-  if (bio.length > 240) fail("Your bio must be 240 characters or fewer.");
-  if (location.length > 120) fail("Your location must be 120 characters or fewer.");
-  if (!["public", "members", "friends", "private"].includes(visibility)) fail("Choose a valid profile visibility setting.");
+  const validationError = validateProfileDiscoveryInput({ displayName, bio, location, country, interests, visibility });
+  if (validationError) fail(validationError);
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -49,43 +51,42 @@ export async function updateProfile(formData: FormData) {
     initials: displayName.split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase().slice(0, 3) || "TZ",
   };
 
-  let savedProfileId: string | null = null;
-  let saveError: { code?: string; message?: string } | null = null;
+  const saveResult = await saveProfileAndPreferences(
+    async () => {
+      if (previousProfile?.id) {
+        const { data: saved, error } = await supabase
+          .from("profiles")
+          .update(update)
+          .eq("id", user.id)
+          .select("id")
+          .maybeSingle();
+        return { ok: Boolean(saved?.id) && !error, code: error?.code };
+      }
+      const { data: saved, error } = await supabase
+        .from("profiles")
+        .insert({ id: user.id, ...update })
+        .select("id")
+        .maybeSingle();
+      return { ok: Boolean(saved?.id) && !error, code: error?.code };
+    },
+    async () => {
+      const result = await saveDiscoveryPreferences(supabase, user.id, interests, country);
+      return { ok: result.ok };
+    },
+  );
 
-  if (previousProfile?.id) {
-    const { data: saved, error } = await supabase
-      .from("profiles")
-      .update(update)
-      .eq("id", user.id)
-      .select("id")
-      .maybeSingle();
-    savedProfileId = saved?.id ?? null;
-    saveError = error;
-  } else {
-    const { data: saved, error } = await supabase
-      .from("profiles")
-      .insert({ id: user.id, ...update })
-      .select("id")
-      .maybeSingle();
-    savedProfileId = saved?.id ?? null;
-    saveError = error;
-  }
-
-  // Supabase can return no error when row-level security filters an UPDATE.
-  // Verify that a row was actually returned before telling the member it saved.
-  if (saveError || !savedProfileId) {
-
-
-    if (saveError?.code === "23505") {
+  if (saveResult.status === "profile_failed") {
+    if (saveResult.profile.code === "23505") {
       fail("A profile value conflicts with an existing record. Please check your details and try again.");
     }
-    if (saveError?.code === "42501") {
+    if (saveResult.profile.code === "42501") {
       fail("Your profile could not be saved because the database denied the change. Please contact support.");
     }
     fail("Your profile was not confirmed as saved. Please refresh and try again; your existing details have been kept.");
   }
-
-
+  if (saveResult.status === "preferences_failed") {
+    fail("Your main profile was saved, but your interests and country were not confirmed. Please save again.");
+  }
 
   revalidatePath("/home");
   revalidatePath("/home/profile");

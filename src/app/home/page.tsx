@@ -11,6 +11,7 @@ import { PendingIconButton } from "@/components/pending-icon-button";
 import { PostReactionPicker } from "@/components/post-reaction-picker";
 import { CompressedImageForm } from "@/components/compressed-image-form";
 import styles from "./post-more-menu.module.css";
+import { rankDiscoveryPosts } from "@/lib/member-discovery";
 
 type Post = {
   id: string;
@@ -62,20 +63,23 @@ export default async function Home({
   const [
     { data: ownProfile },
     { data: preferenceRows },
+    discoveryPreferencesResult,
     groupPreviewResult,
     eventPreviewResult,
     activityPreviewResult,
     announcementPreviewResult,
     postResult,
   ] = await Promise.all([
-    supabase.from("profiles").select("id,display_name,handle,avatar_path,avatar_color,initials").eq("id", user.id).maybeSingle(),
+    supabase.from("profiles").select("id,display_name,handle,avatar_path,avatar_color,initials,location").eq("id", user.id).maybeSingle(),
     supabase.from("member_preferences").select("member_id").eq("owner_id", user.id).eq("muted", true),
+    supabase.from("member_discovery_preferences").select("interests,country").eq("user_id", user.id).maybeSingle(),
     supabase.from("groups").select("id,name,category,description,visibility").eq("visibility", "public").order("created_at", { ascending: false }).limit(3),
     supabase.from("events").select("id,name,category,location,starts_at,is_public").eq("is_public", true).gte("ends_at", new Date().toISOString()).order("starts_at", { ascending: true }).limit(2),
     supabase.from("community_activity").select("id,actor_id,event_type,target_type,target_id,created_at").order("created_at", { ascending: false }).limit(12),
     supabase.from("community_announcements").select("id,title,body,is_pinned,published_at").eq("status", "published").or("expires_at.is.null,expires_at.gt." + new Date().toISOString()).order("is_pinned", { ascending: false }).order("published_at", { ascending: false }).limit(2),
     supabase.from("posts").select("id,author_id,body,photo_path,visibility,created_at").order("created_at", { ascending: false }).limit(12),
   ]);
+  const discoveryPreferences = discoveryPreferencesResult.data as { interests?: string[]; country?: string } | null;
   const displayName = String(
     ownProfile?.display_name || user.user_metadata?.display_name || user.email?.split("@")[0] || "Member",
   );
@@ -84,7 +88,7 @@ export default async function Home({
   const upcomingEvents = (eventPreviewResult.data ?? []) as HomeEvent[];
   const recentActivity = ((activityPreviewResult.data ?? []) as HomeActivity[]).filter((item) => !item.actor_id || !mutedMemberIds.has(item.actor_id));
   const announcementPreviews = (announcementPreviewResult.data ?? []) as HomeAnnouncement[];
-  const posts = ((postResult.data ?? []) as Post[]).filter((post) => !mutedMemberIds.has(post.author_id));
+  let posts = ((postResult.data ?? []) as Post[]).filter((post) => !mutedMemberIds.has(post.author_id));
   const postIds = posts.map((post) => post.id);
 
   let reactions: Reaction[] = [];
@@ -129,6 +133,15 @@ export default async function Home({
   for (const comment of comments) {
     (commentsByPost[comment.post_id] ??= []).push(comment);
   }
+
+  posts = rankDiscoveryPosts(posts, {
+    interests: discoveryPreferences?.interests,
+    country: discoveryPreferences?.country,
+    location: ownProfile?.location,
+    reactions,
+    comments,
+    memberId: user.id,
+  });
 
   const photoUrls: Record<string, string> = {};
   const avatarUrls: Record<string, string> = {};
@@ -255,8 +268,8 @@ export default async function Home({
           {params.error && <div className="notice" role="alert">{params.error}</div>}
 
           <div className="feed-heading home-feed-heading">
-            <div><span className="eyebrow">THE COMMUNITY</span><h2>What's happening</h2></div>
-            <span className="muted">Latest posts</span>
+            <div><span className="eyebrow">CONTENT YOU MIGHT BE INTERESTED IN</span><h2>What's happening</h2></div>
+            <span className="muted">Based on your interests, location, country and community activity</span>
           </div>
 
           {postResult.error ? (
