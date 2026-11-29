@@ -35,3 +35,5 @@ create policy member_discovery_preferences_update_own
 
 grant select, insert, update
   on public.member_discovery_preferences to authenticated;
+
+revoke delete on table public.member_discovery_preferences from authenticated;
