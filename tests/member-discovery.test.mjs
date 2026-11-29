@@ -59,7 +59,7 @@ test("profile validation accepts optional fields and rejects invalid selections"
   assert.equal(validateProfileDiscoveryInput(valid), null);
   assert.equal(validateProfileDiscoveryInput({ ...valid, interests: ALLOWED_INTERESTS.slice(0, 13) }), "Choose up to 12 valid interests.");
   assert.equal(validateProfileDiscoveryInput({ ...valid, interests: ["Not a real interest"] }), "Choose up to 12 valid interests.");
-  assert.equal(validateProfileDiscoveryInput({ ...valid, country: "x".repeat(81 }), "Your country must be 80 characters or fewer.");
+  assert.equal(validateProfileDiscoveryInput({ ...valid, country: "x".repeat(81) }), "Your country must be 80 characters or fewer.");
 });
 
 test("profile save orchestration stops after a failed profile write", async () => {
