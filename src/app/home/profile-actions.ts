@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
-import { ALLOWED_INTERESTS, saveDiscoveryPreferences, saveProfileAndPreferences, validateProfileDiscoveryInput } from "@/lib/profile-discovery";
+import { saveDiscoveryPreferences, saveProfileAndPreferences, validateProfileDiscoveryInput } from "@/lib/profile-discovery";
 
 const MAX_AVATAR_BYTES = 2 * 1024 * 1024;
 const MIME_TO_EXTENSION: Record<string, string> = {
