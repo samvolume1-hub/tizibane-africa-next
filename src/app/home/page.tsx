@@ -62,20 +62,23 @@ export default async function Home({
   const [
     { data: ownProfile },
     { data: preferenceRows },
+    discoveryPreferencesResult,
     groupPreviewResult,
     eventPreviewResult,
     activityPreviewResult,
     announcementPreviewResult,
     postResult,
   ] = await Promise.all([
-    supabase.from("profiles").select("id,display_name,handle,avatar_path,avatar_color,initials").eq("id", user.id).maybeSingle(),
+    supabase.from("profiles").select("id,display_name,handle,avatar_path,avatar_color,initials,location").eq("id", user.id).maybeSingle(),
     supabase.from("member_preferences").select("member_id").eq("owner_id", user.id).eq("muted", true),
+    supabase.from("member_discovery_preferences").select("interests,country").eq("user_id", user.id).maybeSingle(),
     supabase.from("groups").select("id,name,category,description,visibility").eq("visibility", "public").order("created_at", { ascending: false }).limit(3),
     supabase.from("events").select("id,name,category,location,starts_at,is_public").eq("is_public", true).gte("ends_at", new Date().toISOString()).order("starts_at", { ascending: true }).limit(2),
     supabase.from("community_activity").select("id,actor_id,event_type,target_type,target_id,created_at").order("created_at", { ascending: false }).limit(12),
     supabase.from("community_announcements").select("id,title,body,is_pinned,published_at").eq("status", "published").or("expires_at.is.null,expires_at.gt." + new Date().toISOString()).order("is_pinned", { ascending: false }).order("published_at", { ascending: false }).limit(2),
     supabase.from("posts").select("id,author_id,body,photo_path,visibility,created_at").order("created_at", { ascending: false }).limit(12),
   ]);
+  const discoveryPreferences = discoveryPreferencesResult.data as { interests?: string[]; country?: string } | null;
   const displayName = String(
     ownProfile?.display_name || user.user_metadata?.display_name || user.email?.split("@")[0] || "Member",
   );
@@ -139,13 +142,37 @@ export default async function Home({
   const ignoredWords = new Set(["about","after","again","also","and","are","because","been","being","but","can","could","did","does","for","from","have","here","how","into","its","just","like","more","most","not","our","out","over","same","some","than","that","the","their","them","then","there","these","they","this","those","through","too","very","was","were","what","when","where","which","who","will","with","would","you","your"]);
   const wordsIn = (value: string) => (value.toLowerCase().match(/[a-z0-9]{3,}/g) ?? []).filter((word) => !ignoredWords.has(word));
   const interestWords = new Set(posts.filter((post) => engagedPostIds.has(post.id)).flatMap((post) => wordsIn(post.body)));
+  const interestKeywords: Record<string, string[]> = {
+    "Music": ["music","song","songs","artist","album","concert","musician","singing","singer"],
+    "Sports": ["sport","sports","football","soccer","basketball","athletics","match","team","player","cricket","tennis"],
+    "Business & Entrepreneurship": ["business","entrepreneur","startup","company","market","trade","trading","investment","investing","sales","finance"],
+    "Politics & Current Affairs": ["politics","political","government","election","president","policy","parliament","minister","governance"],
+    "Technology": ["technology","tech","software","coding","programming","computer","developer","app","digital"],
+    "Education & Learning": ["education","learning","school","university","course","study","student","teaching","training"],
+    "Arts & Culture": ["art","culture","dance","film","movie","theatre","fashion","design","heritage"],
+    "Community & Local Events": ["community","event","festival","volunteer","charity","local","gathering"],
+    "Health & Wellness": ["health","wellness","fitness","nutrition","mental","exercise","medical"],
+    "Travel & Tourism": ["travel","tourism","tourist","hotel","destination","trip","tour"],
+    "Agriculture": ["agriculture","farming","farmer","crops","livestock","agro","harvest"],
+    "Gaming": ["gaming","game","games","esports","console","gamer"],
+    "Food & Cooking": ["food","cooking","recipe","restaurant","cuisine","chef"],
+    "Fashion & Beauty": ["fashion","beauty","clothing","style","makeup"],
+    "Relationships & Family": ["family","parenting","relationship","marriage","children"],
+  };
+  const selectedInterests = (discoveryPreferences?.interests ?? []).filter((interest) => interest in interestKeywords);
+  const countryNeedle = String(discoveryPreferences?.country ?? "").trim().toLocaleLowerCase();
+  const locationNeedles = String(ownProfile?.location ?? "").split(/[,;]/).map((part) => part.trim().toLocaleLowerCase()).filter((part) => part.length >= 3);
   const recommendationScore = (post: Post) => {
+    const body = post.body.toLocaleLowerCase();
     const matches = new Set(wordsIn(post.body).filter((word) => interestWords.has(word))).size;
+    const profileInterestMatches = selectedInterests.filter((interest) => interestKeywords[interest].some((keyword) => body.includes(keyword))).length;
+    const countryMatch = countryNeedle && body.includes(countryNeedle) ? 1 : 0;
+    const locationMatch = locationNeedles.some((location) => body.includes(location)) ? 1 : 0;
     const engagement = reactions.filter((reaction) => reaction.post_id === post.id).length
       + (commentsByPost[post.id]?.length ?? 0) * 1.5;
     const ageDays = Math.max(0, (Date.now() - new Date(post.created_at).getTime()) / 86400000);
     const freshness = Math.max(0, 2 - ageDays * 0.2);
-    return matches * 3 + engagement * 0.35 + freshness;
+    return matches * 3 + profileInterestMatches * 4 + countryMatch * 2.5 + locationMatch * 3 + engagement * 0.35 + freshness;
   };
   posts = [...posts].sort((a, b) => recommendationScore(b) - recommendationScore(a)
     || new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
