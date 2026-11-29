@@ -9,7 +9,7 @@ type Feed = { id: string; label: string; items: FeedItem[] };
 type Topic = { id: string; label: string; images: string[]; fallbackHeadline: string; fallbackPassage: string };
 
 const topics: Topic[] = [
-  { id: "music-reviews", label: "Music Reviews", images: ["/images/1.%20Music%20Reviews.jpg", "/images/1.%20Music%20Reviews2.jpg"], fallbackHeadline: "Discover the latest music, artists and releases.", fallbackPassage: "Explore new Zambian releases, emerging artists, music videos and the creative work shaping the local sound. When a current publisher story is available, open it here to read the full report." },
+  { id: "music-reviews", label: "Music Reviews", images: ["/images/1.%20Music%20Reviews.jpg", "/images/1.%20Music%20Reviews2.jpg", "/images/1.%20Music%20Reviews3.jpg", "/images/1.%20Music%20Reviews4.jpg"], fallbackHeadline: "Discover the latest music, artists and releases.", fallbackPassage: "Explore new Zambian releases, emerging artists, music videos and the creative work shaping the local sound. When a current publisher story is available, open it here to read the full report." },
   { id: "sports-feed", label: "Sports Feed", images: ["/images/2.%20Sports%20Feed.jpg", "/images/Spots.jpg", "/images/Spots2.jpg", "/images/Spots3.jpg"], fallbackHeadline: "The sporting stories and moments everyone is talking about.", fallbackPassage: "Follow Zambian and international sport, including football, athletics and other major competitions. A current publisher report will appear here when available." },
   { id: "chipata-activities", label: "Chipata Activities", images: ["/images/3.%20Chipata%20Activities.jpg", "/images/chipata%20activities.jpg", "/images/chipata%20activities%202.jpg", "/images/chipata%20activities3.jpg", "/images/CHIPATA%20ACTIVITY.jpg"], fallbackHeadline: "What's happening in Chipata and across Eastern Province.", fallbackPassage: "Discover community developments, local events, people and opportunities around Chipata and Eastern Province. A current local report will appear here when available." },
   { id: "zambian-politics", label: "Zambian Politics", images: ["/images/4.%20Zambian%20Politics.jpg", "/images/ZAMBIAN%20POLITICS.jpg", "/images/ZAMBIAN%20POLITICS2.jpg"], fallbackHeadline: "The latest developments shaping Zambia.", fallbackPassage: "Read about public policy, parliament, government decisions and civic affairs affecting Zambia. A current publisher report will appear here when available." },
@@ -53,6 +53,62 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
   const [unavailableStory, setUnavailableStory] = useState<{ title: string; url: string } | null>(null);
   const deepLinkHandled = useRef(false);
   const feedById = useMemo(() => new Map(feeds.map((feed) => [feed.id, feed])), [feeds]);
+
+  useEffect(() => {
+    const frames = Array.from(document.querySelectorAll<HTMLElement>("[data-carousel-style]"));
+    if (!frames.length) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const visibleFrames = new Set<HTMLElement>();
+    const pauseForInteraction = (event: Event) => {
+      const frame = event.currentTarget as HTMLElement;
+      frame.dataset.userPausedUntil = String(performance.now() + 7000);
+    };
+
+    frames.forEach((frame) => {
+      frame.addEventListener("pointerdown", pauseForInteraction, { passive: true });
+      frame.addEventListener("wheel", pauseForInteraction, { passive: true });
+      frame.addEventListener("focusin", pauseForInteraction);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const frame = entry.target as HTMLElement;
+        frame.dataset.inView = entry.isIntersecting ? "true" : "false";
+        if (entry.isIntersecting) visibleFrames.add(frame);
+        else visibleFrames.delete(frame);
+      });
+    }, { threshold: 0.25 });
+    frames.forEach((frame) => observer.observe(frame));
+
+    let animationFrame = 0;
+    let previousTime = 0;
+    const animate = (time: number) => {
+      if (previousTime && !document.hidden && !reducedMotion) {
+        const elapsed = Math.min(time - previousTime, 48);
+        visibleFrames.forEach((frame) => {
+          if (frame.dataset.carouselStyle !== "flow" || Number(frame.dataset.userPausedUntil || 0) > time) return;
+          const loopWidth = frame.scrollWidth / 2;
+          if (loopWidth <= frame.clientWidth) return;
+          frame.scrollLeft += elapsed * 0.012;
+          if (frame.scrollLeft >= loopWidth) frame.scrollLeft -= loopWidth;
+        });
+      }
+      previousTime = time;
+      animationFrame = window.requestAnimationFrame(animate);
+    };
+    if (!reducedMotion) animationFrame = window.requestAnimationFrame(animate);
+
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      observer.disconnect();
+      frames.forEach((frame) => {
+        frame.removeEventListener("pointerdown", pauseForInteraction);
+        frame.removeEventListener("wheel", pauseForInteraction);
+        frame.removeEventListener("focusin", pauseForInteraction);
+      });
+    };
+  }, []);
 
   function openReader(topicId: string, item: FeedItem) {
     setReader({ topicId, item });
@@ -125,14 +181,18 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
           return (
             <Fragment key={topic.id}>
             <article className={styles.card} id={"spotlight-card-" + topic.id} key={topic.id}>
-              <div className={styles.imageFrame}>
+              <div className={styles.imageFrame} data-carousel-style={index % 2 === 0 ? "flow" : "lift"}>
                 <div className={styles.imageTrack} role="group" aria-label={topic.label + " photo carousel"} tabIndex={0}>
-                  {topic.images.map((image, imageIndex) => (
-                    <div className={styles.imageSlide} key={image}>
-                      <img src={image} alt={topic.label + " photo " + (imageIndex + 1)} loading={index === 0 && imageIndex === 0 ? "eager" : "lazy"} decoding="async" />
-                      <span className={styles.imageCount}>{String(imageIndex + 1).padStart(2, "0")} / {String(topic.images.length).padStart(2, "0")}</span>
-                    </div>
-                  ))}
+                  {[...topic.images, ...(index % 2 === 0 ? topic.images : [])].map((image, imageIndex) => {
+                    const duplicate = imageIndex >= topic.images.length;
+                    const originalIndex = imageIndex % topic.images.length;
+                    return (
+                      <div className={styles.imageSlide} key={imageIndex} aria-hidden={duplicate || undefined}>
+                        <img src={image} alt={duplicate ? "" : topic.label + " photo " + (originalIndex + 1)} loading={index === 0 && imageIndex === 0 ? "eager" : "lazy"} decoding="async" />
+                        {!duplicate && <span className={styles.imageCount}>{String(originalIndex + 1).padStart(2, "0")} / {String(topic.images.length).padStart(2, "0")}</span>}
+                      </div>
+                    );
+                  })}
                 </div>
                 {topic.images.length > 1 && <span className={styles.carouselHint}>Swipe to see more photos →</span>}
               </div>
