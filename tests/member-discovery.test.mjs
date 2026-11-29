@@ -127,7 +127,7 @@ test("Spotlight retains six touch-scroll carousels and all referenced image file
   assert.match(css, /scroll-snap-type:x mandatory/);
   assert.match(css, /-webkit-overflow-scrolling:touch/);
   assert.match(css, /\.imageTrack:focus-visible/);
-  assert.match(profileCss, /@media \\(max-width: 540px\\)/);
+  assert.ok(profileCss.includes("@media (max-width: 540px)"));
   assert.match(profileCss, /grid-template-columns: 1fr/);
   for (const token of ["--line", "--gold2", "--muted", "--text"]) assert.ok(profileCss.includes("var(" + token + ")"));
 });
