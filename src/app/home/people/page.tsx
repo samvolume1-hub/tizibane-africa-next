@@ -18,16 +18,28 @@ export default async function PeoplePage({searchParams}:{searchParams:Promise<{q
  const params=await searchParams,q=safeSearch(params.q??""),supabase=await createClient(),{data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
  let profileQuery=supabase.from("profiles").select("id,handle,display_name,bio,location,avatar_path,cover_path,avatar_color,initials").neq("id",user.id).order("display_name",{ascending:true}).limit(80);
  if(q)profileQuery=profileQuery.or("display_name.ilike.%"+q+"%,handle.ilike.%"+q+"%");
- const [profileResult,friendResult,followResult,blockedResult,preferenceResult]=await Promise.all([
+ const [profileResult,friendResult,followResult,blockedResult,preferenceResult,ownProfileResult]=await Promise.all([
   profileQuery,
   supabase.from("friendships").select("id,requester_id,recipient_id,status").or("requester_id.eq."+user.id+",recipient_id.eq."+user.id),
   supabase.from("follows").select("followed_id").eq("follower_id",user.id),
   supabase.from("blocked_users").select("blocked_id").eq("blocker_id",user.id),
   supabase.from("member_preferences").select("member_id,muted,best_friend").eq("owner_id",user.id),
+  supabase.from("profiles").select("location,bio").eq("id",user.id).maybeSingle(),
  ]);
  const blockedIds=new Set((blockedResult.data??[]).map(b=>b.blocked_id));
  const preferences=new Map((preferenceResult.data??[]).map(p=>[p.member_id,p]));
  const profiles=((profileResult.data??[]) as Profile[]).filter(p=>!blockedIds.has(p.id)),friendships=(friendResult.data??[]) as Friendship[],follows=(followResult.data??[]) as Follow[];
+ // Rank unfiltered discovery results using profile details the member has already shared.
+ // Shared location is a strong signal; overlapping bio keywords provide a lighter signal.
+ const ownLocation=String(ownProfileResult.data?.location??"").trim().toLocaleLowerCase();
+ const ownBioWords=new Set((String(ownProfileResult.data?.bio??"").toLocaleLowerCase().match(/[a-z0-9]{4,}/g)??[]));
+ const recommendationScore=(profile:Profile)=>{
+  let score=ownLocation&&profile.location.trim().toLocaleLowerCase()===ownLocation?5:0;
+  const candidateWords=new Set((profile.bio.toLocaleLowerCase().match(/[a-z0-9]{4,}/g)??[]));
+  for(const word of candidateWords)if(ownBioWords.has(word))score+=1;
+  return score;
+ };
+ if(!q)profiles.sort((a,b)=>recommendationScore(b)-recommendationScore(a)||a.display_name.localeCompare(b.display_name));
  const incoming=friendships.filter(f=>f.recipient_id===user.id&&f.status==="pending");
  const missingIds=incoming.map(f=>f.requester_id).filter(id=>!profiles.some(p=>p.id===id));
  let incomingProfiles:Profile[]=[];
