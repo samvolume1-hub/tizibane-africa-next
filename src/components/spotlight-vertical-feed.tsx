@@ -125,6 +125,17 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
           return (
             <Fragment key={topic.id}>
             <article className={styles.card} id={"spotlight-card-" + topic.id} key={topic.id}>
+              <div className={styles.imageFrame}>
+                <div className={styles.imageTrack} role="group" aria-label={topic.label + " photo carousel"} tabIndex={0}>
+                  {topic.images.map((image, imageIndex) => (
+                    <div className={styles.imageSlide} key={image}>
+                      <img src={image} alt={topic.label + " photo " + (imageIndex + 1)} loading={index === 0 && imageIndex === 0 ? "eager" : "lazy"} decoding="async" />
+                      <span className={styles.imageCount}>{String(imageIndex + 1).padStart(2, "0")} / {String(topic.images.length).padStart(2, "0")}</span>
+                    </div>
+                  ))}
+                </div>
+                {topic.images.length > 1 && <span className={styles.carouselHint}>Swipe to see more photos →</span>}
+              </div>
               <button
                 type="button"
                 className={styles.cardTrigger}
@@ -132,17 +143,6 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
                 aria-controls={"spotlight-expanded-" + topic.id}
                 onClick={() => openTopic(topic.id)}
               >
-                <span className={styles.imageFrame} aria-label={topic.label + " image carousel"}>
-                  <span className={styles.imageTrack}>
-                    {topic.images.map((image, imageIndex) => (
-                      <span className={styles.imageSlide} key={image}>
-                        <img src={image} alt={topic.label + " " + (imageIndex + 1)} loading={index === 0 && imageIndex === 0 ? "eager" : "lazy"} decoding="async" />
-                        <span className={styles.imageCount}>{String(imageIndex + 1).padStart(2, "0")} / {String(topic.images.length).padStart(2, "0")}</span>
-                      </span>
-                    ))}
-                  </span>
-                  {topic.images.length > 1 && <span className={styles.carouselHint}>Swipe to see more photos →</span>}
-                </span>
                 <span className={styles.cardCopy}>
                   <span className={styles.topicLabel}>{topic.label}</span>
                   <span className={styles.headline}>{item?.title || topic.fallbackHeadline}</span>
