@@ -1,6 +1,6 @@
 /* TIZIBANE 2.0 — reference social workspace
    Authenticated application only. Public Welcome and Login remain outside .app-layout. */
-.app-layout:has(.reference-right-rail) {
+body .app-layout:has(.reference-right-rail) {
   display: grid;
   grid-template-columns: 232px minmax(0, 1fr) 318px;
   align-items: start;
@@ -8,14 +8,14 @@
   background: #f1eef8;
   color: #17143b;
 }
-.app-layout:has(.reference-right-rail) > .app-main {
+body .app-layout:has(.reference-right-rail) > .app-main {
   grid-column: 2;
   min-width: 0;
   width: 100%;
   padding-right: 0;
   background: #f7f5fc;
 }
-.app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
   grid-column: 1;
   grid-row: 1;
   position: sticky;
@@ -363,7 +363,7 @@
   margin-top: 5px; padding: 9px 12px; border-radius: 9px; background: #6514db;
   color: #fff !important; font-size: 10px; font-weight: 800;
 }
-.app-layout:has(.reference-right-rail) .secondaryRail { display: none; }
+.app-layout:has(.reference-right-rail) nav[aria-label="Additional destinations and page controls"] { display: none !important; }
 html[data-theme="dark"] .app-layout:has(.reference-right-rail),
 html[data-theme="dark"] .app-layout:has(.reference-right-rail) > .app-main,
 html[data-theme="dark"] .app-layout:has(.reference-right-rail) > .app-main > .app-content.community-home-page,
