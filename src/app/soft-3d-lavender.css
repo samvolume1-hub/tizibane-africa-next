@@ -77,6 +77,10 @@ html:not([data-theme="dark"]) .app-layout .app-content :is(button, a, summary):f
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a,
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a,
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button,
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] .sidebarActions a,
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] .sidebarActions button,
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] .desktopMoreTrigger,
+html:not([data-theme="dark"]) .app-layout #tizibane-more-destinations a,
 html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] a,
 html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] button {
   border: 1px solid #e0d7e8;
@@ -89,6 +93,9 @@ html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destination
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a[aria-current="page"],
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a[aria-current="page"],
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] .sidebarActions a[aria-current="page"],
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] .desktopMoreTrigger[aria-expanded="true"],
+html:not([data-theme="dark"]) .app-layout #tizibane-more-destinations a[aria-current="page"],
 html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] a[aria-current="page"] {
   border-color: #bda8d0;
   background: #eae1f1;
@@ -100,11 +107,25 @@ html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destination
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a:hover,
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a:hover,
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button:hover,
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] .sidebarActions a:hover,
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] .sidebarActions button:hover,
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] .desktopMoreTrigger:hover,
+html:not([data-theme="dark"]) .app-layout #tizibane-more-destinations a:hover,
 html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] a:hover,
 html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] button:hover {
   border-color: #c9b8d7;
   background: #f2edf6;
   color: #49305f;
+}
+
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a:active,
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a:active,
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button:active,
+html:not([data-theme="dark"]) .app-layout #tizibane-more-destinations a:active,
+html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] a:active,
+html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] button:active {
+  box-shadow: 0 1px 3px rgba(55, 39, 72, .14) inset;
+  transform: translateY(0);
 }
 
 html:not([data-theme="dark"]) .app-layout #tizibane-more-destinations {
