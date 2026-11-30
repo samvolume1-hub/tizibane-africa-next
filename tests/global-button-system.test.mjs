@@ -1,0 +1,62 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const css = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
+const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+
+test("global tactile button stylesheet is loaded after the existing theme and GUI styles", () => {
+  assert.ok(layout.indexOf('./global-button-system.css') > layout.indexOf('./reference-social-gui.css'));
+});
+
+test("native buttons and legacy input action controls receive the tactile primary finish", () => {
+  assert.match(css, /body button:not\(:disabled\)/);
+  assert.match(css, /input:is\(\[type="button"\],\s*\[type="submit"\],\s*\[type="reset"\]\)/);
+  assert.match(css, /--tz-button-shadow-hover/);
+});
+
+test("button-like navigation links and topbar icon actions are explicitly covered", () => {
+  for (const selector of [
+    'nav[aria-label="Main navigation"] a',
+    'nav[aria-label="Mobile navigation"] a',
+    'nav[aria-label="Additional destinations and page controls"] a',
+    '.reference-top-actions > a',
+    'a[role="button"]',
+    '[role="button"]',
+    '.photo-picker',
+    '.messages-open-full',
+    '.messages-back-to-chats',
+    'summary',
+  ]) {
+    assert.ok(css.includes(selector), `Missing tactile treatment for ${selector}`);
+  }
+});
+
+test("light and dark button palettes both define readable primary and secondary states", () => {
+  assert.match(css, /--tz-button-primary-text:\s*#ffffff/i);
+  assert.match(css, /--tz-button-secondary-text:\s*#[0-9a-f]{6}/i);
+  assert.match(css, /html\[data-theme="dark"\][\s\S]*--tz-button-primary-top/);
+  assert.match(css, /html\[data-theme="dark"\][\s\S]*--tz-button-secondary-bg/);
+});
+
+test("secondary, destructive, selected, disabled and keyboard-focus states remain distinct", () => {
+  assert.match(css, /\.btn-secondary/);
+  assert.match(css, /\.danger-button/);
+  assert.match(css, /\[aria-pressed="true"\]/);
+  assert.match(css, /\[aria-disabled="true"\]/);
+  assert.match(css, /:focus-visible/);
+});
+
+test("immersive story controls keep their photo-safe dark colourway with a glossy bevel", () => {
+  assert.match(css, /\.reference-stories-page \.immersive-story-heading button/);
+  assert.match(css, /\.story-viewer-footer nav a/);
+  assert.match(css, /rgba\(73,48,98,\.92\)/);
+});
+
+test("the button system does not set app, page, Welcome or Login backgrounds", () => {
+  assert.doesNotMatch(css, /(?:^|})\s*(?:html|body)\s*\{[^}]*background\s*:/s);
+  assert.doesNotMatch(css, /\.tizibane-landing|\.login-page|\.auth-page/);
+});
