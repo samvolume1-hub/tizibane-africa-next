@@ -79,6 +79,7 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
       frame.addEventListener("pointerdown", pauseForInteraction, { passive: true });
       frame.addEventListener("wheel", pauseForInteraction, { passive: true });
       frame.addEventListener("focusin", pauseForInteraction);
+      frame.addEventListener("keydown", pauseForInteraction);
     });
 
     const observer = new IntersectionObserver((entries) => {
@@ -103,7 +104,7 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
           const loopWidth = track.scrollWidth / 2;
           if (loopWidth <= track.clientWidth) return;
           track.scrollLeft += (elapsed * track.clientWidth) / 3000;
-          if (track.scrollLeft >= loopWidth) track.scrollLeft -= loopWidth;
+          if (track.scrollLeft >= loopWidth) track.scrollLeft %= loopWidth;
         });
       }
       previousTime = time;
@@ -130,6 +131,7 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
         frame.removeEventListener("pointerdown", pauseForInteraction);
         frame.removeEventListener("wheel", pauseForInteraction);
         frame.removeEventListener("focusin", pauseForInteraction);
+        frame.removeEventListener("keydown", pauseForInteraction);
       });
     };
   }, []);
