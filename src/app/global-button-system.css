@@ -286,7 +286,7 @@ body .app-layout :is(
   a[class*="button"],
   nav[aria-label="Main navigation"] a,
   nav[aria-label="Mobile navigation"] a,
-  nav[aria-label="Additional destinations and page controls"] a,
+  nav[aria-label="Additional destinations and page controls"] a
 ):is([aria-pressed="true"], [aria-current="page"], [aria-selected="true"]):not([aria-busy="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(:disabled):not([aria-disabled="true"]) {
   border-color: var(--tz-button-primary-border);
   background-color: var(--tz-button-primary-bottom);
@@ -328,13 +328,13 @@ body .app-layout :is(
   nav[aria-label="Additional destinations and page controls"] a,
   .reference-top-actions > a:not(.reference-top-avatar),
   .mobile-bottom-nav .mobile-more-menu > summary
-):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-pressed="true"]):not([aria-current="page"]):not([aria-selected="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):hover {
+):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-pressed="true"]):not([aria-current="page"]):not([aria-selected="true"]):not([aria-expanded="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):hover {
   box-shadow: var(--tz-button-shadow-hover);
   transform: translateY(-1px);
 }
 
 /* Destructive hover remains red while receiving the same gentle lift. */
-body .app-layout :is(button, .btn, a[role="button"], [role="button"], [data-variant="danger"], [data-destructive="true"]):is(.danger, .reject, .delete, .remove, .danger-button, .feature-danger-button, [data-variant="danger"], [data-destructive="true"]):hover:not(:disabled):not([aria-disabled="true"]) {
+body .app-layout :is(button, .btn, a[role="button"], [role="button"], [role="menuitem"], [data-variant="danger"], [data-destructive="true"]):is(.danger, .reject, .delete, .remove, .danger-button, .feature-danger-button, [data-variant="danger"], [data-destructive="true"]):hover:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]) {
   background-color: #81283b;
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 52%),
@@ -366,12 +366,12 @@ body .app-layout :is(
   [data-appearance="soft"],
   [role="switch"],
   .mobile-bottom-nav .mobile-more-menu > summary
-):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-pressed="true"]):not([aria-current="page"]):not([aria-selected="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):active {
+):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-pressed="true"]):not([aria-current="page"]):not([aria-selected="true"]):not([aria-expanded="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):active {
   box-shadow: 0 2px 3px rgba(40,24,56,.20) inset, 0 1px 0 rgba(255,255,255,.16) inset;
   transform: translateY(1px);
 }
 
-body .app-layout :is(button.danger, button.reject, button.delete, button.remove, .danger-button, .feature-danger-button, [data-variant="danger"], [data-destructive="true"]):active:not(:disabled):not([aria-disabled="true"]) {
+body .app-layout :is(button.danger, button.reject, button.delete, button.remove, .danger-button, .feature-danger-button, [role="menuitem"].danger, [role="menuitem"][data-destructive="true"], [data-variant="danger"], [data-destructive="true"]):active:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]) {
   box-shadow: 0 2px 4px rgba(75,15,28,.32) inset, 0 1px 0 rgba(255,255,255,.12) inset;
   transform: translateY(1px);
 }
@@ -491,7 +491,12 @@ body .app-layout :is(button, a, summary, [role="button"], [role="switch"], [role
     a[class*="button"],
     .photo-picker,
     .messages-open-full,
-    .messages-back-to-chats
+    .messages-back-to-chats,
+    nav[aria-label="Main navigation"] a:not(.reference-top-avatar),
+    nav[aria-label="Mobile navigation"] a:not(.reference-top-avatar),
+    nav[aria-label="Additional destinations and page controls"] a:not(.reference-top-avatar),
+    .mobile-bottom-nav .mobile-more-menu > summary,
+    .reference-stories-page .immersive-story-heading summary
   ) {
     min-height: 44px;
   }
