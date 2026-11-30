@@ -1408,3 +1408,21 @@ html[data-theme="dark"] .reference-stories-page .immersive-story-card {
   }
   .reference-stories-page .story-viewer-footer { align-items: flex-start; flex-direction: column; }
 }
+
+.reference-person-suggestion { align-items: center; }
+.reference-suggestion-avatar {
+  display: block;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 1px solid #8b7899;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.reference-person-suggestion .reference-suggestion-icon {
+  border-radius: 50%;
+  font-size: 11px;
+}
+html[data-theme="dark"] .reference-suggestion-avatar {
+  border-color: #a98cbb;
+}
