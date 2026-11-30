@@ -25,7 +25,10 @@ type Profile = {
   visibility: "public" | "members" | "friends" | "private";
   location: string;
   initials: string;
+  handle?: string | null;
 };
+type ProfilePost = { id: string; body: string; photo_path: string | null; created_at: string };
+type ProfileStory = { id: string; caption: string; photo_path: string | null; created_at: string };
 
 export default async function ProfilePage({
   searchParams,
@@ -39,22 +42,29 @@ export default async function ProfilePage({
 
   const { data } = await supabase
     .from("profiles")
-    .select("id,display_name,bio,avatar_path,cover_path,visibility,location,initials")
+    .select("id,display_name,handle,bio,avatar_path,cover_path,visibility,location,initials")
     .eq("id", user.id)
     .maybeSingle();
 
   const profile = data as Profile | null;
-  const [discoveryPreferencesResult, postCountResult, storyCountResult] = await Promise.all([
+  const [discoveryPreferencesResult, postCountResult, storyCountResult, recentPostsResult, recentStoriesResult] = await Promise.all([
     supabase.from("member_discovery_preferences").select("interests,country").eq("user_id", user.id).maybeSingle(),
     supabase.from("posts").select("id", { count: "exact", head: true }).eq("author_id", user.id),
     supabase.from("stories").select("id", { count: "exact", head: true }).eq("author_id", user.id),
+    supabase.from("posts").select("id,body,photo_path,created_at").eq("author_id", user.id).order("created_at", { ascending: false }).limit(9),
+    supabase.from("stories").select("id,caption,photo_path,created_at").eq("author_id", user.id).gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(6),
   ]);
   const discoveryPreferences = discoveryPreferencesResult.data;
   const selectedInterests = new Set((discoveryPreferences?.interests ?? []) as string[]);
   const postCount = postCountResult.count;
   const storyCount = storyCountResult.count;
+  const recentPosts = (recentPostsResult.data ?? []) as ProfilePost[];
+  const recentStories = (recentStoriesResult.data ?? []) as ProfileStory[];
   const profileName = profile?.display_name || String(user.user_metadata?.display_name || user.email?.split("@")[0] || "Member");
   const profileInitials = profileName.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase() || "M";
+  const profileImagePaths = [...new Set([...recentPosts.map((post) => post.photo_path), ...recentStories.map((story) => story.photo_path)].filter((path): path is string => Boolean(path)))];
+  const { data: profileImages } = profileImagePaths.length ? await supabase.storage.from("community-photos").createSignedUrls(profileImagePaths, 3600) : { data: [] };
+  const profileImageUrlByPath = new Map((profileImages ?? []).map((image) => [image.path, image.signedUrl]));
   let avatarUrl: string | null = null;
   if (profile?.avatar_path) {
     const { data: signed } = await supabase.storage
@@ -81,7 +91,8 @@ export default async function ProfilePage({
           <section className="profile-editor social-profile-editor">
             <div className="profile-preview social-profile-preview">
               {avatarUrl ? <img src={avatarUrl} alt="Your profile" className="profile-avatar-image" /> : <div className="profile-avatar-fallback">{profileInitials}</div>}
-              <div className="social-profile-identity-copy"><strong>{profileName}</strong><span>{profile?.location || "Your TIZIBANE community profile"}</span><small>{profile?.bio || "A place to share your story and connect with your community."}</small></div>
+              <div className="social-profile-identity-copy"><strong>{profileName}</strong><span>{profile?.handle ? `@${profile.handle}` : profile?.location || "TIZIBANE member"}</span><small>{profile?.bio || "A place to share your story and connect with your community."}</small></div>
+              <details className="social-profile-edit-details"><summary>Edit profile photo and settings</summary>
               <div className="profile-image-controls profile-avatar-controls">
                 <CompressedImageForm action={replaceProfileImage} className="profile-direct-upload" confirmMessage={avatarUrl || profile?.cover_path ? "Your new photo will replace the current one. The old photo will be deleted only after the new photo has been saved successfully." : undefined}>
                   <input type="hidden" name="image_kind" value="avatar" />
@@ -90,7 +101,10 @@ export default async function ProfilePage({
                 </CompressedImageForm>
                 {avatarUrl && <details className="profile-remove-confirm"><summary>Remove photo</summary><ConfirmActionForm action={removeProfileImage} className="profile-remove-form" confirmTitle="Remove profile photo?" confirmYesLabel="Yes, remove" confirmMessage="This removes your photo from your profile and Home Feed hero. This action cannot be undone."><input type="hidden" name="image_kind" value="avatar" /><button className="btn profile-remove-button" type="submit">Confirm removal</button></ConfirmActionForm></details>}
               </div>
+              </div>
+              </details>
             </div>
+            <nav className="social-profile-tabs" aria-label="Profile sections"><a href="#profile-posts">Posts</a><a href="#profile-stories">Stories</a><a href="#profile-about">About</a></nav>
             <div className="social-profile-stats" aria-label="Profile activity"><div><strong>{postCount ?? 0}</strong><span>Posts shared</span></div><div><strong>{storyCount ?? 0}</strong><span>Stories shared</span></div><div><strong>{selectedInterests.size}</strong><span>Interests</span></div></div><form action={updateProfile} className="profile-form">
               <div className="field"><label htmlFor="display_name">Display name</label><input id="display_name" name="display_name" defaultValue={profile?.display_name || String(user.user_metadata?.display_name || "")} maxLength={80} required /></div>
               <div className="field"><label htmlFor="bio">About you</label><textarea id="bio" name="bio" defaultValue={profile?.bio || ""} maxLength={240} rows={4} placeholder="A few words about you..." /></div>
@@ -119,7 +133,7 @@ export default async function ProfilePage({
               <div className="field"><label htmlFor="visibility">Who can discover your profile?</label><select id="visibility" name="visibility" defaultValue={profile?.visibility || "public"}><option value="public">Public to signed-in members</option><option value="members">All registered members</option><option value="friends">Accepted friends</option><option value="private">Only me</option></select></div>
               <p className="field-help">Your single profile photo is shared across your profile and Home Feed hero. Photos are optimized toward 1 MB, with a 2 MB maximum.</p>
               <div className="profile-form-actions"><Link href="/home" className="btn">Cancel</Link><PendingIconButton className="btn btn-primary" label="Save profile" pendingLabel="Saving…">Save profile</PendingIconButton></div>
-            </form>
+            </form></details>
           </section>
         <RoyaltyCopyright /></div>
       </section>
