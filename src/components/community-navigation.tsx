@@ -21,8 +21,6 @@ export function CommunityNavigation({ active }: { active: string }) {
   const [confirmSidebarLogout, setConfirmSidebarLogout] = useState(false);
   const desktopMoreTriggerRef = useRef<HTMLButtonElement>(null);
   const mobileMoreTriggerRef = useRef<HTMLButtonElement>(null);
-  const desktopMoreTriggerRef = useRef<HTMLButtonElement>(null);
-  const mobileMoreTriggerRef = useRef<HTMLButtonElement>(null);
   const isSecondaryActive = secondaryItems.some((item) => item.key === active);
   const isMobileMoreActive = isSecondaryActive || mobileOverflowItems.some((item) => item.key === active);
 
@@ -34,16 +32,20 @@ export function CommunityNavigation({ active }: { active: string }) {
 
   return (
     <>
-      <aside className={styles.sidebar} aria-label="TIZIBANE navigation" onKeyDown={(event) => {
-        if (event.key === "Escape") {
-          setMoreOpen(false);
-          setConfirmSidebarLogout(false);
-          if (moreOpen) {
-            const isMobileViewport = window.matchMedia("(max-width: 820px)").matches;
-            (isMobileViewport ? mobileMoreTriggerRef : desktopMoreTriggerRef).current?.focus();
+      <aside
+        className={styles.sidebar}
+        aria-label="TIZIBANE navigation"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            setMoreOpen(false);
+            setConfirmSidebarLogout(false);
+            if (moreOpen) {
+              const isMobileViewport = window.matchMedia("(max-width: 820px)").matches;
+              (isMobileViewport ? mobileMoreTriggerRef : desktopMoreTriggerRef).current?.focus();
+            }
           }
-        }
-      }}>
+        }}
+      >
         <div className={styles.brand}>
           <span className={styles.brandMark} aria-hidden="true">T</span>
           <span className={styles.brandCopy}>
