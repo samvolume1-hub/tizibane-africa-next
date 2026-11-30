@@ -79,7 +79,7 @@ export default async function Home({
     supabase.from("events").select("id,name,category,location,starts_at,is_public").eq("is_public", true).gte("ends_at", new Date().toISOString()).order("starts_at", { ascending: true }).limit(2),
     supabase.from("community_activity").select("id,actor_id,event_type,target_type,target_id,created_at").order("created_at", { ascending: false }).limit(12),
     supabase.from("community_announcements").select("id,title,body,is_pinned,published_at").eq("status", "published").or("expires_at.is.null,expires_at.gt." + new Date().toISOString()).order("is_pinned", { ascending: false }).order("published_at", { ascending: false }).limit(2),
-    supabase.from("stories").select("id,author_id,caption,photo_path,created_at,expires_at").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(12),
+    supabase.from("stories").select("id,author_id,caption,photo_path,created_at,expires_at").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(36),
     supabase.from("posts").select("id,author_id,body,photo_path,visibility,created_at").order("created_at", { ascending: false }).limit(12),
   ]);
   const discoveryPreferences = discoveryPreferencesResult.data as { interests?: string[]; country?: string } | null;
@@ -91,7 +91,10 @@ export default async function Home({
   const upcomingEvents = (eventPreviewResult.data ?? []) as HomeEvent[];
   const recentActivity = ((activityPreviewResult.data ?? []) as HomeActivity[]).filter((item) => !item.actor_id || !mutedMemberIds.has(item.actor_id));
   const announcementPreviews = (announcementPreviewResult.data ?? []) as HomeAnnouncement[];
-  const activeStories = (storyPreviewResult.data ?? []) as HomeStory[];
+  // RLS applies the story audience rules; mirror the feed's mute preference here as well.
+  const activeStories = ((storyPreviewResult.data ?? []) as HomeStory[])
+    .filter((story) => !mutedMemberIds.has(story.author_id))
+    .slice(0, 12);
   let posts = ((postResult.data ?? []) as Post[]).filter((post) => !mutedMemberIds.has(post.author_id));
   const postIds = posts.map((post) => post.id);
 
@@ -395,7 +398,7 @@ export default async function Home({
                 return <Link href="/home/stories" className="reference-story-spotlight" aria-label="Open community stories">
                   {storyPhotoUrls[story.id] ? <img className="reference-story-background" src={storyPhotoUrls[story.id]} alt="" loading="lazy" /> : <span className="reference-story-background reference-story-no-photo" />}
                   <span className="reference-story-shade" />
-                  <span className="reference-story-progress"><i /><i /><i /><i /><i /></span>
+                  <span className="reference-story-progress" aria-hidden="true"><i /></span>
                   <span className="reference-story-author">{avatarUrls[story.author_id] ? <img src={avatarUrls[story.author_id]} alt="" /> : <span className="reference-story-author-fallback">{initialsFromName(author?.display_name || "Member")}</span>}<span><strong>{author?.display_name || "TIZIBANE member"}</strong><small>Community story</small></span></span>
                   <span className="reference-story-caption">{story.caption || "A moment shared with the community"}</span>
                   <span className="reference-story-open">View stories <span aria-hidden="true">↗</span></span>
