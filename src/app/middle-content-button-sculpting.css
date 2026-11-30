@@ -113,6 +113,10 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   button.danger, button.reject, button.delete, button.remove,
   a.danger, a.reject, a.delete, a.remove,
   a[class*="danger"], a[class*="delete"], a[class*="reject"], a[class*="remove"],
+  :is(button, .btn, a, [role="button"])[class*="danger"],
+  :is(button, .btn, a, [role="button"])[class*="delete"],
+  :is(button, .btn, a, [role="button"])[class*="reject"],
+  :is(button, .btn, a, [role="button"])[class*="remove"],
   [role="button"].danger, [role="button"][data-destructive="true"],
   .danger-button, .feature-danger-button,
   [data-variant="danger"], [data-destructive="true"]
@@ -286,6 +290,10 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   button.danger, button.reject, button.delete, button.remove,
   a.danger, a.reject, a.delete, a.remove,
   a[class*="danger"], a[class*="delete"], a[class*="reject"], a[class*="remove"],
+  :is(button, .btn, a, [role="button"])[class*="danger"],
+  :is(button, .btn, a, [role="button"])[class*="delete"],
+  :is(button, .btn, a, [role="button"])[class*="reject"],
+  :is(button, .btn, a, [role="button"])[class*="remove"],
   [role="button"].danger, [role="button"][data-destructive="true"],
   .danger-button, .feature-danger-button,
   [data-variant="danger"], [data-destructive="true"]
@@ -301,6 +309,10 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   button.danger, button.reject, button.delete, button.remove,
   a.danger, a.reject, a.delete, a.remove,
   a[class*="danger"], a[class*="delete"], a[class*="reject"], a[class*="remove"],
+  :is(button, .btn, a, [role="button"])[class*="danger"],
+  :is(button, .btn, a, [role="button"])[class*="delete"],
+  :is(button, .btn, a, [role="button"])[class*="reject"],
+  :is(button, .btn, a, [role="button"])[class*="remove"],
   [role="button"].danger, [role="button"][data-destructive="true"],
   .danger-button, .feature-danger-button,
   [data-variant="danger"], [data-destructive="true"]
