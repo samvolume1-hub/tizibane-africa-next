@@ -308,9 +308,12 @@
   .mobileLabel { max-width: 100%; overflow: hidden; color: inherit; font: 750 10.9px/1.15 "DM Sans",sans-serif; text-overflow: ellipsis; white-space: nowrap; }
   .secondaryRail { display: none; }
   .mobileMorePanel {
-    position: fixed;
+    /* The sidebar uses backdrop-filter, which establishes the containing
+       block for fixed descendants. Anchor this panel to the fixed sidebar
+       instead so it always opens immediately above the bottom navigation. */
+    position: absolute;
     right: 10px;
-    bottom: calc(78px + env(safe-area-inset-bottom,0px));
+    bottom: calc(100% + 14px);
     left: 10px;
     z-index: 1010;
     display: grid;
