@@ -6,15 +6,15 @@ import styles from "./spotlight-vertical-feed.module.css";
 
 type FeedItem = { title: string; source: string; publishedAt: string; summary: string; extendedSummary?: string; articleUrl?: string };
 type Feed = { id: string; label: string; items: FeedItem[] };
-type Topic = { id: string; label: string; images: string[]; fallbackHeadline: string; fallbackPassage: string };
+type Topic = { id: string; label: string; images: string[]; motion: "fade" | "slide" | "rise" | "reveal" | "zoom" | "drift"; fallbackHeadline: string; fallbackPassage: string };
 
 const topics: Topic[] = [
-  { id: "music-reviews", label: "Music Reviews", images: ["/images/1.%20Music%20Reviews.jpg", "/images/1.%20Music%20Reviews2.jpg", "/images/1.%20Music%20Reviews3.jpg", "/images/1.%20Music%20Reviews4.jpg"], fallbackHeadline: "Discover the latest music, artists and releases.", fallbackPassage: "Explore new Zambian releases, emerging artists, music videos and the creative work shaping the local sound. When a current publisher story is available, open it here to read the full report." },
-  { id: "sports-feed", label: "Sports Feed", images: ["/images/2.%20Sports%20Feed.jpg", "/images/Spots.jpg", "/images/Spots2.jpg", "/images/Spots3.jpg"], fallbackHeadline: "The sporting stories and moments everyone is talking about.", fallbackPassage: "Follow Zambian and international sport, including football, athletics and other major competitions. A current publisher report will appear here when available." },
-  { id: "chipata-activities", label: "Chipata Activities", images: ["/images/3.%20Chipata%20Activities.jpg", "/images/chipata%20activities.jpg", "/images/chipata%20activities%202.jpg", "/images/chipata%20activities3.jpg", "/images/CHIPATA%20ACTIVITY.jpg"], fallbackHeadline: "What's happening in Chipata and across Eastern Province.", fallbackPassage: "Discover community developments, local events, people and opportunities around Chipata and Eastern Province. A current local report will appear here when available." },
-  { id: "zambian-politics", label: "Zambian Politics", images: ["/images/4.%20Zambian%20Politics.jpg", "/images/ZAMBIAN%20POLITICS.jpg", "/images/ZAMBIAN%20POLITICS2.jpg"], fallbackHeadline: "The latest developments shaping Zambia.", fallbackPassage: "Read about public policy, parliament, government decisions and civic affairs affecting Zambia. A current publisher report will appear here when available." },
-  { id: "learn-trading", label: "Learn Online Trading", images: ["/images/5.%20Learn%20Online%20Trading.jpg", "/images/ONLINE%20TRADING.jpg", "/images/ONLINE%20TRADING2.jpg", "/images/trade.jpg"], fallbackHeadline: "Build your understanding of markets and responsible trading.", fallbackPassage: "Learn the basics of markets, trading terminology, risk and responsible decision-making. Educational content is not financial advice, and trading can result in losses. A relevant learning article will appear here when available." },
-  { id: "business-hub", label: "Business Hub", images: ["/images/5.%20Business.jpg", "/images/Business.jpg", "/images/Business2.jpg", "/images/Business3.jpg"], fallbackHeadline: "Zambian enterprise, local businesses and new opportunities.", fallbackPassage: "Explore Zambian entrepreneurs, small businesses, markets, services and practical opportunities. A current business report will appear here when available." },
+  { id: "music-reviews", motion: "fade", label: "Music Reviews", images: ["/images/1.%20Music%20Reviews.jpg", "/images/1.%20Music%20Reviews2.jpg", "/images/1.%20Music%20Reviews3.jpg", "/images/1.%20Music%20Reviews4.jpg"], fallbackHeadline: "Discover the latest music, artists and releases.", fallbackPassage: "Explore new Zambian releases, emerging artists, music videos and the creative work shaping the local sound. When a current publisher story is available, open it here to read the full report." },
+  { id: "sports-feed", motion: "slide", label: "Sports Feed", images: ["/images/2.%20Sports%20Feed.jpg", "/images/Spots.jpg", "/images/Spots2.jpg", "/images/Spots3.jpg"], fallbackHeadline: "The sporting stories and moments everyone is talking about.", fallbackPassage: "Follow Zambian and international sport, including football, athletics and other major competitions. A current publisher report will appear here when available." },
+  { id: "chipata-activities", motion: "rise", label: "Chipata Activities", images: ["/images/3.%20Chipata%20Activities.jpg", "/images/chipata%20activities.jpg", "/images/chipata%20activities%202.jpg", "/images/chipata%20activities3.jpg", "/images/CHIPATA%20ACTIVITY.jpg"], fallbackHeadline: "What's happening in Chipata and across Eastern Province.", fallbackPassage: "Discover community developments, local events, people and opportunities around Chipata and Eastern Province. A current local report will appear here when available." },
+  { id: "zambian-politics", motion: "reveal", label: "Zambian Politics", images: ["/images/4.%20Zambian%20Politics.jpg", "/images/ZAMBIAN%20POLITICS.jpg", "/images/ZAMBIAN%20POLITICS2.jpg"], fallbackHeadline: "The latest developments shaping Zambia.", fallbackPassage: "Read about public policy, parliament, government decisions and civic affairs affecting Zambia. A current publisher report will appear here when available." },
+  { id: "learn-trading", motion: "zoom", label: "Learn Online Trading", images: ["/images/5.%20Learn%20Online%20Trading.jpg", "/images/ONLINE%20TRADING.jpg", "/images/ONLINE%20TRADING2.jpg", "/images/trade.jpg"], fallbackHeadline: "Build your understanding of markets and responsible trading.", fallbackPassage: "Learn the basics of markets, trading terminology, risk and responsible decision-making. Educational content is not financial advice, and trading can result in losses. A relevant learning article will appear here when available." },
+  { id: "business-hub", motion: "drift", label: "Business Hub", images: ["/images/5.%20Business.jpg", "/images/Business.jpg", "/images/Business2.jpg", "/images/Business3.jpg"], fallbackHeadline: "Zambian enterprise, local businesses and new opportunities.", fallbackPassage: "Explore Zambian entrepreneurs, small businesses, markets, services and practical opportunities. A current business report will appear here when available." },
 ];
 
 function storyParagraphs(value: string) {
@@ -63,75 +63,151 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
 
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const visibleFrames = new Set<HTMLElement>();
-    const pauseForInteraction = (event: Event) => {
-      const frame = event.currentTarget as HTMLElement;
-      frame.dataset.userPausedUntil = String(performance.now() + 7000);
-    };
+    const HOLD_MS = 4600;
+    const TRANSITION_MS = 700;
+    const INTERACTION_PAUSE_MS = 7000;
+    const RETRY_MS = 500;
+    const timers = new Map<HTMLElement, number>();
+    const indices = new Map<HTMLElement, number>();
+    const pointerStarts = new Map<HTMLElement, number>();
 
-    const applyMotionPreference = () => {
-      frames.forEach((frame) => {
-        frame.dataset.reducedMotion = motionPreference.matches ? "true" : "false";
+    const slidesFor = (frame: HTMLElement) => Array.from(frame.querySelectorAll<HTMLElement>("[data-carousel-slide]"));
+    const setActive = (frame: HTMLElement, nextIndex: number) => {
+      const slides = slidesFor(frame);
+      if (!slides.length) return;
+      const index = (nextIndex + slides.length) % slides.length;
+      indices.set(frame, index);
+      slides.forEach((slide, slideIndex) => {
+        const active = slideIndex === index;
+        slide.dataset.active = active ? "true" : "false";
+        slide.setAttribute("aria-hidden", active ? "false" : "true");
       });
+      const status = frame.querySelector<HTMLElement>("[data-carousel-status]");
+      if (status) status.textContent = String(index + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
     };
-    applyMotionPreference();
+    const clearTimer = (frame: HTMLElement) => {
+      const timer = timers.get(frame);
+      if (timer) window.clearTimeout(timer);
+      timers.delete(frame);
+    };
+    const pause = (frame: HTMLElement) => {
+      frame.dataset.userPausedUntil = String(performance.now() + INTERACTION_PAUSE_MS);
+    };
+    const schedule = (frame: HTMLElement, delay: number) => {
+      clearTimer(frame);
+      const timer = window.setTimeout(() => {
+        timers.delete(frame);
+        if (motionPreference.matches || document.hidden || !visibleFrames.has(frame)) return;
+        const pauseRemaining = Number(frame.dataset.userPausedUntil || 0) - performance.now();
+        if (pauseRemaining > 0) {
+          schedule(frame, Math.min(pauseRemaining, RETRY_MS));
+          return;
+        }
+        setActive(frame, (indices.get(frame) || 0) + 1);
+        schedule(frame, HOLD_MS + TRANSITION_MS);
+      }, delay);
+      timers.set(frame, timer);
+    };
+    const step = (frame: HTMLElement, direction: -1 | 1) => {
+      pause(frame);
+      setActive(frame, (indices.get(frame) || 0) + direction);
+    };
+    const handlePointerDown = (event: PointerEvent) => {
+      const frame = event.currentTarget as HTMLElement;
+      pointerStarts.set(frame, event.clientX);
+      pause(frame);
+    };
+    const handlePointerUp = (event: PointerEvent) => {
+      const frame = event.currentTarget as HTMLElement;
+      const startX = pointerStarts.get(frame);
+      pointerStarts.delete(frame);
+      if (startX === undefined) return;
+      const delta = event.clientX - startX;
+      if (Math.abs(delta) > 38) step(frame, delta < 0 ? 1 : -1);
+    };
+    const handlePointerCancel = (event: PointerEvent) => {
+      const frame = event.currentTarget as HTMLElement;
+      pointerStarts.delete(frame);
+      pause(frame);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const frame = event.currentTarget as HTMLElement;
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        event.preventDefault();
+        step(frame, event.key === "ArrowRight" ? 1 : -1);
+      } else {
+        pause(frame);
+      }
+    };
+    const handleWheel = (event: Event) => pause(event.currentTarget as HTMLElement);
+    const handleControlClick = (event: Event) => {
+      const target = event.target as HTMLElement;
+      const control = target.closest<HTMLElement>("[data-carousel-step]");
+      if (!control) return;
+      event.preventDefault();
+      step(control.closest<HTMLElement>("[data-carousel-style]")!, Number(control.dataset.carouselStep) < 0 ? -1 : 1);
+    };
 
-    frames.forEach((frame) => {
-      frame.addEventListener("pointerdown", pauseForInteraction, { passive: true });
-      frame.addEventListener("wheel", pauseForInteraction, { passive: true });
-      frame.addEventListener("focusin", pauseForInteraction);
-      frame.addEventListener("keydown", pauseForInteraction);
+    frames.forEach((frame, frameIndex) => {
+      indices.set(frame, 0);
+      setActive(frame, 0);
+      frame.addEventListener("pointerdown", handlePointerDown, { passive: true });
+      frame.addEventListener("pointerup", handlePointerUp, { passive: true });
+      frame.addEventListener("pointercancel", handlePointerCancel);
+      frame.addEventListener("wheel", handleWheel, { passive: true });
+      frame.addEventListener("focusin", handleWheel);
+      frame.addEventListener("keydown", handleKeyDown);
+      frame.addEventListener("click", handleControlClick);
+      schedule(frame, HOLD_MS + frameIndex * 350);
     });
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         const frame = entry.target as HTMLElement;
-        frame.dataset.inView = entry.isIntersecting ? "true" : "false";
-        if (entry.isIntersecting) visibleFrames.add(frame);
-        else visibleFrames.delete(frame);
+        if (entry.isIntersecting) {
+          visibleFrames.add(frame);
+          if (!timers.has(frame)) schedule(frame, HOLD_MS);
+        } else {
+          visibleFrames.delete(frame);
+          clearTimer(frame);
+        }
       });
     }, { threshold: 0.25 });
     frames.forEach((frame) => observer.observe(frame));
 
-    let animationFrame = 0;
-    let previousTime = 0;
-    const animate = (time: number) => {
-      if (previousTime && !document.hidden && !motionPreference.matches) {
-        const elapsed = Math.min(time - previousTime, 48);
-        visibleFrames.forEach((frame) => {
-          if (frame.dataset.carouselStyle !== "flow" || Number(frame.dataset.userPausedUntil || 0) > time) return;
-          const track = frame.querySelector<HTMLElement>("[data-carousel-track]");
-          if (!track) return;
-          const loopWidth = track.scrollWidth / 2;
-          if (loopWidth <= track.clientWidth) return;
-          track.scrollLeft += (elapsed * track.clientWidth) / 3000;
-          if (track.scrollLeft >= loopWidth) track.scrollLeft %= loopWidth;
-        });
-      }
-      previousTime = time;
-      animationFrame = window.requestAnimationFrame(animate);
-    };
     const handleMotionChange = () => {
-      applyMotionPreference();
-      previousTime = 0;
-      if (motionPreference.matches) {
-        window.cancelAnimationFrame(animationFrame);
-        animationFrame = 0;
-      } else if (!animationFrame) {
-        animationFrame = window.requestAnimationFrame(animate);
+      frames.forEach((frame) => {
+        frame.dataset.reducedMotion = motionPreference.matches ? "true" : "false";
+        clearTimer(frame);
+        if (!motionPreference.matches && visibleFrames.has(frame)) schedule(frame, HOLD_MS);
+      });
+    };
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        frames.forEach(clearTimer);
+        return;
       }
+      frames.forEach((frame) => {
+        if (!motionPreference.matches && visibleFrames.has(frame)) schedule(frame, HOLD_MS);
+      });
     };
     motionPreference.addEventListener("change", handleMotionChange);
-    if (!motionPreference.matches) animationFrame = window.requestAnimationFrame(animate);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    frames.forEach((frame) => { frame.dataset.reducedMotion = motionPreference.matches ? "true" : "false"; });
 
     return () => {
-      window.cancelAnimationFrame(animationFrame);
       observer.disconnect();
       motionPreference.removeEventListener("change", handleMotionChange);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       frames.forEach((frame) => {
-        frame.removeEventListener("pointerdown", pauseForInteraction);
-        frame.removeEventListener("wheel", pauseForInteraction);
-        frame.removeEventListener("focusin", pauseForInteraction);
-        frame.removeEventListener("keydown", pauseForInteraction);
+        clearTimer(frame);
+        frame.removeEventListener("pointerdown", handlePointerDown);
+        frame.removeEventListener("pointerup", handlePointerUp);
+        frame.removeEventListener("pointercancel", handlePointerCancel);
+        frame.removeEventListener("wheel", handleWheel);
+        frame.removeEventListener("focusin", handleWheel);
+        frame.removeEventListener("keydown", handleKeyDown);
+        frame.removeEventListener("click", handleControlClick);
       });
     };
   }, []);
@@ -207,20 +283,22 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
           return (
             <Fragment key={topic.id}>
             <article className={styles.card} id={"spotlight-card-" + topic.id} key={topic.id}>
-              <div className={styles.imageFrame} data-carousel-style="flow" role="group" aria-label={topic.label + " photo carousel"} tabIndex={0}>
+              <div className={styles.imageFrame} data-carousel-style={topic.motion} role="group" aria-label={topic.label + " photo carousel"} tabIndex={0}>
                 <div className={styles.imageTrack} data-carousel-track>
-                  {[...topic.images, ...topic.images].map((image, imageIndex) => {
-                    const duplicate = imageIndex >= topic.images.length;
-                    const originalIndex = imageIndex % topic.images.length;
-                    return (
-                      <div className={styles.imageSlide} key={imageIndex} aria-hidden={duplicate || undefined}>
-                        <img src={image} alt={duplicate ? "" : topic.label + " photo " + (originalIndex + 1)} loading={index === 0 && imageIndex === 0 ? "eager" : "lazy"} decoding="async" />
-                        {!duplicate && <span className={styles.imageCount}>{String(originalIndex + 1).padStart(2, "0")} / {String(topic.images.length).padStart(2, "0")}</span>}
-                      </div>
-                    );
-                  })}
+                  {topic.images.map((image, imageIndex) => (
+                    <div className={styles.imageSlide} key={imageIndex} data-carousel-slide data-active={imageIndex === 0 ? "true" : "false"} aria-hidden={imageIndex !== 0}>
+                      <img src={image} alt={topic.label + " photo " + (imageIndex + 1)} loading={index === 0 && imageIndex === 0 ? "eager" : "lazy"} decoding="async" />
+                    </div>
+                  ))}
                 </div>
-                {topic.images.length > 1 && <span className={styles.carouselHint}>Swipe to see more photos →</span>}
+                <span className={styles.imageCount} data-carousel-status>01 / {String(topic.images.length).padStart(2, "0")}</span>
+                {topic.images.length > 1 && <>
+                  <span className={styles.carouselHint}>Swipe or use arrows to explore</span>
+                  <div className={styles.carouselControls}>
+                    <button type="button" data-carousel-step="-1" aria-label={"Previous " + topic.label + " photo"}>‹</button>
+                    <button type="button" data-carousel-step="1" aria-label={"Next " + topic.label + " photo"}>›</button>
+                  </div>
+                </>}
               </div>
               <button
                 type="button"

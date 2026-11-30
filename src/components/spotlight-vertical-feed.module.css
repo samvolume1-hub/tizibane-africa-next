@@ -92,21 +92,61 @@
 @media(prefers-reduced-motion:reduce){.storyChoice,.readMoreButton{transition:none}.storyChoice:hover,.readMoreButton:hover{transform:none}}
 
 
-/* Native, touch-friendly photo carousel using only the supplied Spotlight assets. */
-.imageFrame{display:block;position:relative;overflow:hidden}
-.imageTrack{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#9a7ab0 transparent;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
-.imageSlide{position:relative;display:block;flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
-.imageSlide img{display:block;width:100%;height:100%;object-fit:cover}
-.imageCount{position:absolute;right:12px;top:12px;z-index:2;padding:6px 9px;border-radius:999px;background:rgba(20,12,28,.78);color:#fff;font-size:10px;font-weight:900;letter-spacing:.06em}
-.carouselHint{position:absolute;left:12px;bottom:12px;z-index:2;padding:6px 10px;border-radius:999px;background:rgba(20,12,28,.78);color:#fff;font-size:10px;font-weight:800;pointer-events:none}
-.imageTrack:focus-visible{outline:3px solid #8b5caf;outline-offset:-3px}
-@media(prefers-reduced-motion:reduce){.imageTrack{scroll-behavior:auto}}
+/* Calm, paced Spotlight carousels: hold, transition, hold. */
+.imageFrame[data-carousel-style]{
+  position:relative;display:block;width:100%;aspect-ratio:16/7;overflow:hidden;
+  isolation:isolate;background:#d9c2ed;touch-action:pan-y;
+}
+.imageTrack{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#d9c2ed}
+.imageSlide{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  opacity:0;pointer-events:none;transform:translate3d(0,0,0) scale(1);
+  transition:opacity 680ms ease,transform 680ms cubic-bezier(.2,.7,.25,1),clip-path 680ms ease;
+  will-change:opacity,transform;z-index:0;
+}
+.imageSlide[data-active="true"]{opacity:1;pointer-events:auto;transform:translate3d(0,0,0) scale(1);z-index:1}
+.imageSlide img{
+  display:block;width:100%;height:100%;object-fit:contain;object-position:center;
+  background:#d9c2ed;transform:none!important;transition:none!important;
+}
+.cardTrigger:hover .imageFrame .imageSlide img{transform:none!important}
 
+/* Each topic has a distinct but deliberately restrained transition character. */
+.imageFrame[data-carousel-style="fade"] .imageSlide{transform:scale(1.012)}
+.imageFrame[data-carousel-style="fade"] .imageSlide[data-active="true"]{transform:scale(1)}
+.imageFrame[data-carousel-style="slide"] .imageSlide{transform:translate3d(22px,0,0)}
+.imageFrame[data-carousel-style="slide"] .imageSlide[data-active="true"]{transform:translate3d(0,0,0)}
+.imageFrame[data-carousel-style="rise"] .imageSlide{transform:translate3d(0,12px,0)}
+.imageFrame[data-carousel-style="rise"] .imageSlide[data-active="true"]{transform:translate3d(0,0,0)}
+.imageFrame[data-carousel-style="reveal"] .imageSlide{clip-path:inset(0 0 0 12%);transform:translate3d(8px,0,0)}
+.imageFrame[data-carousel-style="reveal"] .imageSlide[data-active="true"]{clip-path:inset(0 0 0 0);transform:translate3d(0,0,0)}
+.imageFrame[data-carousel-style="zoom"] .imageSlide{transform:scale(1.045)}
+.imageFrame[data-carousel-style="zoom"] .imageSlide[data-active="true"]{transform:scale(1)}
+.imageFrame[data-carousel-style="drift"] .imageSlide{transform:translate3d(0,8px,0) scale(1.008)}
+.imageFrame[data-carousel-style="drift"] .imageSlide[data-active="true"]{transform:translate3d(0,0,0) scale(1)}
 
-/* All six Spotlight photo carousels advance at one full slide per 3 seconds. */
-.imageFrame[data-carousel-style]{overflow:hidden}
-.imageTrack{display:flex;width:100%;height:100%;min-height:100%;gap:0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scroll-behavior:auto}
-.imageTrack::-webkit-scrollbar{display:none}
-.imageSlide{position:relative;flex:0 0 100%;width:100%;height:100%;min-width:100%;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
-.imageSlide img{width:100%;height:100%;object-fit:cover}
-@media(prefers-reduced-motion:reduce){.imageTrack{scroll-behavior:auto;scroll-snap-type:x mandatory}}
+.imageCount{
+  position:absolute;right:12px;top:12px;z-index:3;padding:6px 9px;border:1px solid rgba(255,255,255,.45);
+  border-radius:999px;background:rgba(20,12,28,.78);color:#fff!important;font-size:10px;font-weight:900;letter-spacing:.06em;
+}
+.carouselHint{
+  position:absolute;left:12px;bottom:12px;z-index:3;padding:6px 10px;border-radius:999px;
+  background:rgba(20,12,28,.72);color:#fff;font-size:10px;font-weight:800;pointer-events:none;
+}
+.carouselControls{position:absolute;right:12px;bottom:12px;z-index:4;display:flex;gap:7px}
+.carouselControls button{
+  display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid rgba(255,255,255,.65);
+  border-radius:50%;background:rgba(30,18,40,.78);color:#fff;font-size:23px;line-height:1;cursor:pointer;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)
+}
+.carouselControls button:hover{background:rgba(70,42,91,.94)}
+.carouselControls button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.imageFrame:focus-visible{outline:3px solid #8b5caf;outline-offset:-3px}
+@media(max-width:640px){
+  .imageFrame[data-carousel-style]{aspect-ratio:16/10}
+  .carouselHint{max-width:calc(100% - 112px);font-size:9px}
+  .carouselControls button{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  .imageSlide{transition:none!important;will-change:auto}
+}
