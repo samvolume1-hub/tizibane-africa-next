@@ -253,7 +253,6 @@ export default async function Home({
 
           <div className="feed-heading home-feed-heading">
             <div><span className="eyebrow">CONTENT YOU MIGHT BE INTERESTED IN</span><h2>What's happening</h2></div>
-            <span className="muted">Based on your interests, location, country and community activity</span>
           </div>
 
           {postResult.error ? (
