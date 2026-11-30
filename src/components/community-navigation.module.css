@@ -227,7 +227,6 @@
     border-color: var(--tizibane-nav-active-border);
     background: var(--tizibane-nav-active);
     color: var(--tizibane-nav-active-text);
-    outline: none;
   }
   .mobileMorePanel {
     position: fixed;
@@ -970,7 +969,6 @@
     border-color: var(--tizibane-nav-active-border);
     background: var(--tizibane-nav-active);
     color: var(--tizibane-nav-active-text);
-    outline: none;
   }
   :global(.app-layout):has(.reference-right-rail) .mobileMorePanel {
     position: fixed;
