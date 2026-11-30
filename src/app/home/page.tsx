@@ -183,7 +183,7 @@ export default async function Home({
         <header className="topbar reference-topbar">
           <h1>Community</h1>
           <form action="/home/people" method="get" role="search" className="reference-search"><span aria-hidden="true">⌕</span><input name="q" type="search" placeholder="Search TIZIBANE" aria-label="Search members" /></form>
-          <div className="reference-top-actions"><Link href="/home/notifications" aria-label="Notifications">♧</Link><Link href="/home/messages" aria-label="Messages">▤</Link><Link href="/home/profile" className="reference-top-avatar" aria-label="Your profile">{avatarUrls[user.id] ? <img src={avatarUrls[user.id]} alt="" /> : initialsFromName(displayName)}</Link></div>
+          <div className="reference-top-actions"><Link href="/home/messages" aria-label="Messages">▤</Link><Link href="/home/profile" className="reference-top-avatar" aria-label="Your profile">{avatarUrls[user.id] ? <img src={avatarUrls[user.id]} alt="" /> : initialsFromName(displayName)}</Link></div>
         </header>
         <div className="app-content community-home-page">
           <section className="reference-stories-strip" aria-label="Community stories">
