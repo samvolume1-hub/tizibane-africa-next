@@ -187,7 +187,15 @@ export default async function Home({
         <header className="topbar reference-topbar">
           <h1>Community</h1>
           <form action="/home/people" method="get" role="search" className="reference-search"><span aria-hidden="true">⌕</span><input name="q" type="search" placeholder="Search TIZIBANE" aria-label="Search members" /></form>
-          <div className="reference-top-actions"><Link href="/home/messages" aria-label="Messages">▤</Link><Link href="/home/profile" className="reference-top-avatar" aria-label="Your profile">{avatarUrls[user.id] ? <img src={avatarUrls[user.id]} alt="" /> : initialsFromName(displayName)}</Link></div>
+          <div className="reference-top-actions">
+            <Link href="/home/notifications" aria-label="Notifications" title="Notifications" className="reference-top-action">
+              <svg className="reference-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+            </Link>
+            <Link href="/home/messages" aria-label="Messages" title="Messages" className="reference-top-action">
+              <svg className="reference-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.98L3 21l1.98-5.5A8.7 8.7 0 0 1 4 11.5 8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11.5h.01M12.5 11.5h.01M17 11.5h.01"/></svg>
+            </Link>
+            <Link href="/home/profile" className="reference-top-avatar" aria-label="Your profile">{avatarUrls[user.id] ? <img src={avatarUrls[user.id]} alt="" /> : initialsFromName(displayName)}</Link>
+          </div>
         </header>
         <div className="app-content community-home-page">
           <section className="reference-stories-strip" aria-label="Community stories">
