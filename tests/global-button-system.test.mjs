@@ -184,3 +184,9 @@ test("centre-column semantic variants and interaction precedence are preserved",
   assert.match(middleCss, /:focus-visible/);
   assert.match(middleCss, /prefers-reduced-motion/);
 });
+
+test("story viewer controls retain their photo-safe dark surface with tactile depth", () => {
+  assert.match(middleCss, /photo-safe dark face/);
+  assert.match(middleCss, /\.reference-stories-page \.immersive-story-heading/);
+  assert.match(middleCss, /background-color: rgba\(35,22,52,\.92\) !important/);
+});
