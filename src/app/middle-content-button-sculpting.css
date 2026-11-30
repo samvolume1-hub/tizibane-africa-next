@@ -678,7 +678,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 }
 
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-  button, .btn, a[role="button"], [role="button], [role="tab"]
+  button, .btn, a[role="button"], [role="button"], [role="tab"]
 ):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]),
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   .reaction-choice, .reaction-menu > summary
