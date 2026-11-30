@@ -549,9 +549,9 @@ Copy and complete this section after each work session.
 - The references establish a soft lavender/pink atmosphere, floating softly elevated card surfaces, tactile purple active controls, and clearly separated raised navigation tabs.
 
 ### Implementation
-- Replaced the earlier light-only draft stylesheet with a shared authenticated-app design layer in src/app/soft-3d-lavender.css.
-- Applied coordinated light and dark tokens, soft ambient canvas treatments, raised cards, tactile primary/secondary controls, elevated navigation surfaces, selected tab states, and improved field contrast.
-- Kept all selectors scoped under .app-layout; public Welcome and Log in routes are outside this scope.
+- Replaced the earlier light-only draft stylesheet with a shared design layer in src/app/soft-3d-lavender.css.
+- Applied coordinated light and dark tokens, soft ambient canvas treatments, raised cards, tactile primary/secondary controls, elevated navigation surfaces, selected tab states, and improved field contrast across the app shell.
+- Added route-specific styling for account creation and registration confirmation, while excluding the public Welcome and Log in routes.
 - Retained the existing navigation DOM, routes, labels, ordering, event handlers, and feature functionality. This is a visual redesign only.
 - No Supabase, hosting, environment-variable, authentication, database, or member-data changes.
 
