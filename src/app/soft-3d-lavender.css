@@ -343,3 +343,105 @@ html[data-theme="dark"] .app-layout .app-content .message-theirs { background: #
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Public account creation is included in the redesign; the Welcome and Log in routes are not. */
+html:not([data-theme="dark"]) .auth-wrap:not(.login-page) {
+  min-height: 100svh;
+  padding: clamp(20px, 5vw, 56px) 16px;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(224,190,210,.28), transparent 38%),
+    radial-gradient(ellipse at 90% 12%, rgba(180,157,207,.25), transparent 40%),
+    linear-gradient(145deg, #e9e5ef, #ded7e8);
+  color: #292333;
+}
+html:not([data-theme="dark"]) .auth-wrap:not(.login-page) .auth-card {
+  width: min(100%, 520px);
+  padding: clamp(24px, 4vw, 38px);
+  border: 1px solid #d6cce0;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fcfafd, #f2edf6);
+  color: #292333;
+  box-shadow: 0 16px 34px rgba(54,39,69,.14), 0 1px 0 #fff inset;
+}
+html:not([data-theme="dark"]) .auth-wrap:not(.login-page) .auth-card :is(h1,h2,p,label,strong) {
+  color: #292333;
+}
+html:not([data-theme="dark"]) .auth-wrap:not(.login-page) .auth-card .muted {
+  color: #6e6678;
+}
+html:not([data-theme="dark"]) .auth-wrap:not(.login-page) .auth-card :is(input:not([type="file"]),select,textarea) {
+  border: 1px solid #d8cfe2;
+  border-radius: 11px;
+  background: #fff;
+  color: #292333;
+  padding: 12px 13px;
+}
+html:not([data-theme="dark"]) .auth-wrap:not(.login-page) .auth-card .btn {
+  border: 1px solid #b59bc9;
+  border-radius: 12px;
+  background: linear-gradient(180deg,#79579a,#62417f);
+  color: #fff;
+  box-shadow: 0 4px 0 #4f3268, 0 7px 13px rgba(62,42,80,.15);
+}
+html:not([data-theme="dark"]) .auth-wrap:not(.login-page) .signup-step {
+  margin-top: 14px;
+  padding: 17px;
+  border: 1px solid #d8cfe2;
+  border-radius: 16px;
+  background: #f7f3fa;
+  box-shadow: 0 4px 10px rgba(54,39,69,.07), 0 1px 0 #fff inset;
+}
+html:not([data-theme="dark"]) .auth-wrap:not(.login-page) .signup-step :is(h2,p,span) {
+  color: #292333;
+}
+html[data-theme="dark"] .auth-wrap:not(.login-page) {
+  min-height: 100svh;
+  padding: clamp(20px, 5vw, 56px) 16px;
+  background: linear-gradient(145deg,#130e1b,#21152c) !important;
+  color: #fbf8ff !important;
+}
+html[data-theme="dark"] .auth-wrap:not(.login-page) .auth-card {
+  width: min(100%,520px);
+  padding: clamp(24px,4vw,38px);
+  border: 1px solid #51405f !important;
+  border-radius: 24px;
+  background: linear-gradient(145deg,#2b2037,#241a30) !important;
+  color: #fbf8ff !important;
+  box-shadow: 0 16px 34px rgba(0,0,0,.32),0 1px 0 rgba(255,255,255,.05) inset !important;
+}
+html[data-theme="dark"] .auth-wrap:not(.login-page) .auth-card :is(h1,h2,p,label,strong,span) {
+  color: #fbf8ff !important;
+  -webkit-text-fill-color: #fbf8ff !important;
+}
+html[data-theme="dark"] .auth-wrap:not(.login-page) .auth-card .muted {
+  color: #cbbbd7 !important;
+  -webkit-text-fill-color: #cbbbd7 !important;
+}
+html[data-theme="dark"] .auth-wrap:not(.login-page) .auth-card :is(input:not([type="file"]),select,textarea) {
+  border: 1px solid #5a4669 !important;
+  border-radius: 11px;
+  background: #17111f !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html[data-theme="dark"] .auth-wrap:not(.login-page) .auth-card .btn {
+  border: 1px solid #a783c0 !important;
+  border-radius: 12px;
+  background: linear-gradient(180deg,#795395,#5c3c73) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: 0 4px 0 #392545,0 7px 13px rgba(0,0,0,.28) !important;
+}
+html[data-theme="dark"] .auth-wrap:not(.login-page) .signup-step {
+  margin-top: 14px;
+  padding: 17px;
+  border: 1px solid #51405f !important;
+  border-radius: 16px;
+  background: #30223d !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,.2) !important;
+}
+html[data-theme="dark"] .auth-wrap:not(.login-page) .signup-success-mark {
+  color: #fff !important;
+  background: #62417f !important;
+}
