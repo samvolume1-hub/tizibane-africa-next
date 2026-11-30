@@ -108,3 +108,10 @@ test("responsive layout declares distinct phone, tablet, compact desktop and wid
   assert.match(css, /@media\s*\(min-width:\s*1025px\)\s*and\s*\(max-width:\s*1180px\)/);
   assert.match(css, /@media\s*\(min-width:\s*1181px\)/);
 });
+
+
+test("reference GUI preserves the locked shared application canvas in both themes", () => {
+  assert.match(css, /body \.app-layout:has\(\.reference-right-rail\)\s*\{[^}]*background:\s*var\(--tz-page\)/s);
+  assert.match(css, /\.app-layout:has\(\.reference-right-rail\) > \.app-main\s*\{[^}]*background:\s*var\(--tz-page\)/s);
+  assert.doesNotMatch(css, /background:\s*#(?:f1eef8|f7f5fc|100b19)\s*;/i);
+});
