@@ -66,7 +66,6 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   width: 100%;
   min-width: 0;
   border: 0;
-  outline: 0;
   padding: 10px 0;
   background: transparent;
   color: #17143b;
@@ -812,7 +811,7 @@ html[data-theme="dark"] .social-profile-stats strong { color: #e5d1ff; }
 }
 .reference-action-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .reference-top-actions .reference-top-action { display: grid; place-items: center; }
-.reference-search input:focus-visible { outline: 2px solid #8b55d8; outline-offset: 2px; border-radius: 6px; }
+body .app-layout:has(.reference-right-rail) > .app-main .reference-search input:focus-visible { outline: 2px solid #8b55d8; outline-offset: 2px; border-radius: 6px; }
 .reference-profile-heading,.reference-rail-card,.reference-profile-card { min-width: 0; }
 .reference-trend-row strong,.reference-suggestion-row strong,.reference-event-row strong { overflow-wrap: anywhere; }
 html[data-theme="dark"] body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
