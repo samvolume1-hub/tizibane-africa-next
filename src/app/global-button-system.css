@@ -274,6 +274,7 @@ body .app-layout input:is([type="checkbox"], [type="radio"]):disabled {
 
 /* Selected/current states take priority over hover and pressed feedback.
    Destructive and disabled controls are explicitly excluded. */
+body .app-layout .mobile-bottom-nav .mobile-more-menu > summary[aria-expanded="true"]:not([aria-disabled="true"]):not([aria-busy="true"]),
 body .app-layout :is(
   button,
   .btn,
@@ -286,8 +287,7 @@ body .app-layout :is(
   nav[aria-label="Main navigation"] a,
   nav[aria-label="Mobile navigation"] a,
   nav[aria-label="Additional destinations and page controls"] a,
-  .mobile-bottom-nav .mobile-more-menu > summary[aria-expanded="true"]
-):is([aria-pressed="true"], [aria-current="page"], [aria-selected="true"], [aria-expanded="true"]):not([aria-busy="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(:disabled):not([aria-disabled="true"]) {
+):is([aria-pressed="true"], [aria-current="page"], [aria-selected="true"]):not([aria-busy="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(:disabled):not([aria-disabled="true"]) {
   border-color: var(--tz-button-primary-border);
   background-color: var(--tz-button-primary-bottom);
   background-image:
@@ -547,7 +547,16 @@ body .app-layout :is(
   .feature-secondary-button,
   [data-variant="secondary"],
   [data-appearance="soft"],
-  .mobile-bottom-nav .mobile-more-menu > summary
+  .mobile-bottom-nav .mobile-more-menu > summary,
+  a[class*="Button"]:not(.reference-top-avatar),
+  a[class*="button"]:not(.reference-top-avatar),
+  a[class*="action"]:not(.reference-top-avatar),
+  nav[aria-label="Main navigation"] a:not(.reference-top-avatar),
+  nav[aria-label="Mobile navigation"] a:not(.reference-top-avatar),
+  nav[aria-label="Additional destinations and page controls"] a:not(.reference-top-avatar),
+  .reference-top-actions > a:not(.reference-top-avatar),
+  .reference-stories-page .immersive-story-heading summary,
+  .reference-stories-page .story-viewer-footer nav a
 ):is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
   opacity: .56 !important;
   cursor: not-allowed !important;
@@ -566,6 +575,22 @@ html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[
 html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button:is([disabled], [aria-disabled="true"], [aria-busy="true"]),
 html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and page controls"] a:is([aria-disabled="true"], [aria-busy="true"]),
 html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and page controls"] button:is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
+  opacity: .56 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: saturate(.4) !important;
+}
+
+html:not([data-theme="dark"]) .app-layout .community-nav-section .side-nav a:is([aria-disabled="true"], [aria-busy="true"]),
+html:not([data-theme="dark"]) .app-layout .mobile-bottom-nav > a:is([aria-disabled="true"], [aria-busy="true"]),
+html:not([data-theme="dark"]) .app-layout .mobile-more-panel > a:is([aria-disabled="true"], [aria-busy="true"]),
+html:not([data-theme="dark"]) .app-layout .mobile-bottom-nav .mobile-more-menu > summary:is([aria-disabled="true"], [aria-busy="true"]),
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a:is([aria-disabled="true"], [aria-busy="true"]),
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a:is([aria-disabled="true"], [aria-busy="true"]),
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button:is([disabled], [aria-disabled="true"], [aria-busy="true"]),
+html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] a:is([aria-disabled="true"], [aria-busy="true"]),
+html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] button:is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
   opacity: .56 !important;
   cursor: not-allowed !important;
   box-shadow: none !important;
