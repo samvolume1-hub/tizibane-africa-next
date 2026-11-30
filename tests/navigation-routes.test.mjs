@@ -96,3 +96,28 @@ test("narrow mobile navigation preserves 44px touch widths and selected More ele
   assert.match(navigationCss, /\.mobileMorePanel \.moreLink\[aria-current="page"\]\s*\{[^}]*box-shadow:[\s\S]*?!important/s);
   assert.match(navigationCss, /html\[data-theme="dark"\]\) \.mobileMorePanel \.moreLink\[aria-current="page"\]/);
 });
+
+
+test("More-panel selected states remain selected on hover and focus in both themes", () => {
+  const navigationCss = readFileSync(
+    resolve(root, "src/components/community-navigation.module.css"),
+    "utf8",
+  );
+
+  assert.match(navigationCss, /\.mobileMorePanel \.moreLink\[aria-current="page"\]:is\(:hover, :focus-visible\)[\s\S]*?background: linear-gradient\(180deg, #8a5bab 0%, #674080 100%\) !important/);
+  assert.match(navigationCss, /html\[data-theme="dark"\]\) \.mobileMorePanel \.moreLink\[aria-current="page"\],[\s\S]*?linear-gradient\(180deg, #805b9e 0%, #5b3b76 100%\) !important/);
+  assert.match(navigationCss, /html\[data-theme="dark"\]\) \.mobileMorePanel \.moreLink \{[\s\S]*?background: linear-gradient\(180deg, #3b2948 0%, #2d1e39 100%\) !important/);
+});
+
+test("Escape closes More and restores focus to the matching trigger", () => {
+  const navigationSource = readFileSync(
+    resolve(root, "src/components/community-navigation.tsx"),
+    "utf8",
+  );
+
+  assert.match(navigationSource, /useRef<HTMLButtonElement>\(null\)/);
+  assert.match(navigationSource, /desktopMoreTriggerRef/);
+  assert.match(navigationSource, /mobileMoreTriggerRef/);
+  assert.match(navigationSource, /if \(moreOpen\)[\s\S]*?window\.matchMedia\("\(max-width: 820px\)"\)\.matches[\s\S]*?\.current\?\.focus\(\)/);
+  assert.doesNotMatch(navigationSource, /id="tizibane-more-destinations"[\s\S]*?onKeyDown=/);
+});
