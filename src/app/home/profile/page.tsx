@@ -44,14 +44,15 @@ export default async function ProfilePage({
     .maybeSingle();
 
   const profile = data as Profile | null;
-  const { data: discoveryPreferences } = await supabase
-    .from("member_discovery_preferences")
-    .select("interests,country")
-    .eq("user_id", user.id)
-    .maybeSingle();
+  const [discoveryPreferencesResult, postCountResult, storyCountResult] = await Promise.all([
+    supabase.from("member_discovery_preferences").select("interests,country").eq("user_id", user.id).maybeSingle(),
+    supabase.from("posts").select("id", { count: "exact", head: true }).eq("author_id", user.id),
+    supabase.from("stories").select("id", { count: "exact", head: true }).eq("author_id", user.id),
+  ]);
+  const discoveryPreferences = discoveryPreferencesResult.data;
   const selectedInterests = new Set((discoveryPreferences?.interests ?? []) as string[]);
-  const { count: postCount } = await supabase.from("posts").select("id", { count: "exact", head: true }).eq("author_id", user.id);
-  const { count: storyCount } = await supabase.from("stories").select("id", { count: "exact", head: true }).eq("author_id", user.id);
+  const postCount = postCountResult.count;
+  const storyCount = storyCountResult.count;
   const profileName = profile?.display_name || String(user.user_metadata?.display_name || user.email?.split("@")[0] || "Member");
   const profileInitials = profileName.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase() || "M";
   let avatarUrl: string | null = null;
