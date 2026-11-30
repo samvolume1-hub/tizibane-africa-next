@@ -762,7 +762,7 @@ html:not([data-theme="dark"]) .app-layout .mobile-more-panel > a {
 
 /* State precedence: disabled > destructive > selected > hover > pressed > default. */
 body .app-layout :is(button, input:is([type="button"], [type="submit"], [type="reset"]), .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"], .photo-picker, .messages-open-full, .messages-back-to-chats):is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
-  opacity: .56 !important; cursor: not-allowed !important; box-shadow: none !important; transform: none !important; filter: saturate(.4); pointer-events: none;
+  opacity: .56 !important; cursor: not-allowed !important; box-shadow: none !important; transform: none !important; filter: saturate(.4);
 }
 body .app-layout :is(button, input:is([type="button"], [type="submit"], [type="reset"]), .btn, a[role="button"], [role="button"], [role="menuitem"]):is(.danger, .reject, .delete, .remove, .danger-button, .feature-danger-button, [data-variant="danger"], [data-destructive="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]) {
   border-color: #a93648 !important; background-image: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 52%), linear-gradient(145deg, #cf6675, #963244) !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
