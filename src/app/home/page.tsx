@@ -44,7 +44,7 @@ type HomeStory = { id: string; author_id: string; caption: string; photo_path: s
 export default async function Home({
   searchParams,
 }: {
-  searchParams: Promise<{ posted?: string; commented?: string; error?: string; welcome?: string; updated?: string; deleted?: string; cleanup?: string }>;
+  searchParams: Promise<{ posted?: string; commented?: string; error?: string; welcome?: string; updated?: string; deleted?: string; cleanup?: string; q?: string }>;
 }) {
   const params = await searchParams;
   let supabase;
@@ -182,7 +182,7 @@ export default async function Home({
       <section className="app-main">
         <header className="topbar reference-topbar">
           <h1>Community</h1>
-          <form action="/home/people" method="get" role="search" className="reference-search"><span aria-hidden="true">⌕</span><input name="q" type="search" placeholder="Search TIZIBANE" aria-label="Search members" /></form>
+          <form action="/home/people" method="get" role="search" className="reference-search"><span aria-hidden="true">⌕</span><input name="q" type="search" placeholder="Search TIZIBANE" aria-label="Search members" defaultValue={params.q ?? ""} /></form>
           <div className="reference-top-actions">
             <Link href="/home/notifications" aria-label="Notifications" title="Notifications" className="reference-top-action">
               <svg className="reference-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
@@ -200,7 +200,7 @@ export default async function Home({
               <Link className="reference-story-tile reference-add-story" href="/home/stories"><span className="reference-story-add">＋</span><strong>Add Story</strong></Link>
               {activeStories.slice(0, 6).map((story) => {
                 const author = profileById.get(story.author_id);
-                return <Link className="reference-story-tile" href="/home/stories" key={story.id} aria-label={`Open story by ${author?.display_name || "TIZIBANE member"}`}>
+                return <Link className="reference-story-tile" href={`/home/stories#story-${story.id}`} key={story.id} aria-label={`Open story by ${author?.display_name || "TIZIBANE member"}`}>
                   <span className="reference-story-ring">{avatarUrls[story.author_id] ? <img src={avatarUrls[story.author_id]} alt="" loading="lazy" /> : <span>{initialsFromName(author?.display_name || "Member")}</span>}</span>
                   <strong>{author?.display_name || "Member"}</strong>
                 </Link>;
@@ -328,7 +328,7 @@ export default async function Home({
               {storyPreviewResult.error ? <div className="reference-story-empty" role="status"><span className="reference-story-empty-icon" aria-hidden="true">✦</span><strong>Stories are temporarily unavailable.</strong><p>Please try again in a moment.</p></div> : activeStories.length ? (() => {
                 const story = activeStories[0];
                 const author = profileById.get(story.author_id);
-                return <Link href="/home/stories" className="reference-story-spotlight" aria-label="Open community stories">
+                return <Link href={`/home/stories#story-${story.id}`} className="reference-story-spotlight" aria-label={`Open story by ${author?.display_name || "TIZIBANE member"}`}>
                   {storyPhotoUrls[story.id] ? <img className="reference-story-background" src={storyPhotoUrls[story.id]} alt="" loading="lazy" /> : <span className="reference-story-background reference-story-no-photo" />}
                   <span className="reference-story-shade" />
                   <span className="reference-story-progress" aria-hidden="true"><i /></span>
