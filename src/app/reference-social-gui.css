@@ -193,9 +193,6 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   gap: 17px;
 }
 .reference-feed-column { min-width: 0; }
-.community-home-page .welcome-home,
-.community-home-page .home-quick-actions,
-.community-home-page .home-announcement-strip { display: none; }
 .community-home-page .home-composer {
   margin: 0 0 16px;
   padding: 15px;
@@ -257,7 +254,6 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
 .community-home-page .comment-form { margin: 0 14px 14px; }
 .community-home-page .comment-form input { background: #faf9fd; color: #211947; }
 .community-home-page .home-discovery-grid, .community-home-page .home-recent-activity { margin-top: 16px; }
-.community-home-page .home-account-note { display: none; }
 .reference-story-viewer { position: sticky; top: 94px; min-width: 0; }
 .reference-story-spotlight {
   position: relative;
