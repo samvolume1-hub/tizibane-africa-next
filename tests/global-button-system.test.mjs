@@ -49,6 +49,9 @@ test("primary actions, navigation, menu items and known app CTAs are covered", (
   ]) assert.ok(css.includes(selector), "Missing control coverage: " + selector);
   assert.match(css, /--tz-button-shadow:/);
   assert.match(css, /--tz-button-shadow-hover:/);
+  assert.match(css, /button:not\(\[role="switch"\]\)/);
+  assert.match(css, /a\[role="button"\]:not\(\.reference-top-avatar\)/);
+  assert.match(css, /\[role="menuitem"\]:not\(\.danger\)/);
 });
 
 test("light and dark palettes define separate primary and secondary tokens", () => {
@@ -102,6 +105,7 @@ test("disabled and busy controls have the highest state precedence", () => {
 test("tabs, switches, native checkbox/radio and icon-only controls have dedicated rules", () => {
   assert.match(css, /body \.app-layout \[role="tab"\]/);
   assert.match(css, /body \.app-layout \[role="switch"\]/);
+  assert.match(css, /body \.app-layout \[role="switch"\]\s*\{\s*background-image: none/);
   assert.match(css, /input:is\(\[type="checkbox"\], \[type="radio"\]\)[\s\S]*drop-shadow/);
   assert.match(css, /\.icon-button/);
   assert.match(css, /\.icon-btn/);
