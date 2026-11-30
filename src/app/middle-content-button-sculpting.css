@@ -19,6 +19,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   a[class*="action"],
   a[class*="Button"],
   a[class*="button"],
+  [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
   .groups-category-chips a,
   .social-profile-tabs a,
   .group-card-actions a,
@@ -224,6 +225,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
   input:is([type="button"],[type="submit"],[type="reset"]),
   a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+  [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
   .photo-picker, .profile-image-picker, .content-menu-file
 ):is([aria-pressed="true"],[aria-current="page"],[aria-selected="true"]) {
   border-color: var(--tz-button-primary-border) !important;
@@ -240,6 +242,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
   input:is([type="button"],[type="submit"],[type="reset"]),
   a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+  [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
   .photo-picker, .profile-image-picker, .content-menu-file,
   .text-action, .btn-secondary, .button-secondary, .feature-secondary-button,
   [data-variant="secondary"], [data-appearance="soft"],
@@ -257,6 +260,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
   input:is([type="button"],[type="submit"],[type="reset"]),
   a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+  [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
   .photo-picker, .profile-image-picker, .content-menu-file,
   .text-action, .btn-secondary, .button-secondary, .feature-secondary-button,
   [data-variant="secondary"], [data-appearance="soft"],
@@ -356,6 +360,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
   input:is([type="button"],[type="submit"],[type="reset"]),
   a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+  [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
   .photo-picker, .profile-image-picker, .content-menu-file,
   .text-action, .btn-secondary, .button-secondary, .feature-secondary-button,
   [data-variant="secondary"], [data-appearance="soft"], details > summary
@@ -372,6 +377,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
     input:is([type="button"],[type="submit"],[type="reset"]),
     a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+  [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
     .photo-picker, .profile-image-picker, .content-menu-file, [class*="submitLink"]
   ) {
     min-height: 44px !important;
@@ -391,6 +397,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
     input:is([type="button"],[type="submit"],[type="reset"]),
     a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+  [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
     .photo-picker, .profile-image-picker, .content-menu-file, [class*="submitLink"], details > summary
   ) {
     transition-duration: .01ms !important;
@@ -408,6 +415,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
     input:is([type="button"],[type="submit"],[type="reset"]),
     a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+  [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
     .photo-picker, .profile-image-picker, .content-menu-file, [class*="submitLink"],
     details > summary
   ) {
@@ -597,6 +605,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
     button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
     a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+  [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
     .photo-picker, .profile-image-picker, .content-menu-file, [class*="submitLink"],
     details > summary
   ) {
