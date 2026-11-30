@@ -1,0 +1,97 @@
+/* TIZIBANE WCAG contrast safeguards — authenticated application only.
+   Do not change text/surface palettes globally or the locked app canvas.
+   Public Welcome and Login pages are outside .app-layout and remain untouched. */
+
+/* Only controls with an intentional visible edge receive a contrast boundary.
+   Borderless text links and icon-only actions are deliberately excluded. */
+html:not([data-theme="dark"]) .app-layout :is(
+  input:not([type="file"]), select, textarea, .btn, .photo-picker,
+  .comment-submit-icon, .report-menu-trigger, .profile-image-picker,
+  .theme-choice-button, .messages-open-full, .messages-back-to-chats,
+  [role="checkbox"], [role="radio"], [role="switch"], [role="tab"],
+  .community-nav-section .side-nav a,
+  .mobile-bottom-nav > a,
+  .mobile-bottom-nav .mobile-more-menu > summary,
+  .mobile-more-panel > a,
+  aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a,
+  aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a,
+  aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button,
+  nav[aria-label="Additional destinations and page controls"] a,
+  nav[aria-label="Additional destinations and page controls"] button
+):not(:disabled):not([aria-disabled="true"]) {
+  border-color: #8b7899;
+}
+
+html[data-theme="dark"] .app-layout :is(
+  input:not([type="file"]), select, textarea, .btn, .photo-picker,
+  .comment-submit-icon, .report-menu-trigger, .profile-image-picker,
+  .theme-choice-button, .messages-open-full, .messages-back-to-chats,
+  [role="checkbox"], [role="radio"], [role="switch"], [role="tab"],
+  .community-nav-section .side-nav a,
+  .mobile-bottom-nav > a,
+  .mobile-bottom-nav .mobile-more-menu > summary,
+  .mobile-more-panel > a,
+  aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a,
+  aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a,
+  aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button,
+  nav[aria-label="Additional destinations and page controls"] a,
+  nav[aria-label="Additional destinations and page controls"] button
+):not(:disabled):not([aria-disabled="true"]) {
+  border-color: #a98cbb;
+}
+
+/* Keyboard focus remains visible on links, controls, navigation and footer links.
+   Specificity is scoped to app content; no !important override is necessary. */
+html:not([data-theme="dark"]) .app-layout .app-content :is(
+  button, a, summary, input, select, textarea,
+  [role="button"], [role="checkbox"], [role="radio"], [role="switch"], [role="tab"]
+):not(:disabled):not([aria-disabled="true"]):focus-visible {
+  outline: 2px solid #62427f;
+  outline-offset: 3px;
+}
+
+html[data-theme="dark"] .app-layout .app-content :is(
+  button, a, summary, input, select, textarea,
+  [role="button"], [role="checkbox"], [role="radio"], [role="switch"], [role="tab"]
+):not(:disabled):not([aria-disabled="true"]):focus-visible {
+  outline: 2px solid #d8b8ed;
+  outline-offset: 3px;
+}
+
+/* Do not blanket-recolour SVGs or icon fonts.
+   Icons using currentColor inherit their control's foreground naturally.
+   Explicit SVG fill/stroke colours must be checked against their actual surface
+   in the rendered component; image content, avatars and photos are never altered. */
+
+/* Secondary copy uses theme-specific readable tones on existing app surfaces.
+   Exclude disabled controls and their descendants so their existing disabled
+   appearance is not overridden. No opacity reset is applied. */
+html:not([data-theme="dark"]) .app-layout .app-content :is(
+  .muted, .field-help, .theme-settings-note, .conversation-time, .group-meta,
+  .event-meta, .comment-count, .post-meta, .post-date, .post-time,
+  .post-author span, .profile-preview span, .profile-form .field small,
+  .person-copy span, .person-copy p, .conversation-card-copy p,
+  .premium-package-note, .premium-pricing-note, footer.royalty-copyright
+):not(:is(:disabled, [aria-disabled="true"]) *) {
+  color: #62576b;
+  -webkit-text-fill-color: #62576b;
+}
+
+html[data-theme="dark"] .app-layout .app-content :is(
+  .muted, .field-help, .theme-settings-note, .conversation-time, .group-meta,
+  .event-meta, .comment-count, .post-meta, .post-date, .post-time,
+  .post-author span, .profile-preview span, .profile-form .field small,
+  .person-copy span, .person-copy p, .conversation-card-copy p,
+  .premium-package-note, .premium-pricing-note, footer.royalty-copyright
+):not(:is(:disabled, [aria-disabled="true"]) *) {
+  color: #d2c5dc;
+  -webkit-text-fill-color: #d2c5dc;
+}
+
+/* Footer currently contains text only. If links are added later, keep them
+   identifiable without introducing a background, layout or icon-colour change. */
+.app-layout .app-content footer.royalty-copyright a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
