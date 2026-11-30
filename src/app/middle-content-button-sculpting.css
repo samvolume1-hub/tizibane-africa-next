@@ -111,6 +111,9 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.app-layout >
 /* Destructive actions retain their red meaning with the shared sculpted form. */
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button.danger, button.reject, button.delete, button.remove,
+  a.danger, a.reject, a.delete, a.remove,
+  a[class*="danger"], a[class*="delete"], a[class*="reject"], a[class*="remove"],
+  [role="button"].danger, [role="button"][data-destructive="true"],
   .danger-button, .feature-danger-button,
   [data-variant="danger"], [data-destructive="true"]
 ) {
@@ -227,7 +230,10 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
   [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
   .photo-picker, .profile-image-picker, .content-menu-file
-):is([aria-pressed="true"],[aria-current="page"],[aria-selected="true"]) {
+):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button)
+ :not([data-variant="danger"]):not([data-destructive="true"])
+ :not([class*="danger"]):not([class*="delete"]):not([class*="reject"]):not([class*="remove"])
+ :is([aria-pressed="true"],[aria-current="page"],[aria-selected="true"]) {
   border-color: var(--tz-button-primary-border) !important;
   background-color: var(--tz-button-primary-bottom) !important;
   background-image:
@@ -278,7 +284,11 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 /* Destructive controls keep red feedback when hovered or pressed. */
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button.danger, button.reject, button.delete, button.remove,
-  .danger-button, .feature-danger-button, [data-variant="danger"], [data-destructive="true"]
+  a.danger, a.reject, a.delete, a.remove,
+  a[class*="danger"], a[class*="delete"], a[class*="reject"], a[class*="remove"],
+  [role="button"].danger, [role="button"][data-destructive="true"],
+  .danger-button, .feature-danger-button,
+  [data-variant="danger"], [data-destructive="true"]
 ):hover:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]) {
   background-color: #81283b !important;
   background-image:
@@ -289,7 +299,11 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 }
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button.danger, button.reject, button.delete, button.remove,
-  .danger-button, .feature-danger-button, [data-variant="danger"], [data-destructive="true"]
+  a.danger, a.reject, a.delete, a.remove,
+  a[class*="danger"], a[class*="delete"], a[class*="reject"], a[class*="remove"],
+  [role="button"].danger, [role="button"][data-destructive="true"],
+  .danger-button, .feature-danger-button,
+  [data-variant="danger"], [data-destructive="true"]
 ):active:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]) {
   box-shadow: 0 2px 4px rgba(75,15,28,.32) inset, 0 1px 0 rgba(255,255,255,.12) inset !important;
   transform: translateY(1px) !important;
