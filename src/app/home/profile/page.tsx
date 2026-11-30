@@ -50,6 +50,8 @@ export default async function ProfilePage({
     .eq("user_id", user.id)
     .maybeSingle();
   const selectedInterests = new Set((discoveryPreferences?.interests ?? []) as string[]);
+  const { count: postCount } = await supabase.from("posts").select("id", { count: "exact", head: true }).eq("author_id", user.id);
+  const { count: storyCount } = await supabase.from("stories").select("id", { count: "exact", head: true }).eq("author_id", user.id);
   const profileName = profile?.display_name || String(user.user_metadata?.display_name || user.email?.split("@")[0] || "Member");
   const profileInitials = profileName.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase() || "M";
   let avatarUrl: string | null = null;
@@ -88,7 +90,7 @@ export default async function ProfilePage({
                 {avatarUrl && <details className="profile-remove-confirm"><summary>Remove photo</summary><ConfirmActionForm action={removeProfileImage} className="profile-remove-form" confirmTitle="Remove profile photo?" confirmYesLabel="Yes, remove" confirmMessage="This removes your photo from your profile and Home Feed hero. This action cannot be undone."><input type="hidden" name="image_kind" value="avatar" /><button className="btn profile-remove-button" type="submit">Confirm removal</button></ConfirmActionForm></details>}
               </div>
             </div>
-            <div className="social-profile-stats" aria-label="Profile activity"><div><strong>My</strong><span>Community</span></div><div><strong>Profile</strong><span>Details</span></div><div><strong>24h</strong><span>Stories</span></div></div><form action={updateProfile} className="profile-form">
+            <div className="social-profile-stats" aria-label="Profile activity"><div><strong>{postCount ?? 0}</strong><span>Posts shared</span></div><div><strong>{storyCount ?? 0}</strong><span>Stories shared</span></div><div><strong>{selectedInterests.size}</strong><span>Interests</span></div></div><form action={updateProfile} className="profile-form">
               <div className="field"><label htmlFor="display_name">Display name</label><input id="display_name" name="display_name" defaultValue={profile?.display_name || String(user.user_metadata?.display_name || "")} maxLength={80} required /></div>
               <div className="field"><label htmlFor="bio">About you</label><textarea id="bio" name="bio" defaultValue={profile?.bio || ""} maxLength={240} rows={4} placeholder="A few words about you..." /></div>
               <fieldset className={discoveryStyles.section}>
