@@ -898,3 +898,204 @@ html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-s
 html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-community-cta > span {
   color: #d8b9ff;
 }
+
+
+/* Release-gate refinements: accessible boundaries, readable supporting text,
+   complete focus visibility, and a retained overview rail on narrow tablets.
+   These rules are confined to the authenticated reference destinations. */
+
+/* Card and field boundaries must remain perceivable against their actual
+   adjacent surfaces in both themes (WCAG 1.4.11, 3:1 minimum). */
+html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) :is(
+  .reference-topbar, .reference-search, .reference-stories-strip,
+  .community-home-page .home-composer, .community-home-page .post-card,
+  .community-home-page .post-interactions, .reference-profile-card,
+  .reference-rail-card, .reference-story-empty, .reference-community-cta,
+  .social-profile-editor, .stories-intro, .stories-create-panel,
+  .immersive-story-card, .social-profile-stats
+) {
+  border-color: #8b7899;
+}
+html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) :is(
+  .community-home-page .home-composer textarea,
+  .community-home-page .home-composer .photo-picker,
+  .community-home-page .comment-form input,
+  .profile-page .field input, .profile-page .field textarea,
+  .profile-page .field select,
+  .reference-stories-page textarea, .reference-stories-page select
+) {
+  border-color: #8b7899;
+}
+html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) :is(
+  .reference-trend-row, .reference-suggestion-row, .reference-event-row,
+  .social-profile-stats
+) {
+  border-color: #8b7899;
+}
+html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+  border-right-color: #8b7899;
+}
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) :is(
+  .reference-topbar, .reference-search, .reference-stories-strip,
+  .community-home-page .home-composer, .community-home-page .post-card,
+  .community-home-page .post-interactions, .reference-profile-card,
+  .reference-rail-card, .reference-story-empty, .reference-community-cta,
+  .social-profile-editor, .stories-intro, .stories-create-panel,
+  .immersive-story-card, .social-profile-stats
+) {
+  border-color: #a98cbb;
+}
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) :is(
+  .community-home-page .home-composer textarea,
+  .community-home-page .home-composer .photo-picker,
+  .community-home-page .comment-form input,
+  .profile-page .field input, .profile-page .field textarea,
+  .profile-page .field select,
+  .reference-stories-page textarea, .reference-stories-page select
+) {
+  border-color: #a98cbb;
+}
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) :is(
+  .reference-trend-row, .reference-suggestion-row, .reference-event-row,
+  .social-profile-stats
+) {
+  border-color: #a98cbb;
+}
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+  border-right-color: #a98cbb;
+}
+.reference-story-spotlight { border-color: #a98cbb; }
+
+/* Supporting labels stay readable at compact desktop and tablet widths. */
+.reference-strip-heading .eyebrow,
+.reference-story-tile > strong,
+.reference-story-author small,
+.reference-story-open,
+.reference-profile-heading small,
+.reference-trend-row strong,
+.reference-suggestion-row strong,
+.reference-event-row strong,
+.reference-trend-row small,
+.reference-suggestion-row small,
+.reference-event-row small,
+.reference-rail-empty,
+.reference-community-cta p {
+  font-size: 11px;
+}
+.reference-trend-row strong,
+.reference-suggestion-row strong,
+.reference-event-row strong {
+  white-space: normal;
+  line-height: 1.35;
+}
+html:not([data-theme="dark"]) .reference-stories-empty { color: #6e6682; }
+html:not([data-theme="dark"]) .reference-rail-empty { color: #6e6682; }
+html:not([data-theme="dark"]) .reference-profile-heading small { color: #6e6682; }
+html:not([data-theme="dark"]) .reference-trend-row small,
+html:not([data-theme="dark"]) .reference-suggestion-row small,
+html:not([data-theme="dark"]) .reference-event-row small { color: #6e6682; }
+
+/* The right rail is outside .app-content, so it needs its own keyboard focus
+   treatment instead of relying on the general app-content focus rule. */
+body .app-layout:has(.reference-right-rail) > .reference-right-rail a:focus-visible {
+  outline: 3px solid #8b55d8;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) > .reference-right-rail a:focus-visible {
+  outline-color: #c7a2f5;
+}
+
+/* At 901–1024px, reclaim a little width from the left navigation and keep
+   supporting text at a legible size without dropping the three-rail layout. */
+@media (min-width: 901px) and (max-width: 1024px) {
+  body .app-layout:has(.reference-right-rail) {
+    grid-template-columns: 170px minmax(0, 1fr) 210px;
+  }
+  body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+    width: 170px;
+    min-width: 170px;
+  }
+  .reference-profile-card, .reference-rail-card { padding: 10px; }
+  .reference-profile-card > p, .reference-profile-heading small,
+  .reference-rail-empty, .reference-trend-row small,
+  .reference-suggestion-row small, .reference-event-row small {
+    font-size: 10.5px;
+  }
+  .reference-trend-row strong, .reference-suggestion-row strong,
+  .reference-event-row strong { font-size: 10.5px; }
+}
+
+/* Narrow landscape tablets still retain the reference's three distinct
+   regions: navigation, the feed/story workspace, and the community overview.
+   The overview remains scrollable rather than disappearing. */
+@media (min-width: 821px) and (max-width: 900px) {
+  body .app-layout:has(.reference-right-rail) {
+    grid-template-columns: 140px minmax(0, 1fr) 180px;
+    column-gap: 6px;
+    row-gap: 0;
+  }
+  body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+    width: 140px;
+    min-width: 140px;
+    padding: 16px 8px 12px;
+  }
+  body .app-layout:has(.reference-right-rail) > .app-main {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+  body .app-layout:has(.reference-right-rail) > .reference-right-rail {
+    display: grid;
+    grid-column: 3;
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow-y: auto;
+    gap: 7px;
+    padding: 10px 6px 18px 0;
+  }
+  body .app-layout:has(.reference-right-rail) > .app-main > .app-content.community-home-page {
+    padding: 12px 8px 24px;
+  }
+  .reference-home-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, .58fr);
+    gap: 7px;
+  }
+  .reference-story-spotlight {
+    min-height: 390px;
+    height: min(60dvh, 500px);
+    padding: 9px;
+  }
+  .reference-profile-card, .reference-rail-card { padding: 8px; }
+  .reference-profile-heading { gap: 6px; }
+  .reference-profile-heading > img, .reference-profile-heading > span {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+  .reference-profile-heading strong,
+  .reference-trend-row strong,
+  .reference-suggestion-row strong,
+  .reference-event-row strong { font-size: 10px; }
+  .reference-profile-card > p, .reference-profile-heading small,
+  .reference-rail-empty, .reference-trend-row small,
+  .reference-suggestion-row small, .reference-event-row small {
+    font-size: 10px;
+  }
+  .reference-trend-row, .reference-suggestion-row, .reference-event-row {
+    gap: 5px;
+    padding: 6px 0;
+  }
+  body .app-layout:has(.reference-right-rail) > .app-main .reference-topbar {
+    grid-template-columns: minmax(76px, 1fr) minmax(110px, 145px) auto;
+    gap: 6px;
+    min-height: 64px;
+    padding: 8px 7px;
+  }
+  .reference-topbar h1 { font-size: 18px; }
+  .reference-top-actions { gap: 2px; }
+  .reference-top-actions > a { width: 32px; height: 36px; }
+}
