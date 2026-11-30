@@ -53,14 +53,14 @@ html[data-theme="dark"] {
    Ordinary text links, profile imagery, and generic disclosure summaries
    are intentionally excluded. */
 body .app-layout :is(
-  button:not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
-  .btn:not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
-  a[role="button"]:not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not([data-destructive="true"]),
-  [role="button"]:not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not([data-destructive="true"]),
-  [role="menuitem"],
-  a[class*="Button"]:not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove),
-  a[class*="button"]:not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove),
-  a[class*="action"]:not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove),
+  button:not([role="switch"]):not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
+  .btn:not([role="switch"]):not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
+  a[role="button"]:not(.reference-top-avatar):not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
+  [role="button"]:not([role="switch"]):not(.reference-top-avatar):not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
+  [role="menuitem"]:not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
+  a[class*="Button"]:not(.reference-top-avatar):not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
+  a[class*="button"]:not(.reference-top-avatar):not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
+  a[class*="action"]:not(.reference-top-avatar):not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
   .photo-picker,
   .messages-open-full,
   .messages-back-to-chats,
@@ -237,6 +237,7 @@ body .app-layout :is(button, .btn, [role="button"]):is(.icon-button, .icon-btn, 
 
 /* Switch track styling deliberately leaves its internal thumb/DOM untouched. */
 body .app-layout [role="switch"] {
+  background-image: none;
   border: 1px solid #9a8aa8;
   border-radius: 999px;
   background-color: #d9d3df;
