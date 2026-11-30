@@ -432,7 +432,7 @@ html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-c
 .immersive-story-card { overflow:hidden; min-width:0; border:1px solid #e5ddec; border-radius:19px; background:#fff; box-shadow:0 10px 26px rgba(45,28,82,.08); }
 .immersive-story-heading { position:absolute; z-index:2; top:12px; left:12px; right:12px; padding:8px; border-radius:14px; background:linear-gradient(90deg,rgba(18,12,29,.72),rgba(18,12,29,.25)); color:#fff; }
 .immersive-story-heading .story-author strong,.immersive-story-heading .story-author small { color:#fff; text-shadow:0 1px 4px #000; }
-.immersive-story-card { position:relative; }
+.immersive-story-card { position:relative; scroll-margin-top: 92px; }
 .immersive-story-photo { display:block; width:100%; height:auto; max-height:none; aspect-ratio:.72; object-fit:cover; background:#d9cce8; }
 .immersive-story-card:has(.immersive-story-photo) { background:#21172e; }
 .immersive-story-card:has(.immersive-story-photo) .immersive-story-heading { position:absolute; }
