@@ -1,0 +1,143 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const postcss = require("postcss");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const css = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
+const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+const parsed = postcss.parse(css, { from: "src/app/global-button-system.css" });
+
+test("stylesheet loads after existing theme and GUI styles", () => {
+  assert.ok(layout.indexOf("./global-button-system.css") > layout.indexOf("./reference-social-gui.css"));
+});
+
+test("complete stylesheet parses and contains no trailing selector commas", () => {
+  assert.ok(parsed.nodes.length > 0);
+  parsed.walkRules((rule) => {
+    assert.ok(rule.selector.trim().length > 0);
+    assert.doesNotMatch(rule.selector, /,\s*\)/);
+  });
+});
+
+test("every presentation selector is scoped to the authenticated app shell", () => {
+  parsed.walkRules((rule) => {
+    for (const selector of rule.selectors) {
+      if (selector === ":root" || selector === 'html[data-theme="dark"]') continue;
+      assert.ok(selector.includes(".app-layout"), "Unscoped selector: " + selector);
+    }
+  });
+  assert.doesNotMatch(css, /\.tizibane-landing|\.login-page|\.auth-page/);
+});
+
+test("primary actions, navigation, menu items and known app CTAs are covered", () => {
+  for (const selector of [
+    'button:not([role="switch"]):not(.text-action)', '.btn:not([role="switch"]):not(.text-action)', 'a[role="button"]',
+    '[role="button"]', '[role="menuitem"]',
+    'nav[aria-label="Main navigation"] a',
+    'nav[aria-label="Mobile navigation"] a',
+    'nav[aria-label="Additional destinations and page controls"] a',
+    ".reference-top-actions > a:not(.reference-top-avatar)",
+    ".photo-picker", ".messages-open-full", ".messages-back-to-chats",
+    ".reference-story-open", ".reference-community-cta a", ".reference-add-story",
+    ".mobile-bottom-nav .mobile-more-menu > summary",
+    'input:is([type="button"], [type="submit"], [type="reset"])'
+  ]) assert.ok(css.includes(selector), "Missing control coverage: " + selector);
+  assert.match(css, /--tz-button-shadow:/);
+  assert.match(css, /--tz-button-shadow-hover:/);
+  assert.match(css, /button:not\(\[role="switch"\]\)/);
+  assert.match(css, /a\[role="button"\]:not\(\.reference-top-avatar\)/);
+  assert.match(css, /\[role="menuitem"\]:not\(\.danger\)/);
+});
+
+test("light and dark palettes define separate primary and secondary tokens", () => {
+  assert.match(css, /--tz-button-primary-text:\s*#ffffff/i);
+  assert.match(css, /--tz-button-secondary-text:\s*#[0-9a-f]{6}/i);
+  assert.match(css, /html\[data-theme="dark"\][\s\S]*--tz-button-primary-top/);
+  assert.match(css, /html\[data-theme="dark"\][\s\S]*--tz-button-secondary-bg/);
+});
+
+test("secondary actions receive tactile default and theme-specific treatments", () => {
+  assert.match(css, /\.btn-secondary/);
+  assert.match(css, /\.button-secondary/);
+  assert.match(css, /button\.text-action/);
+  assert.match(css, /Secondary actions keep a soft lavender surface/);
+});
+
+test("destructive actions preserve red semantics and their own interaction states", () => {
+  assert.match(css, /button\.danger/);
+  assert.match(css, /button\.reject/);
+  assert.match(css, /button\.delete/);
+  assert.match(css, /button\.remove/);
+  assert.match(css, /Destructive hover remains red/);
+  assert.match(css, /button\.danger[\s\S]*?:active/);
+  assert.match(css, /linear-gradient\(145deg, #cf6675, #963244\)/);
+});
+
+test("selected controls are excluded from ordinary hover and pressed overrides", () => {
+  assert.match(css, /Selected\/current states take priority/);
+  assert.match(css, /\[aria-pressed="true"\]/);
+  assert.match(css, /\[aria-current="page"\]/);
+  assert.match(css, /\[aria-selected="true"\]/);
+  assert.match(css, /summary\[aria-expanded="true"\]/);
+  assert.match(css, /:not\(\[aria-pressed="true"\]\)/);
+  assert.match(css, /:not\(\[aria-current="page"\]\)/);
+  assert.match(css, /:not\(\[aria-selected="true"\]\)/);
+  assert.match(css, /:not\(\[aria-expanded="true"\]\)/);
+});
+
+test("disabled and busy controls have the highest state precedence", () => {
+  const disabled = css.indexOf("Final state precedence: disabled/busy wins over every visual variant and interaction state.");
+  const focus = css.indexOf("Keyboard focus remains unmistakable");
+  assert.ok(disabled > focus, "Final disabled override must follow all visual and theme rules");
+  assert.match(css, /:is\(:disabled, \[disabled\], \[aria-disabled="true"\], \[aria-busy="true"\]\)/);
+  assert.match(css, /box-shadow: none !important/);
+  assert.match(css, /transform: none !important/);
+  assert.match(css, /nav\[aria-label="Main navigation"\] a:not\(\.reference-top-avatar\)/);
+  assert.match(css, /Higher-specificity legacy dark-navigation states must also yield to disabled/);
+  assert.match(css, /html:not\(\[data-theme="dark"\]\).*aria-disabled/s);
+});
+
+test("tabs, switches, native checkbox/radio and icon-only controls have dedicated rules", () => {
+  assert.match(css, /body \.app-layout \[role="tab"\]/);
+  assert.match(css, /body \.app-layout \[role="switch"\]/);
+  assert.match(css, /body \.app-layout \[role="switch"\]\s*\{\s*background-image: none/);
+  assert.match(css, /input:is\(\[type="checkbox"\], \[type="radio"\]\)[\s\S]*drop-shadow/);
+  assert.match(css, /\.icon-button/);
+  assert.match(css, /\.icon-btn/);
+  assert.match(css, /data-icon-button="true"/);
+});
+
+test("profile avatar is excluded from CTA styling and keeps its circular image crop", () => {
+  assert.match(css, /\.reference-top-actions > a:not\(\.reference-top-avatar\)/);
+  assert.match(css, /\.reference-top-actions > a\.reference-top-avatar/);
+  assert.match(css, /border-radius: 50%/);
+  assert.match(css, /object-fit: cover/);
+});
+
+test("story viewer controls remain app-scoped and photo-safe", () => {
+  assert.match(css, /body \.app-layout \.reference-stories-page \.immersive-story-heading button/);
+  assert.match(css, /\.story-viewer-footer nav a/);
+  assert.match(css, /rgba\(73,48,98,\.92\)/);
+});
+
+test("focus, mobile tap targets and reduced-motion preferences are supported", () => {
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /@media \(max-width: 600px\)/);
+  assert.match(css, /min-height: 44px/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+});
+
+test("page and app-shell backgrounds are not modified", () => {
+  parsed.walkRules((rule) => {
+    for (const selector of rule.selectors) {
+      assert.notEqual(selector, "body .app-layout");
+      assert.notEqual(selector, ".app-layout");
+    }
+  });
+  assert.doesNotMatch(css, /\.app-layout\s*\{[^}]*background(?:-color|-image)?\s*:/s);
+});
