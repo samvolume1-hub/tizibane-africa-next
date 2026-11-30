@@ -1,447 +1,121 @@
-/* TIZIBANE — SOFT 3D LAVENDER MASTER SYSTEM
-   Master references: TZ-LM-01 (atmosphere), TZ-LM-02 (floating cards),
-   TZ-LM-03 (tactile controls), TZ-LM-04 (elevated navigation).
-   Scope: authenticated application only. Public Welcome and Log in routes are excluded.
-   Keep effects economical: soft colour fields, one shadow stack, fine edge highlights. */
+/* TIZIBANE — Soft 3D Lavender Light Mode
+   Visual references: TZ-LM-01 through TZ-LM-04 in public/images.
+   Authenticated app only. Dark mode and public welcome/auth screens are untouched.
+   Keep the treatment intentionally light: solid surfaces, one soft shadow, no blur stacks. */
 
-.app-layout {
-  --tz-page: #e9e5ef;
-  --tz-page-deep: #e2dce9;
-  --tz-surface: #f8f6fb;
+html:not([data-theme="dark"]) .app-layout {
+  --tz-accent: #765493;
+  --tz-accent-strong: #62427f;
+  --tz-accent-soft: #eee8f4;
+  --tz-page: #efedf2;
+  --tz-surface: #faf8fc;
   --tz-surface-raised: #fcfafd;
-  --tz-surface-soft: #f0ebf5;
-  --tz-accent: #68418a;
-  --tz-accent-strong: #51306f;
-  --tz-accent-soft: #e8def1;
-  --tz-pink: #d98da9;
-  --tz-pink-soft: #f6e6ed;
-  --tz-border: #d8cfe2;
-  --tz-text: #292333;
-  --tz-muted: #6e6678;
-  --tz-focus: #9469b5;
-  --tz-shadow: 0 7px 18px rgba(54, 39, 69, .10), 0 1px 0 rgba(255,255,255,.92) inset;
-  --tz-shadow-raised: 0 10px 24px rgba(54, 39, 69, .13), 0 1px 0 rgba(255,255,255,.96) inset;
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 8% 0%, rgba(224, 190, 210, .24), transparent 34%),
-    radial-gradient(ellipse at 94% 8%, rgba(180, 157, 207, .22), transparent 38%),
-    linear-gradient(145deg, var(--tz-page), var(--tz-page-deep));
+  --tz-border: #ded6e7;
+  --tz-text: #30263a;
+  --tz-muted: #716779;
+  --tz-focus: #8c68ad;
+  background: var(--tz-page);
   color: var(--tz-text);
-  color-scheme: light;
 }
 
-html[data-theme="dark"] .app-layout {
-  --tz-page: #130e1b;
-  --tz-page-deep: #1d1428;
-  --tz-surface: #21182c;
-  --tz-surface-raised: #291e35;
-  --tz-surface-soft: #30223d;
-  --tz-accent: #b68bd5;
-  --tz-accent-strong: #d0a9e8;
-  --tz-accent-soft: #3a2949;
-  --tz-pink: #d58aa9;
-  --tz-pink-soft: #472a40;
-  --tz-border: #4b385a;
-  --tz-text: #fbf8ff;
-  --tz-muted: #d0c3db;
-  --tz-focus: #d3a9ef;
-  --tz-shadow: 0 8px 20px rgba(0,0,0,.26), 0 1px 0 rgba(255,255,255,.045) inset;
-  --tz-shadow-raised: 0 12px 28px rgba(0,0,0,.32), 0 1px 0 rgba(255,255,255,.055) inset;
-  background:
-    radial-gradient(ellipse at 10% 0%, rgba(103, 65, 129, .20), transparent 36%),
-    radial-gradient(ellipse at 94% 10%, rgba(91, 46, 103, .18), transparent 38%),
-    linear-gradient(145deg, var(--tz-page), var(--tz-page-deep)) !important;
-  color: var(--tz-text) !important;
-  color-scheme: dark;
-}
-
-/* Main canvas and header */
 html:not([data-theme="dark"]) .app-layout > .app-main,
 html:not([data-theme="dark"]) .app-layout > .app-main > .app-content {
-  background: transparent;
+  background: var(--tz-page);
   color: var(--tz-text);
-}
-html[data-theme="dark"] .app-layout > .app-main,
-html[data-theme="dark"] .app-layout > .app-main > .app-content {
-  background: transparent !important;
-  color: var(--tz-text) !important;
-}
-.app-layout > .app-main { min-width: 0; }
-.app-layout > .app-main > .app-content {
-  width: 100%;
-  max-width: 1380px;
-  min-width: 0;
-  margin-inline: auto;
-  padding: clamp(18px, 2.4vw, 36px) clamp(14px, 2.6vw, 40px) 42px;
-  box-shadow: none;
-}
-.app-layout .topbar {
-  min-height: 64px;
-  height: auto;
-  padding: 10px clamp(14px, 2.6vw, 40px);
-  background: rgba(250, 248, 252, .94);
-  border-bottom: 1px solid var(--tz-border);
-  color: var(--tz-text);
-  box-shadow: 0 3px 12px rgba(54, 39, 69, .07), 0 1px 0 rgba(255,255,255,.9) inset;
-}
-html[data-theme="dark"] .app-layout .topbar {
-  background: #21172b !important;
-  border-color: var(--tz-border) !important;
-  color: var(--tz-text) !important;
-  box-shadow: var(--tz-shadow) !important;
 }
 
-/* Typography and legibility */
-.app-layout .app-content :is(h1,h2,h3,h4,h5,h6) {
-  color: var(--tz-text);
-  letter-spacing: -.025em;
-  text-wrap: balance;
-}
-.app-layout .app-content :is(p,li,small,label,time) { line-height: 1.62; }
-.app-layout .app-content :is(.muted,.field-help,.eyebrow,.empty-state p,.module p) {
-  color: var(--tz-muted);
-}
-html[data-theme="dark"] .app-layout .app-content :is(h1,h2,h3,h4,h5,h6,p,li,small,label,time,strong,span,b,em) {
-  color: #f7f2fc !important;
-  -webkit-text-fill-color: #f7f2fc !important;
-  text-shadow: none !important;
-}
-html[data-theme="dark"] .app-layout .app-content :is(.muted,.field-help,.eyebrow,.empty-state p,.module p,.conversation-time,.group-meta,.event-meta) {
-  color: #cbbbd7 !important;
-  -webkit-text-fill-color: #cbbbd7 !important;
-}
-html[data-theme="dark"] .app-layout .app-content a:not(.btn) {
-  color: #e4c5f5 !important;
-  -webkit-text-fill-color: #e4c5f5 !important;
-}
-
-/* TZ-LM-02 — shared floating-card language, including feature/CSS-module cards. */
-.app-layout .app-content :is(
-  .profile-editor,.post-card,.person-card,.notification-card,.conversation-card,
-  .conversation-heading,.group-card,.event-card,.empty-state,.premium-admin-form,
-  .premium-admin-list,.message-composer,.module-section,.module,.theme-settings-card,
-  .people-search-panel,.composer,.home-composer,.feature-activity-feed,
-  .messages-workspace,.messages-sidebar,.messages-titlebar,.messages-selected-heading,
-  .messages-chat-placeholder,.messages-start-hero,.messages-list-empty,.notice,
-  [class*="Card_card"],[class*="cardSurface"],[class*="Card"],[class*="card"],
-  [class*="Panel"],[class*="panel"]
-) {
-  border-color: var(--tz-border);
-  box-shadow: var(--tz-shadow);
-}
+/* TZ-LM-02 — calm raised cards with one compact shadow and a fine top edge. */
 html:not([data-theme="dark"]) .app-layout .app-content :is(
-  .profile-editor,.post-card,.person-card,.notification-card,.conversation-card,
-  .conversation-heading,.group-card,.event-card,.empty-state,.premium-admin-form,
-  .premium-admin-list,.message-composer,.module-section,.module,.theme-settings-card,
-  .people-search-panel,.composer,.home-composer,.feature-activity-feed,
-  .messages-workspace,.messages-sidebar,.messages-titlebar,.messages-selected-heading,
-  .messages-chat-placeholder,.messages-start-hero,.messages-list-empty,.notice,
-  [class*="Card_card"],[class*="cardSurface"],[class*="Card"],[class*="card"],
-  [class*="Panel"],[class*="panel"]
+  .profile-editor, .post-card, .person-card, .notification-card,
+  .conversation-card, .conversation-heading, .group-card, .event-card,
+  .empty-state, .premium-admin-form, .premium-admin-list, .message-composer,
+  .module-section, .module, .theme-settings-card, .people-search-panel,
+  .composer, .home-composer
 ) {
-  background: linear-gradient(145deg, #fcfafd, #f4f0f7);
-  color: var(--tz-text);
-}
-html[data-theme="dark"] .app-layout .app-content :is(
-  .profile-editor,.post-card,.person-card,.notification-card,.conversation-card,
-  .conversation-heading,.group-card,.event-card,.empty-state,.premium-admin-form,
-  .premium-admin-list,.message-composer,.module-section,.module,.theme-settings-card,
-  .people-search-panel,.composer,.home-composer,.feature-activity-feed,
-  .messages-workspace,.messages-sidebar,.messages-titlebar,.messages-selected-heading,
-  .messages-chat-placeholder,.messages-start-hero,.messages-list-empty,.notice,
-  [class*="Card_card"],[class*="cardSurface"],[class*="Card"],[class*="card"],
-  [class*="Panel"],[class*="panel"]
-) {
-  background: linear-gradient(145deg, #2b2037, #241a30) !important;
-  border-color: #51405f !important;
-  color: #fbf8ff !important;
-  box-shadow: var(--tz-shadow) !important;
-}
-.app-layout .app-content :is(
-  .profile-editor,.post-card,.person-card,.notification-card,.conversation-card,
-  .group-card,.event-card,.module-section,.module,.premium-admin-form,
-  .premium-admin-list,.people-search-panel,.feature-activity-feed,
-  [class*="Card_card"],[class*="cardSurface"],[class*="Card"],[class*="card"],
-  [class*="Panel"],[class*="panel"]
-) {
-  border-radius: 17px;
-}
-.app-layout .app-content :is(.post-card,.person-card,.notification-card,.conversation-card,.group-card,.event-card,.profile-editor,.module-section,.module,.premium-admin-form,.premium-admin-list,.people-search-panel) {
-  padding: clamp(14px, 1.8vw, 22px);
-}
-.app-layout .app-content :is(.post-card,.person-card,.notification-card,.conversation-card,.group-card,.event-card,.profile-editor,.module-section,.module):hover {
-  border-color: color-mix(in srgb, var(--tz-accent) 32%, var(--tz-border));
-  box-shadow: var(--tz-shadow-raised);
-}
-
-/* Text fields and selects */
-.app-layout .app-content :is(input:not([type="file"]),select,textarea) {
-  min-width: 0;
+  background: var(--tz-surface-raised);
   border: 1px solid var(--tz-border);
-  border-radius: 11px;
-  background: var(--tz-surface);
   color: var(--tz-text);
-  padding: 11px 13px;
-  box-shadow: 0 1px 2px rgba(48,34,63,.06) inset;
-}
-html[data-theme="dark"] .app-layout .app-content :is(input:not([type="file"]),select,textarea) {
-  background: #17111f !important;
-  border-color: #5a4669 !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-  caret-color: #fff !important;
-  color-scheme: dark !important;
-}
-.app-layout .app-content :is(input,select,textarea)::placeholder {
-  color: var(--tz-muted);
-  opacity: .9;
-}
-html[data-theme="dark"] .app-layout .app-content :is(input,textarea,select)::placeholder {
-  color: #cbbbd7 !important;
-  -webkit-text-fill-color: #cbbbd7 !important;
-  opacity: 1 !important;
+  box-shadow: 0 3px 9px rgba(55, 39, 72, .085), 0 1px 0 rgba(255,255,255,.88) inset;
 }
 
-/* TZ-LM-03 — tactile primary, secondary and selected controls. */
-.app-layout .app-content :is(.btn,button.btn,button[type="submit"]):not(.feature-danger-button):not(.danger-button):not(.text-action) {
-  min-height: 40px;
-  border: 1px solid #b59bc9;
-  border-radius: 12px;
-  background: linear-gradient(180deg, #79579a, #62417f);
-  color: #fff;
-  padding: 9px 16px;
-  font-weight: 750;
-  box-shadow: 0 4px 0 #4f3268, 0 6px 12px rgba(62,42,80,.16), 0 1px 0 rgba(255,255,255,.24) inset;
-  transition: transform .14s ease, box-shadow .14s ease, filter .14s ease;
-}
-.app-layout .app-content :is(.btn,button.btn,button[type="submit"]):not(.feature-danger-button):not(.danger-button):not(.text-action):hover {
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-  box-shadow: 0 5px 0 #4f3268, 0 8px 14px rgba(62,42,80,.18), 0 1px 0 rgba(255,255,255,.26) inset;
-}
-.app-layout .app-content :is(.btn,button.btn,button[type="submit"]):not(.feature-danger-button):not(.danger-button):not(.text-action):active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #4f3268, 0 2px 5px rgba(62,42,80,.15) inset;
-}
-.app-layout .app-content :is(.btn-secondary,.button-secondary,.feature-secondary-button) {
-  border: 1px solid #d0c2dc;
+/* TZ-LM-03 — tactile controls; avoid styling destructive actions as primary. */
+html:not([data-theme="dark"]) .app-layout .app-content :is(.btn, button.btn, button[type="submit"]):not(.feature-danger-button):not(.danger-button) {
+  border-color: #bba8cc;
   border-radius: 11px;
-  background: linear-gradient(180deg, #fbf9fd, #eee8f4);
+  background: #765493;
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(58, 39, 76, .16), 0 1px 0 rgba(255,255,255,.2) inset;
+  transition: transform .14s ease, box-shadow .14s ease, background-color .14s ease, border-color .14s ease;
+}
+
+html:not([data-theme="dark"]) .app-layout .app-content :is(.btn, button.btn, button[type="submit"]):not(.feature-danger-button):not(.danger-button):hover {
+  border-color: #a58abf;
+  background: #684783;
+  box-shadow: 0 4px 8px rgba(58, 39, 76, .18), 0 1px 0 rgba(255,255,255,.22) inset;
+  transform: translateY(-1px);
+}
+
+html:not([data-theme="dark"]) .app-layout .app-content :is(.btn, button.btn, button[type="submit"]):not(.feature-danger-button):not(.danger-button):active {
+  box-shadow: 0 1px 3px rgba(58, 39, 76, .16) inset;
+  transform: translateY(0);
+}
+
+html:not([data-theme="dark"]) .app-layout .app-content :is(.btn-secondary, .button-secondary, .feature-secondary-button) {
+  border-color: #d4c7df;
+  background: #f1ebf6;
   color: #49345e;
-  box-shadow: 0 3px 0 #d7ccdf, 0 5px 10px rgba(62,42,80,.08), 0 1px 0 #fff inset;
+  box-shadow: 0 2px 5px rgba(58, 39, 76, .09), 0 1px 0 rgba(255,255,255,.9) inset;
 }
-html[data-theme="dark"] .app-layout .app-content :is(.btn,button.btn,button[type="submit"]):not(.feature-danger-button):not(.danger-button):not(.text-action) {
-  border-color: #a783c0 !important;
-  background: linear-gradient(180deg, #795395, #5c3c73) !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-  box-shadow: 0 4px 0 #392545, 0 7px 14px rgba(0,0,0,.28), 0 1px 0 rgba(255,255,255,.13) inset !important;
-}
-html[data-theme="dark"] .app-layout .app-content :is(.btn-secondary,.button-secondary,.feature-secondary-button) {
-  background: linear-gradient(180deg, #3a2b47, #30223d) !important;
-  border-color: #5e4a6e !important;
-  color: #f8f0ff !important;
-  -webkit-text-fill-color: #f8f0ff !important;
-  box-shadow: 0 3px 0 #21172c, 0 5px 10px rgba(0,0,0,.22), 0 1px 0 rgba(255,255,255,.07) inset !important;
-}
-.app-layout .app-content :is(button,a,summary,input,select,textarea):focus-visible {
+
+html:not([data-theme="dark"]) .app-layout .app-content :is(button, a, summary):focus-visible {
   outline: 2px solid var(--tz-focus);
   outline-offset: 3px;
 }
 
-/* TZ-LM-04 — raised navigation rails, tabs and More surfaces. Structure and routes stay intact. */
-.app-layout :is(.sidebar,aside[aria-label="TIZIBANE navigation"],.community-nav-section,.mobile-bottom-nav,.mobile-more-panel,#tizibane-more-destinations) {
-  border-color: var(--tz-border);
-  box-shadow: var(--tz-shadow);
+/* TZ-LM-04 — retain existing navigation structure and destinations;
+   give each existing control a quiet, consistent raised surface. */
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a,
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a,
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button,
+html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] a,
+html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] button {
+  border: 1px solid #e0d7e8;
+  border-radius: 11px;
+  background: #faf8fc;
+  color: #5d506b;
+  box-shadow: 0 2px 5px rgba(55, 39, 72, .08), 0 1px 0 rgba(255,255,255,.92) inset;
 }
-html:not([data-theme="dark"]) .app-layout :is(.sidebar,aside[aria-label="TIZIBANE navigation"],.community-nav-section,.mobile-bottom-nav,.mobile-more-panel,#tizibane-more-destinations) {
-  background: linear-gradient(145deg, #f7f4fa, #eae4f0);
-  color: var(--tz-text);
-}
-html[data-theme="dark"] .app-layout :is(.sidebar,aside[aria-label="TIZIBANE navigation"],.community-nav-section,.mobile-bottom-nav,.mobile-more-panel,#tizibane-more-destinations) {
-  background: linear-gradient(145deg, #261a32, #1d1428) !important;
-  border-color: #4d385d !important;
-  color: #fbf8ff !important;
-  box-shadow: var(--tz-shadow) !important;
-}
-.app-layout :is(.side-nav a,.community-nav-section .side-nav a,.mobile-bottom-nav > a,.mobile-bottom-nav .mobile-more-menu > summary,.mobile-more-panel > a,.sidebarActions a,.sidebarActions button,.desktopMoreTrigger,#tizibane-more-destinations a,nav[aria-label="Main navigation"] a,nav[aria-label="Mobile navigation"] a,nav[aria-label="Mobile navigation"] button,nav[aria-label="Additional destinations and page controls"] a,nav[aria-label="Additional destinations and page controls"] button) {
-  border: 1px solid var(--tz-border);
-  border-radius: 13px;
-  background: linear-gradient(180deg, #fbf9fd, #eee9f4);
-  color: #5a4b67;
-  box-shadow: 0 3px 0 #d8cfe1, 0 5px 10px rgba(54,39,69,.08), 0 1px 0 #fff inset;
-}
-html[data-theme="dark"] .app-layout :is(.side-nav a,.community-nav-section .side-nav a,.mobile-bottom-nav > a,.mobile-bottom-nav .mobile-more-menu > summary,.mobile-more-panel > a,.sidebarActions a,.sidebarActions button,.desktopMoreTrigger,#tizibane-more-destinations a,nav[aria-label="Main navigation"] a,nav[aria-label="Mobile navigation"] a,nav[aria-label="Mobile navigation"] button,nav[aria-label="Additional destinations and page controls"] a,nav[aria-label="Additional destinations and page controls"] button) {
-  border-color: #5a456a !important;
-  background: linear-gradient(180deg, #382747, #2a1d38) !important;
-  color: #f5ecfb !important;
-  -webkit-text-fill-color: #f5ecfb !important;
-  box-shadow: 0 3px 0 #1c1226, 0 5px 11px rgba(0,0,0,.24), 0 1px 0 rgba(255,255,255,.07) inset !important;
-}
-.app-layout :is(.side-nav a.active,.community-nav-section .side-nav a.active,.mobile-bottom-nav > a.active,.mobile-more-panel > a.active,nav a[aria-current="page"],nav button[aria-expanded="true"],.desktopMoreTrigger[aria-expanded="true"],#tizibane-more-destinations a[aria-current="page"]) {
-  border-color: #a98ac0;
-  background: linear-gradient(180deg, #e8def1, #d9cbe6);
-  color: #42285a;
+
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a[aria-current="page"],
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a[aria-current="page"],
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
+html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] a[aria-current="page"] {
+  border-color: #bda8d0;
+  background: #eae1f1;
+  color: #49305f;
+  box-shadow: 0 2px 6px rgba(68, 45, 88, .12), 0 1px 0 rgba(255,255,255,.9) inset;
   font-weight: 800;
-  box-shadow: 0 3px 0 #b7a4c7, 0 5px 12px rgba(65,43,82,.13), 0 1px 0 #fff inset;
-}
-html[data-theme="dark"] .app-layout :is(.side-nav a.active,.community-nav-section .side-nav a.active,.mobile-bottom-nav > a.active,.mobile-more-panel > a.active,nav a[aria-current="page"],nav button[aria-expanded="true"],.desktopMoreTrigger[aria-expanded="true"],#tizibane-more-destinations a[aria-current="page"]) {
-  border-color: #c39bdb !important;
-  background: linear-gradient(180deg, #684783, #503364) !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-  box-shadow: 0 3px 0 #352143, 0 6px 12px rgba(0,0,0,.25), 0 1px 0 rgba(255,255,255,.12) inset !important;
-}
-.app-layout :is(.side-nav a,.community-nav-section .side-nav a,.mobile-bottom-nav > a,.mobile-more-panel > a,.sidebarActions a,.sidebarActions button,.desktopMoreTrigger,#tizibane-more-destinations a):hover {
-  transform: translateY(-1px);
-}
-.app-layout :is([role="tab"],.tab-button,.filter-button,.tab-trigger) {
-  border: 1px solid var(--tz-border);
-  border-radius: 999px;
-  background: var(--tz-surface-soft);
-  color: var(--tz-text);
-  box-shadow: 0 2px 0 var(--tz-border), 0 1px 0 rgba(255,255,255,.7) inset;
-}
-html[data-theme="dark"] .app-layout :is([role="tab"],.tab-button,.filter-button,.tab-trigger) {
-  background: #30223d !important;
-  border-color: #574365 !important;
-  color: #f5ecfb !important;
-  -webkit-text-fill-color: #f5ecfb !important;
-  box-shadow: 0 2px 0 #1b1224, 0 1px 0 rgba(255,255,255,.05) inset !important;
 }
 
-/* Distinct form surfaces, separators and image handling. */
-.app-layout .app-content :is(.field,.form-field) { min-width: 0; }
-.app-layout .app-content :is(hr,.divider,.section-divider) { border-color: var(--tz-border); }
-.app-layout .app-content :is(img,video) { max-width: 100%; }
-.app-layout .app-content :is(.post-photo,.premium-product-gallery img) { display: block; height: auto; }
-html[data-theme="dark"] .app-layout .app-content :is(.message-bubble,.message-bubble p,.message-bubble span) {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a:hover,
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a:hover,
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button:hover,
+html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] a:hover,
+html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] button:hover {
+  border-color: #c9b8d7;
+  background: #f2edf6;
+  color: #49305f;
 }
-html[data-theme="dark"] .app-layout .app-content .message-own { background: #57376f !important; border-color: #916cac !important; }
-html[data-theme="dark"] .app-layout .app-content .message-theirs { background: #352642 !important; border-color: #604b70 !important; }
 
-/* Responsive comfort: preserve existing layout logic; only tune spacing and hit areas. */
-@media (max-width: 820px) {
-  .app-layout > .app-main > .app-content { max-width: 100%; padding: 18px 16px 32px; }
-  .app-layout .topbar { min-height: 58px; }
+html:not([data-theme="dark"]) .app-layout #tizibane-more-destinations {
+  border-color: #d8cde1;
+  background: #f4f0f7;
+  box-shadow: 0 8px 20px rgba(48, 34, 63, .16);
 }
-@media (max-width: 540px) {
-  .app-layout > .app-main > .app-content { padding: 14px 12px 28px; }
-  .app-layout .app-content :is(.post-card,.person-card,.notification-card,.conversation-card,.group-card,.event-card,.profile-editor,.module-section,.module,.premium-admin-form,.premium-admin-list,.people-search-panel) {
-    padding: 14px;
-    border-radius: 14px;
-  }
-  .app-layout .app-content :is(.btn,button.btn,button[type="submit"]) { min-height: 43px; }
-}
+
 @media (prefers-reduced-motion: reduce) {
-  .app-layout *, .app-layout *::before, .app-layout *::after {
-    scroll-behavior: auto !important;
+  html:not([data-theme="dark"]) .app-layout .app-content *,
+  html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav * {
     transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
   }
-}
-
-
-/* Public account creation is included in the redesign; the Welcome and Log in routes are not. */
-html:not([data-theme="dark"]) .auth-wrap:not(.login-page) {
-  min-height: 100svh;
-  padding: clamp(20px, 5vw, 56px) 16px;
-  background:
-    radial-gradient(ellipse at 12% 8%, rgba(224,190,210,.28), transparent 38%),
-    radial-gradient(ellipse at 90% 12%, rgba(180,157,207,.25), transparent 40%),
-    linear-gradient(145deg, #e9e5ef, #ded7e8);
-  color: #292333;
-}
-html:not([data-theme="dark"]) .auth-wrap:not(.login-page) .auth-card {
-  width: min(100%, 520px);
-  padding: clamp(24px, 4vw, 38px);
-  border: 1px solid #d6cce0;
-  border-radius: 24px;
-  background: linear-gradient(145deg, #fcfafd, #f2edf6);
-  color: #292333;
-  box-shadow: 0 16px 34px rgba(54,39,69,.14), 0 1px 0 #fff inset;
-}
-html:not([data-theme="dark"]) .auth-wrap:not(.login-page) .auth-card :is(h1,h2,p,label,strong) {
-  color: #292333;
-}
-html:not([data-theme="dark"]) .auth-wrap:not(.login-page) .auth-card .muted {
-  color: #6e6678;
-}
-html:not([data-theme="dark"]) .auth-wrap:not(.login-page) .auth-card :is(input:not([type="file"]),select,textarea) {
-  border: 1px solid #d8cfe2;
-  border-radius: 11px;
-  background: #fff;
-  color: #292333;
-  padding: 12px 13px;
-}
-html:not([data-theme="dark"]) .auth-wrap:not(.login-page) .auth-card .btn {
-  border: 1px solid #b59bc9;
-  border-radius: 12px;
-  background: linear-gradient(180deg,#79579a,#62417f);
-  color: #fff;
-  box-shadow: 0 4px 0 #4f3268, 0 7px 13px rgba(62,42,80,.15);
-}
-html:not([data-theme="dark"]) .auth-wrap:not(.login-page) .signup-step {
-  margin-top: 14px;
-  padding: 17px;
-  border: 1px solid #d8cfe2;
-  border-radius: 16px;
-  background: #f7f3fa;
-  box-shadow: 0 4px 10px rgba(54,39,69,.07), 0 1px 0 #fff inset;
-}
-html:not([data-theme="dark"]) .auth-wrap:not(.login-page) .signup-step :is(h2,p,span) {
-  color: #292333;
-}
-html[data-theme="dark"] .auth-wrap:not(.login-page) {
-  min-height: 100svh;
-  padding: clamp(20px, 5vw, 56px) 16px;
-  background: linear-gradient(145deg,#130e1b,#21152c) !important;
-  color: #fbf8ff !important;
-}
-html[data-theme="dark"] .auth-wrap:not(.login-page) .auth-card {
-  width: min(100%,520px);
-  padding: clamp(24px,4vw,38px);
-  border: 1px solid #51405f !important;
-  border-radius: 24px;
-  background: linear-gradient(145deg,#2b2037,#241a30) !important;
-  color: #fbf8ff !important;
-  box-shadow: 0 16px 34px rgba(0,0,0,.32),0 1px 0 rgba(255,255,255,.05) inset !important;
-}
-html[data-theme="dark"] .auth-wrap:not(.login-page) .auth-card :is(h1,h2,p,label,strong,span) {
-  color: #fbf8ff !important;
-  -webkit-text-fill-color: #fbf8ff !important;
-}
-html[data-theme="dark"] .auth-wrap:not(.login-page) .auth-card .muted {
-  color: #cbbbd7 !important;
-  -webkit-text-fill-color: #cbbbd7 !important;
-}
-html[data-theme="dark"] .auth-wrap:not(.login-page) .auth-card :is(input:not([type="file"]),select,textarea) {
-  border: 1px solid #5a4669 !important;
-  border-radius: 11px;
-  background: #17111f !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-}
-html[data-theme="dark"] .auth-wrap:not(.login-page) .auth-card .btn {
-  border: 1px solid #a783c0 !important;
-  border-radius: 12px;
-  background: linear-gradient(180deg,#795395,#5c3c73) !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-  box-shadow: 0 4px 0 #392545,0 7px 13px rgba(0,0,0,.28) !important;
-}
-html[data-theme="dark"] .auth-wrap:not(.login-page) .signup-step {
-  margin-top: 14px;
-  padding: 17px;
-  border: 1px solid #51405f !important;
-  border-radius: 16px;
-  background: #30223d !important;
-  box-shadow: 0 4px 12px rgba(0,0,0,.2) !important;
-}
-html[data-theme="dark"] .auth-wrap:not(.login-page) .signup-success-mark {
-  color: #fff !important;
-  background: #62417f !important;
 }
