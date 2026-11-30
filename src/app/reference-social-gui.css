@@ -223,7 +223,6 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
 .community-home-page .feed-heading { margin: 18px 0 12px; }
 .community-home-page .feed-heading h2 { margin: 4px 0 0; color: #17143b; font-size: 21px; }
 .community-home-page .feed-heading .eyebrow { color: #776b91; font-size: 9px; }
-.community-home-page .feed-heading > .muted { display: none; }
 .community-home-page .feed-list { gap: 14px; }
 .community-home-page .post-card {
   overflow: hidden;
