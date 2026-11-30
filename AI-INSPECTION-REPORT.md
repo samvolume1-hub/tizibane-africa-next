@@ -518,3 +518,44 @@ Copy and complete this section after each work session.
 - **Deployment status:** No deployment performed or verified.
 - **Production, hosting, Supabase, authentication, environment or member data changes:** None. `main` remains unchanged.
 - **Next safe step:** Arrange a browser/device review of the draft PR and verify navigation placement, text contrast, touch targets, focus behaviour, menu dismissal and page-content clearance in both themes. Only after that review should legacy CSS files be considered for deletion or the PR be considered for merge.
+
+
+### 30 November 2026 — Soft 3D Lavender Light Mode implementation
+
+- **Contributor:** ChatGPT
+- **Repository:** `samvolume1-hub/tizibane-africa-next`
+- **Branch:** `feat/soft-3d-lavender-light-mode` (created from verified `main` commit `05077a35fd3ecdf071ee1318e118253eb0d80e15`).
+- **Agreed scope:** Apply the four repository design references TZ-LM-01 through TZ-LM-04 to the authenticated app's light-mode palette, content surfaces, controls, and existing navigation presentation. Preserve dark mode, public welcome/login/signup pages, existing routes, navigation structure, and application behaviour.
+- **Commit/PR:** Implementation in progress; no PR created yet.
+- **Files inspected:** `AI-HANDOVER.md`, `AI-INSPECTION-REPORT.md`, `README.md`, `package.json`, `src/app/globals.css`, `src/app/theme.css`, `src/app/app-polish.css`, `src/app/layout.tsx`, `src/app/home/layout.tsx`, `src/components/community-navigation.tsx`, `src/components/community-navigation.module.css`, `src/components/app-page-controls.tsx`, `src/components/navigation-items.ts`, and the repository tree containing the four TZ-LM reference-image sets.
+- **Files changed:** Pending.
+- **Findings and decisions:** The current light-mode app canvas is explicitly set to a brown-grey `--tz-page: #c2b6a8` override in `app-polish.css`; card and button treatments are mostly flat. The dark theme is separately scoped in `theme.css`. Implement the new visual language in a dedicated stylesheet loaded after existing theme/contrast styles, avoiding edits to the large legacy global stylesheet and leaving dark-mode rules untouched. Public welcome/auth routes do not use the authenticated `.app-layout` scope.
+- **Tests/checks run and actual results:** Repository and source inspection only so far; no typecheck, tests, build, browser viewport check, or visual verification has yet been run.
+- **Deployment status (verified/unverified):** No deployment performed or verified.
+- **Production, hosting, Supabase, or data changes:** None.
+- **Blockers/risks:** Verify that the new CSS wins only in light mode and does not override intentional warning/destructive controls or page-specific artwork. Visual comparison against the actual reference images and responsive checks remain required.
+- **Next safe step:** Complete the scoped stylesheet/import, run CI checks, review the diff, and open a PR for review. No merge or deployment without separate approval.
+
+
+## 30 November 2026 — Soft 3D Lavender full-app redesign
+
+### User authorization and protected routes
+- The user explicitly authorized redesign of the entire authenticated TIZIBANE application, including both light and dark themes, app canvas, cards, buttons, navigation, tabs, and feature-page surfaces.
+- Explicit exclusions: the public Welcome page and Log in page. Their visual design and functionality must remain unchanged.
+- The legacy repository remains protected and untouched.
+
+### Reference inspection
+- Inspected the four repository reference assets TZ-LM-01 through TZ-LM-04.
+- The references establish a soft lavender/pink atmosphere, floating softly elevated card surfaces, tactile purple active controls, and clearly separated raised navigation tabs.
+
+### Implementation
+- Replaced the earlier light-only draft stylesheet with a shared design layer in src/app/soft-3d-lavender.css.
+- Applied coordinated light and dark tokens, soft ambient canvas treatments, raised cards, tactile primary/secondary controls, elevated navigation surfaces, selected tab states, and improved field contrast across the app shell.
+- Added route-specific styling for account creation and registration confirmation, while excluding the public Welcome and Log in routes.
+- Retained the existing navigation DOM, routes, labels, ordering, event handlers, and feature functionality. This is a visual redesign only.
+- No Supabase, hosting, environment-variable, authentication, database, or member-data changes.
+
+### Verification state
+- The previous CI run for the earlier PR head completed successfully for the production build and Android TWA readiness workflows. That result does not verify this latest full-app redesign commit.
+- New CI checks must complete against the latest commit.
+- Desktop, tablet, and phone rendered visual QA is still required in both themes. Do not merge or deploy until the updated checks and visual review are complete.
