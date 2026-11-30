@@ -317,3 +317,103 @@ body :is(button, a, summary, [role="button"], [role="switch"], [role="tab"], inp
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Final all-app tactile finish: glossy highlight, deeper bevel and refined
+   lavender colourway. Presentation only; no dimensions, routes or behaviour
+   are changed here. */
+:root {
+  --tz-button-primary-top: #9b7bb7;
+  --tz-button-primary-bottom: #70518f;
+  --tz-button-primary-border: #63447f;
+  --tz-button-primary-text: #ffffff;
+  --tz-button-secondary-bg: #eee7f5;
+  --tz-button-secondary-border: #cdbbdc;
+  --tz-button-secondary-text: #49335f;
+  --tz-button-shadow: 0 5px 0 rgba(78, 53, 101, .16),
+    0 8px 15px rgba(62, 39, 83, .16),
+    0 1px 0 rgba(255,255,255,.58) inset,
+    0 -2px 0 rgba(69,43,91,.10) inset;
+  --tz-button-shadow-hover: 0 6px 0 rgba(78, 53, 101, .17),
+    0 11px 19px rgba(62, 39, 83, .2),
+    0 1px 0 rgba(255,255,255,.68) inset,
+    0 -2px 0 rgba(69,43,91,.10) inset;
+  --tz-button-focus: #583477;
+}
+
+html[data-theme="dark"] {
+  --tz-button-primary-top: #9874b3;
+  --tz-button-primary-bottom: #62427f;
+  --tz-button-primary-border: #b28dce;
+  --tz-button-primary-text: #ffffff;
+  --tz-button-secondary-bg: #382a46;
+  --tz-button-secondary-border: #806696;
+  --tz-button-secondary-text: #fbf8ff;
+  --tz-button-shadow: 0 5px 0 rgba(0,0,0,.26),
+    0 8px 16px rgba(0,0,0,.3),
+    0 1px 0 rgba(255,255,255,.2) inset,
+    0 -2px 0 rgba(0,0,0,.16) inset;
+  --tz-button-shadow-hover: 0 6px 0 rgba(0,0,0,.3),
+    0 11px 20px rgba(0,0,0,.38),
+    0 1px 0 rgba(255,255,255,.24) inset,
+    0 -2px 0 rgba(0,0,0,.18) inset;
+  --tz-button-focus: #e1c4f7;
+}
+
+/* Keep every native button in the same tactile family, including compact
+   controls that do not use a legacy .btn class. Semantic variants below
+   continue to supply their own secondary/destructive/selected colours. */
+body button:not(.text-action):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button),
+body input:is([type="button"], [type="submit"], [type="reset"]) {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 48%),
+    linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom));
+  box-shadow: var(--tz-button-shadow);
+  border-width: 1px;
+  border-style: solid;
+}
+
+body button:not(:disabled):not([aria-disabled="true"]):hover,
+body input:is([type="button"], [type="submit"], [type="reset"]):hover:not(:disabled) {
+  box-shadow: var(--tz-button-shadow-hover);
+}
+
+body button:not(:disabled):not([aria-disabled="true"]):active,
+body input:is([type="button"], [type="submit"], [type="reset"]):active:not(:disabled) {
+  box-shadow: 0 2px 3px rgba(40,24,56,.2) inset,
+    0 1px 0 rgba(255,255,255,.16) inset;
+  transform: translateY(2px);
+}
+
+body :is(.btn-secondary, .button-secondary, .feature-secondary-button, button.text-action, .text-action, [data-variant="secondary"], [data-appearance="soft"]) {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,0) 65%),
+    linear-gradient(145deg, #ffffff, var(--tz-button-secondary-bg));
+  box-shadow: 0 4px 0 rgba(105,81,127,.12),
+    0 7px 13px rgba(62,39,83,.10),
+    0 1px 0 rgba(255,255,255,.95) inset;
+}
+
+html[data-theme="dark"] body :is(.btn-secondary, .button-secondary, .feature-secondary-button, button.text-action, .text-action, [data-variant="secondary"], [data-appearance="soft"]) {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0) 65%),
+    linear-gradient(145deg, #493657, var(--tz-button-secondary-bg));
+  box-shadow: 0 4px 0 rgba(0,0,0,.2),
+    0 7px 13px rgba(0,0,0,.24),
+    0 1px 0 rgba(255,255,255,.12) inset;
+}
+
+/* Destructive controls retain their unmistakable red meaning and gain the
+   same raised/gloss finish. */
+body :is(.danger-button, .feature-danger-button, [data-variant="danger"]) {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 52%),
+    linear-gradient(145deg, #cf6675, #963244);
+  box-shadow: 0 5px 0 rgba(117,31,49,.18),
+    0 8px 14px rgba(117,31,49,.18),
+    0 1px 0 rgba(255,255,255,.24) inset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body button,
+  body input:is([type="button"], [type="submit"], [type="reset"]) {
+    transition-duration: .01ms !important;
+  }
+}
