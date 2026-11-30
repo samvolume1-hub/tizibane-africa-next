@@ -122,3 +122,32 @@ test("landscape navigation changes are scoped to the reference Home layout", () 
   assert.doesNotMatch(navigationCss, /@media\s*\(orientation:\s*landscape\)[\s\S]*:global\(\.app-layout\):has\(> \.sidebar\)/);
   assert.match(css, /@media\s*\(orientation:\s*landscape\)[\s\S]*body \.app-layout:has\(\.reference-right-rail\)/);
 });
+
+
+test("Home recommendations are member discovery, not group promotion", () => {
+  assert.match(home, /People you may know/);
+  assert.match(home, /href="\/home\/people"/);
+  assert.match(home, /reference-person-suggestion/);
+  assert.match(home, /blockedIds\.has\(person\.id\)/);
+  assert.match(home, /mutedMemberIds\.has\(person\.id\)/);
+  assert.doesNotMatch(home, /reference-rail-heading"><h2>Suggested for you<\/h2><Link href="\/home\/groups"/);
+});
+
+test("Profile is a social destination with posts, stories, identity, and secondary editing", () => {
+  const profile = readFileSync(resolve(root, "src/app/home/profile/page.tsx"), "utf8");
+  assert.match(profile, /social-profile-identity-copy/);
+  assert.match(profile, /id="profile-posts"/);
+  assert.match(profile, /id="profile-stories"/);
+  assert.match(profile, /id="profile-about"/);
+  assert.match(profile, /social-profile-settings/);
+  assert.match(profile, /action={updateProfile}/);
+});
+
+test("Stories destination provides an immersive, navigable story stage", () => {
+  assert.match(stories, /story-viewer-track/);
+  assert.match(stories, /story-viewer-progress/);
+  assert.match(stories, /Previous story/);
+  assert.match(stories, /Next story/);
+  assert.match(css, /\.immersive-story-card\s*\{[^}]*aspect-ratio:\s*9\s*\/\s*16/s);
+  assert.match(css, /scroll-snap-type:\s*y mandatory/);
+});
