@@ -518,3 +518,20 @@ Copy and complete this section after each work session.
 - **Deployment status:** No deployment performed or verified.
 - **Production, hosting, Supabase, authentication, environment or member data changes:** None. `main` remains unchanged.
 - **Next safe step:** Arrange a browser/device review of the draft PR and verify navigation placement, text contrast, touch targets, focus behaviour, menu dismissal and page-content clearance in both themes. Only after that review should legacy CSS files be considered for deletion or the PR be considered for merge.
+
+
+### 30 November 2026 — Soft 3D Lavender Light Mode implementation
+
+- **Contributor:** ChatGPT
+- **Repository:** `samvolume1-hub/tizibane-africa-next`
+- **Branch:** `feat/soft-3d-lavender-light-mode` (created from verified `main` commit `05077a35fd3ecdf071ee1318e118253eb0d80e15`).
+- **Agreed scope:** Apply the four repository design references TZ-LM-01 through TZ-LM-04 to the authenticated app's light-mode palette, content surfaces, controls, and existing navigation presentation. Preserve dark mode, public welcome/login/signup pages, existing routes, navigation structure, and application behaviour.
+- **Commit/PR:** Implementation in progress; no PR created yet.
+- **Files inspected:** `AI-HANDOVER.md`, `AI-INSPECTION-REPORT.md`, `README.md`, `package.json`, `src/app/globals.css`, `src/app/theme.css`, `src/app/app-polish.css`, `src/app/layout.tsx`, `src/app/home/layout.tsx`, `src/components/community-navigation.tsx`, `src/components/community-navigation.module.css`, `src/components/app-page-controls.tsx`, `src/components/navigation-items.ts`, and the repository tree containing the four TZ-LM reference-image sets.
+- **Files changed:** Pending.
+- **Findings and decisions:** The current light-mode app canvas is explicitly set to a brown-grey `--tz-page: #c2b6a8` override in `app-polish.css`; card and button treatments are mostly flat. The dark theme is separately scoped in `theme.css`. Implement the new visual language in a dedicated stylesheet loaded after existing theme/contrast styles, avoiding edits to the large legacy global stylesheet and leaving dark-mode rules untouched. Public welcome/auth routes do not use the authenticated `.app-layout` scope.
+- **Tests/checks run and actual results:** Repository and source inspection only so far; no typecheck, tests, build, browser viewport check, or visual verification has yet been run.
+- **Deployment status (verified/unverified):** No deployment performed or verified.
+- **Production, hosting, Supabase, or data changes:** None.
+- **Blockers/risks:** Verify that the new CSS wins only in light mode and does not override intentional warning/destructive controls or page-specific artwork. Visual comparison against the actual reference images and responsive checks remain required.
+- **Next safe step:** Complete the scoped stylesheet/import, run CI checks, review the diff, and open a PR for review. No merge or deployment without separate approval.
