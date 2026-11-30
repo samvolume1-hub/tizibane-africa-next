@@ -688,7 +688,7 @@ html[data-theme="dark"] .social-profile-stats strong { color: #e5d1ff; }
   body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
     position: fixed;
     inset: auto 0 0;
-    z-index: 100;
+    z-index: 1200;
     display: block;
     width: 100%;
     min-width: 0;
