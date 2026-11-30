@@ -136,4 +136,5 @@ test("mobile bottom navigation is compact and layered above page content", () =>
   assert.match(navigationCss, /\.mobileLink,\.moreTrigger\s*\{[^}]*min-height:\s*46px/s);
   assert.match(navigationCss, /\.mobileIcon\s*\{\s*width:\s*23px;\s*height:\s*23px;/);
   assert.match(navigationCss, /\.mobileMorePanel\s*\{[^}]*z-index:\s*1010;/s);
+  assert.match(navigationCss, /@media\s*\(max-width:\s*820px\)[\s\S]*?\.mobileMorePanel\s*\{[^}]*position:\s*absolute;[^}]*bottom:\s*calc\(100% \+ 14px\)/s);
 });
