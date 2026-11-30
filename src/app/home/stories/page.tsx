@@ -50,12 +50,12 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
       <CommunityNavigation active="stories" />
       <section className="app-main">
         <header className="topbar"><Link href="/home" className="back-link">← Community home</Link><span className="muted">COMMUNITY STORIES</span></header>
-        <div className="app-content community-stories-page">
-          <section className="welcome"><span className="eyebrow">A moment from your world</span><h1>Stories</h1><p>Share a photo or a short update. Stories expire automatically after 24 hours.</p></section>
+        <div className="app-content community-stories-page reference-stories-page">
+          <section className="welcome stories-intro"><div><span className="eyebrow">A moment from your world</span><h1>Stories</h1><p>Share a photo or a short update. Stories expire automatically after 24 hours.</p></div><span className="stories-intro-mark" aria-hidden="true">✦</span></section>
           {params.updated && <div className="notice" role="status">Your story has been updated.</div>}
           {params.deleted && <div className="notice" role="status">Your story has been deleted from TIZIBANE.</div>}
           {params.cleanup && <div className="notice" role="alert">Your story change was saved, but an old photo could not be cleared from storage. Please contact support.</div>}
-          <section className="composer story-composer">
+          <section className="composer story-composer stories-create-panel">
             <span className="eyebrow">CREATE A STORY</span>
             <CompressedImageForm action={createStory} className="story-create-form">
               <label className="sr-only" htmlFor="story-caption">Story caption</label>
@@ -75,16 +75,16 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
           {params.error && <div className="notice" role="alert">{params.error}</div>}
           <div className="feed-heading"><div><span className="eyebrow">RECENT MOMENTS</span><h2>Stories from the community</h2></div><span className="muted">{stories.length} active stories</span></div>
           {error ? <div className="module"><h3>Stories are temporarily unavailable</h3><p>Please refresh in a moment.</p></div> : stories.length === 0 ? <div className="empty-state"><h3>No active stories yet.</h3><p>Share the first moment with your community.</p></div> : (
-            <div className="story-list">
+            <div className="story-list stories-card-grid">
               {stories.map((story) => {
                 const author = profileById.get(story.author_id);
                 const own = story.author_id === user.id;
-                return <article className="story-card" key={story.id}>
-                  <div className="story-card-heading"><div className="story-author">{avatarUrls[story.author_id] ? <img className="avatar avatar-image story-author-avatar" src={avatarUrls[story.author_id]} alt={author?.display_name ? `${author.display_name} profile photo` : ""} loading="lazy" decoding="async" /> : <span className="avatar" style={{ background: author?.avatar_color || "#8053ad" }}>{author?.initials || "M"}</span>}<span><strong>{own ? "Your story" : author?.display_name || "TIZIBANE member"}</strong><small>{new Date(story.created_at).toLocaleString("en-ZM",{dateStyle:"medium",timeStyle:"short"})} · {story.visibility}</small></span></div>
+                return <article className="story-card immersive-story-card" key={story.id}>
+                  <div className="story-card-heading immersive-story-heading"><div className="story-author">{avatarUrls[story.author_id] ? <img className="avatar avatar-image story-author-avatar" src={avatarUrls[story.author_id]} alt={author?.display_name ? `${author.display_name} profile photo` : ""} loading="lazy" decoding="async" /> : <span className="avatar" style={{ background: author?.avatar_color || "#8053ad" }}>{author?.initials || "M"}</span>}<span><strong>{own ? "Your story" : author?.display_name || "TIZIBANE member"}</strong><small>{new Date(story.created_at).toLocaleString("en-ZM",{dateStyle:"medium",timeStyle:"short"})} · {story.visibility}</small></span></div>
                     {own && <ContentMoreMenu fields={{story_id:story.id}} edit={{action:updateStory,value:story.caption,label:"Edit story",fieldName:"caption",maxLength:500,rows:3,select:{label:"Who can see this story?",value:story.visibility,options:[{value:"public",label:"Everyone"},{value:"friends",label:"My friends"},{value:"private",label:"Only me"}]}}} replacePhoto={{action:replaceStoryPhoto,label:story.photo_path?"Replace photo":"Add photo"}} removePhoto={story.photo_path?{action:removeStoryPhoto}:undefined} deleteAction={deleteStory} deleteLabel="Delete story"/>}
                   </div>
-                  {photoUrls[story.id] && <img className="story-photo" src={photoUrls[story.id]} alt="Story shared with the community" loading="lazy" decoding="async"/>}
-                  {story.caption && <p className="story-caption">{story.caption}</p>}
+                  {photoUrls[story.id] && <img className="story-photo immersive-story-photo" src={photoUrls[story.id]} alt="Story shared with the community" loading="lazy" decoding="async"/>}
+                  {story.caption && <p className="story-caption immersive-story-caption">{story.caption}</p>}
                   <small className="story-expiry">Expires {new Date(story.expires_at).toLocaleString("en-ZM",{dateStyle:"medium",timeStyle:"short"})}</small>
                 </article>;
               })}
