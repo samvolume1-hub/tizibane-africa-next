@@ -30,6 +30,11 @@ test("button-like navigation links and topbar icon actions are explicitly covere
     '.messages-open-full',
     '.messages-back-to-chats',
     'summary',
+    '.reference-story-open',
+    '.reference-community-cta a',
+    '.reference-add-story',
+    'html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a',
+    'html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a',
   ]) {
     assert.ok(css.includes(selector), `Missing tactile treatment for ${selector}`);
   }
