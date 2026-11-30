@@ -195,3 +195,10 @@ test("active Jitsi call surface is excluded from centre-column overrides", () =>
   assert.match(middleCss, /body:not\(\.tizibane-call-active\)/);
   assert.match(middleCss, /active Jitsi call surface/);
 });
+
+test("call-screen exclusion selectors are normalized and consistently scoped", () => {
+  assert.doesNotMatch(middleCss, /body:not\(\.tizibane-call-active\) body:not\(\.tizibane-call-active\)/);
+  middleParsed.walkRules((rule) => {
+    for (const selector of rule.selectors) assert.match(selector, /body:not\(\.tizibane-call-active\)/);
+  });
+});
