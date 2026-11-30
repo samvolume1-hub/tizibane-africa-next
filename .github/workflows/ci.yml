@@ -56,6 +56,9 @@ jobs:
       - name: Test reference GUI accessibility and responsive contracts
         run: npm run test:reference-gui
 
+      - name: Test app-wide tactile button coverage and theme states
+        run: npm run test:buttons
+
       - name: Set up Deno for the Supabase Edge Function
         uses: denoland/setup-deno@v2
         with:
