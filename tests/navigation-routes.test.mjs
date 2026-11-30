@@ -54,3 +54,20 @@ test("every page active key is represented in the shared navigation config", () 
   assert.ok(activeKeys.size > 0, "No literal CommunityNavigation active keys were found");
   for (const key of activeKeys) assert.ok(configuredKeys.has(key), `Unconfigured active key: ${key}`);
 });
+
+
+test("original side and bottom navigation controls use compact responsive sizing", () => {
+  const navigationCss = readFileSync(
+    resolve(root, "src/components/community-navigation.module.css"),
+    "utf8",
+  );
+
+  assert.match(navigationCss, /--tizibane-nav-target:\s*40px/);
+  assert.match(navigationCss, /--tizibane-nav-icon:\s*21px/);
+  assert.match(navigationCss, /\.secondaryLink\s*\{[^}]*min-height:\s*34px/s);
+  assert.match(navigationCss, /\.sidebar\s*\{[^}]*height:\s*calc\(64px \+ env\(safe-area-inset-bottom,0px\)\)/s);
+  assert.match(navigationCss, /\.mobileLink,\s*\.moreTrigger\s*\{[^}]*min-height:\s*46px/s);
+  assert.match(navigationCss, /\.mobileMorePanel\s*\{[^}]*overflow-y:\s*auto/s);
+  assert.match(navigationCss, /\.mobileMorePanel \.moreLink,[\s\S]*?min-height:\s*44px !important/);
+  assert.match(navigationCss, /padding-bottom:\s*calc\(72px \+ env\(safe-area-inset-bottom,0px\)\)/);
+});
