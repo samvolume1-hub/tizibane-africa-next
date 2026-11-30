@@ -141,3 +141,46 @@ test("page and app-shell backgrounds are not modified", () => {
   });
   assert.doesNotMatch(css, /\.app-layout\s*\{[^}]*background(?:-color|-image)?\s*:/s);
 });
+
+
+const middleCss = readFileSync(resolve(root, "src/app/middle-content-button-sculpting.css"), "utf8");
+const middleParsed = postcss.parse(middleCss, { from: "src/app/middle-content-button-sculpting.css" });
+
+test("centre-column sculpting loads after the shared button system", () => {
+  assert.ok(layout.indexOf("./middle-content-button-sculpting.css") > layout.indexOf("./global-button-system.css"));
+  assert.match(middleCss, /\.app-layout > \.app-main > \.app-content/);
+});
+
+test("every centre-column style stays inside the middle content surface", () => {
+  middleParsed.walkRules((rule) => {
+    for (const selector of rule.selectors) {
+      assert.match(selector, /\.app-content/, "Unscoped centre-column selector: " + selector);
+    }
+  });
+  assert.doesNotMatch(middleCss, /\.app-layout\s*\{[^}]*background(?:-color|-image)?\s*:/s);
+  assert.doesNotMatch(middleCss, /\.app-main\s*\{[^}]*background(?:-color|-image)?\s*:/s);
+});
+
+test("centre-column actions receive shared sculpting in both themes", () => {
+  for (const selector of [
+    "button:not([role=\"switch\"])", "input:is([type=\"button\"],[type=\"submit\"],[type=\"reset\"])",
+    ".photo-picker", ".profile-image-picker", ".content-menu-file",
+    "a[class*=\"Action\"]", ".groups-category-chips a", ".social-profile-tabs a",
+    "details > summary", ".reaction-choice", ".reaction-menu > summary"
+  ]) assert.ok(middleCss.includes(selector), "Missing middle-column control: " + selector);
+  assert.match(middleCss, /var\(--tz-button-shadow\)/);
+  assert.match(middleCss, /var\(--tz-button-shadow-hover\)/);
+  assert.match(middleCss, /html\[data-theme=\"dark\"\]/);
+  assert.match(middleCss, /translateY\(-1px\)/);
+  assert.match(middleCss, /translateY\(1px\)/);
+});
+
+test("centre-column semantic variants and interaction precedence are preserved", () => {
+  assert.match(middleCss, /\.text-action/);
+  assert.match(middleCss, /\.btn-secondary/);
+  assert.match(middleCss, /\[data-variant=\"danger\"\]/);
+  assert.match(middleCss, /\[aria-pressed=\"true\"\]/);
+  assert.match(middleCss, /\[aria-busy=\"true\"\]/);
+  assert.match(middleCss, /:focus-visible/);
+  assert.match(middleCss, /prefers-reduced-motion/);
+});
