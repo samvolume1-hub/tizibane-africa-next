@@ -26,7 +26,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   .reference-add-story,
   .reference-story-open,
   .story-viewer-footer nav a,
-  .submitLink
+  [class*="submitLink"]
 ) {
   -webkit-appearance: none !important;
   appearance: none !important;
@@ -247,7 +247,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   .reference-add-story,
   .reference-story-open,
   .story-viewer-footer nav a,
-  .submitLink
+  [class*="submitLink"]
 ):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-pressed="true"]):not([aria-current="page"]):not([aria-selected="true"]):hover {
   box-shadow: var(--tz-button-shadow-hover) !important;
   transform: translateY(-1px) !important;
@@ -264,7 +264,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   .reference-add-story,
   .reference-story-open,
   .story-viewer-footer nav a,
-  .submitLink
+  [class*="submitLink"]
 ):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-pressed="true"]):not([aria-current="page"]):not([aria-selected="true"]):active {
   box-shadow: 0 2px 3px rgba(40,24,56,.20) inset, 0 1px 0 rgba(255,255,255,.16) inset !important;
   transform: translateY(1px) !important;
@@ -372,7 +372,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
     input:is([type="button"],[type="submit"],[type="reset"]),
     a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
-    .photo-picker, .profile-image-picker, .content-menu-file, .submitLink
+    .photo-picker, .profile-image-picker, .content-menu-file, [class*="submitLink"]
   ) {
     min-height: 44px !important;
   }
@@ -391,7 +391,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
     input:is([type="button"],[type="submit"],[type="reset"]),
     a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
-    .photo-picker, .profile-image-picker, .content-menu-file, .submitLink, details > summary
+    .photo-picker, .profile-image-picker, .content-menu-file, [class*="submitLink"], details > summary
   ) {
     transition-duration: .01ms !important;
   }
@@ -408,7 +408,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
     input:is([type="button"],[type="submit"],[type="reset"]),
     a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
-    .photo-picker, .profile-image-picker, .content-menu-file, .submitLink,
+    .photo-picker, .profile-image-picker, .content-menu-file, [class*="submitLink"],
     details > summary
   ) {
     box-sizing: border-box !important;
@@ -418,7 +418,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   }
 
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-    .heroActions, .actions, .person-actions, .event-actions,
+    [class*="heroActions"], .actions, .person-actions, .event-actions,
     .group-card-actions, .profile-form-actions, .premium-admin-actions
   ) {
     min-width: 0 !important;
@@ -428,7 +428,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   }
 
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-    .heroActions, .actions, .person-actions, .event-actions,
+    [class*="heroActions"], .actions, .person-actions, .event-actions,
     .group-card-actions, .profile-form-actions, .premium-admin-actions
   ) > :is(a, button, .btn, form) {
     min-width: 0 !important;
@@ -436,7 +436,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   }
 
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-    .heroActions, .actions, .person-actions, .event-actions,
+    [class*="heroActions"], .actions, .person-actions, .event-actions,
     .group-card-actions, .profile-form-actions, .premium-admin-actions
   ) > form > :is(button, .btn) {
     max-width: 100% !important;
@@ -444,8 +444,8 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
     .post-interactions, .reaction-picker, .comment-form, .post-author,
-    .composer-bottom, .composer-options, .submitControls, .topicActions,
-    .readerFooter, .social-profile-tabs
+    .composer-bottom, .composer-options, [class*="submitControls"], [class*="topicActions"],
+    [class*="readerFooter"], .social-profile-tabs
   ) {
     min-width: 0 !important;
     max-width: 100% !important;
@@ -505,13 +505,13 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   }
 
   /* Hero and card action pairs become balanced full-width rows, never squeezed. */
-  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .heroActions {
+  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content [class*="heroActions"] {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) !important;
     width: 100% !important;
     gap: 10px !important;
   }
-  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .heroActions > :is(a, button),
+  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content [class*="heroActions"] > :is(a, button),
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .group-card-actions > :is(a, button, .btn),
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .profile-form-actions > :is(a, button, .btn),
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .person-actions > :is(a, button, .btn),
@@ -570,19 +570,19 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     flex-basis: 100% !important;
   }
 
-  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .topicActions {
+  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content [class*="topicActions"] {
     display: flex !important;
     align-items: stretch !important;
     flex-wrap: wrap !important;
     gap: 8px !important;
   }
-  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .topicActions > :is(a, button) {
+  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content [class*="topicActions"] > :is(a, button) {
     flex: 1 1 130px !important;
     min-width: 0 !important;
     max-width: 100% !important;
     min-height: 44px !important;
   }
-  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .topicActions .notificationsLink {
+  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content [class*="topicActions"] [class*="notificationsLink"] {
     margin-left: 0 !important;
   }
 
@@ -597,7 +597,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
     button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
     a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
-    .photo-picker, .profile-image-picker, .content-menu-file, .submitLink,
+    .photo-picker, .profile-image-picker, .content-menu-file, [class*="submitLink"],
     details > summary
   ) {
     white-space: normal !important;
@@ -617,5 +617,13 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .content-more-menu > summary {
     min-width: 44px !important;
     min-height: 44px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content [class*="inquiryForm"] > button {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 46px !important;
   }
 }
