@@ -216,7 +216,7 @@ test("centre-column mobile controls stay within their parent at tablet and phone
 test("mobile composer and hero actions stack with full-width touch targets", () => {
   assert.match(middleCss, /\.composer-bottom\s*\{[\s\S]*?flex-direction: column !important/);
   assert.match(middleCss, /\.composer-options\s*\{[\s\S]*?flex-direction: column !important/);
-  assert.match(middleCss, /\.heroActions\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\) !important/);
+  assert.match(middleCss, /\\[class\\*="heroActions"\\]\\s*\\{[\\s\\S]*?grid-template-columns: minmax\\(0, 1fr\\) !important/);
   assert.match(middleCss, /\.group-card-actions > :is\(a, button, \.btn\)/);
   assert.match(middleCss, /min-height: 46px !important/);
 });
