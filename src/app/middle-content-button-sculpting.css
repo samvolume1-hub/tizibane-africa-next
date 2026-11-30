@@ -6,7 +6,7 @@
    colours remain distinct for primary, secondary and destructive actions.
 */
 
-.app-layout > .app-main > .app-content :is(
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button:not([role="switch"]):not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
   .btn:not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
   a[role="button"]:not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
@@ -56,7 +56,7 @@
 }
 
 /* Secondary actions share the sculpted edge and depth, not the primary face. */
-.app-layout > .app-main > .app-content :is(
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   .text-action,
   .btn-secondary,
   .button-secondary,
@@ -83,7 +83,7 @@
     0 1px 0 rgba(255,255,255,.90) inset !important;
 }
 
-html[data-theme="dark"] .app-layout > .app-main > .app-content :is(
+html[data-theme="dark"] .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   .text-action,
   .btn-secondary,
   .button-secondary,
@@ -108,7 +108,7 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content :is(
 }
 
 /* Destructive actions retain their red meaning with the shared sculpted form. */
-.app-layout > .app-main > .app-content :is(
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button.danger, button.reject, button.delete, button.remove,
   .danger-button, .feature-danger-button,
   [data-variant="danger"], [data-destructive="true"]
@@ -129,19 +129,19 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content :is(
 }
 
 /* Disclosure triggers in the centre content are controls too. */
-.app-layout > .app-main > .app-content details > summary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .45rem;
-  min-height: 38px;
-  padding: .48rem .85rem;
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content details > summary {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: .45rem !important;
+  min-height: 38px !important;
+  padding: .48rem .85rem !important;
   border: 1px solid var(--tz-button-secondary-border) !important;
   border-radius: var(--tz-button-radius) !important;
   background-color: var(--tz-button-secondary-bg) !important;
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,0) 62%),
-    linear-gradient(145deg, var(--tz-button-secondary-top), var(--tz-button-secondary-bg));
+    linear-gradient(145deg, var(--tz-button-secondary-top), var(--tz-button-secondary-bg)) !important;
   color: var(--tz-button-secondary-text) !important;
   -webkit-text-fill-color: var(--tz-button-secondary-text) !important;
   font: inherit !important;
@@ -151,7 +151,7 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content :is(
   cursor: pointer !important;
   transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease !important;
 }
-html[data-theme="dark"] .app-layout > .app-main > .app-content details > summary {
+html[data-theme="dark"] .app-layout.app-layout > .app-main.app-main > .app-content.app-content details > summary {
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0) 62%),
     linear-gradient(145deg, var(--tz-button-secondary-top), var(--tz-button-secondary-bg)) !important;
@@ -161,7 +161,7 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content details > summary
 
 
 /* Native file-picker sub-buttons are part of the middle-column action set. */
-.app-layout > .app-main > .app-content input[type="file"]::file-selector-button {
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content input[type="file"]::file-selector-button {
   margin-right: 12px;
   padding: .62rem .95rem;
   border: 1px solid var(--tz-button-secondary-border) !important;
@@ -178,7 +178,7 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content details > summary
   cursor: pointer;
   transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
 }
-html[data-theme="dark"] .app-layout > .app-main > .app-content input[type="file"]::file-selector-button {
+html[data-theme="dark"] .app-layout.app-layout > .app-main.app-main > .app-content.app-content input[type="file"]::file-selector-button {
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0) 62%),
     linear-gradient(145deg, var(--tz-button-secondary-top), var(--tz-button-secondary-bg)) !important;
@@ -186,14 +186,14 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content input[type="file"
   box-shadow: 0 4px 0 rgba(0,0,0,.20), 0 7px 13px rgba(0,0,0,.24),
     0 1px 0 rgba(255,255,255,.12) inset !important;
 }
-.app-layout > .app-main > .app-content input[type="file"]::file-selector-button:hover {
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content input[type="file"]::file-selector-button:hover {
   box-shadow: var(--tz-button-shadow-hover) !important;
   transform: translateY(-1px);
 }
 
 /* Reaction controls remain compact circles, not stretched pill buttons. */
-.app-layout > .app-main > .app-content .reaction-choice,
-.app-layout > .app-main > .app-content .reaction-menu > summary {
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content .reaction-choice,
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content .reaction-menu > summary {
   width: 42px !important;
   min-width: 42px !important;
   height: 42px !important;
@@ -202,16 +202,16 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content input[type="file"
   border-radius: 50% !important;
   flex: 0 0 42px !important;
 }
-.app-layout > .app-main > .app-content .reaction-menu > summary {
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content .reaction-menu > summary {
   list-style: none;
   cursor: pointer;
 }
-.app-layout > .app-main > .app-content .reaction-menu > summary::-webkit-details-marker {
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content .reaction-menu > summary::-webkit-details-marker {
   display: none;
 }
 
 /* Selected controls keep a stable raised face; busy/disabled wins at the end. */
-.app-layout > .app-main > .app-content :is(
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button, .btn, a[role="button"], [role="button"], [role="tab"],
   input:is([type="button"],[type="submit"],[type="reset"]),
   a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
@@ -227,7 +227,7 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content input[type="file"
   box-shadow: var(--tz-button-shadow) !important;
 }
 
-.app-layout > .app-main > .app-content :is(
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button, .btn, a[role="button"], [role="button"], [role="tab"],
   input:is([type="button"],[type="submit"],[type="reset"]),
   a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
@@ -244,7 +244,7 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content input[type="file"
   transform: translateY(-1px) !important;
 }
 
-.app-layout > .app-main > .app-content :is(
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button, .btn, a[role="button"], [role="button"], [role="tab"],
   input:is([type="button"],[type="submit"],[type="reset"]),
   a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
@@ -262,7 +262,7 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content input[type="file"
 
 
 /* Destructive controls keep red feedback when hovered or pressed. */
-.app-layout > .app-main > .app-content :is(
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button.danger, button.reject, button.delete, button.remove,
   .danger-button, .feature-danger-button, [data-variant="danger"], [data-destructive="true"]
 ):hover:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]) {
@@ -273,7 +273,7 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content input[type="file"
   box-shadow: 0 6px 0 rgba(117,31,49,.18), 0 10px 16px rgba(117,31,49,.22) !important;
   transform: translateY(-1px) !important;
 }
-.app-layout > .app-main > .app-content :is(
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button.danger, button.reject, button.delete, button.remove,
   .danger-button, .feature-danger-button, [data-variant="danger"], [data-destructive="true"]
 ):active:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]) {
@@ -282,7 +282,7 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content input[type="file"
 }
 
 /* The selected category filter gets the primary active face. */
-.app-layout > .app-main > .app-content .groups-category-chips a[aria-current="page"] {
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content .groups-category-chips a[aria-current="page"] {
   border-color: var(--tz-button-primary-border) !important;
   background-color: var(--tz-button-primary-bottom) !important;
   background-image:
@@ -294,7 +294,7 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content input[type="file"
 }
 
 /* Icon-only actions retain their circular geometry and comfortable hit area. */
-.app-layout > .app-main > .app-content :is(button, .btn, [role="button"]):is(
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(button, .btn, [role="button"]):is(
   .icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]
 ) {
   width: 42px !important;
@@ -307,13 +307,13 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content input[type="file"
 }
 
 /* Keyboard focus and disabled/busy precedence remain unmistakable. */
-.app-layout > .app-main > .app-content :is(
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button, a, summary, [role="button"], [role="tab"], input
 ):focus-visible {
   outline: 3px solid var(--tz-button-focus) !important;
   outline-offset: 3px !important;
 }
-.app-layout > .app-main > .app-content :is(
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button, .btn, a[role="button"], [role="button"], [role="tab"],
   input:is([type="button"],[type="submit"],[type="reset"]),
   a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
@@ -329,7 +329,7 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content input[type="file"
 }
 
 @media (max-width: 600px) {
-  .app-layout > .app-main > .app-content :is(
+  .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
     button, .btn, a[role="button"], [role="button"], [role="tab"],
     input:is([type="button"],[type="submit"],[type="reset"]),
     a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
@@ -337,8 +337,8 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content input[type="file"
   ) {
     min-height: 44px !important;
   }
-  .app-layout > .app-main > .app-content .reaction-choice,
-  .app-layout > .app-main > .app-content .reaction-menu > summary {
+  .app-layout.app-layout > .app-main.app-main > .app-content.app-content .reaction-choice,
+  .app-layout.app-layout > .app-main.app-main > .app-content.app-content .reaction-menu > summary {
     width: 44px !important;
     min-width: 44px !important;
     height: 44px !important;
@@ -348,7 +348,7 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content input[type="file"
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-layout > .app-main > .app-content :is(
+  .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
     button, .btn, a[role="button"], [role="button"], [role="tab"],
     input:is([type="button"],[type="submit"],[type="reset"]),
     a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
