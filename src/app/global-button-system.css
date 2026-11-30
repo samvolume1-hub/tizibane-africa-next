@@ -43,7 +43,7 @@ body .app-layout :is(
   .photo-picker,
   .messages-open-full,
   .messages-back-to-chats,
-  summary
+
 ) {
   -webkit-appearance: none;
   appearance: none;
@@ -80,7 +80,7 @@ body .app-layout :is(
   .photo-picker,
   .messages-open-full,
   .messages-back-to-chats,
-  summary
+
 ):hover:not(:disabled):not([aria-disabled="true"]) {
   border-color: var(--tz-button-primary-border);
   background: linear-gradient(145deg, var(--tz-button-primary-bottom), var(--tz-button-primary-top));
@@ -101,7 +101,7 @@ body .app-layout :is(
   .photo-picker,
   .messages-open-full,
   .messages-back-to-chats,
-  summary
+
 ):active:not(:disabled):not([aria-disabled="true"]) {
   box-shadow: 0 1px 3px rgba(40,24,56,.2) inset, 0 1px 2px rgba(40,24,56,.1);
   transform: translateY(1px) scale(.99);
@@ -207,7 +207,7 @@ body .app-layout [role="tab"][aria-selected="true"] {
 }
 
 /* Disabled and busy controls must not look clickable. */
-body .app-layout :is(button, .btn, [role="button"], [role="switch"], summary):is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
+body .app-layout :is(button, .btn, [role="button"], [role="switch"]):is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
   opacity: .58;
   cursor: not-allowed;
   box-shadow: none;
@@ -281,16 +281,16 @@ body .app-layout [role="tab"] {
 }
 
 /* High-visibility keyboard focus; no focus styling is removed. */
-body .app-layout :is(button, a, summary, [role="button"], [role="switch"], [role="tab"], input):focus-visible {
+body .app-layout :is(button, a, [role="button"], [role="switch"], [role="tab"], input):focus-visible {
   outline: 3px solid var(--tz-button-focus);
   outline-offset: 3px;
 }
 
 /* Full-bleed story viewer controls stay legible over photography while gaining
    the same tactile edge and pressed/disabled feedback. */
-.reference-stories-page .immersive-story-heading button,
-.reference-stories-page .immersive-story-heading summary,
-.reference-stories-page .story-viewer-footer nav a {
+body .app-layout .reference-stories-page .immersive-story-heading button,
+body .app-layout .reference-stories-page .immersive-story-heading summary,
+body .app-layout .reference-stories-page .story-viewer-footer nav a {
   border: 1px solid rgba(255,255,255,.72);
   border-radius: 999px;
   background: linear-gradient(145deg, rgba(73,48,98,.92), rgba(35,22,52,.92));
@@ -301,7 +301,7 @@ body .app-layout :is(button, a, summary, [role="button"], [role="switch"], [role
 
 /* Small screens: preserve comfortable tap targets without forcing full-width controls. */
 @media (max-width: 600px) {
-  body .app-layout :is(button, .btn, a[role="button"], [role="button"], a[class*="Button"], a[class*="button"], summary) {
+  body .app-layout :is(button, .btn, a[role="button"], [role="button"], a[class*="Button"], a[class*="button"]) {
     min-height: 44px;
   }
   body .app-layout :is(button, .btn, [role="button"]):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
@@ -313,7 +313,7 @@ body .app-layout :is(button, a, summary, [role="button"], [role="switch"], [role
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body .app-layout :is(button, .btn, a[role="button"], [role="button"], a[class*="Button"], a[class*="button"], summary, [role="switch"]) {
+  body .app-layout :is(button, .btn, a[role="button"], [role="button"], a[class*="Button"], a[class*="button"], [role="switch"]) {
     transition-duration: .01ms !important;
   }
 }
@@ -432,7 +432,7 @@ body .app-layout :is(
   .photo-picker,
   .messages-open-full,
   .messages-back-to-chats,
-  summary,
+
   nav[aria-label="Main navigation"] a,
   nav[aria-label="Mobile navigation"] a,
   nav[aria-label="Additional destinations and page controls"] a,
@@ -467,7 +467,7 @@ body .app-layout :is(
   .photo-picker,
   .messages-open-full,
   .messages-back-to-chats,
-  summary,
+
   nav[aria-label="Main navigation"] a,
   nav[aria-label="Mobile navigation"] a,
   nav[aria-label="Additional destinations and page controls"] a,
@@ -487,7 +487,7 @@ body .app-layout :is(
   .photo-picker,
   .messages-open-full,
   .messages-back-to-chats,
-  summary,
+
   nav[aria-label="Main navigation"] a,
   nav[aria-label="Mobile navigation"] a,
   nav[aria-label="Additional destinations and page controls"] a,
@@ -500,9 +500,9 @@ body .app-layout :is(
 
 /* Immersive story controls keep their dark photo-safe colourway, but receive
    the same glossy bevel and tactile shadow as the rest of the app. */
-.reference-stories-page .immersive-story-heading button,
-.reference-stories-page .immersive-story-heading summary,
-.reference-stories-page .story-viewer-footer nav a {
+body .app-layout .reference-stories-page .immersive-story-heading button,
+body .app-layout .reference-stories-page .immersive-story-heading summary,
+body .app-layout .reference-stories-page .story-viewer-footer nav a {
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 48%),
     linear-gradient(145deg, rgba(73,48,98,.92), rgba(35,22,52,.92));
@@ -705,7 +705,7 @@ body .app-layout :is(button[role="menuitem"], a[role="menuitem"]):hover:not(:dis
 /* Keep the mobile target-size contract for every button-semantic control,
    including tabs, menu items and native action inputs. */
 @media (max-width: 600px) {
-  body .app-layout :is(button, .btn, a[role="button"], [role="button"], [role="tab"], button[role="menuitem"], a[role="menuitem"], summary) {
+  body .app-layout :is(button, .btn, a[role="button"], [role="button"], [role="tab"], button[role="menuitem"], a[role="menuitem"]) {
     min-height: 44px;
   }
   body .app-layout input:is([type="button"], [type="submit"], [type="reset"]) {
@@ -759,3 +759,25 @@ html:not([data-theme="dark"]) .app-layout .mobile-more-panel > a {
   -webkit-text-fill-color: var(--tz-button-primary-text);
   box-shadow: var(--tz-button-shadow);
 }
+
+/* State precedence: disabled > destructive > selected > hover > pressed > default. */
+body .app-layout :is(button, input:is([type="button"], [type="submit"], [type="reset"]), .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"], .photo-picker, .messages-open-full, .messages-back-to-chats):is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
+  opacity: .56 !important; cursor: not-allowed !important; box-shadow: none !important; transform: none !important; filter: saturate(.4); pointer-events: none;
+}
+body .app-layout :is(button, input:is([type="button"], [type="submit"], [type="reset"]), .btn, a[role="button"], [role="button"], [role="menuitem"]):is(.danger, .reject, .delete, .remove, .danger-button, .feature-danger-button, [data-variant="danger"], [data-destructive="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]) {
+  border-color: #a93648 !important; background-image: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 52%), linear-gradient(145deg, #cf6675, #963244) !important; color: #fff !important; -webkit-text-fill-color: #fff !important;
+}
+body .app-layout :is(button, .btn, a[role="button"], [role="button"], a[class*="Button"], a[class*="button"], [role="tab"], [role="menuitem"]):is([aria-pressed="true"], [aria-current="page"], [aria-selected="true"], [aria-expanded="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--tz-button-primary-border); background-image: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 50%), linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom)); color: #fff; -webkit-text-fill-color: #fff; box-shadow: var(--tz-button-shadow);
+}
+body .app-layout :is(button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-pressed="true"]):not([aria-current="page"]):not([aria-selected="true"]):not([aria-expanded="true"]):hover {
+  box-shadow: var(--tz-button-shadow-hover); transform: translateY(-1px);
+}
+body .app-layout :is(button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([aria-busy="true"]):active {
+  box-shadow: 0 2px 3px rgba(40,24,56,.2) inset, 0 1px 0 rgba(255,255,255,.16) inset; transform: translateY(1px);
+}
+body .app-layout .mobile-bottom-nav .mobile-more-menu > summary {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: .66rem 1.08rem; border: 1px solid var(--tz-button-primary-border); border-radius: var(--tz-button-radius);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 48%), linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom)); color: #fff; -webkit-text-fill-color: #fff; box-shadow: var(--tz-button-shadow);
+}
+body .app-layout .mobile-bottom-nav .mobile-more-menu > summary:focus-visible { outline: 3px solid var(--tz-button-focus); outline-offset: 3px; }
