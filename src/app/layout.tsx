@@ -5,6 +5,7 @@ import "./theme.css";
 import "./app-polish.css";
 import "./calling.css";
 import "./text-contrast-overrides.css";
+import "./soft-3d-lavender.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
 
 const siteUrl = "https://tizibane-africa-next.onrender.com";
