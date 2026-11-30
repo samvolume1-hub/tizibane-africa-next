@@ -990,3 +990,160 @@
   }
   :global(.app-layout):has(.reference-right-rail) .mobileMorePanel[hidden] { display: none; }
 }
+
+
+/* Compact sizing for the original navigation controls only.
+   The centre-column TZ-LM-03 button system is intentionally untouched. */
+@media (min-width: 821px) {
+  :global(.app-layout):has(> .sidebar) {
+    --tizibane-nav-target: 40px;
+    --tizibane-nav-icon: 21px;
+    --tizibane-nav-gap: 6px;
+    --tizibane-nav-radius: 10px;
+  }
+
+  .primaryLink {
+    min-height: 40px;
+    padding: 5px 9px;
+  }
+
+  .iconContainer {
+    flex-basis: 26px;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
+
+  .primaryLabel { font-size: 13.4px; }
+
+  .secondaryRail {
+    gap: 6px;
+    padding: 7px 0 7px 8px;
+  }
+
+  .secondaryLink {
+    min-height: 34px;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+
+  .secondaryLabel { font-size: 13px; }
+
+  .utilityButton {
+    min-height: 32px;
+    gap: 8px;
+    padding: 4px 8px;
+  }
+
+  .utilityLabel { font-size: 12.5px; }
+
+  .sidebarAction {
+    min-height: 36px;
+    gap: 9px;
+    padding: 6px 9px;
+    font-size: 13.2px;
+  }
+
+  .sidebarAction svg {
+    flex-basis: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  .desktopMoreTrigger {
+    min-height: 40px;
+    gap: 9px;
+    padding: 5px 9px;
+    font-size: 13.4px;
+  }
+
+  .moreLink {
+    min-height: 42px;
+    gap: 8px;
+    padding: 7px 9px;
+    font-size: 13.2px;
+  }
+
+  .moreIcon {
+    flex-basis: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 820px) {
+  :global(.app-layout):has(> .sidebar) {
+    padding-bottom: calc(72px + env(safe-area-inset-bottom,0px));
+  }
+
+  .sidebar {
+    height: calc(64px + env(safe-area-inset-bottom,0px));
+    min-height: 64px;
+    padding: 4px 6px env(safe-area-inset-bottom,0px);
+  }
+
+  .mobileBar { gap: 3px; }
+
+  .mobileLink,
+  .moreTrigger {
+    min-height: 46px;
+    gap: 3px;
+    padding: 2px 0;
+  }
+
+  .mobileIcon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .mobileLabel { font-size: 10.6px; }
+
+  .mobileMorePanel {
+    bottom: calc(76px + env(safe-area-inset-bottom,0px));
+    max-height: min(420px,calc(100dvh - 96px - env(safe-area-inset-bottom,0px)));
+    gap: 7px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 12px;
+  }
+
+  .mobileMorePanel .moreLink,
+  .mobileMorePanel .moreLink.mobileOnlyMoreLink {
+    min-height: 44px !important;
+    gap: 8px !important;
+    padding: 7px 10px !important;
+    font-size: 13px !important;
+  }
+
+  .mobileMorePanel .moreIcon {
+    flex-basis: 20px !important;
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .mobileMoreFooter { padding-top: 8px; }
+
+  .mobileMoreFooter > button,
+  .mobileMoreFooter .logoutConfirm button {
+    min-height: 40px !important;
+    padding: 8px 12px !important;
+    font-size: 12.5px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .mobileBar { gap: 1px; }
+  .mobileLabel { font-size: 10.2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryLink,
+  .secondaryLink,
+  .sidebarAction,
+  .utilityButton,
+  .mobileMorePanel .moreLink,
+  .mobileMoreFooter button {
+    transition: none !important;
+  }
+}
