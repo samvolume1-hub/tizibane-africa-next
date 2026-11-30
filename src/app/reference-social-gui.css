@@ -464,7 +464,7 @@ html[data-theme="dark"] .reference-community-cta a { background: #8a42df; color:
    the profile or message actions. */
 body:has(.reference-right-rail) .tizibane-notification-bell {
   top: 15px !important;
-  right: 410px !important;
+  right: 470px !important;
   width: 38px !important;
   height: 38px !important;
   border: 1px solid #e2d5f6 !important;
@@ -478,7 +478,7 @@ html[data-theme="dark"] body:has(.reference-right-rail) .tizibane-notification-b
   border-color: #654c78 !important; background: #2b1d38 !important; color: #fff !important;
 }
 @media (max-width: 1180px) {
-  body:has(.reference-right-rail) .tizibane-notification-bell { right: 92px !important; }
+  body:has(.reference-right-rail) .tizibane-notification-bell { right: 140px !important; }
 }
 @media (max-width: 820px) {
   .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] { display: contents; }
