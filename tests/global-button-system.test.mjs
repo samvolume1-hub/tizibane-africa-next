@@ -108,3 +108,11 @@ test("story viewer button selectors are scoped inside the authenticated app shel
     assert.ok(line.includes("body .app-layout"), "Unscoped story selector: " + line);
   }
 });
+test("selector groups are syntactically balanced and role attributes are closed", () => {
+  assert.doesNotMatch(css, /\[role="(?:button|menuitem)\](?!")/);
+  assert.doesNotMatch(css, /\[role="(?:button|menuitem)\s*,/);
+});
+
+test("selected state cannot override disabled or busy controls", () => {
+  assert.match(css, /:not\(:disabled\):not\(\[disabled\]\):not\(\[aria-disabled="true"\]\):not\(\[aria-busy="true"\]\)/);
+});
