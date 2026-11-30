@@ -240,3 +240,9 @@ test("CSS-module action containers are targeted through their emitted class name
     assert.ok(middleCss.includes('[class*="' + classFragment + '"]'), "Missing hashed CSS-module selector for " + classFragment);
   }
 });
+
+test("mobile native file picker and submission actions retain full tap targets", () => {
+  assert.match(middleCss, /input\[type="file"\]::file-selector-button\s*\{[\s\S]*?min-height: 44px !important/);
+  assert.match(middleCss, /\[class\*="submitControls"\] > :is\(button, a, input\[type="submit"\]\)/);
+  assert.match(middleCss, /\[class\*="inquiryForm"\] > button/);
+});
