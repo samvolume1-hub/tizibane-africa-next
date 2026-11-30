@@ -166,7 +166,7 @@ test("centre-column actions receive shared sculpting in both themes", () => {
     "button:not([role=\"switch\"])", "input:is([type=\"button\"],[type=\"submit\"],[type=\"reset\"])",
     ".photo-picker", ".profile-image-picker", ".content-menu-file",
     "a[class*=\"Action\"]", ".groups-category-chips a", ".social-profile-tabs a",
-    "details > summary", "[role=\"menuitem\"]", ".reaction-choice", ".reaction-menu > summary", ".submitLink", "file-selector-button"
+    "details > summary", "[role=\"menuitem\"]", ".reaction-choice", ".reaction-menu > summary", "[class*=\\\"submitLink\\\"]", "file-selector-button"
   ]) assert.ok(middleCss.includes(selector), "Missing middle-column control: " + selector);
   assert.match(middleCss, /var\(--tz-button-shadow\)/);
   assert.match(middleCss, /var\(--tz-button-shadow-hover\)/);
@@ -233,4 +233,10 @@ test("mobile feed reactions and comment actions preserve usable alignment", () =
   assert.match(middleCss, /\.comment-form input\s*\{[\s\S]*?flex: 1 1 0 !important/);
   assert.match(middleCss, /\.comment-form \.text-action\s*\{[\s\S]*?width: 44px !important/);
   assert.match(middleCss, /\.content-more-panel\s*\{[\s\S]*?calc\(100vw - 40px\)/);
+});
+
+test("CSS-module action containers are targeted through their emitted class names", () => {
+  for (const classFragment of ["heroActions", "submitControls", "topicActions", "readerFooter", "submitLink", "notificationsLink", "navButton", "inquiryForm"]) {
+    assert.ok(middleCss.includes('[class*="' + classFragment + '"]'), "Missing hashed CSS-module selector for " + classFragment);
+  }
 });
