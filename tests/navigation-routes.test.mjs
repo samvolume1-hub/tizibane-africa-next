@@ -84,3 +84,15 @@ test("original mobile navigation controls have raised, pressed and selected visu
   assert.match(navigationCss, /\.mobileLink\[aria-current="page"\],[\s\S]*?linear-gradient\(180deg, #765396 0%, #563477 100%\)/);
   assert.match(navigationCss, /html\[data-theme="dark"\].*\.mobileLink,[\s\S]*?linear-gradient\(180deg, #3a2947 0%, #2b1d37 100%\)/);
 });
+
+
+test("narrow mobile navigation preserves 44px touch widths and selected More elevation", () => {
+  const navigationCss = readFileSync(
+    resolve(root, "src/components/community-navigation.module.css"),
+    "utf8",
+  );
+
+  assert.match(navigationCss, /@media \(max-width:\s*360px\)[\s\S]*?\.mobileLink,\s*\.moreTrigger\s*\{[^}]*min-width:\s*44px/s);
+  assert.match(navigationCss, /\.mobileMorePanel \.moreLink\[aria-current="page"\]\s*\{[^}]*box-shadow:[\s\S]*?!important/s);
+  assert.match(navigationCss, /html\[data-theme="dark"\]\) \.mobileMorePanel \.moreLink\[aria-current="page"\]/);
+});
