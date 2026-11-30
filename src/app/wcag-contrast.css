@@ -1,0 +1,55 @@
+/* TIZIBANE WCAG contrast safeguards — authenticated application only.
+   Text/surface colours and the app canvas are intentionally not changed here.
+   Public Welcome and Login pages are outside .app-layout and remain untouched. */
+
+/* Light-mode interactive boundaries: a visible edge against pale card/control surfaces. */
+html:not([data-theme="dark"]) .app-layout :is(
+  button, a, summary, input, select, textarea, [role="button"], [role="checkbox"],
+  [role="radio"], [role="switch"], [role="tab"]
+):not(:disabled):not([aria-disabled="true"]) {
+  border-color: #8b7899;
+}
+
+/* Dark-mode interactive boundaries remain visible on plum surfaces. */
+html[data-theme="dark"] .app-layout :is(
+  button, a, summary, input, select, textarea, [role="button"], [role="checkbox"],
+  [role="radio"], [role="switch"], [role="tab"]
+):not(:disabled):not([aria-disabled="true"]) {
+  border-color: #a98cbb;
+}
+
+/* Strong, theme-specific keyboard focus indicators (also apply to non-button links). */
+html:not([data-theme="dark"]) .app-layout :is(
+  button, a, summary, input, select, textarea, [role="button"], [role="checkbox"],
+  [role="radio"], [role="switch"], [role="tab"]
+):focus-visible {
+  outline: 2px solid #62427f !important;
+  outline-offset: 3px !important;
+}
+
+html[data-theme="dark"] .app-layout :is(
+  button, a, summary, input, select, textarea, [role="button"], [role="checkbox"],
+  [role="radio"], [role="switch"], [role="tab"]
+):focus-visible {
+  outline: 2px solid #d8b8ed !important;
+  outline-offset: 3px !important;
+}
+
+/* Ensure decorative icon glyphs follow the accessible foreground chosen by their control.
+   Do not recolour image content, avatars, photos, or the locked application background. */
+html:not([data-theme="dark"]) .app-layout :is(
+  button, a, summary, [role="button"], [role="checkbox"], [role="radio"],
+  [role="switch"], [role="tab"]
+) :is(svg, [data-lucide], .icon) {
+  color: currentColor;
+}
+
+html[data-theme="dark"] .app-layout :is(
+  button, a, summary, [role="button"], [role="checkbox"], [role="radio"],
+  [role="switch"], [role="tab"]
+) :is(svg, [data-lucide], .icon) {
+  color: currentColor;
+}
+
+/* Disabled controls are intentionally exempt from WCAG text-contrast minimums.
+   Preserve their existing disabled styling/state; do not make them resemble active controls. */
