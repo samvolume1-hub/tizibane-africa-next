@@ -75,3 +75,13 @@ test("reference stylesheet does not target public Welcome or Login page classes"
   assert.doesNotMatch(css, /\.(?:tizibane-landing|login-page|auth-page)\b/);
   assert.doesNotMatch(css, /(^|})\s*(?:html|body)\s*\{/);
 });
+
+
+test("light-mode search and composer placeholders use an AA-safe foreground", () => {
+  const placeholderRules = css.slice(css.lastIndexOf("Placeholder copy is normal-size text"));
+  assert.match(placeholderRules, /reference-search input::placeholder/);
+  assert.match(placeholderRules, /home-composer textarea::placeholder/);
+  assert.match(placeholderRules, /color:\s*#6e6682/);
+  assert.ok(contrast("#6e6682", "#ffffff") >= 4.5);
+  assert.ok(contrast("#6e6682", "#faf9fd") >= 4.5);
+});
