@@ -205,7 +205,7 @@ export default async function Home({
                   <strong>{author?.display_name || "Member"}</strong>
                 </Link>;
               })}
-              {!activeStories.length && <p className="reference-stories-empty">Your community's latest moments will appear here.</p>}
+              {storyPreviewResult.error ? <p className="reference-stories-empty" role="status">Stories are temporarily unavailable.</p> : !activeStories.length && <p className="reference-stories-empty">Your community's latest moments will appear here.</p>}
             </div>
           </section>
           <div className="reference-home-columns">
@@ -325,7 +325,7 @@ export default async function Home({
 
             </div>
             <aside className="reference-story-viewer" aria-label="Story spotlight">
-              {activeStories.length ? (() => {
+              {storyPreviewResult.error ? <div className="reference-story-empty" role="status"><span className="reference-story-empty-icon" aria-hidden="true">✦</span><strong>Stories are temporarily unavailable.</strong><p>Please try again in a moment.</p></div> : activeStories.length ? (() => {
                 const story = activeStories[0];
                 const author = profileById.get(story.author_id);
                 return <Link href="/home/stories" className="reference-story-spotlight" aria-label="Open community stories">
