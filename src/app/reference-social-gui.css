@@ -363,7 +363,6 @@ body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigat
   margin-top: 5px; padding: 9px 12px; border-radius: 9px; background: #6514db;
   color: #fff !important; font-size: 10px; font-weight: 800;
 }
-.app-layout:has(.reference-right-rail) nav[aria-label="Additional destinations and page controls"] { display: none !important; }
 html[data-theme="dark"] .app-layout:has(.reference-right-rail),
 html[data-theme="dark"] .app-layout:has(.reference-right-rail) > .app-main,
 html[data-theme="dark"] .app-layout:has(.reference-right-rail) > .app-main > .app-content.community-home-page,
@@ -418,7 +417,6 @@ html[data-theme="dark"] .reference-community-cta a { background: #8a42df; color:
 @media (max-width: 1180px) {
   .app-layout:has(.reference-right-rail) { grid-template-columns: 208px minmax(0,1fr); }
   .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] { width: 208px; min-width: 208px; }
-  .app-layout:has(.reference-right-rail) > .reference-right-rail { display: none; }
   .app-layout:has(.reference-right-rail) > .app-main { grid-column: 2; }
 }
 @media (max-width: 920px) {
@@ -441,7 +439,7 @@ html[data-theme="dark"] .reference-community-cta a { background: #8a42df; color:
   .reference-top-actions { grid-column: 2; grid-row: 1; gap: 6px; }
   .app-layout:has(.reference-right-rail) > .app-main > .app-content.community-home-page { padding: 12px 12px 24px; }
   .reference-home-columns { display: block; }
-  .reference-story-viewer, .reference-right-rail { display: none !important; }
+  .reference-story-viewer { display: block; }
   .reference-stories-strip { padding: 12px; margin-bottom: 13px; }
   .reference-story-list { gap: 11px; }
   .community-home-page .home-composer { padding: 12px; }
@@ -458,33 +456,6 @@ html[data-theme="dark"] .reference-community-cta a { background: #8a42df; color:
 }
 @media (prefers-reduced-motion: reduce) {
   .app-layout:has(.reference-right-rail) * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
-}
-
-/* Keep the existing live unread-count bell in the top toolbar without covering
-   the profile or message actions. */
-body:has(.reference-right-rail) .tizibane-notification-bell {
-  top: 15px !important;
-  right: 470px !important;
-  width: 38px !important;
-  height: 38px !important;
-  border: 1px solid #e2d5f6 !important;
-  border-radius: 50% !important;
-  background: #fff !important;
-  color: #261744 !important;
-  box-shadow: 0 3px 10px rgba(50,32,100,.12) !important;
-}
-body:has(.reference-right-rail) .tizibane-notification-bell > svg { width: 20px; height: 20px; }
-html[data-theme="dark"] body:has(.reference-right-rail) .tizibane-notification-bell {
-  border-color: #654c78 !important; background: #2b1d38 !important; color: #fff !important;
-}
-@media (max-width: 1180px) {
-  body:has(.reference-right-rail) .tizibane-notification-bell { right: 140px !important; }
-}
-@media (max-width: 820px) {
-  .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] { display: contents; }
-  body:has(.reference-right-rail) .tizibane-notification-bell {
-    top: 12px !important; right: 94px !important; width: 36px !important; height: 36px !important;
-  }
 }
 
 /* Dedicated reference treatment for authenticated Profile and Stories destinations. */
@@ -563,4 +534,139 @@ html[data-theme="dark"] .immersive-story-card:not(:has(.immersive-story-photo)) 
 html[data-theme="dark"] .immersive-story-card:not(:has(.immersive-story-photo)) .immersive-story-heading .story-author strong,
 html[data-theme="dark"] .immersive-story-card:not(:has(.immersive-story-photo)) .immersive-story-heading .story-author small {
   color: #fff;
+}
+
+
+/* Responsive Home: keep the community rail and Story Spotlight in the document
+   flow at every width; only the navigation presentation changes by breakpoint. */
+@media (max-width: 1180px) and (min-width: 821px) {
+  .app-layout:has(.reference-right-rail) {
+    grid-template-columns: 208px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 18px;
+  }
+  .app-layout:has(.reference-right-rail) > .app-main {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+  .app-layout:has(.reference-right-rail) > .reference-right-rail {
+    display: grid;
+    position: relative;
+    grid-column: 2;
+    grid-row: 2;
+    top: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    padding: 0 14px 24px;
+    background: transparent;
+  }
+  .reference-home-columns { grid-template-columns: minmax(0, 1fr); }
+  .reference-story-viewer { position: static; width: min(100%, 360px); }
+  .reference-story-spotlight { min-height: 360px; height: 440px; }
+}
+@media (max-width: 920px) and (min-width: 821px) {
+  .app-layout:has(.reference-right-rail) > .app-main .reference-topbar {
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 240px) auto;
+    gap: 12px;
+  }
+  .reference-right-rail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 820px) {
+  .app-layout:has(.reference-right-rail) {
+    display: block;
+    width: 100%;
+    min-height: 100dvh;
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+  .app-layout:has(.reference-right-rail) > .app-main {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+  }
+  .app-layout:has(.reference-right-rail) > .reference-right-rail {
+    display: grid;
+    position: static;
+    width: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 0 12px 24px;
+    background: transparent;
+  }
+  .reference-home-columns { display: block; }
+  .reference-feed-column { min-width: 0; }
+  .reference-story-viewer {
+    display: block;
+    position: static;
+    width: 100%;
+    max-width: 360px;
+    margin: 16px auto 0;
+  }
+  .reference-story-spotlight { min-height: 320px; height: 390px; }
+}
+@media (max-width: 540px) {
+  .app-layout:has(.reference-right-rail) > .app-main .reference-topbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    gap: 8px;
+  }
+  .reference-search { grid-column: 1 / -1; grid-row: 2; }
+  .reference-top-actions { grid-column: 2; grid-row: 1; }
+  .reference-right-rail { grid-template-columns: minmax(0, 1fr); }
+  .reference-story-spotlight { min-height: 300px; height: 350px; }
+  .reference-community-cta { grid-column: auto; }
+}
+
+/* Profile and Stories controls retain readable foregrounds and comfortable
+   touch targets in both themes, including narrow phones. */
+.profile-page .app-content { min-width: 0; }
+.profile-page .profile-form,
+.reference-stories-page .story-create-form { min-width: 0; }
+.profile-page .field input,
+.profile-page .field textarea,
+.profile-page .field select,
+.reference-stories-page textarea,
+.reference-stories-page select {
+  max-width: 100%;
+  color: #241a39;
+  background: #fff;
+  border-color: #cfc4dc;
+}
+.profile-page .field label,
+.reference-stories-page .feed-heading h2 { color: #2b2040; }
+html[data-theme="dark"] .profile-page .field input,
+html[data-theme="dark"] .profile-page .field textarea,
+html[data-theme="dark"] .profile-page .field select,
+html[data-theme="dark"] .reference-stories-page textarea,
+html[data-theme="dark"] .reference-stories-page select {
+  color: #fff;
+  background: #17111f;
+  border-color: #665276;
+}
+html[data-theme="dark"] .profile-page .field input::placeholder,
+html[data-theme="dark"] .profile-page .field textarea::placeholder,
+html[data-theme="dark"] .reference-stories-page textarea::placeholder { color: #c8b9d4; opacity: 1; }
+html[data-theme="dark"] .profile-page .field label,
+html[data-theme="dark"] .reference-stories-page .feed-heading h2,
+html[data-theme="dark"] .reference-stories-page .eyebrow { color: #f4edf9; }
+html[data-theme="dark"] .social-profile-stats strong { color: #e5d1ff; }
+@media (max-width: 600px) {
+  .profile-page-hero.social-profile-cover-shell { min-height: 170px; }
+  .social-profile-preview { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; }
+  .social-profile-preview .profile-avatar-image,
+  .social-profile-preview .profile-avatar-fallback { width: 72px; height: 72px; }
+  .social-profile-preview .profile-image-controls { grid-column: 1 / -1; }
+  .social-profile-stats { gap: 6px; }
+  .social-profile-stats span { text-align: center; font-size: 10px; }
+  .stories-card-grid { grid-template-columns: minmax(0, 1fr); }
+  .stories-intro { align-items: flex-start; }
+  .stories-create-panel .composer-bottom { align-items: stretch; flex-direction: column; }
+  .stories-create-panel .composer-options { flex-wrap: wrap; }
 }
