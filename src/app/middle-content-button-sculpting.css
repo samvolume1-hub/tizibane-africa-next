@@ -221,7 +221,7 @@ html[data-theme="dark"] .app-layout.app-layout > .app-main.app-main > .app-conte
 
 /* Selected controls keep a stable raised face; busy/disabled wins at the end. */
 .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-  button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"], [role="menuitem"],
+  button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
   input:is([type="button"],[type="submit"],[type="reset"]),
   a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
   .photo-picker, .profile-image-picker, .content-menu-file
@@ -237,14 +237,13 @@ html[data-theme="dark"] .app-layout.app-layout > .app-main.app-main > .app-conte
 }
 
 .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-  button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"], [role="menuitem"],
+  button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
   input:is([type="button"],[type="submit"],[type="reset"]),
   a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
   .photo-picker, .profile-image-picker, .content-menu-file,
   .text-action, .btn-secondary, .button-secondary, .feature-secondary-button,
   [data-variant="secondary"], [data-appearance="soft"],
   details > summary,
-  [role="menuitem"],
   .reference-add-story,
   .reference-story-open,
   .story-viewer-footer nav a,
@@ -255,14 +254,13 @@ html[data-theme="dark"] .app-layout.app-layout > .app-main.app-main > .app-conte
 }
 
 .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-  button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"], [role="menuitem"],
+  button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
   input:is([type="button"],[type="submit"],[type="reset"]),
   a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
   .photo-picker, .profile-image-picker, .content-menu-file,
   .text-action, .btn-secondary, .button-secondary, .feature-secondary-button,
   [data-variant="secondary"], [data-appearance="soft"],
   details > summary,
-  [role="menuitem"],
   .reference-add-story,
   .reference-story-open,
   .story-viewer-footer nav a,
@@ -355,7 +353,7 @@ html[data-theme="dark"] .app-layout.app-layout > .app-main.app-main > .app-conte
   outline-offset: 3px !important;
 }
 .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-  button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"], [role="menuitem"],
+  button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
   input:is([type="button"],[type="submit"],[type="reset"]),
   a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
   .photo-picker, .profile-image-picker, .content-menu-file,
@@ -371,7 +369,7 @@ html[data-theme="dark"] .app-layout.app-layout > .app-main.app-main > .app-conte
 
 @media (max-width: 600px) {
   .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-    button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"], [role="menuitem"],
+    button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
     input:is([type="button"],[type="submit"],[type="reset"]),
     a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
     .photo-picker, .profile-image-picker, .content-menu-file, .submitLink
@@ -390,7 +388,7 @@ html[data-theme="dark"] .app-layout.app-layout > .app-main.app-main > .app-conte
 
 @media (prefers-reduced-motion: reduce) {
   .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-    button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"], [role="menuitem"],
+    button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
     input:is([type="button"],[type="submit"],[type="reset"]),
     a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
     .photo-picker, .profile-image-picker, .content-menu-file, .submitLink, details > summary
