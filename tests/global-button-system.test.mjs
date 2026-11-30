@@ -202,3 +202,35 @@ test("call-screen exclusion selectors are normalized and consistently scoped", (
     for (const selector of rule.selectors) assert.match(selector, /body:not\(\.tizibane-call-active\)/);
   });
 });
+
+
+test("centre-column mobile controls stay within their parent at tablet and phone widths", () => {
+  assert.match(middleCss, /@media \(max-width: 820px\)/);
+  assert.match(middleCss, /@media \(max-width: 640px\)/);
+  assert.match(middleCss, /@media \(max-width: 380px\)/);
+  assert.match(middleCss, /max-width: 100% !important/);
+  assert.match(middleCss, /overflow-wrap: anywhere !important/);
+  assert.match(middleCss, /white-space: normal !important/);
+});
+
+test("mobile composer and hero actions stack with full-width touch targets", () => {
+  assert.match(middleCss, /\.composer-bottom\s*\{[\s\S]*?flex-direction: column !important/);
+  assert.match(middleCss, /\.composer-options\s*\{[\s\S]*?flex-direction: column !important/);
+  assert.match(middleCss, /\.heroActions\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\) !important/);
+  assert.match(middleCss, /\.group-card-actions > :is\(a, button, \.btn\)/);
+  assert.match(middleCss, /min-height: 46px !important/);
+});
+
+test("mobile category and profile tabs scroll horizontally instead of collapsing", () => {
+  assert.match(middleCss, /\.groups-category-chips, \.social-profile-tabs/);
+  assert.match(middleCss, /flex-wrap: nowrap !important/);
+  assert.match(middleCss, /overflow-x: auto !important/);
+  assert.match(middleCss, /min-width: max-content !important/);
+});
+
+test("mobile feed reactions and comment actions preserve usable alignment", () => {
+  assert.match(middleCss, /\.post-interactions\s*\{[\s\S]*?flex-wrap: wrap !important/);
+  assert.match(middleCss, /\.comment-form input\s*\{[\s\S]*?flex: 1 1 0 !important/);
+  assert.match(middleCss, /\.comment-form \.text-action\s*\{[\s\S]*?width: 44px !important/);
+  assert.match(middleCss, /\.content-more-panel\s*\{[\s\S]*?calc\(100vw - 40px\)/);
+});
