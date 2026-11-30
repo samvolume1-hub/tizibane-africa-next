@@ -1467,38 +1467,68 @@ html[data-theme="dark"] .reference-suggestion-avatar {
 }
 
 
-/* Photo integrity: keep the complete source image visible inside authenticated
-   content cards. Do not distort aspect ratios or crop faces/heads. Avatar
-   portraits remain intentionally circular and are excluded from this rule. */
-body .app-layout:has(.reference-right-rail) .community-home-page .post-photo,
-body .app-layout:has(.reference-right-rail) .reference-story-background,
-body .app-layout .reference-stories-page .immersive-story-photo,
-body .app-layout .profile-page .social-profile-post img,
-body .app-layout .profile-page .social-profile-story img,
-body .app-layout .profile-page .profile-page-hero img {
+/* Photo integrity: preserve complete photographs inside authenticated media frames.
+   Full-photo cards use contain; story frames keep their designed 9:16 ratio and
+   use letterboxing rather than cropping. Identity avatars are deliberately excluded. */
+body .app-layout:has(.reference-right-rail) .community-home-page .post-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  object-position: center;
+  background: #eeeaf4;
+}
+body .app-layout:has(.reference-right-rail) .reference-story-background {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  object-position: center center;
+  object-position: center;
+}
+body .app-layout .reference-stories-page .immersive-story-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+body .app-layout .profile-page .social-profile-post img,
+body .app-layout .profile-page .social-profile-story img,
+body .app-layout .profile-page .profile-page-hero > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 
-/* Let each media frame supply the letterbox surface rather than enlarging
-   or clipping the photo to fill it. */
+/* Media frames provide neutral letterboxing without changing the photo. */
 body .app-layout:has(.reference-right-rail) .community-home-page .post-card,
 body .app-layout:has(.reference-right-rail) .reference-story-spotlight,
 body .app-layout .reference-stories-page .immersive-story-card,
 body .app-layout .profile-page .social-profile-post,
-body .app-layout .profile-page .social-profile-story {
+body .app-layout .profile-page .social-profile-story,
+body .app-layout .profile-page .profile-page-hero {
   background-color: #eeeaf4;
 }
 html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .community-home-page .post-card,
 html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-story-spotlight,
 html[data-theme="dark"] body .app-layout .reference-stories-page .immersive-story-card,
 html[data-theme="dark"] body .app-layout .profile-page .social-profile-post,
-html[data-theme="dark"] body .app-layout .profile-page .social-profile-story {
+html[data-theme="dark"] body .app-layout .profile-page .social-profile-story,
+html[data-theme="dark"] body .app-layout .profile-page .profile-page-hero {
   background-color: #17111f;
 }
 
