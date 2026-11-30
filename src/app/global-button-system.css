@@ -32,7 +32,7 @@ html[data-theme="dark"] {
 }
 
 /* Main action buttons and button-like links across public and authenticated pages. */
-body :is(
+body .app-layout :is(
   button:not(.text-action):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]),
   .btn:not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not(.danger-button):not(.feature-danger-button),
   a[role="button"],
@@ -69,7 +69,7 @@ body :is(
   -webkit-tap-highlight-color: transparent;
 }
 
-body :is(
+body .app-layout :is(
   button:not(.text-action):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]),
   .btn:not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not(.danger-button):not(.feature-danger-button),
   a[role="button"],
@@ -90,7 +90,7 @@ body :is(
   transform: translateY(-1px);
 }
 
-body :is(
+body .app-layout :is(
   button:not(.text-action):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]),
   .btn:not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not(.danger-button):not(.feature-danger-button),
   a[role="button"],
@@ -109,7 +109,7 @@ body :is(
 
 
 /* Legacy input-based submit/action controls are included as well. */
-body input:is([type="button"], [type="submit"], [type="reset"]) {
+body .app-layout input:is([type="button"], [type="submit"], [type="reset"]) {
   min-height: 42px;
   padding: .66rem 1.08rem;
   border: 1px solid var(--tz-button-primary-border);
@@ -123,16 +123,16 @@ body input:is([type="button"], [type="submit"], [type="reset"]) {
   cursor: pointer;
   transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
 }
-body input:is([type="button"], [type="submit"], [type="reset"]):hover:not(:disabled) {
+body .app-layout input:is([type="button"], [type="submit"], [type="reset"]):hover:not(:disabled) {
   background: linear-gradient(145deg, var(--tz-button-primary-bottom), var(--tz-button-primary-top));
   box-shadow: var(--tz-button-shadow-hover);
   transform: translateY(-1px);
 }
-body input:is([type="button"], [type="submit"], [type="reset"]):active:not(:disabled) {
+body .app-layout input:is([type="button"], [type="submit"], [type="reset"]):active:not(:disabled) {
   box-shadow: 0 1px 3px rgba(40,24,56,.2) inset;
   transform: translateY(1px);
 }
-body input:is([type="button"], [type="submit"], [type="reset"]):disabled {
+body .app-layout input:is([type="button"], [type="submit"], [type="reset"]):disabled {
   opacity: .58;
   cursor: not-allowed;
   box-shadow: none;
@@ -140,7 +140,7 @@ body input:is([type="button"], [type="submit"], [type="reset"]):disabled {
 }
 
 /* Secondary, quiet and compact actions use the soft raised lavender treatment. */
-body :is(
+body .app-layout :is(
   .btn-secondary,
   .button-secondary,
   .feature-secondary-button,
@@ -158,7 +158,7 @@ body :is(
   box-shadow: 0 3px 7px rgba(62,39,83,.10), 0 1px 0 rgba(255,255,255,.9) inset;
 }
 
-html[data-theme="dark"] body :is(
+html[data-theme="dark"] body .app-layout :is(
   .btn-secondary,
   .button-secondary,
   .feature-secondary-button,
@@ -173,7 +173,7 @@ html[data-theme="dark"] body :is(
   box-shadow: 0 3px 8px rgba(0,0,0,.28), 0 1px 0 rgba(255,255,255,.08) inset;
 }
 
-body :is(.btn-secondary, .button-secondary, .feature-secondary-button, button.text-action, .text-action, [data-variant="secondary"], [data-appearance="soft"]):hover:not(:disabled):not([aria-disabled="true"]) {
+body .app-layout :is(.btn-secondary, .button-secondary, .feature-secondary-button, button.text-action, .text-action, [data-variant="secondary"], [data-appearance="soft"]):hover:not(:disabled):not([aria-disabled="true"]) {
   border-color: var(--tz-button-primary-border);
   background: var(--tz-button-secondary-bg);
   color: var(--tz-button-secondary-text);
@@ -183,7 +183,7 @@ body :is(.btn-secondary, .button-secondary, .feature-secondary-button, button.te
 }
 
 /* Preserve the red semantic meaning of destructive actions. */
-body :is(.danger-button, .feature-danger-button, [data-variant="danger"]) {
+body .app-layout :is(.danger-button, .feature-danger-button, [data-variant="danger"]) {
   border: 1px solid #a93648;
   border-radius: var(--tz-button-radius);
   background: linear-gradient(145deg, #c65363, #963244);
@@ -191,14 +191,14 @@ body :is(.danger-button, .feature-danger-button, [data-variant="danger"]) {
   -webkit-text-fill-color: #fff;
   box-shadow: 0 4px 9px rgba(117,31,49,.2), 0 1px 0 rgba(255,255,255,.16) inset;
 }
-body :is(.danger-button, .feature-danger-button, [data-variant="danger"]):hover:not(:disabled) {
+body .app-layout :is(.danger-button, .feature-danger-button, [data-variant="danger"]):hover:not(:disabled) {
   background: linear-gradient(145deg, #a93d50, #81283b);
 }
 
 /* Current/selected states remain visually distinct from hover. */
-body :is(button, .btn, [role="button"], a[class*="Button"], a[class*="button"])[aria-pressed="true"],
-body :is(button, .btn, [role="button"], a[class*="Button"], a[class*="button"])[aria-current="page"],
-body [role="tab"][aria-selected="true"] {
+body .app-layout :is(button, .btn, [role="button"], a[class*="Button"], a[class*="button"])[aria-pressed="true"],
+body .app-layout :is(button, .btn, [role="button"], a[class*="Button"], a[class*="button"])[aria-current="page"],
+body .app-layout [role="tab"][aria-selected="true"] {
   border-color: #563477;
   background: linear-gradient(145deg, #684783, #4d3068);
   color: #fff;
@@ -207,7 +207,7 @@ body [role="tab"][aria-selected="true"] {
 }
 
 /* Disabled and busy controls must not look clickable. */
-body :is(button, .btn, [role="button"], [role="switch"], summary):is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
+body .app-layout :is(button, .btn, [role="button"], [role="switch"], summary):is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
   opacity: .58;
   cursor: not-allowed;
   box-shadow: none;
@@ -216,7 +216,7 @@ body :is(button, .btn, [role="button"], [role="switch"], summary):is(:disabled, 
 }
 
 /* Icon-only controls retain a compact, tactile circular footprint. */
-body :is(button, .btn, [role="button"]):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
+body .app-layout :is(button, .btn, [role="button"]):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
   width: 42px;
   min-width: 42px;
   height: 42px;
@@ -225,13 +225,13 @@ body :is(button, .btn, [role="button"]):is(.icon-button, .icon-btn, .btn-icon, [
   border-radius: 50%;
   flex: 0 0 auto;
 }
-body :is(button, .btn, [role="button"]):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) svg {
+body .app-layout :is(button, .btn, [role="button"]):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) svg {
   width: 18px;
   height: 18px;
 }
 
 /* Accessible tactile switch and native selection controls. */
-body [role="switch"] {
+body .app-layout [role="switch"] {
   position: relative;
   width: 48px;
   min-width: 48px;
@@ -243,7 +243,7 @@ body [role="switch"] {
   background: #d9d3df;
   box-shadow: inset 0 2px 4px rgba(40,25,52,.16);
 }
-body [role="switch"]::before {
+body .app-layout [role="switch"]::before {
   content: "";
   display: block;
   width: 20px;
@@ -253,26 +253,26 @@ body [role="switch"]::before {
   box-shadow: 0 1px 4px rgba(30,20,40,.25);
   transition: transform .16s ease;
 }
-body [role="switch"][aria-checked="true"] {
+body .app-layout [role="switch"][aria-checked="true"] {
   border-color: #563477;
   background: linear-gradient(145deg, #80609e, #5f3f7e);
 }
-body [role="switch"][aria-checked="true"]::before { transform: translateX(20px); }
-body input:is([type="checkbox"], [type="radio"]) {
+body .app-layout [role="switch"][aria-checked="true"]::before { transform: translateX(20px); }
+body .app-layout input:is([type="checkbox"], [type="radio"]) {
   accent-color: #684783;
 }
-html[data-theme="dark"] body input:is([type="checkbox"], [type="radio"]) {
+html[data-theme="dark"] body .app-layout input:is([type="checkbox"], [type="radio"]) {
   accent-color: #bd96dc;
 }
 
 /* Navigation and tab controls share the same tactile system without changing layout. */
-body nav :is(a[aria-current="page"], button[aria-current="page"], button[aria-pressed="true"]) {
+body .app-layout nav :is(a[aria-current="page"], button[aria-current="page"], button[aria-pressed="true"]) {
   border-color: var(--tz-button-primary-border);
   background: linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom));
   color: #fff;
   -webkit-text-fill-color: #fff;
 }
-body [role="tab"] {
+body .app-layout [role="tab"] {
   min-height: 38px;
   border: 1px solid var(--tz-button-secondary-border);
   border-radius: 999px;
@@ -281,7 +281,7 @@ body [role="tab"] {
 }
 
 /* High-visibility keyboard focus; no focus styling is removed. */
-body :is(button, a, summary, [role="button"], [role="switch"], [role="tab"], input):focus-visible {
+body .app-layout :is(button, a, summary, [role="button"], [role="switch"], [role="tab"], input):focus-visible {
   outline: 3px solid var(--tz-button-focus);
   outline-offset: 3px;
 }
@@ -301,10 +301,10 @@ body :is(button, a, summary, [role="button"], [role="switch"], [role="tab"], inp
 
 /* Small screens: preserve comfortable tap targets without forcing full-width controls. */
 @media (max-width: 600px) {
-  body :is(button, .btn, a[role="button"], [role="button"], a[class*="Button"], a[class*="button"], summary) {
+  body .app-layout :is(button, .btn, a[role="button"], [role="button"], a[class*="Button"], a[class*="button"], summary) {
     min-height: 44px;
   }
-  body :is(button, .btn, [role="button"]):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
+  body .app-layout :is(button, .btn, [role="button"]):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
     width: 44px;
     min-width: 44px;
     height: 44px;
@@ -313,7 +313,7 @@ body :is(button, a, summary, [role="button"], [role="switch"], [role="tab"], inp
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body :is(button, .btn, a[role="button"], [role="button"], a[class*="Button"], a[class*="button"], summary, [role="switch"]) {
+  body .app-layout :is(button, .btn, a[role="button"], [role="button"], a[class*="Button"], a[class*="button"], summary, [role="switch"]) {
     transition-duration: .01ms !important;
   }
 }
@@ -363,8 +363,8 @@ html[data-theme="dark"] {
 /* Keep every native button in the same tactile family, including compact
    controls that do not use a legacy .btn class. Semantic variants below
    continue to supply their own secondary/destructive/selected colours. */
-body button:not(.text-action):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button),
-body input:is([type="button"], [type="submit"], [type="reset"]) {
+body .app-layout button:not(.text-action):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button),
+body .app-layout input:is([type="button"], [type="submit"], [type="reset"]) {
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 48%),
     linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom));
@@ -373,19 +373,19 @@ body input:is([type="button"], [type="submit"], [type="reset"]) {
   border-style: solid;
 }
 
-body button:not(:disabled):not([aria-disabled="true"]):hover,
-body input:is([type="button"], [type="submit"], [type="reset"]):hover:not(:disabled) {
+body .app-layout button:not(:disabled):not([aria-disabled="true"]):hover,
+body .app-layout input:is([type="button"], [type="submit"], [type="reset"]):hover:not(:disabled) {
   box-shadow: var(--tz-button-shadow-hover);
 }
 
-body button:not(:disabled):not([aria-disabled="true"]):active,
-body input:is([type="button"], [type="submit"], [type="reset"]):active:not(:disabled) {
+body .app-layout button:not(:disabled):not([aria-disabled="true"]):active,
+body .app-layout input:is([type="button"], [type="submit"], [type="reset"]):active:not(:disabled) {
   box-shadow: 0 2px 3px rgba(40,24,56,.2) inset,
     0 1px 0 rgba(255,255,255,.16) inset;
   transform: translateY(2px);
 }
 
-body :is(.btn-secondary, .button-secondary, .feature-secondary-button, button.text-action, .text-action, [data-variant="secondary"], [data-appearance="soft"]) {
+body .app-layout :is(.btn-secondary, .button-secondary, .feature-secondary-button, button.text-action, .text-action, [data-variant="secondary"], [data-appearance="soft"]) {
   background-image: linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,0) 65%),
     linear-gradient(145deg, #ffffff, var(--tz-button-secondary-bg));
   box-shadow: 0 4px 0 rgba(105,81,127,.12),
@@ -393,7 +393,7 @@ body :is(.btn-secondary, .button-secondary, .feature-secondary-button, button.te
     0 1px 0 rgba(255,255,255,.95) inset;
 }
 
-html[data-theme="dark"] body :is(.btn-secondary, .button-secondary, .feature-secondary-button, button.text-action, .text-action, [data-variant="secondary"], [data-appearance="soft"]) {
+html[data-theme="dark"] body .app-layout :is(.btn-secondary, .button-secondary, .feature-secondary-button, button.text-action, .text-action, [data-variant="secondary"], [data-appearance="soft"]) {
   background-image: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0) 65%),
     linear-gradient(145deg, #493657, var(--tz-button-secondary-bg));
   box-shadow: 0 4px 0 rgba(0,0,0,.2),
@@ -403,7 +403,7 @@ html[data-theme="dark"] body :is(.btn-secondary, .button-secondary, .feature-sec
 
 /* Destructive controls retain their unmistakable red meaning and gain the
    same raised/gloss finish. */
-body :is(.danger-button, .feature-danger-button, [data-variant="danger"]) {
+body .app-layout :is(.danger-button, .feature-danger-button, [data-variant="danger"]) {
   background-image: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 52%),
     linear-gradient(145deg, #cf6675, #963244);
   box-shadow: 0 5px 0 rgba(117,31,49,.18),
@@ -412,8 +412,8 @@ body :is(.danger-button, .feature-danger-button, [data-variant="danger"]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body button,
-  body input:is([type="button"], [type="submit"], [type="reset"]) {
+  body .app-layout button,
+  body .app-layout input:is([type="button"], [type="submit"], [type="reset"]) {
     transition-duration: .01ms !important;
   }
 }
@@ -422,7 +422,7 @@ body :is(.danger-button, .feature-danger-button, [data-variant="danger"]) {
 /* Extend the exact glossy finish to the app's existing button-like links:
    navigation destinations and top-bar icon actions. Ordinary inline/content
    links are deliberately excluded so they remain links, not fake buttons. */
-body :is(
+body .app-layout :is(
   .btn,
   a[role="button"],
   [role="button"],
@@ -447,7 +447,7 @@ body :is(
   border-color: var(--tz-button-primary-border);
 }
 
-html[data-theme="dark"] body :is(
+html[data-theme="dark"] body .app-layout :is(
   nav[aria-label="Main navigation"] a,
   nav[aria-label="Mobile navigation"] a,
   nav[aria-label="Additional destinations and page controls"] a,
@@ -457,7 +457,7 @@ html[data-theme="dark"] body :is(
   -webkit-text-fill-color: var(--tz-button-primary-text);
 }
 
-body :is(
+body .app-layout :is(
   .btn,
   a[role="button"],
   [role="button"],
@@ -477,7 +477,7 @@ body :is(
   transform: translateY(-1px);
 }
 
-body :is(
+body .app-layout :is(
   .btn,
   a[role="button"],
   [role="button"],
@@ -569,7 +569,7 @@ html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and 
 }
 
 /* Additional explicit CTA links already styled as buttons in the reference GUI. */
-body :is(.reference-story-open, .reference-community-cta a, .reference-add-story) {
+body .app-layout :is(.reference-story-open, .reference-community-cta a, .reference-add-story) {
   border: 1px solid var(--tz-button-primary-border);
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,0) 50%),
@@ -585,7 +585,7 @@ body :is(.reference-story-open, .reference-community-cta a, .reference-add-story
 
 /* Tabs are controls too: give both states a raised bevel, with a clear
    selected state rather than leaving them as flat pills. */
-body [role="tab"] {
+body .app-layout [role="tab"] {
   min-height: 40px;
   padding: .58rem .95rem;
   border: 1px solid var(--tz-button-secondary-border);
@@ -597,13 +597,13 @@ body [role="tab"] {
   box-shadow: 0 4px 0 rgba(105,81,127,.10), 0 7px 12px rgba(62,39,83,.09),
     0 1px 0 rgba(255,255,255,.95) inset;
 }
-html[data-theme="dark"] body [role="tab"] {
+html[data-theme="dark"] body .app-layout [role="tab"] {
   background-image: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0) 62%),
     linear-gradient(145deg, #493657, var(--tz-button-secondary-bg));
   box-shadow: 0 4px 0 rgba(0,0,0,.2), 0 7px 13px rgba(0,0,0,.24),
     0 1px 0 rgba(255,255,255,.12) inset;
 }
-body [role="tab"][aria-selected="true"] {
+body .app-layout [role="tab"][aria-selected="true"] {
   border-color: var(--tz-button-primary-border);
   background-image: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 50%),
     linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom));
@@ -611,23 +611,23 @@ body [role="tab"][aria-selected="true"] {
   -webkit-text-fill-color: #fff;
   box-shadow: var(--tz-button-shadow);
 }
-body [role="tab"]:hover:not([aria-selected="true"]):not([aria-disabled="true"]) {
+body .app-layout [role="tab"]:hover:not([aria-selected="true"]):not([aria-disabled="true"]) {
   transform: translateY(-1px);
   box-shadow: var(--tz-button-shadow-hover);
 }
-body [role="tab"]:active:not([aria-disabled="true"]) {
+body .app-layout [role="tab"]:active:not([aria-disabled="true"]) {
   transform: translateY(1px);
   box-shadow: 0 2px 3px rgba(40,24,56,.2) inset;
 }
 
 /* Native checkboxes/radios remain native and accessible, but receive a
    consistent raised edge and depth instead of a flat browser default. */
-body input:is([type="checkbox"], [type="radio"]) {
+body .app-layout input:is([type="checkbox"], [type="radio"]) {
   box-shadow: 0 1px 2px rgba(40,24,56,.16), 0 1px 0 rgba(255,255,255,.7) inset;
   filter: drop-shadow(0 1px 1px rgba(40,24,56,.10));
   cursor: pointer;
 }
-body input:is([type="checkbox"], [type="radio"]):disabled {
+body .app-layout input:is([type="checkbox"], [type="radio"]):disabled {
   cursor: not-allowed;
   opacity: .58;
   box-shadow: none;
@@ -636,9 +636,9 @@ body input:is([type="checkbox"], [type="radio"]):disabled {
 
 /* Explicitly retain destructive semantics for legacy action class names.
    These remain raised 3D controls, but never inherit the purple primary hue. */
-body button:is(.danger, .reject, .delete, .remove, [data-destructive="true"]),
-body input:is([type="button"], [type="submit"])[data-destructive="true"],
-body a[role="button"][data-destructive="true"] {
+body .app-layout button:is(.danger, .reject, .delete, .remove, [data-destructive="true"]),
+body .app-layout input:is([type="button"], [type="submit"])[data-destructive="true"],
+body .app-layout a[role="button"][data-destructive="true"] {
   border: 1px solid #a93648;
   border-radius: var(--tz-button-radius);
   background-image: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 52%),
@@ -648,7 +648,7 @@ body a[role="button"][data-destructive="true"] {
   box-shadow: 0 5px 0 rgba(117,31,49,.18), 0 8px 14px rgba(117,31,49,.18),
     0 1px 0 rgba(255,255,255,.24) inset;
 }
-body button:is(.danger, .reject, .delete, .remove, [data-destructive="true"]):hover:not(:disabled) {
+body .app-layout button:is(.danger, .reject, .delete, .remove, [data-destructive="true"]):hover:not(:disabled) {
   background-image: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 52%),
     linear-gradient(145deg, #b84d5e, #81283b);
 }
@@ -656,7 +656,7 @@ body button:is(.danger, .reject, .delete, .remove, [data-destructive="true"]):ho
 /* Avatar links in the top action cluster are identity imagery, not buttons.
    Keep their circular image treatment and prevent the broad top-action
    selector from turning the avatar into a rectangular CTA. */
-body .reference-top-actions > a.reference-top-avatar {
+body .app-layout .reference-top-actions > a.reference-top-avatar {
   display: grid;
   width: 38px;
   min-width: 38px;
@@ -671,13 +671,13 @@ body .reference-top-actions > a.reference-top-avatar {
   transform: none;
   overflow: hidden;
 }
-body .reference-top-actions > a.reference-top-avatar:hover,
-body .reference-top-actions > a.reference-top-avatar:active {
+body .app-layout .reference-top-actions > a.reference-top-avatar:hover,
+body .app-layout .reference-top-actions > a.reference-top-avatar:active {
   background-image: none;
   box-shadow: none;
   transform: none;
 }
-body .reference-top-actions > a.reference-top-avatar img {
+body .app-layout .reference-top-actions > a.reference-top-avatar img {
   display: block;
   width: 100%;
   height: 100%;
@@ -687,7 +687,7 @@ body .reference-top-actions > a.reference-top-avatar img {
 
 /* Include explicitly button-semantic menu controls, while leaving ordinary
    menu text and non-interactive links untouched. */
-body :is(button[role="menuitem"], a[role="menuitem"]) {
+body .app-layout :is(button[role="menuitem"], a[role="menuitem"]) {
   min-height: 40px;
   border: 1px solid var(--tz-button-primary-border);
   border-radius: var(--tz-button-radius);
@@ -697,7 +697,7 @@ body :is(button[role="menuitem"], a[role="menuitem"]) {
   -webkit-text-fill-color: #fff;
   box-shadow: var(--tz-button-shadow);
 }
-body :is(button[role="menuitem"], a[role="menuitem"]):hover:not(:disabled):not([aria-disabled="true"]) {
+body .app-layout :is(button[role="menuitem"], a[role="menuitem"]):hover:not(:disabled):not([aria-disabled="true"]) {
   box-shadow: var(--tz-button-shadow-hover);
   transform: translateY(-1px);
 }
@@ -705,10 +705,10 @@ body :is(button[role="menuitem"], a[role="menuitem"]):hover:not(:disabled):not([
 /* Keep the mobile target-size contract for every button-semantic control,
    including tabs, menu items and native action inputs. */
 @media (max-width: 600px) {
-  body :is(button, .btn, a[role="button"], [role="button"], [role="tab"], button[role="menuitem"], a[role="menuitem"], summary) {
+  body .app-layout :is(button, .btn, a[role="button"], [role="button"], [role="tab"], button[role="menuitem"], a[role="menuitem"], summary) {
     min-height: 44px;
   }
-  body input:is([type="button"], [type="submit"], [type="reset"]) {
+  body .app-layout input:is([type="button"], [type="submit"], [type="reset"]) {
     min-height: 44px;
   }
 }
