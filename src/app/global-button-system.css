@@ -578,3 +578,137 @@ body :is(.reference-story-open, .reference-community-cta a, .reference-add-story
   -webkit-text-fill-color: var(--tz-button-primary-text);
   box-shadow: var(--tz-button-shadow);
 }
+
+
+/* Deep-coverage audit refinements — complete the tactile family for controls
+   that were previously receiving only partial/native styling. */
+
+/* Tabs are controls too: give both states a raised bevel, with a clear
+   selected state rather than leaving them as flat pills. */
+body [role="tab"] {
+  min-height: 40px;
+  padding: .58rem .95rem;
+  border: 1px solid var(--tz-button-secondary-border);
+  border-radius: 999px;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,0) 62%),
+    linear-gradient(145deg, #fff, var(--tz-button-secondary-bg));
+  color: var(--tz-button-secondary-text);
+  -webkit-text-fill-color: var(--tz-button-secondary-text);
+  box-shadow: 0 4px 0 rgba(105,81,127,.10), 0 7px 12px rgba(62,39,83,.09),
+    0 1px 0 rgba(255,255,255,.95) inset;
+}
+html[data-theme="dark"] body [role="tab"] {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0) 62%),
+    linear-gradient(145deg, #493657, var(--tz-button-secondary-bg));
+  box-shadow: 0 4px 0 rgba(0,0,0,.2), 0 7px 13px rgba(0,0,0,.24),
+    0 1px 0 rgba(255,255,255,.12) inset;
+}
+body [role="tab"][aria-selected="true"] {
+  border-color: var(--tz-button-primary-border);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 50%),
+    linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom));
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  box-shadow: var(--tz-button-shadow);
+}
+body [role="tab"]:hover:not([aria-selected="true"]):not([aria-disabled="true"]) {
+  transform: translateY(-1px);
+  box-shadow: var(--tz-button-shadow-hover);
+}
+body [role="tab"]:active:not([aria-disabled="true"]) {
+  transform: translateY(1px);
+  box-shadow: 0 2px 3px rgba(40,24,56,.2) inset;
+}
+
+/* Native checkboxes/radios remain native and accessible, but receive a
+   consistent raised edge and depth instead of a flat browser default. */
+body input:is([type="checkbox"], [type="radio"]) {
+  box-shadow: 0 1px 2px rgba(40,24,56,.16), 0 1px 0 rgba(255,255,255,.7) inset;
+  filter: drop-shadow(0 1px 1px rgba(40,24,56,.10));
+  cursor: pointer;
+}
+body input:is([type="checkbox"], [type="radio"]):disabled {
+  cursor: not-allowed;
+  opacity: .58;
+  box-shadow: none;
+  filter: none;
+}
+
+/* Explicitly retain destructive semantics for legacy action class names.
+   These remain raised 3D controls, but never inherit the purple primary hue. */
+body button:is(.danger, .reject, .delete, .remove, [data-destructive="true"]),
+body input:is([type="button"], [type="submit"])[data-destructive="true"],
+body a[role="button"][data-destructive="true"] {
+  border: 1px solid #a93648;
+  border-radius: var(--tz-button-radius);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 52%),
+    linear-gradient(145deg, #cf6675, #963244);
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  box-shadow: 0 5px 0 rgba(117,31,49,.18), 0 8px 14px rgba(117,31,49,.18),
+    0 1px 0 rgba(255,255,255,.24) inset;
+}
+body button:is(.danger, .reject, .delete, .remove, [data-destructive="true"]):hover:not(:disabled) {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 52%),
+    linear-gradient(145deg, #b84d5e, #81283b);
+}
+
+/* Avatar links in the top action cluster are identity imagery, not buttons.
+   Keep their circular image treatment and prevent the broad top-action
+   selector from turning the avatar into a rectangular CTA. */
+body .reference-top-actions > a.reference-top-avatar {
+  display: grid;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0;
+  border: 2px solid #ded0ff;
+  border-radius: 50%;
+  background: #eee7ff;
+  background-image: none;
+  box-shadow: none;
+  transform: none;
+  overflow: hidden;
+}
+body .reference-top-actions > a.reference-top-avatar:hover,
+body .reference-top-actions > a.reference-top-avatar:active {
+  background-image: none;
+  box-shadow: none;
+  transform: none;
+}
+body .reference-top-actions > a.reference-top-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Include explicitly button-semantic menu controls, while leaving ordinary
+   menu text and non-interactive links untouched. */
+body :is(button[role="menuitem"], a[role="menuitem"]) {
+  min-height: 40px;
+  border: 1px solid var(--tz-button-primary-border);
+  border-radius: var(--tz-button-radius);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 48%),
+    linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom));
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  box-shadow: var(--tz-button-shadow);
+}
+body :is(button[role="menuitem"], a[role="menuitem"]):hover:not(:disabled):not([aria-disabled="true"]) {
+  box-shadow: var(--tz-button-shadow-hover);
+  transform: translateY(-1px);
+}
+
+/* Keep the mobile target-size contract for every button-semantic control,
+   including tabs, menu items and native action inputs. */
+@media (max-width: 600px) {
+  body :is(button, .btn, a[role="button"], [role="button"], [role="tab"], button[role="menuitem"], a[role="menuitem"], summary) {
+    min-height: 44px;
+  }
+  body input:is([type="button"], [type="submit"], [type="reset"]) {
+    min-height: 44px;
+  }
+}
