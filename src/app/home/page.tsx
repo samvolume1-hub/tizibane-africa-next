@@ -40,6 +40,7 @@ type HomeGroup = { id: string; name: string; category: string; description: stri
 type HomeEvent = { id: string; name: string; category: string; location: string; starts_at: string; is_public: boolean };
 type HomeActivity = { id: number; actor_id: string | null; event_type: string; target_type: string; target_id: string; created_at: string };
 type HomeAnnouncement = { id: string; title: string; body: string; is_pinned: boolean; published_at: string | null };
+type HomeStory = { id: string; author_id: string; caption: string; photo_path: string | null; created_at: string; expires_at: string };
 
 export default async function Home({
   searchParams,
@@ -68,6 +69,7 @@ export default async function Home({
     eventPreviewResult,
     activityPreviewResult,
     announcementPreviewResult,
+    storyPreviewResult,
     postResult,
   ] = await Promise.all([
     supabase.from("profiles").select("id,display_name,handle,avatar_path,avatar_color,initials,location").eq("id", user.id).maybeSingle(),
@@ -77,6 +79,7 @@ export default async function Home({
     supabase.from("events").select("id,name,category,location,starts_at,is_public").eq("is_public", true).gte("ends_at", new Date().toISOString()).order("starts_at", { ascending: true }).limit(2),
     supabase.from("community_activity").select("id,actor_id,event_type,target_type,target_id,created_at").order("created_at", { ascending: false }).limit(12),
     supabase.from("community_announcements").select("id,title,body,is_pinned,published_at").eq("status", "published").or("expires_at.is.null,expires_at.gt." + new Date().toISOString()).order("is_pinned", { ascending: false }).order("published_at", { ascending: false }).limit(2),
+    supabase.from("stories").select("id,author_id,caption,photo_path,created_at,expires_at").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(12),
     supabase.from("posts").select("id,author_id,body,photo_path,visibility,created_at").order("created_at", { ascending: false }).limit(12),
   ]);
   const discoveryPreferences = discoveryPreferencesResult.data as { interests?: string[]; country?: string } | null;
@@ -88,6 +91,7 @@ export default async function Home({
   const upcomingEvents = (eventPreviewResult.data ?? []) as HomeEvent[];
   const recentActivity = ((activityPreviewResult.data ?? []) as HomeActivity[]).filter((item) => !item.actor_id || !mutedMemberIds.has(item.actor_id));
   const announcementPreviews = (announcementPreviewResult.data ?? []) as HomeAnnouncement[];
+  const activeStories = (storyPreviewResult.data ?? []) as HomeStory[];
   let posts = ((postResult.data ?? []) as Post[]).filter((post) => !mutedMemberIds.has(post.author_id));
   const postIds = posts.map((post) => post.id);
 
@@ -109,6 +113,7 @@ export default async function Home({
   const profileIds = [...new Set([
     ...posts.map((post) => post.author_id),
     ...comments.map((comment) => comment.author_id),
+    ...activeStories.map((story) => story.author_id),
   ])];
   let profiles: Profile[] = [];
   if (profileIds.length) {
@@ -149,12 +154,18 @@ export default async function Home({
   // for each post photo and member avatar on slower mobile connections.
   const imagePaths = [...new Set([
     ...posts.map((post) => post.photo_path),
+    ...activeStories.map((story) => story.photo_path),
     ...profiles.map((profile) => profile.avatar_path),
   ].filter((path): path is string => Boolean(path)))];
   const { data: signedImages } = imagePaths.length
     ? await supabase.storage.from("community-photos").createSignedUrls(imagePaths, 60 * 60)
     : { data: [] };
   const signedUrlByPath = new Map((signedImages ?? []).map((item) => [item.path, item.signedUrl]));
+  const storyPhotoUrls: Record<string, string> = {};
+  for (const story of activeStories) {
+    const url = story.photo_path ? signedUrlByPath.get(story.photo_path) : null;
+    if (url) storyPhotoUrls[story.id] = url;
+  }
   for (const post of posts) {
     const url = post.photo_path ? signedUrlByPath.get(post.photo_path) : null;
     if (url) photoUrls[post.id] = url;
@@ -169,8 +180,28 @@ export default async function Home({
       <CommunityNavigation active="home" />
 
       <section className="app-main">
-        <header className="topbar"><span className="muted">YOUR COMMUNITY SPACE</span><span className="signed-in">● Signed in</span></header>
+        <header className="topbar reference-topbar">
+          <h1>Community</h1>
+          <form action="/home/people" method="get" role="search" className="reference-search"><span aria-hidden="true">⌕</span><input name="q" type="search" placeholder="Search TIZIBANE" aria-label="Search members" /></form>
+          <div className="reference-top-actions"><Link href="/home/notifications" aria-label="Notifications">♧</Link><Link href="/home/messages" aria-label="Messages">▤</Link><Link href="/home/profile" className="reference-top-avatar" aria-label="Your profile">{avatarUrls[user.id] ? <img src={avatarUrls[user.id]} alt="" /> : initialsFromName(displayName)}</Link></div>
+        </header>
         <div className="app-content community-home-page">
+          <section className="reference-stories-strip" aria-label="Community stories">
+            <div className="reference-strip-heading"><div><span className="eyebrow">MOMENTS FROM YOUR COMMUNITY</span><h2>Stories</h2></div><Link href="/home/stories">View all <span aria-hidden="true">↗</span></Link></div>
+            <div className="reference-story-list">
+              <Link className="reference-story-tile reference-add-story" href="/home/stories"><span className="reference-story-add">＋</span><strong>Add Story</strong></Link>
+              {activeStories.slice(0, 6).map((story) => {
+                const author = profileById.get(story.author_id);
+                return <Link className="reference-story-tile" href="/home/stories" key={story.id} aria-label={`Open story by ${author?.display_name || "TIZIBANE member"}`}>
+                  <span className="reference-story-ring">{avatarUrls[story.author_id] ? <img src={avatarUrls[story.author_id]} alt="" loading="lazy" /> : <span>{initialsFromName(author?.display_name || "Member")}</span>}</span>
+                  <strong>{author?.display_name || "Member"}</strong>
+                </Link>;
+              })}
+              {!activeStories.length && <p className="reference-stories-empty">Your community's latest moments will appear here.</p>}
+            </div>
+          </section>
+          <div className="reference-home-columns">
+            <div className="reference-feed-column">
           <section className={`welcome welcome-home home-welcome-compact${avatarUrls[user.id] ? " home-welcome-has-photo" : " home-welcome-no-photo"}`}>
             {avatarUrls[user.id] && (
               <img
@@ -356,8 +387,48 @@ export default async function Home({
           </section>
 
           <p className="muted home-account-note">Signed in as {user.email} · Your feed is loaded from the shared TIZIBANE database.</p>
-        <RoyaltyCopyright /></div>
+            </div>
+            <aside className="reference-story-viewer" aria-label="Story spotlight">
+              {activeStories.length ? (() => {
+                const story = activeStories[0];
+                const author = profileById.get(story.author_id);
+                return <Link href="/home/stories" className="reference-story-spotlight" aria-label="Open community stories">
+                  {storyPhotoUrls[story.id] ? <img className="reference-story-background" src={storyPhotoUrls[story.id]} alt="" loading="lazy" /> : <span className="reference-story-background reference-story-no-photo" />}
+                  <span className="reference-story-shade" />
+                  <span className="reference-story-progress"><i /><i /><i /><i /><i /></span>
+                  <span className="reference-story-author">{avatarUrls[story.author_id] ? <img src={avatarUrls[story.author_id]} alt="" /> : <span className="reference-story-author-fallback">{initialsFromName(author?.display_name || "Member")}</span>}<span><strong>{author?.display_name || "TIZIBANE member"}</strong><small>Community story</small></span></span>
+                  <span className="reference-story-caption">{story.caption || "A moment shared with the community"}</span>
+                  <span className="reference-story-open">View stories <span aria-hidden="true">↗</span></span>
+                </Link>;
+              })() : <div className="reference-story-empty"><span className="reference-story-empty-icon">✦</span><strong>Your community, in the moment.</strong><p>Photo stories shared by members will appear here.</p><Link href="/home/stories">Create a story</Link></div>}
+            </aside>
+          </div>
+          <RoyaltyCopyright />
+        </div>
       </section>
+      <aside className="reference-right-rail" aria-label="Your community overview">
+        <section className="reference-profile-card">
+          <div className="reference-profile-heading">
+            {avatarUrls[user.id] ? <img src={avatarUrls[user.id]} alt="" /> : <span>{initialsFromName(displayName)}</span>}
+            <div><strong>{displayName}</strong><small>{ownProfile?.handle ? `@${ownProfile.handle}` : "TIZIBANE member"}</small></div>
+          </div>
+          <p>{ownProfile?.location || "Your community profile"}</p>
+          <Link href="/home/profile">View your profile <span aria-hidden="true">↗</span></Link>
+        </section>
+        <section className="reference-rail-card">
+          <div className="reference-rail-heading"><h2>Trending in Community</h2><Link href="/home/activity">See all</Link></div>
+          {recentActivity.length ? recentActivity.slice(0, 3).map((item) => <div className="reference-trend-row" key={item.id}><span className="reference-trend-icon">✦</span><span><strong>{item.event_type === "public_post" ? "New community post" : item.event_type === "public_comment" ? "Community conversation" : item.event_type === "public_reaction" ? "Member reaction" : item.event_type === "public_group_created" ? "New community group" : item.event_type === "public_event_created" ? "New community event" : "Community update"}</strong><small>{new Date(item.created_at).toLocaleDateString("en-ZM", { day: "numeric", month: "short" })}</small></span></div>) : <p className="reference-rail-empty">Community activity will appear here.</p>}
+        </section>
+        <section className="reference-rail-card">
+          <div className="reference-rail-heading"><h2>Suggested for you</h2><Link href="/home/groups">See all</Link></div>
+          {featuredGroups.length ? featuredGroups.slice(0, 3).map((group) => <Link className="reference-suggestion-row" href={`/home/groups/${group.id}`} key={group.id}><span className="reference-suggestion-icon">◈</span><span><strong>{group.name}</strong><small>{group.category || "Community"}</small></span><span className="reference-suggestion-arrow">↗</span></Link>) : <p className="reference-rail-empty">Public groups will appear here as members create them.</p>}
+        </section>
+        <section className="reference-rail-card">
+          <div className="reference-rail-heading"><h2>Coming up</h2><Link href="/home/events">See all</Link></div>
+          {upcomingEvents.length ? upcomingEvents.slice(0, 2).map((event) => <Link className="reference-event-row" href="/home/events" key={event.id}><span className="reference-event-date"><strong>{new Date(event.starts_at).toLocaleDateString("en-ZM", { day: "2-digit" })}</strong><small>{new Date(event.starts_at).toLocaleDateString("en-ZM", { month: "short" })}</small></span><span><strong>{event.name}</strong><small>{event.location || event.category || "Community event"}</small></span></Link>) : <p className="reference-rail-empty">New community events will appear here.</p>}
+        </section>
+        <section className="reference-community-cta"><span aria-hidden="true">♧</span><strong>Find your people</strong><p>Join communities that inspire you.</p><Link href="/home/groups">Explore Communities</Link></section>
+      </aside>
     </main>
   );
 }
