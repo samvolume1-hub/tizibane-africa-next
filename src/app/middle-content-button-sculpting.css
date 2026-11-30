@@ -293,6 +293,35 @@ html[data-theme="dark"] .app-layout.app-layout > .app-main.app-main > .app-conte
   box-shadow: var(--tz-button-shadow) !important;
 }
 
+
+/* Story viewer actions keep their photo-safe dark face while gaining the
+   same raised edge, hover lift and pressed depth as every centre control. */
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content .reference-stories-page .immersive-story-heading :is(button, summary),
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content .reference-stories-page .story-viewer-footer nav a {
+  border: 1px solid rgba(255,255,255,.72) !important;
+  border-radius: 999px !important;
+  background-color: rgba(35,22,52,.92) !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,0) 48%),
+    linear-gradient(145deg, rgba(73,48,98,.92), rgba(35,22,52,.92)) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
+  box-shadow: 0 5px 0 rgba(0,0,0,.22), 0 8px 15px rgba(0,0,0,.30),
+    0 1px 0 rgba(255,255,255,.22) inset !important;
+}
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content .reference-stories-page .immersive-story-heading :is(button, summary):hover:not(:disabled):not([aria-disabled="true"]),
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content .reference-stories-page .story-viewer-footer nav a:hover {
+  box-shadow: 0 6px 0 rgba(0,0,0,.25), 0 11px 20px rgba(0,0,0,.36),
+    0 1px 0 rgba(255,255,255,.24) inset !important;
+  transform: translateY(-1px) !important;
+}
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content .reference-stories-page .immersive-story-heading :is(button, summary):active:not(:disabled):not([aria-disabled="true"]),
+.app-layout.app-layout > .app-main.app-main > .app-content.app-content .reference-stories-page .story-viewer-footer nav a:active {
+  box-shadow: 0 2px 4px rgba(0,0,0,.34) inset, 0 1px 0 rgba(255,255,255,.12) inset !important;
+  transform: translateY(1px) !important;
+}
+
 /* Icon-only actions retain their circular geometry and comfortable hit area. */
 .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(button, .btn, [role="button"]):is(
   .icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]
