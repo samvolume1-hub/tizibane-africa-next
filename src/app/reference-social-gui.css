@@ -1158,3 +1158,253 @@ html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) .commu
     font-size: 11px;
   }
 }
+
+
+/* Destination-level completion: Profile is a social destination first; its
+   existing Supabase editor remains available as a secondary disclosure. */
+.profile-page .social-profile-editor {
+  display: grid;
+  gap: 18px;
+}
+.profile-page .social-profile-edit-details {
+  border: 1px solid #8b7899;
+  border-radius: 14px;
+  background: rgba(255,255,255,.72);
+  padding: 12px 15px;
+}
+.profile-page .social-profile-edit-details > summary {
+  cursor: pointer;
+  color: #5121a7;
+  font-weight: 800;
+  padding: 5px 0;
+}
+.profile-page .social-profile-tabs {
+  display: flex;
+  gap: 10px;
+  border-bottom: 1px solid #8b7899;
+  padding: 4px 0 12px;
+}
+.profile-page .social-profile-tabs a {
+  padding: 8px 15px;
+  border-radius: 999px;
+  color: #5121a7;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.profile-page .social-profile-tabs a:hover,
+.profile-page .social-profile-tabs a:focus-visible {
+  background: #eee7fa;
+  outline-offset: 3px;
+}
+.profile-page .social-profile-about,
+.profile-page .social-profile-content {
+  padding: 16px;
+  border: 1px solid #8b7899;
+  border-radius: 16px;
+  background: #fff;
+}
+.profile-page .social-profile-about p {
+  margin: 8px 0;
+  color: #211947;
+  line-height: 1.65;
+}
+.profile-page .social-profile-about small { color: #625a75; }
+.profile-page .social-profile-post-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 10px;
+}
+.profile-page .social-profile-post {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #8b7899;
+  border-radius: 12px;
+  background: #faf9fd;
+}
+.profile-page .social-profile-post img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.profile-page .social-profile-post-text {
+  min-height: 110px;
+  padding: 12px;
+  color: #211947;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.profile-page .social-profile-post small { padding: 0 10px 10px; color: #625a75; }
+.profile-page .social-profile-story-list {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 0 8px;
+}
+.profile-page .social-profile-story {
+  display: grid;
+  flex: 0 0 116px;
+  gap: 7px;
+  color: #211947;
+  font-size: 11px;
+  text-decoration: none;
+}
+.profile-page .social-profile-story img,
+.profile-page .social-profile-story > span {
+  display: grid;
+  width: 116px;
+  height: 150px;
+  place-items: center;
+  border-radius: 13px;
+  background: #eee7fa;
+  color: #5121a7;
+  object-fit: cover;
+  font-size: 25px;
+}
+.profile-page .social-profile-story strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+html[data-theme="dark"] .profile-page .social-profile-edit-details,
+html[data-theme="dark"] .profile-page .social-profile-about,
+html[data-theme="dark"] .profile-page .social-profile-content {
+  border-color: #a98cbb;
+  background: #21172c;
+  color: #f8f2ff;
+}
+html[data-theme="dark"] .profile-page .social-profile-edit-details > summary,
+html[data-theme="dark"] .profile-page .social-profile-tabs a { color: #e2caff; }
+html[data-theme="dark"] .profile-page .social-profile-about p,
+html[data-theme="dark"] .profile-page .social-profile-post-text,
+html[data-theme="dark"] .profile-page .social-profile-story { color: #fff; }
+html[data-theme="dark"] .profile-page .social-profile-post { border-color: #a98cbb; background: #191123; }
+html[data-theme="dark"] .profile-page .social-profile-post small,
+html[data-theme="dark"] .profile-page .social-profile-about small { color: #e2d7ed; }
+
+/* Stories is a vertical, snap-scrolling immersive viewer. The existing
+   owner-only edit/delete controls and audience rules remain in each story. */
+.reference-stories-page .story-viewer-track {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  max-height: none;
+  overflow: visible;
+  scroll-snap-type: y mandatory;
+}
+.reference-stories-page .immersive-story-card {
+  position: relative;
+  display: flex;
+  width: min(100%, 520px);
+  min-height: min(78dvh, 820px);
+  aspect-ratio: 9 / 16;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  scroll-snap-align: start;
+  padding: 18px;
+  border: 1px solid #8b7899;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 50% 25%,#69469a,#211632 75%);
+  color: #fff;
+  box-shadow: 0 14px 34px rgba(25,14,45,.22);
+}
+.reference-stories-page .immersive-story-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+  object-fit: cover;
+}
+.reference-stories-page .immersive-story-card::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg,rgba(10,6,24,.68),transparent 28%,rgba(10,6,24,.08) 48%,rgba(10,6,24,.84));
+  content: "";
+  pointer-events: none;
+}
+.reference-stories-page .story-viewer-progress,
+.reference-stories-page .immersive-story-heading,
+.reference-stories-page .immersive-story-caption,
+.reference-stories-page .story-viewer-footer {
+  position: relative;
+  z-index: 1;
+}
+.reference-stories-page .story-viewer-progress {
+  position: absolute;
+  top: 13px;
+  right: 14px;
+  left: 14px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: rgba(255,255,255,.35);
+}
+.reference-stories-page .story-viewer-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+}
+.reference-stories-page .immersive-story-heading {
+  position: absolute;
+  top: 28px;
+  right: 15px;
+  left: 15px;
+  color: #fff;
+}
+.reference-stories-page .immersive-story-heading strong,
+.reference-stories-page .immersive-story-heading small { color: #fff; }
+.reference-stories-page .immersive-story-heading .content-more-menu,
+.reference-stories-page .immersive-story-heading button,
+.reference-stories-page .immersive-story-heading summary { color: #fff; }
+.reference-stories-page .immersive-story-caption {
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: clamp(15px,2vw,20px);
+  line-height: 1.5;
+  text-shadow: 0 1px 5px rgba(0,0,0,.6);
+  overflow-wrap: anywhere;
+}
+.reference-stories-page .story-viewer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #fff;
+}
+.reference-stories-page .story-viewer-footer .story-expiry { color: #f2eafa; }
+.reference-stories-page .story-viewer-footer nav { display: flex; gap: 8px; }
+.reference-stories-page .story-viewer-footer nav a {
+  padding: 8px 11px;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 999px;
+  background: rgba(20,12,36,.58);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.reference-stories-page .story-viewer-footer nav a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+html[data-theme="dark"] .reference-stories-page .immersive-story-card {
+  border-color: #a98cbb;
+}
+@media (max-width: 700px) {
+  .profile-page .social-profile-post-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .reference-stories-page .story-viewer-track { margin-inline: -10px; }
+  .reference-stories-page .immersive-story-card {
+    width: 100%;
+    min-height: min(78dvh,760px);
+    border-radius: 16px;
+  }
+  .reference-stories-page .story-viewer-footer { align-items: flex-start; flex-direction: column; }
+}
