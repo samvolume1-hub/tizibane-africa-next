@@ -22,7 +22,10 @@
   .groups-category-chips a,
   .social-profile-tabs a,
   .group-card-actions a,
-  .reference-strip-heading a
+  .reference-strip-heading a,
+  .reference-add-story,
+  .reference-story-open,
+  .story-viewer-footer nav a
 ) {
   -webkit-appearance: none !important;
   appearance: none !important;
@@ -61,6 +64,7 @@
   [data-appearance="soft"],
   .exploreAction,
   .groups-category-chips a,
+  .groups-category-chips a[aria-current="page"],
   .social-profile-tabs a
 ) {
   border: 1px solid var(--tz-button-secondary-border) !important;
@@ -87,6 +91,7 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content :is(
   [data-appearance="soft"],
   .exploreAction,
   .groups-category-chips a,
+  .groups-category-chips a[aria-current="page"],
   .social-profile-tabs a
 ) {
   background-color: var(--tz-button-secondary-bg) !important;
@@ -130,26 +135,27 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content :is(
   gap: .45rem;
   min-height: 38px;
   padding: .48rem .85rem;
-  border: 1px solid var(--tz-button-secondary-border);
-  border-radius: var(--tz-button-radius);
-  background-color: var(--tz-button-secondary-bg);
+  border: 1px solid var(--tz-button-secondary-border) !important;
+  border-radius: var(--tz-button-radius) !important;
+  background-color: var(--tz-button-secondary-bg) !important;
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,0) 62%),
     linear-gradient(145deg, var(--tz-button-secondary-top), var(--tz-button-secondary-bg));
-  color: var(--tz-button-secondary-text);
-  font: inherit;
-  font-weight: 750;
+  color: var(--tz-button-secondary-text) !important;
+  -webkit-text-fill-color: var(--tz-button-secondary-text) !important;
+  font: inherit !important;
+  font-weight: 750 !important;
   box-shadow: 0 4px 0 rgba(105,81,127,.10), 0 7px 12px rgba(62,39,83,.09),
-    0 1px 0 rgba(255,255,255,.9) inset;
-  cursor: pointer;
-  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    0 1px 0 rgba(255,255,255,.9) inset !important;
+  cursor: pointer !important;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease !important;
 }
 html[data-theme="dark"] .app-layout > .app-main > .app-content details > summary {
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0) 62%),
-    linear-gradient(145deg, var(--tz-button-secondary-top), var(--tz-button-secondary-bg));
+    linear-gradient(145deg, var(--tz-button-secondary-top), var(--tz-button-secondary-bg)) !important;
   box-shadow: 0 4px 0 rgba(0,0,0,.20), 0 7px 13px rgba(0,0,0,.24),
-    0 1px 0 rgba(255,255,255,.12) inset;
+    0 1px 0 rgba(255,255,255,.12) inset !important;
 }
 
 /* Reaction controls remain compact circles, not stretched pill buttons. */
@@ -195,7 +201,10 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content details > summary
   .photo-picker, .profile-image-picker, .content-menu-file,
   .text-action, .btn-secondary, .button-secondary, .feature-secondary-button,
   [data-variant="secondary"], [data-appearance="soft"],
-  details > summary
+  details > summary,
+  .reference-add-story,
+  .reference-story-open,
+  .story-viewer-footer nav a
 ):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-pressed="true"]):not([aria-current="page"]):not([aria-selected="true"]):hover {
   box-shadow: var(--tz-button-shadow-hover) !important;
   transform: translateY(-1px) !important;
@@ -208,10 +217,46 @@ html[data-theme="dark"] .app-layout > .app-main > .app-content details > summary
   .photo-picker, .profile-image-picker, .content-menu-file,
   .text-action, .btn-secondary, .button-secondary, .feature-secondary-button,
   [data-variant="secondary"], [data-appearance="soft"],
-  details > summary
+  details > summary,
+  .reference-add-story,
+  .reference-story-open,
+  .story-viewer-footer nav a
 ):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-pressed="true"]):not([aria-current="page"]):not([aria-selected="true"]):active {
   box-shadow: 0 2px 3px rgba(40,24,56,.20) inset, 0 1px 0 rgba(255,255,255,.16) inset !important;
   transform: translateY(1px) !important;
+}
+
+
+/* Destructive controls keep red feedback when hovered or pressed. */
+.app-layout > .app-main > .app-content :is(
+  button.danger, button.reject, button.delete, button.remove,
+  .danger-button, .feature-danger-button, [data-variant="danger"], [data-destructive="true"]
+):hover:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]) {
+  background-color: #81283b !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 52%),
+    linear-gradient(145deg, #b84d5e, #81283b) !important;
+  box-shadow: 0 6px 0 rgba(117,31,49,.18), 0 10px 16px rgba(117,31,49,.22) !important;
+  transform: translateY(-1px) !important;
+}
+.app-layout > .app-main > .app-content :is(
+  button.danger, button.reject, button.delete, button.remove,
+  .danger-button, .feature-danger-button, [data-variant="danger"], [data-destructive="true"]
+):active:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]) {
+  box-shadow: 0 2px 4px rgba(75,15,28,.32) inset, 0 1px 0 rgba(255,255,255,.12) inset !important;
+  transform: translateY(1px) !important;
+}
+
+/* The selected category filter gets the primary active face. */
+.app-layout > .app-main > .app-content .groups-category-chips a[aria-current="page"] {
+  border-color: var(--tz-button-primary-border) !important;
+  background-color: var(--tz-button-primary-bottom) !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 50%),
+    linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom)) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: var(--tz-button-shadow) !important;
 }
 
 /* Icon-only actions retain their circular geometry and comfortable hit area. */
