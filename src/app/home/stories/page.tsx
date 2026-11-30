@@ -86,7 +86,7 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
               {stories.map((story) => {
                 const author = profileById.get(story.author_id);
                 const own = story.author_id === user.id;
-                return <article className="story-card immersive-story-card" key={story.id}>
+                return <article id={`story-${story.id}`} className="story-card immersive-story-card" key={story.id}>
                   <div className="story-card-heading immersive-story-heading"><div className="story-author">{avatarUrls[story.author_id] ? <img className="avatar avatar-image story-author-avatar" src={avatarUrls[story.author_id]} alt={author?.display_name ? `${author.display_name} profile photo` : ""} loading="lazy" decoding="async" /> : <span className="avatar" style={{ background: author?.avatar_color || "#8053ad" }}>{author?.initials || "M"}</span>}<span><strong>{own ? "Your story" : author?.display_name || "TIZIBANE member"}</strong><small>{new Date(story.created_at).toLocaleString("en-ZM",{dateStyle:"medium",timeStyle:"short"})} · {story.visibility}</small></span></div>
                     {own && <ContentMoreMenu fields={{story_id:story.id}} edit={{action:updateStory,value:story.caption,label:"Edit story",fieldName:"caption",maxLength:500,rows:3,select:{label:"Who can see this story?",value:story.visibility,options:[{value:"public",label:"Everyone"},{value:"friends",label:"My friends"},{value:"private",label:"Only me"}]}}} replacePhoto={{action:replaceStoryPhoto,label:story.photo_path?"Replace photo":"Add photo"}} removePhoto={story.photo_path?{action:removeStoryPhoto}:undefined} deleteAction={deleteStory} deleteLabel="Delete story"/>}
                   </div>
