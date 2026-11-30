@@ -535,3 +535,27 @@ Copy and complete this section after each work session.
 - **Production, hosting, Supabase, or data changes:** None.
 - **Blockers/risks:** Verify that the new CSS wins only in light mode and does not override intentional warning/destructive controls or page-specific artwork. Visual comparison against the actual reference images and responsive checks remain required.
 - **Next safe step:** Complete the scoped stylesheet/import, run CI checks, review the diff, and open a PR for review. No merge or deployment without separate approval.
+
+
+## 30 November 2026 — Soft 3D Lavender full-app redesign
+
+### User authorization and protected routes
+- The user explicitly authorized redesign of the entire authenticated TIZIBANE application, including both light and dark themes, app canvas, cards, buttons, navigation, tabs, and feature-page surfaces.
+- Explicit exclusions: the public Welcome page and Log in page. Their visual design and functionality must remain unchanged.
+- The legacy repository remains protected and untouched.
+
+### Reference inspection
+- Inspected the four repository reference assets TZ-LM-01 through TZ-LM-04.
+- The references establish a soft lavender/pink atmosphere, floating softly elevated card surfaces, tactile purple active controls, and clearly separated raised navigation tabs.
+
+### Implementation
+- Replaced the earlier light-only draft stylesheet with a shared authenticated-app design layer in src/app/soft-3d-lavender.css.
+- Applied coordinated light and dark tokens, soft ambient canvas treatments, raised cards, tactile primary/secondary controls, elevated navigation surfaces, selected tab states, and improved field contrast.
+- Kept all selectors scoped under .app-layout; public Welcome and Log in routes are outside this scope.
+- Retained the existing navigation DOM, routes, labels, ordering, event handlers, and feature functionality. This is a visual redesign only.
+- No Supabase, hosting, environment-variable, authentication, database, or member-data changes.
+
+### Verification state
+- The previous CI run for the earlier PR head completed successfully for the production build and Android TWA readiness workflows. That result does not verify this latest full-app redesign commit.
+- New CI checks must complete against the latest commit.
+- Desktop, tablet, and phone rendered visual QA is still required in both themes. Do not merge or deploy until the updated checks and visual review are complete.
