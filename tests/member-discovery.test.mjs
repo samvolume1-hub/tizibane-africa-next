@@ -111,22 +111,38 @@ test("preference save is not reported as successful when Supabase returns no row
   assert.equal((await saveDiscoveryPreferences(failed, "member-1", [], "")).ok, false);
 });
 
-test("Spotlight retains six touch-scroll carousels and all referenced image files", async () => {
+test("Spotlight uses six calm, distinct, accessible carousels and retains every supplied image", async () => {
   const source = await readFile(resolve("src/components/spotlight-vertical-feed.tsx"), "utf8");
   const css = await readFile(resolve("src/components/spotlight-vertical-feed.module.css"), "utf8");
   const profileCss = await readFile(resolve("src/app/home/profile/profile-discovery.module.css"), "utf8");
   const topicBlock = source.match(/const topics: Topic\[\] = \[(.*?)\n\];/s)?.[1] ?? "";
   const topicIds = [...topicBlock.matchAll(/id: "([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(topicIds, ["music-reviews", "sports-feed", "chipata-activities", "zambian-politics", "learn-trading", "business-hub"]);
+  const motionStyles = [...topicBlock.matchAll(/motion: "([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(motionStyles, ["fade", "slide", "rise", "reveal", "zoom", "drift"]);
   const imagePaths = [...topicBlock.matchAll(/"\/images\/([^"]+)"/g)].map((match) => decodeURIComponent(match[1]));
   assert.ok(imagePaths.length >= 20, "expected all supplied carousel images");
   for (const imagePath of imagePaths) assert.ok(existsSync(resolve("public/images", imagePath)), "missing Spotlight image: " + imagePath);
   assert.match(source, /role="group" aria-label=\{topic\.label \+ " photo carousel"\} tabIndex=\{0\}/);
   assert.match(source, /loading=\{index === 0 && imageIndex === 0 \? "eager" : "lazy"\}/);
-  assert.match(css, /overflow-x:auto/);
-  assert.match(css, /scroll-snap-type:x mandatory/);
-  assert.match(css, /-webkit-overflow-scrolling:touch/);
-  assert.match(css, /\.imageTrack:focus-visible/);
+  assert.match(source, /const HOLD_MS = 4600/);
+  assert.match(source, /const TRANSITION_MS = 700/);
+  assert.match(source, /const INTERACTION_PAUSE_MS = 7000/);
+  assert.match(source, /new IntersectionObserver/);
+  assert.match(source, /prefers-reduced-motion: reduce/);
+  assert.match(source, /data-carousel-step/);
+  assert.match(source, /pointerup/);
+  assert.match(source, /ArrowRight/);
+  assert.match(css, /object-fit:contain/);
+  assert.match(css, /transition:opacity 680ms ease/);
+  assert.match(css, /touch-action:pan-y/);
+  assert.match(css, /data-carousel-style="fade"/);
+  assert.match(css, /data-carousel-style="slide"/);
+  assert.match(css, /data-carousel-style="rise"/);
+  assert.match(css, /data-carousel-style="reveal"/);
+  assert.match(css, /data-carousel-style="zoom"/);
+  assert.match(css, /data-carousel-style="drift"/);
+  assert.ok(!css.includes("scroll-snap-type:x mandatory"), "continuous scroll snapping must not return");
   assert.ok(profileCss.includes("@media (max-width: 540px)"));
   assert.match(profileCss, /grid-template-columns: 1fr/);
   for (const token of ["--line", "--gold2", "--muted", "--text"]) assert.ok(profileCss.includes("var(" + token + ")"));
