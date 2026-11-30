@@ -1452,3 +1452,16 @@ html[data-theme="dark"] .reference-suggestion-avatar {
     border-radius: 0;
   }
 }
+
+.reference-stories-page .story-viewer-track {
+  max-height: calc(100dvh - 190px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 0 8px 12px;
+}
+@media (max-width: 700px) {
+  .reference-stories-page .story-viewer-track {
+    max-height: 100dvh;
+    padding: 0;
+  }
+}
