@@ -1312,3 +1312,59 @@
     box-shadow: 0 1px 3px rgba(0,0,0,.38) inset;
   }
 }
+
+
+/* Final cascade resolution for the navigation More panel.
+   Keep selected destinations selected during hover/focus, and make the
+   dark-theme surfaces explicit after the compact tactile overrides. */
+@media (max-width: 820px) {
+  .mobileMorePanel .moreLink[aria-current="page"]:is(:hover, :focus-visible) {
+    border-color: #f1c5e1 !important;
+    background: linear-gradient(180deg, #8a5bab 0%, #674080 100%) !important;
+    color: #fff !important;
+    outline: 3px solid #d6b8eb !important;
+    outline-offset: 2px !important;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.22) inset,
+      0 4px 10px rgba(13,7,21,.28) !important;
+  }
+
+  .mobileMorePanel .moreLink[aria-current="page"]:is(:hover, :focus-visible) .moreIcon {
+    color: #fff !important;
+  }
+
+  :global(html[data-theme="dark"]) .mobileMorePanel .moreLink {
+    border-color: #5a4368 !important;
+    background: linear-gradient(180deg, #3b2948 0%, #2d1e39 100%) !important;
+    color: #f1e8f7 !important;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.07) inset,
+      0 2px 6px rgba(0,0,0,.28) !important;
+  }
+
+  :global(html[data-theme="dark"]) .mobileMorePanel .moreLink .moreIcon {
+    color: currentColor !important;
+  }
+
+  :global(html[data-theme="dark"]) .mobileMorePanel .moreLink:is(:hover, :focus-visible) {
+    border-color: #9272a8 !important;
+    background: linear-gradient(180deg, #493258 0%, #392646 100%) !important;
+    color: #fff !important;
+    outline: 3px solid #806295 !important;
+    outline-offset: 2px !important;
+  }
+
+  :global(html[data-theme="dark"]) .mobileMorePanel .moreLink[aria-current="page"],
+  :global(html[data-theme="dark"]) .mobileMorePanel .moreLink[aria-current="page"]:is(:hover, :focus-visible) {
+    border-color: #b08ac8 !important;
+    background: linear-gradient(180deg, #805b9e 0%, #5b3b76 100%) !important;
+    color: #fff !important;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.17) inset,
+      0 4px 10px rgba(0,0,0,.38) !important;
+  }
+
+  :global(html[data-theme="dark"]) .mobileMorePanel .moreLink[aria-current="page"] .moreIcon {
+    color: #fff !important;
+  }
+}
