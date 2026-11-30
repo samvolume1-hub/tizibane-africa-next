@@ -114,6 +114,7 @@ export default async function Home({
   }
 
   const profileIds = [...new Set([
+    user.id,
     ...posts.map((post) => post.author_id),
     ...comments.map((comment) => comment.author_id),
     ...activeStories.map((story) => story.author_id),
