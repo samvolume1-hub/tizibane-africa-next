@@ -54,3 +54,70 @@ test("every page active key is represented in the shared navigation config", () 
   assert.ok(activeKeys.size > 0, "No literal CommunityNavigation active keys were found");
   for (const key of activeKeys) assert.ok(configuredKeys.has(key), `Unconfigured active key: ${key}`);
 });
+
+
+test("original side and bottom navigation controls use compact responsive sizing", () => {
+  const navigationCss = readFileSync(
+    resolve(root, "src/components/community-navigation.module.css"),
+    "utf8",
+  );
+
+  assert.match(navigationCss, /--tizibane-nav-target:\s*40px/);
+  assert.match(navigationCss, /--tizibane-nav-icon:\s*21px/);
+  assert.match(navigationCss, /\.secondaryLink\s*\{[^}]*min-height:\s*34px/s);
+  assert.match(navigationCss, /\.sidebar\s*\{[^}]*height:\s*calc\(64px \+ env\(safe-area-inset-bottom,0px\)\)/s);
+  assert.match(navigationCss, /\.mobileLink,\s*\.moreTrigger\s*\{[^}]*min-height:\s*46px/s);
+  assert.match(navigationCss, /\.mobileMorePanel\s*\{[^}]*overflow-y:\s*auto/s);
+  assert.match(navigationCss, /\.mobileMorePanel \.moreLink,[\s\S]*?min-height:\s*44px !important/);
+  assert.match(navigationCss, /padding-bottom:\s*calc\(72px \+ env\(safe-area-inset-bottom,0px\)\)/);
+});
+
+
+test("original mobile navigation controls have raised, pressed and selected visual states", () => {
+  const navigationCss = readFileSync(
+    resolve(root, "src/components/community-navigation.module.css"),
+    "utf8",
+  );
+
+  assert.match(navigationCss, /\.mobileLink,\s*\.moreTrigger\s*\{[^}]*linear-gradient\(180deg, #fff 0%, #f7f3fa 100%\)/s);
+  assert.match(navigationCss, /\.mobileLink:active,\s*\.moreTrigger:active\s*\{[^}]*translateY\(1px\)/s);
+  assert.match(navigationCss, /\.mobileLink\[aria-current="page"\],[\s\S]*?linear-gradient\(180deg, #765396 0%, #563477 100%\)/);
+  assert.match(navigationCss, /html\[data-theme="dark"\].*\.mobileLink,[\s\S]*?linear-gradient\(180deg, #3a2947 0%, #2b1d37 100%\)/);
+});
+
+
+test("narrow mobile navigation preserves 44px touch widths and selected More elevation", () => {
+  const navigationCss = readFileSync(
+    resolve(root, "src/components/community-navigation.module.css"),
+    "utf8",
+  );
+
+  assert.match(navigationCss, /@media \(max-width:\s*360px\)[\s\S]*?\.mobileLink,\s*\.moreTrigger\s*\{[^}]*min-width:\s*44px/s);
+  assert.match(navigationCss, /\.mobileMorePanel \.moreLink\[aria-current="page"\]\s*\{[^}]*box-shadow:[\s\S]*?!important/s);
+  assert.match(navigationCss, /html\[data-theme="dark"\]\) \.mobileMorePanel \.moreLink\[aria-current="page"\]/);
+});
+
+
+test("More-panel selected states remain selected on hover and focus in both themes", () => {
+  const navigationCss = readFileSync(
+    resolve(root, "src/components/community-navigation.module.css"),
+    "utf8",
+  );
+
+  assert.match(navigationCss, /\.mobileMorePanel \.moreLink\[aria-current="page"\]:is\(:hover, :focus-visible\)[\s\S]*?background: linear-gradient\(180deg, #8a5bab 0%, #674080 100%\) !important/);
+  assert.match(navigationCss, /html\[data-theme="dark"\]\) \.mobileMorePanel \.moreLink\[aria-current="page"\],[\s\S]*?linear-gradient\(180deg, #805b9e 0%, #5b3b76 100%\) !important/);
+  assert.match(navigationCss, /html\[data-theme="dark"\]\) \.mobileMorePanel \.moreLink \{[\s\S]*?background: linear-gradient\(180deg, #3b2948 0%, #2d1e39 100%\) !important/);
+});
+
+test("Escape closes More and restores focus to the matching trigger", () => {
+  const navigationSource = readFileSync(
+    resolve(root, "src/components/community-navigation.tsx"),
+    "utf8",
+  );
+
+  assert.match(navigationSource, /useRef<HTMLButtonElement>\(null\)/);
+  assert.match(navigationSource, /desktopMoreTriggerRef/);
+  assert.match(navigationSource, /mobileMoreTriggerRef/);
+  assert.match(navigationSource, /if \(moreOpen\)[\s\S]*?window\.matchMedia\("\(max-width: 820px\)"\)\.matches[\s\S]*?\.current\?\.focus\(\)/);
+  assert.doesNotMatch(navigationSource, /id="tizibane-more-destinations"[\s\S]*?onKeyDown=/);
+});

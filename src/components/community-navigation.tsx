@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { signOut } from "@/app/auth-actions";
 import { NavigationIcon } from "@/components/navigation-icon";
 import { mobileNavigationItems, primaryNavigationItems, secondaryNavigationItems } from "@/components/navigation-items";
@@ -19,6 +19,8 @@ export function CommunityNavigation({ active }: { active: string }) {
   const [moreOpen, setMoreOpen] = useState(false);
   const [confirmMobileLogout, setConfirmMobileLogout] = useState(false);
   const [confirmSidebarLogout, setConfirmSidebarLogout] = useState(false);
+  const desktopMoreTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileMoreTriggerRef = useRef<HTMLButtonElement>(null);
   const isSecondaryActive = secondaryItems.some((item) => item.key === active);
   const isMobileMoreActive = isSecondaryActive || mobileOverflowItems.some((item) => item.key === active);
 
@@ -30,7 +32,20 @@ export function CommunityNavigation({ active }: { active: string }) {
 
   return (
     <>
-      <aside className={styles.sidebar} aria-label="TIZIBANE navigation" onKeyDown={(event) => { if (event.key === "Escape") { setMoreOpen(false); setConfirmSidebarLogout(false); } }}>
+      <aside
+        className={styles.sidebar}
+        aria-label="TIZIBANE navigation"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            setMoreOpen(false);
+            setConfirmSidebarLogout(false);
+            if (moreOpen) {
+              const isMobileViewport = window.matchMedia("(max-width: 820px)").matches;
+              (isMobileViewport ? mobileMoreTriggerRef : desktopMoreTriggerRef).current?.focus();
+            }
+          }
+        }}
+      >
         <div className={styles.brand}>
           <span className={styles.brandMark} aria-hidden="true">T</span>
           <span className={styles.brandCopy}>
@@ -57,6 +72,7 @@ export function CommunityNavigation({ active }: { active: string }) {
 
         <button
           type="button"
+          ref={desktopMoreTriggerRef}
           className={styles.desktopMoreTrigger}
           aria-expanded={moreOpen}
           aria-controls="tizibane-more-destinations"
@@ -107,6 +123,7 @@ export function CommunityNavigation({ active }: { active: string }) {
           ))}
           <button
             type="button"
+            ref={mobileMoreTriggerRef}
             className={`${styles.moreTrigger}${isMobileMoreActive ? ` ${styles.moreActive}` : ""}`}
             aria-expanded={moreOpen}
             aria-controls="tizibane-more-destinations"
@@ -121,7 +138,6 @@ export function CommunityNavigation({ active }: { active: string }) {
           id="tizibane-more-destinations"
           className={styles.mobileMorePanel}
           aria-label="More destinations"
-          onKeyDown={(event) => { if (event.key === "Escape") setMoreOpen(false); }}
           hidden={!moreOpen}
         >
           {mobileOverflowItems.map((item) => (
