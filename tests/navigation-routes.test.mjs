@@ -71,3 +71,16 @@ test("original side and bottom navigation controls use compact responsive sizing
   assert.match(navigationCss, /\.mobileMorePanel \.moreLink,[\s\S]*?min-height:\s*44px !important/);
   assert.match(navigationCss, /padding-bottom:\s*calc\(72px \+ env\(safe-area-inset-bottom,0px\)\)/);
 });
+
+
+test("original mobile navigation controls have raised, pressed and selected visual states", () => {
+  const navigationCss = readFileSync(
+    resolve(root, "src/components/community-navigation.module.css"),
+    "utf8",
+  );
+
+  assert.match(navigationCss, /\.mobileLink,\s*\.moreTrigger\s*\{[^}]*linear-gradient\(180deg, #fff 0%, #f7f3fa 100%\)/s);
+  assert.match(navigationCss, /\.mobileLink:active,\s*\.moreTrigger:active\s*\{[^}]*translateY\(1px\)/s);
+  assert.match(navigationCss, /\.mobileLink\[aria-current="page"\],[\s\S]*?linear-gradient\(180deg, #765396 0%, #563477 100%\)/);
+  assert.match(navigationCss, /html\[data-theme="dark"\].*\.mobileLink,[\s\S]*?linear-gradient\(180deg, #3a2947 0%, #2b1d37 100%\)/);
+});
