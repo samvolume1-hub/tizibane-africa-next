@@ -74,7 +74,7 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
 }
 .reference-search input::placeholder { color: #817b9d; opacity: 1; }
 .reference-top-actions { display: flex; align-items: center; gap: 17px; }
-body .app-layout:has(.reference-right-rail) > .app-main .reference-top-actions > a {
+.reference-top-actions > a {
   display: grid;
   width: 38px;
   height: 38px;
@@ -85,7 +85,7 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-top-actions >
   text-decoration: none;
 }
 .reference-top-actions > a:hover { background: #eee8fa; }
-body .app-layout:has(.reference-right-rail) > .app-main .reference-top-actions .reference-top-avatar {
+.reference-top-actions .reference-top-avatar {
   overflow: hidden;
   border: 2px solid #ded0ff;
   background: #eee7ff;
@@ -117,7 +117,7 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-top-actions .
 }
 .reference-strip-heading .eyebrow { color: #786a94; font-size: 9px; letter-spacing: .13em; }
 .reference-strip-heading h2 { margin: 3px 0 0; color: #17143b; font: 800 17px/1.2 Manrope,sans-serif; }
-body .app-layout:has(.reference-right-rail) .reference-strip-heading > a, body .app-layout:has(.reference-right-rail) .reference-rail-heading > a {
+.reference-strip-heading > a, .reference-rail-heading > a {
   color: #5a16d6;
   font-size: 11px;
   font-weight: 800;
@@ -131,7 +131,7 @@ body .app-layout:has(.reference-right-rail) .reference-strip-heading > a, body .
   padding: 12px 2px 3px;
   scrollbar-width: thin;
 }
-body .app-layout:has(.reference-right-rail) .reference-story-tile {
+.reference-story-tile {
   display: grid;
   flex: 0 0 65px;
   justify-items: center;
@@ -259,7 +259,7 @@ body .app-layout:has(.reference-right-rail) .reference-story-tile {
 .community-home-page .home-discovery-grid, .community-home-page .home-recent-activity { margin-top: 16px; }
 .community-home-page .home-account-note { display: none; }
 .reference-story-viewer { position: sticky; top: 94px; min-width: 0; }
-body .app-layout:has(.reference-right-rail) .reference-story-spotlight {
+.reference-story-spotlight {
   position: relative;
   display: flex;
   min-height: 580px;
@@ -275,7 +275,7 @@ body .app-layout:has(.reference-right-rail) .reference-story-spotlight {
   box-shadow: 0 9px 24px rgba(31, 18, 70, .2);
   text-decoration: none;
 }
-body .app-layout:has(.reference-right-rail) .reference-story-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+.reference-story-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
 .reference-story-no-photo { background: radial-gradient(ellipse at 60% 30%,#7240a7,#17102e 64%,#0d0a20); }
 .reference-story-shade { position: absolute; inset: 0; background: linear-gradient(180deg,rgba(9,6,28,.5),transparent 32%,rgba(9,6,28,.12) 55%,rgba(9,6,28,.85)); }
 .reference-story-progress, .reference-story-author, .reference-story-caption, .reference-story-open { position: relative; z-index: 1; }
@@ -297,7 +297,7 @@ body .app-layout:has(.reference-right-rail) .reference-story-background { positi
 .reference-story-empty-icon { color: #7624e8; font-size: 35px; }
 .reference-story-empty strong { margin-top: 12px; color: #201741; font: 800 15px Manrope,sans-serif; }
 .reference-story-empty p { color: #6f6682; font-size: 11px; line-height: 1.6; }
-body .app-layout:has(.reference-right-rail) .reference-story-empty a { color: #5a16d6; font-size: 11px; font-weight: 800; }
+.reference-story-empty a { color: #5a16d6; font-size: 11px; font-weight: 800; }
 .reference-right-rail {
   position: sticky;
   top: 0;
@@ -329,10 +329,10 @@ body .app-layout:has(.reference-right-rail) .reference-story-empty a { color: #5
 .reference-profile-heading strong { overflow-wrap: anywhere; color: #19153d; font: 800 14px/1.25 Manrope,sans-serif; }
 .reference-profile-heading small { color: #746b8d; font-size: 10px; }
 .reference-profile-card > p { margin: 10px 0; color: #6e6682; font-size: 11px; }
-body .app-layout:has(.reference-right-rail) .reference-profile-card > a { display: inline-flex; color: #5b16d7; font-size: 11px; font-weight: 800; }
+.reference-profile-card > a { display: inline-flex; color: #5b16d7; font-size: 11px; font-weight: 800; }
 .reference-rail-heading { margin-bottom: 11px; }
 .reference-rail-heading h2 { margin: 0; color: #211943; font: 800 12px Manrope,sans-serif; }
-body .app-layout:has(.reference-right-rail) .reference-trend-row, body .app-layout:has(.reference-right-rail) .reference-suggestion-row, body .app-layout:has(.reference-right-rail) .reference-event-row {
+.reference-trend-row, .reference-suggestion-row, .reference-event-row {
   display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px 0;
   border-top: 1px solid #f0ecf6; color: #211943; text-decoration: none;
 }
@@ -358,7 +358,7 @@ body .app-layout:has(.reference-right-rail) .reference-trend-row, body .app-layo
 .reference-community-cta > span { color: #6b20d5; font-size: 28px; }
 .reference-community-cta strong { color: #241544; font: 800 13px Manrope,sans-serif; }
 .reference-community-cta p { margin: 0; color: #5d4c7b; font-size: 10px; }
-body .app-layout:has(.reference-right-rail) .reference-community-cta a {
+.reference-community-cta a {
   margin-top: 5px; padding: 9px 12px; border-radius: 9px; background: #6514db;
   color: #fff; font-size: 10px; font-weight: 800;
 }
@@ -827,3 +827,19 @@ html[data-theme="dark"] .reference-story-spotlight:focus-visible { outline-color
   .app-layout:has(.reference-right-rail) .reference-top-actions > a,
   .app-layout:has(.reference-right-rail) .reference-story-tile { transition: none; }
 }
+
+/* High-specificity colour-only bridges for the legacy authenticated link rules.
+   Geometry stays at component specificity so tablet/phone breakpoints can resize it. */
+body .app-layout:has(.reference-right-rail) .reference-top-actions > a { color: #17143b; }
+body .app-layout:has(.reference-right-rail) .reference-top-actions .reference-top-avatar { color: #5121b9; }
+body .app-layout:has(.reference-right-rail) .reference-strip-heading > a,
+body .app-layout:has(.reference-right-rail) .reference-rail-heading > a { color: #5a16d6; }
+body .app-layout:has(.reference-right-rail) .reference-story-tile { color: #211947; }
+body .app-layout:has(.reference-right-rail) .reference-story-spotlight { color: #fff; }
+body .app-layout:has(.reference-right-rail) .reference-story-background { border-radius: 0; }
+body .app-layout:has(.reference-right-rail) .reference-story-empty a { color: #5a16d6; }
+body .app-layout:has(.reference-right-rail) .reference-profile-card > a { color: #5b16d7; }
+body .app-layout:has(.reference-right-rail) .reference-trend-row,
+body .app-layout:has(.reference-right-rail) .reference-suggestion-row,
+body .app-layout:has(.reference-right-rail) .reference-event-row { color: #211943; }
+body .app-layout:has(.reference-right-rail) .reference-community-cta a { color: #fff; }
