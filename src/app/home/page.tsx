@@ -39,7 +39,6 @@ type Comment = { id: string; post_id: string; author_id: string; body: string; c
 type HomeGroup = { id: string; name: string; category: string; description: string; visibility: string };
 type HomeEvent = { id: string; name: string; category: string; location: string; starts_at: string; is_public: boolean };
 type HomeActivity = { id: number; actor_id: string | null; event_type: string; target_type: string; target_id: string; created_at: string };
-type HomeAnnouncement = { id: string; title: string; body: string; is_pinned: boolean; published_at: string | null };
 type HomeStory = { id: string; author_id: string; caption: string; photo_path: string | null; created_at: string; expires_at: string };
 
 export default async function Home({
@@ -68,7 +67,6 @@ export default async function Home({
     groupPreviewResult,
     eventPreviewResult,
     activityPreviewResult,
-    announcementPreviewResult,
     storyPreviewResult,
     postResult,
   ] = await Promise.all([
@@ -78,7 +76,6 @@ export default async function Home({
     supabase.from("groups").select("id,name,category,description,visibility").eq("visibility", "public").order("created_at", { ascending: false }).limit(3),
     supabase.from("events").select("id,name,category,location,starts_at,is_public").eq("is_public", true).gte("ends_at", new Date().toISOString()).order("starts_at", { ascending: true }).limit(2),
     supabase.from("community_activity").select("id,actor_id,event_type,target_type,target_id,created_at").order("created_at", { ascending: false }).limit(12),
-    supabase.from("community_announcements").select("id,title,body,is_pinned,published_at").eq("status", "published").or("expires_at.is.null,expires_at.gt." + new Date().toISOString()).order("is_pinned", { ascending: false }).order("published_at", { ascending: false }).limit(2),
     supabase.from("stories").select("id,author_id,caption,photo_path,created_at,expires_at").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(120),
     supabase.from("posts").select("id,author_id,body,photo_path,visibility,created_at").order("created_at", { ascending: false }).limit(12),
   ]);
@@ -90,7 +87,6 @@ export default async function Home({
   const featuredGroups = (groupPreviewResult.data ?? []) as HomeGroup[];
   const upcomingEvents = (eventPreviewResult.data ?? []) as HomeEvent[];
   const recentActivity = ((activityPreviewResult.data ?? []) as HomeActivity[]).filter((item) => !item.actor_id || !mutedMemberIds.has(item.actor_id));
-  const announcementPreviews = (announcementPreviewResult.data ?? []) as HomeAnnouncement[];
   // RLS applies the story audience rules; mirror the feed's mute preference here as well.
   const activeStories = ((storyPreviewResult.data ?? []) as HomeStory[])
     .filter((story) => !mutedMemberIds.has(story.author_id))
@@ -214,67 +210,12 @@ export default async function Home({
           </section>
           <div className="reference-home-columns">
             <div className="reference-feed-column">
-          <section className={`welcome welcome-home home-welcome-compact${avatarUrls[user.id] ? " home-welcome-has-photo" : " home-welcome-no-photo"}`}>
-            {avatarUrls[user.id] && (
-              <img
-                className="home-welcome-photo"
-                src={avatarUrls[user.id]}
-                alt=""
-                aria-hidden="true"
-                fetchPriority="high"
-                decoding="async"
-              />
-            )}
-            <div className="home-welcome-copy">
-              <h1 className="tizibane-welcome-title"><span className="tizibane-flourish-letter" aria-hidden="true">W</span><span className="tizibane-welcome-script">elcome Back</span><span className="tizibane-welcome-name">{displayName}</span></h1>
-              <p>Connect. Belong. Grow.</p>
-            </div>
-          </section>
-          <nav className="home-quick-actions home-quick-actions-below" aria-label="Quick community actions">
-            <Link href="/home/people" className="home-quick-action home-quick-action-primary">
-              <svg className="home-quick-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 8v6m-3-3h6"/></svg>
-              <span>People</span>
-            </Link>
-            <Link href="/home/connect" className="home-quick-action">
-              <svg className="home-quick-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 14.6 9.4 21.2 12l-6.6 2.6L12 21.2l-2.6-6.6L2.8 12l6.6-2.6L12 2.8Z"/><path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z"/></svg>
-              <span>Spotlight</span>
-            </Link>
-            <Link href="/home/events" className="home-quick-action">
-              <svg className="home-quick-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
-              <span>Events</span>
-            </Link>
-            <Link href="/home/messages" className="home-quick-action" aria-label="Open Messages">
-              <svg className="home-quick-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.98L3 21l1.98-5.5A8.7 8.7 0 0 1 4 11.5 8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11.5h.01M12.5 11.5h.01M17 11.5h.01"/></svg>
-              <span>Messages</span>
-            </Link>
-          </nav>
-
           {params.welcome && <div className="notice" role="status">Logged in successfully. Welcome to TIZIBANE!</div>}
           {params.commented && <div className="notice" role="status">Your comment has been added.</div>}
           {params.updated && <div className="notice" role="status">{params.updated === "comment" ? "Your comment has been updated." : params.updated === "photo" ? "Your post photo has been replaced." : params.updated === "photo-removed" ? "The photo has been removed from your post." : "Your post has been updated."}</div>}
           {params.deleted && <div className="notice" role="status">{params.deleted === "comment" ? "Your comment has been deleted." : "Your post has been deleted from the database."}</div>}
           {params.cleanup && <div className="notice" role="alert">The content was saved, but an old image could not be cleared from storage. Please contact support if it remains visible in storage.</div>}
           {interactionLoadError && <div className="notice" role="alert">{interactionLoadError}</div>}
-
-          <section className="home-announcement-strip" aria-labelledby="home-announcements-title">
-            <div className="home-announcement-mark" aria-hidden="true">✦</div>
-            <div className="home-announcement-content">
-              <div className="home-announcement-copy">
-                <span className="eyebrow">OFFICIAL COMMUNITY NOTICES</span>
-                <h2 id="home-announcements-title">Announcements</h2>
-              </div>
-              <div className="home-announcement-preview">
-                {announcementPreviews.length ? announcementPreviews.map((notice) => (
-                  <Link href="/home/announcements" className="home-announcement-link" key={notice.id}>
-                    {notice.is_pinned && <span className="home-pinned-label">PINNED</span>}
-                    <strong>{notice.title}</strong>
-                    <span>{notice.body.length > 110 ? notice.body.slice(0, 110) + "…" : notice.body}</span>
-                  </Link>
-                )) : <p>Official TIZIBANE updates will appear here when published by an administrator.</p>}
-              </div>
-              <Link href="/home/announcements" className="home-view-all">View announcements ↗</Link>
-            </div>
-          </section>
 
           <section className="composer home-composer">
             <div className="home-composer-heading">
@@ -398,7 +339,6 @@ export default async function Home({
             {recentActivity.length ? <div className="home-activity-list">{recentActivity.slice(0, 3).map((item) => <div className="home-activity-item" key={item.id}><span className="home-activity-dot" aria-hidden="true">•</span><span>{item.event_type === "public_post" ? "A member shared a public discussion" : item.event_type === "public_comment" ? "A member joined a public discussion" : item.event_type === "public_reaction" ? "A member reacted to a public discussion" : item.event_type === "public_group_created" ? "A new public group was created" : item.event_type === "public_event_created" ? "A public community event was created" : "A member responded to a public event"}</span><time>{new Date(item.created_at).toLocaleDateString("en-ZM", { day: "numeric", month: "short" })}</time></div>)}</div> : <p className="home-empty-preview">Public community activity will appear here as members share and connect.</p>}
           </section>
 
-          <p className="muted home-account-note">Signed in as {user.email} · Your feed is loaded from the shared TIZIBANE database.</p>
             </div>
             <aside className="reference-story-viewer" aria-label="Story spotlight">
               {activeStories.length ? (() => {
