@@ -141,3 +141,138 @@ test("page and app-shell backgrounds are not modified", () => {
   });
   assert.doesNotMatch(css, /\.app-layout\s*\{[^}]*background(?:-color|-image)?\s*:/s);
 });
+
+
+const middleCss = readFileSync(resolve(root, "src/app/middle-content-button-sculpting.css"), "utf8");
+const middleParsed = postcss.parse(middleCss, { from: "src/app/middle-content-button-sculpting.css" });
+
+test("centre-column sculpting loads after the shared button system", () => {
+  assert.ok(layout.indexOf("./middle-content-button-sculpting.css") > layout.indexOf("./global-button-system.css"));
+  assert.match(middleCss, /\.app-layout\.app-layout > \.app-main\.app-main > \.app-content\.app-content/);
+});
+
+test("every centre-column style stays inside the middle content surface", () => {
+  middleParsed.walkRules((rule) => {
+    for (const selector of rule.selectors) {
+      assert.match(selector, /\.app-content/, "Unscoped centre-column selector: " + selector);
+    }
+  });
+  assert.doesNotMatch(middleCss, /\.app-layout\s*\{[^}]*background(?:-color|-image)?\s*:/s);
+  assert.doesNotMatch(middleCss, /\.app-main\s*\{[^}]*background(?:-color|-image)?\s*:/s);
+});
+
+test("centre-column actions receive shared sculpting in both themes", () => {
+  for (const selector of [
+    "button:not([role=\"switch\"])", "input:is([type=\"button\"],[type=\"submit\"],[type=\"reset\"])",
+    ".photo-picker", ".profile-image-picker", ".content-menu-file",
+    "a[class*=\"Action\"]", ".groups-category-chips a", ".social-profile-tabs a",
+    "details > summary", "[role=\"menuitem\"]", ".reaction-choice", ".reaction-menu > summary", "[class*=\"submitLink\"]", "file-selector-button"
+  ]) assert.ok(middleCss.includes(selector), "Missing middle-column control: " + selector);
+  assert.match(middleCss, /var\(--tz-button-shadow\)/);
+  assert.match(middleCss, /var\(--tz-button-shadow-hover\)/);
+  assert.match(middleCss, /html\[data-theme=\"dark\"\]/);
+  assert.match(middleCss, /translateY\(-1px\)/);
+  assert.match(middleCss, /translateY\(1px\)/);
+});
+
+test("centre-column semantic variants and interaction precedence are preserved", () => {
+  assert.match(middleCss, /\.text-action/);
+  assert.match(middleCss, /\.btn-secondary/);
+  assert.match(middleCss, /\[data-variant=\"danger\"\]/);
+  assert.match(middleCss, /\[aria-pressed=\"true\"\]/);
+  assert.match(middleCss, /\[aria-busy=\"true\"\]/);
+  assert.match(middleCss, /:focus-visible/);
+  assert.match(middleCss, /prefers-reduced-motion/);
+});
+
+test("story viewer controls retain their photo-safe dark surface with tactile depth", () => {
+  assert.match(middleCss, /photo-safe dark face/);
+  assert.match(middleCss, /\.reference-stories-page \.immersive-story-heading/);
+  assert.match(middleCss, /background-color: rgba\(35,22,52,\.92\) !important/);
+});
+
+test("active Jitsi call surface is excluded from centre-column overrides", () => {
+  assert.match(middleCss, /body:not\(\.tizibane-call-active\)/);
+  assert.match(middleCss, /active Jitsi call surface/);
+});
+
+test("call-screen exclusion selectors are normalized and consistently scoped", () => {
+  assert.doesNotMatch(middleCss, /body:not\(\.tizibane-call-active\) body:not\(\.tizibane-call-active\)/);
+  middleParsed.walkRules((rule) => {
+    for (const selector of rule.selectors) assert.match(selector, /body:not\(\.tizibane-call-active\)/);
+  });
+});
+
+
+test("centre-column mobile controls stay within their parent at tablet and phone widths", () => {
+  assert.match(middleCss, /@media \(max-width: 820px\)/);
+  assert.match(middleCss, /@media \(max-width: 640px\)/);
+  assert.match(middleCss, /@media \(max-width: 380px\)/);
+  assert.match(middleCss, /max-width: 100% !important/);
+  assert.match(middleCss, /overflow-wrap: anywhere !important/);
+  assert.match(middleCss, /white-space: normal !important/);
+});
+
+test("mobile composer and hero actions stack with full-width touch targets", () => {
+  assert.match(middleCss, /\.composer-bottom\s*\{[\s\S]*?flex-direction: column !important/);
+  assert.match(middleCss, /\.composer-options\s*\{[\s\S]*?flex-direction: column !important/);
+  assert.match(middleCss, /\[class\*="heroActions"\]\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\) !important/);
+  assert.match(middleCss, /\.group-card-actions > :is\(a, button, \.btn\)/);
+  assert.match(middleCss, /min-height: 44px !important/);
+});
+
+test("mobile category and profile tabs scroll horizontally instead of collapsing", () => {
+  assert.match(middleCss, /\.groups-category-chips, \.social-profile-tabs/);
+  assert.match(middleCss, /flex-wrap: nowrap !important/);
+  assert.match(middleCss, /overflow-x: auto !important/);
+  assert.match(middleCss, /min-width: max-content !important/);
+});
+
+test("mobile feed reactions and comment actions preserve usable alignment", () => {
+  assert.match(middleCss, /\.post-interactions\s*\{[\s\S]*?flex-wrap: wrap !important/);
+  assert.match(middleCss, /\.comment-form input\s*\{[\s\S]*?flex: 1 1 0 !important/);
+  assert.match(middleCss, /\.comment-form \.text-action\s*\{[\s\S]*?width: 44px !important/);
+  assert.match(middleCss, /\.content-more-panel\s*\{[\s\S]*?calc\(100vw - 40px\)/);
+});
+
+test("CSS-module action containers are targeted through their emitted class names", () => {
+  for (const classFragment of ["heroActions", "submitControls", "topicActions", "readerFooter", "submitLink", "notificationsLink", "navButton", "notificationsLink", "premiumButton", "readStory", "inquiryForm"]) {
+    assert.ok(middleCss.includes('[class*="' + classFragment + '"]'), "Missing hashed CSS-module selector for " + classFragment);
+  }
+});
+
+test("mobile native file picker and submission actions retain full tap targets", () => {
+  assert.match(middleCss, /input\[type="file"\]::file-selector-button\s*\{[\s\S]*?min-height: 44px !important/);
+  assert.match(middleCss, /\[class\*="submitControls"\] > :is\(button, a, input\[type="submit"\]\)/);
+  assert.match(middleCss, /\[class\*="inquiryForm"\] > button/);
+});
+
+
+test("centre-column controls use one professional 44px sizing standard", () => {
+  assert.match(middleCss, /Unified professional sizing contract/);
+  assert.match(middleCss, /min-height: 44px !important/);
+  assert.match(middleCss, /width: 44px !important/);
+  assert.match(middleCss, /height: 44px !important/);
+  assert.doesNotMatch(middleCss, /(?:min-)?height: (?:38|42|46)px/);
+  assert.doesNotMatch(middleCss, /(?:min-)?width: 42px/);
+});
+
+
+test("destructive anchor actions retain red semantics, including CSS-module class names", () => {
+  for (const selector of [
+    'a.danger', 'a.reject', 'a.delete', 'a.remove',
+    'a[class*="danger"]', 'a[class*="delete"]',
+    'a[class*="reject"]', 'a[class*="remove"]'
+  ]) assert.ok(middleCss.includes(selector), "Missing destructive anchor selector: " + selector);
+  assert.match(middleCss, /:not\(\.danger\):not\(\.reject\):not\(\.delete\):not\(\.remove\)/);
+  assert.match(middleCss, /:not\(\[data-variant="danger"\]\):not\(\[data-destructive="true"\]\)/);
+  assert.ok(middleCss.includes(':is(button, .btn, a, [role="button"])[class*="danger"]'));
+  assert.match(middleCss, /background-color: #963244 !important/);
+  assert.match(middleCss, /background-color: #81283b !important/);
+});
+
+
+test("selected-state styling excludes destructive controls on the same element", () => {
+  assert.match(middleCss, /:not\(\[class\*="remove"\]\)\n:is\(\[aria-pressed=/);
+  assert.doesNotMatch(middleCss, /\n\s+:is\(\[aria-pressed=/);
+});
