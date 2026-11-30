@@ -128,6 +128,10 @@ test("mobile bottom navigation is compact and layered above page content", () =>
     resolve(root, "src/components/community-navigation.module.css"),
     "utf8",
   );
+  const referenceCss = readFileSync(
+    resolve(root, "src/app/reference-social-gui.css"),
+    "utf8",
+  );
 
   assert.match(navigationCss, /\.sidebar\s*\{[^}]*position:\s*fixed;[^}]*z-index:\s*1200;/s);
   assert.match(navigationCss, /\.mobileBar\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*1;/s);
@@ -137,4 +141,5 @@ test("mobile bottom navigation is compact and layered above page content", () =>
   assert.match(navigationCss, /\.mobileIcon\s*\{\s*width:\s*23px;\s*height:\s*23px;/);
   assert.match(navigationCss, /\.mobileMorePanel\s*\{[^}]*z-index:\s*1010;/s);
   assert.match(navigationCss, /@media\s*\(max-width:\s*820px\)[\s\S]*?\.mobileMorePanel\s*\{[^}]*position:\s*absolute;[^}]*bottom:\s*calc\(100% \+ 14px\)/s);
+  assert.match(referenceCss, /@media\s*\(max-width:\s*820px\)[\s\S]*?body \.app-layout:has\(\.reference-right-rail\) > aside\[aria-label="TIZIBANE navigation"\]\s*\{[^}]*z-index:\s*1200;/s);
 });
