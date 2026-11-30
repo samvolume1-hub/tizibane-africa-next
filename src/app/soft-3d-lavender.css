@@ -139,6 +139,7 @@ html:not([data-theme="dark"]) .app-layout .app-content :is(
   [class*="Card_card"],[class*="cardSurface"],[class*="Card"],[class*="card"],
   [class*="Panel"],[class*="panel"]
 ) {
+  background: linear-gradient(145deg, #fcfafd, #f4f0f7);
   color: var(--tz-text);
 }
 html[data-theme="dark"] .app-layout .app-content :is(
