@@ -1145,3 +1145,16 @@ html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) .commu
   color: #6e6682;
   opacity: 1;
 }
+
+
+/* Keep compact tablet supporting copy at a comfortable 11px minimum. The
+   overview rail can scroll vertically, so it need not sacrifice legibility. */
+@media (min-width: 821px) and (max-width: 1024px) {
+  .reference-profile-card > p, .reference-profile-heading small,
+  .reference-rail-empty, .reference-trend-row small,
+  .reference-suggestion-row small, .reference-event-row small,
+  .reference-profile-heading strong, .reference-trend-row strong,
+  .reference-suggestion-row strong, .reference-event-row strong {
+    font-size: 11px;
+  }
+}
