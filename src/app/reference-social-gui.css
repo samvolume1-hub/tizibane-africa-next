@@ -1135,3 +1135,13 @@ html[data-theme="dark"] body .app-layout :is(
 ) {
   border-color: #a98cbb;
 }
+
+
+/* Placeholder copy is normal-size text too; keep it above AA rather than
+   relying on browser-default opacity or a low-contrast muted tone. */
+html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) .reference-search input::placeholder,
+html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) .community-home-page .home-composer textarea::placeholder,
+html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) .community-home-page .comment-form input::placeholder {
+  color: #6e6682;
+  opacity: 1;
+}
