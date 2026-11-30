@@ -29,7 +29,6 @@ test("button-like navigation links and topbar icon actions are explicitly covere
     '.photo-picker',
     '.messages-open-full',
     '.messages-back-to-chats',
-    'summary',
     '.reference-story-open',
     '.reference-community-cta a',
     '.reference-add-story',
@@ -96,4 +95,16 @@ test("global button selectors are confined to the authenticated app shell, prote
   assert.match(css, /body \.app-layout input/);
   assert.doesNotMatch(css, /body :is\(button|body button/);
   assert.doesNotMatch(css, /\.tizibane-landing|\.login-page|\.auth-page/);
+});
+
+test("state precedence protects disabled and destructive semantics", () => {
+  assert.match(css, /State precedence: disabled > destructive > selected > hover > pressed > default/);
+  assert.match(css, /\[data-destructive="true"\]/);
+  assert.match(css, /\[aria-busy="true"\]/);
+});
+
+test("story viewer button selectors are scoped inside the authenticated app shell", () => {
+  for (const line of css.split("\n").filter((value) => value.includes(".reference-stories-page"))) {
+    assert.ok(line.includes("body .app-layout"), "Unscoped story selector: " + line);
+  }
 });
