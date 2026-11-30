@@ -233,7 +233,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 ):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button)
 :not([data-variant="danger"]):not([data-destructive="true"])
 :not([class*="danger"]):not([class*="delete"]):not([class*="reject"]):not([class*="remove"])
- :is([aria-pressed="true"],[aria-current="page"],[aria-selected="true"]) {
+:is([aria-pressed="true"],[aria-current="page"],[aria-selected="true"]) {
   border-color: var(--tz-button-primary-border) !important;
   background-color: var(--tz-button-primary-bottom) !important;
   background-image:
