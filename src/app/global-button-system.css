@@ -69,7 +69,7 @@ body :is(
   button:not(.text-action):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]),
   .btn:not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not(.danger-button):not(.feature-danger-button),
   a[role="button"],
-  [role="button],
+  [role="button"],
   a[class*="Button"],
   a[class*="button"],
   summary
@@ -86,7 +86,7 @@ body :is(
   button:not(.text-action):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]),
   .btn:not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not(.danger-button):not(.feature-danger-button),
   a[role="button"],
-  [role="button],
+  [role="button"],
   a[class*="Button"],
   a[class*="button"],
   summary
