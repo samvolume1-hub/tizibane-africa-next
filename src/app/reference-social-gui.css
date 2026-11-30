@@ -539,3 +539,28 @@ html[data-theme="dark"] .stories-intro h1,html[data-theme="dark"] .stories-intro
  .social-profile-stats strong { font-size:15px; }
  .social-profile-identity-copy strong { font-size:16px; }
 }
+
+/* Text-only stories need a normal, readable header; the dark overlay is only
+   appropriate when it sits on top of a story photograph. */
+.immersive-story-card:not(:has(.immersive-story-photo)) .immersive-story-heading {
+  position: static;
+  margin: 12px 12px 0;
+  background: #f1ebf8;
+  color: #2b2040;
+}
+.immersive-story-card:not(:has(.immersive-story-photo)) .immersive-story-heading .story-author strong {
+  color: #241a39;
+  text-shadow: none;
+}
+.immersive-story-card:not(:has(.immersive-story-photo)) .immersive-story-heading .story-author small {
+  color: #6b6079;
+  text-shadow: none;
+}
+html[data-theme="dark"] .immersive-story-card:not(:has(.immersive-story-photo)) .immersive-story-heading {
+  background: #352744;
+  color: #fff;
+}
+html[data-theme="dark"] .immersive-story-card:not(:has(.immersive-story-photo)) .immersive-story-heading .story-author strong,
+html[data-theme="dark"] .immersive-story-card:not(:has(.immersive-story-photo)) .immersive-story-heading .story-author small {
+  color: #fff;
+}
