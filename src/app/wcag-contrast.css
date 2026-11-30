@@ -53,3 +53,30 @@ html[data-theme="dark"] .app-layout :is(
 
 /* Disabled controls are intentionally exempt from WCAG text-contrast minimums.
    Preserve their existing disabled styling/state; do not make them resemble active controls. */
+
+
+/* Common secondary-copy roles use a measured readable tone on each theme's
+   established surfaces. These rules are limited to authenticated app content. */
+html:not([data-theme="dark"]) .app-layout .app-content :is(
+  .muted, .field-help, .theme-settings-note, .conversation-time, .group-meta,
+  .event-meta, .comment-count, .post-meta, .post-date, .post-time,
+  .post-author span, .profile-preview span, .profile-form .field small,
+  .person-copy span, .person-copy p, .conversation-card-copy p,
+  .premium-package-note, .premium-pricing-note
+) {
+  color: #62576b !important;
+  -webkit-text-fill-color: #62576b !important;
+  opacity: 1;
+}
+
+html[data-theme="dark"] .app-layout .app-content :is(
+  .muted, .field-help, .theme-settings-note, .conversation-time, .group-meta,
+  .event-meta, .comment-count, .post-meta, .post-date, .post-time,
+  .post-author span, .profile-preview span, .profile-form .field small,
+  .person-copy span, .person-copy p, .conversation-card-copy p,
+  .premium-package-note, .premium-pricing-note
+) {
+  color: #d2c5dc !important;
+  -webkit-text-fill-color: #d2c5dc !important;
+  opacity: 1;
+}
