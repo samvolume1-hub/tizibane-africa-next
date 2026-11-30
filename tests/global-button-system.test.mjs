@@ -236,7 +236,7 @@ test("mobile feed reactions and comment actions preserve usable alignment", () =
 });
 
 test("CSS-module action containers are targeted through their emitted class names", () => {
-  for (const classFragment of ["heroActions", "submitControls", "topicActions", "readerFooter", "submitLink", "notificationsLink", "navButton", "inquiryForm"]) {
+  for (const classFragment of ["heroActions", "submitControls", "topicActions", "readerFooter", "submitLink", "notificationsLink", "navButton", "notificationsLink", "premiumButton", "readStory", "inquiryForm"]) {
     assert.ok(middleCss.includes('[class*="' + classFragment + '"]'), "Missing hashed CSS-module selector for " + classFragment);
   }
 });
