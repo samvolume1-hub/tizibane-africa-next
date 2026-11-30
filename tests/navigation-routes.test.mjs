@@ -129,7 +129,9 @@ test("mobile bottom navigation is compact and layered above page content", () =>
     "utf8",
   );
 
-  assert.match(navigationCss, /\.sidebar\s*\{[^}]*position:\s*fixed;[^}]*z-index:\s*1000;/s);
+  assert.match(navigationCss, /\.sidebar\s*\{[^}]*position:\s*fixed;[^}]*z-index:\s*1200;/s);
+  assert.match(navigationCss, /\.mobileBar\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*1;/s);
+  assert.match(navigationCss, /\.mobileLink,\.moreTrigger\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*2;/s);
   assert.match(navigationCss, /\.sidebar\s*\{[^}]*height:\s*calc\(64px \+ env\(safe-area-inset-bottom,0px\)\)/s);
   assert.match(navigationCss, /\.mobileLink,\.moreTrigger\s*\{[^}]*min-height:\s*46px/s);
   assert.match(navigationCss, /\.mobileIcon\s*\{\s*width:\s*23px;\s*height:\s*23px;/);
