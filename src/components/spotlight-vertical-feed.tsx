@@ -102,7 +102,7 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
           if (!track) return;
           const loopWidth = track.scrollWidth / 2;
           if (loopWidth <= track.clientWidth) return;
-          track.scrollLeft += elapsed * 0.012;
+          track.scrollLeft += (elapsed * track.clientWidth) / 3000;
           if (track.scrollLeft >= loopWidth) track.scrollLeft -= loopWidth;
         });
       }
@@ -205,9 +205,9 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
           return (
             <Fragment key={topic.id}>
             <article className={styles.card} id={"spotlight-card-" + topic.id} key={topic.id}>
-              <div className={styles.imageFrame} data-carousel-style={index % 2 === 0 ? "flow" : "lift"} role="group" aria-label={topic.label + " photo carousel"} tabIndex={0}>
+              <div className={styles.imageFrame} data-carousel-style="flow" role="group" aria-label={topic.label + " photo carousel"} tabIndex={0}>
                 <div className={styles.imageTrack} data-carousel-track>
-                  {[...topic.images, ...(index % 2 === 0 ? topic.images : [])].map((image, imageIndex) => {
+                  {[...topic.images, ...topic.images].map((image, imageIndex) => {
                     const duplicate = imageIndex >= topic.images.length;
                     const originalIndex = imageIndex % topic.images.length;
                     return (
