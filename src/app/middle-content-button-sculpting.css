@@ -83,7 +83,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     0 1px 0 rgba(255,255,255,.90) inset !important;
 }
 
-html[data-theme="dark"] body:not(.tizibane-call-active) body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   .text-action,
   .btn-secondary,
   .button-secondary,
@@ -151,7 +151,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   cursor: pointer !important;
   transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content details > summary {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content details > summary {
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0) 62%),
     linear-gradient(145deg, var(--tz-button-secondary-top), var(--tz-button-secondary-bg)) !important;
@@ -179,7 +179,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   cursor: pointer;
   transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content input[type="file"]::file-selector-button {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content input[type="file"]::file-selector-button {
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,0) 62%),
     linear-gradient(145deg, var(--tz-button-secondary-top), var(--tz-button-secondary-bg)) !important;
