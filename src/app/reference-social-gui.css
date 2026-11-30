@@ -1426,3 +1426,18 @@ html[data-theme="dark"] .reference-stories-page .immersive-story-card {
 html[data-theme="dark"] .reference-suggestion-avatar {
   border-color: #a98cbb;
 }
+
+.profile-page .social-profile-page-title h1 {
+  margin: 0;
+  color: #fff;
+  font: 800 clamp(28px,4vw,48px)/1.05 Manrope,sans-serif;
+  text-shadow: 0 2px 16px rgba(0,0,0,.65);
+  overflow-wrap: anywhere;
+}
+.profile-page .social-profile-page-title p {
+  margin: 8px 0 0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  text-shadow: 0 2px 12px rgba(0,0,0,.7);
+}
