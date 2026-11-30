@@ -648,3 +648,51 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     max-width: 100% !important;
   }
 }
+
+
+/* Unified professional sizing contract — all centre-column controls use the
+   same 44px control height. Icon-only controls keep a square 44px footprint.
+   Width remains content-led except where existing mobile layout rules stack
+   primary actions; labels may wrap rather than clip or force overflow. */
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  button:not([role="switch"]),
+  .btn,
+  a[role="button"],
+  [role="button"]:not([role="switch"]),
+  [role="tab"],
+  [role="menuitem"],
+  input:is([type="button"],[type="submit"],[type="reset"]),
+  a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+  [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
+  .photo-picker, .profile-image-picker, .content-menu-file,
+  .text-action, .btn-secondary, .button-secondary, .feature-secondary-button,
+  [data-variant="secondary"], [data-appearance="soft"],
+  details > summary,
+  .reference-add-story, .reference-story-open,
+  .story-viewer-footer nav a, [class*="submitLink"],
+  .groups-category-chips a, .social-profile-tabs a
+) {
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+  line-height: 1.2 !important;
+}
+
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  button, .btn, a[role="button"], [role="button], [role="tab"]
+):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]),
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  .reaction-choice, .reaction-menu > summary
+) {
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  flex: 0 0 44px !important;
+  box-sizing: border-box !important;
+}
+
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content input[type="file"]::file-selector-button {
+  min-height: 44px !important;
+  box-sizing: border-box !important;
+}
