@@ -1099,3 +1099,39 @@ html[data-theme="dark"] body .app-layout:has(.reference-right-rail) > .reference
   .reference-top-actions { gap: 2px; }
   .reference-top-actions > a { width: 32px; height: 36px; }
 }
+
+
+/* Profile and Stories are separate authenticated routes and do not render the
+   Home overview rail. Keep their controls/cards covered independently. */
+html:not([data-theme="dark"]) body .app-layout :is(
+  .social-profile-editor, .stories-intro, .stories-create-panel,
+  .immersive-story-card, .social-profile-stats
+) {
+  border-color: #8b7899;
+}
+html:not([data-theme="dark"]) body .app-layout .social-profile-stats div {
+  border-color: #8b7899;
+}
+html:not([data-theme="dark"]) body .app-layout :is(
+  .profile-page .field input, .profile-page .field textarea,
+  .profile-page .field select, .reference-stories-page textarea,
+  .reference-stories-page select
+) {
+  border-color: #8b7899;
+}
+html[data-theme="dark"] body .app-layout :is(
+  .social-profile-editor, .stories-intro, .stories-create-panel,
+  .immersive-story-card, .social-profile-stats
+) {
+  border-color: #a98cbb;
+}
+html[data-theme="dark"] body .app-layout .social-profile-stats div {
+  border-color: #a98cbb;
+}
+html[data-theme="dark"] body .app-layout :is(
+  .profile-page .field input, .profile-page .field textarea,
+  .profile-page .field select, .reference-stories-page textarea,
+  .reference-stories-page select
+) {
+  border-color: #a98cbb;
+}
