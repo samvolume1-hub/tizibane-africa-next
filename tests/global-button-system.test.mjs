@@ -269,3 +269,9 @@ test("destructive anchor actions retain red semantics, including CSS-module clas
   assert.match(middleCss, /background-color: #963244 !important/);
   assert.match(middleCss, /background-color: #81283b !important/);
 });
+
+
+test("selected-state styling excludes destructive controls on the same element", () => {
+  assert.match(middleCss, /:not\(\[class\*="remove"\]\)\n:is\(\[aria-pressed=/);
+  assert.doesNotMatch(middleCss, /\n\s+:is\(\[aria-pressed=/);
+});
