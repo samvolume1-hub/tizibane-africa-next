@@ -993,8 +993,53 @@
   :global(.app-layout):has(.reference-right-rail) .mobileMorePanel[hidden] { display: none; }
 }
 @media (max-width: 1100px) and (min-width: 821px) {
+  /* The secondary rail is hidden on tablet, so expose its destinations via
+     the same explicit More control used by the wide desktop layout. */
+  :global(.app-layout):has(.reference-right-rail) .desktopMoreTrigger {
+    display: flex;
+    min-height: var(--tizibane-nav-target);
+    align-items: center;
+    gap: 11px;
+    margin-top: 7px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: var(--tizibane-nav-radius);
+    background: transparent;
+    color: var(--tizibane-nav-text);
+    font: 700 13px/1.25 "DM Sans", sans-serif;
+    text-align: left;
+    cursor: pointer;
+  }
+  :global(.app-layout):has(.reference-right-rail) .desktopMoreTrigger:hover,
+  :global(.app-layout):has(.reference-right-rail) .desktopMoreTrigger:focus-visible,
+  :global(.app-layout):has(.reference-right-rail) .desktopMoreTrigger[aria-expanded="true"] {
+    border-color: var(--tizibane-nav-active-border);
+    background: var(--tizibane-nav-active);
+    color: var(--tizibane-nav-active-text);
+    outline: 2px solid var(--tizibane-nav-active-border);
+    outline-offset: 2px;
+  }
   :global(.app-layout):has(.reference-right-rail) .mobileMorePanel {
+    position: fixed;
+    top: 150px;
+    left: clamp(176px, 19vw, 198px);
     z-index: 120;
+    display: grid;
+    width: min(350px, calc(100vw - 190px));
+    max-height: calc(100dvh - 170px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    overflow-y: auto;
+    padding: 12px;
+    border: 1px solid var(--tizibane-nav-border);
+    border-radius: 14px;
+    background: var(--tizibane-nav-surface);
+    box-shadow: var(--tizibane-nav-shadow);
+    backdrop-filter: blur(18px);
+  }
+  :global(.app-layout):has(.reference-right-rail) .mobileMorePanel[hidden] { display: none; }
+  :global(html[data-theme="dark"]) :global(.app-layout):has(.reference-right-rail) .desktopMoreTrigger {
+    color: var(--tizibane-nav-text);
   }
 }
 
