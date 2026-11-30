@@ -190,3 +190,8 @@ test("story viewer controls retain their photo-safe dark surface with tactile de
   assert.match(middleCss, /\.reference-stories-page \.immersive-story-heading/);
   assert.match(middleCss, /background-color: rgba\(35,22,52,\.92\) !important/);
 });
+
+test("active Jitsi call surface is excluded from centre-column overrides", () => {
+  assert.match(middleCss, /body:not\(\.tizibane-call-active\)/);
+  assert.match(middleCss, /active Jitsi call surface/);
+});
