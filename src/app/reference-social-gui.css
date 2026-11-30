@@ -670,3 +670,99 @@ html[data-theme="dark"] .social-profile-stats strong { color: #e5d1ff; }
   .stories-create-panel .composer-bottom { align-items: stretch; flex-direction: column; }
   .stories-create-panel .composer-options { flex-wrap: wrap; }
 }
+
+
+/* Automatic short-landscape layout for phones and compact tablets.
+   CSS responds to the real viewport orientation; no orientation lock,
+   permission request, reload, or JavaScript rotation handler is used. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1024px) {
+  .app-layout:has(.reference-right-rail) {
+    display: block;
+    width: 100%;
+    min-height: 100dvh;
+    padding: 0 0 calc(72px + env(safe-area-inset-bottom, 0px));
+  }
+  .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 100;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: calc(68px + env(safe-area-inset-bottom, 0px));
+    min-height: 0;
+    padding: 4px 8px env(safe-area-inset-bottom, 0px);
+    border: 0;
+    border-top: 1px solid #e5dce9;
+    border-radius: 13px 13px 0 0;
+    background: rgba(255,255,255,.97);
+    box-shadow: 0 -5px 22px rgba(42,28,54,.12);
+    backdrop-filter: blur(16px);
+  }
+  .app-layout:has(.reference-right-rail) > .app-main {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+  }
+  .app-layout:has(.reference-right-rail) > .app-main .reference-topbar {
+    position: relative;
+    min-height: 54px;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 8px;
+    padding: 7px 14px;
+  }
+  .app-layout:has(.reference-right-rail) > .app-main > .app-content.community-home-page {
+    padding: 10px 14px 18px;
+  }
+  .reference-home-columns {
+    display: grid;
+    grid-template-columns: minmax(0,1.35fr) minmax(190px,.65fr);
+    gap: 12px;
+    align-items: start;
+  }
+  .reference-story-viewer {
+    position: static;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+  .reference-story-spotlight {
+    min-height: 230px;
+    height: min(62dvh, 310px);
+    padding: 10px;
+  }
+  .reference-right-rail {
+    position: static;
+    display: grid;
+    width: auto;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 9px;
+    padding: 0 14px 16px;
+  }
+  .reference-profile-card,.reference-rail-card { padding: 11px; }
+  .reference-stories-strip { margin-bottom: 10px; padding: 10px 12px; }
+  .reference-story-list { padding-top: 8px; }
+  .community-home-page .home-composer { margin-bottom: 10px; padding: 11px; }
+  .community-home-page .post-photo { max-height: 300px; }
+}
+
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1024px) {
+  .profile-page .app-content,
+  .reference-stories-page {
+    width: 100%;
+    padding: 12px 16px 22px;
+  }
+  .profile-page-hero.social-profile-cover-shell { min-height: 135px; }
+  .social-profile-editor,.stories-create-panel { margin-top: 12px; padding: 14px; }
+  .stories-intro { padding: 14px 18px; }
+  .stories-card-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+  .immersive-story-photo { aspect-ratio: .9; }
+  .reference-stories-page .feed-heading { margin-top: 14px; }
+  .messages-page { width: 100%; max-width: none; padding: 12px 14px 18px; }
+  .messages-titlebar { gap: 10px; }
+  .messages-workspace { min-width: 0; }
+  .messages-chat-pane,.messages-sidebar { min-width: 0; }
+}
