@@ -125,6 +125,11 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
       const delta = event.clientX - startX;
       if (Math.abs(delta) > 38) step(frame, delta < 0 ? 1 : -1);
     };
+    const handlePointerCancel = (event: PointerEvent) => {
+      const frame = event.currentTarget as HTMLElement;
+      pointerStarts.delete(frame);
+      pause(frame);
+    };
     const handleKeyDown = (event: KeyboardEvent) => {
       const frame = event.currentTarget as HTMLElement;
       if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
@@ -148,7 +153,7 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
       setActive(frame, 0);
       frame.addEventListener("pointerdown", handlePointerDown, { passive: true });
       frame.addEventListener("pointerup", handlePointerUp, { passive: true });
-      frame.addEventListener("pointercancel", handlePointerUp);
+      frame.addEventListener("pointercancel", handlePointerCancel);
       frame.addEventListener("wheel", handleWheel, { passive: true });
       frame.addEventListener("focusin", handleWheel);
       frame.addEventListener("keydown", handleKeyDown);
@@ -198,7 +203,7 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
         clearTimer(frame);
         frame.removeEventListener("pointerdown", handlePointerDown);
         frame.removeEventListener("pointerup", handlePointerUp);
-        frame.removeEventListener("pointercancel", handlePointerUp);
+        frame.removeEventListener("pointercancel", handlePointerCancel);
         frame.removeEventListener("wheel", handleWheel);
         frame.removeEventListener("focusin", handleWheel);
         frame.removeEventListener("keydown", handleKeyDown);
@@ -286,7 +291,7 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
                     </div>
                   ))}
                 </div>
-                <span className={styles.imageCount} data-carousel-status aria-live="polite">01 / {String(topic.images.length).padStart(2, "0")}</span>
+                <span className={styles.imageCount} data-carousel-status>01 / {String(topic.images.length).padStart(2, "0")}</span>
                 {topic.images.length > 1 && <>
                   <span className={styles.carouselHint}>Swipe or use arrows to explore</span>
                   <div className={styles.carouselControls}>
