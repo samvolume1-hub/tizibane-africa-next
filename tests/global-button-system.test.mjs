@@ -36,7 +36,7 @@ test("every presentation selector is scoped to the authenticated app shell", () 
 
 test("primary actions, navigation, menu items and known app CTAs are covered", () => {
   for (const selector of [
-    "button:not(.text-action)", ".btn:not(.text-action)", 'a[role="button"]',
+    'button:not([role="switch"]):not(.text-action)', '.btn:not([role="switch"]):not(.text-action)', 'a[role="button"]',
     '[role="button"]', '[role="menuitem"]',
     'nav[aria-label="Main navigation"] a',
     'nav[aria-label="Mobile navigation"] a',
