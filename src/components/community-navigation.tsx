@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { signOut } from "@/app/auth-actions";
 import { NavigationIcon } from "@/components/navigation-icon";
 import { mobileNavigationItems, primaryNavigationItems, secondaryNavigationItems } from "@/components/navigation-items";
@@ -18,7 +18,7 @@ export function CommunityNavigation({ active }: { active: string }) {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
   const [confirmMobileLogout, setConfirmMobileLogout] = useState(false);
-  const [confirmSidebarLogout, setConfirmSidebarLogout] = useState(false);
+  const [confirmSidebarLogout, setConfirmSidebarLogout] = useState(false);\n  const desktopMoreTriggerRef = useRef<HTMLButtonElement>(null);\n  const mobileMoreTriggerRef = useRef<HTMLButtonElement>(null);
   const isSecondaryActive = secondaryItems.some((item) => item.key === active);
   const isMobileMoreActive = isSecondaryActive || mobileOverflowItems.some((item) => item.key === active);
 
@@ -30,7 +30,7 @@ export function CommunityNavigation({ active }: { active: string }) {
 
   return (
     <>
-      <aside className={styles.sidebar} aria-label="TIZIBANE navigation" onKeyDown={(event) => { if (event.key === "Escape") { setMoreOpen(false); setConfirmSidebarLogout(false); } }}>
+      <aside className={styles.sidebar} aria-label="TIZIBANE navigation" onKeyDown={(event) => {\n        if (event.key === "Escape") {\n          setMoreOpen(false);\n          setConfirmSidebarLogout(false);\n          if (moreOpen) {\n            const isMobileViewport = window.matchMedia("(max-width: 820px)").matches;\n            (isMobileViewport ? mobileMoreTriggerRef : desktopMoreTriggerRef).current?.focus();\n          }\n        }\n      }}>
         <div className={styles.brand}>
           <span className={styles.brandMark} aria-hidden="true">T</span>
           <span className={styles.brandCopy}>
