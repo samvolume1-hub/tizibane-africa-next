@@ -39,6 +39,10 @@ body :is(
   [role="button"],
   a[class*="Button"],
   a[class*="button"],
+  a[class*="action"],
+  .photo-picker,
+  .messages-open-full,
+  .messages-back-to-chats,
   summary
 ) {
   -webkit-appearance: none;
@@ -72,6 +76,10 @@ body :is(
   [role="button"],
   a[class*="Button"],
   a[class*="button"],
+  a[class*="action"],
+  .photo-picker,
+  .messages-open-full,
+  .messages-back-to-chats,
   summary
 ):hover:not(:disabled):not([aria-disabled="true"]) {
   border-color: var(--tz-button-primary-border);
@@ -89,10 +97,46 @@ body :is(
   [role="button"],
   a[class*="Button"],
   a[class*="button"],
+  a[class*="action"],
+  .photo-picker,
+  .messages-open-full,
+  .messages-back-to-chats,
   summary
 ):active:not(:disabled):not([aria-disabled="true"]) {
   box-shadow: 0 1px 3px rgba(40,24,56,.2) inset, 0 1px 2px rgba(40,24,56,.1);
   transform: translateY(1px) scale(.99);
+}
+
+
+/* Legacy input-based submit/action controls are included as well. */
+body input:is([type="button"], [type="submit"], [type="reset"]) {
+  min-height: 42px;
+  padding: .66rem 1.08rem;
+  border: 1px solid var(--tz-button-primary-border);
+  border-radius: var(--tz-button-radius);
+  background: linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom));
+  color: var(--tz-button-primary-text);
+  -webkit-text-fill-color: var(--tz-button-primary-text);
+  font: inherit;
+  font-weight: 750;
+  box-shadow: var(--tz-button-shadow);
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+body input:is([type="button"], [type="submit"], [type="reset"]):hover:not(:disabled) {
+  background: linear-gradient(145deg, var(--tz-button-primary-bottom), var(--tz-button-primary-top));
+  box-shadow: var(--tz-button-shadow-hover);
+  transform: translateY(-1px);
+}
+body input:is([type="button"], [type="submit"], [type="reset"]):active:not(:disabled) {
+  box-shadow: 0 1px 3px rgba(40,24,56,.2) inset;
+  transform: translateY(1px);
+}
+body input:is([type="button"], [type="submit"], [type="reset"]):disabled {
+  opacity: .58;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
 }
 
 /* Secondary, quiet and compact actions use the soft raised lavender treatment. */
