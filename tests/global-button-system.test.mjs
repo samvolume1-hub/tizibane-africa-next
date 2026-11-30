@@ -13,7 +13,7 @@ test("global tactile button stylesheet is loaded after the existing theme and GU
 });
 
 test("native buttons and legacy input action controls receive the tactile primary finish", () => {
-  assert.match(css, /body button:not\(:disabled\)/);
+  assert.match(css, /body .app-layout button:not\(:disabled\)/);
   assert.match(css, /input:is\(\[type="button"\],\s*\[type="submit"\],\s*\[type="reset"\]\)/);
   assert.match(css, /--tz-button-shadow-hover/);
 });
@@ -68,8 +68,8 @@ test("the button system does not set app, page, Welcome or Login backgrounds", (
 
 
 test("tabs and native checkbox/radio controls receive tactile depth and distinct selected states", () => {
-  assert.match(css, /body \[role="tab"\][\s\S]*box-shadow/);
-  assert.match(css, /body input:is\(\[type="checkbox"\], \[type="radio"\]\)[\s\S]*drop-shadow/);
+  assert.match(css, /body .app-layout [role="tab"][\s\S]*box-shadow/);
+  assert.match(css, /body .app-layout input:is\(\[type="checkbox"\], \[type="radio"\]\)[\s\S]*drop-shadow/);
   assert.match(css, /\[aria-selected="true"\]/);
 });
 
@@ -88,4 +88,12 @@ test("button-semantic menu controls and mobile targets are covered", () => {
   assert.match(css, /button\[role="menuitem"\]/);
   assert.match(css, /a\[role="menuitem"\]/);
   assert.match(css, /@media \(max-width: 600px\)[\s\S]*\[role="tab"\][\s\S]*min-height: 44px/);
+});
+
+
+test("global button selectors are confined to the authenticated app shell, protecting locked Welcome and Sign-in pages", () => {
+  assert.match(css, /body \.app-layout button/);
+  assert.match(css, /body \.app-layout input/);
+  assert.doesNotMatch(css, /body :is\(button|body button/);
+  assert.doesNotMatch(css, /\.tizibane-landing|\.login-page|\.auth-page/);
 });
