@@ -166,7 +166,7 @@ test("centre-column actions receive shared sculpting in both themes", () => {
     "button:not([role=\"switch\"])", "input:is([type=\"button\"],[type=\"submit\"],[type=\"reset\"])",
     ".photo-picker", ".profile-image-picker", ".content-menu-file",
     "a[class*=\"Action\"]", ".groups-category-chips a", ".social-profile-tabs a",
-    "details > summary", ".reaction-choice", ".reaction-menu > summary", ".submitLink", "file-selector-button"
+    "details > summary", "[role=\"menuitem\"]", ".reaction-choice", ".reaction-menu > summary", ".submitLink", "file-selector-button"
   ]) assert.ok(middleCss.includes(selector), "Missing middle-column control: " + selector);
   assert.match(middleCss, /var\(--tz-button-shadow\)/);
   assert.match(middleCss, /var\(--tz-button-shadow-hover\)/);
