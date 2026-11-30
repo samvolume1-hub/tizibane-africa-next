@@ -285,8 +285,9 @@ body .app-layout :is(
   a[class*="button"],
   nav[aria-label="Main navigation"] a,
   nav[aria-label="Mobile navigation"] a,
-  nav[aria-label="Additional destinations and page controls"] a
-):is([aria-pressed="true"], [aria-current="page"], [aria-selected="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(:disabled):not([aria-disabled="true"]) {
+  nav[aria-label="Additional destinations and page controls"] a,
+  .mobile-bottom-nav .mobile-more-menu > summary[aria-expanded="true"]
+):is([aria-pressed="true"], [aria-current="page"], [aria-selected="true"], [aria-expanded="true"]):not([aria-busy="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(:disabled):not([aria-disabled="true"]) {
   border-color: var(--tz-button-primary-border);
   background-color: var(--tz-button-primary-bottom);
   background-image:
@@ -312,6 +313,16 @@ body .app-layout :is(
   .photo-picker,
   .messages-open-full,
   .messages-back-to-chats,
+  .reference-story-open,
+  .reference-community-cta a,
+  .reference-add-story,
+  .text-action,
+  .btn-secondary,
+  .button-secondary,
+  .feature-secondary-button,
+  [data-variant="secondary"],
+  [data-appearance="soft"],
+  [role="switch"],
   nav[aria-label="Main navigation"] a,
   nav[aria-label="Mobile navigation"] a,
   nav[aria-label="Additional destinations and page controls"] a,
@@ -344,6 +355,16 @@ body .app-layout :is(
   .photo-picker,
   .messages-open-full,
   .messages-back-to-chats,
+  .reference-story-open,
+  .reference-community-cta a,
+  .reference-add-story,
+  .text-action,
+  .btn-secondary,
+  .button-secondary,
+  .feature-secondary-button,
+  [data-variant="secondary"],
+  [data-appearance="soft"],
+  [role="switch"],
   .mobile-bottom-nav .mobile-more-menu > summary
 ):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-pressed="true"]):not([aria-current="page"]):not([aria-selected="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):active {
   box-shadow: 0 2px 3px rgba(40,24,56,.20) inset, 0 1px 0 rgba(255,255,255,.16) inset;
@@ -355,27 +376,6 @@ body .app-layout :is(button.danger, button.reject, button.delete, button.remove,
   transform: translateY(1px);
 }
 
-/* Disabled/busy wins over every visual state without changing event handling. */
-body .app-layout :is(
-  button,
-  .btn,
-  a[role="button"],
-  [role="button"],
-  [role="tab"],
-  [role="menuitem"],
-  input:is([type="button"], [type="submit"], [type="reset"]),
-  [role="switch"],
-  .photo-picker,
-  .messages-open-full,
-  .messages-back-to-chats,
-  .mobile-bottom-nav .mobile-more-menu > summary
-):is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
-  opacity: .56 !important;
-  cursor: not-allowed !important;
-  box-shadow: none !important;
-  transform: none !important;
-  filter: saturate(.4);
-}
 
 /* Legacy navigation needs a high-specificity bridge over older theme rules.
    Only navigation controls are styled; sidebar and page surfaces are untouched. */
@@ -523,4 +523,52 @@ body .app-layout :is(button, a, summary, [role="button"], [role="switch"], [role
   ) {
     transition-duration: .01ms !important;
   }
+}
+
+/* Final state precedence: disabled/busy wins over every visual variant and interaction state. */
+body .app-layout :is(
+  button,
+  .btn,
+  a[role="button"],
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  input:is([type="button"], [type="submit"], [type="reset"]),
+  [role="switch"],
+  .photo-picker,
+  .messages-open-full,
+  .messages-back-to-chats,
+  .reference-story-open,
+  .reference-community-cta a,
+  .reference-add-story,
+  .text-action,
+  .btn-secondary,
+  .button-secondary,
+  .feature-secondary-button,
+  [data-variant="secondary"],
+  [data-appearance="soft"],
+  .mobile-bottom-nav .mobile-more-menu > summary
+):is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
+  opacity: .56 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: saturate(.4);
+}
+
+/* Higher-specificity legacy dark-navigation states must also yield to disabled. */
+html[data-theme="dark"] .app-layout .community-nav-section .side-nav a:is([aria-disabled="true"], [aria-busy="true"]),
+html[data-theme="dark"] .app-layout .mobile-bottom-nav > a:is([aria-disabled="true"], [aria-busy="true"]),
+html[data-theme="dark"] .app-layout .mobile-more-panel > a:is([aria-disabled="true"], [aria-busy="true"]),
+html[data-theme="dark"] .app-layout .mobile-bottom-nav .mobile-more-menu > summary:is([aria-disabled="true"], [aria-busy="true"]),
+html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a:is([aria-disabled="true"], [aria-busy="true"]),
+html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a:is([aria-disabled="true"], [aria-busy="true"]),
+html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button:is([disabled], [aria-disabled="true"], [aria-busy="true"]),
+html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and page controls"] a:is([aria-disabled="true"], [aria-busy="true"]),
+html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and page controls"] button:is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
+  opacity: .56 !important;
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: saturate(.4) !important;
 }
