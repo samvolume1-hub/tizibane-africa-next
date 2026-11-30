@@ -510,3 +510,71 @@ body :is(
     0 8px 15px rgba(0,0,0,.3),
     0 1px 0 rgba(255,255,255,.22) inset;
 }
+
+
+/* High-specificity navigation overrides are required because the legacy
+   light-mode navigation stylesheet uses more specific selectors. These
+   declarations intentionally style only controls, never the nav/sidebar
+   surfaces or the app canvas. */
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a,
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a,
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button,
+html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] a,
+html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] button {
+  border: 1px solid var(--tz-button-primary-border);
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 52%),
+    linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom));
+  color: var(--tz-button-primary-text);
+  -webkit-text-fill-color: var(--tz-button-primary-text);
+  box-shadow: var(--tz-button-shadow);
+}
+
+html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a,
+html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a,
+html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button,
+html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and page controls"] a,
+html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and page controls"] button {
+  border: 1px solid var(--tz-button-primary-border);
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 52%),
+    linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom));
+  color: var(--tz-button-primary-text);
+  -webkit-text-fill-color: var(--tz-button-primary-text);
+  box-shadow: var(--tz-button-shadow);
+}
+
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a[aria-current="page"],
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a[aria-current="page"],
+html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
+html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] a[aria-current="page"] {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 50%),
+    linear-gradient(145deg, #765493, #563776);
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  box-shadow: var(--tz-button-shadow-hover);
+}
+
+html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a[aria-current="page"],
+html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a[aria-current="page"],
+html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
+html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and page controls"] a[aria-current="page"] {
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 50%),
+    linear-gradient(145deg, #9874b3, #62427f);
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  box-shadow: var(--tz-button-shadow-hover);
+}
+
+/* Additional explicit CTA links already styled as buttons in the reference GUI. */
+body :is(.reference-story-open, .reference-community-cta a, .reference-add-story) {
+  border: 1px solid var(--tz-button-primary-border);
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,0) 50%),
+    linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom));
+  color: var(--tz-button-primary-text);
+  -webkit-text-fill-color: var(--tz-button-primary-text);
+  box-shadow: var(--tz-button-shadow);
+}
