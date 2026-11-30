@@ -1038,9 +1038,6 @@
     backdrop-filter: blur(18px);
   }
   :global(.app-layout):has(.reference-right-rail) .mobileMorePanel[hidden] { display: none; }
-  :global(html[data-theme="dark"]) :global(.app-layout):has(.reference-right-rail) .desktopMoreTrigger {
-    color: var(--tizibane-nav-text);
-  }
 }
 
 
