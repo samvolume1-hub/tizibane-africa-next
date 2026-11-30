@@ -246,3 +246,13 @@ test("mobile native file picker and submission actions retain full tap targets",
   assert.match(middleCss, /\[class\*="submitControls"\] > :is\(button, a, input\[type="submit"\]\)/);
   assert.match(middleCss, /\[class\*="inquiryForm"\] > button/);
 });
+
+
+test("centre-column controls use one professional 44px sizing standard", () => {
+  assert.match(middleCss, /Unified professional sizing contract/);
+  assert.match(middleCss, /min-height: 44px !important/);
+  assert.match(middleCss, /width: 44px !important/);
+  assert.match(middleCss, /height: 44px !important/);
+  assert.doesNotMatch(middleCss, /(?:min-)?height: (?:38|42|46)px/);
+  assert.doesNotMatch(middleCss, /(?:min-)?width: 42px/);
+});
