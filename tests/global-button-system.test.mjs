@@ -86,12 +86,15 @@ test("selected controls are excluded from ordinary hover and pressed overrides",
 });
 
 test("disabled and busy controls have the highest state precedence", () => {
-  const disabled = css.indexOf("Disabled/busy wins over every visual state");
+  const disabled = css.indexOf("Final state precedence: disabled/busy wins over every visual variant and interaction state.");
   const focus = css.indexOf("Keyboard focus remains unmistakable");
-  assert.ok(disabled > 0 && focus > disabled);
+  assert.ok(disabled > focus, "Final disabled override must follow all visual and theme rules");
   assert.match(css, /:is\(:disabled, \[disabled\], \[aria-disabled="true"\], \[aria-busy="true"\]\)/);
   assert.match(css, /box-shadow: none !important/);
   assert.match(css, /transform: none !important/);
+  assert.match(css, /nav\\[aria-label="Main navigation"\\] a:not\\(\\.reference-top-avatar\\)/);
+  assert.match(css, /Higher-specificity legacy dark-navigation states must also yield to disabled/);
+  assert.match(css, /Higher-specificity legacy dark-navigation states must also yield to disabled/);
 });
 
 test("tabs, switches, native checkbox/radio and icon-only controls have dedicated rules", () => {
