@@ -16,8 +16,15 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const { data: rows, error } = await supabase.from("stories").select("id,author_id,caption,photo_path,visibility,created_at,expires_at").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(60);
-  const stories = (rows ?? []) as Story[];
+  const [storyResult, mutedResult] = await Promise.all([
+    supabase.from("stories").select("id,author_id,caption,photo_path,visibility,created_at,expires_at").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(120),
+    supabase.from("member_preferences").select("member_id").eq("owner_id", user.id).eq("muted", true),
+  ]);
+  const { data: rows, error } = storyResult;
+  const mutedMemberIds = new Set((mutedResult.data ?? []).map((row) => row.member_id as string));
+  const stories = ((rows ?? []) as Story[])
+    .filter((story) => !mutedMemberIds.has(story.author_id))
+    .slice(0, 60);
   const authorIds = [...new Set(stories.map((story) => story.author_id))];
   let profiles: Profile[] = [];
   if (authorIds.length) {
