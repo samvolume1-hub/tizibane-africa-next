@@ -6,6 +6,8 @@ import { dirname, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
+const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
+const stories = readFileSync(resolve(root, "src/app/home/stories/page.tsx"), "utf8");
 
 function luminance(hex) {
   const value = hex.replace("#", "");
@@ -85,4 +87,24 @@ test("light-mode search and composer placeholders use an AA-safe foreground", ()
   assert.match(placeholderRules, /color:\s*#6e6682/);
   assert.ok(contrast("#6e6682", "#ffffff") >= 4.5);
   assert.ok(contrast("#6e6682", "#faf9fd") >= 4.5);
+});
+
+
+test("Home story tiles and spotlight navigate to the matching story card", () => {
+  assert.match(home, /href={`\/home\/stories#story-\$\{story\.id\}`}/);
+  assert.match(stories, /id={`story-\$\{story\.id\}`}/);
+  assert.match(css, /\.immersive-story-card\s*\{[^}]*scroll-margin-top:\s*92px/s);
+});
+
+test("member search retains the submitted query after navigation", () => {
+  assert.match(home, /q\?: string/);
+  assert.match(home, /name="q"[^>]*defaultValue={params\.q \?\? ""}/);
+});
+
+test("responsive layout declares distinct phone, tablet, compact desktop and wide desktop modes", () => {
+  assert.match(css, /@media\s*\(max-width:\s*820px\)/);
+  assert.match(css, /@media\s*\(min-width:\s*821px\)\s*and\s*\(max-width:\s*900px\)/);
+  assert.match(css, /@media\s*\(min-width:\s*901px\)\s*and\s*\(max-width:\s*1024px\)/);
+  assert.match(css, /@media\s*\(min-width:\s*1025px\)\s*and\s*\(max-width:\s*1180px\)/);
+  assert.match(css, /@media\s*\(min-width:\s*1181px\)/);
 });
