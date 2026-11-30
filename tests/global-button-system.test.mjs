@@ -80,6 +80,7 @@ test("selected controls are excluded from ordinary hover and pressed overrides",
   assert.match(css, /\[aria-pressed="true"\]/);
   assert.match(css, /\[aria-current="page"\]/);
   assert.match(css, /\[aria-selected="true"\]/);
+  assert.match(css, /summary\[aria-expanded="true"\]/);
   assert.match(css, /:not\(\[aria-pressed="true"\]\)/);
   assert.match(css, /:not\(\[aria-current="page"\]\)/);
   assert.match(css, /:not\(\[aria-selected="true"\]\)/);
@@ -94,7 +95,7 @@ test("disabled and busy controls have the highest state precedence", () => {
   assert.match(css, /transform: none !important/);
   assert.match(css, /nav\\[aria-label="Main navigation"\\] a:not\\(\\.reference-top-avatar\\)/);
   assert.match(css, /Higher-specificity legacy dark-navigation states must also yield to disabled/);
-  assert.match(css, /Higher-specificity legacy dark-navigation states must also yield to disabled/);
+  assert.match(css, /html:not\(\[data-theme="dark"\]\).*aria-disabled/s);
 });
 
 test("tabs, switches, native checkbox/radio and icon-only controls have dedicated rules", () => {
