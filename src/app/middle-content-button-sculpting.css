@@ -135,7 +135,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   align-items: center !important;
   justify-content: center !important;
   gap: .45rem !important;
-  min-height: 38px !important;
+  min-height: 44px !important;
   padding: .48rem .85rem !important;
   border: 1px solid var(--tz-button-secondary-border) !important;
   border-radius: var(--tz-button-radius) !important;
@@ -164,7 +164,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.app-layout >
 /* Native file-picker sub-buttons are part of the middle-column action set. */
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content input[type="file"]::file-selector-button {
   margin-right: 12px;
-  min-height: 42px;
+  min-height: 44px;
   padding: .62rem .95rem;
   border: 1px solid var(--tz-button-secondary-border) !important;
   border-radius: var(--tz-button-radius) !important;
@@ -204,13 +204,13 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 /* Reaction controls remain compact circles, not stretched pill buttons. */
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .reaction-choice,
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .reaction-menu > summary {
-  width: 42px !important;
-  min-width: 42px !important;
-  height: 42px !important;
-  min-height: 42px !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
   padding: 0 !important;
   border-radius: 50% !important;
-  flex: 0 0 42px !important;
+  flex: 0 0 44px !important;
 }
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .reaction-menu > summary {
   list-style: none;
@@ -340,10 +340,10 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(button, .btn, [role="button"]):is(
   .icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]
 ) {
-  width: 42px !important;
-  min-width: 42px !important;
-  height: 42px !important;
-  min-height: 42px !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
   padding: 0 !important;
   border-radius: 50% !important;
   flex: 0 0 auto !important;
@@ -508,7 +508,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .composer-bottom > :is(button, .btn, input[type="submit"]) {
     width: 100% !important;
     max-width: 100% !important;
-    min-height: 46px !important;
+    min-height: 44px !important;
     margin: 0 !important;
   }
 
@@ -527,7 +527,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     display: inline-flex !important;
     width: 100% !important;
     max-width: 100% !important;
-    min-height: 46px !important;
+    min-height: 44px !important;
     margin: 0 !important;
     white-space: normal !important;
     text-align: center !important;
@@ -633,7 +633,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content [class*="inquiryForm"] > button {
     width: 100% !important;
     max-width: 100% !important;
-    min-height: 46px !important;
+    min-height: 44px !important;
   }
 }
 
@@ -641,7 +641,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content [class*="submitControls"] > :is(button, a, input[type="submit"]) {
     width: 100% !important;
     max-width: 100% !important;
-    min-height: 46px !important;
+    min-height: 44px !important;
   }
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content input[type="file"]::file-selector-button {
     min-height: 44px !important;
