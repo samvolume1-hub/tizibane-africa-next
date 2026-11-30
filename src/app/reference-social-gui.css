@@ -838,3 +838,63 @@ body .app-layout:has(.reference-right-rail) .reference-trend-row,
 body .app-layout:has(.reference-right-rail) .reference-suggestion-row,
 body .app-layout:has(.reference-right-rail) .reference-event-row { color: #211943; }
 body .app-layout:has(.reference-right-rail) .reference-community-cta a { color: #fff; }
+
+/* Dark-mode contrast repair for muted labels, links and supporting UI. */
+html[data-theme="dark"] .community-home-page .home-composer .eyebrow,
+html[data-theme="dark"] .community-home-page .home-composer .home-section-kicker,
+html[data-theme="dark"] .community-home-page .home-composer .field-help,
+html[data-theme="dark"] .community-home-page .feed-heading .eyebrow,
+html[data-theme="dark"] .community-home-page .post-author span,
+html[data-theme="dark"] .community-home-page .comment strong {
+  color: #e4d9f7;
+}
+html[data-theme="dark"] .community-home-page .feed-heading h2 { color: #fff; }
+html[data-theme="dark"] .community-home-page .home-composer textarea::placeholder,
+html[data-theme="dark"] .community-home-page .comment-form input::placeholder {
+  color: #cbbbd9;
+  opacity: 1;
+}
+html[data-theme="dark"] .community-home-page .home-composer .photo-picker {
+  border-color: #5b4371;
+  background: #38264b;
+  color: #f1e6ff;
+}
+html[data-theme="dark"] .community-home-page .post-interactions { border-color: #514064; }
+html[data-theme="dark"] .reference-strip-heading .eyebrow,
+html[data-theme="dark"] .reference-stories-empty,
+html[data-theme="dark"] .reference-story-empty p {
+  color: #d1c2df;
+}
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-strip-heading > a,
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-rail-heading > a,
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-story-empty a,
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-profile-card > a {
+  color: #d8b9ff;
+}
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-story-tile,
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-trend-row,
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-suggestion-row,
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-event-row {
+  color: #f8f2ff;
+}
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-trend-icon,
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-suggestion-icon {
+  background: #3b2b4b;
+  color: #d8b9ff;
+}
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-suggestion-arrow { color: #d8b9ff; }
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-event-date {
+  background: #3b2b4b;
+  color: #f8f2ff;
+}
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-event-date strong { color: #fff; }
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-event-date small { color: #e4d9f7; }
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-profile-heading > span {
+  border-color: #5b4670;
+  background: #3b2b4b;
+  color: #f8f2ff;
+}
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-story-empty-icon,
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-community-cta > span {
+  color: #d8b9ff;
+}
