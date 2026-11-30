@@ -260,12 +260,12 @@
   .sidebar {
     position: fixed;
     inset: auto 0 0;
-    z-index: 100;
+    z-index: 1000;
     display: block;
     width: 100%;
     min-width: 0;
-    height: calc(72px + env(safe-area-inset-bottom,0px));
-    min-height: 72px;
+    height: calc(64px + env(safe-area-inset-bottom,0px));
+    min-height: 64px;
     padding: 5px 7px env(safe-area-inset-bottom,0px);
     border: 0;
     border-top: 1px solid #e5dce9;
@@ -286,12 +286,12 @@
   .mobileLink,.moreTrigger {
     display: flex;
     min-width: 0;
-    min-height: 52px;
+    min-height: 46px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    padding: 3px 0;
+    gap: 3px;
+    padding: 2px 0;
     border: 0;
     border-radius: 10px;
     background: transparent;
@@ -300,15 +300,15 @@
     cursor: pointer;
   }
   .mobileLink[aria-current="page"],.moreTrigger[aria-expanded="true"],.moreTrigger.moreActive { background: #f1eaf7; color: #563477; }
-  .mobileIcon { width: 26px; height: 26px; }
-  .mobileLabel { max-width: 100%; overflow: hidden; color: inherit; font: 750 11.9px/1.15 "DM Sans",sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+  .mobileIcon { width: 23px; height: 23px; }
+  .mobileLabel { max-width: 100%; overflow: hidden; color: inherit; font: 750 10.9px/1.15 "DM Sans",sans-serif; text-overflow: ellipsis; white-space: nowrap; }
   .secondaryRail { display: none; }
   .mobileMorePanel {
     position: fixed;
     right: 10px;
-    bottom: calc(88px + env(safe-area-inset-bottom,0px));
+    bottom: calc(78px + env(safe-area-inset-bottom,0px));
     left: 10px;
-    z-index: 110;
+    z-index: 1010;
     display: grid;
     grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 7px;
@@ -326,13 +326,14 @@
   .mobileMoreFooter button { width: 100%; min-height: 42px; border: 0; border-radius: 10px; background: #f4eff7; color: #563477; font: 750 13px "DM Sans",sans-serif; }
 }
 @media (max-width: 420px) {
-  .mobileLabel { font-size: 11.3px; }
+  .mobileLabel { font-size: 10.5px; }
   .mobileBar { gap: 2px; }
   .mobileLink,.moreTrigger { gap: 3px; }
    .mobileMorePanel { grid-template-columns: 1fr; }
 }
 @media (max-width: 360px) {
-  .mobileLabel { font-size: 10.8px; }
+  .mobileLabel { font-size: 10.2px; }
+  .mobileIcon { width: 21px; height: 21px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .primaryLink,.secondaryLink { transition: none; }
