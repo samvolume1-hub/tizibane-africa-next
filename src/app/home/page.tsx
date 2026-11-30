@@ -40,6 +40,7 @@ type HomeGroup = { id: string; name: string; category: string; description: stri
 type HomeEvent = { id: string; name: string; category: string; location: string; starts_at: string; is_public: boolean };
 type HomeActivity = { id: number; actor_id: string | null; event_type: string; target_type: string; target_id: string; created_at: string };
 type HomeStory = { id: string; author_id: string; caption: string; photo_path: string | null; created_at: string; expires_at: string };
+type SuggestedPerson = { id: string; display_name: string; handle: string | null; location: string | null; avatar_path: string | null; initials: string | null; avatar_color: string | null };
 
 export default async function Home({
   searchParams,
@@ -68,6 +69,8 @@ export default async function Home({
     eventPreviewResult,
     activityPreviewResult,
     storyPreviewResult,
+    suggestedPeopleResult,
+    blockedPeopleResult,
     postResult,
   ] = await Promise.all([
     supabase.from("profiles").select("id,display_name,handle,avatar_path,avatar_color,initials,location").eq("id", user.id).maybeSingle(),
@@ -77,6 +80,8 @@ export default async function Home({
     supabase.from("events").select("id,name,category,location,starts_at,is_public").eq("is_public", true).gte("ends_at", new Date().toISOString()).order("starts_at", { ascending: true }).limit(2),
     supabase.from("community_activity").select("id,actor_id,event_type,target_type,target_id,created_at").order("created_at", { ascending: false }).limit(12),
     supabase.from("stories").select("id,author_id,caption,photo_path,created_at,expires_at").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(120),
+    supabase.from("profiles").select("id,display_name,handle,location,avatar_path,initials,avatar_color").neq("id", user.id).order("display_name", { ascending: true }).limit(12),
+    supabase.from("blocked_users").select("blocked_id").eq("blocker_id", user.id),
     supabase.from("posts").select("id,author_id,body,photo_path,visibility,created_at").order("created_at", { ascending: false }).limit(12),
   ]);
   const discoveryPreferences = discoveryPreferencesResult.data as { interests?: string[]; country?: string } | null;
@@ -85,6 +90,10 @@ export default async function Home({
   );
   const mutedMemberIds = new Set((preferenceRows ?? []).map((row) => row.member_id as string));
   const featuredGroups = (groupPreviewResult.data ?? []) as HomeGroup[];
+  const blockedIds = new Set((blockedPeopleResult.data ?? []).map((row) => row.blocked_id as string));
+  const suggestedPeople = ((suggestedPeopleResult.data ?? []) as SuggestedPerson[])
+    .filter((person) => !blockedIds.has(person.id) && !mutedMemberIds.has(person.id))
+    .slice(0, 3);
   const upcomingEvents = (eventPreviewResult.data ?? []) as HomeEvent[];
   const recentActivity = ((activityPreviewResult.data ?? []) as HomeActivity[]).filter((item) => !item.actor_id || !mutedMemberIds.has(item.actor_id));
   // RLS applies the story audience rules; mirror the feed's mute preference here as well.
@@ -114,6 +123,7 @@ export default async function Home({
     ...posts.map((post) => post.author_id),
     ...comments.map((comment) => comment.author_id),
     ...activeStories.map((story) => story.author_id),
+    ...suggestedPeople.map((person) => person.id),
   ])];
   let profiles: Profile[] = [];
   if (profileIds.length) {
@@ -155,6 +165,7 @@ export default async function Home({
   const imagePaths = [...new Set([
     ...posts.map((post) => post.photo_path),
     ...activeStories.map((story) => story.photo_path),
+    ...suggestedPeople.map((person) => person.avatar_path),
     ...profiles.map((profile) => profile.avatar_path),
   ].filter((path): path is string => Boolean(path)))];
   const { data: signedImages } = imagePaths.length
@@ -356,14 +367,17 @@ export default async function Home({
           {recentActivity.length ? recentActivity.slice(0, 3).map((item) => <div className="reference-trend-row" key={item.id}><span className="reference-trend-icon">✦</span><span><strong>{item.event_type === "public_post" ? "New community post" : item.event_type === "public_comment" ? "Community conversation" : item.event_type === "public_reaction" ? "Member reaction" : item.event_type === "public_group_created" ? "New community group" : item.event_type === "public_event_created" ? "New community event" : "Community update"}</strong><small>{new Date(item.created_at).toLocaleDateString("en-ZM", { day: "numeric", month: "short" })}</small></span></div>) : <p className="reference-rail-empty">Community activity will appear here.</p>}
         </section>
         <section className="reference-rail-card">
-          <div className="reference-rail-heading"><h2>Suggested for you</h2><Link href="/home/groups">See all</Link></div>
-          {featuredGroups.length ? featuredGroups.slice(0, 3).map((group) => <Link className="reference-suggestion-row" href={`/home/groups/${group.id}`} key={group.id}><span className="reference-suggestion-icon">◈</span><span><strong>{group.name}</strong><small>{group.category || "Community"}</small></span><span className="reference-suggestion-arrow">↗</span></Link>) : <p className="reference-rail-empty">Public groups will appear here as members create them.</p>}
+          <div className="reference-rail-heading"><h2>People you may know</h2><Link href="/home/people">See all</Link></div>
+          {suggestedPeopleResult.error || blockedPeopleResult.error ? <p className="reference-rail-empty" role="status">People suggestions are temporarily unavailable.</p> : suggestedPeople.length ? suggestedPeople.map((person) => <Link className="reference-suggestion-row reference-person-suggestion" href={`/home/member/${person.id}`} key={person.id}>
+            {person.avatar_path && signedUrlByPath.get(person.avatar_path) ? <img className="reference-suggestion-avatar" src={signedUrlByPath.get(person.avatar_path)!} alt="" loading="lazy" /> : <span className="reference-suggestion-icon">{person.initials || initialsFromName(person.display_name)}</span>}
+            <span><strong>{person.display_name || "TIZIBANE member"}</strong><small>{person.handle ? `@${person.handle}` : person.location || "Community member"}</small></span><span className="reference-suggestion-arrow">↗</span>
+          </Link>) : <p className="reference-rail-empty">New member suggestions will appear here as more people join.</p>}
         </section>
         <section className="reference-rail-card">
           <div className="reference-rail-heading"><h2>Coming up</h2><Link href="/home/events">See all</Link></div>
           {upcomingEvents.length ? upcomingEvents.slice(0, 2).map((event) => <Link className="reference-event-row" href="/home/events" key={event.id}><span className="reference-event-date"><strong>{new Date(event.starts_at).toLocaleDateString("en-ZM", { day: "2-digit" })}</strong><small>{new Date(event.starts_at).toLocaleDateString("en-ZM", { month: "short" })}</small></span><span><strong>{event.name}</strong><small>{event.location || event.category || "Community event"}</small></span></Link>) : <p className="reference-rail-empty">New community events will appear here.</p>}
         </section>
-        <section className="reference-community-cta"><span aria-hidden="true">♧</span><strong>Find your people</strong><p>Join communities that inspire you.</p><Link href="/home/groups">Explore Communities</Link></section>
+        <section className="reference-community-cta"><span aria-hidden="true">♧</span><strong>Find your people</strong><p>Meet members and grow your circle.</p><Link href="/home/people">Discover People</Link></section>
       </aside>
     </main>
   );
