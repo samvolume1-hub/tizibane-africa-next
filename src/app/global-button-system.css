@@ -712,3 +712,50 @@ body :is(button[role="menuitem"], a[role="menuitem"]):hover:not(:disabled):not([
     min-height: 44px;
   }
 }
+
+
+/* Reconcile the legacy navigation's !important theme declarations with the
+   new shared button system. The previous normal-weight declarations could
+   lose to old dark-mode sidebar rules, leaving those buttons visibly flatter. */
+html[data-theme="dark"] .app-layout .community-nav-section .side-nav a,
+html[data-theme="dark"] .app-layout .mobile-bottom-nav > a,
+html[data-theme="dark"] .app-layout .mobile-bottom-nav .mobile-more-menu > summary,
+html[data-theme="dark"] .app-layout .mobile-more-panel > a,
+html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a,
+html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a,
+html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button,
+html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and page controls"] a,
+html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and page controls"] button {
+  border: 1px solid var(--tz-button-primary-border) !important;
+  background-image: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 52%),
+    linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom)) !important;
+  background-color: transparent !important;
+  color: var(--tz-button-primary-text) !important;
+  -webkit-text-fill-color: var(--tz-button-primary-text) !important;
+  box-shadow: var(--tz-button-shadow) !important;
+}
+
+html[data-theme="dark"] .app-layout .community-nav-section .side-nav a.active,
+html[data-theme="dark"] .app-layout .mobile-bottom-nav > a.active,
+html[data-theme="dark"] .app-layout .mobile-more-panel > a.active,
+html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a[aria-current="page"],
+html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a[aria-current="page"],
+html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and page controls"] a[aria-current="page"] {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,0) 50%),
+    linear-gradient(145deg, #9874b3, #62427f) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: var(--tz-button-shadow-hover) !important;
+}
+
+html:not([data-theme="dark"]) .app-layout .community-nav-section .side-nav a,
+html:not([data-theme="dark"]) .app-layout .mobile-bottom-nav > a,
+html:not([data-theme="dark"]) .app-layout .mobile-bottom-nav .mobile-more-menu > summary,
+html:not([data-theme="dark"]) .app-layout .mobile-more-panel > a {
+  border: 1px solid var(--tz-button-primary-border);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,0) 52%),
+    linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom));
+  color: var(--tz-button-primary-text);
+  -webkit-text-fill-color: var(--tz-button-primary-text);
+  box-shadow: var(--tz-button-shadow);
+}
