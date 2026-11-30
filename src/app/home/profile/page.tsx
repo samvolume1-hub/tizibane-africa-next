@@ -66,19 +66,19 @@ export default async function ProfilePage({
       <section className="app-main">
         <header className="topbar"><Link href="/home" className="back-link">← Community home</Link><span className="muted">ACCOUNT PROFILE</span></header>
         <div className="app-content">
-          <section className="profile-cover-preview profile-cover-shared profile-page-hero" aria-label="My Profile">
+          <section className="profile-cover-preview profile-cover-shared profile-page-hero social-profile-cover-shell" aria-label="My Profile">
             {avatarUrl ? <img src={avatarUrl} alt="Profile hero" className="profile-cover-image" /> : <div className="profile-cover-placeholder" />}
-            <h1 className="profile-page-hero-title tizibane-welcome-title"><span className="profile-title-initial">M</span><span className="tizibane-flourish-letter" aria-hidden="true">Y</span><span className="profile-title-rest"> Profile</span></h1>
+            <h1 className="profile-page-hero-title tizibane-welcome-title social-profile-page-title"><span className="profile-title-initial">M</span><span className="tizibane-flourish-letter" aria-hidden="true">Y</span><span className="profile-title-rest"> Profile</span></h1>
           </section>
           {params.saved && <div className="notice" role="status">Your profile has been saved.</div>}
           {params.removed && <div className="notice" role="status">Your selected profile image has been removed.</div>}
           {params.cleanup && <div className="notice" role="alert">Your profile was updated, but an old image could not be cleared from storage. Please contact support.</div>}
           {params.error && <div className="notice" role="alert">{params.error}</div>}
           {!profile && <div className="notice" role="alert">Your member profile is still being created. Please refresh this page in a moment.</div>}
-          <section className="profile-editor">
-            <div className="profile-preview">
+          <section className="profile-editor social-profile-editor">
+            <div className="profile-preview social-profile-preview">
               {avatarUrl ? <img src={avatarUrl} alt="Your profile" className="profile-avatar-image" /> : <div className="profile-avatar-fallback">{profileInitials}</div>}
-              <div><strong>{profileName}</strong><span>Your TIZIBANE community profile</span></div>
+              <div className="social-profile-identity-copy"><strong>{profileName}</strong><span>{profile?.location || "Your TIZIBANE community profile"}</span><small>{profile?.bio || "A place to share your story and connect with your community."}</small></div>
               <div className="profile-image-controls profile-avatar-controls">
                 <CompressedImageForm action={replaceProfileImage} className="profile-direct-upload" confirmMessage={avatarUrl || profile?.cover_path ? "Your new photo will replace the current one. The old photo will be deleted only after the new photo has been saved successfully." : undefined}>
                   <input type="hidden" name="image_kind" value="avatar" />
@@ -88,7 +88,7 @@ export default async function ProfilePage({
                 {avatarUrl && <details className="profile-remove-confirm"><summary>Remove photo</summary><ConfirmActionForm action={removeProfileImage} className="profile-remove-form" confirmTitle="Remove profile photo?" confirmYesLabel="Yes, remove" confirmMessage="This removes your photo from your profile and Home Feed hero. This action cannot be undone."><input type="hidden" name="image_kind" value="avatar" /><button className="btn profile-remove-button" type="submit">Confirm removal</button></ConfirmActionForm></details>}
               </div>
             </div>
-            <form action={updateProfile} className="profile-form">
+            <div className="social-profile-stats" aria-label="Profile activity"><div><strong>My</strong><span>Community</span></div><div><strong>Profile</strong><span>Details</span></div><div><strong>24h</strong><span>Stories</span></div></div><form action={updateProfile} className="profile-form">
               <div className="field"><label htmlFor="display_name">Display name</label><input id="display_name" name="display_name" defaultValue={profile?.display_name || String(user.user_metadata?.display_name || "")} maxLength={80} required /></div>
               <div className="field"><label htmlFor="bio">About you</label><textarea id="bio" name="bio" defaultValue={profile?.bio || ""} maxLength={240} rows={4} placeholder="A few words about you..." /></div>
               <fieldset className={discoveryStyles.section}>
