@@ -96,10 +96,8 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
     const schedule = (frame: HTMLElement, delay: number) => {
       clearTimer(frame);
       const timer = window.setTimeout(() => {
-        if (motionPreference.matches || document.hidden || !visibleFrames.has(frame)) {
-          schedule(frame, RETRY_MS);
-          return;
-        }
+        timers.delete(frame);
+        if (motionPreference.matches || document.hidden || !visibleFrames.has(frame)) return;
         const pauseRemaining = Number(frame.dataset.userPausedUntil || 0) - performance.now();
         if (pauseRemaining > 0) {
           schedule(frame, Math.min(pauseRemaining, RETRY_MS));
@@ -179,12 +177,23 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
         if (!motionPreference.matches && visibleFrames.has(frame)) schedule(frame, HOLD_MS);
       });
     };
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        frames.forEach(clearTimer);
+        return;
+      }
+      frames.forEach((frame) => {
+        if (!motionPreference.matches && visibleFrames.has(frame)) schedule(frame, HOLD_MS);
+      });
+    };
     motionPreference.addEventListener("change", handleMotionChange);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
     frames.forEach((frame) => { frame.dataset.reducedMotion = motionPreference.matches ? "true" : "false"; });
 
     return () => {
       observer.disconnect();
       motionPreference.removeEventListener("change", handleMotionChange);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       frames.forEach((frame) => {
         clearTimer(frame);
         frame.removeEventListener("pointerdown", handlePointerDown);
