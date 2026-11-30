@@ -227,7 +227,6 @@
     border-color: var(--tizibane-nav-active-border);
     background: var(--tizibane-nav-active);
     color: var(--tizibane-nav-active-text);
-    outline: none;
   }
   .mobileMorePanel {
     position: fixed;
@@ -942,4 +941,52 @@
   .mobileMoreFooter button {
     transition: none !important;
   }
+}
+
+
+/* Home uses its own contextual right rail, so secondary destinations live in
+   the sidebar's explicit More panel instead of competing for a fourth column. */
+:global(.app-layout):has(.reference-right-rail) > .secondaryRail { display: none; }
+@media (min-width: 1101px) {
+  :global(.app-layout):has(.reference-right-rail) .desktopMoreTrigger {
+    display: flex;
+    min-height: var(--tizibane-nav-target);
+    align-items: center;
+    gap: 11px;
+    margin-top: 7px;
+    padding: 6px 10px;
+    border: 1px solid transparent;
+    border-radius: var(--tizibane-nav-radius);
+    background: transparent;
+    color: var(--tizibane-nav-text);
+    font: 700 14.6px/1.25 "DM Sans", sans-serif;
+    text-align: left;
+    cursor: pointer;
+  }
+  :global(.app-layout):has(.reference-right-rail) .desktopMoreTrigger:hover,
+  :global(.app-layout):has(.reference-right-rail) .desktopMoreTrigger:focus-visible,
+  :global(.app-layout):has(.reference-right-rail) .desktopMoreTrigger[aria-expanded="true"] {
+    border-color: var(--tizibane-nav-active-border);
+    background: var(--tizibane-nav-active);
+    color: var(--tizibane-nav-active-text);
+  }
+  :global(.app-layout):has(.reference-right-rail) .mobileMorePanel {
+    position: fixed;
+    top: 170px;
+    left: 220px;
+    z-index: 120;
+    display: grid;
+    width: min(360px, calc(100vw - 250px));
+    max-height: calc(100dvh - 190px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    overflow-y: auto;
+    padding: 12px;
+    border: 1px solid var(--tizibane-nav-border);
+    border-radius: 14px;
+    background: var(--tizibane-nav-surface);
+    box-shadow: var(--tizibane-nav-shadow);
+    backdrop-filter: blur(18px);
+  }
+  :global(.app-layout):has(.reference-right-rail) .mobileMorePanel[hidden] { display: none; }
 }

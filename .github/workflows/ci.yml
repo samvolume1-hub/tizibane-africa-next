@@ -53,6 +53,9 @@ jobs:
       - name: Test profile-driven discovery, profile saving and Spotlight carousels
         run: npm run test:discovery
 
+      - name: Test reference GUI accessibility and responsive contracts
+        run: npm run test:reference-gui
+
       - name: Set up Deno for the Supabase Edge Function
         uses: denoland/setup-deno@v2
         with:
