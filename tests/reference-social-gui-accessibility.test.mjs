@@ -8,7 +8,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
 
 function luminance(hex) {
-  const channels = [0, 2, 4].map((index) => parseInt(hex.slice(index, index + 2), 16) / 255);
+  const value = hex.replace("#", "");
+  const channels = [0, 2, 4].map((index) => parseInt(value.slice(index, index + 2), 16) / 255);
   const linear = channels.map((value) => value <= 0.04045
     ? value / 12.92
     : ((value + 0.055) / 1.055) ** 2.4);
