@@ -1441,3 +1441,14 @@ html[data-theme="dark"] .reference-suggestion-avatar {
   font-weight: 750;
   text-shadow: 0 2px 12px rgba(0,0,0,.7);
 }
+
+@media (max-width: 700px) {
+  .reference-stories-page .immersive-story-card {
+    width: 100vw;
+    height: 100dvh;
+    min-height: 100dvh;
+    aspect-ratio: auto;
+    margin-inline: calc((100vw - 100%) / -2);
+    border-radius: 0;
+  }
+}
