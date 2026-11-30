@@ -256,3 +256,16 @@ test("centre-column controls use one professional 44px sizing standard", () => {
   assert.doesNotMatch(middleCss, /(?:min-)?height: (?:38|42|46)px/);
   assert.doesNotMatch(middleCss, /(?:min-)?width: 42px/);
 });
+
+
+test("destructive anchor actions retain red semantics, including CSS-module class names", () => {
+  for (const selector of [
+    'a.danger', 'a.reject', 'a.delete', 'a.remove',
+    'a[class*="danger"]', 'a[class*="delete"]',
+    'a[class*="reject"]', 'a[class*="remove"]'
+  ]) assert.ok(middleCss.includes(selector), "Missing destructive anchor selector: " + selector);
+  assert.match(middleCss, /:not\(\.danger\):not\(\.reject\):not\(\.delete\):not\(\.remove\)/);
+  assert.match(middleCss, /:not\(\[data-variant="danger"\]\):not\(\[data-destructive="true"\]\)/);
+  assert.match(middleCss, /background-color: #963244 !important/);
+  assert.match(middleCss, /background-color: #81283b !important/);
+});
