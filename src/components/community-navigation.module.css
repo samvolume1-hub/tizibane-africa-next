@@ -1269,3 +1269,46 @@
     transition: none !important;
   }
 }
+
+
+/* Final narrow-phone and selected-state cascade corrections.
+   Keep six destinations comfortably tappable at 280px-wide viewports, and
+   ensure selected More destinations retain their distinct raised shadow. */
+@media (max-width: 360px) {
+  .sidebar { padding-inline: 4px; }
+  .mobileLink,
+  .moreTrigger { min-width: 44px; }
+  .mobileBar { gap: 1px; }
+}
+
+@media (max-width: 820px) {
+  .mobileMorePanel .moreLink[aria-current="page"] {
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.22) inset,
+      0 4px 10px rgba(13,7,21,.28) !important;
+  }
+
+  .mobileLink:active,
+  .moreTrigger:active {
+    transform: translateY(1px) scale(.985);
+    box-shadow: 0 1px 3px rgba(43,28,57,.16) inset;
+  }
+
+  .mobileMorePanel .moreLink:active {
+    transform: translateY(1px) scale(.985);
+    box-shadow: 0 1px 3px rgba(13,7,21,.28) inset !important;
+  }
+}
+
+@media (max-width: 820px) {
+  :global(html[data-theme="dark"]) .mobileMorePanel .moreLink[aria-current="page"] {
+    box-shadow:
+      0 1px 0 rgba(255,255,255,.17) inset,
+      0 4px 10px rgba(0,0,0,.38) !important;
+  }
+
+  :global(html[data-theme="dark"]) .mobileLink:active,
+  :global(html[data-theme="dark"]) .moreTrigger:active {
+    box-shadow: 0 1px 3px rgba(0,0,0,.38) inset;
+  }
+}
