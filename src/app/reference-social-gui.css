@@ -62,35 +62,35 @@ body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigat
   box-shadow: 0 3px 10px rgba(50, 32, 100, .055);
 }
 .reference-search > span { font-size: 23px; line-height: 1; }
-.reference-search input {
+body .app-layout:has(.reference-right-rail) > .app-main .reference-search input {
   width: 100%;
   min-width: 0;
-  border: 0 !important;
+  border: 0;
   outline: 0;
-  padding: 10px 0 !important;
-  background: transparent !important;
-  color: #17143b !important;
-  box-shadow: none !important;
+  padding: 10px 0;
+  background: transparent;
+  color: #17143b;
+  box-shadow: none;
   font-size: 12px;
 }
 .reference-search input::placeholder { color: #817b9d; opacity: 1; }
 .reference-top-actions { display: flex; align-items: center; gap: 17px; }
-.reference-top-actions > a {
+body .app-layout:has(.reference-right-rail) > .app-main .reference-top-actions > a {
   display: grid;
   width: 38px;
   height: 38px;
   place-items: center;
   border-radius: 50%;
-  color: #17143b !important;
+  color: #17143b;
   font-size: 20px;
   text-decoration: none;
 }
 .reference-top-actions > a:hover { background: #eee8fa; }
-.reference-top-actions .reference-top-avatar {
+body .app-layout:has(.reference-right-rail) > .app-main .reference-top-actions .reference-top-avatar {
   overflow: hidden;
   border: 2px solid #ded0ff;
   background: #eee7ff;
-  color: #5121b9 !important;
+  color: #5121b9;
   font-size: 12px;
   font-weight: 800;
 }
@@ -118,8 +118,8 @@ body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigat
 }
 .reference-strip-heading .eyebrow { color: #786a94; font-size: 9px; letter-spacing: .13em; }
 .reference-strip-heading h2 { margin: 3px 0 0; color: #17143b; font: 800 17px/1.2 Manrope,sans-serif; }
-.reference-strip-heading > a, .reference-rail-heading > a {
-  color: #5a16d6 !important;
+body .app-layout:has(.reference-right-rail) .reference-strip-heading > a, body .app-layout:has(.reference-right-rail) .reference-rail-heading > a {
+  color: #5a16d6;
   font-size: 11px;
   font-weight: 800;
   white-space: nowrap;
@@ -132,13 +132,13 @@ body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigat
   padding: 12px 2px 3px;
   scrollbar-width: thin;
 }
-.reference-story-tile {
+body .app-layout:has(.reference-right-rail) .reference-story-tile {
   display: grid;
   flex: 0 0 65px;
   justify-items: center;
   gap: 6px;
   min-width: 0;
-  color: #211947 !important;
+  color: #211947;
   text-decoration: none;
 }
 .reference-story-ring {
@@ -196,7 +196,7 @@ body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigat
 .reference-feed-column { min-width: 0; }
 .community-home-page .welcome-home,
 .community-home-page .home-quick-actions,
-.community-home-page .home-announcement-strip { display: none !important; }
+.community-home-page .home-announcement-strip { display: none; }
 .community-home-page .home-composer {
   margin: 0 0 16px;
   padding: 15px;
@@ -260,7 +260,7 @@ body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigat
 .community-home-page .home-discovery-grid, .community-home-page .home-recent-activity { margin-top: 16px; }
 .community-home-page .home-account-note { display: none; }
 .reference-story-viewer { position: sticky; top: 94px; min-width: 0; }
-.reference-story-spotlight {
+body .app-layout:has(.reference-right-rail) .reference-story-spotlight {
   position: relative;
   display: flex;
   min-height: 580px;
@@ -272,11 +272,11 @@ body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigat
   border: 1px solid #37265f;
   border-radius: 16px;
   background: #110c2d;
-  color: #fff !important;
+  color: #fff;
   box-shadow: 0 9px 24px rgba(31, 18, 70, .2);
   text-decoration: none;
 }
-.reference-story-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0 !important; }
+body .app-layout:has(.reference-right-rail) .reference-story-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
 .reference-story-no-photo { background: radial-gradient(ellipse at 60% 30%,#7240a7,#17102e 64%,#0d0a20); }
 .reference-story-shade { position: absolute; inset: 0; background: linear-gradient(180deg,rgba(9,6,28,.5),transparent 32%,rgba(9,6,28,.12) 55%,rgba(9,6,28,.85)); }
 .reference-story-progress, .reference-story-author, .reference-story-caption, .reference-story-open { position: relative; z-index: 1; }
@@ -298,7 +298,7 @@ body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigat
 .reference-story-empty-icon { color: #7624e8; font-size: 35px; }
 .reference-story-empty strong { margin-top: 12px; color: #201741; font: 800 15px Manrope,sans-serif; }
 .reference-story-empty p { color: #6f6682; font-size: 11px; line-height: 1.6; }
-.reference-story-empty a { color: #5a16d6 !important; font-size: 11px; font-weight: 800; }
+body .app-layout:has(.reference-right-rail) .reference-story-empty a { color: #5a16d6; font-size: 11px; font-weight: 800; }
 .reference-right-rail {
   position: sticky;
   top: 0;
@@ -330,12 +330,12 @@ body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigat
 .reference-profile-heading strong { overflow-wrap: anywhere; color: #19153d; font: 800 14px/1.25 Manrope,sans-serif; }
 .reference-profile-heading small { color: #746b8d; font-size: 10px; }
 .reference-profile-card > p { margin: 10px 0; color: #6e6682; font-size: 11px; }
-.reference-profile-card > a { display: inline-flex; color: #5b16d7 !important; font-size: 11px; font-weight: 800; }
+body .app-layout:has(.reference-right-rail) .reference-profile-card > a { display: inline-flex; color: #5b16d7; font-size: 11px; font-weight: 800; }
 .reference-rail-heading { margin-bottom: 11px; }
 .reference-rail-heading h2 { margin: 0; color: #211943; font: 800 12px Manrope,sans-serif; }
-.reference-trend-row, .reference-suggestion-row, .reference-event-row {
+body .app-layout:has(.reference-right-rail) .reference-trend-row, body .app-layout:has(.reference-right-rail) .reference-suggestion-row, body .app-layout:has(.reference-right-rail) .reference-event-row {
   display: flex; align-items: center; gap: 10px; min-width: 0; padding: 9px 0;
-  border-top: 1px solid #f0ecf6; color: #211943 !important; text-decoration: none;
+  border-top: 1px solid #f0ecf6; color: #211943; text-decoration: none;
 }
 .reference-trend-icon, .reference-suggestion-icon {
   display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center;
@@ -359,9 +359,9 @@ body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigat
 .reference-community-cta > span { color: #6b20d5; font-size: 28px; }
 .reference-community-cta strong { color: #241544; font: 800 13px Manrope,sans-serif; }
 .reference-community-cta p { margin: 0; color: #5d4c7b; font-size: 10px; }
-.reference-community-cta a {
+body .app-layout:has(.reference-right-rail) .reference-community-cta a {
   margin-top: 5px; padding: 9px 12px; border-radius: 9px; background: #6514db;
-  color: #fff !important; font-size: 10px; font-weight: 800;
+  color: #fff; font-size: 10px; font-weight: 800;
 }
 html[data-theme="dark"] .app-layout:has(.reference-right-rail),
 html[data-theme="dark"] .app-layout:has(.reference-right-rail) > .app-main,
@@ -394,9 +394,9 @@ html[data-theme="dark"] .reference-story-empty strong {
   color: #fff;
 }
 html[data-theme="dark"] .reference-search { border-color: #4b395c; background: #160f20; }
-html[data-theme="dark"] .reference-search input { color: #fff !important; }
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-search input { color: #fff; }
 html[data-theme="dark"] .reference-search input::placeholder { color: #cbbbd9; }
-html[data-theme="dark"] .reference-top-actions > a { color: #fff !important; }
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-top-actions > a { color: #fff; }
 html[data-theme="dark"] .reference-story-ring img, html[data-theme="dark"] .reference-story-ring > span {
   border-color: #24172e; background: #38234d; color: #fff;
 }
@@ -413,7 +413,7 @@ html[data-theme="dark"] .reference-event-row small,
 html[data-theme="dark"] .reference-rail-empty { color: #d1c2df; }
 html[data-theme="dark"] .reference-community-cta { border-color: #5b4371; background: linear-gradient(135deg,#3b2850,#2b1b3c); }
 html[data-theme="dark"] .reference-community-cta strong, html[data-theme="dark"] .reference-community-cta p { color: #fff; }
-html[data-theme="dark"] .reference-community-cta a { background: #8a42df; color: #fff !important; }
+html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-community-cta a { background: #8a42df; color: #fff; }
 /* Dedicated reference treatment for authenticated Profile and Stories destinations. */
 .reference-stories-page,.profile-page .app-content { width:min(100%,1120px); margin-inline:auto; padding:26px clamp(14px,3vw,36px) 44px; }
 .profile-page-hero.social-profile-cover-shell { min-height:230px; border-radius:24px; overflow:hidden; position:relative; box-shadow:0 14px 36px rgba(45,28,82,.12); }
