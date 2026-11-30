@@ -65,3 +65,27 @@ test("the button system does not set app, page, Welcome or Login backgrounds", (
   assert.doesNotMatch(css, /(?:^|})\s*(?:html|body)\s*\{[^}]*background\s*:/s);
   assert.doesNotMatch(css, /\.tizibane-landing|\.login-page|\.auth-page/);
 });
+
+
+test("tabs and native checkbox/radio controls receive tactile depth and distinct selected states", () => {
+  assert.match(css, /body \[role="tab"\][\s\S]*box-shadow/);
+  assert.match(css, /body input:is\(\[type="checkbox"\], \[type="radio"\]\)[\s\S]*drop-shadow/);
+  assert.match(css, /\[aria-selected="true"\]/);
+});
+
+test("legacy destructive action classes retain raised red semantics", () => {
+  assert.match(css, /button:is\(\.danger, \.reject, \.delete, \.remove/);
+  assert.match(css, /linear-gradient\(145deg, #cf6675, #963244\)/);
+});
+
+test("top-bar profile avatar is excluded from CTA styling and remains circular", () => {
+  assert.match(css, /\.reference-top-actions > a\.reference-top-avatar/);
+  assert.match(css, /border-radius: 50%/);
+  assert.match(css, /background-image: none/);
+});
+
+test("button-semantic menu controls and mobile targets are covered", () => {
+  assert.match(css, /button\[role="menuitem"\]/);
+  assert.match(css, /a\[role="menuitem"\]/);
+  assert.match(css, /@media \(max-width: 600px\)[\s\S]*\[role="tab"\][\s\S]*min-height: 44px/);
+});
