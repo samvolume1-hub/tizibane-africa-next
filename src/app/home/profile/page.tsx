@@ -91,8 +91,14 @@ export default async function ProfilePage({
           <section className="profile-editor social-profile-editor">
             <div className="profile-preview social-profile-preview">
               {avatarUrl ? <img src={avatarUrl} alt="Your profile" className="profile-avatar-image" /> : <div className="profile-avatar-fallback">{profileInitials}</div>}
-              <div className="social-profile-identity-copy"><strong>{profileName}</strong><span>{profile?.handle ? `@${profile.handle}` : profile?.location || "TIZIBANE member"}</span><small>{profile?.bio || "A place to share your story and connect with your community."}</small></div>
-              <details className="social-profile-edit-details"><summary>Edit profile photo and settings</summary>
+              <div className="social-profile-identity-copy">
+                <strong>{profileName}</strong>
+                <span>{profile?.handle ? `@${profile.handle}` : profile?.location || "TIZIBANE member"}</span>
+                <small>{profile?.bio || "A place to share your story and connect with your community."}</small>
+              </div>
+            </div>
+            <details className="social-profile-edit-details">
+              <summary>Update profile photo</summary>
               <div className="profile-image-controls profile-avatar-controls">
                 <CompressedImageForm action={replaceProfileImage} className="profile-direct-upload" confirmMessage={avatarUrl || profile?.cover_path ? "Your new photo will replace the current one. The old photo will be deleted only after the new photo has been saved successfully." : undefined}>
                   <input type="hidden" name="image_kind" value="avatar" />
@@ -101,11 +107,21 @@ export default async function ProfilePage({
                 </CompressedImageForm>
                 {avatarUrl && <details className="profile-remove-confirm"><summary>Remove photo</summary><ConfirmActionForm action={removeProfileImage} className="profile-remove-form" confirmTitle="Remove profile photo?" confirmYesLabel="Yes, remove" confirmMessage="This removes your photo from your profile and Home Feed hero. This action cannot be undone."><input type="hidden" name="image_kind" value="avatar" /><button className="btn profile-remove-button" type="submit">Confirm removal</button></ConfirmActionForm></details>}
               </div>
-              </div>
-              </details>
-            </div>
+            </details>
             <nav className="social-profile-tabs" aria-label="Profile sections"><a href="#profile-posts">Posts</a><a href="#profile-stories">Stories</a><a href="#profile-about">About</a></nav>
-            <div className="social-profile-stats" aria-label="Profile activity"><div><strong>{postCount ?? 0}</strong><span>Posts shared</span></div><div><strong>{storyCount ?? 0}</strong><span>Stories shared</span></div><div><strong>{selectedInterests.size}</strong><span>Interests</span></div></div><form action={updateProfile} className="profile-form">
+            <div className="social-profile-stats" aria-label="Profile activity"><div><strong>{postCount ?? 0}</strong><span>Posts shared</span></div><div><strong>{storyCount ?? 0}</strong><span>Stories shared</span></div><div><strong>{selectedInterests.size}</strong><span>Interests</span></div></div>
+            <section id="profile-about" className="social-profile-about"><span className="eyebrow">ABOUT</span><p>{profile?.bio || "This member has not added a bio yet."}</p><small>{profile?.location || "Location not shared"}</small></section>
+            <section id="profile-posts" className="social-profile-content">
+              <div className="feed-heading"><div><span className="eyebrow">RECENT ACTIVITY</span><h2>Posts</h2></div></div>
+              {recentPosts.length ? <div className="social-profile-post-grid">{recentPosts.map((post) => <article className="social-profile-post" key={post.id}>{post.photo_path && profileImageUrlByPath.get(post.photo_path) ? <img src={profileImageUrlByPath.get(post.photo_path)!} alt="Photo from your post" loading="lazy" /> : <div className="social-profile-post-text">{post.body || "Shared a moment with the community"}</div>}<small>{new Date(post.created_at).toLocaleDateString("en-ZM",{day:"numeric",month:"short",year:"numeric"})}</small></article>)}</div> : <p className="reference-rail-empty">Your posts will appear here when you share with the community.</p>}
+            </section>
+            <section id="profile-stories" className="social-profile-content">
+              <div className="feed-heading"><div><span className="eyebrow">YOUR MOMENTS</span><h2>Active stories</h2></div></div>
+              {recentStories.length ? <div className="social-profile-story-list">{recentStories.map((story) => <Link href={`/home/stories#story-${story.id}`} className="social-profile-story" key={story.id}>{story.photo_path && profileImageUrlByPath.get(story.photo_path) ? <img src={profileImageUrlByPath.get(story.photo_path)!} alt="" loading="lazy" /> : <span>✦</span>}<strong>{story.caption || "Your story"}</strong></Link>)}</div> : <p className="reference-rail-empty">Your active stories will appear here.</p>}
+            </section>
+            <details className="social-profile-edit-details social-profile-settings">
+              <summary>Edit profile details and discovery preferences</summary>
+              <form action={updateProfile} className="profile-form">
               <div className="field"><label htmlFor="display_name">Display name</label><input id="display_name" name="display_name" defaultValue={profile?.display_name || String(user.user_metadata?.display_name || "")} maxLength={80} required /></div>
               <div className="field"><label htmlFor="bio">About you</label><textarea id="bio" name="bio" defaultValue={profile?.bio || ""} maxLength={240} rows={4} placeholder="A few words about you..." /></div>
               <fieldset className={discoveryStyles.section}>
@@ -133,7 +149,8 @@ export default async function ProfilePage({
               <div className="field"><label htmlFor="visibility">Who can discover your profile?</label><select id="visibility" name="visibility" defaultValue={profile?.visibility || "public"}><option value="public">Public to signed-in members</option><option value="members">All registered members</option><option value="friends">Accepted friends</option><option value="private">Only me</option></select></div>
               <p className="field-help">Your single profile photo is shared across your profile and Home Feed hero. Photos are optimized toward 1 MB, with a 2 MB maximum.</p>
               <div className="profile-form-actions"><Link href="/home" className="btn">Cancel</Link><PendingIconButton className="btn btn-primary" label="Save profile" pendingLabel="Saving…">Save profile</PendingIconButton></div>
-            </form></details>
+            </form>
+            </details>
           </section>
         <RoyaltyCopyright /></div>
       </section>
