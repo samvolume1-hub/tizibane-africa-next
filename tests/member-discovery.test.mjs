@@ -50,7 +50,7 @@ test("Home and the People directory share the same discovery ranking engine", as
 test("Smart Discovery uses a globally ranked candidate RPC and removes the client-side 150-candidate cutoff", async () => {
   const migration = await readFile(resolve("supabase/migrations/20261201142025_smart_discovery_relevance_and_engagement.sql"), "utf8");
   const scaleMigration = await readFile(resolve("supabase/migrations/20261201142301_smart_discovery_candidate_scale_indexes.sql"), "utf8");
-  const unboundedMigration = await readFile(resolve("supabase/migrations/20261201150000_smart_discovery_remove_candidate_ceiling.sql"), "utf8");
+  const unboundedMigration = await readFile(resolve("supabase/migrations/20261201150430_smart_discovery_remove_candidate_ceiling.sql"), "utf8");
   const home = await readFile(resolve("src/app/home/page.tsx"), "utf8");
   const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
   assert.match(migration, /create or replace function public\.get_member_discovery_candidates\(\)/i);
