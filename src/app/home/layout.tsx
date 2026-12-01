@@ -1,6 +1,5 @@
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
-import { NotificationBell } from "@/components/notification-bell";
 import { PushNotificationOnboarding } from "@/components/push-notification-onboarding";
 
 export default async function HomeLayout({ children }: { children: React.ReactNode }) {
@@ -12,7 +11,6 @@ export default async function HomeLayout({ children }: { children: React.ReactNo
 
   return (
     <>
-      <NotificationBell userId={user?.id ?? ""} />
       {user && !hasDismissedPushOnboarding && (
         <PushNotificationOnboarding
           userId={user.id}
