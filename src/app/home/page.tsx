@@ -153,6 +153,7 @@ export default async function Home({
       .select("id,author_id,body,photo_path,visibility,created_at")
       .gte("created_at", postFreshnessCutoff)
       .order("created_at", { ascending: false })
+      .order("id", { ascending: true })
       .range(offset, offset + 99);
     if (error) {
       postCandidateLoadError = true;
@@ -192,7 +193,7 @@ export default async function Home({
           ? supabase.from("post_reactions").select("post_id,created_at").eq("user_id", user.id)
           : supabase.from("comments").select("post_id,created_at").eq("author_id", user.id);
         const { data, error } = await query.gte("created_at", interactionHistoryCutoff)
-          .order("created_at", { ascending: false }).range(offset, offset + 499);
+          .order("created_at", { ascending: false }).order("post_id", { ascending: true }).range(offset, offset + 499);
         if (error) return { rows, error: true };
         const batch = (data ?? []) as { post_id: string; created_at: string }[];
         rows.push(...batch);
@@ -291,9 +292,11 @@ export default async function Home({
 
   const profileById = new Map(profiles.map((profile) => [profile.id, profile]));
   const reactionCounts: Record<string, number> = {};
+  const commentCounts: Record<string, number> = {};
   const myReactions: Record<string, string> = {};
   for (const post of posts) {
     reactionCounts[post.id] = postEngagement.get(post.id)?.reactionCount ?? 0;
+    commentCounts[post.id] = postEngagement.get(post.id)?.commentCount ?? 0;
   }
   for (const reaction of reactions) {
     if (reaction.user_id === user.id) myReactions[reaction.post_id] = reaction.reaction;
@@ -433,7 +436,7 @@ export default async function Home({
                         reactionCount={reactionCounts[post.id] ?? 0}
                         action={toggleReaction}
                       />
-                      <span className="comment-count">{commentsByPost[post.id]?.length ?? 0} comments</span>
+                      <span className="comment-count">{commentCounts[post.id] ?? 0} comments</span>
                     </div>
                     {postComments.length > 0 && (
                       <div className="comment-list">
