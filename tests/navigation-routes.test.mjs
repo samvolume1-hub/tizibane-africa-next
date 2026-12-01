@@ -54,38 +54,35 @@ test("every page active key is represented in the shared navigation config", () 
   for (const key of activeKeys) assert.ok(configuredKeys.has(key), `Unconfigured active key: ${key}`);
 });
 
-test("desktop navigation keeps its original rails but hides the standalone More control", () => {
+test("desktop navigation keeps its rails and both rails share identical button markup and states", () => {
   const navigationSource = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const navigationCss = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
   const controls = readFileSync(resolve(root, "src/components/app-page-controls.tsx"), "utf8");
 
-  assert.match(navigationCss, /\.secondaryRail/);
-  assert.match(navigationSource, /className={styles\.desktopMoreTrigger}/);
-  assert.match(navigationCss, /\.secondaryRail/);
-  assert.match(navigationCss, /@media \(min-width: 1101px\)\s*\{\s*\.desktopMoreTrigger\s*\{\s*display: none !important;/);
-  assert.match(navigationSource, /className={styles\.mobileMorePanel}/);
-  assert.match(navigationSource, /<nav className={styles\.secondaryRail} aria-label="More community destinations">/);
-  assert.match(navigationSource, /className={styles\.secondaryLink}/);
-  assert.match(navigationSource, /secondaryItems\.filter\(\(item\) => item\.key !== "settings"\)\.map/);
-  assert.match(navigationSource, /<AppPageControls \/>[\s\S]*?<\/nav>/);
-  assert.doesNotMatch(controls, /<nav className={styles\.secondaryRail}/);
+  assert.match(navigationCss, /\\.secondaryRail/);
+  assert.match(navigationSource, /className={styles\\.desktopMoreTrigger}/);
+  assert.match(navigationCss, /@media \\(min-width: 1101px\\)\\s*\\{\\s*\\.desktopMoreTrigger\\s*\\{\\s*display: none !important;/);
+  assert.match(navigationSource, /className={styles\\.mobileMorePanel}/);
+  assert.match(navigationSource, /<nav className={styles\\.secondaryRail} aria-label="More community destinations">/);
+  assert.match(navigationSource, /className={styles\\.primaryLink}/);
+  assert.doesNotMatch(navigationSource, /className={styles\\.secondaryLink}/);
+  assert.match(navigationSource, /secondaryItems\\.filter\\(\\(item\\) => item\\.key !== "settings"\\)\\.map/);
+  assert.match(navigationSource, /<AppPageControls \\/>[\\s\\S]*?<\\/nav>/);
+  assert.doesNotMatch(controls, /<nav className={styles\\.secondaryRail}/);
+  assert.match(navigationSource, /<span className={styles\\.iconContainer}><NavigationIcon name={item\\.key} \\/><\\/span>/);
+  assert.match(navigationSource, /<span className={styles\\.primaryLabel}>{item\\.label}<\\/span>/);
+  assert.match(controls, /className={\x60\\$\\{styles\\.primaryLink\\} \\$\\{styles\\.utilityTopLink\\}\\x60/);
+  assert.match(controls, /<span className={styles\\.iconContainer}><NavigationIcon name="top" \\/><\\/span>/);
+  assert.match(controls, /<span className={styles\\.primaryLabel}>Top<\\/span>/);
   assert.ok(navigationCss.includes(".primaryLink:hover,.primaryLink:focus-visible {"));
-  assert.ok(navigationCss.includes(".secondaryLink:hover,.secondaryLink:focus-visible {"));
-  assert.ok(navigationCss.includes("background: #f7f3fa;"));
-  assert.ok(navigationCss.includes("color: #493060;"));
   assert.ok(navigationCss.includes(".primaryLink[aria-current="));
-  assert.ok(navigationCss.includes(".secondaryLink[aria-current="));
   assert.ok(navigationCss.includes("border-color: var(--tizibane-nav-active-border);"));
   assert.ok(navigationCss.includes("background: var(--tizibane-nav-active);"));
   assert.ok(navigationCss.includes("color: var(--tizibane-nav-active-text);"));
-  assert.ok(navigationCss.includes("color: var(--tizibane-nav-accent);"));
-  assert.match(navigationCss, /:global\(html\[data-theme="dark"\]\) \.secondaryLink \{ color: var\(--tizibane-nav-text\); \}/);
-  assert.match(navigationCss, /\.secondaryLink:hover \.secondaryIcon,[\s\S]*?color: #e3d2ef;/);
-  assert.match(navigationCss, /\.secondaryLink\[aria-current="page"\] \.secondaryIcon \{\s*color: #fff;/);
-  assert.match(navigationCss, /:global\(html\[data-theme="dark"\]\) \.primaryLink:hover[^\n]*\{ background: #30223b; color: #fff; \}/);
-  assert.match(navigationCss, /:global\(html\[data-theme="dark"\]\) \.secondaryLink:hover[^\{]*\{\s*background: #30223b;\s*color: #fff;/);
-  assert.match(navigationCss, /:global\(html\[data-theme="dark"\]\) \.primaryLink\[aria-current="page"\] \{ border-color: #654d76; background: #392747; color: #fff; \}/);
-  assert.match(navigationCss, /:global\(html\[data-theme="dark"\]\) \.secondaryLink\[aria-current="page"\] \{\s*border-color: #654d76;\s*background: #392747;\s*color: #fff;/);
+  assert.match(navigationCss, /:global\\(html\\[data-theme="dark"\\]\\) \\.primaryLink:hover/);
+  assert.match(navigationCss, /:global\\(html\\[data-theme="dark"\\]\\) \\.primaryLink\\[aria-current="page"\\]/);
+  assert.match(navigationCss, /@media \\(min-width: 1101px\\) \\{\\s*\\.secondaryRail \\{[^}]*width: 232px;[^}]*gap: 5px;/s);
+  assert.doesNotMatch(navigationCss, /:global\\(\\.app-layout\\):has\\(> \\.sidebar\\)/);
 });
 
 test("Messages and Notifications have one clear destination control each", () => {
