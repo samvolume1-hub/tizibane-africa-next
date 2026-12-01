@@ -54,6 +54,10 @@ test("Smart Discovery uses a globally ranked candidate RPC and removes the clien
   assert.match(migration, /create or replace function public\.get_member_discovery_candidates\(\)/i);
   assert.match(migration, /interests_discoverable/);
   assert.match(migration, /order by rc\.relevance_score desc/i);
+  assert.match(migration, /limit 1000;/i);
+  assert.match(migration, /interests_discoverable boolean not null default false/i);
+  assert.match(home, /candidateProfileBatches/);
+  assert.match(directory, /candidateProfileBatches/);
   assert.match(home, /get_member_discovery_candidates/);
   assert.match(directory, /get_member_discovery_candidates/);
   assert.doesNotMatch(home + directory, /slice\(0,\s*150\)/);
@@ -63,12 +67,30 @@ test("Home post discovery pages a 90-day pool and learns from a wider private in
   const migration = await readFile(resolve("supabase/migrations/20261201142000_smart_discovery_relevance_and_engagement.sql"), "utf8");
   const home = await readFile(resolve("src/app/home/page.tsx"), "utf8");
   assert.match(home, /postFreshnessCutoff/);
+  assert.match(home, /for \(let offset = 0; offset < 1000; offset \+= 100\)/);
   assert.match(home, /\.range\(offset, offset \+ 99\)/);
   assert.match(home, /365 \* 24 \* 60 \* 60 \* 1000/);
-  assert.match(home, /limit\(500\)/);
+  assert.match(home, /for \(let offset = 0; ; offset \+= 500\)/);
+  assert.match(home, /\.range\(offset, offset \+ 499\)/);
+  assert.match(home, /historyPostBatches/);
+  assert.match(home, /signalBatches/);
+  assert.doesNotMatch(home, /\.limit\(500\)/);
   assert.match(home, /get_post_discovery_signals/);
   assert.match(migration, /security invoker/i);
   assert.match(migration, /cardinality\(p_post_ids\) between 1 and 500/i);
+  assert.match(migration, /idx_post_reactions_post_id_user_id/);
+  assert.match(migration, /idx_comments_post_id_created_at_desc/);
+});
+
+
+test("Smart Discovery batches profile hydration and precomputes learned history once per ranking pass", async () => {
+  const home = await readFile(resolve("src/app/home/page.tsx"), "utf8");
+  const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
+  const ranking = await readFile(resolve("src/lib/member-discovery.ts"), "utf8");
+  assert.match(home, /discoveryCandidateIds\.slice\(batch \* 200, \(batch \+ 1\) \* 200\)/);
+  assert.match(directory, /candidateIds\.slice\(batch\*200,\(batch\+1\)\*200\)/);
+  assert.match(ranking, /collectLearnedInterestWords/);
+  assert.match(ranking, /learnedWords: collectLearnedInterestWords/);
 });
 
 test("mutual-connection discovery RPC is private internally and exposed through an invoker wrapper", async () => {
