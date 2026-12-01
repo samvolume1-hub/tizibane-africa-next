@@ -20,9 +20,7 @@ export function CommunityNavigation({ active }: { active: string }) {
   const [confirmMobileLogout, setConfirmMobileLogout] = useState(false);
   const [confirmSidebarLogout, setConfirmSidebarLogout] = useState(false);
   const desktopMoreTriggerRef = useRef<HTMLButtonElement>(null);
-  const mobileMoreTriggerRef = useRef<HTMLButtonElement>(null);
   const isSecondaryActive = secondaryItems.some((item) => item.key === active);
-  const isMobileMoreActive = isSecondaryActive || mobileOverflowItems.some((item) => item.key === active);
 
   useEffect(() => {
     setMoreOpen(false);
@@ -41,7 +39,7 @@ export function CommunityNavigation({ active }: { active: string }) {
             setConfirmSidebarLogout(false);
             if (moreOpen) {
               const isMobileViewport = window.matchMedia("(max-width: 820px)").matches;
-              (isMobileViewport ? mobileMoreTriggerRef : desktopMoreTriggerRef).current?.focus();
+              if (!isMobileViewport) desktopMoreTriggerRef.current?.focus();
             }
           }
         }}
@@ -121,17 +119,6 @@ export function CommunityNavigation({ active }: { active: string }) {
               <span className={styles.mobileLabel}>{item.key === "profile" ? "Profile" : item.label}</span>
             </Link>
           ))}
-          <button
-            type="button"
-            ref={mobileMoreTriggerRef}
-            className={`${styles.moreTrigger}${isMobileMoreActive ? ` ${styles.moreActive}` : ""}`}
-            aria-expanded={moreOpen}
-            aria-controls="tizibane-more-destinations"
-            onClick={() => setMoreOpen((value) => !value)}
-          >
-            <NavigationIcon name="more" className={styles.mobileIcon} />
-            <span className={styles.mobileLabel}>More</span>
-          </button>
         </nav>
 
         <nav
