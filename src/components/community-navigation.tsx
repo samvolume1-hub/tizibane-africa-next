@@ -9,7 +9,7 @@ import { mobileNavigationItems, primaryNavigationItems, secondaryNavigationItems
 import { AppPageControls } from "@/components/app-page-controls";
 import styles from "@/components/community-navigation.module.css";
 
-const primaryItems = primaryNavigationItems;
+const primaryItems = primaryNavigationItems.filter((item) => item.key !== "notifications");
 const secondaryItems = secondaryNavigationItems;
 const mobileItems = mobileNavigationItems;
 const mobileOverflowItems = primaryItems.slice(mobileItems.length);
