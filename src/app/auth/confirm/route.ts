@@ -1,6 +1,7 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import type { NextRequest } from "next/server";
 import {
+  getEmailOtpType,
   getSafeAuthNext,
 } from "@/lib/supabase/auth-flow";
 import {
@@ -31,12 +32,7 @@ export async function GET(request: NextRequest) {
     // redirects with a one-time code. The browser fallback supports legacy
     // implicit-flow links whose tokens are delivered in the URL fragment.
     if (tokenHash) {
-      const otpType: EmailOtpType =
-        requestedType === "recovery"
-          ? "recovery"
-          : requestedType === "email"
-            ? "email"
-            : "signup";
+      const otpType: EmailOtpType = getEmailOtpType(requestedType);
       const { error } = await supabase.auth.verifyOtp({
         token_hash: tokenHash,
         type: otpType,
