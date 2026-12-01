@@ -538,7 +538,7 @@
    retain their existing More-panel and bottom-navigation patterns. */
 @media (min-width: 1101px) {
   :global(.app-layout):has(> .sidebar) {
-    grid-template-columns: 232px minmax(0, 1fr) 180px;
+    grid-template-columns: 232px minmax(0, 1fr) 232px;
     column-gap: 16px;
   }
 
@@ -1480,9 +1480,9 @@
 @media (min-width: 1101px) {
   .secondaryRail {
     box-sizing: border-box;
-    width: 232px;
-    padding: 8px 13.5px;
-    gap: 5px;
+    width: 100%;
+    padding: 8px 14px;
+    gap: 8px;
   }
 
   .secondaryRail .utilityTopLink {
