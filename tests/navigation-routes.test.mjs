@@ -129,3 +129,23 @@ test("landscape phone navigation keeps the foreground stacking level", () => {
   assert.match(rule[1], /z-index:\s*1200;/);
   assert.doesNotMatch(rule[1], /z-index:\s*100;/);
 });
+
+test("More tray restores focus to its actual opener and dismisses on Escape or outside tap", () => {
+  const navigationSource = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+
+  assert.match(navigationSource, /const moreTriggerRef = useRef<HTMLButtonElement>\(null\)/);
+  assert.match(navigationSource, /moreTriggerRef\.current = event\.currentTarget/);
+  assert.match(navigationSource, /moreTriggerRef\.current\?\.focus\(\)/);
+  assert.match(navigationSource, /document\.addEventListener\("keydown", handleKeyDown\)/);
+  assert.match(navigationSource, /document\.addEventListener\("pointerdown", handlePointerDown\)/);
+  assert.match(navigationSource, /!navigationRef\.current\?\.contains\(event\.target\)/);
+});
+
+test("narrow phone navigation allows all six columns to shrink without horizontal overflow", () => {
+  const navigationCss = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
+
+  assert.match(navigationCss, /@media \(max-width: 360px\)[\s\S]*?\.mobileLink,\s*\.moreTrigger\s*\{[^}]*min-width: 0 !important;/);
+  assert.match(navigationCss, /\.mobileBar\s*\{[^}]*grid-template-columns: repeat\(6, minmax\(0, 1fr\)\)/s);
+  assert.doesNotMatch(navigationCss, /\.mobileLink\s*\{\s*min-width: 48px !important;/);
+});
+
