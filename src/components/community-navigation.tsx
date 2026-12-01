@@ -157,10 +157,7 @@ export function CommunityNavigation({ active }: { active: string }) {
 
           <button
             type="button"
-            ref={(element) => {
-              mobileMoreTriggerRef.current = element;
-              if (element) moreTriggerRef.current = element;
-            }}
+            ref={mobileMoreTriggerRef}
             className={styles.moreTrigger}
             aria-label="More destinations"
             aria-expanded={moreOpen}
