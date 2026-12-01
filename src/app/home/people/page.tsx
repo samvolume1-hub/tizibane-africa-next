@@ -33,11 +33,19 @@ export default async function PeoplePage({searchParams}:{searchParams:Promise<{q
  let profileQuery=supabase.from("profiles").select("id,handle,display_name,bio,location,avatar_path,cover_path,avatar_color,initials").neq("id",user.id);
  if(q)profileQuery=profileQuery.or("display_name.ilike.%"+q+"%,handle.ilike.%"+q+"%").order("display_name",{ascending:true}).limit(80);
 
- const candidateProfileBatches=!q&&!discoverySignalsResult.error&&candidateIds.length
-   ?await Promise.all(Array.from({length:Math.ceil(candidateIds.length/200)},(_,batch)=>
-      supabase.from("profiles").select("id,handle,display_name,bio,location,avatar_path,cover_path,avatar_color,initials")
-        .neq("id",user.id).in("id",candidateIds.slice(batch*200,(batch+1)*200))))
-   :[];
+ const candidateProfileBatches=[];
+ if(!q&&!discoverySignalsResult.error&&candidateIds.length){
+  // Bound directory hydration to four concurrent 200-member profile reads.
+  for(let batchStart=0;batchStart<candidateIds.length;batchStart+=800){
+   const batchCount=Math.min(4,Math.ceil((candidateIds.length-batchStart)/200));
+   const batchResults=await Promise.all(Array.from({length:batchCount},(_,batch)=>{
+    const start=batchStart+batch*200;
+    return supabase.from("profiles").select("id,handle,display_name,bio,location,avatar_path,cover_path,avatar_color,initials")
+      .neq("id",user.id).in("id",candidateIds.slice(start,start+200));
+   }));
+   candidateProfileBatches.push(...batchResults);
+  }
+ }
  const profileResult=q
    ?await profileQuery
    :{
