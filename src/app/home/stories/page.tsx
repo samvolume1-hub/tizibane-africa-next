@@ -1,7 +1,6 @@
 import { CommunityNavigation } from "@/components/community-navigation";
 import { CompressedImageForm } from "@/components/compressed-image-form";
 import { ContentMoreMenu } from "@/components/content-more-menu";
-import { RoyaltyCopyright } from "@/components/royalty-copyright";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -98,8 +97,7 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
               })}
             </div>
           )}
-          <RoyaltyCopyright />
-        </div>
+</div>
       </section>
     </main>
   );
