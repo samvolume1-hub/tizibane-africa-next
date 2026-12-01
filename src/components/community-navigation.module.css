@@ -1474,9 +1474,9 @@
 }
 
 
-/* Desktop right rail: preserve its fixed positioning, but give the shared
-   primaryLink controls the same inner width and vertical rhythm as the left
-   rail. Button geometry and states come from the shared primaryLink rules. */
+/* Desktop right rail: use a matching grid track and inner width, with the
+   same vertical rhythm as the left rail. Button geometry and states come
+   directly from the shared primaryLink rules. */
 @media (min-width: 1101px) {
   .secondaryRail {
     box-sizing: border-box;
