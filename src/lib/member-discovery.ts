@@ -114,8 +114,8 @@ export function scoreDiscoveryPost(post: DiscoveryPost, context: DiscoveryContex
   const countryMatch = countryNeedle.length >= 3 && body.includes(countryNeedle) ? 1 : 0;
   const locationMatch = locationNeedles.some((location) => body.includes(location)) ? 1 : 0;
   const postSignals = context.engagement?.get(post.id);
-  const reactionCount = postSignals?.reactionCount ?? reactions.filter((reaction) => reaction.post_id === post.id).length;
-  const commentCount = postSignals?.commentCount ?? comments.filter((comment) => comment.post_id === post.id).length;
+  const reactionCount = postSignals?.reactionCount ?? (context.reactions ?? []).filter((reaction) => reaction.post_id === post.id).length;
+  const commentCount = postSignals?.commentCount ?? (context.comments ?? []).filter((comment) => comment.post_id === post.id).length;
   const engagement = reactionCount + commentCount * 1.5;
   const ageDays = Math.max(0, ((context.now ?? Date.now()) - new Date(post.created_at).getTime()) / 86400000);
   const freshness = Math.max(0, 2 - ageDays * 0.2);
