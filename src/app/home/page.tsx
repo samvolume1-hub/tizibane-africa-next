@@ -97,12 +97,16 @@ export default async function Home({
   const mutualConnectionCounts = new Map(discoverySignals.map((row) => [row.member_id, row.mutual_connections]));
   const discoverableInterestByMember = new Map(discoverySignals.map((row) => [row.member_id, row.discoverable_interests ?? []]));
   const discoveryCandidateIds = discoverySignals.map((row) => row.member_id);
-  const candidateProfileQuery = !discoverySignalsResult.error && discoveryCandidateIds.length
-    ? supabase.from("profiles").select("id,display_name,handle,bio,location,avatar_path,initials,avatar_color").in("id", discoveryCandidateIds)
-    : null;
-  const candidateProfilesResult = candidateProfileQuery
-    ? await candidateProfileQuery
-    : { data: [], error: null };
+  const candidateProfileBatches = !discoverySignalsResult.error && discoveryCandidateIds.length
+    ? await Promise.all(Array.from({ length: Math.ceil(discoveryCandidateIds.length / 200) }, (_, batch) =>
+        supabase.from("profiles").select("id,display_name,handle,bio,location,avatar_path,initials,avatar_color")
+          .in("id", discoveryCandidateIds.slice(batch * 200, (batch + 1) * 200)),
+      ))
+    : [];
+  const candidateProfilesResult = {
+    data: candidateProfileBatches.flatMap((batch) => batch.data ?? []),
+    error: candidateProfileBatches.find((batch) => batch.error)?.error ?? null,
+  };
   const friendshipRows = (friendshipResult.data ?? []) as { requester_id: string; recipient_id: string; status: string }[];
   const acceptedConnectionIds = friendshipRows.filter((row) => row.status === "accepted")
     .map((row) => row.requester_id === user.id ? row.recipient_id : row.requester_id);
@@ -143,7 +147,7 @@ export default async function Home({
   const postFreshnessCutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
   const postCandidates: Post[] = [];
   let postCandidateLoadError = false;
-  for (let offset = 0; offset < 500; offset += 100) {
+  for (let offset = 0; offset < 1000; offset += 100) {
     const { data, error } = await supabase
       .from("posts")
       .select("id,author_id,body,photo_path,visibility,created_at")
@@ -175,17 +179,34 @@ export default async function Home({
   let interactionHistoryPosts: { id: string; body: string; created_at: string }[] = [];
   if (postIds.length) {
     const interactionHistoryCutoff = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString();
-    const [signalResult, ownReactionHistory, ownCommentHistory] = await Promise.all([
-      supabase.rpc("get_post_discovery_signals", { p_post_ids: postIds }),
-      supabase.from("post_reactions").select("post_id,created_at").eq("user_id", user.id)
-        .gte("created_at", interactionHistoryCutoff).order("created_at", { ascending: false }).limit(500),
-      supabase.from("comments").select("post_id,created_at").eq("author_id", user.id)
-        .gte("created_at", interactionHistoryCutoff).order("created_at", { ascending: false }).limit(500),
+    const signalBatches = await Promise.all(
+      Array.from({ length: Math.ceil(postIds.length / 500) }, (_, batch) =>
+        supabase.rpc("get_post_discovery_signals", { p_post_ids: postIds.slice(batch * 500, (batch + 1) * 500) }),
+      ),
+    );
+    const signalRows = signalBatches.flatMap((batch) => batch.data ?? []);
+    const loadOwnHistory = async (source: "reactions" | "comments") => {
+      const rows: { post_id: string; created_at: string }[] = [];
+      for (let offset = 0; ; offset += 500) {
+        const query = source === "reactions"
+          ? supabase.from("post_reactions").select("post_id,created_at").eq("user_id", user.id)
+          : supabase.from("comments").select("post_id,created_at").eq("author_id", user.id);
+        const { data, error } = await query.gte("created_at", interactionHistoryCutoff)
+          .order("created_at", { ascending: false }).range(offset, offset + 499);
+        if (error) return { rows, error: true };
+        const batch = (data ?? []) as { post_id: string; created_at: string }[];
+        rows.push(...batch);
+        if (batch.length < 500) return { rows, error: false };
+      }
+    };
+    const [ownReactionHistory, ownCommentHistory] = await Promise.all([
+      loadOwnHistory("reactions"),
+      loadOwnHistory("comments"),
     ]);
-    if (signalResult.error || ownReactionHistory.error || ownCommentHistory.error) {
+    if (signalBatches.some((batch) => batch.error) || ownReactionHistory.error || ownCommentHistory.error) {
       interactionLoadError = "Some recommendation activity could not be loaded. Please refresh and try again.";
     }
-    for (const signal of (signalResult.data ?? []) as {
+    for (const signal of signalRows as {
       post_id: string; reaction_count: number; comment_count: number;
       member_reacted: boolean; member_commented: boolean;
     }[]) {
@@ -197,21 +218,25 @@ export default async function Home({
       });
     }
     const historyPostIds = [...new Set([
-      ...(ownReactionHistory.data ?? []).map((row) => row.post_id as string),
-      ...(ownCommentHistory.data ?? []).map((row) => row.post_id as string),
+      ...ownReactionHistory.rows.map((row) => row.post_id),
+      ...ownCommentHistory.rows.map((row) => row.post_id),
     ])];
-    if (historyPostIds.length) {
-      const { data: historyRows, error: historyError } = await supabase
-        .from("posts").select("id,body,created_at").in("id", historyPostIds);
-      if (historyError) interactionLoadError = "Some recommendation history could not be loaded. Please refresh and try again.";
-      interactionHistoryPosts = (historyRows ?? []) as { id: string; body: string; created_at: string }[];
+    const historyPostBatches = await Promise.all(
+      Array.from({ length: Math.ceil(historyPostIds.length / 200) }, (_, batch) =>
+        supabase.from("posts").select("id,body,created_at")
+          .in("id", historyPostIds.slice(batch * 200, (batch + 1) * 200)),
+      ),
+    );
+    if (historyPostBatches.some((batch) => batch.error)) {
+      interactionLoadError = "Some recommendation history could not be loaded. Please refresh and try again.";
     }
-    // Only the signed-in member's own history is used to learn interests.
-    reactions = (ownReactionHistory.data ?? []).map((row) => ({
-      post_id: row.post_id as string, user_id: user.id, reaction: "",
+    interactionHistoryPosts = historyPostBatches.flatMap((batch) => batch.data ?? []) as { id: string; body: string; created_at: string }[];
+    // Only the signed-in member's own last-365-day interactions teach content preferences.
+    reactions = ownReactionHistory.rows.map((row) => ({
+      post_id: row.post_id, user_id: user.id, reaction: "",
     }));
-    comments = (ownCommentHistory.data ?? []).map((row) => ({
-      id: "", post_id: row.post_id as string, author_id: user.id, body: "", created_at: "",
+    comments = ownCommentHistory.rows.map((row) => ({
+      id: "", post_id: row.post_id, author_id: user.id, body: "", created_at: row.created_at,
     }));
   }
 
