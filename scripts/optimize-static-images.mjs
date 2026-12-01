@@ -21,10 +21,6 @@ const assets = [
     output: "public/images/company-links-hero.webp",
   },
   {
-    source: "public/images/stockvault-sharing-sharing-on-social-media-modern-communications269936.jpg",
-    output: "public/images/footer-social-sharing.webp",
-  },
-  {
     source: "public/images/TJGQqBIoB8TE7nFx0yNv5FKE0KywI8NCXQPo9sPxTRz7GL3wDoS9X3Yr_oCbox8P1v8wsw95DLhOhb2y-lW2WxJs1DA_L2cAAF-nZee_Hn-9J0828avLeqAN2f8qhb8KqFGS3GL2-OSa4d93-JHwulzMfWmcdsoVmNITjKM0vOxcmD1BfCRX_o5Z5CcNJ8TW.jpg",
     output: "public/images/events-hero.webp",
   },

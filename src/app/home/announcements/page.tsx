@@ -3,7 +3,6 @@ import { PendingIconButton } from "@/components/pending-icon-button";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { CommunityNavigation } from "@/components/community-navigation";
-import { RoyaltyCopyright } from "@/components/royalty-copyright";
 import { commentOnAnnouncement, reactToAnnouncement, updateAnnouncementComment, deleteAnnouncementComment } from "./announcement-actions";
 import { ContentMoreMenu } from "@/components/content-more-menu";
 
@@ -74,7 +73,6 @@ export default async function AnnouncementsPage({ searchParams }: { searchParams
           <form action={commentOnAnnouncement} className="feature-announcement-comment-form"><input type="hidden" name="announcement_id" value={item.id}/><label className="sr-only" htmlFor={"announcement-comment-" + item.id}>Write a comment</label><input id={"announcement-comment-" + item.id} name="body" maxLength={1000} required placeholder="Add a thoughtful comment…"/><PendingIconButton className="btn btn-primary" label="Comment on announcement" pendingLabel="Sending…">Comment</PendingIconButton></form>
         </article>;
       })}</div> : <div className="empty-state"><div className="empty-symbol">✦</div><h3>No official announcements yet.</h3><p>When the TIZIBANE team publishes an update, it will appear here.</p></div>}
-      <RoyaltyCopyright />
-    </div>
+</div>
   </section></main>;
 }

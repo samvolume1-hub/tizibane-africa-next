@@ -1,6 +1,5 @@
 import { CommunityNavigation } from "@/components/community-navigation";
 import { ThemeSettings } from "@/components/theme-settings";
-import { RoyaltyCopyright } from "@/components/royalty-copyright";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -25,8 +24,7 @@ export default async function SettingsPage() {
             <p>Manage your app experience and accessibility preferences.</p>
           </section>
           <ThemeSettings />
-          <RoyaltyCopyright />
-        </div>
+</div>
       </section>
     </main>
   );
