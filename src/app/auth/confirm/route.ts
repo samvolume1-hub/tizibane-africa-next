@@ -32,7 +32,11 @@ export async function GET(request: NextRequest) {
     // implicit-flow links whose tokens are delivered in the URL fragment.
     if (tokenHash) {
       const otpType: EmailOtpType =
-        requestedType === "email" ? "email" : "signup";
+        requestedType === "recovery"
+          ? "recovery"
+          : requestedType === "email"
+            ? "email"
+            : "signup";
       const { error } = await supabase.auth.verifyOtp({
         token_hash: tokenHash,
         type: otpType,
@@ -71,7 +75,9 @@ export async function GET(request: NextRequest) {
     const { data: isPlatformAdmin, error: adminCheckError } =
       await supabase.rpc("is_current_platform_admin");
     const destination =
-      !adminCheckError && isPlatformAdmin ? "/home/premium/admin" : next;
+      next !== "/auth/reset-password" && !adminCheckError && isPlatformAdmin
+        ? "/home/premium/admin"
+        : next;
 
     return setAuthRedirectDestination(response, new URL(destination, origin));
   } catch {
