@@ -11,7 +11,7 @@ import { PendingIconButton } from "@/components/pending-icon-button";
 import { PostReactionPicker } from "@/components/post-reaction-picker";
 import { CompressedImageForm } from "@/components/compressed-image-form";
 import styles from "./post-more-menu.module.css";
-import { rankDiscoveryPosts } from "@/lib/member-discovery";
+import { filterDiscoveryPeople, rankDiscoveryPeople, rankDiscoveryPosts } from "@/lib/member-discovery";
 
 type Post = {
   id: string;
@@ -40,7 +40,7 @@ type HomeGroup = { id: string; name: string; category: string; description: stri
 type HomeEvent = { id: string; name: string; category: string; location: string; starts_at: string; is_public: boolean };
 type HomeActivity = { id: number; actor_id: string | null; event_type: string; target_type: string; target_id: string; created_at: string };
 type HomeStory = { id: string; author_id: string; caption: string; photo_path: string | null; created_at: string; expires_at: string };
-type SuggestedPerson = { id: string; display_name: string; handle: string | null; location: string | null; avatar_path: string | null; initials: string | null; avatar_color: string | null };
+type SuggestedPerson = { id: string; display_name: string; handle: string | null; bio: string | null; location: string | null; avatar_path: string | null; initials: string | null; avatar_color: string | null };
 
 export default async function Home({
   searchParams,
@@ -69,20 +69,24 @@ export default async function Home({
     eventPreviewResult,
     activityPreviewResult,
     storyPreviewResult,
-    suggestedPeopleResult,
+    discoverySignalsResult,
+    friendshipResult,
+    followResult,
     blockedPeopleResult,
     postResult,
   ] = await Promise.all([
-    supabase.from("profiles").select("id,display_name,handle,avatar_path,avatar_color,initials,location").eq("id", user.id).maybeSingle(),
+    supabase.from("profiles").select("id,display_name,handle,avatar_path,avatar_color,initials,location,bio").eq("id", user.id).maybeSingle(),
     supabase.from("member_preferences").select("member_id").eq("owner_id", user.id).eq("muted", true),
     supabase.from("member_discovery_preferences").select("interests,country").eq("user_id", user.id).maybeSingle(),
     supabase.from("groups").select("id,name,category,description,visibility").eq("visibility", "public").order("created_at", { ascending: false }).limit(3),
     supabase.from("events").select("id,name,category,location,starts_at,is_public").eq("is_public", true).gte("ends_at", new Date().toISOString()).order("starts_at", { ascending: true }).limit(2),
     supabase.from("community_activity").select("id,actor_id,event_type,target_type,target_id,created_at").order("created_at", { ascending: false }).limit(12),
     supabase.from("stories").select("id,author_id,caption,photo_path,created_at,expires_at").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(120),
-    supabase.from("profiles").select("id,display_name,handle,location,avatar_path,initials,avatar_color").neq("id", user.id).order("display_name", { ascending: true }).limit(12),
+    supabase.rpc("get_member_discovery_signals"),
+    supabase.from("friendships").select("requester_id,recipient_id,status").or("requester_id.eq." + user.id + ",recipient_id.eq." + user.id),
+    supabase.from("follows").select("followed_id").eq("follower_id", user.id),
     supabase.from("blocked_users").select("blocked_id").eq("blocker_id", user.id),
-    supabase.from("posts").select("id,author_id,body,photo_path,visibility,created_at").order("created_at", { ascending: false }).limit(12),
+    supabase.from("posts").select("id,author_id,body,photo_path,visibility,created_at").order("created_at", { ascending: false }).limit(60),
   ]);
   const discoveryPreferences = discoveryPreferencesResult.data as { interests?: string[]; country?: string } | null;
   const displayName = String(
@@ -91,9 +95,36 @@ export default async function Home({
   const mutedMemberIds = new Set((preferenceRows ?? []).map((row) => row.member_id as string));
   const featuredGroups = (groupPreviewResult.data ?? []) as HomeGroup[];
   const blockedIds = new Set((blockedPeopleResult.data ?? []).map((row) => row.blocked_id as string));
-  const suggestedPeople = ((suggestedPeopleResult.data ?? []) as SuggestedPerson[])
-    .filter((person) => !blockedIds.has(person.id) && !mutedMemberIds.has(person.id))
-    .slice(0, 3);
+  const discoverySignals = (discoverySignalsResult.data ?? []) as { member_id: string; mutual_connections: number }[];
+  const mutualConnectionCounts = new Map(discoverySignals.map((row) => [row.member_id, row.mutual_connections]));
+  const discoveryCandidateIds = discoverySignals.slice(0, 150).map((row) => row.member_id);
+  const candidateProfileQuery = discoverySignalsResult.error
+    ? supabase.from("profiles").select("id,display_name,handle,bio,location,avatar_path,initials,avatar_color").neq("id", user.id).order("created_at", { ascending: false }).limit(80)
+    : discoveryCandidateIds.length
+      ? supabase.from("profiles").select("id,display_name,handle,bio,location,avatar_path,initials,avatar_color").in("id", discoveryCandidateIds)
+      : null;
+  const candidateProfilesResult = candidateProfileQuery
+    ? await candidateProfileQuery
+    : { data: [], error: null };
+  const friendshipRows = (friendshipResult.data ?? []) as { requester_id: string; recipient_id: string; status: string }[];
+  const acceptedConnectionIds = friendshipRows.filter((row) => row.status === "accepted")
+    .map((row) => row.requester_id === user.id ? row.recipient_id : row.requester_id);
+  const pendingConnectionIds = friendshipRows.filter((row) => row.status === "pending")
+    .map((row) => row.requester_id === user.id ? row.recipient_id : row.requester_id);
+  const followedIds = (followResult.data ?? []).map((row) => row.followed_id as string);
+  const excludedSuggestionIds = new Set([
+    ...acceptedConnectionIds, ...pendingConnectionIds, ...followedIds,
+    ...mutedMemberIds, ...blockedIds,
+  ]);
+  const suggestedPeople = rankDiscoveryPeople(
+    filterDiscoveryPeople((candidateProfilesResult.data ?? []) as SuggestedPerson[], excludedSuggestionIds),
+    {
+      interests: discoveryPreferences?.interests,
+      location: ownProfile?.location,
+      bio: ownProfile?.bio,
+      mutualConnections: mutualConnectionCounts,
+    },
+  ).slice(0, 3);
   const upcomingEvents = (eventPreviewResult.data ?? []) as HomeEvent[];
   const recentActivity = ((activityPreviewResult.data ?? []) as HomeActivity[]).filter((item) => !item.actor_id || !mutedMemberIds.has(item.actor_id));
   // RLS applies the story audience rules; mirror the feed's mute preference here as well.
@@ -109,7 +140,7 @@ export default async function Home({
   if (postIds.length) {
     const [reactionResult, commentResult] = await Promise.all([
       supabase.from("post_reactions").select("post_id,user_id,reaction").in("post_id", postIds),
-      supabase.from("comments").select("id,post_id,author_id,body,created_at").in("post_id", postIds).order("created_at", { ascending: false }).limit(60),
+      supabase.from("comments").select("id,post_id,author_id,body,created_at").in("post_id", postIds).order("created_at", { ascending: false }).limit(180),
     ]);
     if (reactionResult.error || commentResult.error) {
       interactionLoadError = "Some reactions or comments could not be loaded. Please refresh and try again.";
