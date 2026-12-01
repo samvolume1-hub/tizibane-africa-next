@@ -1638,3 +1638,30 @@ html[data-theme="dark"] .app-layout .reference-story-list > .reference-add-story
   color: #e2caff;
   box-shadow: none;
 }
+
+
+/* Home Add Story: halve the remaining plus control while preserving its story-rail slot. */
+.app-layout .reference-story-list > .reference-add-story .reference-story-add {
+  flex-basis: 29px;
+  width: 29px;
+  min-width: 29px;
+  max-width: 29px;
+  height: 29px;
+  min-height: 29px;
+  max-height: 29px;
+  padding: 0;
+  font-size: 9.5px;
+}
+
+@media (max-width: 820px) {
+  .app-layout .reference-story-list > .reference-add-story .reference-story-add {
+    flex-basis: 27px;
+    width: 27px;
+    min-width: 27px;
+    max-width: 27px;
+    height: 27px;
+    min-height: 27px;
+    max-height: 27px;
+    font-size: 9.5px;
+  }
+}
