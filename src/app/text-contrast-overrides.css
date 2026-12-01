@@ -820,7 +820,17 @@ html[data-theme="dark"] body .app-layout .community-home-page .home-composer :is
    links, status chips and text inside controls on their established treatments. */
 html[data-theme="dark"] body .app-layout .app-content :is(
   h1,h2,h3,h4,h5,p,span,strong,b,small,label,time,li,summary,legend
-):not(:is(button,a) *):not([class*="status"]):not([class*="Status"]):not([class*="pill"]):not([class*="Pill"]):not(.badge):not(.chip):not(.tag) {
+):not(:is(button,a) *)
+ :not([class*="status"]):not([class*="Status"])
+ :not([class*="pill"]):not([class*="Pill"])
+ :not([class*="meta"]):not([class*="Meta"])
+ :not(.badge):not(.chip):not(.tag)
+ :not(:is(.muted,.field-help,.theme-settings-note,.conversation-time,.group-meta,
+   .event-meta,.comment-count,.post-meta,.post-date,.post-time,.notification-copy > span,
+   .notification-copy li span,.story-expiry,.field-description,.privacy-note))
+ :not(:is(.muted,.field-help,.theme-settings-note,.conversation-time,.group-meta,
+   .event-meta,.comment-count,.post-meta,.post-date,.post-time,.notification-copy > span,
+   .notification-copy li span,.story-expiry,.field-description,.privacy-note) *) {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   opacity: 1 !important;
