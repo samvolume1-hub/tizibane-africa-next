@@ -4,18 +4,6 @@ alter table public.member_discovery_preferences
 create index if not exists idx_posts_created_at_desc
   on public.posts (created_at desc);
 
-create index if not exists idx_post_reactions_post_id_user_id
-  on public.post_reactions (post_id, user_id);
-
-create index if not exists idx_post_reactions_user_id_post_id
-  on public.post_reactions (user_id, post_id);
-
-create index if not exists idx_comments_post_id_created_at_desc
-  on public.comments (post_id, created_at desc);
-
-create index if not exists idx_comments_author_id_created_at_desc
-  on public.comments (author_id, created_at desc);
-
 create or replace function private.get_member_discovery_candidates()
 returns table (
   member_id uuid,
