@@ -10,6 +10,12 @@
   align-self: center;
 }
 
+.homePostCard :global(.post-author > div) {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+}
+
 .homePostCard :global(.content-more-menu[open]) {
   z-index: 100;
 }
