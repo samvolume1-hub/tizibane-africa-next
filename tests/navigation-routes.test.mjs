@@ -65,7 +65,11 @@ test("original side and bottom navigation controls use compact responsive sizing
   assert.match(navigationCss, /--tizibane-nav-target:\s*40px/);
   assert.match(navigationCss, /--tizibane-nav-icon:\s*21px/);
   assert.match(navigationCss, /\.secondaryLink\s*\{[^}]*min-height:\s*34px/s);
-  assert.match(navigationCss, /\.sidebar\s*\{[^}]*height:\s*calc\(64px \+ env\(safe-area-inset-bottom,0px\)\)/s);
+  const finalPhoneOverrides = navigationCss.slice(
+    navigationCss.lastIndexOf("/* Phones use the dedicated bottom bar"),
+  );
+  assert.match(finalPhoneOverrides, /\.sidebar\s*\{[^}]*height:\s*64px !important;[^}]*padding:\s*5px 7px !important;/s);
+  assert.match(finalPhoneOverrides, /:global\(\.app-layout\):has\(> \.sidebar\)[\s\S]*?padding-bottom:\s*calc\(64px \+ max\(40px, env\(safe-area-inset-bottom, 0px\)\) \+ 16px\) !important/);
   assert.match(navigationCss, /\.mobileLink,\s*\.moreTrigger\s*\{[^}]*min-height:\s*46px/s);
   assert.match(navigationCss, /\.mobileMorePanel\s*\{[^}]*overflow-y:\s*auto/s);
   assert.match(navigationCss, /\.mobileMorePanel \.moreLink,[\s\S]*?min-height:\s*44px !important/);
@@ -128,10 +132,61 @@ test("mobile bottom navigation is compact and layered above page content", () =>
     resolve(root, "src/components/community-navigation.module.css"),
     "utf8",
   );
+  const referenceCss = readFileSync(
+    resolve(root, "src/app/reference-social-gui.css"),
+    "utf8",
+  );
 
-  assert.match(navigationCss, /\.sidebar\s*\{[^}]*position:\s*fixed;[^}]*z-index:\s*1000;/s);
-  assert.match(navigationCss, /\.sidebar\s*\{[^}]*height:\s*calc\(64px \+ env\(safe-area-inset-bottom,0px\)\)/s);
+  assert.match(navigationCss, /\.sidebar\s*\{[^}]*position:\s*fixed;[^}]*z-index:\s*1200;/s);
+  assert.match(navigationCss, /\.mobileBar\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*1;/s);
+  assert.match(navigationCss, /\.mobileLink,\.moreTrigger\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*2;/s);
+  const finalPhoneOverrides = navigationCss.slice(
+    navigationCss.lastIndexOf("/* Phones use the dedicated bottom bar"),
+  );
+  assert.match(finalPhoneOverrides, /\.sidebar\s*\{[^}]*height:\s*64px !important;[^}]*padding:\s*5px 7px !important;/s);
+  assert.match(finalPhoneOverrides, /:global\(\.app-layout\):has\(> \.sidebar\)[\s\S]*?padding-bottom:\s*calc\(64px \+ max\(40px, env\(safe-area-inset-bottom, 0px\)\) \+ 16px\) !important/);
   assert.match(navigationCss, /\.mobileLink,\.moreTrigger\s*\{[^}]*min-height:\s*46px/s);
   assert.match(navigationCss, /\.mobileIcon\s*\{\s*width:\s*23px;\s*height:\s*23px;/);
   assert.match(navigationCss, /\.mobileMorePanel\s*\{[^}]*z-index:\s*1010;/s);
+  assert.match(navigationCss, /@media\s*\(max-width:\s*820px\)[\s\S]*?\.mobileMorePanel\s*\{[^}]*position:\s*absolute;[^}]*bottom:\s*calc\(100% \+ 14px\)/s);
+  assert.match(referenceCss, /@media\s*\(max-width:\s*820px\)[\s\S]*?body \.app-layout:has\(\.reference-right-rail\) > aside\[aria-label="TIZIBANE navigation"\]\s*\{[^}]*z-index:\s*1200;/s);
+});
+
+
+test("phone navigation clears Android system bars even when safe-area inset is zero", () => {
+  const navigationCss = readFileSync(
+    resolve(root, "src/components/community-navigation.module.css"),
+    "utf8",
+  );
+  const referenceCss = readFileSync(
+    resolve(root, "src/app/reference-social-gui.css"),
+    "utf8",
+  );
+
+  assert.match(navigationCss, /inset:\s*auto 0 max\(40px, env\(safe-area-inset-bottom,0px\)\)/);
+  assert.match(navigationCss, /padding-bottom:\s*calc\(64px \+ max\(40px, env\(safe-area-inset-bottom,0px\)\) \+ 16px\)/);
+  assert.match(referenceCss, /inset:\s*auto 0 max\(40px, env\(safe-area-inset-bottom, 0px\)\)/);
+  assert.match(referenceCss, /height:\s*64px;[\s\S]*?padding:\s*4px 8px;/);
+});
+
+test("mobile hides fixed desktop secondary rail and its floating Back/Top controls", () => {
+  const navigationCss = readFileSync(
+    resolve(root, "src/components/community-navigation.module.css"),
+    "utf8",
+  );
+  assert.match(navigationCss, /@media \(max-width:\s*820px\)[\s\S]*?\.secondaryRail\s*\{\s*display:\s*none !important;\s*\}/);
+  assert.match(navigationCss, /\.mobileMorePanel\s*\{[\s\S]*?bottom:\s*calc\(100% \+ 14px\) !important/);
+});
+
+test("landscape phone navigation keeps the foreground stacking level", () => {
+  const referenceCss = readFileSync(
+    resolve(root, "src/app/reference-social-gui.css"),
+    "utf8",
+  );
+  const landscapeNavigationRule = referenceCss.match(
+    /@media\s*\(orientation:\s*landscape\)[\s\S]*?body \.app-layout:has\(\.reference-right-rail\) > aside\[aria-label="TIZIBANE navigation"\]\s*\{([^}]*)\}/,
+  );
+  assert.ok(landscapeNavigationRule, "Landscape phone navigation rule must exist");
+  assert.match(landscapeNavigationRule[1], /z-index:\s*1200;/);
+  assert.doesNotMatch(landscapeNavigationRule[1], /z-index:\s*100;/);
 });
