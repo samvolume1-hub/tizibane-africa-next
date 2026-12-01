@@ -33,11 +33,16 @@ export default async function PeoplePage({searchParams}:{searchParams:Promise<{q
  let profileQuery=supabase.from("profiles").select("id,handle,display_name,bio,location,avatar_path,cover_path,avatar_color,initials").neq("id",user.id);
  if(q)profileQuery=profileQuery.or("display_name.ilike.%"+q+"%,handle.ilike.%"+q+"%").order("display_name",{ascending:true}).limit(80);
 
+ const candidateProfileBatches=!q&&!discoverySignalsResult.error&&candidateIds.length
+   ?await Promise.all(Array.from({length:Math.ceil(candidateIds.length/200)},(_,batch)=>
+      profileQuery.in("id",candidateIds.slice(batch*200,(batch+1)*200))))
+   :[];
  const profileResult=q
    ?await profileQuery
-   :!discoverySignalsResult.error&&candidateIds.length
-     ?await profileQuery.in("id",candidateIds)
-     :{data:[],error:discoverySignalsResult.error??null};
+   :{
+      data:candidateProfileBatches.flatMap(batch=>batch.data??[]),
+      error:candidateProfileBatches.find(batch=>batch.error)?.error??discoverySignalsResult.error??null,
+    };
  const blockedIds=new Set((blockedResult.data??[]).map(b=>b.blocked_id));
  const preferences=new Map((preferenceResult.data??[]).map(p=>[p.member_id,p]));
  const friendships=(friendResult.data??[]) as Friendship[],follows=(followResult.data??[]) as Follow[];
