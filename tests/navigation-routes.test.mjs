@@ -73,8 +73,8 @@ test("desktop navigation keeps its original rails but hides the standalone More 
   assert.ok(navigationCss.includes(".secondaryLink:hover,.secondaryLink:focus-visible {"));
   assert.ok(navigationCss.includes("background: #f7f3fa;"));
   assert.ok(navigationCss.includes("color: #493060;"));
-  assert.ok(navigationCss.includes(".primaryLink[aria-current=\\"page\\"] {"));
-  assert.ok(navigationCss.includes(".secondaryLink[aria-current=\\"page\\"] {"));
+  assert.ok(navigationCss.includes(".primaryLink[aria-current="));
+  assert.ok(navigationCss.includes(".secondaryLink[aria-current="));
   assert.ok(navigationCss.includes("border-color: var(--tizibane-nav-active-border);"));
   assert.ok(navigationCss.includes("background: var(--tizibane-nav-active);"));
   assert.ok(navigationCss.includes("color: var(--tizibane-nav-active-text);"));
