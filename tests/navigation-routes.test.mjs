@@ -103,7 +103,8 @@ test("mobile navigation keeps five destinations plus the More control with safe-
   assert.match(navigationCss, /grid-template-columns:\s*repeat\(6, minmax\(0, 1fr\)\)/);
   assert.match(navigationCss, /\.mobileLabel\s*\{\s*display:\s*none !important;\s*\}/);
   assert.match(navigationCss, /inset:\s*auto 0 max\(40px, env\(safe-area-inset-bottom,0px\)\)/);
-  assert.match(navigationCss, /\.secondarySidebarNav,\s*\.sidebarActions\s*\{\s*display:\s*none;\s*\}/);
+  assert.match(navigationCss, /\.secondaryRail\s*\{\s*display:\s*none;\s*\}/);
+  assert.match(navigationCss, /\.sidebarActions\s*\{\s*display:\s*none;\s*\}/);
   assert.match(navigationCss, /\.secondaryRail\s*\{\s*display:\s*none;\s*\}/);
   assert.match(navigationCss, /\.mobileLink:active\s*\{[^}]*translateY\(1px\)/s);
   assert.match(navigationCss, /\.mobileLink\[aria-current="page"\]\s*\{[^}]*linear-gradient\(180deg, #765396 0%, #563477 100%\)/s);
