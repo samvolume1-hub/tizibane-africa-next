@@ -1379,8 +1379,17 @@
 
 
 /* Phones use the dedicated bottom bar and More tray. Hide the desktop fixed
-   secondary rail (including Back/Top utilities) so it cannot cover page content. */
+   secondary rail (including Back/Top utilities) so it cannot cover page content.
+   These final declarations intentionally follow the legacy compact-phone overrides. */
 @media (max-width: 820px) {
+  :global(.app-layout):has(> .sidebar) {
+    padding-bottom: calc(64px + max(40px, env(safe-area-inset-bottom, 0px)) + 16px) !important;
+  }
+  .sidebar {
+    height: 64px !important;
+    min-height: 64px !important;
+    padding: 5px 7px !important;
+  }
   .secondaryRail { display: none !important; }
   .mobileMorePanel {
     bottom: calc(100% + 14px) !important;
