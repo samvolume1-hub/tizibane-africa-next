@@ -11,14 +11,14 @@ import { ReportControl } from "../report-control";
 import { PendingIconButton } from "@/components/pending-icon-button";
 import { filterDiscoveryPeople, rankDiscoveryPeople } from "@/lib/member-discovery";
 
-type Profile={id:string;handle:string|null;display_name:string;bio:string;location:string;avatar_path:string|null;cover_path:string|null;avatar_color:string;initials:string};
+type Profile={id:string;handle:string|null;display_name:string;bio:string;location:string;avatar_path:string|null;cover_path:string|null;avatar_color:string;initials:string;discoverable_interests?:string[]};
 type Friendship={id:string;requester_id:string;recipient_id:string;status:string};
 type Follow={followed_id:string};
 function safeSearch(value:string){return value.slice(0,50).replace(/[^a-zA-Z0-9_ -]/g,"").trim();}
 export default async function PeoplePage({searchParams}:{searchParams:Promise<{q?:string;status?:string;error?:string}>}){
  const params=await searchParams,q=safeSearch(params.q??""),supabase=await createClient(),{data:{user}}=await supabase.auth.getUser();if(!user)redirect("/login");
  const [discoverySignalsResult,friendResult,followResult,blockedResult,preferenceResult,ownProfileResult,discoveryPreferencesResult]=await Promise.all([
-  supabase.rpc("get_member_discovery_signals"),
+  supabase.rpc("get_member_discovery_candidates"),
   supabase.from("friendships").select("id,requester_id,recipient_id,status").or("requester_id.eq."+user.id+",recipient_id.eq."+user.id),
   supabase.from("follows").select("followed_id").eq("follower_id",user.id),
   supabase.from("blocked_users").select("blocked_id").eq("blocker_id",user.id),
@@ -26,9 +26,10 @@ export default async function PeoplePage({searchParams}:{searchParams:Promise<{q
   supabase.from("profiles").select("location,bio").eq("id",user.id).maybeSingle(),
   supabase.from("member_discovery_preferences").select("interests").eq("user_id",user.id).maybeSingle(),
  ]);
- const discoverySignals=(discoverySignalsResult.data??[]) as {member_id:string;mutual_connections:number}[];
+ const discoverySignals=(discoverySignalsResult.data??[]) as {member_id:string;mutual_connections:number;discoverable_interests:string[]}[];
  const mutualConnectionCounts=new Map(discoverySignals.map(row=>[row.member_id,row.mutual_connections]));
- const candidateIds=discoverySignals.slice(0,150).map(row=>row.member_id);
+ const discoverableInterestByMember=new Map(discoverySignals.map(row=>[row.member_id,row.discoverable_interests??[]]));
+ const candidateIds=discoverySignals.map(row=>row.member_id);
  let profileQuery=supabase.from("profiles").select("id,handle,display_name,bio,location,avatar_path,cover_path,avatar_color,initials").neq("id",user.id);
  if(q)profileQuery=profileQuery.or("display_name.ilike.%"+q+"%,handle.ilike.%"+q+"%").order("display_name",{ascending:true}).limit(80);
 
@@ -47,7 +48,7 @@ export default async function PeoplePage({searchParams}:{searchParams:Promise<{q
  const excludedRecommendationIds=new Set([...acceptedIds,...pendingIds,...followedIds,...mutedIds,...blockedIds]);
  const visibleProfiles=((profileResult.data??[]) as Profile[]).filter(p=>!blockedIds.has(p.id));
  const profiles=q?visibleProfiles:rankDiscoveryPeople(
-   filterDiscoveryPeople(visibleProfiles,excludedRecommendationIds),
+   filterDiscoveryPeople(visibleProfiles.map(p=>({...p,discoverable_interests:discoverableInterestByMember.get(p.id)??[]})),excludedRecommendationIds),
    {interests:discoveryPreferencesResult.data?.interests,location:ownProfileResult.data?.location,bio:ownProfileResult.data?.bio,mutualConnections:mutualConnectionCounts},
  ).slice(0,80);
  const incoming=friendships.filter(f=>f.recipient_id===user.id&&f.status==="pending");
