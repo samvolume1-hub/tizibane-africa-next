@@ -860,7 +860,7 @@ html[data-theme="dark"] .app-layout .premium-content :is(
 html[data-theme="dark"] .app-layout .premium-content :is(
   .premium-intro>p,.premium-package-note,.premium-pricing-note,
   .premium-process p,.premium-audience-card p,.premium-seller-details,
-  .premium-seller-email,.premium-product-category,.community-credit
+  .premium-seller-email,.premium-product-category
 ) {
   color: #e0d4eb !important;
   -webkit-text-fill-color: #e0d4eb !important;
