@@ -1420,8 +1420,7 @@
     gap: clamp(8px, 2.8vw, 18px) !important;
   }
 
-  .mobileLink,
-  .moreTrigger {
+  .mobileLink {
     width: 100% !important;
     min-width: 0 !important;
     min-height: 48px !important;
@@ -1449,9 +1448,10 @@
 @media (max-width: 360px) {
   .sidebar { padding-left: 8px !important; padding-right: 8px !important; }
   .mobileBar { gap: 6px !important; }
-  .mobileLink,.moreTrigger { min-width: 48px !important; }
+  .mobileLink { min-width: 48px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mobileLink,.moreTrigger { transition: none !important; }
+  .mobileLink { transition: none !important; }
+  .mobileMorePanel { display: none !important; }
 }
