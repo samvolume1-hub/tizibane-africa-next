@@ -158,7 +158,7 @@ body{
 /* Responsive refinements: layouts reflow automatically on resize and rotation. */
 html{width:100%;min-width:320px;-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-gutter:stable}
 body{width:100%;min-width:320px;overflow-x:hidden}
-main,section,article,aside,header,footer{min-width:0}
+main,section,article,aside,header{min-width:0}
 img,video,canvas,svg{max-width:100%}
 .brand{flex:none;min-width:0;gap:9px}
 .brand-mark{width:42px;height:42px;flex:none;border-radius:9px;display:grid;place-items:center}
@@ -2502,7 +2502,7 @@ main > .landing-contacts a:focus-visible {
 }
 
 
-/* Contact menus expand in the normal page flow so the footer is never obscured. */
+/* Contact menus expand in the normal page flow so they are never obscured. */
 main > .landing-contacts .landing-contact {
   position: static;
   display: flex;
