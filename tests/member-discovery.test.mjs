@@ -64,12 +64,19 @@ test("directory search remains available when recommendation-only data fails", a
   assert.match(directory, /!q&&\(discoverySignalsResult\.error\|\|preferenceResult\.error\)/);
 });
 
-test("mutual counts exclude private or blocked mutual connections", async () => {
-  const migration = await readFile(resolve("supabase/migrations/20261201130100_smart_discovery_mutual_visibility_guard.sql"), "utf8");
-  assert.match(migration, /private\.can_view_profile\([\s\S]*f\.recipient_id[\s\S]*\)/);
-  assert.match(migration, /from public\.blocked_users b/i);
-  assert.match(migration, /b\.blocker_id = p\.id/);
-  assert.match(migration, /b\.blocked_id = p\.id/);
+test("mutual discovery migrations keep the definer helper private from the start", async () => {
+  const initial = await readFile(resolve("supabase/migrations/20261201124940_smart_discovery_mutual_signals.sql"), "utf8");
+  const boundary = await readFile(resolve("supabase/migrations/20261201125232_smart_discovery_private_rpc_boundary.sql"), "utf8");
+  const finalGuard = await readFile(resolve("supabase/migrations/20261201130100_smart_discovery_mutual_visibility_guard.sql"), "utf8");
+  assert.match(initial, /create or replace function private\.get_member_discovery_signals\(\)/i);
+  assert.doesNotMatch(initial, /create or replace function public\.get_member_discovery_signals\(\)/i);
+  assert.match(boundary, /security invoker/i);
+  for (const migration of [boundary, finalGuard]) {
+    assert.match(migration, /private\.can_view_profile\(/);
+    assert.match(migration, /from public\.blocked_users b/i);
+    assert.match(migration, /b\.blocker_id = p\.id/);
+    assert.match(migration, /b\.blocked_id = p\.id/);
+  }
 });
 
 test("interest keywords match complete words, not accidental substrings", () => {
