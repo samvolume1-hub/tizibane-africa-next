@@ -383,8 +383,18 @@
 :global(html[data-theme="dark"]) .primaryLink[aria-current="page"] .iconContainer { border-color: #8969a0; background: #493158; color: #fff; }
 :global(html[data-theme="dark"]) .sidebarFoot { border-color: #44334f; color: #b7a8c2; }
 :global(html[data-theme="dark"]) .secondaryRail { border-color: #4c3959; }
-:global(html[data-theme="dark"]) .secondaryLink { color: #c2b3ce; }
-:global(html[data-theme="dark"]) .secondaryLink:hover,:global(html[data-theme="dark"]) .secondaryLink:focus-visible { background: #3a2948; color: #fff; }
+:global(html[data-theme="dark"]) .secondaryLink { color: var(--tizibane-nav-text); }
+:global(html[data-theme="dark"]) .secondaryLink:hover,:global(html[data-theme="dark"]) .secondaryLink:focus-visible {
+  background: #3a2948;
+  color: #fff;
+}
+:global(html[data-theme="dark"]) .secondaryLink:hover .secondaryIcon,
+:global(html[data-theme="dark"]) .secondaryLink:focus-visible .secondaryIcon {
+  color: #e3d2ef;
+}
+:global(html[data-theme="dark"]) .secondaryLink[aria-current="page"] .secondaryIcon {
+  color: #fff;
+}
 :global(html[data-theme="dark"]) .secondaryLink[aria-current="page"] { background: #493158; color: #fff; }
 :global(html[data-theme="dark"]) .railDivider { background: #4b3957; }
 :global(html[data-theme="dark"]) .utilityButton { color: #c3b4ce; }
