@@ -64,7 +64,13 @@ test("desktop navigation keeps its rails and both rails share identical button m
   assert.ok(navigationCss.includes("display: none !important;"));
   assert.ok(navigationSource.includes("className={styles.mobileMorePanel}"));
   assert.ok(navigationSource.includes('<nav className={styles.secondaryRail} aria-label="More community destinations">'));
+  assert.ok(navigationSource.includes('<div className={styles.primaryNav}>'));
   assert.ok(navigationSource.includes("className={styles.primaryLink}"));
+  assert.doesNotMatch(navigationCss, /secondaryLink|secondaryIcon|secondaryLabel|railDivider/);
+  assert.doesNotMatch(navigationCss, /top:\s*78px|margin-top:\s*78px/);
+  assert.match(navigationCss, /\.secondaryRail\s*\{[\s\S]*?position:\s*sticky;[\s\S]*?top:\s*0;/);
+  assert.match(navigationCss, /\.secondaryRail\s*\{[\s\S]*?height:\s*100dvh;[\s\S]*?margin-top:\s*0;/);
+  assert.match(navigationCss, /\.secondaryRail \.utilityTopLink\s*\{[\s\S]*?margin-top:\s*auto;/);
   assert.ok(!navigationSource.includes("className={styles.secondaryLink}"));
   assert.ok(navigationSource.includes('secondaryItems.filter((item) => item.key !== "settings").map'));
   assert.ok(navigationSource.includes("<AppPageControls />"));
@@ -83,7 +89,8 @@ test("desktop navigation keeps its rails and both rails share identical button m
   assert.ok(navigationCss.includes(':global(html[data-theme="dark"]) .primaryLink:hover'));
   assert.ok(navigationCss.includes(':global(html[data-theme="dark"]) .primaryLink[aria-current="page"]'));
   assert.ok(navigationCss.includes("grid-template-columns: 232px minmax(0, 1fr) 232px;"));
-  assert.ok(navigationCss.includes("padding: 8px 14px;"));
+  assert.ok(navigationCss.includes("padding: 22px 14px 18px;"));
+  assert.ok(navigationCss.includes("justify-content: space-evenly;"));
   assert.ok(navigationCss.includes("gap: 8px;"));
 });
 
@@ -129,8 +136,8 @@ test("mobile navigation keeps five destinations plus the More control with safe-
   assert.match(navigationCss, /\.sidebarActions\s*\{\s*display:\s*none;\s*\}/);
   assert.match(navigationCss, /\.mobileLink:active,[\s\S]*?\.moreTrigger:active\s*\{[^}]*translateY\(1px\)/s);
   assert.match(navigationCss, /\.mobileLink\[aria-current="page"\],[\s\S]*?linear-gradient\(180deg, #765396 0%, #563477 100%\)/s);
-  assert.match(navigationCss, /\.secondaryRail\s*\{\s*position:\s*fixed;/);
-  assert.match(navigationCss, /\.secondaryRail\s*\{\s*position:\s*sticky;[\s\S]*?grid-column:\s*3;/);
+  assert.doesNotMatch(navigationCss, /\.secondaryRail\s*\{\s*position:\s*fixed;/);
+  assert.match(navigationCss, /\.secondaryRail\s*\{[\s\S]*?position:\s*sticky;[\s\S]*?grid-column:\s*3;/);
   assert.doesNotMatch(navigationCss, /:global\(\.app-layout\):has\(\.reference-right-rail\) > \.secondaryRail\s*\{\s*display:\s*none/);
   assert.match(referenceCss, /@media\s*\(max-width:\s*820px\)[\s\S]*?body \.app-layout:has\(\.reference-right-rail\) > aside\[aria-label="TIZIBANE navigation"\]\s*\{[^}]*z-index:\s*1200;/s);
 
