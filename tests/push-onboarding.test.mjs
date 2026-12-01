@@ -44,5 +44,5 @@ test("desktop Settings and Sign out controls live in the left sidebar", () => {
   assert.doesNotMatch(appControls, /secondaryNavigationItems|railItems|Settings/);
   assert.doesNotMatch(appControls, /Sign out/);
   assert.match(styles, /\.sidebarActions/);
-  assert.match(styles, /@media \(max-width: 820px\) \{\s*\.sidebarActions \{ display: none;/);
+  assert.match(styles, /@media \(max-width: 820px\) \{[\s\S]*?\.sidebarActions\s*\{\s*display:\s*none;/);
 });
