@@ -40,10 +40,11 @@ export async function saveDiscoveryPreferences(
   userId: string,
   interests: string[],
   country: string,
+  interestsDiscoverable = false,
 ): Promise<{ ok: boolean; error: unknown }> {
   const { data, error } = await supabase
     .from("member_discovery_preferences")
-    .upsert({ user_id: userId, interests, country, updated_at: new Date().toISOString() }, { onConflict: "user_id" })
+    .upsert({ user_id: userId, interests, country, interests_discoverable: interestsDiscoverable, updated_at: new Date().toISOString() }, { onConflict: "user_id" })
     .select("user_id")
     .maybeSingle();
   return { ok: Boolean(data?.user_id) && !error, error };
