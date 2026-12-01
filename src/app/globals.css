@@ -214,14 +214,6 @@ img,video,canvas,svg{max-width:100%}
   .app-content{max-width:1200px}
 }
 
-/* Discreet luxury-style creator signature */
-
-.footer 
-.auth-wrap 
-@media(min-width:768px){
-  
-}
-
 /* Approved community photography — explicit image elements avoid CSS-only blank canvases */
 .hero-art-photo{background:linear-gradient(145deg,#29163a,#120d1c);border-color:rgba(240,198,113,.65);box-shadow:0 24px 70px rgba(16,7,28,.42),0 0 38px rgba(216,181,107,.16);isolation:isolate}
 .groups-welcome{position:relative;overflow:hidden;background:#21152d;border-color:rgba(216,181,107,.45);box-shadow:0 18px 45px rgba(0,0,0,.22);isolation:isolate}
@@ -3422,9 +3414,8 @@ main > .landing-contacts .landing-contact-panel a {
 }
 
 
-/* Unified authenticated-app canvas and landing-matched footer.
-   Solid lavender keeps rendering lightweight; the darker tone separates
-   the page canvas from its lighter foreground cards. */
+/* Unified authenticated-app canvas. Solid lavender keeps rendering lightweight;
+   the darker tone separates the page canvas from its lighter foreground cards. */
 .app-layout {
   background-color: #d2c0df !important;
   background-image: none !important;
