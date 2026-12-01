@@ -143,3 +143,38 @@ test("mobile bottom navigation is compact and layered above page content", () =>
   assert.match(navigationCss, /@media\s*\(max-width:\s*820px\)[\s\S]*?\.mobileMorePanel\s*\{[^}]*position:\s*absolute;[^}]*bottom:\s*calc\(100% \+ 14px\)/s);
   assert.match(referenceCss, /@media\s*\(max-width:\s*820px\)[\s\S]*?body \.app-layout:has\(\.reference-right-rail\) > aside\[aria-label="TIZIBANE navigation"\]\s*\{[^}]*z-index:\s*1200;/s);
 });
+
+
+test("phone navigation clears Android system bars even when safe-area inset is zero", () => {
+  const navigationCss = readFileSync(
+    resolve(root, "src/components/community-navigation.module.css"),
+    "utf8",
+  );
+  const referenceCss = readFileSync(
+    resolve(root, "src/app/reference-social-gui.css"),
+    "utf8",
+  );
+
+  assert.match(navigationCss, /inset:\s*auto 0 max\(40px, env\(safe-area-inset-bottom,0px\)\)/);
+  assert.match(navigationCss, /padding-bottom:\s*calc\(64px \+ max\(40px, env\(safe-area-inset-bottom,0px\)\) \+ 16px\)/);
+  assert.match(referenceCss, /inset:\s*auto 0 max\(40px, env\(safe-area-inset-bottom, 0px\)\)/);
+  assert.match(referenceCss, /height:\s*64px;[\s\S]*?padding:\s*4px 8px;/);
+});
+
+test("mobile hides fixed desktop secondary rail and its floating Back/Top controls", () => {
+  const navigationCss = readFileSync(
+    resolve(root, "src/components/community-navigation.module.css"),
+    "utf8",
+  );
+  assert.match(navigationCss, /@media \(max-width:\s*820px\)[\s\S]*?\.secondaryRail\s*\{\s*display:\s*none !important;\s*\}/);
+  assert.match(navigationCss, /\.mobileMorePanel\s*\{[\s\S]*?bottom:\s*calc\(100% \+ 14px\) !important/);
+});
+
+test("landscape phone navigation keeps the foreground stacking level", () => {
+  const referenceCss = readFileSync(
+    resolve(root, "src/app/reference-social-gui.css"),
+    "utf8",
+  );
+  assert.match(referenceCss, /@media \(orientation:\s*landscape\)[\s\S]*?z-index:\s*1200;/);
+  assert.doesNotMatch(referenceCss, /@media \(orientation:\s*landscape\)[\s\S]*?z-index:\s*100;/);
+});
