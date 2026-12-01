@@ -32,9 +32,9 @@ test("every navigation destination resolves to an existing Next.js page", () => 
   }
 });
 
-test("mobile navigation contains four primary destinations plus the More control", () => {
-  assert.equal(mobileNavigationItems.length, 4);
-  assert.equal(new Set(mobileNavigationItems.map((item) => item.key)).size, 4);
+test("mobile navigation contains the original five primary destinations", () => {
+  assert.equal(mobileNavigationItems.length, 5);
+  assert.equal(new Set(mobileNavigationItems.map((item) => item.key)).size, 5);
   const primaryKeys = new Set(primaryNavigationItems.map((item) => item.key));
   for (const item of mobileNavigationItems) assert.ok(primaryKeys.has(item.key));
 });
@@ -121,7 +121,7 @@ test("Escape closes More and restores focus to the matching trigger", () => {
 
   assert.match(navigationSource, /useRef<HTMLButtonElement>\(null\)/);
   assert.match(navigationSource, /desktopMoreTriggerRef/);
-  assert.match(navigationSource, /mobileMoreTriggerRef/);
+  assert.doesNotMatch(navigationSource, /mobileMoreTriggerRef/);
   assert.match(navigationSource, /if \(moreOpen\)[\s\S]*?window\.matchMedia\("\(max-width: 820px\)"\)\.matches[\s\S]*?\.current\?\.focus\(\)/);
   assert.doesNotMatch(navigationSource, /id="tizibane-more-destinations"[\s\S]*?onKeyDown=/);
 });
@@ -202,6 +202,7 @@ test("phone navigation is icon-only with five evenly distributed controls and sa
   assert.match(resculpt, /\.mobileLabel\s*\{\s*display:\s*none !important;\s*\}/);
   assert.match(resculpt, /min-height:\s*48px !important/);
   assert.match(resculpt, /height:\s*calc\(64px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
-  assert.equal(mobileNavigationItems.length, 4);
-  assert.ok(primaryNavigationItems.some((item) => item.key === "groups"));
+  assert.equal(mobileNavigationItems.length, 5);
+  assert.deepEqual(mobileNavigationItems.map((item) => item.key), ["home", "profile", "people", "messages", "groups"]);
+  assert.doesNotMatch(readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8"), /mobileMoreTrigger|More destinations/);
 });
