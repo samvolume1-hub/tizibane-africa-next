@@ -5131,10 +5131,7 @@ main > .landing-contacts .landing-contact-panel a {
   max-width: calc(100% - 60px) !important;
   align-self: auto !important;
 }
-.app-layout .community-home-page .home-welcome-copy h1,
-.app-layout .community-home-page .home-welcome-copy p {
-  white-space: nowrap !important;
-}
+
 @media (max-width: 540px) {
   .app-layout .community-home-page .home-welcome-copy {
     left: 14px !important;
@@ -5162,10 +5159,7 @@ main > .landing-contacts .landing-contact-panel a {
   max-width: calc(100% - 2px) !important;
   margin: 0 !important;
 }
-.app-layout .community-home-page .home-welcome-copy h1,
-.app-layout .community-home-page .home-welcome-copy p {
-  white-space: nowrap !important;
-}
+
 @media (max-width: 540px) {
   .app-layout .community-home-page .home-welcome-copy {
     max-width: 100% !important;
