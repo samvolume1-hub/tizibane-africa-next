@@ -339,7 +339,7 @@ export default async function Home({
                   <span className="reference-story-caption">{story.caption || "A moment shared with the community"}</span>
                   <span className="reference-story-open">View stories <span aria-hidden="true">↗</span></span>
                 </Link>;
-              })() : <div className="reference-story-empty"><span className="reference-story-empty-icon">✦</span><strong>Your community, in the moment.</strong><p>Photo stories shared by members will appear here.</p><Link href="/home/stories">Create a story</Link></div>}
+              })() : <div className="reference-story-empty"><span className="reference-story-empty-icon">✦</span><strong>Your community, in the moment.</strong><p>Photo stories shared by members will appear here.</p></div>}
             </aside>
           </div>
           <RoyaltyCopyright />
@@ -366,7 +366,7 @@ export default async function Home({
         </section>
         <section className="reference-rail-card">
           <div className="reference-rail-heading"><h2>Coming up</h2><Link href="/home/events">See all</Link></div>
-          {upcomingEvents.length ? upcomingEvents.slice(0, 2).map((event) => <Link className="reference-event-row" href="/home/events" key={event.id}><span className="reference-event-date"><strong>{new Date(event.starts_at).toLocaleDateString("en-ZM", { day: "2-digit" })}</strong><small>{new Date(event.starts_at).toLocaleDateString("en-ZM", { month: "short" })}</small></span><span><strong>{event.name}</strong><small>{event.location || event.category || "Community event"}</small></span></Link>) : <p className="reference-rail-empty">New community events will appear here.</p>}
+          {upcomingEvents.length ? upcomingEvents.slice(0, 2).map((event) => <Link className="reference-event-row" href={"/home/events#event-" + event.id} key={event.id}><span className="reference-event-date"><strong>{new Date(event.starts_at).toLocaleDateString("en-ZM", { day: "2-digit" })}</strong><small>{new Date(event.starts_at).toLocaleDateString("en-ZM", { month: "short" })}</small></span><span><strong>{event.name}</strong><small>{event.location || event.category || "Community event"}</small></span></Link>) : <p className="reference-rail-empty">New community events will appear here.</p>}
         </section>
       </aside>
     </main>
