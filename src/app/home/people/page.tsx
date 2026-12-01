@@ -35,7 +35,8 @@ export default async function PeoplePage({searchParams}:{searchParams:Promise<{q
 
  const candidateProfileBatches=!q&&!discoverySignalsResult.error&&candidateIds.length
    ?await Promise.all(Array.from({length:Math.ceil(candidateIds.length/200)},(_,batch)=>
-      profileQuery.in("id",candidateIds.slice(batch*200,(batch+1)*200))))
+      supabase.from("profiles").select("id,handle,display_name,bio,location,avatar_path,cover_path,avatar_color,initials")
+        .neq("id",user.id).in("id",candidateIds.slice(batch*200,(batch+1)*200))))
    :[];
  const profileResult=q
    ?await profileQuery
