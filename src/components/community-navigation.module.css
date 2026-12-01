@@ -1440,6 +1440,7 @@
   }
 
   .mobileMorePanel {
+    display: none !important;
     bottom: calc(100% + 14px) !important;
     max-height: min(420px, calc(100dvh - 100px - env(safe-area-inset-bottom, 0px))) !important;
   }
@@ -1453,5 +1454,4 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mobileLink { transition: none !important; }
-  .mobileMorePanel { display: none !important; }
 }
