@@ -65,7 +65,11 @@ test("original side and bottom navigation controls use compact responsive sizing
   assert.match(navigationCss, /--tizibane-nav-target:\s*40px/);
   assert.match(navigationCss, /--tizibane-nav-icon:\s*21px/);
   assert.match(navigationCss, /\.secondaryLink\s*\{[^}]*min-height:\s*34px/s);
-  assert.match(navigationCss, /\.sidebar\s*\{[^}]*height:\s*calc\(64px \+ env\(safe-area-inset-bottom,0px\)\)/s);
+  const finalPhoneOverrides = navigationCss.slice(
+    navigationCss.lastIndexOf("/* Phones use the dedicated bottom bar"),
+  );
+  assert.match(finalPhoneOverrides, /\.sidebar\s*\{[^}]*height:\s*64px !important;[^}]*padding:\s*5px 7px !important;/s);
+  assert.match(finalPhoneOverrides, /:global\(\.app-layout\):has\(> \.sidebar\)[\s\S]*?padding-bottom:\s*calc\(64px \+ max\(40px, env\(safe-area-inset-bottom, 0px\)\) \+ 16px\) !important/);
   assert.match(navigationCss, /\.mobileLink,\s*\.moreTrigger\s*\{[^}]*min-height:\s*46px/s);
   assert.match(navigationCss, /\.mobileMorePanel\s*\{[^}]*overflow-y:\s*auto/s);
   assert.match(navigationCss, /\.mobileMorePanel \.moreLink,[\s\S]*?min-height:\s*44px !important/);
