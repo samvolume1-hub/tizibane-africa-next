@@ -1498,3 +1498,11 @@
   justify-content: center;
   padding: 5px;
 }
+
+
+/* Reserve only enough room for the compact, conditional Top utility. */
+@media (min-width: 821px) {
+  :global(.app-layout):has(> .sidebar):not(:has(.reference-right-rail)) > :global(.app-main) {
+    padding-right: 70px;
+  }
+}
