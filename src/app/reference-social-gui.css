@@ -1617,6 +1617,14 @@ html[data-theme="dark"] body .app-layout .profile-page .profile-page-hero {
   flex: 0 0 20px;
 }
 
+/* Keep the Home Add Story camera crisp white, overriding any inherited icon tint. */
+.app-layout .community-home-page .reference-story-list > .reference-add-story .reference-story-add svg,
+.app-layout .community-home-page .reference-story-list > .reference-add-story .reference-story-add svg path,
+.app-layout .community-home-page .reference-story-list > .reference-add-story .reference-story-add svg circle {
+  stroke: #ffffff !important;
+  fill: none !important;
+}
+
 .app-layout .reference-story-open,
 .app-layout .reference-community-cta a {
   color: #ffffff !important;
