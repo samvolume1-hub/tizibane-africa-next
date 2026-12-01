@@ -429,8 +429,7 @@ html:not([data-theme="dark"]) .app-layout .mobile-more-panel > a {
 
 /* Immersive story actions keep their photo-safe dark face inside the app shell. */
 body .app-layout .reference-stories-page .immersive-story-heading button,
-body .app-layout .reference-stories-page .immersive-story-heading summary,
-body .app-layout .reference-stories-page .story-viewer-footer nav a {
+body .app-layout .reference-stories-page .immersive-story-heading summary {
   border: 1px solid rgba(255,255,255,.72);
   border-radius: 999px;
   background-color: rgba(35,22,52,.92);
@@ -561,8 +560,7 @@ body .app-layout :is(
   nav[aria-label="Mobile navigation"] a:not(.reference-top-avatar),
   nav[aria-label="More community destinations"] a:not(.reference-top-avatar),
   .reference-top-actions > a:not(.reference-top-avatar),
-  .reference-stories-page .immersive-story-heading summary,
-  .reference-stories-page .story-viewer-footer nav a
+  .reference-stories-page .immersive-story-heading summary
 ):is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
   opacity: .56 !important;
   cursor: not-allowed !important;
