@@ -1606,7 +1606,7 @@ html[data-theme="dark"] body .app-layout .profile-page .profile-page-hero {
   overflow: hidden;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 820px) {
   .app-layout .reference-story-list > .reference-add-story {
     flex-basis: 62px;
     width: 62px;
