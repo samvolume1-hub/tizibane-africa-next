@@ -182,8 +182,8 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   background: linear-gradient(145deg,#8618f4,#4d0ac4);
   color: #fff;
   box-shadow: 0 5px 12px rgba(94, 20, 205, .24);
-  font-size: 30px;
-  font-weight: 300;
+  font-size: 19px;
+  font-weight: 400;
 }
 .reference-stories-empty { align-self: center; margin: 0; color: #77708e; font-size: 11px; }
 .reference-home-columns {
