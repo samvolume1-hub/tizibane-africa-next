@@ -1417,7 +1417,7 @@
 /* Requested scope correction: desktop keeps its original navigation layout,
    with only the unwanted standalone More button removed. The phone More control
    remains available in the bottom bar. */
-@media (min-width: 821px) {
+@media (min-width: 1101px) {
   .desktopMoreTrigger { display: none !important; }
 }
 
