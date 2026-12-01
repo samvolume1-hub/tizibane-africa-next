@@ -1458,3 +1458,32 @@
 @media (prefers-reduced-motion: reduce) {
   .mobileLink { transition: none !important; }
 }
+
+
+/* Navigation consolidation: destinations live in one sidebar list.
+   No separate More trigger or overflow tray is rendered. */
+.sidebar {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.primaryNav {
+  overflow: visible;
+  flex: 0 0 auto;
+}
+.secondarySidebarNav {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 5px;
+  padding: 0 0 8px;
+}
+@media (max-width: 1100px) and (min-width: 821px) {
+  .secondaryRail { display: flex; }
+  :global(.app-layout):has(> .sidebar):not(:has(.reference-right-rail)) > :global(.app-main) {
+    padding-right: 190px;
+  }
+}
+@media (max-width: 820px) {
+  .sidebar { overflow: visible; }
+  .secondarySidebarNav,
+  .sidebarActions { display: none; }
+}
