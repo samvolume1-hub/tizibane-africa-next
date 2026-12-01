@@ -135,7 +135,7 @@ test("More tray restores focus to its actual opener and dismisses on Escape or o
 
   assert.match(navigationSource, /const moreTriggerRef = useRef<HTMLButtonElement>\(null\)/);
   assert.match(navigationSource, /moreTriggerRef\.current = event\.currentTarget/);
-  assert.match(navigationSource, /moreTriggerRef\.current\?\.focus\(\)/);
+  assert.match(navigationSource, /opener\.focus\(\)/);
   assert.match(navigationSource, /const desktopMoreTriggerRef = useRef<HTMLButtonElement>\(null\)/);
   assert.match(navigationSource, /const mobileMoreTriggerRef = useRef<HTMLButtonElement>\(null\)/);
   assert.match(navigationSource, /opener\?\.getClientRects\(\)\.length/);
