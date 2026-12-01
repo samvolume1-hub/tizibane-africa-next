@@ -1333,7 +1333,10 @@ html[data-theme="dark"] .profile-page .social-profile-about small { color: #e2d7
 }
 .reference-stories-page .story-viewer-progress,
 .reference-stories-page .immersive-story-heading,
-.reference-stories-page .immersive-story-caption,
+.reference-stories-page .immersive-story-caption {
+  position: relative;
+  z-index: 1;
+}
 .reference-stories-page .story-viewer-progress {
   position: absolute;
   top: 13px;
@@ -1406,7 +1409,6 @@ html[data-theme="dark"] .reference-stories-page .immersive-story-card {
     min-height: min(78dvh,760px);
     border-radius: 16px;
   }
-  
 }
 
 .reference-person-suggestion { align-items: center; }
