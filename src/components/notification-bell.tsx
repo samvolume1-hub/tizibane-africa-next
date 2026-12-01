@@ -55,6 +55,8 @@ export function NotificationBell({ userId }: { userId?: string }) {
     if (!activeUserId) return;
     let alive = true;
     const topic = "notification-bell:" + activeUserId;
+    const handleNotificationsRead = () => { void refreshUnreadCount(); };
+    window.addEventListener("tizibane:notifications-read", handleNotificationsRead);
     const channel = supabase.channel(topic, { config: { private: false } });
 
     channel.on("postgres_changes", {
@@ -83,6 +85,7 @@ export function NotificationBell({ userId }: { userId?: string }) {
 
     return () => {
       alive = false;
+      window.removeEventListener("tizibane:notifications-read", handleNotificationsRead);
       void supabase.removeChannel(channel);
     };
   }, [activeUserId, refreshUnreadCount, seenStorageKey, supabase]);
