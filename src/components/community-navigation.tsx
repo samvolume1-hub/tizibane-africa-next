@@ -45,7 +45,23 @@ export function CommunityNavigation({ active }: { active: string }) {
           ))}
         </nav>
 
-<div className={styles.sidebarActions} aria-label="Account controls">
+        <div className={styles.sectionLabel}>Explore more</div>
+        <nav className={styles.secondarySidebarNav} aria-label="More community destinations">
+          {secondaryItems.filter((item) => item.key !== "settings").map((item) => (
+            <Link
+              key={item.key}
+              href={item.href}
+              className={styles.primaryLink}
+              aria-current={active === item.key ? "page" : undefined}
+              title={item.label}
+            >
+              <span className={styles.iconContainer}><NavigationIcon name={item.key} /></span>
+              <span className={styles.primaryLabel}>{item.label}</span>
+            </Link>
+          ))}
+        </nav>
+
+        <div className={styles.sidebarActions} aria-label="Account controls">
           <Link
             href="/home/settings"
             className={styles.sidebarAction}
