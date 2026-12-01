@@ -70,7 +70,7 @@ test("Messages and Notifications have one clear destination control each", () =>
   const homeSource = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
   const homeLayout = readFileSync(resolve(root, "src/app/home/layout.tsx"), "utf8");
 
-  assert.match(navigationSource, /const primaryItems = primaryNavigationItems;/);
+  assert.match(navigationSource, /primaryNavigationItems\.filter\(\(item\) => item\.key !== "notifications"\)/);
   assert.doesNotMatch(homeSource, /href="\/home\/(messages|notifications|profile)"/);
   assert.match(homeLayout, /<NotificationBell userId=\{user\?\.id \?\? ""\} \/>/);
 });
