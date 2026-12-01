@@ -82,7 +82,7 @@ export default async function Home({
     supabase.from("events").select("id,name,category,location,starts_at,is_public").eq("is_public", true).gte("ends_at", new Date().toISOString()).order("starts_at", { ascending: true }).limit(2),
     supabase.from("community_activity").select("id,actor_id,event_type,target_type,target_id,created_at").order("created_at", { ascending: false }).limit(12),
     supabase.from("stories").select("id,author_id,caption,photo_path,created_at,expires_at").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(120),
-    supabase.rpc("get_member_discovery_signals"),
+    supabase.rpc("get_member_discovery_candidates"),
     supabase.from("friendships").select("requester_id,recipient_id,status").or("requester_id.eq." + user.id + ",recipient_id.eq." + user.id),
     supabase.from("follows").select("followed_id").eq("follower_id", user.id),
     supabase.from("blocked_users").select("blocked_id").eq("blocker_id", user.id),
@@ -95,9 +95,10 @@ export default async function Home({
   const mutedMemberIds = new Set((preferenceResult.data ?? []).map((row) => row.member_id as string));
   const featuredGroups = (groupPreviewResult.data ?? []) as HomeGroup[];
   const blockedIds = new Set((blockedPeopleResult.data ?? []).map((row) => row.blocked_id as string));
-  const discoverySignals = (discoverySignalsResult.data ?? []) as { member_id: string; mutual_connections: number }[];
+  const discoverySignals = (discoverySignalsResult.data ?? []) as { member_id: string; mutual_connections: number; discoverable_interests: string[] }[];
   const mutualConnectionCounts = new Map(discoverySignals.map((row) => [row.member_id, row.mutual_connections]));
-  const discoveryCandidateIds = discoverySignals.slice(0, 150).map((row) => row.member_id);
+  const discoverableInterestByMember = new Map(discoverySignals.map((row) => [row.member_id, row.discoverable_interests ?? []]));
+  const discoveryCandidateIds = discoverySignals.map((row) => row.member_id);
   const candidateProfileQuery = !discoverySignalsResult.error && discoveryCandidateIds.length
     ? supabase.from("profiles").select("id,display_name,handle,bio,location,avatar_path,initials,avatar_color").in("id", discoveryCandidateIds)
     : null;
@@ -118,7 +119,13 @@ export default async function Home({
     && !friendshipResult.error && !followResult.error && !blockedPeopleResult.error && !preferenceResult.error;
   const suggestedPeople = suggestionsAvailable
     ? rankDiscoveryPeople(
-        filterDiscoveryPeople((candidateProfilesResult.data ?? []) as SuggestedPerson[], excludedSuggestionIds),
+        filterDiscoveryPeople(
+          ((candidateProfilesResult.data ?? []) as SuggestedPerson[]).map((person) => ({
+            ...person,
+            discoverable_interests: discoverableInterestByMember.get(person.id) ?? [],
+          })),
+          excludedSuggestionIds,
+        ),
         {
           interests: discoveryPreferences?.interests,
           location: ownProfile?.location,
