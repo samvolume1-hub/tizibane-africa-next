@@ -175,6 +175,10 @@ test("landscape phone navigation keeps the foreground stacking level", () => {
     resolve(root, "src/app/reference-social-gui.css"),
     "utf8",
   );
-  assert.match(referenceCss, /@media \(orientation:\s*landscape\)[\s\S]*?z-index:\s*1200;/);
-  assert.doesNotMatch(referenceCss, /@media \(orientation:\s*landscape\)[\s\S]*?z-index:\s*100;/);
+  const landscapeNavigationRule = referenceCss.match(
+    /@media\s*\(orientation:\s*landscape\)[\s\S]*?body \.app-layout:has\(\.reference-right-rail\) > aside\[aria-label="TIZIBANE navigation"\]\s*\{([^}]*)\}/,
+  );
+  assert.ok(landscapeNavigationRule, "Landscape phone navigation rule must exist");
+  assert.match(landscapeNavigationRule[1], /z-index:\s*1200;/);
+  assert.doesNotMatch(landscapeNavigationRule[1], /z-index:\s*100;/);
 });
