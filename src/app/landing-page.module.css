@@ -351,8 +351,7 @@
 
 
 /* Optional Dark Mode — public landing page.
-   Image artwork and the photographic footer remain untouched; only text-bearing
-   surfaces switch to the shared plum palette. */
+   Image artwork remains unchanged; text-bearing surfaces switch to the shared plum palette. */
 :global(html[data-theme="dark"]) .page:global(.tizibane-landing) {
   color: #f7f1fb !important;
   background: #120e19 !important;
