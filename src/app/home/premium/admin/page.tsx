@@ -142,7 +142,6 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
             </div> : <div className="premium-admin-actions"><form action={moderateSpotlightSubmission} className="content-menu-form"><input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value={item.status === "approved" ? "rejected" : "approved"}/><label>Review note<textarea name="admin_note" rows={2} maxLength={1000} defaultValue={item.admin_note}/></label><PendingIconButton className="btn" label={item.status === "approved" ? "Unpublish submission" : "Approve submission"} pendingLabel="Updating…">{item.status === "approved" ? "Unpublish" : "Approve & publish"}</PendingIconButton></form></div>}
           </article>)}</div>}
       </section>
-      <footer className="community-credit">Developed by Royalty For the Zambian community.</footer>
     </div>
   </section></main>;
 }
