@@ -1534,3 +1534,43 @@ html[data-theme="dark"] body .app-layout .profile-page .profile-page-hero {
 
 /* Keep small profile/story avatars cropped to their circular/square frames;
    these are identity thumbnails, not full-photo content cards. */
+
+
+/* Desktop-only coexistence of the restored destination rail and Home overview.
+   The right navigation rail owns column three. At narrower desktop widths the
+   Home overview follows the feed; on wide desktops it gets its own fourth track.
+   Tablet and phone breakpoints are intentionally not touched. */
+@media (min-width: 1101px) and (max-width: 1499px) {
+  body .app-layout:has(.reference-right-rail) {
+    grid-template-columns: 232px minmax(0, 1fr) 180px;
+    column-gap: 16px;
+  }
+
+  body .app-layout:has(.reference-right-rail) > .reference-right-rail {
+    position: static;
+    grid-column: 2;
+    grid-row: 2;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 18px 22px 32px;
+  }
+}
+
+@media (min-width: 1500px) {
+  body .app-layout:has(.reference-right-rail) {
+    grid-template-columns: 232px minmax(0, 1fr) 180px 318px;
+    column-gap: 16px;
+  }
+
+  body .app-layout:has(.reference-right-rail) > .reference-right-rail {
+    position: sticky;
+    grid-column: 4;
+    grid-row: 1;
+    height: 100vh;
+    overflow-y: auto;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 16px 24px 4px;
+  }
+}
