@@ -1,4 +1,3 @@
-import { RoyaltyCopyright } from "@/components/royalty-copyright";
 import Link from "next/link";
 import { Brand } from "@/components/brand";
 import { ScrollReveal } from "@/components/scroll-reveal";
@@ -97,10 +96,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <footer className={`footer ${styles.footer}`}>
-        <span className="footer-tagline">Connect. Belong. Grow.</span>
-        <RoyaltyCopyright />
-      </footer>
     </main>
   );
 }
