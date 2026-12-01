@@ -2,7 +2,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { CommunityNavigation } from "@/components/community-navigation";
-import { RoyaltyCopyright } from "@/components/royalty-copyright";
 
 type Activity = { id: number; actor_id: string | null; event_type: string; target_type: string; target_id: string; created_at: string };
 export default async function CommunityActivityPage() {
@@ -29,7 +28,6 @@ export default async function CommunityActivityPage() {
         const href = item.target_type === "group" ? "/home/groups/" + item.target_id : item.target_type === "event" ? "/home/events" : "/home";
         return <article className="feature-activity-row" key={item.id}><span className="feature-activity-icon" aria-hidden="true">{item.target_type === "group" ? "◈" : item.target_type === "event" ? "◇" : "✦"}</span><div><p><strong>A community member</strong> {label}{target ? <>: <Link href={href}>{target}</Link></> : null}</p><time>{new Date(item.created_at).toLocaleString("en-ZM", { dateStyle: "medium", timeStyle: "short" })}</time></div><Link href={href} className="home-view-all">View ↗</Link></article>;
       })}</div> : <div className="empty-state"><div className="empty-symbol">◷</div><h3>The community is just getting started.</h3><p>Public discussions, groups and events will appear here as members take part.</p></div>}
-      <RoyaltyCopyright/>
-    </div>
+</div>
   </section></main>;
 }
