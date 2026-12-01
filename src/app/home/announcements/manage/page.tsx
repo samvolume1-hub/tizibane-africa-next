@@ -3,7 +3,6 @@ import { PendingIconButton } from "@/components/pending-icon-button";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { CommunityNavigation } from "@/components/community-navigation";
-import { RoyaltyCopyright } from "@/components/royalty-copyright";
 import { createAnnouncement, editAnnouncement, updateAnnouncementStatus, toggleAnnouncementPin, deleteAnnouncement, broadcastAnnouncement } from "../announcement-actions";
 
 type Announcement = { id: string; title: string; body: string; status: string; is_pinned: boolean; expires_at: string | null; created_at: string; published_at: string | null; broadcasted_at: string | null };
@@ -50,7 +49,6 @@ export default async function ManageAnnouncements({ searchParams }: { searchPara
             </form>
           </details></article>) : <p className="home-empty-preview">Your drafts and published notices will appear here.</p>}
       </section>
-      <RoyaltyCopyright/>
-    </div>
+</div>
   </section></main>;
 }
