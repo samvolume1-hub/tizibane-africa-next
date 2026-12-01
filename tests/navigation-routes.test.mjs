@@ -57,6 +57,7 @@ test("every page active key is represented in the shared navigation config", () 
 test("desktop navigation keeps its original rails but hides the standalone More control", () => {
   const navigationSource = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const navigationCss = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
+  const controls = readFileSync(resolve(root, "src/components/app-page-controls.tsx"), "utf8");
 
   assert.match(navigationCss, /\.secondaryRail/);
   assert.match(navigationSource, /className={styles\.desktopMoreTrigger}/);
