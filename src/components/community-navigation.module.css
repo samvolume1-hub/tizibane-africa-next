@@ -129,61 +129,24 @@
 .primaryLabel { overflow: hidden; color: inherit; font: 700 14.6px/1.3 "DM Sans",sans-serif; text-overflow: ellipsis; white-space: nowrap; }
 .sidebarFoot { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid #eee8f1; color: #988da0; font: 540 10.8px/1.4 "DM Sans",sans-serif; }
 .secondaryRail {
-  position: fixed;
+  position: sticky;
   z-index: 60;
-  top: 78px;
-  right: 14px;
-  bottom: 24px;
+  top: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  width: 164px;
-  gap: 12px;
-  overflow-y: auto;
-  padding: 8px 0 8px 9px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+  overflow: visible;
+  padding: 22px 14px 18px;
   border: 1px solid var(--tizibane-nav-border);
   border-radius: 14px;
   background: var(--tizibane-nav-surface);
   box-shadow: var(--tizibane-nav-shadow);
   backdrop-filter: blur(14px);
 }
-.secondaryLink {
-  display: flex;
-  flex: 0 0 auto;
-  min-height: 42px;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-  padding: 5px 9px;
-  border-radius: 9px;
-  color: var(--tizibane-nav-text);
-  text-decoration: none;
-  transition: background .16s ease,color .16s ease;
-}
-.secondaryLink {
-  border: 1px solid transparent;
-  background: transparent;
-}
-.secondaryLink:hover,.secondaryLink:focus-visible {
-  border-color: transparent;
-  background: #f7f3fa;
-  color: #493060;
-  outline: none;
-}
-.secondaryLink[aria-current="page"] {
-  border-color: var(--tizibane-nav-active-border);
-  background: var(--tizibane-nav-active);
-  color: var(--tizibane-nav-active-text);
-  font-weight: 750;
-}
-.secondaryIcon {
-  flex: 0 0 var(--tizibane-nav-icon);
-  width: var(--tizibane-nav-icon);
-  height: var(--tizibane-nav-icon);
-  color: var(--tizibane-nav-accent);
-}
-.secondaryLabel { min-width: 0; overflow: visible; color: inherit; font: 700 13px/1.2 "DM Sans",sans-serif; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
-.railDivider { height: 1px; margin: 2px 5px; background: #eee8f1; }
 .utilityButton {
   display: flex;
   flex: 0 0 auto;
@@ -368,7 +331,7 @@
   .mobileIcon { width: 21px; height: 21px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .primaryLink,.secondaryLink { transition: none; }
+  .primaryLink { transition: none; }
 }
 :global(html[data-theme="dark"]) .sidebar {
   border-color: #44334f;
@@ -386,24 +349,6 @@
 :global(html[data-theme="dark"]) .primaryLink[aria-current="page"] .iconContainer { border-color: #8969a0; background: #493158; color: #fff; }
 :global(html[data-theme="dark"]) .sidebarFoot { border-color: #44334f; color: #b7a8c2; }
 :global(html[data-theme="dark"]) .secondaryRail { border-color: #4c3959; }
-:global(html[data-theme="dark"]) .secondaryLink { color: var(--tizibane-nav-text); }
-:global(html[data-theme="dark"]) .secondaryLink:hover,:global(html[data-theme="dark"]) .secondaryLink:focus-visible {
-  background: #30223b;
-  color: #fff;
-}
-:global(html[data-theme="dark"]) .secondaryLink:hover .secondaryIcon,
-:global(html[data-theme="dark"]) .secondaryLink:focus-visible .secondaryIcon {
-  color: #e3d2ef;
-}
-:global(html[data-theme="dark"]) .secondaryLink[aria-current="page"] .secondaryIcon {
-  color: #fff;
-}
-:global(html[data-theme="dark"]) .secondaryLink[aria-current="page"] {
-  border-color: #654d76;
-  background: #392747;
-  color: #fff;
-}
-:global(html[data-theme="dark"]) .railDivider { background: #4b3957; }
 :global(html[data-theme="dark"]) .utilityButton { color: #c3b4ce; }
 :global(html[data-theme="dark"]) .utilityButton:hover,:global(html[data-theme="dark"]) .utilityButton:focus-visible { background: #3a2948; color: #fff; }
 :global(html[data-theme="dark"]) .moreLink { border-color: #624b70; background: #382744; color: #f5edf9; }
@@ -511,11 +456,6 @@
   .sidebarFoot {
     margin-top: auto;
   }
-  .secondaryRail {
-    top: 78px;
-    bottom: 24px;
-    transform: none;
-  }
 }
 
 /* Use the available desktop sidebar height to balance the LEFT navigation only.
@@ -554,18 +494,20 @@
   }
 
   .secondaryRail {
-    position: sticky;
     grid-column: 3;
     grid-row: 1;
     align-self: start;
-    top: 78px;
-    right: auto;
-    bottom: auto;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin-top: 0;
+  }
+
+  .secondaryRail .utilityTopLink {
     width: 100%;
-    height: calc(100dvh - 102px);
-    max-height: calc(100dvh - 102px);
-    margin-top: 78px;
-    transform: none;
+    margin-top: auto;
+    appearance: none;
+    text-align: left;
+    cursor: pointer;
   }
 }
 
@@ -573,7 +515,6 @@
 /* Tactile navigation controls — deliberately scoped to the two desktop rails. */
 @media (min-width: 821px) {
   .primaryLink,
-  .secondaryLink,
   .sidebarAction,
   .utilityButton {
     position: relative;
@@ -592,7 +533,6 @@
   }
 
   .primaryLink:hover,
-  .secondaryLink:hover,
   .sidebarAction:hover,
   .utilityButton:hover {
     transform: translateY(-1px);
@@ -604,7 +544,6 @@
   }
 
   .primaryLink:active,
-  .secondaryLink:active,
   .sidebarAction:active,
   .utilityButton:active {
     transform: translateY(0) scale(.985);
@@ -614,7 +553,6 @@
   }
 
   .primaryLink[aria-current="page"],
-  .secondaryLink[aria-current="page"],
   .sidebarAction[aria-current="page"] {
     border-color: #65477d;
     background: linear-gradient(180deg, #68458a 0%, #4e2d69 100%);
@@ -637,7 +575,6 @@
   }
 
   .primaryLink:focus-visible,
-  .secondaryLink:focus-visible,
   .sidebarAction:focus-visible,
   .utilityButton:focus-visible {
     outline: 2px solid #906bb0;
@@ -647,7 +584,6 @@
 
 @media (min-width: 821px) {
   :global(html[data-theme="dark"]) .primaryLink,
-  :global(html[data-theme="dark"]) .secondaryLink,
   :global(html[data-theme="dark"]) .sidebarAction,
   :global(html[data-theme="dark"]) .utilityButton {
     border-color: #574263;
@@ -660,7 +596,6 @@
   }
 
   :global(html[data-theme="dark"]) .primaryLink:hover,
-  :global(html[data-theme="dark"]) .secondaryLink:hover,
   :global(html[data-theme="dark"]) .sidebarAction:hover,
   :global(html[data-theme="dark"]) .utilityButton:hover {
     border-color: #806295;
@@ -672,14 +607,12 @@
   }
 
   :global(html[data-theme="dark"]) .primaryLink:active,
-  :global(html[data-theme="dark"]) .secondaryLink:active,
   :global(html[data-theme="dark"]) .sidebarAction:active,
   :global(html[data-theme="dark"]) .utilityButton:active {
     box-shadow: 0 1px 4px rgba(0,0,0,.35) inset;
   }
 
   :global(html[data-theme="dark"]) .primaryLink[aria-current="page"],
-  :global(html[data-theme="dark"]) .secondaryLink[aria-current="page"],
   :global(html[data-theme="dark"]) .sidebarAction[aria-current="page"] {
     border-color: #a17bb8;
     background: linear-gradient(180deg, #765095 0%, #55356f 100%);
@@ -698,7 +631,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .primaryLink,
-  .secondaryLink,
   .sidebarAction,
   .utilityButton {
     transition: none;
@@ -1015,21 +947,7 @@
 
   .primaryLabel { font-size: 13.4px; }
 
-  .secondaryRail {
-    gap: 6px;
-    padding: 7px 0 7px 8px;
-  }
-
-  .secondaryLink {
-    min-height: 34px;
-    gap: 8px;
-    padding: 4px 8px;
-    border-radius: 8px;
-  }
-
-  .secondaryLabel { font-size: 13px; }
-
-  .utilityButton {
+.utilityButton {
     min-height: 32px;
     gap: 8px;
     padding: 4px 8px;
@@ -1138,7 +1056,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .primaryLink,
-  .secondaryLink,
   .sidebarAction,
   .utilityButton,
   .mobileMorePanel .moreLink,
@@ -1474,22 +1391,4 @@
 }
 
 
-/* Desktop right rail: use a matching grid track and inner width, with the
-   same vertical rhythm as the left rail. Button geometry and states come
-   directly from the shared primaryLink rules. */
-@media (min-width: 1101px) {
-  .secondaryRail {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 8px 14px;
-    gap: 8px;
-  }
 
-  .secondaryRail .utilityTopLink {
-    width: 100%;
-    margin-top: auto;
-    appearance: none;
-    text-align: left;
-    cursor: pointer;
-  }
-}

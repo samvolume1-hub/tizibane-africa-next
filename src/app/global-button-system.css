@@ -68,8 +68,8 @@ body .app-layout :is(
   nav[aria-label="Main navigation"] button,
   nav[aria-label="Mobile navigation"] a:not(.reference-top-avatar),
   nav[aria-label="Mobile navigation"] button,
-  nav[aria-label="Additional destinations and page controls"] a:not(.reference-top-avatar),
-  nav[aria-label="Additional destinations and page controls"] button,
+  nav[aria-label="More community destinations"] a:not(.reference-top-avatar),
+  nav[aria-label="More community destinations"] button,
   .reference-top-actions > a:not(.reference-top-avatar),
   .reference-story-open,
   .reference-community-cta a,
@@ -287,7 +287,7 @@ body .app-layout :is(
   a[class*="button"],
   nav[aria-label="Main navigation"] a,
   nav[aria-label="Mobile navigation"] a,
-  nav[aria-label="Additional destinations and page controls"] a
+  nav[aria-label="More community destinations"] a
 ):is([aria-pressed="true"], [aria-current="page"], [aria-selected="true"]):not([aria-busy="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(:disabled):not([aria-disabled="true"]) {
   border-color: var(--tz-button-primary-border);
   background-color: var(--tz-button-primary-bottom);
@@ -326,7 +326,7 @@ body .app-layout :is(
   [role="switch"],
   nav[aria-label="Main navigation"] a,
   nav[aria-label="Mobile navigation"] a,
-  nav[aria-label="Additional destinations and page controls"] a,
+  nav[aria-label="More community destinations"] a,
   .reference-top-actions > a:not(.reference-top-avatar),
   .mobile-bottom-nav .mobile-more-menu > summary
 ):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-pressed="true"]):not([aria-current="page"]):not([aria-selected="true"]):not([aria-expanded="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):hover {
@@ -387,8 +387,8 @@ html[data-theme="dark"] .app-layout .mobile-more-panel > a,
 html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a,
 html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a,
 html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button,
-html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and page controls"] a,
-html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and page controls"] button {
+html[data-theme="dark"] .app-layout nav[aria-label="More community destinations"] a,
+html[data-theme="dark"] .app-layout nav[aria-label="More community destinations"] button {
   border: 1px solid var(--tz-button-primary-border) !important;
   background-color: transparent !important;
   background-image:
@@ -404,7 +404,7 @@ html[data-theme="dark"] .app-layout .mobile-bottom-nav > a.active,
 html[data-theme="dark"] .app-layout .mobile-more-panel > a.active,
 html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a[aria-current="page"],
 html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a[aria-current="page"],
-html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and page controls"] a[aria-current="page"] {
+html[data-theme="dark"] .app-layout nav[aria-label="More community destinations"] a[aria-current="page"] {
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,0) 50%),
     linear-gradient(145deg, #9874b3, #62427f) !important;
@@ -495,7 +495,7 @@ body .app-layout :is(button, a, summary, [role="button"], [role="switch"], [role
     .messages-back-to-chats,
     nav[aria-label="Main navigation"] a:not(.reference-top-avatar),
     nav[aria-label="Mobile navigation"] a:not(.reference-top-avatar),
-    nav[aria-label="Additional destinations and page controls"] a:not(.reference-top-avatar),
+    nav[aria-label="More community destinations"] a:not(.reference-top-avatar),
     .mobile-bottom-nav .mobile-more-menu > summary,
     .reference-stories-page .immersive-story-heading summary
   ) {
@@ -559,7 +559,7 @@ body .app-layout :is(
   a[class*="action"]:not(.reference-top-avatar),
   nav[aria-label="Main navigation"] a:not(.reference-top-avatar),
   nav[aria-label="Mobile navigation"] a:not(.reference-top-avatar),
-  nav[aria-label="Additional destinations and page controls"] a:not(.reference-top-avatar),
+  nav[aria-label="More community destinations"] a:not(.reference-top-avatar),
   .reference-top-actions > a:not(.reference-top-avatar),
   .reference-stories-page .immersive-story-heading summary,
   .reference-stories-page .story-viewer-footer nav a
@@ -579,8 +579,8 @@ html[data-theme="dark"] .app-layout .mobile-bottom-nav .mobile-more-menu > summa
 html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a:is([aria-disabled="true"], [aria-busy="true"]),
 html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a:is([aria-disabled="true"], [aria-busy="true"]),
 html[data-theme="dark"] .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button:is([disabled], [aria-disabled="true"], [aria-busy="true"]),
-html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and page controls"] a:is([aria-disabled="true"], [aria-busy="true"]),
-html[data-theme="dark"] .app-layout nav[aria-label="Additional destinations and page controls"] button:is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
+html[data-theme="dark"] .app-layout nav[aria-label="More community destinations"] a:is([aria-disabled="true"], [aria-busy="true"]),
+html[data-theme="dark"] .app-layout nav[aria-label="More community destinations"] button:is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
   opacity: .56 !important;
   cursor: not-allowed !important;
   box-shadow: none !important;
@@ -595,8 +595,8 @@ html:not([data-theme="dark"]) .app-layout .mobile-bottom-nav .mobile-more-menu >
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a:is([aria-disabled="true"], [aria-busy="true"]),
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a:is([aria-disabled="true"], [aria-busy="true"]),
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button:is([disabled], [aria-disabled="true"], [aria-busy="true"]),
-html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] a:is([aria-disabled="true"], [aria-busy="true"]),
-html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] button:is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
+html:not([data-theme="dark"]) .app-layout nav[aria-label="More community destinations"] a:is([aria-disabled="true"], [aria-busy="true"]),
+html:not([data-theme="dark"]) .app-layout nav[aria-label="More community destinations"] button:is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
   opacity: .56 !important;
   cursor: not-allowed !important;
   box-shadow: none !important;

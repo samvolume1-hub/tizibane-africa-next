@@ -40,7 +40,7 @@ test("primary actions, navigation, menu items and known app CTAs are covered", (
     '[role="button"]', '[role="menuitem"]',
     'nav[aria-label="Main navigation"] a',
     'nav[aria-label="Mobile navigation"] a',
-    'nav[aria-label="Additional destinations and page controls"] a',
+    'nav[aria-label="More community destinations"] a',
     ".reference-top-actions > a:not(.reference-top-avatar)",
     ".photo-picker", ".messages-open-full", ".messages-back-to-chats",
     ".reference-story-open", ".reference-community-cta a", ".reference-add-story",
