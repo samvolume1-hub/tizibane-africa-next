@@ -19,6 +19,47 @@ export const INTEREST_KEYWORDS: Record<string, string[]> = {
 const IGNORED_WORDS = new Set(["about","after","again","also","and","are","because","been","being","but","can","could","did","does","for","from","have","here","how","into","its","just","like","more","most","not","our","out","over","same","some","than","that","the","their","them","then","there","these","they","this","those","through","too","very","was","were","what","when","where","which","who","will","with","would","you","your"]);
 export const wordsIn = (value: string) => (value.toLowerCase().match(/[a-z0-9]{3,}/g) ?? []).filter((word) => !IGNORED_WORDS.has(word));
 
+export type DiscoveryPerson = { id: string; display_name: string; bio?: string | null; location?: string | null };
+export type DiscoveryPersonContext = {
+  interests?: string[] | null;
+  bio?: string | null;
+  location?: string | null;
+  mutualConnections?: ReadonlyMap<string, number>;
+};
+
+export function scoreDiscoveryPerson(person: DiscoveryPerson, context: DiscoveryPersonContext = {}): number {
+  const mutualConnections = context.mutualConnections?.get(person.id) ?? 0;
+  const candidateWords = new Set(wordsIn(person.bio ?? ""));
+  const ownBioWords = new Set(wordsIn(context.bio ?? ""));
+  const sharedBioWords = [...candidateWords].filter((word) => ownBioWords.has(word)).length;
+  const selectedInterests = (context.interests ?? []).filter((interest) => interest in INTEREST_KEYWORDS);
+  const sharedInterests = selectedInterests.filter((interest) =>
+    INTEREST_KEYWORDS[interest].some((keyword) => candidateWords.has(keyword)),
+  ).length;
+  const ownLocation = String(context.location ?? "").trim().toLocaleLowerCase();
+  const candidateLocation = String(person.location ?? "").trim().toLocaleLowerCase();
+  const sharedLocation = ownLocation.length >= 2 && ownLocation === candidateLocation ? 1 : 0;
+  return mutualConnections * 8 + sharedInterests * 5 + sharedLocation * 3 + Math.min(sharedBioWords, 6) * 0.5;
+}
+
+export function rankDiscoveryPeople<T extends DiscoveryPerson>(
+  people: T[],
+  context: DiscoveryPersonContext = {},
+): T[] {
+  return [...people].sort((a, b) =>
+    scoreDiscoveryPerson(b, context) - scoreDiscoveryPerson(a, context)
+    || a.display_name.localeCompare(b.display_name),
+  );
+}
+
+export function filterDiscoveryPeople<T extends DiscoveryPerson>(
+  people: T[],
+  excludedMemberIds: Iterable<string>,
+): T[] {
+  const excluded = new Set(excludedMemberIds);
+  return people.filter((person) => !excluded.has(person.id));
+}
+
 export type DiscoveryPost = { id: string; body: string; created_at: string };
 export type DiscoveryReaction = { post_id: string; user_id: string };
 export type DiscoveryComment = { post_id: string; author_id: string };
