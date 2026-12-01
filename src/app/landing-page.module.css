@@ -189,53 +189,6 @@
 .featureCopy p { margin: 9px 0 17px; color: #685a70; font-size: 13.2px; line-height: 1.65; }
 .featureLink { margin-top: auto; color: #76518b; font-size: 12.1px; font-weight: 900; letter-spacing: .04em; }
 .featureLink span { margin-left: 4px; }
-/* WELCOME FOOTER — deliberately slim, with both text elements on one line. */
-.page :global(> .footer) {
-  min-height: 0 !important;
-  display: flex !important;
-  flex-direction: row !important;
-  flex-wrap: nowrap !important;
-  justify-content: center !important;
-  align-items: center !important;
-  gap: 6px clamp(8px, 1.6vw, 18px) !important;
-  padding: 8px 14px !important;
-  border-top: 1px solid rgba(255,255,255,.42) !important;
-  background:
-    linear-gradient(110deg, rgba(20, 5, 39, .76) 0%, rgba(42, 12, 68, .69) 52%, rgba(20, 5, 39, .76) 100%),
-    url("/images/stockvault-sharing-sharing-on-social-media-modern-communications269936.jpg") center center / cover no-repeat !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-  text-align: center !important;
-  white-space: nowrap !important;
-  font-size: clamp(9px, 1.05vw, 12px) !important;
-  line-height: 1.2 !important;
-}
-.page :global(> .footer .footer-tagline) {
-  flex: 0 0 auto !important;
-  margin: 0 !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-  font-weight: 800 !important;
-  font-size: inherit !important;
-  letter-spacing: .035em !important;
-  white-space: nowrap !important;
-  text-shadow: 0 2px 8px rgba(0,0,0,.75) !important;
-}
-.page :global(> .footer .royalty-copyright) {
-  flex: 0 0 auto !important;
-  width: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-  font-size: inherit !important;
-  line-height: 1.2 !important;
-  letter-spacing: .045em !important;
-  white-space: nowrap !important;
-  text-shadow: 0 2px 8px rgba(0,0,0,.85) !important;
-}
-
 /* Account actions are overlaid on the lower edge of the hero photograph. */
 .heroImageActions {
   position: absolute;
@@ -322,8 +275,6 @@
   .featureCopy h3 { font-size: 17.6px; }
   .featureCopy p { font-size: 12.1px; margin: 7px 0 12px; }
   .featureLink { font-size: 11px; }
-  .page :global(> .footer) { flex-direction: row !important; flex-wrap: nowrap !important; gap: 5px 8px !important; padding: 8px 7px !important; font-size: clamp(8px, 2.4vw, 10px) !important; }
-  .page :global(> .footer .footer-tagline), .page :global(> .footer .royalty-copyright) { letter-spacing: 0 !important; white-space: nowrap !important; }
   .heroImageActions { bottom: 14px; padding-inline: 9px; }
   .heroImageActions :global(.welcome-top-actions) { gap: 8px !important; }
   .heroImageActions :global(.welcome-top-actions .btn) { min-width: 125px !important; min-height: 42px !important; padding: 9px 13px !important; font-size: 12px !important; }
@@ -400,8 +351,7 @@
 
 
 /* Optional Dark Mode — public landing page.
-   Image artwork and the photographic footer remain untouched; only text-bearing
-   surfaces switch to the shared plum palette. */
+   Image artwork remains unchanged; text-bearing surfaces switch to the shared plum palette. */
 :global(html[data-theme="dark"]) .page:global(.tizibane-landing) {
   color: #f7f1fb !important;
   background: #120e19 !important;
