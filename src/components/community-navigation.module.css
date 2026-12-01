@@ -159,9 +159,28 @@
   text-decoration: none;
   transition: background .16s ease,color .16s ease;
 }
-.secondaryLink:hover,.secondaryLink:focus-visible { background: #f5f0f8; color: #4f3268; outline: none; }
-.secondaryLink[aria-current="page"] { background: var(--tizibane-nav-active); color: var(--tizibane-nav-accent); }
-.secondaryIcon { flex: 0 0 var(--tizibane-nav-icon); width: var(--tizibane-nav-icon); height: var(--tizibane-nav-icon); }
+.secondaryLink {
+  border: 1px solid transparent;
+  background: transparent;
+}
+.secondaryLink:hover,.secondaryLink:focus-visible {
+  border-color: transparent;
+  background: #f7f3fa;
+  color: #493060;
+  outline: none;
+}
+.secondaryLink[aria-current="page"] {
+  border-color: var(--tizibane-nav-active-border);
+  background: var(--tizibane-nav-active);
+  color: var(--tizibane-nav-active-text);
+  font-weight: 750;
+}
+.secondaryIcon {
+  flex: 0 0 var(--tizibane-nav-icon);
+  width: var(--tizibane-nav-icon);
+  height: var(--tizibane-nav-icon);
+  color: var(--tizibane-nav-accent);
+}
 .secondaryLabel { overflow: hidden; color: inherit; font: 700 14px/1.25 "DM Sans",sans-serif; text-overflow: ellipsis; white-space: nowrap; }
 .railDivider { height: 1px; margin: 2px 5px; background: #eee8f1; }
 .utilityButton {
@@ -364,9 +383,23 @@
 :global(html[data-theme="dark"]) .primaryLink[aria-current="page"] .iconContainer { border-color: #8969a0; background: #493158; color: #fff; }
 :global(html[data-theme="dark"]) .sidebarFoot { border-color: #44334f; color: #b7a8c2; }
 :global(html[data-theme="dark"]) .secondaryRail { border-color: #4c3959; }
-:global(html[data-theme="dark"]) .secondaryLink { color: #c2b3ce; }
-:global(html[data-theme="dark"]) .secondaryLink:hover,:global(html[data-theme="dark"]) .secondaryLink:focus-visible { background: #3a2948; color: #fff; }
-:global(html[data-theme="dark"]) .secondaryLink[aria-current="page"] { background: #493158; color: #fff; }
+:global(html[data-theme="dark"]) .secondaryLink { color: var(--tizibane-nav-text); }
+:global(html[data-theme="dark"]) .secondaryLink:hover,:global(html[data-theme="dark"]) .secondaryLink:focus-visible {
+  background: #30223b;
+  color: #fff;
+}
+:global(html[data-theme="dark"]) .secondaryLink:hover .secondaryIcon,
+:global(html[data-theme="dark"]) .secondaryLink:focus-visible .secondaryIcon {
+  color: #e3d2ef;
+}
+:global(html[data-theme="dark"]) .secondaryLink[aria-current="page"] .secondaryIcon {
+  color: #fff;
+}
+:global(html[data-theme="dark"]) .secondaryLink[aria-current="page"] {
+  border-color: #654d76;
+  background: #392747;
+  color: #fff;
+}
 :global(html[data-theme="dark"]) .railDivider { background: #4b3957; }
 :global(html[data-theme="dark"]) .utilityButton { color: #c3b4ce; }
 :global(html[data-theme="dark"]) .utilityButton:hover,:global(html[data-theme="dark"]) .utilityButton:focus-visible { background: #3a2948; color: #fff; }
