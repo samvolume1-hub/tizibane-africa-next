@@ -1624,3 +1624,17 @@ html[data-theme="dark"] body .app-layout .profile-page .profile-page-hero {
     max-height: 54px;
   }
 }
+
+
+/* Home Add Story: remove the purple circular fill; keep the plus control and hit area. */
+.app-layout .reference-story-list > .reference-add-story .reference-story-add {
+  border-radius: 0;
+  background: transparent;
+  color: #6c22d8;
+  box-shadow: none;
+}
+html[data-theme="dark"] .app-layout .reference-story-list > .reference-add-story .reference-story-add {
+  background: transparent;
+  color: #e2caff;
+  box-shadow: none;
+}
