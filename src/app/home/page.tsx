@@ -182,6 +182,7 @@ export default async function Home({
     (commentsByPost[comment.post_id] ??= []).push(comment);
   }
 
+  // Rank a broader RLS-filtered candidate pool, then keep the familiar 12-post Home viewport.
   posts = rankDiscoveryPosts(posts, {
     interests: discoveryPreferences?.interests,
     country: discoveryPreferences?.country,
@@ -189,7 +190,10 @@ export default async function Home({
     reactions,
     comments,
     memberId: user.id,
-  });
+  }).slice(0, 12);
+  const visiblePostIds = new Set(posts.map((post) => post.id));
+  reactions = reactions.filter((reaction) => visiblePostIds.has(reaction.post_id));
+  comments = comments.filter((comment) => visiblePostIds.has(comment.post_id));
 
   const photoUrls: Record<string, string> = {};
   const avatarUrls: Record<string, string> = {};
