@@ -97,7 +97,7 @@ export default async function Home({
   const mutualConnectionCounts = new Map(discoverySignals.map((row) => [row.member_id, row.mutual_connections]));
   const discoverableInterestByMember = new Map(discoverySignals.map((row) => [row.member_id, row.discoverable_interests ?? []]));
   const discoveryCandidateIds = discoverySignals.map((row) => row.member_id);
-  const candidateProfileBatches: Awaited<ReturnType<typeof supabase.from>>[] = [];
+  const candidateProfileBatches = [];
   if (!discoverySignalsResult.error && discoveryCandidateIds.length) {
     // Keep profile hydration bounded: four 200-member requests at a time.
     for (let batchStart = 0; batchStart < discoveryCandidateIds.length; batchStart += 800) {
