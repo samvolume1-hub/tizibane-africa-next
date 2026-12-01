@@ -1487,5 +1487,11 @@
 
   .secondaryRail .utilityTopLink {
     margin-top: auto;
+    appearance: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
   }
 }
