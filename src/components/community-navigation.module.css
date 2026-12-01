@@ -1472,3 +1472,119 @@
     display: none !important;
   }
 }
+
+
+/* Authoritative desktop rail parity.
+   Both rails deliberately share the exact same control classes and geometry.
+   The right rail receives the same usable button width as the left rail. */
+@media (min-width: 1101px) {
+  :global(.app-layout):has(> .sidebar) {
+    grid-template-columns: 232px minmax(0, 1fr) 232px;
+  }
+
+  .secondaryRail {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px 14px;
+    gap: 8px;
+  }
+
+  .secondaryLink,
+  .primaryLink {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border: 1px solid var(--tizibane-nav-border);
+    border-radius: 10px;
+    font: 700 13.4px/1.3 "DM Sans", sans-serif;
+    text-align: left;
+    text-decoration: none;
+  }
+
+  .secondaryLink .iconContainer,
+  .primaryLink .iconContainer {
+    box-sizing: border-box;
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+  }
+
+  .secondaryLink .primaryLabel,
+  .primaryLink .primaryLabel {
+    min-width: 0;
+    overflow: hidden;
+    color: inherit;
+    font: 700 13.4px/1.3 "DM Sans", sans-serif;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .secondaryLink:hover,
+  .secondaryLink:focus-visible {
+    transform: translateY(-1px);
+    border-color: #cbb9d8;
+    background: linear-gradient(180deg, #fff 0%, #f4eef8 100%);
+    color: #493060;
+    box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 4px 9px rgba(54,35,70,.12);
+    outline: none;
+  }
+
+  .secondaryLink:active {
+    transform: translateY(0) scale(.985);
+    box-shadow: 0 1px 3px rgba(43,28,57,.12) inset, 0 1px 1px rgba(43,28,57,.05);
+  }
+
+  .secondaryLink[aria-current="page"] {
+    border-color: #65477d;
+    background: linear-gradient(180deg, #68458a 0%, #4e2d69 100%);
+    color: #fff;
+    box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 3px 8px rgba(57,31,77,.22);
+  }
+
+  .secondaryLink[aria-current="page"] .iconContainer {
+    border-color: rgba(255,255,255,.28);
+    background: rgba(255,255,255,.14);
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(30,16,42,.12) inset;
+  }
+
+  .secondaryLink:focus-visible {
+    outline: 2px solid #906bb0;
+    outline-offset: 2px;
+  }
+}
+
+@media (min-width: 1101px) {
+  :global(html[data-theme="dark"]) .secondaryLink:hover,
+  :global(html[data-theme="dark"]) .secondaryLink:focus-visible {
+    border-color: #806295;
+    background: linear-gradient(180deg, #493258 0%, #352342 100%);
+    color: #fff;
+    box-shadow: 0 1px 0 rgba(255,255,255,.1) inset, 0 4px 10px rgba(0,0,0,.3);
+  }
+
+  :global(html[data-theme="dark"]) .secondaryLink[aria-current="page"] {
+    border-color: #a17bb8;
+    background: linear-gradient(180deg, #765095 0%, #55356f 100%);
+    color: #fff;
+    box-shadow: 0 1px 0 rgba(255,255,255,.16) inset, 0 3px 9px rgba(0,0,0,.3);
+  }
+
+  :global(html[data-theme="dark"]) .secondaryLink[aria-current="page"] .iconContainer {
+    border-color: rgba(255,255,255,.3);
+    background: rgba(255,255,255,.13);
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .secondaryLink {
+    transition: none;
+  }
+}
