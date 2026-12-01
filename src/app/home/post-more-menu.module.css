@@ -214,3 +214,12 @@
   position: relative;
   z-index: 104;
 }
+
+/* The app-wide mobile menu rule has equal selector strength. Keep the Home
+   comment panel's intended width and alignment deterministic on small screens. */
+@media (max-width: 540px) {
+  .homePostCard :global(.comment .content-more-menu > .content-more-panel) {
+    right: -4px;
+    width: min(310px, calc(100vw - 28px));
+  }
+}
