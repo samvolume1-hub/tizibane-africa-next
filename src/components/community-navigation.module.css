@@ -1474,46 +1474,17 @@
 }
 
 
-/* The right rail uses the same primaryLink component class as the left rail.
-   Give its rail the same inner width and the same 40px / 8px button rhythm. */
+/* Desktop right rail: preserve its fixed positioning, but give the shared
+   primaryLink controls the same inner width and vertical rhythm as the left
+   rail. Button geometry and states come from the shared primaryLink rules. */
 @media (min-width: 1101px) {
-  :global(.app-layout):has(> .sidebar) {
-    grid-template-columns: 232px minmax(0, 1fr) 232px;
-  }
-
   .secondaryRail {
     box-sizing: border-box;
-    width: 100%;
+    width: 232px;
     padding: 8px 13.5px;
-    gap: 8px;
+    gap: 5px;
   }
 
-  .secondaryRail .primaryLink {
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 40px;
-    height: 40px;
-    flex: 0 0 40px;
-    gap: 6px;
-    padding: 5px 9px;
-    border-radius: 10px;
-  }
-
-  .secondaryRail .iconContainer {
-    flex: 0 0 26px;
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-  }
-
-  .secondaryRail .primaryLabel {
-    min-width: 0;
-    font: 700 13.4px/1.3 "DM Sans", sans-serif;
-  }
-}
-
-
-@media (min-width: 1101px) {
   .secondaryRail .utilityTopLink {
     margin-top: auto;
   }
