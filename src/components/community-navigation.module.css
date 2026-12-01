@@ -136,9 +136,9 @@
   bottom: 24px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-start;
   width: 164px;
-  gap: 8px;
+  gap: 12px;
   overflow-y: auto;
   padding: 8px 0 8px 9px;
   border: 1px solid var(--tizibane-nav-border);
@@ -149,7 +149,8 @@
 }
 .secondaryLink {
   display: flex;
-  min-height: 38px;
+  flex: 0 0 auto;
+  min-height: 42px;
   align-items: center;
   justify-content: flex-start;
   gap: 10px;
@@ -181,11 +182,13 @@
   height: var(--tizibane-nav-icon);
   color: var(--tizibane-nav-accent);
 }
-.secondaryLabel { overflow: hidden; color: inherit; font: 700 14px/1.25 "DM Sans",sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+.secondaryLabel { min-width: 0; overflow: visible; color: inherit; font: 700 13px/1.2 "DM Sans",sans-serif; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
 .railDivider { height: 1px; margin: 2px 5px; background: #eee8f1; }
 .utilityButton {
   display: flex;
+  flex: 0 0 auto;
   width: 100%;
+  margin-top: auto;
   min-height: 36px;
   align-items: center;
   justify-content: flex-start;
