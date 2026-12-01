@@ -82,6 +82,10 @@ test("desktop navigation keeps its original rails but hides the standalone More 
   assert.match(navigationCss, /:global\(html\[data-theme="dark"\]\) \.secondaryLink \{ color: var\(--tizibane-nav-text\); \}/);
   assert.match(navigationCss, /\.secondaryLink:hover \.secondaryIcon,[\s\S]*?color: #e3d2ef;/);
   assert.match(navigationCss, /\.secondaryLink\[aria-current="page"\] \.secondaryIcon \{\s*color: #fff;/);
+  assert.match(navigationCss, /:global\(html\[data-theme="dark"\]\) \.primaryLink:hover[^\n]*\{ background: #30223b; color: #fff; \}/);
+  assert.match(navigationCss, /:global\(html\[data-theme="dark"\]\) \.secondaryLink:hover[^\{]*\{\s*background: #30223b;\s*color: #fff;/);
+  assert.match(navigationCss, /:global\(html\[data-theme="dark"\]\) \.primaryLink\[aria-current="page"\] \{ border-color: #654d76; background: #392747; color: #fff; \}/);
+  assert.match(navigationCss, /:global\(html\[data-theme="dark"\]\) \.secondaryLink\[aria-current="page"\] \{\s*border-color: #654d76;\s*background: #392747;\s*color: #fff;/);
 });
 
 test("Messages and Notifications have one clear destination control each", () => {
