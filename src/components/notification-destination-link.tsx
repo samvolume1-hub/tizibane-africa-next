@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useState, useTransition, type CSSProperties, type ReactNode } from "react";
 import { markNotificationReadById } from "@/app/home/notification-actions";
 
 export function NotificationDestinationLink({
@@ -15,8 +15,8 @@ export function NotificationDestinationLink({
   notificationId: string;
   href: string;
   className?: string;
-  children: React.ReactNode;
-  style?: React.CSSProperties;
+  children: ReactNode;
+  style?: CSSProperties;
 }) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -35,7 +35,7 @@ export function NotificationDestinationLink({
           setError(false);
           startTransition(async () => {
             const result = await markNotificationReadById(notificationId);
-            if (result.ok) router.push(href);
+            if (result.ok) {\n              window.dispatchEvent(new Event("tizibane:notifications-read"));\n              router.push(href);\n            }
             else setError(true);
           });
         }}
