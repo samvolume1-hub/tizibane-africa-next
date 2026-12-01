@@ -194,29 +194,17 @@
 }
 
 
-/* Comment action menus open above the comment row so the confirmation
-   submenu is not hidden beneath the next feed card or clipped by the panel. */
-.homePostCard :global(.comment:has(> .content-more-menu[open])) {
-  position: relative;
-  z-index: 101;
-}
-.homePostCard :global(.comment .content-more-menu[open]) {
-  z-index: 102;
-}
+/* Keep comment menus anchored above their own row. The Home post card is
+   overflow-visible, so this panel can paint outside the card without promoting
+   every comment row or nested confirmation submenu into extra stacking layers. */
 .homePostCard :global(.comment .content-more-menu > .content-more-panel) {
   top: auto;
   bottom: calc(100% + 8px);
-  z-index: 103;
   max-height: min(70vh, 520px);
   overflow-y: auto;
 }
-.homePostCard :global(.comment .content-more-submenu[open]) {
-  position: relative;
-  z-index: 104;
-}
 
-/* The app-wide mobile menu rule has equal selector strength. Keep the Home
-   comment panel's intended width and alignment deterministic on small screens. */
+/* Preserve the Home comment panel's viewport-safe width on small screens. */
 @media (max-width: 540px) {
   .homePostCard :global(.comment .content-more-menu > .content-more-panel) {
     right: -4px;

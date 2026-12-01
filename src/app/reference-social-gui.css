@@ -225,7 +225,9 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
 .community-home-page .feed-heading .eyebrow { color: #776b91; font-size: 9px; }
 .community-home-page .feed-list { gap: 14px; }
 .community-home-page .post-card {
-  overflow: hidden;
+  /* Home feed cards must not clip their own action menus. Keep rounded
+     presentation on the card itself; media is positioned inside its bounds. */
+  overflow: visible;
   padding: 0;
   border: 1px solid #e8e1f3;
   border-radius: 17px;
@@ -1632,15 +1634,6 @@ html[data-theme="dark"] .app-layout .reference-story-list > .reference-add-story
     min-height: 27px;
     max-height: 27px;
   }
-}
-
-/* Home feed action menus must escape the rounded post-card clipping boundary.
-   Only the card whose native details menu is open is lifted above neighbouring
-   feed cards; the surrounding page/background and navigation remain unchanged. */
-.community-home-page .post-card:has(.content-more-menu[open]) {
-  position: relative;
-  z-index: 80;
-  overflow: visible;
 }
 
 /* The Add Story tile uses a clear camera/story symbol instead of a generic plus. */
