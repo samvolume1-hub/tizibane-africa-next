@@ -215,6 +215,36 @@ export default async function Home({
     }));
   }
 
+  // Rank the 90-day candidate pool using aggregate engagement plus the member's
+  // own eligible interaction history, then preserve the existing 12-post Home viewport.
+  posts = rankDiscoveryPosts(posts, {
+    interests: discoveryPreferences?.interests,
+    country: discoveryPreferences?.country,
+    location: ownProfile?.location,
+    reactions,
+    comments,
+    engagement: postEngagement,
+    memberId: user.id,
+    posts: interactionHistoryPosts,
+  }).slice(0, 12);
+  const visiblePostIds = new Set(posts.map((post) => post.id));
+  if (visiblePostIds.size) {
+    const [visibleReactionResult, visibleCommentResult] = await Promise.all([
+      supabase.from("post_reactions").select("post_id,user_id,reaction")
+        .in("post_id", [...visiblePostIds]).eq("user_id", user.id),
+      supabase.from("comments").select("id,post_id,author_id,body,created_at")
+        .in("post_id", [...visiblePostIds]).order("created_at", { ascending: false }).limit(60),
+    ]);
+    if (visibleReactionResult.error || visibleCommentResult.error) {
+      interactionLoadError = "Some reactions or comments could not be loaded. Please refresh and try again.";
+    }
+    reactions = (visibleReactionResult.data ?? []) as Reaction[];
+    comments = (visibleCommentResult.data ?? []) as Comment[];
+  } else {
+    reactions = [];
+    comments = [];
+  }
+
   const profileIds = [...new Set([
     user.id,
     ...posts.map((post) => post.author_id),
@@ -246,36 +276,6 @@ export default async function Home({
   const commentsByPost: Record<string, Comment[]> = {};
   for (const comment of comments) {
     (commentsByPost[comment.post_id] ??= []).push(comment);
-  }
-
-  // Rank the 90-day candidate pool using aggregate engagement plus the member's
-  // own eligible interaction history, then preserve the existing 12-post viewport.
-  posts = rankDiscoveryPosts(posts, {
-    interests: discoveryPreferences?.interests,
-    country: discoveryPreferences?.country,
-    location: ownProfile?.location,
-    reactions,
-    comments,
-    engagement: postEngagement,
-    memberId: user.id,
-    posts: interactionHistoryPosts,
-  }).slice(0, 12);
-  const visiblePostIds = new Set(posts.map((post) => post.id));
-  if (visiblePostIds.size) {
-    const [visibleReactionResult, visibleCommentResult] = await Promise.all([
-      supabase.from("post_reactions").select("post_id,user_id,reaction")
-        .in("post_id", [...visiblePostIds]).eq("user_id", user.id),
-      supabase.from("comments").select("id,post_id,author_id,body,created_at")
-        .in("post_id", [...visiblePostIds]).order("created_at", { ascending: false }).limit(60),
-    ]);
-    if (visibleReactionResult.error || visibleCommentResult.error) {
-      interactionLoadError = "Some reactions or comments could not be loaded. Please refresh and try again.";
-    }
-    reactions = (visibleReactionResult.data ?? []) as Reaction[];
-    comments = (visibleCommentResult.data ?? []) as Comment[];
-  } else {
-    reactions = [];
-    comments = [];
   }
 
   const photoUrls: Record<string, string> = {};
