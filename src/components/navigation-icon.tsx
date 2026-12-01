@@ -5,7 +5,7 @@ const paths: Record<string, ReactNode> = {
   profile: <><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></>,
   people: <><circle cx="9" cy="8" r="3"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.5a3 3 0 0 1 0 5.8M18 14a5.5 5.5 0 0 1 3.5 5"/></>,
   messages: <><path d="M20 11.5a8 8 0 0 1-8 8 8.5 8.5 0 0 1-4-.95L3 20l1.45-4.2A8 8 0 1 1 20 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></>,
-  groups: <><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M14 15a4.5 4.5 0 0 1 7.5 3.3"/></>,
+  groups: <><circle cx="5" cy="9" r="2"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="7" r="2.5"/><circle cx="20" cy="9" r="2"/><path d="M1.5 20a3.5 3.5 0 0 1 7 0M4 21a6 6 0 0 1 12 0M13 21a6 6 0 0 1 7-5.8M15.5 20a3.5 3.5 0 0 1 7 0"/></>,
   stories: <><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></>,
   notifications: <><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></>,
   connect: <><path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3L12 2Z"/></>,
