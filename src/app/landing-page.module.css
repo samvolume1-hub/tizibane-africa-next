@@ -275,8 +275,6 @@
   .featureCopy h3 { font-size: 17.6px; }
   .featureCopy p { font-size: 12.1px; margin: 7px 0 12px; }
   .featureLink { font-size: 11px; }
-  .page :global(> .footer) { flex-direction: row !important; flex-wrap: nowrap !important; gap: 5px 8px !important; padding: 8px 7px !important; font-size: clamp(8px, 2.4vw, 10px) !important; }
-  .page :global(> .footer .footer-tagline), .page :global(> .footer .royalty-copyright) { letter-spacing: 0 !important; white-space: nowrap !important; }
   .heroImageActions { bottom: 14px; padding-inline: 9px; }
   .heroImageActions :global(.welcome-top-actions) { gap: 8px !important; }
   .heroImageActions :global(.welcome-top-actions .btn) { min-width: 125px !important; min-height: 42px !important; padding: 9px 13px !important; font-size: 12px !important; }
