@@ -2506,7 +2506,7 @@ main > .landing-contacts a:focus-visible {
   }
 }
 
-/* Contact menus expand in the normal page flow so the footer is never obscured. */
+/* Contact menus expand in the normal page flow without obscuring page content. */
 main > .landing-contacts .landing-contact {
   position: static;
   display: flex;
@@ -3418,7 +3418,7 @@ main > .landing-contacts .landing-contact-panel a {
 }
 
 
-/* Unified authenticated-app canvas and landing-matched footer.
+/* Unified authenticated-app canvas.
    Solid lavender keeps rendering lightweight; the darker tone separates
    the page canvas from its lighter foreground cards. */
 .app-layout {
