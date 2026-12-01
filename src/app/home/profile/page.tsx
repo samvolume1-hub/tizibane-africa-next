@@ -48,7 +48,7 @@ export default async function ProfilePage({
 
   const profile = data as Profile | null;
   const [discoveryPreferencesResult, postCountResult, storyCountResult, recentPostsResult, recentStoriesResult] = await Promise.all([
-    supabase.from("member_discovery_preferences").select("interests,country").eq("user_id", user.id).maybeSingle(),
+    supabase.from("member_discovery_preferences").select("interests,country,interests_discoverable").eq("user_id", user.id).maybeSingle(),
     supabase.from("posts").select("id", { count: "exact", head: true }).eq("author_id", user.id),
     supabase.from("stories").select("id", { count: "exact", head: true }).eq("author_id", user.id),
     supabase.from("posts").select("id,body,photo_path,created_at").eq("author_id", user.id).order("created_at", { ascending: false }).limit(9),
@@ -126,7 +126,7 @@ export default async function ProfilePage({
               <div className="field"><label htmlFor="bio">About you</label><textarea id="bio" name="bio" defaultValue={profile?.bio || ""} maxLength={240} rows={4} placeholder="A few words about you..." /></div>
               <fieldset className={discoveryStyles.section}>
                 <legend className={discoveryStyles.legend}>YOUR INTERESTS</legend>
-                <p className={discoveryStyles.hint}>Choose up to 12 topics. TIZIBANE uses these privately to make your recommendations more relevant.</p>
+                <p className={discoveryStyles.hint}>Choose up to 12 topics. These stay private unless you explicitly enable discoverability below.</p>
                 <div className={discoveryStyles.grid}>
                   {INTEREST_OPTIONS.map((interest) => (
                     <label className={discoveryStyles.option} key={interest}>
@@ -135,6 +135,11 @@ export default async function ProfilePage({
                     </label>
                   ))}
                 </div>
+                <label className={discoveryStyles.option}>
+                  <input type="checkbox" name="interests_discoverable" value="true" defaultChecked={discoveryPreferences?.interests_discoverable === true} />
+                  <span>Allow my selected interests to help other members discover relevant connections</span>
+                </label>
+                <p className={discoveryStyles.hint}>Off by default. When enabled, only the topics you selected above can be used for matching. Your country and other private preferences stay private.</p>
               </fieldset>
               <fieldset className={discoveryStyles.section}>
                 <legend className={discoveryStyles.legend}>LOCATION</legend>

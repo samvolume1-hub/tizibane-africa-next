@@ -128,8 +128,11 @@ test("Home recommendations are member discovery, not group promotion", () => {
   assert.match(home, /People you may know/);
   assert.match(home, /href="\/home\/people"/);
   assert.match(home, /reference-person-suggestion/);
-  assert.match(home, /blockedIds\.has\(person\.id\)/);
-  assert.match(home, /mutedMemberIds\.has\(person\.id\)/);
+  assert.match(home, /const excludedSuggestionIds = new Set/);
+  assert.match(home, /acceptedConnectionIds/);
+  assert.match(home, /pendingConnectionIds/);
+  assert.match(home, /followedIds/);
+  assert.match(home, /\.\.\.mutedMemberIds, \.\.\.blockedIds/);
   assert.doesNotMatch(home, /reference-rail-heading"><h2>Suggested for you<\/h2><Link href="\/home\/groups"/);
 });
 

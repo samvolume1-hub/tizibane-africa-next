@@ -3,11 +3,146 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { rankDiscoveryPosts, scoreDiscoveryPost } from "../src/lib/member-discovery.ts";
+import { filterDiscoveryPeople, rankDiscoveryPeople, rankDiscoveryPosts, scoreDiscoveryPerson, scoreDiscoveryPost } from "../src/lib/member-discovery.ts";
 import { ALLOWED_INTERESTS, saveDiscoveryPreferences, saveProfileAndPreferences, validateProfileDiscoveryInput } from "../src/lib/profile-discovery.ts";
 
 const NOW = Date.parse("2026-11-29T12:00:00.000Z");
 const post = (id, body, daysAgo = 1) => ({ id, body, created_at: new Date(NOW - daysAgo * 86400000).toISOString() });
+
+
+test("people recommendations prioritize mutual connections and relevant shared interests", () => {
+  const candidates = [
+    { id: "local", display_name: "Local member", location: "Kitwe", bio: "Community volunteer" },
+    { id: "football", display_name: "Football member", location: "Lusaka", bio: "I enjoy football and coaching" },
+    { id: "mutual", display_name: "Mutual member", location: "Lusaka", bio: "General community member" },
+  ];
+  const context = {
+    interests: ["Sports"],
+    location: "Kitwe",
+    bio: "Community and local events",
+    mutualConnections: new Map([["mutual", 2]]),
+  };
+  const ranked = rankDiscoveryPeople(candidates, context);
+  assert.equal(ranked[0].id, "mutual");
+  assert.ok(scoreDiscoveryPerson(candidates[1], context) > scoreDiscoveryPerson(candidates[2], { ...context, mutualConnections: new Map() }));
+  const optedIn = { id: "opted-in", display_name: "Opted in", bio: "", discoverable_interests: ["Sports"] };
+  const bioOnly = { id: "bio-only", display_name: "Bio only", bio: "football coaching" };
+  assert.ok(scoreDiscoveryPerson(optedIn, { interests: ["Sports"] }) > scoreDiscoveryPerson(bioOnly, { interests: ["Sports"] }));
+});
+
+test("people recommendation filtering excludes friends, pending requests, follows, mutes and blocks", () => {
+  const candidates = ["friend", "pending", "followed", "muted", "blocked", "new"]
+    .map((id) => ({ id, display_name: id }));
+  const filtered = filterDiscoveryPeople(candidates, new Set(["friend", "pending", "followed", "muted", "blocked"]));
+  assert.deepEqual(filtered.map((person) => person.id), ["new"]);
+});
+
+test("Home and the People directory share the same discovery ranking engine", async () => {
+  const home = await readFile(resolve("src/app/home/page.tsx"), "utf8");
+  const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
+  for (const source of [home, directory]) {
+    assert.match(source, /rankDiscoveryPeople/);
+    assert.match(source, /filterDiscoveryPeople/);
+    assert.match(source, /get_member_discovery_candidates/);
+  }
+});
+
+test("Smart Discovery uses a globally ranked candidate RPC and removes the client-side 150-candidate cutoff", async () => {
+  const migration = await readFile(resolve("supabase/migrations/20261201142025_smart_discovery_relevance_and_engagement.sql"), "utf8");
+  const scaleMigration = await readFile(resolve("supabase/migrations/20261201142301_smart_discovery_candidate_scale_indexes.sql"), "utf8");
+  const unboundedMigration = await readFile(resolve("supabase/migrations/20261201150430_smart_discovery_remove_candidate_ceiling.sql"), "utf8");
+  const home = await readFile(resolve("src/app/home/page.tsx"), "utf8");
+  const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
+  assert.match(migration, /create or replace function public\.get_member_discovery_candidates\(\)/i);
+  assert.match(migration, /interests_discoverable/);
+  assert.match(migration, /order by rc\.relevance_score desc/i);
+  assert.match(migration, /interests_discoverable boolean not null default false/i);
+  assert.match(unboundedMigration, /create or replace function private\.get_member_discovery_candidates\(\)/i);
+  assert.match(unboundedMigration, /order by rc\.relevance_score desc/i);
+  assert.doesNotMatch(unboundedMigration, /limit\s+1000/i);
+  assert.match(home, /candidateProfileBatches/);
+  assert.match(directory, /candidateProfileBatches/);
+  assert.match(home, /get_member_discovery_candidates/);
+  assert.match(directory, /get_member_discovery_candidates/);
+  assert.doesNotMatch(home + directory, /slice\(0,\s*150\)/);
+});
+
+test("Home post discovery pages a 90-day pool and learns from a wider private interaction history", async () => {
+  const migration = await readFile(resolve("supabase/migrations/20261201142025_smart_discovery_relevance_and_engagement.sql"), "utf8");
+  const scaleMigration = await readFile(resolve("supabase/migrations/20261201142301_smart_discovery_candidate_scale_indexes.sql"), "utf8");
+  const home = await readFile(resolve("src/app/home/page.tsx"), "utf8");
+  assert.match(home, /postFreshnessCutoff/);
+  assert.match(home, /const postSnapshotAt = new Date\(\)\.toISOString\(\)/);
+  assert.match(home, /while \(hasMorePosts && !postCandidateLoadError\)/);
+  assert.match(home, /const pageOffsets = \[nextOffset, nextOffset \+ 100, nextOffset \+ 200, nextOffset \+ 300\]/);
+  assert.match(home, /Promise\.all\(pageOffsets\.map\(loadPostPage\)\)/);
+  assert.match(home, /\.range\(offset, offset \+ 99\)/);
+  assert.doesNotMatch(home, /offset < 1000/);
+  assert.match(home, /365 \* 24 \* 60 \* 60 \* 1000/);
+  assert.match(home, /for \(let offset = 0; ; offset \+= 500\)/);
+  assert.match(home, /\.range\(offset, offset \+ 499\)/);
+  assert.match(home, /historyPostBatches/);
+  assert.match(home, /signalBatches/);
+  assert.doesNotMatch(home, /\.limit\(500\)/);
+  assert.match(home, /get_post_discovery_signals/);
+  assert.match(home, /commentCounts\[post\.id\] = postEngagement\.get\(post\.id\)\?\.commentCount/);
+  assert.match(home, /commentCounts\[post\.id\] \?\? 0/);
+  assert.match(home, /\.order\("id", \{ ascending: true \}\)/);
+  assert.match(migration, /security invoker/i);
+  assert.match(migration, /cardinality\(p_post_ids\) between 1 and 500/i);
+  assert.match(scaleMigration, /idx_post_reactions_user_created_post/);
+  assert.match(scaleMigration, /idx_comments_post_created_desc/);
+  assert.match(scaleMigration, /idx_comments_author_created_post/);
+});
+
+
+test("Smart Discovery batches profile hydration and precomputes learned history once per ranking pass", async () => {
+  const home = await readFile(resolve("src/app/home/page.tsx"), "utf8");
+  const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
+  const ranking = await readFile(resolve("src/lib/member-discovery.ts"), "utf8");
+  assert.match(home, /batchStart \+= 800/);
+  assert.match(home, /Math\.min\(4, Math\.ceil\(\(discoveryCandidateIds\.length - batchStart\) \/ 200\)\)/);
+  assert.match(home, /discoveryCandidateIds\.slice\(start, start \+ 200\)/);
+  assert.match(directory, /batchStart\+=800/);
+  assert.match(directory, /candidateIds\.slice\(start,start\+200\)/);
+  assert.match(ranking, /collectLearnedInterestWords/);
+  assert.match(ranking, /learnedWords: collectLearnedInterestWords/);
+});
+
+test("mutual-connection discovery RPC is private internally and exposed through an invoker wrapper", async () => {
+  const migration = await readFile(resolve("supabase/migrations/20261201124940_smart_discovery_mutual_signals.sql"), "utf8");
+  const boundary = await readFile(resolve("supabase/migrations/20261201125232_smart_discovery_private_rpc_boundary.sql"), "utf8");
+  assert.match(migration, /private\.can_view_profile\(p\.id\)/);
+  assert.match(migration, /private\.is_blocked_between/);
+  assert.match(boundary, /create or replace function private\.get_member_discovery_signals\(\)/i);
+  assert.match(boundary, /security definer/i);
+  assert.match(boundary, /set search_path = ''/i);
+  assert.match(boundary, /create or replace function public\.get_member_discovery_signals\(\)[\s\S]*security invoker/i);
+  assert.match(boundary, /revoke all on function public\.get_member_discovery_signals\(\) from public, anon/i);
+  assert.match(boundary, /grant execute on function public\.get_member_discovery_signals\(\) to authenticated/i);
+  assert.doesNotMatch(boundary, /get_member_discovery_signals\([^)]*uuid/i);
+});
+
+
+test("directory search remains available when recommendation-only data fails", async () => {
+  const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
+  assert.match(directory, /!q&&\(discoverySignalsResult\.error\|\|preferenceResult\.error\)/);
+});
+
+test("mutual discovery migrations keep the definer helper private from the start", async () => {
+  const initial = await readFile(resolve("supabase/migrations/20261201124940_smart_discovery_mutual_signals.sql"), "utf8");
+  const boundary = await readFile(resolve("supabase/migrations/20261201125232_smart_discovery_private_rpc_boundary.sql"), "utf8");
+  const finalGuard = await readFile(resolve("supabase/migrations/20261201130100_smart_discovery_mutual_visibility_guard.sql"), "utf8");
+  assert.match(initial, /create or replace function private\.get_member_discovery_signals\(\)/i);
+  assert.doesNotMatch(initial, /create or replace function public\.get_member_discovery_signals\(\)/i);
+  assert.match(boundary, /security invoker/i);
+  for (const migration of [boundary, finalGuard]) {
+    assert.match(migration, /private\.can_view_profile\(/);
+    assert.match(migration, /from public\.blocked_users b/i);
+    assert.match(migration, /b\.blocker_id = p\.id/);
+    assert.match(migration, /b\.blocked_id = p\.id/);
+  }
+});
 
 test("interest keywords match complete words, not accidental substrings", () => {
   const music = post("music", "A new Zambian music album and singer announced");
@@ -44,6 +179,22 @@ test("missing or empty preferences are safe and retain freshness ordering", () =
   const newer = post("newer", "Another general community post", 1);
   assert.doesNotThrow(() => rankDiscoveryPosts([older, newer], undefined));
   assert.equal(rankDiscoveryPosts([older, newer], { interests: [], country: "", location: "", now: NOW })[0].id, "newer");
+});
+
+test("aggregated engagement and member interaction history influence post ranking", () => {
+  const interacted = post("interacted", "Zambian football community tournament");
+  const similar = post("similar", "Football tournament updates for Chipata");
+  const different = post("different", "Music album review and singer interview");
+  const engagement = new Map([["similar", {
+    reactionCount: 20, commentCount: 8, memberReacted: true, memberCommented: false,
+  }]]);
+  const ranked = rankDiscoveryPosts([different, similar], {
+    interests: [], engagement, memberId: "member-1",
+    reactions: [{ post_id: "interacted", user_id: "member-1" }],
+    posts: [interacted],
+    now: NOW,
+  });
+  assert.equal(ranked[0].id, "similar");
 });
 
 test("reactions and comments teach lightweight content-word overlap", () => {
@@ -96,11 +247,12 @@ test("discovery preferences upsert uses the authenticated member id and confirms
       return { select() { return { async maybeSingle() { return { data: { user_id: values.user_id }, error: null }; } }; } };
     } };
   } };
-  const result = await saveDiscoveryPreferences(supabase, "member-1", ["Music", "Sports"], "Zambia");
+  const result = await saveDiscoveryPreferences(supabase, "member-1", ["Music", "Sports"], "Zambia", true);
   assert.equal(result.ok, true);
   assert.equal(captured.values.user_id, "member-1");
   assert.deepEqual(captured.values.interests, ["Music", "Sports"]);
   assert.equal(captured.values.country, "Zambia");
+  assert.equal(captured.values.interests_discoverable, true);
   assert.deepEqual(captured.options, { onConflict: "user_id" });
 });
 
