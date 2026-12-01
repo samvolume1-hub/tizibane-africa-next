@@ -194,15 +194,7 @@ export default async function Home({
         <header className="topbar reference-topbar">
           <h1>Community</h1>
           <form action="/home/people" method="get" role="search" className="reference-search"><span aria-hidden="true">⌕</span><input name="q" type="search" placeholder="Search TIZIBANE" aria-label="Search members" defaultValue={params.q ?? ""} /></form>
-          <div className="reference-top-actions">
-            <Link href="/home/notifications" aria-label="Notifications" title="Notifications" className="reference-top-action">
-              <svg className="reference-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
-            </Link>
-            <Link href="/home/messages" aria-label="Messages" title="Messages" className="reference-top-action">
-              <svg className="reference-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.7 8.7 0 0 1-4-.98L3 21l1.98-5.5A8.7 8.7 0 0 1 4 11.5 8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 11.5h.01M12.5 11.5h.01M17 11.5h.01"/></svg>
-            </Link>
-            <Link href="/home/profile" className="reference-top-avatar" aria-label="Your profile">{avatarUrls[user.id] ? <img src={avatarUrls[user.id]} alt="" /> : initialsFromName(displayName)}</Link>
-          </div>
+
         </header>
         <div className="app-content community-home-page">
           <section className="reference-stories-strip" aria-label="Community stories">
@@ -347,7 +339,7 @@ export default async function Home({
                   <span className="reference-story-caption">{story.caption || "A moment shared with the community"}</span>
                   <span className="reference-story-open">View stories <span aria-hidden="true">↗</span></span>
                 </Link>;
-              })() : <div className="reference-story-empty"><span className="reference-story-empty-icon">✦</span><strong>Your community, in the moment.</strong><p>Photo stories shared by members will appear here.</p><Link href="/home/stories">Create a story</Link></div>}
+              })() : <div className="reference-story-empty"><span className="reference-story-empty-icon">✦</span><strong>Your community, in the moment.</strong><p>Photo stories shared by members will appear here.</p></div>}
             </aside>
           </div>
           <RoyaltyCopyright />
@@ -360,7 +352,6 @@ export default async function Home({
             <div><strong>{displayName}</strong><small>{ownProfile?.handle ? `@${ownProfile.handle}` : "TIZIBANE member"}</small></div>
           </div>
           <p>{ownProfile?.location || "Your community profile"}</p>
-          <Link href="/home/profile">View your profile <span aria-hidden="true">↗</span></Link>
         </section>
         <section className="reference-rail-card">
           <div className="reference-rail-heading"><h2>Trending in Community</h2><Link href="/home/activity">See all</Link></div>
@@ -375,9 +366,8 @@ export default async function Home({
         </section>
         <section className="reference-rail-card">
           <div className="reference-rail-heading"><h2>Coming up</h2><Link href="/home/events">See all</Link></div>
-          {upcomingEvents.length ? upcomingEvents.slice(0, 2).map((event) => <Link className="reference-event-row" href="/home/events" key={event.id}><span className="reference-event-date"><strong>{new Date(event.starts_at).toLocaleDateString("en-ZM", { day: "2-digit" })}</strong><small>{new Date(event.starts_at).toLocaleDateString("en-ZM", { month: "short" })}</small></span><span><strong>{event.name}</strong><small>{event.location || event.category || "Community event"}</small></span></Link>) : <p className="reference-rail-empty">New community events will appear here.</p>}
+          {upcomingEvents.length ? upcomingEvents.slice(0, 2).map((event) => <Link className="reference-event-row" href={"/home/events#event-" + event.id} key={event.id}><span className="reference-event-date"><strong>{new Date(event.starts_at).toLocaleDateString("en-ZM", { day: "2-digit" })}</strong><small>{new Date(event.starts_at).toLocaleDateString("en-ZM", { month: "short" })}</small></span><span><strong>{event.name}</strong><small>{event.location || event.category || "Community event"}</small></span></Link>) : <p className="reference-rail-empty">New community events will appear here.</p>}
         </section>
-        <section className="reference-community-cta"><span aria-hidden="true">♧</span><strong>Find your people</strong><p>Meet members and grow your circle.</p><Link href="/home/people">Discover People</Link></section>
       </aside>
     </main>
   );

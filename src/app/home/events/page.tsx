@@ -212,7 +212,7 @@ export default async function EventsPage({
                 const canManage = own || (Boolean(event.group_id) && manageableGroupIds.has(event.group_id!)) || Boolean(isAdmin);
 
                 return (
-                  <article className="event-card" key={event.id}>
+                  <article id={"event-" + event.id} className="event-card" key={event.id}>
                     <div className="event-date">
                       <span>{new Date(event.starts_at).toLocaleDateString("en-ZM", { day: "2-digit" })}</span>
                       <small>{new Date(event.starts_at).toLocaleDateString("en-ZM", { month: "short" })}</small>

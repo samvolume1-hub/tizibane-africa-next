@@ -101,7 +101,6 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
         <div className="app-content messages-page">
           <header className="messages-titlebar">
             <div><h1>Messaging</h1><p>Your private conversations on TIZIBANE.</p></div>
-            <Link href="/home/people" className="messages-new-button"><span aria-hidden="true">＋</span> Start messaging</Link>
           </header>
           {params.error && <div className="notice" role="alert">{params.error}</div>}
           <section className={"messages-workspace messages-workspace-live" + (activeConversation ? " messages-workspace-has-active" : "")} aria-label="Messaging workspace">
@@ -114,7 +113,6 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
                   <div className="messages-empty-icon" aria-hidden="true">✉</div>
                   <strong>No conversations yet</strong>
                   <p>Choose a friend from People and tap Message. Your chats will appear here.</p>
-                  <Link href="/home/people">Find people <span aria-hidden="true">→</span></Link>
                 </div>
               ) : (
                 <div className="conversation-list">
@@ -154,7 +152,6 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
                       {activeAvatar ? <img src={activeAvatar} alt="" className="person-avatar" /> : <div className="person-avatar person-avatar-fallback" style={{ background: activeProfile?.avatar_color || undefined }}>{activeProfile?.initials || "TZ"}</div>}
                       <div><h2>{activeName}</h2><span>{activeProfile?.handle ? "@" + activeProfile.handle : "TIZIBANE connection"}</span></div>
                     </div>
-                    <Link href={"/home/messages?conversation=" + activeConversation.id} className="messages-open-full">Open chat</Link>
                   </header>
                   {activeMessageError ? <div className="messages-list-empty"><strong>Messages couldn't load</strong><p>Please refresh to try again.</p></div> : (
                     <ConversationLive conversationId={activeConversation.id} userId={user.id} otherUserId={activeOtherId} otherName={activeName} initialMessages={activeMessages} initialOtherLastReadAt={activeOtherLastReadAt} />
