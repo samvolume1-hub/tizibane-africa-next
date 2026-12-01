@@ -142,26 +142,46 @@ export default async function Home({
   const activeStories = ((storyPreviewResult.data ?? []) as HomeStory[])
     .filter((story) => !mutedMemberIds.has(story.author_id))
     .slice(0, 12);
-  // Discover from a 90-day freshness window, paging in 100-post batches instead of
-  // restricting relevance ranking to the latest 60 posts.
+  // Discover the full 90-day eligible feed. A fixed upper timestamp keeps offset
+  // pages stable while four bounded page requests can run concurrently.
+  const postSnapshotAt = new Date().toISOString();
   const postFreshnessCutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
   const postCandidates: Post[] = [];
   let postCandidateLoadError = false;
-  for (let offset = 0; offset < 1000; offset += 100) {
-    const { data, error } = await supabase
-      .from("posts")
-      .select("id,author_id,body,photo_path,visibility,created_at")
-      .gte("created_at", postFreshnessCutoff)
-      .order("created_at", { ascending: false })
-      .order("id", { ascending: true })
-      .range(offset, offset + 99);
-    if (error) {
-      postCandidateLoadError = true;
-      break;
+  const loadPostPage = async (offset: number) => supabase
+    .from("posts")
+    .select("id,author_id,body,photo_path,visibility,created_at")
+    .gte("created_at", postFreshnessCutoff)
+    .lte("created_at", postSnapshotAt)
+    .order("created_at", { ascending: false })
+    .order("id", { ascending: true })
+    .range(offset, offset + 99);
+  const firstPostPage = await loadPostPage(0);
+  if (firstPostPage.error) {
+    postCandidateLoadError = true;
+  } else {
+    const firstBatch = (firstPostPage.data ?? []) as Post[];
+    postCandidates.push(...firstBatch);
+    let nextOffset = 100;
+    let hasMorePosts = firstBatch.length === 100;
+    while (hasMorePosts && !postCandidateLoadError) {
+      const pageOffsets = [nextOffset, nextOffset + 100, nextOffset + 200, nextOffset + 300];
+      const pageResults = await Promise.all(pageOffsets.map(loadPostPage));
+      for (const result of pageResults) {
+        if (result.error) {
+          postCandidateLoadError = true;
+          hasMorePosts = false;
+          break;
+        }
+        const batch = (result.data ?? []) as Post[];
+        postCandidates.push(...batch);
+        if (batch.length < 100) {
+          hasMorePosts = false;
+          break;
+        }
+      }
+      nextOffset += 400;
     }
-    const batch = (data ?? []) as Post[];
-    postCandidates.push(...batch);
-    if (batch.length < 100) break;
   }
   let posts = postCandidates.filter((post) => !mutedMemberIds.has(post.author_id));
   const postIds = posts.map((post) => post.id);
