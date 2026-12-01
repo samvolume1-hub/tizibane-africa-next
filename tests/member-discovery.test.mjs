@@ -3,11 +3,57 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { rankDiscoveryPosts, scoreDiscoveryPost } from "../src/lib/member-discovery.ts";
+import { filterDiscoveryPeople, rankDiscoveryPeople, rankDiscoveryPosts, scoreDiscoveryPerson, scoreDiscoveryPost } from "../src/lib/member-discovery.ts";
 import { ALLOWED_INTERESTS, saveDiscoveryPreferences, saveProfileAndPreferences, validateProfileDiscoveryInput } from "../src/lib/profile-discovery.ts";
 
 const NOW = Date.parse("2026-11-29T12:00:00.000Z");
 const post = (id, body, daysAgo = 1) => ({ id, body, created_at: new Date(NOW - daysAgo * 86400000).toISOString() });
+
+
+test("people recommendations prioritize mutual connections and relevant shared interests", () => {
+  const candidates = [
+    { id: "local", display_name: "Local member", location: "Kitwe", bio: "Community volunteer" },
+    { id: "football", display_name: "Football member", location: "Lusaka", bio: "I enjoy football and coaching" },
+    { id: "mutual", display_name: "Mutual member", location: "Lusaka", bio: "General community member" },
+  ];
+  const context = {
+    interests: ["Sports"],
+    location: "Kitwe",
+    bio: "Community and local events",
+    mutualConnections: new Map([["mutual", 2]]),
+  };
+  const ranked = rankDiscoveryPeople(candidates, context);
+  assert.equal(ranked[0].id, "mutual");
+  assert.ok(scoreDiscoveryPerson(candidates[1], context) > scoreDiscoveryPerson(candidates[2], { ...context, mutualConnections: new Map() }));
+});
+
+test("people recommendation filtering excludes friends, pending requests, follows, mutes and blocks", () => {
+  const candidates = ["friend", "pending", "followed", "muted", "blocked", "new"]
+    .map((id) => ({ id, display_name: id }));
+  const filtered = filterDiscoveryPeople(candidates, new Set(["friend", "pending", "followed", "muted", "blocked"]));
+  assert.deepEqual(filtered.map((person) => person.id), ["new"]);
+});
+
+test("Home and the People directory share the same discovery ranking engine", async () => {
+  const home = await readFile(resolve("src/app/home/page.tsx"), "utf8");
+  const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
+  for (const source of [home, directory]) {
+    assert.match(source, /rankDiscoveryPeople/);
+    assert.match(source, /filterDiscoveryPeople/);
+    assert.match(source, /get_member_discovery_signals/);
+  }
+});
+
+test("mutual-connection discovery RPC is authenticated and visibility-aware", async () => {
+  const migration = await readFile(resolve("supabase/migrations/20261201124940_smart_discovery_mutual_signals.sql"), "utf8");
+  assert.match(migration, /security definer/i);
+  assert.match(migration, /set search_path = ''/i);
+  assert.match(migration, /private\\.can_view_profile\\(p\\.id\\)/);
+  assert.match(migration, /private\\.is_blocked_between/);
+  assert.match(migration, /revoke all on function public\\.get_member_discovery_signals\\(\\) from public, anon/i);
+  assert.match(migration, /grant execute on function public\\.get_member_discovery_signals\\(\\) to authenticated/i);
+  assert.doesNotMatch(migration, /get_member_discovery_signals\\([^)]*uuid/i);
+});
 
 test("interest keywords match complete words, not accidental substrings", () => {
   const music = post("music", "A new Zambian music album and singer announced");
