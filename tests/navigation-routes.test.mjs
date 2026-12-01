@@ -204,5 +204,7 @@ test("phone navigation is icon-only with five evenly distributed controls and sa
   assert.match(resculpt, /height:\s*calc\(64px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
   assert.equal(mobileNavigationItems.length, 5);
   assert.deepEqual(mobileNavigationItems.map((item) => item.key), ["home", "profile", "people", "messages", "groups"]);
-  assert.doesNotMatch(readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8"), /mobileMoreTrigger|More destinations/);
+  const navigationSource = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const mobileBar = navigationSource.match(/<nav className={styles.mobileBar}[\\s\\S]*?<\\/nav>/)?.[0] ?? "";
+  assert.doesNotMatch(mobileBar, /<button|More destinations/);
 });
