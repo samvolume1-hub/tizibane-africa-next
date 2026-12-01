@@ -20,7 +20,6 @@ export function CommunityNavigation({ active }: { active: string }) {
   const [confirmMobileLogout, setConfirmMobileLogout] = useState(false);
   const [confirmSidebarLogout, setConfirmSidebarLogout] = useState(false);
   const desktopMoreTriggerRef = useRef<HTMLButtonElement>(null);
-  const isSecondaryActive = secondaryItems.some((item) => item.key === active);
 
   useEffect(() => {
     setMoreOpen(false);
