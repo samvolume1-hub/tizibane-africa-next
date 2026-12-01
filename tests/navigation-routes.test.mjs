@@ -140,7 +140,11 @@ test("mobile bottom navigation is compact and layered above page content", () =>
   assert.match(navigationCss, /\.sidebar\s*\{[^}]*position:\s*fixed;[^}]*z-index:\s*1200;/s);
   assert.match(navigationCss, /\.mobileBar\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*1;/s);
   assert.match(navigationCss, /\.mobileLink,\.moreTrigger\s*\{[^}]*position:\s*relative;[^}]*z-index:\s*2;/s);
-  assert.match(navigationCss, /\.sidebar\s*\{[^}]*height:\s*calc\(64px \+ env\(safe-area-inset-bottom,0px\)\)/s);
+  const finalPhoneOverrides = navigationCss.slice(
+    navigationCss.lastIndexOf("/* Phones use the dedicated bottom bar"),
+  );
+  assert.match(finalPhoneOverrides, /\.sidebar\s*\{[^}]*height:\s*64px !important;[^}]*padding:\s*5px 7px !important;/s);
+  assert.match(finalPhoneOverrides, /:global\(\.app-layout\):has\(> \.sidebar\)[\s\S]*?padding-bottom:\s*calc\(64px \+ max\(40px, env\(safe-area-inset-bottom, 0px\)\) \+ 16px\) !important/);
   assert.match(navigationCss, /\.mobileLink,\.moreTrigger\s*\{[^}]*min-height:\s*46px/s);
   assert.match(navigationCss, /\.mobileIcon\s*\{\s*width:\s*23px;\s*height:\s*23px;/);
   assert.match(navigationCss, /\.mobileMorePanel\s*\{[^}]*z-index:\s*1010;/s);
