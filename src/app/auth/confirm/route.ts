@@ -1,6 +1,7 @@
 import type { EmailOtpType } from "@supabase/supabase-js";
 import type { NextRequest } from "next/server";
 import {
+  getEmailOtpType,
   getSafeAuthNext,
 } from "@/lib/supabase/auth-flow";
 import {
@@ -31,8 +32,7 @@ export async function GET(request: NextRequest) {
     // redirects with a one-time code. The browser fallback supports legacy
     // implicit-flow links whose tokens are delivered in the URL fragment.
     if (tokenHash) {
-      const otpType: EmailOtpType =
-        requestedType === "email" ? "email" : "signup";
+      const otpType: EmailOtpType = getEmailOtpType(requestedType);
       const { error } = await supabase.auth.verifyOtp({
         token_hash: tokenHash,
         type: otpType,
@@ -71,7 +71,9 @@ export async function GET(request: NextRequest) {
     const { data: isPlatformAdmin, error: adminCheckError } =
       await supabase.rpc("is_current_platform_admin");
     const destination =
-      !adminCheckError && isPlatformAdmin ? "/home/premium/admin" : next;
+      next !== "/auth/reset-password" && !adminCheckError && isPlatformAdmin
+        ? "/home/premium/admin"
+        : next;
 
     return setAuthRedirectDestination(response, new URL(destination, origin));
   } catch {

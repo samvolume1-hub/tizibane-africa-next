@@ -1,0 +1,73 @@
+"use server";
+
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+
+const siteUrl = () =>
+  (process.env.NEXT_PUBLIC_SITE_URL || "https://tizibane-africa-next.onrender.com").replace(/\/+$/, "");
+
+export async function requestPasswordReset(data: FormData) {
+  const email = String(data.get("email") ?? "").trim();
+
+  if (!email) {
+    redirect("/auth/forgot-password?error=Enter%20the%20email%20address%20on%20your%20TIZIBANE%20account");
+  }
+
+  let supabase;
+  try {
+    supabase = await createClient();
+  } catch {
+    redirect("/auth/forgot-password?error=Password%20recovery%20is%20temporarily%20unavailable.%20Please%20try%20again");
+  }
+
+  const redirectTo = new URL("/auth/confirm", siteUrl());
+  redirectTo.searchParams.set("next", "/auth/reset-password");
+  redirectTo.searchParams.set("type", "recovery");
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: redirectTo.toString(),
+  });
+
+  if (error) {
+    redirect("/auth/forgot-password?error=We%20could%20not%20send%20the%20recovery%20email%20right%20now.%20Please%20wait%20a%20moment%20and%20try%20again");
+  }
+
+  // Supabase deliberately returns the same result for known and unknown
+  // addresses. Keep this response neutral to prevent account enumeration.
+  redirect("/auth/forgot-password?sent=1");
+}
+
+export async function updateRecoveredPassword(data: FormData) {
+  const password = String(data.get("password") ?? "");
+  const confirmation = String(data.get("confirmPassword") ?? "");
+
+  if (password.length < 10) {
+    redirect("/auth/reset-password?error=Your%20new%20password%20must%20be%20at%20least%2010%20characters");
+  }
+  if (password !== confirmation) {
+    redirect("/auth/reset-password?error=The%20passwords%20do%20not%20match");
+  }
+
+  let supabase;
+  try {
+    supabase = await createClient();
+  } catch {
+    redirect("/auth/forgot-password?error=Your%20recovery%20session%20has%20expired.%20Please%20request%20a%20new%20link");
+  }
+
+  const {
+    data: { user },
+    error: userError,
+  } = await supabase.auth.getUser();
+
+  if (userError || !user) {
+    redirect("/auth/forgot-password?error=Your%20recovery%20link%20is%20invalid%20or%20has%20expired.%20Please%20request%20a%20new%20one");
+  }
+
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) {
+    redirect("/auth/reset-password?error=We%20could%20not%20update%20your%20password.%20Please%20check%20the%20password%20and%20try%20again");
+  }
+
+  redirect("/login?message=Your%20password%20has%20been%20updated.%20Sign%20in%20with%20your%20new%20password");
+}

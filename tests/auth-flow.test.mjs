@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  getEmailOtpType,
   getSafeAuthNext,
   readAuthRedirectTokens,
   getAuthFailureMessage,
@@ -10,6 +11,7 @@ test("accepts safe internal destinations", () => {
   assert.equal(getSafeAuthNext("/home"), "/home");
   assert.equal(getSafeAuthNext("/home/groups?tab=mine"), "/home/groups?tab=mine");
   assert.equal(getSafeAuthNext("/home#latest"), "/home#latest");
+  assert.equal(getSafeAuthNext("/auth/reset-password"), "/auth/reset-password");
 });
 
 test("rejects external, protocol-relative and malformed destinations", () => {
@@ -51,4 +53,11 @@ test("does not throw when a provider error contains encoded punctuation", () => 
 test("uses safe fallback text when an auth error has no message", () => {
   assert.equal(getAuthFailureMessage(null, "Please sign in"), "Please sign in");
   assert.equal(getAuthFailureMessage({ message: "Session expired" }, "Please sign in"), "Session expired");
+});
+
+test("recognizes recovery OTPs without changing signup or email confirmation types", () => {
+  assert.equal(getEmailOtpType("recovery"), "recovery");
+  assert.equal(getEmailOtpType("email"), "email");
+  assert.equal(getEmailOtpType("signup"), "signup");
+  assert.equal(getEmailOtpType(null), "signup");
 });

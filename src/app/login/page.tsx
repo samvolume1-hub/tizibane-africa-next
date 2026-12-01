@@ -32,6 +32,7 @@ export default async function Login({
             label="Password"
             autoComplete="current-password"
           />
+          <p style={{ margin: "-0.35rem 0 1rem", textAlign: "right", fontSize: "0.9rem" }}><Link href="/auth/forgot-password" style={{ color: "var(--gold2)" }}>Forgot password?</Link></p>
           <PendingIconButton className="btn btn-primary" label="Sign in securely" pendingLabel="Signing in…">Sign in securely</PendingIconButton>
         </form>
 

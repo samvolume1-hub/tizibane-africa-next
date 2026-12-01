@@ -6,6 +6,12 @@ export type AuthRedirectTokens = {
 
 const INTERNAL_ORIGIN = "https://tizibane.invalid";
 
+export function getEmailOtpType(value: string | null): "email" | "signup" | "recovery" {
+  if (value === "recovery") return "recovery";
+  if (value === "email") return "email";
+  return "signup";
+}
+
 export function getSafeAuthNext(value: string | null | undefined): string {
   if (!value || !value.startsWith("/") || value.startsWith("//") || value.includes("\\")) {
     return "/home";
