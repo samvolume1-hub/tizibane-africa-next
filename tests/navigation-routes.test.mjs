@@ -66,6 +66,8 @@ test("desktop navigation keeps its original rails but hides the standalone More 
   assert.match(navigationSource, /<nav className={styles\.secondaryRail} aria-label="More community destinations">/);
   assert.match(navigationSource, /className={styles\.secondaryLink}/);
   assert.match(navigationSource, /secondaryItems\.filter\(\(item\) => item\.key !== "settings"\)\.map/);
+  assert.match(navigationSource, /<AppPageControls \/>[\s\S]*?<\/nav>/);
+  assert.doesNotMatch(controls, /<nav className={styles\.secondaryRail}/);
 });
 
 test("Messages and Notifications have one clear destination control each", () => {
