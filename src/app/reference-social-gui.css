@@ -1650,3 +1650,19 @@ html[data-theme="dark"] .app-layout .reference-story-list > .reference-add-story
   height: 19px;
   flex: 0 0 19px;
 }
+
+
+/* Explicit white labels on the requested Home/Spotlight actions. */
+.app-layout .reference-story-list > .reference-add-story > strong {
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: #59316f;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-align: center;
+}
+.app-layout .reference-story-open,
+.app-layout .reference-community-cta a {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
