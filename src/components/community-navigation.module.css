@@ -149,24 +149,6 @@
   box-shadow: var(--tizibane-nav-shadow);
   backdrop-filter: blur(14px);
 }
- .secondaryLink{
-  display: flex;
-  min-height: 38px;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-  padding: 5px 9px;
-  border-radius: 9px;
-  color: var(--tizibane-nav-text);
-  text-decoration: none;
-  transition: background .16s ease,color .16s ease;
-}
- .secondaryLink:hover,
-.secondaryLink:focus-visible{ background: #f5f0f8; color: #4f3268; outline: none; }
- .secondaryLink[aria-current="page"]{ background: var(--tizibane-nav-active); color: var(--tizibane-nav-accent); }
- .secondaryIcon{ flex: 0 0 var(--tizibane-nav-icon); width: var(--tizibane-nav-icon); height: var(--tizibane-nav-icon); }
- .secondaryLabel{ overflow: hidden; color: inherit; font: 700 14px/1.25 "DM Sans",sans-serif; text-overflow: ellipsis; white-space: nowrap; }
- .railDivider{ height: 1px; margin: 2px 5px; background: #eee8f1; }
  .utilityButton{
   display: flex;
   width: 100%;
@@ -264,8 +246,7 @@
    .mobileIcon{ width: 21px; height: 21px; }
 }
 @media (prefers-reduced-motion: reduce) {
-   .primaryLink,
-.secondaryLink{ transition: none; }
+   .primaryLink{ transition: none; }
 }
  :global(html[data-theme="dark"]) .sidebar{
   border-color: #44334f;
@@ -285,11 +266,6 @@
  :global(html[data-theme="dark"]) .primaryLink[aria-current="page"] .iconContainer{ border-color: #8969a0; background: #493158; color: #fff; }
  :global(html[data-theme="dark"]) .sidebarFoot{ border-color: #44334f; color: #b7a8c2; }
  :global(html[data-theme="dark"]) .secondaryRail{ border-color: #4c3959; }
- :global(html[data-theme="dark"]) .secondaryLink{ color: #c2b3ce; }
- :global(html[data-theme="dark"]) .secondaryLink:hover,
-:global(html[data-theme="dark"]) .secondaryLink:focus-visible{ background: #3a2948; color: #fff; }
- :global(html[data-theme="dark"]) .secondaryLink[aria-current="page"]{ background: #493158; color: #fff; }
- :global(html[data-theme="dark"]) .railDivider{ background: #4b3957; }
  :global(html[data-theme="dark"]) .utilityButton{ color: #c3b4ce; }
  :global(html[data-theme="dark"]) .utilityButton:hover,
 :global(html[data-theme="dark"]) .utilityButton:focus-visible{ background: #3a2948; color: #fff; }
@@ -451,7 +427,6 @@
 /* Tactile navigation controls — deliberately scoped to the two desktop rails. */
 @media (min-width: 821px) {
    .primaryLink,
-.secondaryLink,
 .sidebarAction,
 .utilityButton{
     position: relative;
@@ -470,7 +445,6 @@
   }
 
    .primaryLink:hover,
-.secondaryLink:hover,
 .sidebarAction:hover,
 .utilityButton:hover{
     transform: translateY(-1px);
@@ -482,7 +456,6 @@
   }
 
    .primaryLink:active,
-.secondaryLink:active,
 .sidebarAction:active,
 .utilityButton:active{
     transform: translateY(0) scale(.985);
@@ -492,7 +465,6 @@
   }
 
    .primaryLink[aria-current="page"],
-.secondaryLink[aria-current="page"],
 .sidebarAction[aria-current="page"]{
     border-color: #65477d;
     background: linear-gradient(180deg, #68458a 0%, #4e2d69 100%);
@@ -515,7 +487,6 @@
   }
 
    .primaryLink:focus-visible,
-.secondaryLink:focus-visible,
 .sidebarAction:focus-visible,
 .utilityButton:focus-visible{
     outline: 2px solid #906bb0;
@@ -525,7 +496,6 @@
 
 @media (min-width: 821px) {
    :global(html[data-theme="dark"]) .primaryLink,
-:global(html[data-theme="dark"]) .secondaryLink,
 :global(html[data-theme="dark"]) .sidebarAction,
 :global(html[data-theme="dark"]) .utilityButton{
     border-color: #574263;
@@ -538,7 +508,6 @@
   }
 
    :global(html[data-theme="dark"]) .primaryLink:hover,
-:global(html[data-theme="dark"]) .secondaryLink:hover,
 :global(html[data-theme="dark"]) .sidebarAction:hover,
 :global(html[data-theme="dark"]) .utilityButton:hover{
     border-color: #806295;
@@ -550,14 +519,12 @@
   }
 
    :global(html[data-theme="dark"]) .primaryLink:active,
-:global(html[data-theme="dark"]) .secondaryLink:active,
 :global(html[data-theme="dark"]) .sidebarAction:active,
 :global(html[data-theme="dark"]) .utilityButton:active{
     box-shadow: 0 1px 4px rgba(0,0,0,.35) inset;
   }
 
    :global(html[data-theme="dark"]) .primaryLink[aria-current="page"],
-:global(html[data-theme="dark"]) .secondaryLink[aria-current="page"],
 :global(html[data-theme="dark"]) .sidebarAction[aria-current="page"]{
     border-color: #a17bb8;
     background: linear-gradient(180deg, #765095 0%, #55356f 100%);
@@ -576,7 +543,6 @@
 
 @media (prefers-reduced-motion: reduce) {
    .primaryLink,
-.secondaryLink,
 .sidebarAction,
 .utilityButton{
     transition: none;
@@ -618,15 +584,6 @@ so secondary destinations live in
     gap: 6px;
     padding: 7px 0 7px 8px;
   }
-
-   .secondaryLink{
-    min-height: 34px;
-    gap: 8px;
-    padding: 4px 8px;
-    border-radius: 8px;
-  }
-
-   .secondaryLabel{ font-size: 13px; }
 
    .utilityButton{
     min-height: 32px;
@@ -684,7 +641,6 @@ so secondary destinations live in
 
 @media (prefers-reduced-motion: reduce) {
    .primaryLink,
-.secondaryLink,
 .sidebarAction,
 .utilityButton{
     transition: none !important;
