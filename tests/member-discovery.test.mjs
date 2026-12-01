@@ -49,13 +49,14 @@ test("Home and the People directory share the same discovery ranking engine", as
 
 test("Smart Discovery uses a globally ranked candidate RPC and removes the client-side 150-candidate cutoff", async () => {
   const migration = await readFile(resolve("supabase/migrations/20261201142000_smart_discovery_relevance_and_engagement.sql"), "utf8");
+  const scaleMigration = await readFile(resolve("supabase/migrations/20261201144000_smart_discovery_candidate_scale_indexes.sql"), "utf8");
   const home = await readFile(resolve("src/app/home/page.tsx"), "utf8");
   const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
   assert.match(migration, /create or replace function public\.get_member_discovery_candidates\(\)/i);
   assert.match(migration, /interests_discoverable/);
   assert.match(migration, /order by rc\.relevance_score desc/i);
-  assert.match(migration, /limit 1000;/i);
   assert.match(migration, /interests_discoverable boolean not null default false/i);
+  assert.match(scaleMigration, /limit 1000;/i);
   assert.match(home, /candidateProfileBatches/);
   assert.match(directory, /candidateProfileBatches/);
   assert.match(home, /get_member_discovery_candidates/);
@@ -65,6 +66,7 @@ test("Smart Discovery uses a globally ranked candidate RPC and removes the clien
 
 test("Home post discovery pages a 90-day pool and learns from a wider private interaction history", async () => {
   const migration = await readFile(resolve("supabase/migrations/20261201142000_smart_discovery_relevance_and_engagement.sql"), "utf8");
+  const scaleMigration = await readFile(resolve("supabase/migrations/20261201144000_smart_discovery_candidate_scale_indexes.sql"), "utf8");
   const home = await readFile(resolve("src/app/home/page.tsx"), "utf8");
   assert.match(home, /postFreshnessCutoff/);
   assert.match(home, /for \(let offset = 0; offset < 1000; offset \+= 100\)/);
@@ -78,8 +80,9 @@ test("Home post discovery pages a 90-day pool and learns from a wider private in
   assert.match(home, /get_post_discovery_signals/);
   assert.match(migration, /security invoker/i);
   assert.match(migration, /cardinality\(p_post_ids\) between 1 and 500/i);
-  assert.match(migration, /idx_post_reactions_post_id_user_id/);
-  assert.match(migration, /idx_comments_post_id_created_at_desc/);
+  assert.match(scaleMigration, /idx_post_reactions_user_created_post/);
+  assert.match(scaleMigration, /idx_comments_post_created_desc/);
+  assert.match(scaleMigration, /idx_comments_author_created_post/);
 });
 
 
