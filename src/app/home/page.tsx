@@ -375,7 +375,7 @@ export default async function Home({
           <section className="reference-stories-strip" aria-label="Community stories">
             <div className="reference-strip-heading"><div><span className="eyebrow">MOMENTS FROM YOUR COMMUNITY</span><h2>Stories</h2></div><Link href="/home/stories">View all <span aria-hidden="true">↗</span></Link></div>
             <div className="reference-story-list">
-              <Link className="reference-story-tile reference-add-story" href="/home/stories" aria-label="Create a story"><span className="reference-story-add" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" /><circle cx="12" cy="13.5" r="3.5" /></svg></span></Link>
+              <Link className="reference-story-tile reference-add-story" href="/home/stories"><span className="reference-story-add" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" /><circle cx="12" cy="13.5" r="3.5" /></svg></span><strong>Add Story</strong></Link>
               {activeStories.slice(0, 6).map((story) => {
                 const author = profileById.get(story.author_id);
                 return <Link className="reference-story-tile" href={`/home/stories#story-${story.id}`} key={story.id} aria-label={`Open story by ${author?.display_name || "TIZIBANE member"}`}>
