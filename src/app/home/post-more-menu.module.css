@@ -192,3 +192,25 @@
     width: min(310px, calc(100vw - 28px));
   }
 }
+
+
+/* Comment action menus open above the comment row so the confirmation
+   submenu is not hidden beneath the next feed card or clipped by the panel. */
+.homePostCard :global(.comment:has(> .content-more-menu[open])) {
+  position: relative;
+  z-index: 101;
+}
+.homePostCard :global(.comment .content-more-menu[open]) {
+  z-index: 102;
+}
+.homePostCard :global(.comment .content-more-menu > .content-more-panel) {
+  top: auto;
+  bottom: calc(100% + 8px);
+  z-index: 103;
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+}
+.homePostCard :global(.comment .content-more-submenu[open]) {
+  position: relative;
+  z-index: 104;
+}
