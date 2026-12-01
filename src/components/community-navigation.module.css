@@ -1487,3 +1487,14 @@
   .secondarySidebarNav,
   .sidebarActions { display: none; }
 }
+
+
+/* The optional Top shortcut is a single compact utility, not a navigation rail. */
+.secondaryRail:has(.utilityButton:only-child) {
+  top: auto;
+  bottom: 28px;
+  width: 54px;
+  min-height: 54px;
+  justify-content: center;
+  padding: 5px;
+}
