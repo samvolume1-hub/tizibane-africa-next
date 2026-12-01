@@ -35,7 +35,10 @@ export function NotificationDestinationLink({
           setError(false);
           startTransition(async () => {
             const result = await markNotificationReadById(notificationId);
-            if (result.ok) {\n              window.dispatchEvent(new Event("tizibane:notifications-read"));\n              router.push(href);\n            }
+            if (result.ok) {
+              window.dispatchEvent(new Event("tizibane:notifications-read"));
+              router.push(href);
+            }
             else setError(true);
           });
         }}
