@@ -1,4 +1,4 @@
-create or replace function public.get_member_discovery_signals()
+create or replace function private.get_member_discovery_signals()
 returns table (member_id uuid, mutual_connections integer)
 language sql
 stable
@@ -15,6 +15,9 @@ as $function$
     where c.id is not null
       and f.status = 'accepted'::public.friendship_status
       and (f.requester_id = c.id or f.recipient_id = c.id)
+      and private.can_view_profile(
+        case when f.requester_id = c.id then f.recipient_id else f.requester_id end
+      )
       and not private.is_blocked_between(
         c.id,
         case when f.requester_id = c.id then f.recipient_id else f.requester_id end
@@ -32,10 +35,15 @@ as $function$
     where c.id is not null
       and p.id <> c.id
       and private.can_view_profile(p.id)
-      and not private.is_blocked_between(c.id, p.id)
-      and not private.is_blocked_between(
-        p.id,
+      and private.can_view_profile(
         case when f.requester_id = p.id then f.recipient_id else f.requester_id end
+      )
+      and not private.is_blocked_between(c.id, p.id)
+      and not exists (
+        select 1
+        from public.blocked_users b
+        where (b.blocker_id = p.id and b.blocked_id = case when f.requester_id = p.id then f.recipient_id else f.requester_id end)
+           or (b.blocker_id = case when f.requester_id = p.id then f.recipient_id else f.requester_id end and b.blocked_id = p.id)
       )
   ),
   mutual_counts as (
@@ -55,6 +63,6 @@ as $function$
   order by coalesce(mc.mutual_connections, 0) desc, p.created_at desc, p.id
   limit 1000;
 $function$;
-
-revoke all on function public.get_member_discovery_signals() from public, anon;
-grant execute on function public.get_member_discovery_signals() to authenticated;
+revoke all on function private.get_member_discovery_signals() from public, anon;
+grant usage on schema private to authenticated;
+grant execute on function private.get_member_discovery_signals() to authenticated;
