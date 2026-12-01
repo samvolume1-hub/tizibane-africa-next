@@ -103,7 +103,8 @@ test("Smart Discovery batches profile hydration and precomputes learned history 
   assert.match(home, /batchStart \+= 800/);
   assert.match(home, /Math\.min\(4, Math\.ceil\(\(discoveryCandidateIds\.length - batchStart\) \/ 200\)\)/);
   assert.match(home, /discoveryCandidateIds\.slice\(start, start \+ 200\)/);
-  assert.match(directory, /candidateIds\.slice\(batch\*200,\(batch\+1\)\*200\)/);
+  assert.match(directory, /batchStart\+=800/);
+  assert.match(directory, /candidateIds\.slice\(start,start\+200\)/);
   assert.match(ranking, /collectLearnedInterestWords/);
   assert.match(ranking, /learnedWords: collectLearnedInterestWords/);
 });
