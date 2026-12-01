@@ -140,7 +140,7 @@ as $function$
   from ranked_candidates rc
   order by rc.relevance_score desc, rc.created_at desc, rc.member_id
   -- Return a relevance-ranked candidate set; callers fetch profile details in bounded batches.
-  limit 100;
+  limit 1000;
 $function$;
 
 revoke all on function private.get_member_discovery_candidates() from public, anon;
