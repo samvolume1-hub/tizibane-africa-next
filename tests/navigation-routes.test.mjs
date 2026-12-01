@@ -82,9 +82,9 @@ test("desktop navigation keeps its rails and both rails share identical button m
   assert.ok(navigationCss.includes("color: var(--tizibane-nav-active-text);"));
   assert.ok(navigationCss.includes(':global(html[data-theme="dark"]) .primaryLink:hover'));
   assert.ok(navigationCss.includes(':global(html[data-theme="dark"]) .primaryLink[aria-current="page"]'));
-  assert.ok(navigationCss.includes("width: 232px;"));
-  assert.ok(navigationCss.includes("gap: 5px;"));
-  assert.ok(!navigationCss.includes(":global(.app-layout):has(> .sidebar)"));
+  assert.ok(navigationCss.includes("grid-template-columns: 232px minmax(0, 1fr) 232px;"));
+  assert.ok(navigationCss.includes("padding: 8px 14px;"));
+  assert.ok(navigationCss.includes("gap: 8px;"));
 });
 
 test("Messages and Notifications have one clear destination control each", () => {
@@ -174,4 +174,3 @@ test("narrow phone navigation allows all six columns to shrink without horizonta
   assert.match(navigationCss, /\.mobileBar\s*\{[^}]*grid-template-columns: repeat\(6, minmax\(0, 1fr\)\)/s);
   assert.doesNotMatch(navigationCss, /\.mobileLink\s*\{\s*min-width: 48px !important;/);
 });
-
