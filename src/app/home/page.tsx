@@ -73,7 +73,6 @@ export default async function Home({
     friendshipResult,
     followResult,
     blockedPeopleResult,
-    postResult,
   ] = await Promise.all([
     supabase.from("profiles").select("id,display_name,handle,avatar_path,avatar_color,initials,location,bio").eq("id", user.id).maybeSingle(),
     supabase.from("member_preferences").select("member_id").eq("owner_id", user.id).eq("muted", true),
@@ -86,7 +85,6 @@ export default async function Home({
     supabase.from("friendships").select("requester_id,recipient_id,status").or("requester_id.eq." + user.id + ",recipient_id.eq." + user.id),
     supabase.from("follows").select("followed_id").eq("follower_id", user.id),
     supabase.from("blocked_users").select("blocked_id").eq("blocker_id", user.id),
-    supabase.from("posts").select("id,author_id,body,photo_path,visibility,created_at").order("created_at", { ascending: false }).limit(60),
   ]);
   const discoveryPreferences = discoveryPreferencesResult.data as { interests?: string[]; country?: string } | null;
   const displayName = String(
@@ -140,22 +138,81 @@ export default async function Home({
   const activeStories = ((storyPreviewResult.data ?? []) as HomeStory[])
     .filter((story) => !mutedMemberIds.has(story.author_id))
     .slice(0, 12);
-  let posts = ((postResult.data ?? []) as Post[]).filter((post) => !mutedMemberIds.has(post.author_id));
+  // Discover from a 90-day freshness window, paging in 100-post batches instead of
+  // restricting relevance ranking to the latest 60 posts.
+  const postFreshnessCutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
+  const postCandidates: Post[] = [];
+  let postCandidateLoadError = false;
+  for (let offset = 0; offset < 500; offset += 100) {
+    const { data, error } = await supabase
+      .from("posts")
+      .select("id,author_id,body,photo_path,visibility,created_at")
+      .gte("created_at", postFreshnessCutoff)
+      .order("created_at", { ascending: false })
+      .range(offset, offset + 99);
+    if (error) {
+      postCandidateLoadError = true;
+      break;
+    }
+    const batch = (data ?? []) as Post[];
+    postCandidates.push(...batch);
+    if (batch.length < 100) break;
+  }
+  let posts = postCandidates.filter((post) => !mutedMemberIds.has(post.author_id));
   const postIds = posts.map((post) => post.id);
 
   let reactions: Reaction[] = [];
   let comments: Comment[] = [];
-  let interactionLoadError = "";
+  let interactionLoadError = postCandidateLoadError
+    ? "Some feed recommendations could not be loaded. Please refresh and try again."
+    : "";
+  const postEngagement = new Map<string, {
+    reactionCount: number;
+    commentCount: number;
+    memberReacted: boolean;
+    memberCommented: boolean;
+  }>();
+  let interactionHistoryPosts: { id: string; body: string; created_at: string }[] = [];
   if (postIds.length) {
-    const [reactionResult, commentResult] = await Promise.all([
-      supabase.from("post_reactions").select("post_id,user_id,reaction").in("post_id", postIds),
-      supabase.from("comments").select("id,post_id,author_id,body,created_at").in("post_id", postIds).order("created_at", { ascending: false }).limit(180),
+    const interactionHistoryCutoff = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString();
+    const [signalResult, ownReactionHistory, ownCommentHistory] = await Promise.all([
+      supabase.rpc("get_post_discovery_signals", { p_post_ids: postIds }),
+      supabase.from("post_reactions").select("post_id,created_at").eq("user_id", user.id)
+        .gte("created_at", interactionHistoryCutoff).order("created_at", { ascending: false }).limit(500),
+      supabase.from("comments").select("post_id,created_at").eq("author_id", user.id)
+        .gte("created_at", interactionHistoryCutoff).order("created_at", { ascending: false }).limit(500),
     ]);
-    if (reactionResult.error || commentResult.error) {
-      interactionLoadError = "Some reactions or comments could not be loaded. Please refresh and try again.";
+    if (signalResult.error || ownReactionHistory.error || ownCommentHistory.error) {
+      interactionLoadError = "Some recommendation activity could not be loaded. Please refresh and try again.";
     }
-    reactions = (reactionResult.data ?? []) as Reaction[];
-    comments = (commentResult.data ?? []) as Comment[];
+    for (const signal of (signalResult.data ?? []) as {
+      post_id: string; reaction_count: number; comment_count: number;
+      member_reacted: boolean; member_commented: boolean;
+    }[]) {
+      postEngagement.set(signal.post_id, {
+        reactionCount: Number(signal.reaction_count ?? 0),
+        commentCount: Number(signal.comment_count ?? 0),
+        memberReacted: Boolean(signal.member_reacted),
+        memberCommented: Boolean(signal.member_commented),
+      });
+    }
+    const historyPostIds = [...new Set([
+      ...(ownReactionHistory.data ?? []).map((row) => row.post_id as string),
+      ...(ownCommentHistory.data ?? []).map((row) => row.post_id as string),
+    ])];
+    if (historyPostIds.length) {
+      const { data: historyRows, error: historyError } = await supabase
+        .from("posts").select("id,body,created_at").in("id", historyPostIds);
+      if (historyError) interactionLoadError = "Some recommendation history could not be loaded. Please refresh and try again.";
+      interactionHistoryPosts = (historyRows ?? []) as { id: string; body: string; created_at: string }[];
+    }
+    // Only the signed-in member's own history is used to learn interests.
+    reactions = (ownReactionHistory.data ?? []).map((row) => ({
+      post_id: row.post_id as string, user_id: user.id, reaction: "",
+    }));
+    comments = (ownCommentHistory.data ?? []).map((row) => ({
+      id: "", post_id: row.post_id as string, author_id: user.id, body: "", created_at: "",
+    }));
   }
 
   const profileIds = [...new Set([
@@ -180,8 +237,10 @@ export default async function Home({
   const profileById = new Map(profiles.map((profile) => [profile.id, profile]));
   const reactionCounts: Record<string, number> = {};
   const myReactions: Record<string, string> = {};
+  for (const post of posts) {
+    reactionCounts[post.id] = postEngagement.get(post.id)?.reactionCount ?? 0;
+  }
   for (const reaction of reactions) {
-    reactionCounts[reaction.post_id] = (reactionCounts[reaction.post_id] ?? 0) + 1;
     if (reaction.user_id === user.id) myReactions[reaction.post_id] = reaction.reaction;
   }
   const commentsByPost: Record<string, Comment[]> = {};
@@ -189,18 +248,35 @@ export default async function Home({
     (commentsByPost[comment.post_id] ??= []).push(comment);
   }
 
-  // Rank a broader RLS-filtered candidate pool, then keep the familiar 12-post Home viewport.
+  // Rank the 90-day candidate pool using aggregate engagement plus the member's
+  // own eligible interaction history, then preserve the existing 12-post viewport.
   posts = rankDiscoveryPosts(posts, {
     interests: discoveryPreferences?.interests,
     country: discoveryPreferences?.country,
     location: ownProfile?.location,
     reactions,
     comments,
+    engagement: postEngagement,
     memberId: user.id,
+    posts: interactionHistoryPosts,
   }).slice(0, 12);
   const visiblePostIds = new Set(posts.map((post) => post.id));
-  reactions = reactions.filter((reaction) => visiblePostIds.has(reaction.post_id));
-  comments = comments.filter((comment) => visiblePostIds.has(comment.post_id));
+  if (visiblePostIds.size) {
+    const [visibleReactionResult, visibleCommentResult] = await Promise.all([
+      supabase.from("post_reactions").select("post_id,user_id,reaction")
+        .in("post_id", [...visiblePostIds]).eq("user_id", user.id),
+      supabase.from("comments").select("id,post_id,author_id,body,created_at")
+        .in("post_id", [...visiblePostIds]).order("created_at", { ascending: false }).limit(60),
+    ]);
+    if (visibleReactionResult.error || visibleCommentResult.error) {
+      interactionLoadError = "Some reactions or comments could not be loaded. Please refresh and try again.";
+    }
+    reactions = (visibleReactionResult.data ?? []) as Reaction[];
+    comments = (visibleCommentResult.data ?? []) as Comment[];
+  } else {
+    reactions = [];
+    comments = [];
+  }
 
   const photoUrls: Record<string, string> = {};
   const avatarUrls: Record<string, string> = {};
