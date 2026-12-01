@@ -69,6 +69,11 @@ test("desktop navigation keeps its original rails but hides the standalone More 
   assert.match(navigationSource, /secondaryItems\.filter\(\(item\) => item\.key !== "settings"\)\.map/);
   assert.match(navigationSource, /<AppPageControls \/>[\s\S]*?<\/nav>/);
   assert.doesNotMatch(controls, /<nav className={styles\.secondaryRail}/);
+  assert.match(navigationCss, /\\.primaryLink:hover,\\.primaryLink:focus-visible \\{\\s*background: #f7f3fa;\\s*color: #493060;/);
+  assert.match(navigationCss, /\\.secondaryLink:hover,\\.secondaryLink:focus-visible \\{\\s*border-color: transparent;\\s*background: #f7f3fa;\\s*color: #493060;/);
+  assert.match(navigationCss, /\\.primaryLink\\[aria-current="page"\\] \\{\\s*border-color: var\\(--tizibane-nav-active-border\\);\\s*background: var\\(--tizibane-nav-active\\);\\s*color: var\\(--tizibane-nav-active-text\\);/);
+  assert.match(navigationCss, /\\.secondaryLink\\[aria-current="page"\\] \\{\\s*border-color: var\\(--tizibane-nav-active-border\\);\\s*background: var\\(--tizibane-nav-active\\);\\s*color: var\\(--tizibane-nav-active-text\\);/);
+  assert.match(navigationCss, /\\.secondaryIcon \\{[\\s\\S]*?color: var\\(--tizibane-nav-accent\\);/);
 });
 
 test("Messages and Notifications have one clear destination control each", () => {
