@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
-import { PushNotificationOnboarding } from "@/components/push-notification-onboarding";
 import { NotificationBell } from "@/components/notification-bell";
+import { PushNotificationOnboarding } from "@/components/push-notification-onboarding";
 
 export default async function HomeLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
