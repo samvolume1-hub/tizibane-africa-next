@@ -142,8 +142,6 @@ export default async function PremiumPage() {
             </div>
             <small>Advertising is a paid promotional service. TIZIBANE provides product visibility and contact opportunities; sales and customer responses are not guaranteed.</small>
           </section>
-
-          <footer className="community-credit">Developed by Royalty For the Zambian community.</footer>
         </div>
       </section>
     </main>
