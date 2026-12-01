@@ -1633,3 +1633,20 @@ html[data-theme="dark"] .app-layout .reference-story-list > .reference-add-story
     max-height: 27px;
   }
 }
+
+/* Home feed action menus must escape the rounded post-card clipping boundary.
+   Only the card whose native details menu is open is lifted above neighbouring
+   feed cards; the surrounding page/background and navigation remain unchanged. */
+.community-home-page .post-card:has(.content-more-menu[open]) {
+  position: relative;
+  z-index: 80;
+  overflow: visible;
+}
+
+/* The Add Story tile uses a clear camera/story symbol instead of a generic plus. */
+.app-layout .reference-story-list > .reference-add-story .reference-story-add svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+}
