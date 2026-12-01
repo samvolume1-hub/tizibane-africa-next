@@ -32,7 +32,7 @@ test("every navigation destination resolves to an existing Next.js page", () => 
   }
 });
 
-test("mobile navigation contains five unique primary destinations", () => {
+test("mobile navigation contains the original five primary destinations", () => {
   assert.equal(mobileNavigationItems.length, 5);
   assert.equal(new Set(mobileNavigationItems.map((item) => item.key)).size, 5);
   const primaryKeys = new Set(primaryNavigationItems.map((item) => item.key));
@@ -68,8 +68,8 @@ test("original side and bottom navigation controls use compact responsive sizing
   const finalPhoneOverrides = navigationCss.slice(
     navigationCss.lastIndexOf("/* Phones use the dedicated bottom bar"),
   );
-  assert.match(finalPhoneOverrides, /\.sidebar\s*\{[^}]*height:\s*64px !important;[^}]*padding:\s*5px 7px !important;/s);
-  assert.match(finalPhoneOverrides, /:global\(\.app-layout\):has\(> \.sidebar\)[\s\S]*?padding-bottom:\s*calc\(64px \+ max\(40px, env\(safe-area-inset-bottom, 0px\)\) \+ 16px\) !important/);
+  assert.match(navigationCss.slice(navigationCss.lastIndexOf("/* Mobile navigation resculpt")), /\.sidebar\s*\{[^}]*height:\s*calc\(64px \+ env\(safe-area-inset-bottom, 0px\)\) !important;[^}]*padding:\s*7px 12px/s);
+  assert.match(navigationCss.slice(navigationCss.lastIndexOf("/* Mobile navigation resculpt")), /:global\(\.app-layout\):has\(> \.sidebar\)[\s\S]*?padding-bottom:\s*calc\(64px \+ env\(safe-area-inset-bottom, 0px\) \+ 20px\) !important/);
   assert.match(navigationCss, /\.mobileLink,\s*\.moreTrigger\s*\{[^}]*min-height:\s*46px/s);
   assert.match(navigationCss, /\.mobileMorePanel\s*\{[^}]*overflow-y:\s*auto/s);
   assert.match(navigationCss, /\.mobileMorePanel \.moreLink,[\s\S]*?min-height:\s*44px !important/);
@@ -121,8 +121,8 @@ test("Escape closes More and restores focus to the matching trigger", () => {
 
   assert.match(navigationSource, /useRef<HTMLButtonElement>\(null\)/);
   assert.match(navigationSource, /desktopMoreTriggerRef/);
-  assert.match(navigationSource, /mobileMoreTriggerRef/);
-  assert.match(navigationSource, /if \(moreOpen\)[\s\S]*?window\.matchMedia\("\(max-width: 820px\)"\)\.matches[\s\S]*?\.current\?\.focus\(\)/);
+  assert.doesNotMatch(navigationSource, /mobileMoreTriggerRef/);
+  assert.match(navigationSource, /if \(moreOpen\)[\s\S]*?desktopMoreTriggerRef\.current\?\.focus\(\)/);
   assert.doesNotMatch(navigationSource, /id="tizibane-more-destinations"[\s\S]*?onKeyDown=/);
 });
 
@@ -189,4 +189,26 @@ test("landscape phone navigation keeps the foreground stacking level", () => {
   assert.ok(landscapeNavigationRule, "Landscape phone navigation rule must exist");
   assert.match(landscapeNavigationRule[1], /z-index:\s*1200;/);
   assert.doesNotMatch(landscapeNavigationRule[1], /z-index:\s*100;/);
+});
+
+
+test("phone navigation is icon-only with five evenly distributed controls and safe-area clearance", () => {
+  const navigationCss = readFileSync(
+    resolve(root, "src/components/community-navigation.module.css"),
+    "utf8",
+  );
+  const resculpt = navigationCss.slice(navigationCss.lastIndexOf("/* Mobile navigation resculpt"));
+  assert.match(resculpt, /grid-template-columns:\s*repeat\(5, minmax\(0, 1fr\)\)/);
+  assert.match(resculpt, /\.mobileLabel\s*\{\s*display:\s*none !important;\s*\}/);
+  assert.match(resculpt, /min-height:\s*48px !important/);
+  assert.match(resculpt, /height:\s*calc\(64px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
+  assert.ok(resculpt.includes(".mobileMorePanel {\n    display: none !important;"), "The tablet overflow panel must be suppressed at phone widths");
+  assert.doesNotMatch(resculpt, /\.mobileLink,\s*\.moreTrigger/);
+  assert.equal(mobileNavigationItems.length, 5);
+  assert.deepEqual(mobileNavigationItems.map((item) => item.key), ["home", "profile", "people", "messages", "groups"]);
+  const navigationSource = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const mobileStart = navigationSource.indexOf('<nav className={styles.mobileBar}');
+  const mobileEnd = navigationSource.indexOf("</nav>", mobileStart);
+  const mobileBar = navigationSource.slice(mobileStart, mobileEnd);
+  assert.doesNotMatch(mobileBar, /<button|More destinations/);
 });

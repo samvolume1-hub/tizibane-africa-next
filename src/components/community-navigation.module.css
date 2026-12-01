@@ -1396,3 +1396,62 @@
     max-height: min(420px, calc(100dvh - 120px)) !important;
   }
 }
+
+
+/* Mobile navigation resculpt: five destinations total, icon-led, with a
+   dedicated safe-area-aware bar. Desktop/tablet rules remain unchanged. */
+@media (max-width: 820px) {
+  :global(.app-layout):has(> .sidebar) {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px) + 20px) !important;
+  }
+
+  .sidebar {
+    inset: auto 0 0 !important;
+    height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+    min-height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 7px 12px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 18px 18px 0 0 !important;
+  }
+
+  .mobileBar {
+    height: 50px !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    gap: clamp(8px, 2.8vw, 18px) !important;
+  }
+
+  .mobileLink {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 48px !important;
+    height: 48px !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 0 !important;
+    border-radius: 14px !important;
+  }
+
+  .mobileLabel { display: none !important; }
+
+  .mobileIcon {
+    width: 25px !important;
+    height: 25px !important;
+    flex-basis: 25px !important;
+  }
+
+  .mobileMorePanel {
+    display: none !important;
+    bottom: calc(100% + 14px) !important;
+    max-height: min(420px, calc(100dvh - 100px - env(safe-area-inset-bottom, 0px))) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .sidebar { padding-left: 8px !important; padding-right: 8px !important; }
+  .mobileBar { gap: 6px !important; }
+  .mobileLink { min-width: 48px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileLink { transition: none !important; }
+}
