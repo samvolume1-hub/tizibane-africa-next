@@ -8670,3 +8670,11 @@ body.tizibane-call-active .tizibane-notification-bell {
   box-shadow: 0 0 0 1000px #ffffff inset !important;
   caret-color: #302632 !important;
 }
+
+
+/* Home composer primary action: keep the Share update label bright white
+   in both themes without changing its established button treatment. */
+.app-layout .community-home-page .home-composer .composer-bottom > button[type="submit"] {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}

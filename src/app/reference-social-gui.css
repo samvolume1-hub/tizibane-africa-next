@@ -1650,3 +1650,34 @@ html[data-theme="dark"] .app-layout .reference-story-list > .reference-add-story
   height: 19px;
   flex: 0 0 19px;
 }
+
+
+/* Explicit white labels on the requested Home/Spotlight actions. */
+.app-layout .reference-story-list > .reference-add-story > strong {
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: #59316f;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-align: center;
+}
+.app-layout .reference-story-open,
+.app-layout .reference-community-cta a {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* The Home stories empty-state message is also a requested white label.
+   Give it its own compact dark-purple backing so it remains readable on the
+   light story strip instead of placing white text directly on a pale surface. */
+.app-layout .community-home-page .reference-story-list > .reference-stories-empty {
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, .24);
+  border-radius: 10px;
+  background: #59316f;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 700;
+  line-height: 1.5;
+}
