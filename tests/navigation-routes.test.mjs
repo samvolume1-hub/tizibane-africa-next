@@ -54,14 +54,15 @@ test("every page active key is represented in the shared navigation config", () 
   for (const key of activeKeys) assert.ok(configuredKeys.has(key), `Unconfigured active key: ${key}`);
 });
 
-test("secondary destinations are in the sidebar, with no More button or overflow CSS", () => {
+test("desktop navigation keeps its original rails but hides the standalone More control", () => {
   const navigationSource = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const navigationCss = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
 
-  assert.match(navigationSource, /secondarySidebarNav/);
-  assert.match(navigationSource, /secondaryItems\.filter\(\(item\) => item\.key !== "settings"\)/);
-  assert.doesNotMatch(navigationSource, /desktopMoreTrigger|mobileMorePanel|tizibane-more-destinations|More destinations/);
-  assert.doesNotMatch(navigationCss, /\.desktopMoreTrigger|\.mobileMorePanel|\.moreLink|\.moreTrigger/);
+  assert.match(navigationCss, /\.secondaryRail/);
+  assert.match(navigationSource, /className={styles\.desktopMoreTrigger}/);
+  assert.match(navigationCss, /\.secondaryRail/);
+  assert.match(navigationCss, /@media \(min-width: 1101px\)\s*\{\s*\.desktopMoreTrigger\s*\{\s*display: none !important;/);
+  assert.match(navigationSource, /className={styles\.mobileMorePanel}/);
 });
 
 test("Messages and Notifications have one clear destination control each", () => {
@@ -94,25 +95,27 @@ test("floating page utility is Top only; contextual page back links remain", () 
   assert.match(controls, /if \(!showTop\) return null/);
 });
 
-test("mobile navigation remains five icon-only controls with safe-area clearance", () => {
+test("mobile navigation keeps five destinations plus the More control with safe-area clearance", () => {
   const navigationCss = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
   const navigationSource = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const referenceCss = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
 
-  assert.match(navigationCss, /grid-template-columns:\s*repeat\(5, minmax\(0, 1fr\)\)/);
+  assert.match(navigationCss, /grid-template-columns:\s*repeat\(6, minmax\(0, 1fr\)\)/);
   assert.match(navigationCss, /\.mobileLabel\s*\{\s*display:\s*none !important;\s*\}/);
   assert.match(navigationCss, /inset:\s*auto 0 max\(40px, env\(safe-area-inset-bottom,0px\)\)/);
-  assert.match(navigationCss, /\.secondarySidebarNav,\s*\.sidebarActions\s*\{\s*display:\s*none;\s*\}/);
   assert.match(navigationCss, /\.secondaryRail\s*\{\s*display:\s*none;\s*\}/);
-  assert.match(navigationCss, /\.mobileLink:active\s*\{[^}]*translateY\(1px\)/s);
-  assert.match(navigationCss, /\.mobileLink\[aria-current="page"\]\s*\{[^}]*linear-gradient\(180deg, #765396 0%, #563477 100%\)/s);
-  assert.match(navigationCss, /\.secondaryRail:has\(\.utilityButton:only-child\)/);
+  assert.match(navigationCss, /\.sidebarActions\s*\{\s*display:\s*none;\s*\}/);
+  assert.match(navigationCss, /\.mobileLink:active,[\s\S]*?\.moreTrigger:active\s*\{[^}]*translateY\(1px\)/s);
+  assert.match(navigationCss, /\.mobileLink\[aria-current="page"\],[\s\S]*?linear-gradient\(180deg, #765396 0%, #563477 100%\)/s);
+  assert.match(navigationCss, /\.secondaryRail\s*\{\s*position:\s*fixed;/);
+  assert.match(navigationCss, /\.secondaryRail\s*\{\s*position:\s*sticky;[\s\S]*?grid-column:\s*3;/);
+  assert.doesNotMatch(navigationCss, /:global\(\.app-layout\):has\(\.reference-right-rail\) > \.secondaryRail\s*\{\s*display:\s*none/);
   assert.match(referenceCss, /@media\s*\(max-width:\s*820px\)[\s\S]*?body \.app-layout:has\(\.reference-right-rail\) > aside\[aria-label="TIZIBANE navigation"\]\s*\{[^}]*z-index:\s*1200;/s);
 
   const mobileStart = navigationSource.indexOf('<nav className={styles.mobileBar}');
   const mobileEnd = navigationSource.indexOf("</nav>", mobileStart);
   const mobileBar = navigationSource.slice(mobileStart, mobileEnd);
-  assert.doesNotMatch(mobileBar, /<button|More destinations/);
+  assert.match(mobileBar, /<button[\s\S]*?styles\.moreTrigger[\s\S]*?More/);
   assert.match(mobileBar, /mobileItems\.map\(/);
   assert.equal(mobileNavigationItems.length, 5);
 });
@@ -126,3 +129,27 @@ test("landscape phone navigation keeps the foreground stacking level", () => {
   assert.match(rule[1], /z-index:\s*1200;/);
   assert.doesNotMatch(rule[1], /z-index:\s*100;/);
 });
+
+test("More tray restores focus to its actual opener and dismisses on Escape or outside tap", () => {
+  const navigationSource = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+
+  assert.match(navigationSource, /const moreTriggerRef = useRef<HTMLButtonElement>\(null\)/);
+  assert.match(navigationSource, /moreTriggerRef\.current = event\.currentTarget/);
+  assert.match(navigationSource, /opener\.focus\(\)/);
+  assert.match(navigationSource, /const desktopMoreTriggerRef = useRef<HTMLButtonElement>\(null\)/);
+  assert.match(navigationSource, /const mobileMoreTriggerRef = useRef<HTMLButtonElement>\(null\)/);
+  assert.match(navigationSource, /opener\?\.getClientRects\(\)\.length/);
+  assert.match(navigationSource, /const visibleFallback = \[\s*mobileMoreTriggerRef\.current,\s*desktopMoreTriggerRef\.current,\s*\]\.find/);
+  assert.match(navigationSource, /document\.addEventListener\("keydown", handleKeyDown\)/);
+  assert.match(navigationSource, /document\.addEventListener\("pointerdown", handlePointerDown\)/);
+  assert.match(navigationSource, /!navigationRef\.current\?\.contains\(event\.target\)/);
+});
+
+test("narrow phone navigation allows all six columns to shrink without horizontal overflow", () => {
+  const navigationCss = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
+
+  assert.match(navigationCss, /@media \(max-width: 360px\)[\s\S]*?\.mobileLink,\s*\.moreTrigger\s*\{[^}]*min-width: 0 !important;/);
+  assert.match(navigationCss, /\.mobileBar\s*\{[^}]*grid-template-columns: repeat\(6, minmax\(0, 1fr\)\)/s);
+  assert.doesNotMatch(navigationCss, /\.mobileLink\s*\{\s*min-width: 48px !important;/);
+});
+
