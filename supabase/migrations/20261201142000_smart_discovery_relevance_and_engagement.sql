@@ -87,8 +87,8 @@ as $function$
               when coalesce(dp.interests_discoverable, false) then coalesce(dp.interests, '{}'::text[])
               else '{}'::text[]
             end
-          ) as candidate_interest
-          where candidate_interest = any(v.interests)
+          ) as candidate_interest(interest)
+          where candidate_interest.interest = any(v.interests)
         ) * 5
         + case
             when nullif(trim(coalesce(v.location, '')), '') is not null
