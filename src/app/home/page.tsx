@@ -378,7 +378,7 @@ export default async function Home({
             <div><span className="eyebrow">CONTENT YOU MIGHT BE INTERESTED IN</span><h2>What's happening</h2></div>
           </div>
 
-          {postResult.error ? (
+          {postCandidateLoadError ? (
             <div className="module"><h3>Feed is temporarily unavailable</h3><p>We could not load community posts right now. Please refresh in a moment.</p></div>
           ) : posts.length === 0 ? (
             <div className="empty-state"><div className="empty-symbol">✦</div><h3>Your community starts here.</h3><p>There are no posts to show yet. Share the first update and start a conversation.</p></div>
