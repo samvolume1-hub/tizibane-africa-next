@@ -41,7 +41,7 @@ test("desktop Settings and Sign out controls live in the left sidebar", () => {
   assert.match(navigation, /className=\{styles\.sidebarActions\}/);
   assert.match(navigation, /href="\/home\/settings"/);
   assert.match(navigation, /className=\{styles\.sidebarAction\} onClick=\{\(\) => setConfirmSidebarLogout\(true\)\}/);
-  assert.match(appControls, /filter\(\(item\) => item\.key !== "settings"\)/);
+  assert.doesNotMatch(appControls, /secondaryNavigationItems|railItems|Settings/);
   assert.doesNotMatch(appControls, /Sign out/);
   assert.match(styles, /\.sidebarActions/);
   assert.match(styles, /@media \(max-width: 820px\) \{\s*\.sidebarActions \{ display: none;/);
