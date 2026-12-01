@@ -223,3 +223,17 @@ test("phone navigation is icon-only with five evenly distributed controls and sa
   const mobileBar = navigationSource.slice(mobileStart, mobileEnd);
   assert.doesNotMatch(mobileBar, /<button|More destinations/);
 });
+
+
+test("page-level navigation shortcuts do not repeat primary destinations", () => {
+  const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
+  const messages = readFileSync(resolve(root, "src/app/home/messages/page.tsx"), "utf8");
+  const profile = readFileSync(resolve(root, "src/app/home/profile/page.tsx"), "utf8");
+  const groups = readFileSync(resolve(root, "src/app/home/groups/page.tsx"), "utf8");
+
+  assert.doesNotMatch(home, /View your profile|reference-community-cta|href="\/home\/(messages|notifications)"/);
+  assert.equal((messages.match(/href="\/home\/people"/g) || []).length, 1);
+  assert.doesNotMatch(messages, /messages-new-button|Find people <span|messages-open-full/);
+  assert.doesNotMatch(profile, /className="btn">Cancel<\/Link>/);
+  assert.doesNotMatch(groups, /Open group →/);
+});
