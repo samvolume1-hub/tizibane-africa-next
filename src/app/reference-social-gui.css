@@ -1574,3 +1574,53 @@ html[data-theme="dark"] body .app-layout .profile-page .profile-page-hero {
     padding: 18px 16px 24px 4px;
   }
 }
+
+/* Keep the Home feed's Add Story control perfectly circular at every breakpoint.
+   The story rail is a horizontal flex row; prevent global sizing rules from
+   shrinking or stretching the leading add tile and its circular control. */
+.app-layout .reference-story-list > .reference-add-story {
+  flex: 0 0 65px;
+  width: 65px;
+  min-width: 65px;
+  max-width: 65px;
+  justify-self: start;
+  align-items: center;
+}
+
+.app-layout .reference-story-list > .reference-add-story .reference-story-add {
+  display: grid;
+  box-sizing: border-box;
+  flex: 0 0 58px;
+  width: 58px;
+  min-width: 58px;
+  max-width: 58px;
+  height: 58px;
+  min-height: 58px;
+  max-height: 58px;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  place-items: center;
+  border-radius: 50%;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .app-layout .reference-story-list > .reference-add-story {
+    flex-basis: 62px;
+    width: 62px;
+    min-width: 62px;
+    max-width: 62px;
+  }
+
+  .app-layout .reference-story-list > .reference-add-story .reference-story-add {
+    flex-basis: 54px;
+    width: 54px;
+    min-width: 54px;
+    max-width: 54px;
+    height: 54px;
+    min-height: 54px;
+    max-height: 54px;
+  }
+}
