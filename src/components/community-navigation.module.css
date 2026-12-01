@@ -538,7 +538,7 @@
    retain their existing More-panel and bottom-navigation patterns. */
 @media (min-width: 1101px) {
   :global(.app-layout):has(> .sidebar) {
-    grid-template-columns: 232px minmax(0, 1fr) 180px;
+    grid-template-columns: 232px minmax(0, 1fr) 232px;
     column-gap: 16px;
   }
 
@@ -1470,5 +1470,26 @@
 @media (min-width: 1101px) {
   .desktopMoreTrigger {
     display: none !important;
+  }
+}
+
+
+/* Desktop right rail: use a matching grid track and inner width, with the
+   same vertical rhythm as the left rail. Button geometry and states come
+   directly from the shared primaryLink rules. */
+@media (min-width: 1101px) {
+  .secondaryRail {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px 14px;
+    gap: 8px;
+  }
+
+  .secondaryRail .utilityTopLink {
+    width: 100%;
+    margin-top: auto;
+    appearance: none;
+    text-align: left;
+    cursor: pointer;
   }
 }

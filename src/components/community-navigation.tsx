@@ -221,12 +221,12 @@ export function CommunityNavigation({ active }: { active: string }) {
           <Link
             key={item.key}
             href={item.href}
-            className={styles.secondaryLink}
+            className={styles.primaryLink}
             aria-current={active === item.key ? "page" : undefined}
             title={item.label}
           >
-            <NavigationIcon name={item.key} className={styles.secondaryIcon} />
-            <span className={styles.secondaryLabel}>{item.label}</span>
+            <span className={styles.iconContainer}><NavigationIcon name={item.key} /></span>
+            <span className={styles.primaryLabel}>{item.label}</span>
           </Link>
         ))}
         <AppPageControls />
