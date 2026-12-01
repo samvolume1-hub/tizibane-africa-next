@@ -83,25 +83,27 @@ export type DiscoveryContext = {
   memberId?: string;
   posts?: DiscoveryPost[];
   now?: number;
+  learnedWords?: ReadonlySet<string>;
 };
 
-export function scoreDiscoveryPost(post: DiscoveryPost, context: DiscoveryContext = {}): number {
-  const reactions = context.reactions ?? [];
-  const comments = context.comments ?? [];
+function collectLearnedInterestWords(context: DiscoveryContext): Set<string> {
   const memberId = context.memberId ?? "";
   const engagedPostIds = new Set([
-    ...reactions.filter((reaction) => reaction.user_id === memberId).map((reaction) => reaction.post_id),
-    ...comments.filter((comment) => comment.author_id === memberId).map((comment) => comment.post_id),
+    ...(context.reactions ?? []).filter((reaction) => reaction.user_id === memberId).map((reaction) => reaction.post_id),
+    ...(context.comments ?? []).filter((comment) => comment.author_id === memberId).map((comment) => comment.post_id),
     ...[...(context.engagement ?? new Map())]
       .filter(([, signal]) => signal.memberReacted || signal.memberCommented)
       .map(([postId]) => postId),
   ]);
-  const interestWords = new Set(
-    [...engagedPostIds].flatMap((postId) => {
-      const engaged = context.posts?.find((candidate) => candidate.id === postId);
-      return engaged ? wordsIn(engaged.body) : [];
-    }),
-  );
+  const postsById = new Map((context.posts ?? []).map((candidate) => [candidate.id, candidate]));
+  return new Set([...engagedPostIds].flatMap((postId) => {
+    const engaged = postsById.get(postId);
+    return engaged ? wordsIn(engaged.body) : [];
+  }));
+}
+
+export function scoreDiscoveryPost(post: DiscoveryPost, context: DiscoveryContext = {}): number {
+  const interestWords = context.learnedWords ?? collectLearnedInterestWords(context);
   const selectedInterests = (context.interests ?? []).filter((interest) => interest in INTEREST_KEYWORDS);
   const countryNeedle = String(context.country ?? "").trim().toLocaleLowerCase();
   const locationNeedles = String(context.location ?? "").split(/[,;]/).map((part) => part.trim().toLocaleLowerCase()).filter((part) => part.length >= 3);
@@ -121,7 +123,12 @@ export function scoreDiscoveryPost(post: DiscoveryPost, context: DiscoveryContex
 }
 
 export function rankDiscoveryPosts<T extends DiscoveryPost>(posts: T[], context: DiscoveryContext = {}): T[] {
-  const completeContext = { ...context, posts: context.posts ?? posts };
+  const sourcePosts = context.posts ?? posts;
+  const completeContext = {
+    ...context,
+    posts: sourcePosts,
+    learnedWords: collectLearnedInterestWords({ ...context, posts: sourcePosts }),
+  };
   return [...posts].sort((a, b) => scoreDiscoveryPost(b, completeContext) - scoreDiscoveryPost(a, completeContext)
     || new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
 }
