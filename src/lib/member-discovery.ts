@@ -19,7 +19,7 @@ export const INTEREST_KEYWORDS: Record<string, string[]> = {
 const IGNORED_WORDS = new Set(["about","after","again","also","and","are","because","been","being","but","can","could","did","does","for","from","have","here","how","into","its","just","like","more","most","not","our","out","over","same","some","than","that","the","their","them","then","there","these","they","this","those","through","too","very","was","were","what","when","where","which","who","will","with","would","you","your"]);
 export const wordsIn = (value: string) => (value.toLowerCase().match(/[a-z0-9]{3,}/g) ?? []).filter((word) => !IGNORED_WORDS.has(word));
 
-export type DiscoveryPerson = { id: string; display_name: string; bio?: string | null; location?: string | null };
+export type DiscoveryPerson = { id: string; display_name: string; bio?: string | null; location?: string | null; discoverable_interests?: string[] | null };
 export type DiscoveryPersonContext = {
   interests?: string[] | null;
   bio?: string | null;
@@ -33,13 +33,15 @@ export function scoreDiscoveryPerson(person: DiscoveryPerson, context: Discovery
   const ownBioWords = new Set(wordsIn(context.bio ?? ""));
   const sharedBioWords = [...candidateWords].filter((word) => ownBioWords.has(word)).length;
   const selectedInterests = (context.interests ?? []).filter((interest) => interest in INTEREST_KEYWORDS);
-  const sharedInterests = selectedInterests.filter((interest) =>
+  const discoverableInterests = new Set(person.discoverable_interests ?? []);
+  const explicitInterestMatches = selectedInterests.filter((interest) => discoverableInterests.has(interest)).length;
+  const bioInterestMatches = selectedInterests.filter((interest) =>
     INTEREST_KEYWORDS[interest].some((keyword) => candidateWords.has(keyword)),
   ).length;
   const ownLocation = String(context.location ?? "").trim().toLocaleLowerCase();
   const candidateLocation = String(person.location ?? "").trim().toLocaleLowerCase();
   const sharedLocation = ownLocation.length >= 2 && ownLocation === candidateLocation ? 1 : 0;
-  return mutualConnections * 8 + sharedInterests * 5 + sharedLocation * 3 + Math.min(sharedBioWords, 6) * 0.5;
+  return mutualConnections * 8 + explicitInterestMatches * 5 + bioInterestMatches * 2 + sharedLocation * 3 + Math.min(sharedBioWords, 6) * 0.5;
 }
 
 export function rankDiscoveryPeople<T extends DiscoveryPerson>(
@@ -64,12 +66,20 @@ export type DiscoveryPost = { id: string; body: string; created_at: string };
 export type DiscoveryReaction = { post_id: string; user_id: string };
 export type DiscoveryComment = { post_id: string; author_id: string };
 
+export type DiscoveryEngagement = {
+  reactionCount: number;
+  commentCount: number;
+  memberReacted: boolean;
+  memberCommented: boolean;
+};
+
 export type DiscoveryContext = {
   interests?: string[] | null;
   country?: string | null;
   location?: string | null;
   reactions?: DiscoveryReaction[];
   comments?: DiscoveryComment[];
+  engagement?: ReadonlyMap<string, DiscoveryEngagement>;
   memberId?: string;
   posts?: DiscoveryPost[];
   now?: number;
@@ -82,6 +92,9 @@ export function scoreDiscoveryPost(post: DiscoveryPost, context: DiscoveryContex
   const engagedPostIds = new Set([
     ...reactions.filter((reaction) => reaction.user_id === memberId).map((reaction) => reaction.post_id),
     ...comments.filter((comment) => comment.author_id === memberId).map((comment) => comment.post_id),
+    ...[...(context.engagement ?? new Map())]
+      .filter(([, signal]) => signal.memberReacted || signal.memberCommented)
+      .map(([postId]) => postId),
   ]);
   const interestWords = new Set(
     [...engagedPostIds].flatMap((postId) => {
@@ -98,15 +111,17 @@ export function scoreDiscoveryPost(post: DiscoveryPost, context: DiscoveryContex
   const profileInterestMatches = selectedInterests.filter((interest) => INTEREST_KEYWORDS[interest].some((keyword) => postWords.has(keyword))).length;
   const countryMatch = countryNeedle.length >= 3 && body.includes(countryNeedle) ? 1 : 0;
   const locationMatch = locationNeedles.some((location) => body.includes(location)) ? 1 : 0;
-  const engagement = reactions.filter((reaction) => reaction.post_id === post.id).length
-    + comments.filter((comment) => comment.post_id === post.id).length * 1.5;
+  const postSignals = context.engagement?.get(post.id);
+  const reactionCount = postSignals?.reactionCount ?? reactions.filter((reaction) => reaction.post_id === post.id).length;
+  const commentCount = postSignals?.commentCount ?? comments.filter((comment) => comment.post_id === post.id).length;
+  const engagement = reactionCount + commentCount * 1.5;
   const ageDays = Math.max(0, ((context.now ?? Date.now()) - new Date(post.created_at).getTime()) / 86400000);
   const freshness = Math.max(0, 2 - ageDays * 0.2);
   return learnedWordMatches * 3 + profileInterestMatches * 4 + countryMatch * 2.5 + locationMatch * 3 + engagement * 0.35 + freshness;
 }
 
 export function rankDiscoveryPosts<T extends DiscoveryPost>(posts: T[], context: DiscoveryContext = {}): T[] {
-  const completeContext = { ...context, posts };
+  const completeContext = { ...context, posts: context.posts ?? posts };
   return [...posts].sort((a, b) => scoreDiscoveryPost(b, completeContext) - scoreDiscoveryPost(a, completeContext)
     || new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
 }
