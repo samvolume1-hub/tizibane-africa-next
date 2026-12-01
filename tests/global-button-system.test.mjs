@@ -9,6 +9,7 @@ const require = createRequire(import.meta.url);
 const postcss = require("postcss");
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
+const guiCss = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
 const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 const parsed = postcss.parse(css, { from: "src/app/global-button-system.css" });
 
