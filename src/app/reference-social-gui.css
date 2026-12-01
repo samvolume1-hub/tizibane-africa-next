@@ -1382,7 +1382,7 @@ html[data-theme="dark"] .profile-page .social-profile-about small { color: #e2d7
   margin-top: 10px;
   color: #fff;
 }
-.reference-stories-page .story-viewer-controls .story-expiry { color: #f2eafa; }
+.reference-stories-page .story-viewer-controls .story-expiry { padding: 0; color: #f2eafa; }
 .reference-stories-page .story-viewer-controls nav { display: flex; gap: 8px; }
 .reference-stories-page .story-viewer-controls nav a {
   padding: 8px 11px;
@@ -1408,6 +1408,10 @@ html[data-theme="dark"] .reference-stories-page .immersive-story-card {
     width: 100%;
     min-height: min(78dvh,760px);
     border-radius: 16px;
+  }
+  .reference-stories-page .story-viewer-controls {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 
