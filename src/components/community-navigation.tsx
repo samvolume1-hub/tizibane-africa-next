@@ -229,9 +229,8 @@ export function CommunityNavigation({ active }: { active: string }) {
             <span className={styles.secondaryLabel}>{item.label}</span>
           </Link>
         ))}
+        <AppPageControls />
       </nav>
-
-      <AppPageControls />
     </>
   );
 }
