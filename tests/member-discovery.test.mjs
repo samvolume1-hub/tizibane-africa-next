@@ -52,7 +52,7 @@ test("mutual-connection discovery RPC is private internally and exposed through 
   assert.match(boundary, /create or replace function private\.get_member_discovery_signals\(\)/i);
   assert.match(boundary, /security definer/i);
   assert.match(boundary, /set search_path = ''/i);
-  assert.match(boundary, /create or replace function public\.get_member_discovery_signals\(\)[\s\\S]*security invoker/i);
+  assert.match(boundary, /create or replace function public\.get_member_discovery_signals\(\)[\s\S]*security invoker/i);
   assert.match(boundary, /revoke all on function public\.get_member_discovery_signals\(\) from public, anon/i);
   assert.match(boundary, /grant execute on function public\.get_member_discovery_signals\(\) to authenticated/i);
   assert.doesNotMatch(boundary, /get_member_discovery_signals\([^)]*uuid/i);
