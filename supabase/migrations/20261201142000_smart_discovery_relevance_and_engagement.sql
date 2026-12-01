@@ -21,7 +21,8 @@ as $function$
   viewer as (
     select
       coalesce(dp.interests, '{}'::text[]) as interests,
-      p.location
+      p.location,
+      p.bio
     from caller c
     left join public.member_discovery_preferences dp on dp.user_id = c.id
     left join public.profiles p on p.id = c.id
@@ -95,6 +96,12 @@ as $function$
              and lower(trim(coalesce(p.location, ''))) = lower(trim(v.location))
             then 3 else 0
           end
+        + (
+          select count(distinct candidate_word.word)::numeric * 0.5
+          from regexp_split_to_table(lower(coalesce(p.bio, '')), '[^a-z0-9]+') as candidate_word(word)
+          where length(candidate_word.word) >= 3
+            and candidate_word.word = any(regexp_split_to_array(lower(coalesce(v.bio, '')), '[^a-z0-9]+'))
+        )
       ) as relevance_score,
       p.created_at
     from public.profiles p
@@ -106,6 +113,20 @@ as $function$
       and p.id <> c.id
       and private.can_view_profile(p.id)
       and not private.is_blocked_between(c.id, p.id)
+      and not exists (
+        select 1 from public.friendships f
+        where (f.requester_id = c.id and f.recipient_id = p.id)
+           or (f.requester_id = p.id and f.recipient_id = c.id)
+          and f.status in ('accepted'::public.friendship_status, 'pending'::public.friendship_status)
+      )
+      and not exists (
+        select 1 from public.follows f
+        where f.follower_id = c.id and f.followed_id = p.id
+      )
+      and not exists (
+        select 1 from public.member_preferences mp
+        where mp.owner_id = c.id and mp.member_id = p.id and mp.muted = true
+      )
   )
   select
     rc.member_id,
