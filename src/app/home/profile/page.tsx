@@ -1,6 +1,5 @@
 import { CommunityNavigation } from "@/components/community-navigation";
 import { PendingIconButton } from "@/components/pending-icon-button";
-import { RoyaltyCopyright } from "@/components/royalty-copyright";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -157,7 +156,7 @@ export default async function ProfilePage({
             </form>
             </details>
           </section>
-        <RoyaltyCopyright /></div>
+</div>
       </section>
     </main>
   );

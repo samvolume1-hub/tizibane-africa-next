@@ -40,7 +40,7 @@ html[data-theme="dark"] .app-layout :is(
   border-color: #a98cbb;
 }
 
-/* Keyboard focus remains visible on links, controls, navigation and footer links.
+/* Keyboard focus remains visible on links, controls and navigation.
    Specificity is scoped to app content; no !important override is necessary. */
 html:not([data-theme="dark"]) .app-layout .app-content :is(
   button, a, summary, input, select, textarea,
@@ -71,7 +71,7 @@ html:not([data-theme="dark"]) .app-layout .app-content :is(
   .event-meta, .comment-count, .post-meta, .post-date, .post-time,
   .post-author span, .profile-preview span, .profile-form .field small,
   .person-copy span, .person-copy p, .conversation-card-copy p,
-  .premium-package-note, .premium-pricing-note, footer.royalty-copyright
+  .premium-package-note, .premium-pricing-note
 ):not(:is(:disabled, [aria-disabled="true"]) *) {
   color: #62576b;
   -webkit-text-fill-color: #62576b;
@@ -82,16 +82,9 @@ html[data-theme="dark"] .app-layout .app-content :is(
   .event-meta, .comment-count, .post-meta, .post-date, .post-time,
   .post-author span, .profile-preview span, .profile-form .field small,
   .person-copy span, .person-copy p, .conversation-card-copy p,
-  .premium-package-note, .premium-pricing-note, footer.royalty-copyright
+  .premium-package-note, .premium-pricing-note
 ):not(:is(:disabled, [aria-disabled="true"]) *) {
   color: #d2c5dc;
   -webkit-text-fill-color: #d2c5dc;
 }
 
-/* Footer currently contains text only. If links are added later, keep them
-   identifiable without introducing a background, layout or icon-colour change. */
-.app-layout .app-content footer.royalty-copyright a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}

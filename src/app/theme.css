@@ -851,7 +851,7 @@ html[data-theme="dark"] .app-layout .premium-content :is(
   .premium-pricing-note,.premium-process,.premium-steps,.premium-bottom-cta,
   .premium-empty-market,.premium-admin-shortcut,.premium-product-copy,
   .premium-product-category,.premium-product-price,.premium-seller-details,
-  .premium-seller-email,.community-credit
+  .premium-seller-email
 ) :is(h1,h2,h3,h4,p,span,strong,small,li,b,time) {
   color: #f4edf9 !important;
   -webkit-text-fill-color: #f4edf9 !important;
@@ -860,7 +860,7 @@ html[data-theme="dark"] .app-layout .premium-content :is(
 html[data-theme="dark"] .app-layout .premium-content :is(
   .premium-intro>p,.premium-package-note,.premium-pricing-note,
   .premium-process p,.premium-audience-card p,.premium-seller-details,
-  .premium-seller-email,.premium-product-category,.community-credit
+  .premium-seller-email,.premium-product-category
 ) {
   color: #e0d4eb !important;
   -webkit-text-fill-color: #e0d4eb !important;

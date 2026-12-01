@@ -1333,8 +1333,7 @@ html[data-theme="dark"] .profile-page .social-profile-about small { color: #e2d7
 }
 .reference-stories-page .story-viewer-progress,
 .reference-stories-page .immersive-story-heading,
-.reference-stories-page .immersive-story-caption,
-.reference-stories-page .story-viewer-footer {
+.reference-stories-page .immersive-story-caption {
   position: relative;
   z-index: 1;
 }
@@ -1374,16 +1373,18 @@ html[data-theme="dark"] .profile-page .social-profile-about small { color: #e2d7
   text-shadow: 0 1px 5px rgba(0,0,0,.6);
   overflow-wrap: anywhere;
 }
-.reference-stories-page .story-viewer-footer {
+.reference-stories-page .story-viewer-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
   color: #fff;
 }
-.reference-stories-page .story-viewer-footer .story-expiry { color: #f2eafa; }
-.reference-stories-page .story-viewer-footer nav { display: flex; gap: 8px; }
-.reference-stories-page .story-viewer-footer nav a {
+.reference-stories-page .story-viewer-controls .story-expiry { padding: 0; color: #f2eafa; }
+.reference-stories-page .story-viewer-controls nav { display: flex; gap: 8px; }
+.reference-stories-page .story-viewer-controls nav a {
   padding: 8px 11px;
   border: 1px solid rgba(255,255,255,.6);
   border-radius: 999px;
@@ -1393,7 +1394,7 @@ html[data-theme="dark"] .profile-page .social-profile-about small { color: #e2d7
   font-weight: 800;
   text-decoration: none;
 }
-.reference-stories-page .story-viewer-footer nav a:focus-visible {
+.reference-stories-page .story-viewer-controls nav a:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;
 }
@@ -1408,7 +1409,10 @@ html[data-theme="dark"] .reference-stories-page .immersive-story-card {
     min-height: min(78dvh,760px);
     border-radius: 16px;
   }
-  .reference-stories-page .story-viewer-footer { align-items: flex-start; flex-direction: column; }
+  .reference-stories-page .story-viewer-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 
 .reference-person-suggestion { align-items: center; }
