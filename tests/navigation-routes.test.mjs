@@ -113,7 +113,8 @@ test("mobile navigation remains five icon-only controls with safe-area clearance
   const mobileEnd = navigationSource.indexOf("</nav>", mobileStart);
   const mobileBar = navigationSource.slice(mobileStart, mobileEnd);
   assert.doesNotMatch(mobileBar, /<button|More destinations/);
-  assert.equal((mobileBar.match(/<Link/g) || []).length, 5);
+  assert.match(mobileBar, /mobileItems\.map\(/);
+  assert.equal(mobileNavigationItems.length, 5);
 });
 
 test("landscape phone navigation keeps the foreground stacking level", () => {
