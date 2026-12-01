@@ -101,13 +101,13 @@ test("mutual-connection discovery RPC is private internally and exposed through 
   const boundary = await readFile(resolve("supabase/migrations/20261201125232_smart_discovery_private_rpc_boundary.sql"), "utf8");
   assert.match(migration, /private\.can_view_profile\(p\.id\)/);
   assert.match(migration, /private\.is_blocked_between/);
-  assert.match(boundary, /create or replace function private\.get_member_discovery_candidates\(\)/i);
+  assert.match(boundary, /create or replace function private\.get_member_discovery_signals\(\)/i);
   assert.match(boundary, /security definer/i);
   assert.match(boundary, /set search_path = ''/i);
-  assert.match(boundary, /create or replace function public\.get_member_discovery_candidates\(\)[\s\S]*security invoker/i);
-  assert.match(boundary, /revoke all on function public\.get_member_discovery_candidates\(\) from public, anon/i);
-  assert.match(boundary, /grant execute on function public\.get_member_discovery_candidates\(\) to authenticated/i);
-  assert.doesNotMatch(boundary, /get_member_discovery_candidates\([^)]*uuid/i);
+  assert.match(boundary, /create or replace function public\.get_member_discovery_signals\(\)[\s\S]*security invoker/i);
+  assert.match(boundary, /revoke all on function public\.get_member_discovery_signals\(\) from public, anon/i);
+  assert.match(boundary, /grant execute on function public\.get_member_discovery_signals\(\) to authenticated/i);
+  assert.doesNotMatch(boundary, /get_member_discovery_signals\([^)]*uuid/i);
 });
 
 
@@ -120,8 +120,8 @@ test("mutual discovery migrations keep the definer helper private from the start
   const initial = await readFile(resolve("supabase/migrations/20261201124940_smart_discovery_mutual_signals.sql"), "utf8");
   const boundary = await readFile(resolve("supabase/migrations/20261201125232_smart_discovery_private_rpc_boundary.sql"), "utf8");
   const finalGuard = await readFile(resolve("supabase/migrations/20261201130100_smart_discovery_mutual_visibility_guard.sql"), "utf8");
-  assert.match(initial, /create or replace function private\.get_member_discovery_candidates\(\)/i);
-  assert.doesNotMatch(initial, /create or replace function public\.get_member_discovery_candidates\(\)/i);
+  assert.match(initial, /create or replace function private\.get_member_discovery_signals\(\)/i);
+  assert.doesNotMatch(initial, /create or replace function public\.get_member_discovery_signals\(\)/i);
   assert.match(boundary, /security invoker/i);
   for (const migration of [boundary, finalGuard]) {
     assert.match(migration, /private\.can_view_profile\(/);
