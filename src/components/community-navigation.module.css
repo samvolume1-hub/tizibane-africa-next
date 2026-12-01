@@ -385,7 +385,7 @@
 :global(html[data-theme="dark"]) .secondaryRail { border-color: #4c3959; }
 :global(html[data-theme="dark"]) .secondaryLink { color: var(--tizibane-nav-text); }
 :global(html[data-theme="dark"]) .secondaryLink:hover,:global(html[data-theme="dark"]) .secondaryLink:focus-visible {
-  background: #3a2948;
+  background: #30223b;
   color: #fff;
 }
 :global(html[data-theme="dark"]) .secondaryLink:hover .secondaryIcon,
@@ -395,7 +395,11 @@
 :global(html[data-theme="dark"]) .secondaryLink[aria-current="page"] .secondaryIcon {
   color: #fff;
 }
-:global(html[data-theme="dark"]) .secondaryLink[aria-current="page"] { background: #493158; color: #fff; }
+:global(html[data-theme="dark"]) .secondaryLink[aria-current="page"] {
+  border-color: #654d76;
+  background: #392747;
+  color: #fff;
+}
 :global(html[data-theme="dark"]) .railDivider { background: #4b3957; }
 :global(html[data-theme="dark"]) .utilityButton { color: #c3b4ce; }
 :global(html[data-theme="dark"]) .utilityButton:hover,:global(html[data-theme="dark"]) .utilityButton:focus-visible { background: #3a2948; color: #fff; }
