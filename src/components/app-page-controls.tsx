@@ -17,11 +17,9 @@ export function AppPageControls() {
   if (!showTop) return null;
 
   return (
-    <nav className={styles.secondaryRail} aria-label="Page controls">
-      <button type="button" className={styles.utilityButton} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top" title="Top">
-        <NavigationIcon name="top" />
-        <span className={styles.utilityLabel}>Top</span>
-      </button>
-    </nav>
+    <button type="button" className={styles.utilityButton} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top" title="Top">
+      <NavigationIcon name="top" />
+      <span className={styles.utilityLabel}>Top</span>
+    </button>
   );
 }

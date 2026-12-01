@@ -216,7 +216,21 @@ export function CommunityNavigation({ active }: { active: string }) {
         </nav>
       </aside>
 
-      <AppPageControls />
+      <nav className={styles.secondaryRail} aria-label="More community destinations">
+        {secondaryItems.filter((item) => item.key !== "settings").map((item) => (
+          <Link
+            key={item.key}
+            href={item.href}
+            className={styles.secondaryLink}
+            aria-current={active === item.key ? "page" : undefined}
+            title={item.label}
+          >
+            <NavigationIcon name={item.key} className={styles.secondaryIcon} />
+            <span className={styles.secondaryLabel}>{item.label}</span>
+          </Link>
+        ))}
+        <AppPageControls />
+      </nav>
     </>
   );
 }

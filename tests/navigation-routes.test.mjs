@@ -57,12 +57,18 @@ test("every page active key is represented in the shared navigation config", () 
 test("desktop navigation keeps its original rails but hides the standalone More control", () => {
   const navigationSource = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const navigationCss = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
+  const controls = readFileSync(resolve(root, "src/components/app-page-controls.tsx"), "utf8");
 
   assert.match(navigationCss, /\.secondaryRail/);
   assert.match(navigationSource, /className={styles\.desktopMoreTrigger}/);
   assert.match(navigationCss, /\.secondaryRail/);
   assert.match(navigationCss, /@media \(min-width: 1101px\)\s*\{\s*\.desktopMoreTrigger\s*\{\s*display: none !important;/);
   assert.match(navigationSource, /className={styles\.mobileMorePanel}/);
+  assert.match(navigationSource, /<nav className={styles\.secondaryRail} aria-label="More community destinations">/);
+  assert.match(navigationSource, /className={styles\.secondaryLink}/);
+  assert.match(navigationSource, /secondaryItems\.filter\(\(item\) => item\.key !== "settings"\)\.map/);
+  assert.match(navigationSource, /<AppPageControls \/>[\s\S]*?<\/nav>/);
+  assert.doesNotMatch(controls, /<nav className={styles\.secondaryRail}/);
 });
 
 test("Messages and Notifications have one clear destination control each", () => {
