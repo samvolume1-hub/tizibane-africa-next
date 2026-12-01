@@ -159,9 +159,28 @@
   text-decoration: none;
   transition: background .16s ease,color .16s ease;
 }
-.secondaryLink:hover,.secondaryLink:focus-visible { background: #f5f0f8; color: #4f3268; outline: none; }
-.secondaryLink[aria-current="page"] { background: var(--tizibane-nav-active); color: var(--tizibane-nav-accent); }
-.secondaryIcon { flex: 0 0 var(--tizibane-nav-icon); width: var(--tizibane-nav-icon); height: var(--tizibane-nav-icon); }
+.secondaryLink {
+  border: 1px solid transparent;
+  background: transparent;
+}
+.secondaryLink:hover,.secondaryLink:focus-visible {
+  border-color: transparent;
+  background: #f7f3fa;
+  color: #493060;
+  outline: none;
+}
+.secondaryLink[aria-current="page"] {
+  border-color: var(--tizibane-nav-active-border);
+  background: var(--tizibane-nav-active);
+  color: var(--tizibane-nav-active-text);
+  font-weight: 750;
+}
+.secondaryIcon {
+  flex: 0 0 var(--tizibane-nav-icon);
+  width: var(--tizibane-nav-icon);
+  height: var(--tizibane-nav-icon);
+  color: var(--tizibane-nav-accent);
+}
 .secondaryLabel { overflow: hidden; color: inherit; font: 700 14px/1.25 "DM Sans",sans-serif; text-overflow: ellipsis; white-space: nowrap; }
 .railDivider { height: 1px; margin: 2px 5px; background: #eee8f1; }
 .utilityButton {
