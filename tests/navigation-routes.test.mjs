@@ -237,3 +237,11 @@ test("page-level navigation shortcuts do not repeat primary destinations", () =>
   assert.doesNotMatch(profile, /className="btn">Cancel<\/Link>/);
   assert.doesNotMatch(groups, /Open group →/);
 });
+
+
+test("page-level back links are the only Back controls; floating utility is Top only", () => {
+  const controls = readFileSync(resolve(root, "src/components/app-page-controls.tsx"), "utf8");
+  assert.doesNotMatch(controls, /useRouter|goBack|Back to previous page|utilityLabel}>Back/);
+  assert.match(controls, /aria-label="Back to top"/);
+  assert.match(controls, /if \(!showTop\) return null/);
+});
