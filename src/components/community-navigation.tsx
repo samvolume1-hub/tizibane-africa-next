@@ -21,6 +21,8 @@ export function CommunityNavigation({ active }: { active: string }) {
   const [confirmSidebarLogout, setConfirmSidebarLogout] = useState(false);
   const navigationRef = useRef<HTMLElement>(null);
   const moreTriggerRef = useRef<HTMLButtonElement>(null);
+  const desktopMoreTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileMoreTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMoreOpen(false);
@@ -44,7 +46,19 @@ export function CommunityNavigation({ active }: { active: string }) {
       setMoreOpen(false);
       setConfirmMobileLogout(false);
       setConfirmSidebarLogout(false);
-      moreTriggerRef.current?.focus();
+
+      // A responsive breakpoint can hide the original opener while the tray
+      // remains open. Never restore keyboard focus to a hidden control.
+      const opener = moreTriggerRef.current;
+      if (opener?.getClientRects().length) {
+        opener.focus();
+      } else {
+        const visibleFallback = [
+          mobileMoreTriggerRef.current,
+          desktopMoreTriggerRef.current,
+        ].find((trigger) => trigger?.getClientRects().length);
+        visibleFallback?.focus();
+      }
     };
 
     document.addEventListener("pointerdown", handlePointerDown);
@@ -88,6 +102,7 @@ export function CommunityNavigation({ active }: { active: string }) {
 
         <button
           type="button"
+          ref={desktopMoreTriggerRef}
           className={styles.desktopMoreTrigger}
           aria-label="More"
           aria-expanded={moreOpen}
@@ -142,7 +157,10 @@ export function CommunityNavigation({ active }: { active: string }) {
 
           <button
             type="button"
-            ref={moreTriggerRef}
+            ref={(element) => {
+              mobileMoreTriggerRef.current = element;
+              if (element) moreTriggerRef.current = element;
+            }}
             className={styles.moreTrigger}
             aria-label="More destinations"
             aria-expanded={moreOpen}
