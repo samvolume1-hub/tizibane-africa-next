@@ -1963,3 +1963,94 @@
     #fffaf0 !important;
   transform: translate(-50%, -50%) !important;
 }
+
+
+/* RIGHT RAIL BUTTON FINISH — match the approved left-rail button shells exactly.
+   Presentation only: keep right-rail positions, sizes, gaps, labels, icons,
+   destinations, reveal/pin logic and all other page styling unchanged. */
+.app-layout .tizibane-illustrated-sidebar .app-featured-side-control,
+.app-layout .tizibane-illustrated-sidebar .app-people-hub-trigger,
+.app-layout .tizibane-illustrated-sidebar .app-page-controls-pin,
+.app-layout .tizibane-illustrated-sidebar .app-page-controls-edge-toggle,
+.app-layout .tizibane-illustrated-sidebar .app-page-control-actions .app-page-control,
+.app-layout .tizibane-illustrated-sidebar .app-logout-confirm .app-page-control,
+.app-layout .tizibane-illustrated-sidebar .app-people-hub-menu button {
+  border: 1px solid #eadfc9 !important;
+  border-radius: 13px !important;
+  background: linear-gradient(145deg, #ffffff 0%, #fffdf9 48%, #f5efe3 100%) !important;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.98) inset,
+    0 -1px 0 rgba(205,181,139,.16) inset,
+    0 2px 0 #e7ddcb,
+    0 4px 8px rgba(67,49,20,.252),
+    0 1px 2px rgba(67,49,20,.202) !important;
+  color: #35230d !important;
+  -webkit-text-fill-color: #35230d !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+.app-layout .tizibane-illustrated-sidebar .app-featured-side-control:hover,
+.app-layout .tizibane-illustrated-sidebar .app-featured-side-control:focus-visible,
+.app-layout .tizibane-illustrated-sidebar .app-people-hub-trigger:hover,
+.app-layout .tizibane-illustrated-sidebar .app-people-hub-trigger:focus-visible,
+.app-layout .tizibane-illustrated-sidebar .app-page-controls-pin:hover,
+.app-layout .tizibane-illustrated-sidebar .app-page-controls-pin:focus-visible,
+.app-layout .tizibane-illustrated-sidebar .app-page-controls-edge-toggle:hover,
+.app-layout .tizibane-illustrated-sidebar .app-page-controls-edge-toggle:focus-visible,
+.app-layout .tizibane-illustrated-sidebar .app-page-control-actions .app-page-control:hover,
+.app-layout .tizibane-illustrated-sidebar .app-page-control-actions .app-page-control:focus-visible,
+.app-layout .tizibane-illustrated-sidebar .app-logout-confirm .app-page-control:hover,
+.app-layout .tizibane-illustrated-sidebar .app-logout-confirm .app-page-control:focus-visible,
+.app-layout .tizibane-illustrated-sidebar .app-people-hub-menu button:hover,
+.app-layout .tizibane-illustrated-sidebar .app-people-hub-menu button:focus-visible {
+  border-color: #d5b875 !important;
+  background: linear-gradient(145deg, #fffefb 0%, #fff8e9 100%) !important;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.98) inset,
+    0 -1px 0 rgba(205,181,139,.18) inset,
+    0 3px 0 #dfcfad,
+    0 7px 12px rgba(67,49,20,.378),
+    0 2px 4px rgba(67,49,20,.227) !important;
+  color: #35230d !important;
+  -webkit-text-fill-color: #35230d !important;
+}
+
+.app-layout .tizibane-illustrated-sidebar .app-featured-side-control:active,
+.app-layout .tizibane-illustrated-sidebar .app-people-hub-trigger:active,
+.app-layout .tizibane-illustrated-sidebar .app-page-controls-pin:active,
+.app-layout .tizibane-illustrated-sidebar .app-page-controls-edge-toggle:active,
+.app-layout .tizibane-illustrated-sidebar .app-page-control-actions .app-page-control:active,
+.app-layout .tizibane-illustrated-sidebar .app-logout-confirm .app-page-control:active,
+.app-layout .tizibane-illustrated-sidebar .app-people-hub-menu button:active {
+  transform: translateY(2px) !important;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.9) inset,
+    0 0 0 1px rgba(184,138,54,.12) inset,
+    0 1px 0 #e7ddcb,
+    0 2px 3px rgba(67,49,20,.252) !important;
+}
+
+.app-layout .tizibane-illustrated-sidebar .app-featured-side-control[aria-current="page"],
+.app-layout .tizibane-illustrated-sidebar .app-featured-side-control[aria-pressed="true"],
+.app-layout .tizibane-illustrated-sidebar .app-people-hub-trigger[aria-expanded="true"],
+.app-layout .tizibane-illustrated-sidebar .app-page-controls-pin[aria-pressed="true"] {
+  border-color: #c69b4d !important;
+  background: linear-gradient(145deg, #fffdf8 0%, #f8edda 100%) !important;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.95) inset,
+    0 -1px 0 rgba(184,138,54,.12) inset,
+    0 2px 0 #e1d0ad,
+    0 4px 9px rgba(67,49,20,.302),
+    0 0 0 1px rgba(198,155,77,.12) !important;
+  color: #35230d !important;
+  -webkit-text-fill-color: #35230d !important;
+}
+
+.app-layout .tizibane-illustrated-sidebar .app-featured-side-label,
+.app-layout .tizibane-illustrated-sidebar .app-page-controls-pin-label,
+.app-layout .tizibane-illustrated-sidebar .app-page-controls-edge-label {
+  color: #35230d !important;
+  -webkit-text-fill-color: #35230d !important;
+  text-shadow: none !important;
+}
