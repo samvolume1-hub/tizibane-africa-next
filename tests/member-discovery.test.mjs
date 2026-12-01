@@ -58,6 +58,20 @@ test("mutual-connection discovery RPC is private internally and exposed through 
   assert.doesNotMatch(boundary, /get_member_discovery_signals\([^)]*uuid/i);
 });
 
+
+test("directory search remains available when recommendation-only data fails", async () => {
+  const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
+  assert.match(directory, /!q&&\\(discoverySignalsResult\\.error\\|\\|preferenceResult\\.error\\)/);
+});
+
+test("mutual counts exclude private or blocked mutual connections", async () => {
+  const migration = await readFile(resolve("supabase/migrations/20261201130100_smart_discovery_mutual_visibility_guard.sql"), "utf8");
+  assert.match(migration, /private\\.can_view_profile\\([\\s\\S]*f\\.recipient_id[\\s\\S]*\\)/);
+  assert.match(migration, /from public\\.blocked_users b/i);
+  assert.match(migration, /b\\.blocker_id = p\\.id/);
+  assert.match(migration, /b\\.blocked_id = p\\.id/);
+});
+
 test("interest keywords match complete words, not accidental substrings", () => {
   const music = post("music", "A new Zambian music album and singer announced");
   const unrelated = post("other", "The sportsmanship of the community is admirable");
