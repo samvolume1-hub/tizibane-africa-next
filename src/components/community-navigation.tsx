@@ -37,8 +37,7 @@ export function CommunityNavigation({ active }: { active: string }) {
             setMoreOpen(false);
             setConfirmSidebarLogout(false);
             if (moreOpen) {
-              const isMobileViewport = window.matchMedia("(max-width: 820px)").matches;
-              if (!isMobileViewport) desktopMoreTriggerRef.current?.focus();
+              desktopMoreTriggerRef.current?.focus();
             }
           }
         }}
