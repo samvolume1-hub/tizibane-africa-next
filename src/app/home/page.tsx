@@ -396,7 +396,7 @@ export default async function Home({
         </section>
         <section className="reference-rail-card">
           <div className="reference-rail-heading"><h2>People you may know</h2><Link href="/home/people">See all</Link></div>
-          {suggestedPeopleResult.error || blockedPeopleResult.error ? <p className="reference-rail-empty" role="status">People suggestions are temporarily unavailable.</p> : suggestedPeople.length ? suggestedPeople.map((person) => <Link className="reference-suggestion-row reference-person-suggestion" href={`/home/member/${person.id}`} key={person.id}>
+          {!suggestionsAvailable ? <p className="reference-rail-empty" role="status">People suggestions are temporarily unavailable.</p> : suggestedPeople.length ? suggestedPeople.map((person) => <Link className="reference-suggestion-row reference-person-suggestion" href={`/home/member/${person.id}`} key={person.id}>
             {person.avatar_path && signedUrlByPath.get(person.avatar_path) ? <img className="reference-suggestion-avatar" src={signedUrlByPath.get(person.avatar_path)!} alt="" loading="lazy" /> : <span className="reference-suggestion-icon">{person.initials || initialsFromName(person.display_name)}</span>}
             <span><strong>{person.display_name || "TIZIBANE member"}</strong><small>{person.handle ? `@${person.handle}` : person.location || "Community member"}</small></span><span className="reference-suggestion-arrow">↗</span>
           </Link>) : <p className="reference-rail-empty">New member suggestions will appear here as more people join.</p>}
