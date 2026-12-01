@@ -1333,28 +1333,9 @@
 }
 
 
-/* Phones use the dedicated bottom bar and More tray. Hide the desktop fixed
-   secondary rail (including Back/Top utilities) so it cannot cover page content.
-   These final declarations intentionally follow the legacy compact-phone overrides. */
-@media (max-width: 820px) {
-  :global(.app-layout):has(> .sidebar) {
-    padding-bottom: calc(64px + max(40px, env(safe-area-inset-bottom, 0px)) + 16px) !important;
-  }
-  .sidebar {
-    height: 64px !important;
-    min-height: 64px !important;
-    padding: 5px 7px !important;
-  }
-  .secondaryRail { display: none !important; }
-  .mobileMorePanel {
-    bottom: calc(100% + 14px) !important;
-    max-height: min(420px, calc(100dvh - 120px)) !important;
-  }
-}
-
-
-/* Phone navigation keeps the original five destinations and restores the
-   two-dot More control as a sixth item. Desktop/tablet structure is untouched. */
+/* Final responsive navigation overrides.
+   Keep the phone layout in one authoritative block so safe-area, six-column,
+   More-tray and narrow-width rules cannot contradict one another. */
 @media (max-width: 820px) {
   :global(.app-layout):has(> .sidebar) {
     padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px) + 20px) !important;
@@ -1364,18 +1345,26 @@
     inset: auto 0 0 !important;
     height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
     min-height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
-    padding: 7px 12px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px)) !important;
     border-radius: 18px 18px 0 0 !important;
   }
 
+  .secondaryRail,
+  .sidebarActions {
+    display: none !important;
+  }
+
   .mobileBar {
+    display: grid !important;
     height: 50px !important;
     grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
     align-items: center !important;
-    gap: clamp(2px, 1.2vw, 8px) !important;
+    gap: clamp(1px, 0.6vw, 3px) !important;
   }
 
-  .mobileLink,.moreTrigger {
+  .mobileLink,
+  .moreTrigger {
+    display: flex !important;
     width: 100% !important;
     min-width: 0 !important;
     min-height: 48px !important;
@@ -1386,7 +1375,9 @@
     border-radius: 14px !important;
   }
 
-  .mobileLabel { display: none !important; }
+  .mobileLabel {
+    display: none !important;
+  }
 
   .mobileIcon {
     width: 25px !important;
@@ -1394,39 +1385,54 @@
     flex-basis: 25px !important;
   }
 
-  .moreTrigger { display: flex !important; }
+  .moreTrigger {
+    display: flex !important;
+  }
+
   .mobileMorePanel {
     display: grid !important;
     bottom: calc(100% + 14px) !important;
     max-height: min(420px, calc(100dvh - 100px - env(safe-area-inset-bottom, 0px))) !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
-  .mobileMorePanel[hidden] { display: none !important; }
+
+  .mobileMorePanel[hidden] {
+    display: none !important;
+  }
+
+  .desktopMoreTrigger {
+    display: none !important;
+  }
 }
 
+/* Extra-narrow phones retain six equal, shrinkable touch targets without
+   forcing the five destination links beyond the viewport width. */
 @media (max-width: 360px) {
-  .sidebar { padding-left: 8px !important; padding-right: 8px !important; }
-  .mobileBar { gap: 6px !important; }
-  .mobileLink { min-width: 48px !important; }
+  .sidebar {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+
+  .mobileBar {
+    gap: 1px !important;
+  }
+
+  .mobileLink,
+  .moreTrigger {
+    min-width: 0 !important;
+  }
+
+  .mobileIcon {
+    width: 23px !important;
+    height: 23px !important;
+    flex-basis: 23px !important;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .mobileLink { transition: none !important; }
-}
-
-
-/* Requested scope correction: desktop keeps its original navigation layout,
-   with only the unwanted standalone More button removed. The phone More control
-   remains available in the bottom bar. */
+/* Tablet keeps its More control; only wide desktop hides the standalone one. */
 @media (min-width: 1101px) {
-  .desktopMoreTrigger { display: none !important; }
-}
-
-
-/* Phone-only More restoration: the five original destinations stay in place,
-   with the two-dot control as the sixth item and the tray available on tap. */
-@media (max-width: 820px) {
-  .mobileBar { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
-  .mobileMorePanel { display: grid !important; }
-  .mobileMorePanel[hidden] { display: none !important; }
-  .desktopMoreTrigger { display: none !important; }
+  .desktopMoreTrigger {
+    display: none !important;
+  }
 }
