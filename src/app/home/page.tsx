@@ -352,7 +352,6 @@ export default async function Home({
             <div><strong>{displayName}</strong><small>{ownProfile?.handle ? `@${ownProfile.handle}` : "TIZIBANE member"}</small></div>
           </div>
           <p>{ownProfile?.location || "Your community profile"}</p>
-          <Link href="/home/profile">View your profile <span aria-hidden="true">↗</span></Link>
         </section>
         <section className="reference-rail-card">
           <div className="reference-rail-heading"><h2>Trending in Community</h2><Link href="/home/activity">See all</Link></div>
@@ -369,7 +368,6 @@ export default async function Home({
           <div className="reference-rail-heading"><h2>Coming up</h2><Link href="/home/events">See all</Link></div>
           {upcomingEvents.length ? upcomingEvents.slice(0, 2).map((event) => <Link className="reference-event-row" href="/home/events" key={event.id}><span className="reference-event-date"><strong>{new Date(event.starts_at).toLocaleDateString("en-ZM", { day: "2-digit" })}</strong><small>{new Date(event.starts_at).toLocaleDateString("en-ZM", { month: "short" })}</small></span><span><strong>{event.name}</strong><small>{event.location || event.category || "Community event"}</small></span></Link>) : <p className="reference-rail-empty">New community events will appear here.</p>}
         </section>
-        <section className="reference-community-cta"><span aria-hidden="true">♧</span><strong>Find your people</strong><p>Meet members and grow your circle.</p><Link href="/home/people">Discover People</Link></section>
       </aside>
     </main>
   );
