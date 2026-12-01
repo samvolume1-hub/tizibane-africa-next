@@ -78,6 +78,9 @@ test("Home post discovery pages a 90-day pool and learns from a wider private in
   assert.match(home, /signalBatches/);
   assert.doesNotMatch(home, /\.limit\(500\)/);
   assert.match(home, /get_post_discovery_signals/);
+  assert.match(home, /commentCounts\[post\.id\] = postEngagement\.get\(post\.id\)\?\.commentCount/);
+  assert.match(home, /commentCounts\[post\.id\] \?\? 0/);
+  assert.match(home, /\.order\("id", \{ ascending: true \}\)/);
   assert.match(migration, /security invoker/i);
   assert.match(migration, /cardinality\(p_post_ids\) between 1 and 500/i);
   assert.match(scaleMigration, /idx_post_reactions_user_created_post/);
