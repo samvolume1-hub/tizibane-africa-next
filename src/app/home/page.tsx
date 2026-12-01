@@ -63,7 +63,7 @@ export default async function Home({
 
   const [
     { data: ownProfile },
-    { data: preferenceRows },
+    preferenceResult,
     discoveryPreferencesResult,
     groupPreviewResult,
     eventPreviewResult,
@@ -92,17 +92,15 @@ export default async function Home({
   const displayName = String(
     ownProfile?.display_name || user.user_metadata?.display_name || user.email?.split("@")[0] || "Member",
   );
-  const mutedMemberIds = new Set((preferenceRows ?? []).map((row) => row.member_id as string));
+  const mutedMemberIds = new Set((preferenceResult.data ?? []).map((row) => row.member_id as string));
   const featuredGroups = (groupPreviewResult.data ?? []) as HomeGroup[];
   const blockedIds = new Set((blockedPeopleResult.data ?? []).map((row) => row.blocked_id as string));
   const discoverySignals = (discoverySignalsResult.data ?? []) as { member_id: string; mutual_connections: number }[];
   const mutualConnectionCounts = new Map(discoverySignals.map((row) => [row.member_id, row.mutual_connections]));
   const discoveryCandidateIds = discoverySignals.slice(0, 150).map((row) => row.member_id);
-  const candidateProfileQuery = discoverySignalsResult.error
-    ? supabase.from("profiles").select("id,display_name,handle,bio,location,avatar_path,initials,avatar_color").neq("id", user.id).order("created_at", { ascending: false }).limit(80)
-    : discoveryCandidateIds.length
-      ? supabase.from("profiles").select("id,display_name,handle,bio,location,avatar_path,initials,avatar_color").in("id", discoveryCandidateIds)
-      : null;
+  const candidateProfileQuery = !discoverySignalsResult.error && discoveryCandidateIds.length
+    ? supabase.from("profiles").select("id,display_name,handle,bio,location,avatar_path,initials,avatar_color").in("id", discoveryCandidateIds)
+    : null;
   const candidateProfilesResult = candidateProfileQuery
     ? await candidateProfileQuery
     : { data: [], error: null };
@@ -116,15 +114,19 @@ export default async function Home({
     ...acceptedConnectionIds, ...pendingConnectionIds, ...followedIds,
     ...mutedMemberIds, ...blockedIds,
   ]);
-  const suggestedPeople = rankDiscoveryPeople(
-    filterDiscoveryPeople((candidateProfilesResult.data ?? []) as SuggestedPerson[], excludedSuggestionIds),
-    {
-      interests: discoveryPreferences?.interests,
-      location: ownProfile?.location,
-      bio: ownProfile?.bio,
-      mutualConnections: mutualConnectionCounts,
-    },
-  ).slice(0, 3);
+  const suggestionsAvailable = !discoverySignalsResult.error && !candidateProfilesResult.error
+    && !friendshipResult.error && !followResult.error && !blockedPeopleResult.error && !preferenceResult.error;
+  const suggestedPeople = suggestionsAvailable
+    ? rankDiscoveryPeople(
+        filterDiscoveryPeople((candidateProfilesResult.data ?? []) as SuggestedPerson[], excludedSuggestionIds),
+        {
+          interests: discoveryPreferences?.interests,
+          location: ownProfile?.location,
+          bio: ownProfile?.bio,
+          mutualConnections: mutualConnectionCounts,
+        },
+      ).slice(0, 3)
+    : [];
   const upcomingEvents = (eventPreviewResult.data ?? []) as HomeEvent[];
   const recentActivity = ((activityPreviewResult.data ?? []) as HomeActivity[]).filter((item) => !item.actor_id || !mutedMemberIds.has(item.actor_id));
   // RLS applies the story audience rules; mirror the feed's mute preference here as well.
