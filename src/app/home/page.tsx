@@ -1,5 +1,4 @@
 import { CommunityNavigation } from "@/components/community-navigation";
-import { RoyaltyCopyright } from "@/components/royalty-copyright";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -517,7 +516,6 @@ export default async function Home({
               })() : <div className="reference-story-empty"><span className="reference-story-empty-icon">✦</span><strong>Your community, in the moment.</strong><p>Photo stories shared by members will appear here.</p></div>}
             </aside>
           </div>
-          <RoyaltyCopyright />
         </div>
       </section>
       <aside className="reference-right-rail" aria-label="Your community overview">
