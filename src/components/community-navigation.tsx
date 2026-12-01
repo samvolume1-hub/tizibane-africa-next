@@ -89,7 +89,7 @@ export function CommunityNavigation({ active }: { active: string }) {
 
       </aside>
 
-      <AppPageControls active={active} />
+      <AppPageControls />
     </>
   );
 }
