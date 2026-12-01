@@ -211,11 +211,14 @@
   .secondaryRail { display: none; }
   .desktopMoreTrigger {
     display: flex;
-    min-height: var(--tizibane-nav-target);
+    width: 44px;
+    min-width: 44px;
+    min-height: 44px;
     align-items: center;
-    gap: 11px;
-    margin-top: 7px;
-    padding: 6px 10px;
+    justify-content: center;
+    gap: 0;
+    margin-top: 3px;
+    padding: 6px;
     border: 1px solid transparent;
     border-radius: var(--tizibane-nav-radius);
     background: transparent;

@@ -70,12 +70,12 @@ export function CommunityNavigation({ active }: { active: string }) {
           type="button"
           ref={desktopMoreTriggerRef}
           className={styles.desktopMoreTrigger}
+          aria-label="More"
           aria-expanded={moreOpen}
           aria-controls="tizibane-more-destinations"
           onClick={() => setMoreOpen((value) => !value)}
         >
           <span className={styles.iconContainer}><NavigationIcon name="more" /></span>
-          More destinations
         </button>
 
         <div className={styles.sidebarActions} aria-label="Account controls">
