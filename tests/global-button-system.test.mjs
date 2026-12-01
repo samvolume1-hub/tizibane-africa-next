@@ -10,6 +10,21 @@ const postcss = require("postcss");
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
 const guiCss = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
+const globalStyles = readFileSync(resolve(root, "src/app/globals.css"), "utf8");
+const landingStyles = readFileSync(resolve(root, "src/app/landing-page.module.css"), "utf8");
+const imageOptimizer = readFileSync(resolve(root, "scripts/optimize-static-images.mjs"), "utf8");
+const footerRemovalPages = [
+  "src/app/page.tsx",
+  "src/app/home/page.tsx",
+  "src/app/home/activity/page.tsx",
+  "src/app/home/announcements/page.tsx",
+  "src/app/home/announcements/manage/page.tsx",
+  "src/app/home/profile/page.tsx",
+  "src/app/home/stories/page.tsx",
+  "src/app/home/connect/page.tsx",
+  "src/app/home/premium/page.tsx",
+  "src/app/home/premium/admin/page.tsx"
+].map((path) => ({ path, content: readFileSync(resolve(root, path), "utf8") }));
 const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 const parsed = postcss.parse(css, { from: "src/app/global-button-system.css" });
 
@@ -118,6 +133,17 @@ test("profile avatar is excluded from CTA styling and keeps its circular image c
   assert.match(css, /\.reference-top-actions > a\.reference-top-avatar/);
   assert.match(css, /border-radius: 50%/);
   assert.match(css, /object-fit: cover/);
+});
+
+test("site-wide footer markup, generated footer and obsolete artwork are removed", () => {
+  for (const page of footerRemovalPages) {
+    assert.doesNotMatch(page.content, /<footer\\b|RoyaltyCopyright|community-credit|story-viewer-footer/, page.path);
+  }
+  assert.doesNotMatch(globalStyles, /main\\s*>\\s*\\.footer|\\.app-layout::after|\\.royalty-copyright|\\.community-credit/);
+  assert.doesNotMatch(landingStyles, /\\.footer\\b|footer-social-sharing/);
+  assert.doesNotMatch(imageOptimizer, /footer-social-sharing/);
+  assert.match(footerRemovalPages.find((page) => page.path.endsWith("/stories/page.tsx")).content, /story-viewer-controls/);
+  assert.match(guiCss, /story-viewer-controls nav a/);
 });
 
 test("story viewer controls remain app-scoped and photo-safe", () => {
