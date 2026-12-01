@@ -2053,3 +2053,23 @@
   -webkit-text-fill-color: #35230d !important;
   text-shadow: none !important;
 }
+
+
+/* Keep the fixed edge handle's distinctive edge-attached silhouette and
+   preserve its centering transform while sharing the left-rail finish. */
+.app-layout .tizibane-illustrated-sidebar .app-page-controls-edge-toggle {
+  border-radius: 12px 0 0 12px !important;
+}
+.app-layout .tizibane-illustrated-sidebar .app-featured-side-control:hover,
+.app-layout .tizibane-illustrated-sidebar .app-featured-side-control:focus-visible {
+  transform: none !important;
+}
+.app-layout .tizibane-illustrated-sidebar .app-featured-side-control:focus-visible,
+.app-layout .tizibane-illustrated-sidebar .app-people-hub-trigger:focus-visible,
+.app-layout .tizibane-illustrated-sidebar .app-page-controls-pin:focus-visible,
+.app-layout .tizibane-illustrated-sidebar .app-page-controls-edge-toggle:focus-visible,
+.app-layout .tizibane-illustrated-sidebar .app-page-control-actions .app-page-control:focus-visible,
+.app-layout .tizibane-illustrated-sidebar .app-logout-confirm .app-page-control:focus-visible {
+  outline: 2px solid #c69b4d !important;
+  outline-offset: 2px !important;
+}
