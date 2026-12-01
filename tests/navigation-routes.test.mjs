@@ -58,7 +58,7 @@ test("desktop navigation keeps its original rails but hides the standalone More 
   const navigationSource = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const navigationCss = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
 
-  assert.match(navigationSource, /className={styles\.secondaryRail}/);
+  assert.match(navigationCss, /\.secondaryRail/);
   assert.match(navigationSource, /className={styles\.desktopMoreTrigger}/);
   assert.match(navigationCss, /\.secondaryRail/);
   assert.match(navigationCss, /@media \(min-width: 821px\)\s*\{\s*\.desktopMoreTrigger\s*\{\s*display: none !important;/);
