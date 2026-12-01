@@ -4,10 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { NavigationIcon } from "@/components/navigation-icon";
-import { secondaryNavigationItems } from "@/components/navigation-items";
 import styles from "@/components/community-navigation.module.css";
-
-const railItems = secondaryNavigationItems.filter((item) => item.key !== "settings");
 
 export function AppPageControls({ active }: { active: string }) {
   const router = useRouter();
@@ -26,20 +23,7 @@ export function AppPageControls({ active }: { active: string }) {
   }
 
   return (
-    <nav className={styles.secondaryRail} aria-label="Additional destinations and page controls">
-      {railItems.map((item) => (
-        <Link
-          key={item.key}
-          href={item.href}
-          className={styles.secondaryLink}
-          aria-current={active === item.key ? "page" : undefined}
-          title={item.label}
-        >
-          <NavigationIcon name={item.key} className={styles.secondaryIcon} />
-          <span className={styles.secondaryLabel}>{item.label}</span>
-        </Link>
-      ))}
-      <span className={styles.railDivider} aria-hidden="true" />
+    <nav className={styles.secondaryRail} aria-label="Page controls">
       <button type="button" className={styles.utilityButton} onClick={goBack} aria-label="Back to previous page" title="Back">
         <NavigationIcon name="back" />
         <span className={styles.utilityLabel}>Back</span>
