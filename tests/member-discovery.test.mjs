@@ -50,13 +50,16 @@ test("Home and the People directory share the same discovery ranking engine", as
 test("Smart Discovery uses a globally ranked candidate RPC and removes the client-side 150-candidate cutoff", async () => {
   const migration = await readFile(resolve("supabase/migrations/20261201142025_smart_discovery_relevance_and_engagement.sql"), "utf8");
   const scaleMigration = await readFile(resolve("supabase/migrations/20261201142301_smart_discovery_candidate_scale_indexes.sql"), "utf8");
+  const unboundedMigration = await readFile(resolve("supabase/migrations/20261201150000_smart_discovery_remove_candidate_ceiling.sql"), "utf8");
   const home = await readFile(resolve("src/app/home/page.tsx"), "utf8");
   const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
   assert.match(migration, /create or replace function public\.get_member_discovery_candidates\(\)/i);
   assert.match(migration, /interests_discoverable/);
   assert.match(migration, /order by rc\.relevance_score desc/i);
   assert.match(migration, /interests_discoverable boolean not null default false/i);
-  assert.match(scaleMigration, /limit 1000;/i);
+  assert.match(unboundedMigration, /create or replace function private\.get_member_discovery_candidates\(\)/i);
+  assert.match(unboundedMigration, /order by rc\.relevance_score desc/i);
+  assert.doesNotMatch(unboundedMigration, /limit\s+1000/i);
   assert.match(home, /candidateProfileBatches/);
   assert.match(directory, /candidateProfileBatches/);
   assert.match(home, /get_member_discovery_candidates/);
@@ -69,8 +72,12 @@ test("Home post discovery pages a 90-day pool and learns from a wider private in
   const scaleMigration = await readFile(resolve("supabase/migrations/20261201142301_smart_discovery_candidate_scale_indexes.sql"), "utf8");
   const home = await readFile(resolve("src/app/home/page.tsx"), "utf8");
   assert.match(home, /postFreshnessCutoff/);
-  assert.match(home, /for \(let offset = 0; offset < 1000; offset \+= 100\)/);
+  assert.match(home, /const postSnapshotAt = new Date\(\)\.toISOString\(\)/);
+  assert.match(home, /while \(hasMorePosts && !postCandidateLoadError\)/);
+  assert.match(home, /const pageOffsets = \[nextOffset, nextOffset \+ 100, nextOffset \+ 200, nextOffset \+ 300\]/);
+  assert.match(home, /Promise\.all\(pageOffsets\.map\(loadPostPage\)\)/);
   assert.match(home, /\.range\(offset, offset \+ 99\)/);
+  assert.doesNotMatch(home, /offset < 1000/);
   assert.match(home, /365 \* 24 \* 60 \* 60 \* 1000/);
   assert.match(home, /for \(let offset = 0; ; offset \+= 500\)/);
   assert.match(home, /\.range\(offset, offset \+ 499\)/);
@@ -93,7 +100,9 @@ test("Smart Discovery batches profile hydration and precomputes learned history 
   const home = await readFile(resolve("src/app/home/page.tsx"), "utf8");
   const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
   const ranking = await readFile(resolve("src/lib/member-discovery.ts"), "utf8");
-  assert.match(home, /discoveryCandidateIds\.slice\(batch \* 200, \(batch \+ 1\) \* 200\)/);
+  assert.match(home, /batchStart \+= 800/);
+  assert.match(home, /Math\.min\(4, Math\.ceil\(\(discoveryCandidateIds\.length - batchStart\) \/ 200\)\)/);
+  assert.match(home, /discoveryCandidateIds\.slice\(start, start \+ 200\)/);
   assert.match(directory, /candidateIds\.slice\(batch\*200,\(batch\+1\)\*200\)/);
   assert.match(ranking, /collectLearnedInterestWords/);
   assert.match(ranking, /learnedWords: collectLearnedInterestWords/);
