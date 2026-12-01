@@ -23,4 +23,5 @@ export const mobileNavigationItems = [
   primaryNavigationItems[1],
   primaryNavigationItems[2],
   primaryNavigationItems[3],
+  primaryNavigationItems[4],
 ] as const;
