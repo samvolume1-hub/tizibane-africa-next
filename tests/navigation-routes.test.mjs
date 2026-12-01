@@ -61,7 +61,7 @@ test("desktop navigation keeps its original rails but hides the standalone More 
   assert.match(navigationCss, /\.secondaryRail/);
   assert.match(navigationSource, /className={styles\.desktopMoreTrigger}/);
   assert.match(navigationCss, /\.secondaryRail/);
-  assert.match(navigationCss, /@media \(min-width: 821px\)\s*\{\s*\.desktopMoreTrigger\s*\{\s*display: none !important;/);
+  assert.match(navigationCss, /@media \(min-width: 1101px\)\s*\{\s*\.desktopMoreTrigger\s*\{\s*display: none !important;/);
   assert.match(navigationSource, /className={styles\.mobileMorePanel}/);
 });
 
