@@ -202,7 +202,7 @@ test("phone navigation is icon-only with five evenly distributed controls and sa
   assert.match(resculpt, /\.mobileLabel\s*\{\s*display:\s*none !important;\s*\}/);
   assert.match(resculpt, /min-height:\s*48px !important/);
   assert.match(resculpt, /height:\s*calc\(64px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
-  assert.match(resculpt, /\.mobileMorePanel\s*\{\s*display:\s*none !important;\s*\}/);
+  assert.ok(resculpt.includes(".mobileMorePanel {\n    display: none !important;"), "The tablet overflow panel must be suppressed at phone widths");
   assert.doesNotMatch(resculpt, /\.mobileLink,\s*\.moreTrigger/);
   assert.equal(mobileNavigationItems.length, 5);
   assert.deepEqual(mobileNavigationItems.map((item) => item.key), ["home", "profile", "people", "messages", "groups"]);
