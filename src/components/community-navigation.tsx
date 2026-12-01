@@ -19,7 +19,8 @@ export function CommunityNavigation({ active }: { active: string }) {
   const [moreOpen, setMoreOpen] = useState(false);
   const [confirmMobileLogout, setConfirmMobileLogout] = useState(false);
   const [confirmSidebarLogout, setConfirmSidebarLogout] = useState(false);
-  const desktopMoreTriggerRef = useRef<HTMLButtonElement>(null);
+  const navigationRef = useRef<HTMLElement>(null);
+  const moreTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMoreOpen(false);
@@ -27,20 +28,39 @@ export function CommunityNavigation({ active }: { active: string }) {
     setConfirmSidebarLogout(false);
   }, [pathname]);
 
+  useEffect(() => {
+    if (!moreOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !navigationRef.current?.contains(event.target)) {
+        setMoreOpen(false);
+        setConfirmMobileLogout(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      setMoreOpen(false);
+      setConfirmMobileLogout(false);
+      setConfirmSidebarLogout(false);
+      moreTriggerRef.current?.focus();
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [moreOpen]);
+
   return (
     <>
       <aside
+        ref={navigationRef}
         className={styles.sidebar}
         aria-label="TIZIBANE navigation"
-        onKeyDown={(event) => {
-          if (event.key === "Escape") {
-            setMoreOpen(false);
-            setConfirmSidebarLogout(false);
-            if (moreOpen) {
-              desktopMoreTriggerRef.current?.focus();
-            }
-          }
-        }}
       >
         <div className={styles.brand}>
           <span className={styles.brandMark} aria-hidden="true">T</span>
@@ -68,12 +88,14 @@ export function CommunityNavigation({ active }: { active: string }) {
 
         <button
           type="button"
-          ref={desktopMoreTriggerRef}
           className={styles.desktopMoreTrigger}
           aria-label="More"
           aria-expanded={moreOpen}
           aria-controls="tizibane-more-destinations"
-          onClick={() => setMoreOpen((value) => !value)}
+          onClick={(event) => {
+            moreTriggerRef.current = event.currentTarget;
+            setMoreOpen((value) => !value);
+          }}
         >
           <span className={styles.iconContainer}><NavigationIcon name="more" /></span>
         </button>
@@ -120,11 +142,15 @@ export function CommunityNavigation({ active }: { active: string }) {
 
           <button
             type="button"
+            ref={moreTriggerRef}
             className={styles.moreTrigger}
             aria-label="More destinations"
             aria-expanded={moreOpen}
             aria-controls="tizibane-more-destinations"
-            onClick={() => setMoreOpen((value) => !value)}
+            onClick={(event) => {
+              moreTriggerRef.current = event.currentTarget;
+              setMoreOpen((value) => !value);
+            }}
           >
             <NavigationIcon name="more" className={styles.mobileIcon} />
             <span className={styles.mobileLabel}>More</span>
