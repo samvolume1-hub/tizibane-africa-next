@@ -19,7 +19,6 @@ export default async function SpotlightPage() {
         </header>
         <div className="app-content">
           <SpotlightHub />
-          <footer className="community-credit">A Royalty Uncle Sam creation · © 2026 TIZIBANE Zambia</footer>
         </div>
       </section>
     </main>
