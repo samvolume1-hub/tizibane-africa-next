@@ -122,7 +122,7 @@ test("Escape closes More and restores focus to the matching trigger", () => {
   assert.match(navigationSource, /useRef<HTMLButtonElement>\(null\)/);
   assert.match(navigationSource, /desktopMoreTriggerRef/);
   assert.doesNotMatch(navigationSource, /mobileMoreTriggerRef/);
-  assert.match(navigationSource, /if \(moreOpen\)[\s\S]*?window\.matchMedia\("\(max-width: 820px\)"\)\.matches[\s\S]*?\.current\?\.focus\(\)/);
+  assert.match(navigationSource, /if \(moreOpen\)[\s\S]*?desktopMoreTriggerRef\.current\?\.focus\(\)/);
   assert.doesNotMatch(navigationSource, /id="tizibane-more-destinations"[\s\S]*?onKeyDown=/);
 });
 
@@ -202,6 +202,8 @@ test("phone navigation is icon-only with five evenly distributed controls and sa
   assert.match(resculpt, /\.mobileLabel\s*\{\s*display:\s*none !important;\s*\}/);
   assert.match(resculpt, /min-height:\s*48px !important/);
   assert.match(resculpt, /height:\s*calc\(64px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
+  assert.match(resculpt, /\.mobileMorePanel\s*\{\s*display:\s*none !important;\s*\}/);
+  assert.doesNotMatch(resculpt, /\.mobileLink,\s*\.moreTrigger/);
   assert.equal(mobileNavigationItems.length, 5);
   assert.deepEqual(mobileNavigationItems.map((item) => item.key), ["home", "profile", "people", "messages", "groups"]);
   const navigationSource = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
