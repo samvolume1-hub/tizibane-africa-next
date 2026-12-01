@@ -23,6 +23,7 @@ export async function updateProfile(formData: FormData) {
   const country = String(formData.get("country") ?? "").trim();
   const submittedInterests = formData.getAll("interests").map((value) => String(value));
   const interests = [...new Set(submittedInterests)];
+  const interestsDiscoverable = formData.get("interests_discoverable") === "true";
   const visibility = String(formData.get("visibility") ?? "public");
 
   const validationError = validateProfileDiscoveryInput({ displayName, bio, location, country, interests, visibility });
@@ -70,7 +71,7 @@ export async function updateProfile(formData: FormData) {
       return { ok: Boolean(saved?.id) && !error, code: error?.code };
     },
     async () => {
-      const result = await saveDiscoveryPreferences(supabase, user.id, interests, country);
+      const result = await saveDiscoveryPreferences(supabase, user.id, interests, country, interestsDiscoverable);
       return { ok: result.ok };
     },
   );
