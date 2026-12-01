@@ -54,14 +54,15 @@ test("every page active key is represented in the shared navigation config", () 
   for (const key of activeKeys) assert.ok(configuredKeys.has(key), `Unconfigured active key: ${key}`);
 });
 
-test("secondary destinations are in the sidebar, with no More button or overflow CSS", () => {
+test("desktop navigation keeps its original rails but hides the standalone More control", () => {
   const navigationSource = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const navigationCss = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
 
-  assert.match(navigationSource, /secondarySidebarNav/);
-  assert.match(navigationSource, /secondaryItems\.filter\(\(item\) => item\.key !== "settings"\)/);
-  assert.doesNotMatch(navigationSource, /desktopMoreTrigger|mobileMorePanel|tizibane-more-destinations|More destinations/);
-  assert.doesNotMatch(navigationCss, /\.desktopMoreTrigger|\.mobileMorePanel|\.moreLink|\.moreTrigger/);
+  assert.match(navigationSource, /className={styles\.secondaryRail}/);
+  assert.match(navigationSource, /className={styles\.desktopMoreTrigger}/);
+  assert.match(navigationCss, /\.secondaryRail/);
+  assert.match(navigationCss, /@media \(min-width: 821px\)\s*\{\s*\.desktopMoreTrigger\s*\{\s*display: none !important;/);
+  assert.match(navigationSource, /className={styles\.mobileMorePanel}/);
 });
 
 test("Messages and Notifications have one clear destination control each", () => {
@@ -69,7 +70,7 @@ test("Messages and Notifications have one clear destination control each", () =>
   const homeSource = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
   const homeLayout = readFileSync(resolve(root, "src/app/home/layout.tsx"), "utf8");
 
-  assert.match(navigationSource, /primaryNavigationItems\.filter\(\(item\) => item\.key !== "notifications"\)/);
+  assert.match(navigationSource, /const primaryItems = primaryNavigationItems;/);
   assert.doesNotMatch(homeSource, /href="\/home\/(messages|notifications|profile)"/);
   assert.match(homeLayout, /<NotificationBell userId=\{user\?\.id \?\? ""\} \/>/);
 });
@@ -94,12 +95,12 @@ test("floating page utility is Top only; contextual page back links remain", () 
   assert.match(controls, /if \(!showTop\) return null/);
 });
 
-test("mobile navigation remains five icon-only controls with safe-area clearance", () => {
+test("mobile navigation keeps five destinations plus the More control with safe-area clearance", () => {
   const navigationCss = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
   const navigationSource = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const referenceCss = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
 
-  assert.match(navigationCss, /grid-template-columns:\s*repeat\(5, minmax\(0, 1fr\)\)/);
+  assert.match(navigationCss, /grid-template-columns:\s*repeat\(6, minmax\(0, 1fr\)\)/);
   assert.match(navigationCss, /\.mobileLabel\s*\{\s*display:\s*none !important;\s*\}/);
   assert.match(navigationCss, /inset:\s*auto 0 max\(40px, env\(safe-area-inset-bottom,0px\)\)/);
   assert.match(navigationCss, /\.secondarySidebarNav,\s*\.sidebarActions\s*\{\s*display:\s*none;\s*\}/);
@@ -112,7 +113,7 @@ test("mobile navigation remains five icon-only controls with safe-area clearance
   const mobileStart = navigationSource.indexOf('<nav className={styles.mobileBar}');
   const mobileEnd = navigationSource.indexOf("</nav>", mobileStart);
   const mobileBar = navigationSource.slice(mobileStart, mobileEnd);
-  assert.doesNotMatch(mobileBar, /<button|More destinations/);
+  assert.match(mobileBar, /<button[\s\S]*?styles\.moreTrigger[\s\S]*?More/);
   assert.match(mobileBar, /mobileItems\.map\(/);
   assert.equal(mobileNavigationItems.length, 5);
 });
