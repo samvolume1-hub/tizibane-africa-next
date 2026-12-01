@@ -21,6 +21,7 @@ type Props = {
   deleteAction?: ServerAction;
   deleteLabel?: string;
   children?: ReactNode;
+  iconOnly?: boolean;
 };
 
 function HiddenFields({ fields }: { fields: Record<string, string> }) {
@@ -37,12 +38,13 @@ export function ContentMoreMenu({
   deleteAction,
   deleteLabel = "Delete",
   children,
+  iconOnly = false,
 }: Props) {
   if (!edit && !replacePhoto && !removePhoto && !deleteAction && !children) return null;
 
   return (
     <details className="content-more-menu">
-      <summary aria-label="More content actions" title="More actions">More <span aria-hidden="true">⋯</span></summary>
+      <summary aria-label="More content actions" title="More actions">{iconOnly ? null : "More"} <span aria-hidden="true">⋯</span></summary>
       <div className="content-more-panel">
         {edit && (
           <details className="content-more-submenu">

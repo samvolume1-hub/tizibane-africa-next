@@ -375,7 +375,7 @@ export default async function Home({
           <section className="reference-stories-strip" aria-label="Community stories">
             <div className="reference-strip-heading"><div><span className="eyebrow">MOMENTS FROM YOUR COMMUNITY</span><h2>Stories</h2></div><Link href="/home/stories">View all <span aria-hidden="true">↗</span></Link></div>
             <div className="reference-story-list">
-              <Link className="reference-story-tile reference-add-story" href="/home/stories"><span className="reference-story-add">＋</span><strong>Add Story</strong></Link>
+              <Link className="reference-story-tile reference-add-story" href="/home/stories"><span className="reference-story-add" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 7.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 9v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5Z" /><circle cx="12" cy="13.5" r="3.5" /></svg></span><strong>Add Story</strong></Link>
               {activeStories.slice(0, 6).map((story) => {
                 const author = profileById.get(story.author_id);
                 return <Link className="reference-story-tile" href={`/home/stories#story-${story.id}`} key={story.id} aria-label={`Open story by ${author?.display_name || "TIZIBANE member"}`}>
@@ -452,7 +452,7 @@ export default async function Home({
                           : <div className="avatar" style={{ background: author?.avatar_color || "#345844" }}>{initialsFromName(author?.display_name || (post.author_id === user.id ? displayName : "Profile unavailable"))}</div>}
                       </Link>
                       <div><strong><Link href={`/home/member/${post.author_id}`} className="home-member-profile-name-link">{author?.display_name || (post.author_id === user.id ? displayName : "Profile unavailable")}</Link></strong><span>{post.created_at ? new Date(post.created_at).toLocaleString("en-ZM", { dateStyle: "medium", timeStyle: "short" }) : ""} · {post.visibility === "public" ? "Everyone" : post.visibility === "friends" ? "Friends" : "Only me"}</span></div>
-                      {post.author_id === user.id && <ContentMoreMenu fields={{ post_id: post.id }} edit={{ action: updatePost, value: post.body, label: "Edit post" }} deleteAction={deletePost} deleteLabel="Delete post" replacePhoto={{ action: replacePostPhoto, label: post.photo_path ? "Replace photo" : "Add photo" }} removePhoto={post.photo_path ? { action: removePostPhoto } : undefined} /> }
+                      {post.author_id === user.id && <ContentMoreMenu iconOnly fields={{ post_id: post.id }} edit={{ action: updatePost, value: post.body, label: "Edit post" }} deleteAction={deletePost} deleteLabel="Delete post" replacePhoto={{ action: replacePostPhoto, label: post.photo_path ? "Replace photo" : "Add photo" }} removePhoto={post.photo_path ? { action: removePostPhoto } : undefined} /> }
                     </div>
                     {post.body && <p className="post-body">{post.body}</p>}
                     {photoUrls[post.id] && <img className="post-photo" src={photoUrls[post.id]} alt="Photo shared with this post" loading="lazy" decoding="async" />}
@@ -482,7 +482,7 @@ export default async function Home({
                                 <strong><Link href={`/home/member/${comment.author_id}`} className="home-member-profile-name-link">{commenterName}</Link></strong>
                                 <p>{comment.body}</p>
                               </div>
-                              {comment.author_id === user.id && <ContentMoreMenu fields={{ comment_id: comment.id }} edit={{ action: updateComment, value: comment.body, label: "Edit comment", maxLength: 1000, rows: 3 }} deleteAction={deleteComment} deleteLabel="Delete comment" />}
+                              {comment.author_id === user.id && <ContentMoreMenu iconOnly fields={{ comment_id: comment.id }} edit={{ action: updateComment, value: comment.body, label: "Edit comment", maxLength: 1000, rows: 3 }} deleteAction={deleteComment} deleteLabel="Delete comment" />}
                             </div>
                           );
                         })}
