@@ -218,9 +218,6 @@ img,video,canvas,svg{max-width:100%}
 
 
 
-@media(min-width:768px){
-  .royalty-copyright{font-size:10.5px;letter-spacing:.2em}
-}
 
 /* Approved community photography — explicit image elements avoid CSS-only blank canvases */
 .hero-art-photo{background:linear-gradient(145deg,#29163a,#120d1c);border-color:rgba(240,198,113,.65);box-shadow:0 24px 70px rgba(16,7,28,.42),0 0 38px rgba(216,181,107,.16);isolation:isolate}
@@ -3452,41 +3449,7 @@ main > .landing-contacts .landing-contact-panel a {
   -webkit-text-fill-color: #ffffff !important;
   background: linear-gradient(145deg,#84549d 0%,#663b7c 100%) !important;
 }
-.app-layout .royalty-copyright,
-.app-layout .community-credit {
-  display: none !important;
-}
-.app-layout::after {
-  content: "Connect. Belong. Grow.\A © 2026 TIZIBANE Zambia";
-  grid-column: 1 / -1;
-  display: grid;
-  place-content: center;
-  min-height: 112px;
-  padding: 22px 18px;
-  border-top: 1px solid rgba(255,255,255,.42);
-  background:
-    linear-gradient(110deg, rgba(20,5,39,.76) 0%, rgba(42,12,68,.69) 52%, rgba(20,5,39,.76) 100%),
-    url("/images/footer-social-sharing.webp") center center / cover no-repeat;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.9;
-  letter-spacing: .19em;
-  text-align: center;
-  text-shadow: 0 2px 5px rgba(0,0,0,.98), 0 0 16px rgba(0,0,0,.72);
-  white-space: pre-line;
-}
-@media (max-width: 600px) {
-  .app-layout::after {
-    min-height: 104px;
-    padding: 20px 14px;
-    font-size: 13px;
-    letter-spacing: .13em;
-    line-height: 1.85;
-  }
-}
+
 
 
 /* Final polish: keep the app canvas untouched; compact the shared footer
