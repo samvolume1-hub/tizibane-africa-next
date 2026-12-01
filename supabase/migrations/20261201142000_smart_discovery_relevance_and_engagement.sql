@@ -115,8 +115,10 @@ as $function$
       and not private.is_blocked_between(c.id, p.id)
       and not exists (
         select 1 from public.friendships f
-        where (f.requester_id = c.id and f.recipient_id = p.id)
-           or (f.requester_id = p.id and f.recipient_id = c.id)
+        where (
+          (f.requester_id = c.id and f.recipient_id = p.id)
+          or (f.requester_id = p.id and f.recipient_id = c.id)
+        )
           and f.status in ('accepted'::public.friendship_status, 'pending'::public.friendship_status)
       )
       and not exists (
