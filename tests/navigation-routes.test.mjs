@@ -113,19 +113,30 @@ test("More-panel selected states remain selected on hover and focus in both them
   assert.match(navigationCss, /html\[data-theme="dark"\]\) \.mobileMorePanel \.moreLink \{[\s\S]*?background: linear-gradient\(180deg, #3b2948 0%, #2d1e39 100%\) !important/);
 });
 
-test("Escape closes More and restores focus to the matching trigger", () => {
+test("navigation has no redundant More button or overflow panel", () => {
   const navigationSource = readFileSync(
     resolve(root, "src/components/community-navigation.tsx"),
     "utf8",
   );
-
-  assert.match(navigationSource, /useRef<HTMLButtonElement>\(null\)/);
-  assert.match(navigationSource, /desktopMoreTriggerRef/);
-  assert.doesNotMatch(navigationSource, /mobileMoreTriggerRef/);
-  assert.match(navigationSource, /if \(moreOpen\)[\s\S]*?desktopMoreTriggerRef\.current\?\.focus\(\)/);
-  assert.doesNotMatch(navigationSource, /id="tizibane-more-destinations"[\s\S]*?onKeyDown=/);
+  assert.doesNotMatch(navigationSource, /desktopMoreTrigger|mobileMorePanel|tizibane-more-destinations|More destinations/);
+  assert.match(navigationSource, /secondarySidebarNav/);
+  assert.match(navigationSource, /secondaryItems\.filter\(\(item\) => item\.key !== "settings"\)/);
 });
 
+test("Messages and Notifications have one global navigation entry each", () => {
+  const navigationSource = readFileSync(
+    resolve(root, "src/components/community-navigation.tsx"),
+    "utf8",
+  );
+  const homeSource = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
+  const homeLayout = readFileSync(resolve(root, "src/app/home/layout.tsx"), "utf8");
+  const pageControls = readFileSync(resolve(root, "src/components/app-page-controls.tsx"), "utf8");
+
+  assert.match(navigationSource, /primaryNavigationItems\.filter\(\(item\) => item\.key !== "notifications"\)/);
+  assert.doesNotMatch(homeSource, /href="\/home\/(messages|notifications|profile)"/);
+  assert.match(homeLayout, /<NotificationBell userId=\{user\?\.id \?\? ""\} \/>/);
+  assert.doesNotMatch(pageControls, /secondaryNavigationItems|railItems/);
+});
 
 test("mobile bottom navigation is compact and layered above page content", () => {
   const navigationCss = readFileSync(
