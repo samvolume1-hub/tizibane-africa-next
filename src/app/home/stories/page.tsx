@@ -92,7 +92,6 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
                   </div>
                   {photoUrls[story.id] && <img className="story-photo immersive-story-photo" src={photoUrls[story.id]} alt="Story shared with the community" loading="lazy" decoding="async"/>}
                   {story.caption && <p className="story-caption immersive-story-caption">{story.caption}</p>}
-                  <div className="story-viewer-footer"><small className="story-expiry">Expires {new Date(story.expires_at).toLocaleString("en-ZM",{dateStyle:"medium",timeStyle:"short"})}</small><nav aria-label="Story navigation">{storyIndex > 0 && <a href={`#story-${stories[storyIndex - 1].id}`} aria-label="Previous story">← Previous</a>}{storyIndex < stories.length - 1 && <a href={`#story-${stories[storyIndex + 1].id}`} aria-label="Next story">Next →</a>}</nav></div>
                 </article>;
               })}
             </div>
