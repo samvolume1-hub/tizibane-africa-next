@@ -34,12 +34,17 @@ export function NotificationDestinationLink({
           if (pending) return;
           setError(false);
           startTransition(async () => {
-            const result = await markNotificationReadById(notificationId);
-            if (result.ok) {
+            try {
+              const result = await markNotificationReadById(notificationId);
+              if (!result.ok) {
+                setError(true);
+                return;
+              }
               window.dispatchEvent(new Event("tizibane:notifications-read"));
               router.push(href);
+            } catch {
+              setError(true);
             }
-            else setError(true);
           });
         }}
       >
