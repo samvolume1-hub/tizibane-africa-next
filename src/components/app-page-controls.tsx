@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { NavigationIcon } from "@/components/navigation-icon";
 import styles from "@/components/community-navigation.module.css";
 
-export function AppPageControls({ active }: { active: string }) {
+export function AppPageControls() {
   const router = useRouter();
   const [showTop, setShowTop] = useState(false);
 
