@@ -3,7 +3,7 @@
    imported last in layout.tsx so these declarations win over legacy overrides.
    No sizing, spacing, position, icons, labels, routes, behavior, or page surfaces. */
 
-.app-layout nav[aria-label="Additional destinations and page controls"] :is(a, button) {
+html[data-theme] body .app-layout nav[aria-label="Additional destinations and page controls"] :is(a, button) {
   border: 1px solid var(--tz-button-primary-border) !important;
   border-radius: var(--tz-button-radius) !important;
   background-color: transparent !important;
@@ -17,8 +17,8 @@
   filter: none !important;
 }
 
-.app-layout nav[aria-label="Additional destinations and page controls"] :is(a, button):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-current="page"]):not([aria-pressed="true"]):hover,
-.app-layout nav[aria-label="Additional destinations and page controls"] :is(a, button):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-current="page"]):not([aria-pressed="true"]):focus-visible {
+html[data-theme] body .app-layout nav[aria-label="Additional destinations and page controls"] :is(a, button):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-current="page"]):not([aria-pressed="true"]):hover,
+html[data-theme] body .app-layout nav[aria-label="Additional destinations and page controls"] :is(a, button):not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):not([aria-current="page"]):not([aria-pressed="true"]):focus-visible {
   border-color: var(--tz-button-primary-border) !important;
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 52%),
@@ -28,15 +28,15 @@
   box-shadow: var(--tz-button-shadow-hover) !important;
 }
 
-.app-layout nav[aria-label="Additional destinations and page controls"] :is(a, button):not(:disabled):not([aria-disabled="true"]):active {
+html[data-theme] body .app-layout nav[aria-label="Additional destinations and page controls"] :is(a, button):not(:disabled):not([aria-disabled="true"]):active {
   box-shadow:
     0 2px 3px rgba(40,24,56,.20) inset,
     0 1px 0 rgba(255,255,255,.16) inset !important;
   transform: translateY(2px) !important;
 }
 
-.app-layout nav[aria-label="Additional destinations and page controls"] :is(a, button)[aria-current="page"],
-.app-layout nav[aria-label="Additional destinations and page controls"] :is(a, button)[aria-pressed="true"] {
+html[data-theme] body .app-layout nav[aria-label="Additional destinations and page controls"] :is(a, button)[aria-current="page"],
+html[data-theme] body .app-layout nav[aria-label="Additional destinations and page controls"] :is(a, button)[aria-pressed="true"] {
   border-color: var(--tz-button-primary-border) !important;
   background-color: var(--tz-button-primary-bottom) !important;
   background-image:
@@ -47,7 +47,7 @@
   box-shadow: var(--tz-button-shadow) !important;
 }
 
-.app-layout nav[aria-label="Additional destinations and page controls"] :is(a, button):focus-visible {
+html[data-theme] body .app-layout nav[aria-label="Additional destinations and page controls"] :is(a, button):focus-visible {
   outline: 3px solid var(--tz-button-focus) !important;
   outline-offset: 3px !important;
 }
