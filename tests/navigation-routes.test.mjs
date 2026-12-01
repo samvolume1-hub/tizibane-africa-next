@@ -106,7 +106,7 @@ test("mobile navigation keeps five destinations plus the More control with safe-
   assert.match(navigationCss, /\.secondaryRail\s*\{\s*display:\s*none;\s*\}/);
   assert.match(navigationCss, /\.sidebarActions\s*\{\s*display:\s*none;\s*\}/);
   assert.match(navigationCss, /\.mobileLink:active,[\s\S]*?\.moreTrigger:active\s*\{[^}]*translateY\(1px\)/s);
-  assert.match(navigationCss, /\.mobileLink\[aria-current="page"\]\s*\{[^}]*linear-gradient\(180deg, #765396 0%, #563477 100%\)/s);
+  assert.match(navigationCss, /\.mobileLink\[aria-current="page"\],[\s\S]*?linear-gradient\(180deg, #765396 0%, #563477 100%\)/s);
   assert.match(navigationCss, /\.secondaryRail:has\(\.utilityButton:only-child\)/);
   assert.match(referenceCss, /@media\s*\(max-width:\s*820px\)[\s\S]*?body \.app-layout:has\(\.reference-right-rail\) > aside\[aria-label="TIZIBANE navigation"\]\s*\{[^}]*z-index:\s*1200;/s);
 
