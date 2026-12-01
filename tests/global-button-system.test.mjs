@@ -122,7 +122,7 @@ test("profile avatar is excluded from CTA styling and keeps its circular image c
 
 test("story viewer controls remain app-scoped and photo-safe", () => {
   assert.match(css, /body \.app-layout \.reference-stories-page \.immersive-story-heading button/);
-  assert.match(css, /\.story-viewer-controls nav a/);
+  assert.match(guiCss, /\.reference-stories-page \.story-viewer-controls nav a/);
   assert.match(css, /rgba\(73,48,98,\.92\)/);
 });
 
