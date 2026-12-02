@@ -71,10 +71,10 @@ test("registration and password recovery consistently accept the agreed 8-charac
   const resetPage = readFileSync(new URL("../src/app/auth/reset-password/page.tsx", import.meta.url), "utf8");
 
   assert.match(signupAction, /password\.length < 8/);
-  assert.match(signupPage, /minLength=\\{8\\}/);
+  assert.match(signupPage, /minLength=\{8\}/);
   assert.match(signupPage, /Use at least 8 characters/);
   assert.match(recoveryAction, /password\.length < 8/);
-  assert.match(resetPage, /minLength=\\{8\\}/);
+  assert.match(resetPage, /minLength=\{8\}/);
   assert.match(resetPage, /Use at least 8 characters/);
 
   for (const source of [signupAction, signupPage, recoveryAction, resetPage]) {
