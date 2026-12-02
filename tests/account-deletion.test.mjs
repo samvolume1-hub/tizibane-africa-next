@@ -11,6 +11,9 @@ test("account deletion database routine explicitly cleans non-cascading member r
   assert.match(migration, /delete from public\.profiles where id = p_user_id/);
   assert.match(migration, /grant execute on function public\.delete_account_profile_data\(uuid\) to service_role/);
   assert.match(migration, /revoke all on function public\.delete_account_profile_data\(uuid\) from public, anon, authenticated/);
+  assert.match(migration, /private\.has_active_auth_user/);
+  assert.match(migration, /private\.has_active_profile/);
+  assert.match(migration, /create policy profile_create[\s\S]*private\.has_active_auth_user/);
 });
 
 test("account management Edge Function authenticates callers and authorizes administrator-led deletion server-side", async () => {
