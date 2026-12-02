@@ -60,6 +60,7 @@ test("account Storage inventory is restricted to member buckets and service-role
   assert.match(migration, /o\.bucket_id in \('community-photos', 'premium-marketplace'\)/);
   assert.doesNotMatch(migration, /spotlight-official/);
   assert.match(migration, /o\.owner_id::text = p_user_id::text/);
+  assert.match(migration, /o\.owner_id is null or o\.owner_id::text = p_user_id::text/);
   assert.match(migration, /o\.name like p_user_id::text \|\| '\/%'/);
   assert.match(migration, /jsonb_to_recordset\(p_referenced_paths\)/);
   assert.match(migration, /revoke all on function public\.list_account_storage_objects\(uuid, jsonb\) from public, anon, authenticated/);
