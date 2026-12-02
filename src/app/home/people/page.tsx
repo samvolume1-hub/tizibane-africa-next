@@ -106,22 +106,20 @@ export default async function PeoplePage({
   const directoryProfiles = ((directoryResult.data ?? []) as Profile[]).filter((profile) => !blockedIds.has(profile.id));
   const candidateProfiles = candidateProfileBatches.flatMap((batch) => batch.data ?? [])
     .filter((profile) => !blockedIds.has(profile.id));
-  const recommendationSource = candidateProfiles.length ? candidateProfiles : directoryProfiles;
-  const rankedRecommendations = rankDiscoveryPeople(
-    filterDiscoveryPeople(
-      recommendationSource.map((profile) => ({
-        ...profile,
-        discoverable_interests: discoverableInterestByMember.get(profile.id) ?? [],
-      })),
-      excludedIds,
-    ),
-    {
-      interests: discoveryPreferencesResult.data?.interests,
-      location: ownProfileResult.data?.location,
-      bio: ownProfileResult.data?.bio,
-      mutualConnections: mutualConnectionCounts,
-    },
-  );
+  const withDiscoverySignals = (profile: Profile) => ({
+    ...profile,
+    discoverable_interests: discoverableInterestByMember.get(profile.id) ?? [],
+  });
+  const eligibleCandidates = filterDiscoveryPeople(candidateProfiles.map(withDiscoverySignals), excludedIds);
+  const eligibleDirectory = filterDiscoveryPeople(directoryProfiles.map(withDiscoverySignals), excludedIds);
+  // Fall back after privacy, block, mute and existing-connection exclusions too.
+  const recommendationSource = eligibleCandidates.length ? eligibleCandidates : eligibleDirectory;
+  const rankedRecommendations = rankDiscoveryPeople(recommendationSource, {
+    interests: discoveryPreferencesResult.data?.interests,
+    location: ownProfileResult.data?.location,
+    bio: ownProfileResult.data?.bio,
+    mutualConnections: mutualConnectionCounts,
+  });
   const newUsers = q ? [] : directoryProfiles
     .filter((profile) => !excludedIds.has(profile.id))
     .sort((a, b) => (Date.parse(b.created_at ?? "") || 0) - (Date.parse(a.created_at ?? "") || 0))
