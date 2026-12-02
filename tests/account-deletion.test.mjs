@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 test("account deletion database routine explicitly cleans non-cascading member records and protects administrators", async () => {
-  const migration = await readFile("supabase/migrations/20261202150000_secure_account_deletion.sql", "utf8");
+  const migration = await readFile("supabase/migrations/20261202151809_secure_account_deletion.sql", "utf8");
   for (const table of ["member_discovery_preferences", "spotlight_submissions", "web_push_subscriptions", "community_activity", "announcement_comments", "announcement_reactions", "community_announcements", "premium_products", "ad_campaigns"]) {
     assert.match(migration, new RegExp("delete from public\\." + table + "\\b"));
   }
@@ -37,7 +37,7 @@ test("account deletion removes user-owned storage before database and Auth clean
   assert.ok(fn.indexOf("const files = await removeOwnedFiles") < fn.indexOf("rpc(\"delete_account_profile_data\""));
   assert.ok(fn.indexOf("rpc(\"delete_account_profile_data\"") < fn.indexOf("verifyNoRemainingData(admin, targetId, files.objects)"));
   assert.ok(fn.indexOf("verifyNoRemainingData(admin, targetId, files.objects)") < fn.indexOf("auth.admin.deleteUser(targetId)"));
-  assert.match(fn, /\.like\("name", userId \+ "\/%"\)/);
+  assert.match(fn, /rpc\("list_account_storage_objects"/);\n  assert.doesNotMatch(fn, /schema\("storage"\)/);
 });
 
 test("Settings exposes self-deletion and a separate admin account manager without changing locked pages", async () => {
@@ -53,4 +53,15 @@ test("Settings exposes self-deletion and a separate admin account manager withou
   assert.match(manager, /Protected administrator/);
   assert.match(adminPage, /is_current_platform_admin/);
   assert.match(adminPage, /AdminAccountManager/);
+});
+
+test("account Storage inventory is restricted to member buckets and service-role execution", async () => {
+  const migration = await readFile("supabase/migrations/20261202153000_account_storage_inventory_rpc.sql", "utf8");
+  assert.match(migration, /o\.bucket_id in \('community-photos', 'premium-marketplace'\)/);
+  assert.doesNotMatch(migration, /spotlight-official/);
+  assert.match(migration, /o\.owner_id::text = p_user_id::text/);
+  assert.match(migration, /o\.name like p_user_id::text \|\| '\/%'/);
+  assert.match(migration, /jsonb_to_recordset\(p_referenced_paths\)/);
+  assert.match(migration, /revoke all on function public\.list_account_storage_objects\(uuid, jsonb\) from public, anon, authenticated/);
+  assert.match(migration, /grant execute on function public\.list_account_storage_objects\(uuid, jsonb\) to service_role/);
 });
