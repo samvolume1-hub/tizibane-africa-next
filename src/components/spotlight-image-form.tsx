@@ -8,7 +8,7 @@ const MAX_EDGE = 1600;
 const MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const QUALITY_STEPS = [0.88, 0.8, 0.72, 0.64, 0.56] as const;
 
-type Props = { action: (formData: FormData) => void | Promise<void>; children: ReactNode };
+type Props = { children: ReactNode };
 type Preview = { url: string; name: string; size: number };
 
 function formatSize(bytes: number) { return `${(bytes / (1024 * 1024)).toFixed(2)} MB`; }
@@ -54,7 +54,7 @@ async function prepareImage(file: File): Promise<File> {
   } finally { bitmap.close(); }
 }
 
-export function SpotlightImageForm({ action, children }: Props) {
+export function SpotlightImageForm({ children }: Props) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("Choose exactly 4 images. Each will be optimized to 1 MB or less.");
   const [previews, setPreviews] = useState<Preview[]>([]);
@@ -81,6 +81,8 @@ export function SpotlightImageForm({ action, children }: Props) {
     if (files.length !== 4) { setMessage("Please select exactly 4 images before saving this Spotlight."); return; }
     if (files.some(file => !MIME_TYPES.has(file.type))) { setMessage("Use JPG, PNG or WebP images only."); return; }
     setBusy(true);
+    const submitButtons = Array.from(form.querySelectorAll<HTMLButtonElement>('button[type="submit"]'));
+    submitButtons.forEach(button => { button.disabled = true; });
     setMessage("Optimizing your four Spotlight images…");
     try {
       const optimized: File[] = [];
@@ -94,9 +96,13 @@ export function SpotlightImageForm({ action, children }: Props) {
       if (input) input.files = transfer.files;
       setPreviews(optimized.map(file => ({ url: URL.createObjectURL(file), name: file.name, size: file.size })));
       setMessage("All 4 images are within the 1 MB limit. Saving your Spotlight…");
-      await action(new FormData(form));
+      const response = await fetch("/api/spotlight-official", { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      const result = await response.json() as { success?: boolean; error?: string };
+      if (!response.ok || !result.success) throw new Error(result.error || "The Spotlight feature could not be saved.");
+      window.location.assign("/home/premium/admin?spotlight=company-created");
     } catch (reason) {
       setBusy(false);
+      submitButtons.forEach(button => { button.disabled = false; });
       setMessage(reason instanceof Error ? reason.message : "The images could not be prepared. Please try again.");
     }
   }
