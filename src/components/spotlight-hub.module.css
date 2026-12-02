@@ -194,3 +194,24 @@
 :global(html[data-theme="dark"]) .officialFeatureCopy>p,
 :global(html[data-theme="dark"]) .officialReviewCopy>p,
 :global(html[data-theme="dark"]) .officialEmpty p{color:#3d3147!important;-webkit-text-fill-color:#3d3147!important}
+
+
+/* Four-frame TIZIBANE Originals carousel — isolated from the partner-topic sliders. */
+.officialCarouselTrack{position:absolute;inset:0;display:flex;width:100%;height:100%;transition:transform 720ms cubic-bezier(.22,.72,.2,1);will-change:transform}
+.officialCarouselSlide{position:relative;flex:0 0 100%;width:100%;height:100%;min-width:0;overflow:hidden}
+.officialCarouselSlide .officialArtImage{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover}
+.officialCarouselControls{position:absolute;z-index:3;right:14px;bottom:14px;display:flex;align-items:center;gap:8px;padding:6px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(24,14,32,.68);backdrop-filter:blur(10px)}
+.officialCarouselControls>button{display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(255,255,255,.13);color:#fff;font-size:22px;font-weight:800;line-height:1;cursor:pointer}
+.officialCarouselControls>button:hover{background:rgba(255,255,255,.27)}
+.officialCarouselDots{display:flex;align-items:center;gap:6px}
+.officialCarouselDots button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.56);cursor:pointer;transition:width 220ms ease,background 220ms ease}
+.officialCarouselDots .officialCarouselDotActive{width:19px;background:#fff}
+.spotlightUploadPreviews{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;margin:5px 0}
+.spotlightUploadPreview{display:grid;gap:5px;min-width:0;padding:7px;border:1px solid #d8c9e3;border-radius:11px;background:#fff;color:#352540}
+.spotlightUploadPreview img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:7px;background:#eee}
+.spotlightUploadPreview span{font-size:10px;font-weight:800;overflow-wrap:anywhere}
+.spotlightUploadStatus{grid-column:1/-1;margin:0;color:#5a4668;font-size:12px;font-weight:750;line-height:1.5}
+:global(html[data-theme="dark"]) .spotlightUploadPreview{background:#fff;color:#352540}
+:global(html[data-theme="dark"]) .spotlightUploadStatus{color:#f0e7f6}
+@media(max-width:560px){.spotlightUploadPreviews{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.officialCarouselTrack,.officialCarouselDots button{transition:none!important}}
