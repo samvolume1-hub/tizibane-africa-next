@@ -152,9 +152,9 @@ test("Home Add Story control renders a full-size white camera icon, not a plus m
   assert.match(homePage, /<svg viewBox="0 0 24 24" width="24" height="24"[^>]*stroke="#ffffff" strokeWidth="2\.4"/);
   assert.match(homePage, /<circle cx="12" cy="13" r="3\.25"/);
   assert.match(guiCss, /\.reference-add-story \.reference-story-add svg[\s\S]*?width: 24px !important;[\s\S]*?stroke: #ffffff !important/);
-  assert.match(guiCss, /\\.app-layout \\.community-home-page \\.reference-story-list > \\.reference-add-story \\.reference-story-add svg/);
-  assert.match(guiCss, /stroke-width: 2\\.4 !important/);
-  assert.match(guiCss, /\\.app-layout \\.reference-story-list > \\.reference-add-story[\\s\\S]*?width: 38px;[\\s\\S]*?height: 38px;/);
+  assert.ok(guiCss.includes(".app-layout .community-home-page .reference-story-list > .reference-add-story .reference-story-add svg"));
+  assert.match(guiCss, /stroke-width: 2\.4 !important/);
+  assert.match(guiCss, /\.app-layout \.reference-story-list > \.reference-add-story\s*\{[\s\S]*?width: 38px;[\s\S]*?height: 38px;/);
 });
 
 test("story viewer controls remain app-scoped and photo-safe", () => {
