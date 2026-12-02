@@ -51,44 +51,34 @@ async function collectReferencedPaths(admin: AdminClient, userId: string) {
   return refs;
 }
 
-async function removeOwnedFiles(admin: AdminClient, userId: string) {
-  const storage = admin.schema("storage").from("objects");
-  const { data: owned, error: ownedError } = await storage
-    .select("bucket_id,name")
-    .eq("owner_id", userId)
-    .neq("bucket_id", PROTECTED_BUCKET);
-  if (ownedError) throw new Error("Could not inventory owned Storage files: " + ownedError.message);
 
+async function listAccountStorageObjects(
+  admin: AdminClient,
+  userId: string,
+  referencedObjects: Array<{ bucket_id: string; name: string }> = [],
+) {
+  const { data, error } = await admin.rpc("list_account_storage_objects", {
+    p_user_id: userId,
+    p_referenced_paths: referencedObjects,
+  });
+  if (error) throw new Error("Could not inventory account-owned Storage files: " + error.message);
+  return (data ?? []) as Array<{ bucket_id: string; name: string }>;
+}
+
+async function removeOwnedFiles(admin: AdminClient, userId: string) {
   const referenced = await collectReferencedPaths(admin, userId);
+  const referencedObjects = [...referenced.entries()].flatMap(([bucket, paths]) =>
+    [...paths].map((name) => ({ bucket_id: bucket, name }))
+  );
+
+  // Inventory through a tightly scoped service-role-only RPC. The Storage
+  // schema does not need to be exposed through the public Data API.
+  const owned = await listAccountStorageObjects(admin, userId, referencedObjects);
   const pathsByBucket = new Map<string, Set<string>>();
-  for (const object of owned ?? []) {
-    if (object.bucket_id === PROTECTED_BUCKET || !USER_BUCKETS.includes(object.bucket_id)) continue;
+  for (const object of owned) {
+    if (!USER_BUCKETS.includes(object.bucket_id)) continue;
     if (!pathsByBucket.has(object.bucket_id)) pathsByBucket.set(object.bucket_id, new Set());
     pathsByBucket.get(object.bucket_id)!.add(object.name);
-  }
-
-  // Also catch legacy/orphaned member uploads whose object owner metadata is absent
-  // but whose storage key is still under the member UUID prefix.
-  for (const bucket of USER_BUCKETS) {
-    const { data, error } = await storage.select("bucket_id,name")
-      .eq("bucket_id", bucket)
-      .like("name", userId + "/%");
-    if (error) throw new Error("Could not inventory legacy member files in " + bucket + ": " + error.message);
-    for (const object of data ?? []) {
-      if (!pathsByBucket.has(bucket)) pathsByBucket.set(bucket, new Set());
-      pathsByBucket.get(bucket)!.add(object.name);
-    }
-  }
-
-  for (const [bucket, paths] of referenced) {
-    if (!USER_BUCKETS.includes(bucket) || !paths.size) continue;
-    const { data, error } = await storage.select("bucket_id,name").eq("bucket_id", bucket).in("name", [...paths]);
-    if (error) throw new Error("Could not verify referenced files in " + bucket + ": " + error.message);
-    for (const object of data ?? []) {
-      if (object.bucket_id === PROTECTED_BUCKET) continue;
-      if (!pathsByBucket.has(bucket)) pathsByBucket.set(bucket, new Set());
-      pathsByBucket.get(bucket)!.add(object.name);
-    }
   }
 
   let removed = 0;
@@ -142,34 +132,14 @@ async function verifyNoRemainingData(
     return { table, column, count: count ?? 0 };
   }));
 
-  const storage = admin.schema("storage").from("objects");
-  const remainingObjects = new Map<string, { bucket_id: string; name: string }>();
-  const { data: stillOwned, error: ownedError } = await storage.select("bucket_id,name")
-    .eq("owner_id", userId).neq("bucket_id", PROTECTED_BUCKET);
-  if (ownedError) throw new Error("Storage ownership verification failed: " + ownedError.message);
-  for (const object of stillOwned ?? []) remainingObjects.set(object.bucket_id + "/" + object.name, object);
-
-  for (const bucket of USER_BUCKETS) {
-    const { data, error } = await storage.select("bucket_id,name").eq("bucket_id", bucket).like("name", userId + "/%");
-    if (error) throw new Error("Storage path verification failed in " + bucket + ": " + error.message);
-    for (const object of data ?? []) remainingObjects.set(object.bucket_id + "/" + object.name, object);
-  }
-
-  for (let offset = 0; offset < removedObjects.length; offset += 100) {
-    const batch = removedObjects.slice(offset, offset + 100);
-    const names = [...new Set(batch.map((object) => object.name))];
-    for (const bucket of [...new Set(batch.map((object) => object.bucket_id))]) {
-      const { data, error } = await storage.select("bucket_id,name").eq("bucket_id", bucket).in("name", names);
-      if (error) throw new Error("Storage reference verification failed in " + bucket + ": " + error.message);
-      for (const object of data ?? []) remainingObjects.set(object.bucket_id + "/" + object.name, object);
-    }
-  }
-
+  // Check ownership, UUID-prefixed legacy paths and every file path found in
+  // the user's profile/posts/stories/group and marketplace records.
+  const remainingObjects = await listAccountStorageObjects(admin, userId, removedObjects);
   const remaining = results.filter((entry) => entry.count > 0);
-  if (remaining.length || remainingObjects.size > 0) {
+  if (remaining.length || remainingObjects.length > 0) {
     throw new Error("Account cleanup verification found remaining records or files.");
   }
-  return { tables_checked: results.length, storage_objects_remaining: remainingObjects.size, remaining_records: remaining };
+  return { tables_checked: results.length, storage_objects_remaining: remainingObjects.length, remaining_records: remaining };
 }
 
 Deno.serve(async (req: Request) => {
