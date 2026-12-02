@@ -31,7 +31,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "The upload is too large. Four images of up to 1 MB each are supported." }, { status: 413 });
   }
   const origin = request.headers.get("origin");
-  if (origin && new URL(origin).origin !== new URL(request.url).origin) {
+  try {
+    if (!origin || new URL(origin).origin !== new URL(request.url).origin) {
+      return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
+    }
+  } catch {
     return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
   }
 
