@@ -103,8 +103,8 @@ test("Smart Discovery batches profile hydration and precomputes learned history 
   assert.match(home, /batchStart \+= 800/);
   assert.match(home, /Math\.min\(4, Math\.ceil\(\(discoveryCandidateIds\.length - batchStart\) \/ 200\)\)/);
   assert.match(home, /discoveryCandidateIds\.slice\(start, start \+ 200\)/);
-  assert.match(directory, /batchStart\+=800/);
-  assert.match(directory, /candidateIds\.slice\(start,start\+200\)/);
+  assert.match(directory, /batchStart\s*\+=\s*800/);
+  assert.match(directory, /candidateIds\.slice\(start, start \+ 200\)/);
   assert.match(ranking, /collectLearnedInterestWords/);
   assert.match(ranking, /learnedWords: collectLearnedInterestWords/);
 });
@@ -126,7 +126,7 @@ test("mutual-connection discovery RPC is private internally and exposed through 
 
 test("directory search remains available when recommendation-only data fails", async () => {
   const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
-  assert.match(directory, /!q&&\(discoverySignalsResult\.error\|\|preferenceResult\.error\)/);
+  assert.match(directory, /const coreError = friendResult\.error \|\| followResult\.error \|\| blockedResult\.error \|\| preferenceResult\.error/);\n  assert.match(directory, /const recommendationSource = candidateProfiles\.length \? candidateProfiles : directoryProfiles/);\n  assert.match(directory, /const searchResult = q/);
 });
 
 test("mutual discovery migrations keep the definer helper private from the start", async () => {
