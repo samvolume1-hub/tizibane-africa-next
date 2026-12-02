@@ -181,26 +181,21 @@ Deno.serve(async (req: Request) => {
   }
   if (req.method !== "POST") return json({ error: "Method not allowed." }, 405, origin);
   if (origin && !allowedOrigins.includes(origin)) return json({ error: "Origin not allowed." }, 403);
-  if (!SUPABASE_URL || !ANON_KEY || !SERVICE_KEY) return json({ error: "Account deletion service is not configured." }, 503, origin);
 
   try {
-    const authorization = req.headers.get("Authorization") ?? "";
-    const token = authorization.replace(/^Bearer\s+/i, "");
-    if (!token || token === authorization) return json({ error: "Sign in again before managing an account." }, 401, origin);
+    const { data: context, error: contextError } = await createSupabaseContext(req, { auth: "user" });
+    if (contextError || !context) {
+      return json({ error: contextError?.message ?? "Sign in again before managing an account." }, contextError?.status ?? 401, origin);
+    }
 
-    const userClient = createClient(SUPABASE_URL, ANON_KEY, {
-      global: { headers: { Authorization: "Bearer " + token } },
-      auth: { autoRefreshToken: false, persistSession: false },
-    });
-    const { data: authData, error: authError } = await userClient.auth.getUser(token);
+    const userClient = context.supabase;
+    const admin = context.supabaseAdmin as AdminClient;
+    const { data: authData, error: authError } = await userClient.auth.getUser();
     if (authError || !authData.user) return json({ error: "Your session could not be verified. Please sign in again." }, 401, origin);
     const actor = authData.user;
     const { data: isAdmin, error: adminCheckError } = await userClient.rpc("is_current_platform_admin");
     if (adminCheckError) throw new Error("Could not verify administrator permissions.");
 
-    const admin = createClient(SUPABASE_URL, SERVICE_KEY, {
-      auth: { autoRefreshToken: false, persistSession: false },
-    });
     const body = await req.json().catch(() => ({}));
     const action = body?.action;
 
