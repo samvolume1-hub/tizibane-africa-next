@@ -323,7 +323,7 @@ test("Find People falls back to visible directory profiles when recommendation c
   assert.match(directory, /const newUsers = q \? \[\] : directoryProfiles/);
   assert.match(directory, /const otherProfiles = q \? \[\] : directoryProfiles/);
   assert.match(directory, /\.filter\(\(profile\) => !newUserIds\.has\(profile\.id\) && !recommendationIds\.has\(profile\.id\)\)/);
-  assert.doesNotMatch(directory, /const otherProfiles = q \? \[\] : directoryProfiles[\\s\\S]*?!excludedIds\\.has/);
+  assert.doesNotMatch(directory, /const otherProfiles = q \? \[\] : directoryProfiles[\s\S]*?!excludedIds\.has/);
 });
 
 test("Find People styling is isolated in a responsive light/dark CSS module", async () => {
