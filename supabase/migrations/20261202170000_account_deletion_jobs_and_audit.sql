@@ -113,6 +113,8 @@ begin
   else
     update private.account_deletion_jobs
     set status = 'running', attempt_count = attempt_count + 1,
+        requested_by = p_requested_by, request_type = p_request_type,
+        reason = left(coalesce(p_reason, ''), 1000),
         last_error = null, updated_at = now()
     where id = v_job_id;
   end if;
