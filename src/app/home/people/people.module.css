@@ -472,3 +472,37 @@
 :global(html[data-theme="dark"]) .peopleDiscoveryPage :global(.people-empty p) {
   color: #c6b7d0 !important;
 }
+
+.peopleDiscoveryPage :global(.people-search-label) {
+  grid-column: 1 / -1;
+  margin: 0 0 -3px 1px;
+  color: #5d5368;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+.peopleDiscoveryPage :global(.person-card-tag) {
+  align-self: flex-start;
+  margin: 10px 14px -5px;
+  padding: 5px 9px;
+  border: 1px solid #dfd2eb;
+  border-radius: 999px;
+  background: #f3edf8;
+  color: #684b85;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+:global(html[data-theme="dark"]) .peopleDiscoveryPage :global(.people-search-label) {
+  color: #d3c4dd;
+}
+
+:global(html[data-theme="dark"]) .peopleDiscoveryPage :global(.person-card-tag) {
+  border-color: #654d76;
+  background: #3a2946;
+  color: #e7d3f4;
+}
