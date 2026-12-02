@@ -6,7 +6,8 @@ import { createClient } from "@/lib/supabase/server";
 import { CompressedImageForm } from "@/components/compressed-image-form";
 import { ContentMoreMenu } from "@/components/content-more-menu";
 import { createPremiumProduct, publishPremiumProduct, pausePremiumProduct, deletePremiumProduct, togglePremiumFeatured, updatePremiumProduct, replacePremiumProductPhotos } from "../actions";
-import { createSpotlightCompanyReview, setSpotlightCompanyReviewStatus, moderateSpotlightSubmission } from "../spotlight-actions";
+import { createSpotlightCompanyReview, setSpotlightCompanyReviewStatus, deleteExpiredSpotlightCompanyReview, moderateSpotlightSubmission } from "../spotlight-actions";
+import { SpotlightImageForm } from "@/components/spotlight-image-form";
 
 type Product = {
   id: string; product_name: string; seller_type: string; seller_name: string;
@@ -27,7 +28,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
   const products = (data ?? []) as Product[];
 
   const [{ data: companyReviews }, { data: submissions }] = await Promise.all([
-    supabase.from("spotlight_company_reviews").select("id,title,company_name,category,body,source_url,status,is_pinned,published_at,created_at").order("created_at", { ascending: false }).limit(50),
+    supabase.from("spotlight_company_reviews").select("id,title,company_name,category,body,source_url,image_paths,expires_at,status,is_pinned,published_at,created_at").order("created_at", { ascending: false }).limit(50),
     supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,status,admin_note,created_at").order("created_at", { ascending: false }).limit(100),
   ]);
 
@@ -105,31 +106,39 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
       </section>
 
       <section className="premium-admin-form" aria-labelledby="spotlight-company-admin-title">
-        <div className="feed-heading"><div><span className="eyebrow">PUBLIC SPOTLIGHT · ADMIN ONLY</span><h2 id="spotlight-company-admin-title">Publish a TIZIBANE company review</h2></div><span className="muted">Visible to every visitor when published</span></div>
-        <form action={createSpotlightCompanyReview} className="premium-listing-form">
-          <label>Review title<input name="title" required minLength={3} maxLength={140} placeholder="Clear headline for the public review"/></label>
+        <div className="feed-heading"><div><span className="eyebrow">PUBLIC SPOTLIGHT · ADMIN ONLY</span><h2 id="spotlight-company-admin-title">Publish a TIZIBANE original feature</h2></div><span className="muted">Four-image carousel · Administrator only</span></div>
+        <SpotlightImageForm action={createSpotlightCompanyReview}>
+          <label>Feature title<input name="title" required minLength={3} maxLength={140} placeholder="A strong headline for the official feature"/></label>
           <label>Company name<input name="company_name" defaultValue="TIZIBANE" required maxLength={100}/></label>
           <label>Category<input name="category" defaultValue="Company review" required maxLength={60}/></label>
           <label>Original source link (optional)<input name="source_url" type="url" pattern="https://.*" maxLength={1000} placeholder="https://…"/></label>
-          <label className="premium-form-full">Review / official statement<textarea name="body" required minLength={20} maxLength={5000} rows={6} placeholder="Write the complete company review or official update…"/></label>
-          <label>Publishing status<select name="status" defaultValue="draft"><option value="draft">Save as draft</option><option value="published">Publish now</option></select></label>
-          <label><span>Featured placement</span><input type="checkbox" name="is_pinned"/> Pin this review near the top</label>
-          <PendingIconButton className="btn btn-primary premium-form-full" label="Save company review" pendingLabel="Saving…">Save company review</PendingIconButton>
-        </form>
+          <label className="premium-form-full">Feature / official statement<textarea name="body" required minLength={20} maxLength={5000} rows={6} placeholder="Write the complete official feature or announcement…"/></label>
+          <label>Expiry date<input name="expires_on" type="date" required min={new Date().toISOString().slice(0,10)} defaultValue={new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0,10)}/></label>
+          <label><span>Featured placement</span><input type="checkbox" name="is_pinned"/> Pin this feature near the top</label>
+          <label className="premium-form-full">Four carousel images <span className="muted">(exactly 4 · JPG, PNG or WebP · 1 MB maximum each)</span><input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required/></label>
+          <p className="premium-form-full premium-form-hint">Images are optimized before upload. Each image is checked again by the server and Supabase Storage. Published features automatically leave public Spotlight after their expiry date.</p>
+          <PendingIconButton className="btn btn-primary premium-form-full" label="Save official Spotlight feature" pendingLabel="Saving feature…">Save official Spotlight feature</PendingIconButton>
+        </SpotlightImageForm>
       </section>
-      {params.spotlight && <div className="notice" role="status">{params.spotlight === "company-created" ? "Company review saved." : params.spotlight === "company-updated" ? "Company review status updated." : "Community submission review saved."}</div>}
+      {params.spotlight && <div className="notice" role="status">{params.spotlight === "company-created" ? "Official Spotlight feature saved." : params.spotlight === "company-updated" ? "Official feature status updated." : params.spotlight === "company-deleted" ? "Expired Spotlight permanently deleted." : "Community submission review saved."}</div>}
+      {params.spotlightCleanup && <div className="notice" role="alert">The expired Spotlight was deleted, but one or more carousel images could not be removed from Storage. Please review the spotlight-official bucket.</div>}
       {params.spotlightError && <div className="notice" role="alert">{params.spotlightError}</div>}
       <section className="premium-admin-list">
-        <div className="feed-heading"><div><span className="eyebrow">OFFICIAL CONTENT</span><h2>TIZIBANE company reviews</h2></div><span className="muted">{(companyReviews ?? []).length} records</span></div>
-        {!companyReviews?.length ? <div className="empty-state"><h3>No company reviews published yet</h3><p>Create the first official review above. Drafts remain private until published.</p></div> :
-          <div className="premium-admin-items">{companyReviews.map((review: {id:string;title:string;company_name:string;category:string;body:string;source_url:string|null;status:string;is_pinned:boolean;created_at:string}) => <article className="premium-admin-item" key={review.id}>
-            <div><strong>{review.title}</strong><p>{review.company_name} · {review.category}</p><span className={`premium-status premium-status-${review.status}`}>{review.status}</span> {review.is_pinned && <span className="premium-status">Featured</span>}<small>Added {new Date(review.created_at).toLocaleDateString("en-ZM")}</small><p>{review.body.slice(0,220)}{review.body.length>220?"…":""}</p></div>
-            <div className="premium-admin-actions">
-              {review.status !== "published" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="published"/><PendingIconButton className="btn btn-primary" label="Publish company review" pendingLabel="Publishing…">Publish</PendingIconButton></form>}
-              {review.status === "published" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="archived"/><PendingIconButton className="btn" label="Archive company review" pendingLabel="Archiving…">Archive</PendingIconButton></form>}
-              {review.status === "archived" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="draft"/><PendingIconButton className="btn" label="Return company review to draft" pendingLabel="Updating…">Return to draft</PendingIconButton></form>}
-            </div>
-          </article>)}</div>}
+        <div className="feed-heading"><div><span className="eyebrow">OFFICIAL CONTENT</span><h2>TIZIBANE Originals</h2></div><span className="muted">{(companyReviews ?? []).length} records · newest first</span></div>
+        {!companyReviews?.length ? <div className="empty-state"><h3>No official features yet</h3><p>Create the first four-image TIZIBANE Spotlight feature above.</p></div> :
+          <div className="premium-admin-items">{companyReviews.map((review: {id:string;title:string;company_name:string;category:string;body:string;source_url:string|null;image_paths:string[];expires_at:string|null;status:string;is_pinned:boolean;created_at:string}) => {
+            const expired = Boolean(review.expires_at && new Date(review.expires_at).getTime() <= Date.now());
+            return <article className="premium-admin-item" key={review.id}>
+              <div><strong>{review.title}</strong><p>{review.company_name} · {review.category}</p><span className={`premium-status premium-status-${expired ? "expired" : review.status}`}>{expired ? "expired" : review.status}</span> {review.is_pinned && <span className="premium-status">Featured</span>}<small>Added {new Date(review.created_at).toLocaleDateString("en-ZM")} · {review.image_paths?.length ?? 0}/4 carousel images</small><small>{review.expires_at ? `Expires ${new Date(review.expires_at).toLocaleDateString("en-ZM")}` : "Legacy feature · no expiry set"}</small><p>{review.body.slice(0,220)}{review.body.length>220?"…":""}</p></div>
+              <div className="premium-admin-actions">
+                {expired ? <form action={deleteExpiredSpotlightCompanyReview}><input type="hidden" name="id" value={review.id}/><PendingIconButton className="btn danger-action" label="Permanently delete expired Spotlight" pendingLabel="Deleting…">Delete permanently</PendingIconButton></form> : <>
+                  {review.status !== "published" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="published"/><PendingIconButton className="btn btn-primary" label="Publish company review" pendingLabel="Publishing…">Publish</PendingIconButton></form>}
+                  {review.status === "published" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="archived"/><PendingIconButton className="btn" label="Archive company review" pendingLabel="Archiving…">Archive</PendingIconButton></form>}
+                  {review.status === "archived" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="draft"/><PendingIconButton className="btn" label="Return company review to draft" pendingLabel="Updating…">Return to draft</PendingIconButton></form>}
+                </>}
+              </div>
+            </article>;
+          })}</div>}
       </section>
       <section className="premium-admin-list spotlight-moderation-admin">
         <div className="feed-heading"><div><span className="eyebrow">COMMUNITY MODERATION</span><h2>Spotlight submissions</h2></div><span className="muted">{(submissions ?? []).filter((item: {status:string}) => item.status === "pending").length} awaiting review · {(submissions ?? []).length} total</span></div>
