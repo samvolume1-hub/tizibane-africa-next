@@ -73,6 +73,19 @@ async function removeOwnedFiles(admin: ReturnType<typeof createClient>, userId: 
     pathsByBucket.get(object.bucket_id)!.add(object.name);
   }
 
+  // Also catch legacy/orphaned member uploads whose object owner metadata is absent
+  // but whose storage key is still under the member UUID prefix.
+  for (const bucket of USER_BUCKETS) {
+    const { data, error } = await storage.select("bucket_id,name")
+      .eq("bucket_id", bucket)
+      .like("name", userId + "/%");
+    if (error) throw new Error("Could not inventory legacy member files in " + bucket + ": " + error.message);
+    for (const object of data ?? []) {
+      if (!pathsByBucket.has(bucket)) pathsByBucket.set(bucket, new Set());
+      pathsByBucket.get(bucket)!.add(object.name);
+    }
+  }
+
   for (const [bucket, paths] of referenced) {
     if (!USER_BUCKETS.includes(bucket) || !paths.size) continue;
     const { data, error } = await storage.select("bucket_id,name").eq("bucket_id", bucket).in("name", [...paths]);
