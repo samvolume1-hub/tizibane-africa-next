@@ -96,7 +96,13 @@ export function SpotlightImageForm({ children }: Props) {
       if (input) input.files = transfer.files;
       setPreviews(optimized.map(file => ({ url: URL.createObjectURL(file), name: file.name, size: file.size })));
       setMessage("All 4 images are within the 1 MB limit. Saving your Spotlight…");
-      const response = await fetch("/api/spotlight-official", { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      const payload = new FormData(form);
+      const expiryField = form.querySelector<HTMLInputElement>('input[name="expires_on"]');
+      if (expiryField?.value) {
+        const localEndOfDay = new Date(`${expiryField.value}T23:59:59.999`);
+        if (Number.isFinite(localEndOfDay.getTime())) payload.set("expires_at_utc", localEndOfDay.toISOString());
+      }
+      const response = await fetch("/api/spotlight-official", { method: "POST", body: payload, headers: { Accept: "application/json" } });
       const result = await response.json() as { success?: boolean; error?: string };
       if (!response.ok || !result.success) throw new Error(result.error || "The Spotlight feature could not be saved.");
       window.location.assign("/home/premium/admin?spotlight=company-created");
