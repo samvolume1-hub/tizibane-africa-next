@@ -299,3 +299,33 @@ test("Spotlight uses six calm, distinct, accessible carousels and retains every 
   assert.match(profileCss, /grid-template-columns: 1fr/);
   for (const token of ["--line", "--gold2", "--muted", "--text"]) assert.ok(profileCss.includes("var(" + token + ")"));
 });
+
+
+test("Find People renders separate New Users, People You May Know, Other Profiles and top-level search sections", async () => {
+  const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
+  assert.match(directory, /section\("New users", "Recently joined", newUsers/);
+  assert.match(directory, /section\("People you may know", "Suggested connections", recommendations/);
+  assert.match(directory, /section\("Other profiles", "Explore the community", otherProfiles/);
+  assert.match(directory, /role="search"/);
+  assert.match(directory, /id="people-query"/);
+});
+
+test("Find People falls back to visible directory profiles when recommendation candidates are empty or unavailable", async () => {
+  const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
+  assert.match(directory, /const recommendationSource = candidateProfiles\.length \? candidateProfiles : directoryProfiles/);
+  assert.match(directory, /\.order\("created_at", \{ ascending: false \}\)\.limit\(160\)/);
+  assert.match(directory, /const newUsers = q \? \[\] : directoryProfiles/);
+  assert.match(directory, /const otherProfiles = q \? \[\] : directoryProfiles/);
+  assert.match(directory, /!excludedIds\.has\(profile\.id\)/);
+});
+
+test("Find People styling is page-scoped and removes the previous pink palette without changing the app background", async () => {
+  const css = await readFile(resolve("src/app/globals.css"), "utf8");
+  const start = css.lastIndexOf("/* FIND PEOPLE — focused rebuild.");
+  assert.ok(start >= 0, "missing focused Find People style override");
+  const scoped = css.slice(start);
+  assert.match(scoped, /\.people-discovery-page/);
+  assert.match(scoped, /rgba\(47, 36, 61/);
+  assert.doesNotMatch(scoped, /#ffc3df|#f19bc4|#fff0f7|#f8d8e9/i);
+  assert.doesNotMatch(scoped, /\.app-layout\s*\{/);
+});
