@@ -72,3 +72,121 @@ comment on table private.account_deletion_jobs is
   'Service-role-only durable state for resumable, idempotent account deletion.';
 comment on table private.account_deletion_audit is
   'Append-only service-role audit trail for self-service and administrator account deletion.';
+
+
+create or replace function public.begin_account_deletion_job(
+  p_target_user_id uuid,
+  p_requested_by uuid,
+  p_request_type text,
+  p_reason text default ''
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_job_id uuid;
+begin
+  if current_setting('request.jwt.claim.role', true) <> 'service_role' then
+    raise exception 'Service role required';
+  end if;
+  if p_target_user_id is null or p_requested_by is null
+     or p_request_type not in ('self_service', 'administrator') then
+    raise exception 'Invalid deletion job request';
+  end if;
+
+  select id into v_job_id
+  from private.account_deletion_jobs
+  where target_user_id = p_target_user_id
+    and status in ('queued', 'running', 'retryable_error')
+  order by created_at desc
+  limit 1
+  for update;
+
+  if v_job_id is null then
+    insert into private.account_deletion_jobs
+      (target_user_id, requested_by, request_type, reason, status, stage)
+    values
+      (p_target_user_id, p_requested_by, p_request_type, left(coalesce(p_reason, ''), 1000), 'queued', 'queued')
+    returning id into v_job_id;
+  else
+    update private.account_deletion_jobs
+    set status = 'running', attempt_count = attempt_count + 1,
+        last_error = null, updated_at = now()
+    where id = v_job_id;
+  end if;
+
+  insert into private.account_deletion_audit
+    (job_id, requested_by, target_user_id, request_type, reason, outcome, stage)
+  select id, p_requested_by, p_target_user_id, p_request_type,
+         left(coalesce(p_reason, ''), 1000), 'started', stage
+  from private.account_deletion_jobs where id = v_job_id;
+
+  return v_job_id;
+end;
+$$;
+
+create or replace function public.update_account_deletion_job(
+  p_job_id uuid,
+  p_stage text,
+  p_status text,
+  p_storage_removed integer default null,
+  p_storage_objects jsonb default null,
+  p_database_report jsonb default null,
+  p_verification_report jsonb default null,
+  p_error text default null
+)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_job private.account_deletion_jobs%rowtype;
+begin
+  if current_setting('request.jwt.claim.role', true) <> 'service_role' then
+    raise exception 'Service role required';
+  end if;
+  if p_stage not in ('queued', 'revoked', 'storage_cleaned', 'database_cleaned', 'verified', 'auth_deleted', 'completed')
+     or p_status not in ('queued', 'running', 'retryable_error', 'completed', 'blocked') then
+    raise exception 'Invalid deletion job transition';
+  end if;
+
+  update private.account_deletion_jobs
+  set stage = p_stage, status = p_status,
+      storage_removed = coalesce(p_storage_removed, storage_removed),
+      storage_objects = coalesce(p_storage_objects, storage_objects),
+      database_report = coalesce(p_database_report, database_report),
+      verification_report = coalesce(p_verification_report, verification_report),
+      last_error = case when p_error is null then null else left(p_error, 2000) end,
+      updated_at = now(),
+      completed_at = case when p_status = 'completed' then now() else completed_at end
+  where id = p_job_id
+  returning * into v_job;
+
+  if not found then raise exception 'Deletion job not found'; end if;
+
+  insert into private.account_deletion_audit
+    (job_id, requested_by, target_user_id, request_type, reason, outcome, stage, details)
+  values (
+    v_job.id, v_job.requested_by, v_job.target_user_id, v_job.request_type,
+    v_job.reason,
+    case when p_status = 'completed' then 'completed'
+         when p_status = 'blocked' then 'blocked'
+         when p_status = 'retryable_error' then 'retryable_error'
+         else 'started' end,
+    p_stage,
+    jsonb_build_object(
+      'storage_removed', v_job.storage_removed,
+      'last_error', v_job.last_error,
+      'attempt_count', v_job.attempt_count
+    )
+  );
+end;
+$$;
+
+revoke all on function public.begin_account_deletion_job(uuid, uuid, text, text) from public, anon, authenticated;
+revoke all on function public.update_account_deletion_job(uuid, text, text, integer, jsonb, jsonb, jsonb, text) from public, anon, authenticated;
+grant execute on function public.begin_account_deletion_job(uuid, uuid, text, text) to service_role;
+grant execute on function public.update_account_deletion_job(uuid, text, text, integer, jsonb, jsonb, jsonb, text) to service_role;
