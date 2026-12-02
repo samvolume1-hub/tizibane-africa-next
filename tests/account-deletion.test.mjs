@@ -21,11 +21,15 @@ test("account deletion database routine explicitly cleans non-cascading member r
 test("account management Edge Function authenticates callers and authorizes administrator-led deletion server-side", async () => {
   const fn = await readFile("supabase/functions/account-management/index.ts", "utf8");
   assert.match(fn, /createSupabaseContext\(req, \{ auth: "user" \}\)/);
+  assert.match(fn, /auth\.getUser\(\)/);
+  assert.match(fn, /rpc\("is_current_platform_admin"\)/);
+  assert.match(fn, /targetId !== actor\.id && !isAdmin/);
+  assert.match(fn, /rpc\("is_platform_admin_account"/);
+  assert.match(fn, /Platform administrator accounts are protected/);
   assert.match(fn, /auth\.admin\.deleteUser\(targetId\)/);
   assert.match(fn, /countAccountDataRecords\(admin, targetId\)/);
   assert.match(fn, /related_records_removed: relatedRecordsBeforeDeletion/);
 });
-
 test("account deletion removes user-owned storage before database and Auth cleanup, never official Spotlight files", async () => {
   const fn = await readFile("supabase/functions/account-management/index.ts", "utf8");
   assert.match(fn, /removeOwnedFiles\(admin, targetId\)/);
