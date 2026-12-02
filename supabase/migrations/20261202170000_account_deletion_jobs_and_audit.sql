@@ -257,3 +257,52 @@ $$;
 
 revoke all on function public.revoke_account_sessions(uuid) from public, anon, authenticated;
 grant execute on function public.revoke_account_sessions(uuid) to service_role;
+
+
+-- Recover the narrow crash window where Auth deletion succeeded but the final
+-- job-state write did not. Only verified jobs with no remaining Auth user qualify.
+create or replace function public.reconcile_deleted_account_jobs()
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_job record;
+  v_reconciled integer := 0;
+begin
+  if current_setting('request.jwt.claim.role', true) <> 'service_role' then
+    raise exception 'Service role required';
+  end if;
+
+  for v_job in
+    select j.*
+    from private.account_deletion_jobs j
+    where j.stage = 'verified'
+      and j.status in ('running', 'retryable_error')
+      and not exists (select 1 from auth.users u where u.id = j.target_user_id)
+      and coalesce((j.verification_report ->> 'storage_objects_remaining')::integer, 1) = 0
+      and coalesce(jsonb_array_length(j.verification_report -> 'remaining_records'), 1) = 0
+    for update
+  loop
+    update private.account_deletion_jobs
+    set stage = 'completed', status = 'completed',
+        completed_at = coalesce(completed_at, now()), updated_at = now(),
+        last_error = null
+    where id = v_job.id;
+
+    insert into private.account_deletion_audit
+      (job_id, requested_by, target_user_id, request_type, reason, outcome, stage, details)
+    values
+      (v_job.id, v_job.requested_by, v_job.target_user_id, v_job.request_type,
+       v_job.reason, 'completed', 'completed',
+       jsonb_build_object('reconciled_after_auth_deletion', true));
+
+    v_reconciled := v_reconciled + 1;
+  end loop;
+  return v_reconciled;
+end;
+$$;
+
+revoke all on function public.reconcile_deleted_account_jobs() from public, anon, authenticated;
+grant execute on function public.reconcile_deleted_account_jobs() to service_role;
