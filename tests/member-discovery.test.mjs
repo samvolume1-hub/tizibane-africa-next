@@ -103,8 +103,8 @@ test("Smart Discovery batches profile hydration and precomputes learned history 
   assert.match(home, /batchStart \+= 800/);
   assert.match(home, /Math\.min\(4, Math\.ceil\(\(discoveryCandidateIds\.length - batchStart\) \/ 200\)\)/);
   assert.match(home, /discoveryCandidateIds\.slice\(start, start \+ 200\)/);
-  assert.match(directory, /batchStart\+=800/);
-  assert.match(directory, /candidateIds\.slice\(start,start\+200\)/);
+  assert.match(directory, /batchStart\s*\+=\s*800/);
+  assert.match(directory, /candidateIds\.slice\(start, start \+ 200\)/);
   assert.match(ranking, /collectLearnedInterestWords/);
   assert.match(ranking, /learnedWords: collectLearnedInterestWords/);
 });
@@ -126,7 +126,11 @@ test("mutual-connection discovery RPC is private internally and exposed through 
 
 test("directory search remains available when recommendation-only data fails", async () => {
   const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
-  assert.match(directory, /!q&&\(discoverySignalsResult\.error\|\|preferenceResult\.error\)/);
+  assert.match(directory, /const coreError = friendResult\.error \|\| followResult\.error \|\| blockedResult\.error \|\| preferenceResult\.error/);
+  assert.match(directory, /const eligibleCandidates = filterDiscoveryPeople\(candidateProfiles\.map\(withDiscoverySignals\), excludedIds\)/);
+  assert.match(directory, /const eligibleDirectory = filterDiscoveryPeople\(directoryProfiles\.map\(withDiscoverySignals\), excludedIds\)/);
+  assert.match(directory, /const recommendationSource = eligibleCandidates\.length \? eligibleCandidates : eligibleDirectory/);
+  assert.match(directory, /const searchResult = q/);
 });
 
 test("mutual discovery migrations keep the definer helper private from the start", async () => {
@@ -298,4 +302,42 @@ test("Spotlight uses six calm, distinct, accessible carousels and retains every 
   assert.ok(profileCss.includes("@media (max-width: 540px)"));
   assert.match(profileCss, /grid-template-columns: 1fr/);
   for (const token of ["--line", "--gold2", "--muted", "--text"]) assert.ok(profileCss.includes("var(" + token + ")"));
+});
+
+
+test("Find People renders separate New Users, People You May Know, Other Profiles and top-level search sections", async () => {
+  const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
+  assert.match(directory, /section\("New Users", "Recently joined", newUsers/);
+  assert.match(directory, /section\("People You May Know", "Suggested connections", recommendations/);
+  assert.match(directory, /section\("Other Profiles", "Explore the community", otherProfiles/);
+  assert.match(directory, /role="search"/);
+  assert.match(directory, /id="people-query"/);
+});
+
+test("Find People falls back to visible directory profiles when recommendation candidates are empty or unavailable", async () => {
+  const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
+  assert.match(directory, /const eligibleCandidates = filterDiscoveryPeople\(candidateProfiles\.map\(withDiscoverySignals\), excludedIds\)/);
+  assert.match(directory, /const eligibleDirectory = filterDiscoveryPeople\(directoryProfiles\.map\(withDiscoverySignals\), excludedIds\)/);
+  assert.match(directory, /const recommendationSource = eligibleCandidates\.length \? eligibleCandidates : eligibleDirectory/);
+  assert.match(directory, /\.order\("created_at", \{ ascending: false \}\)\.limit\(160\)/);
+  assert.match(directory, /const newUsers = q \? \[\] : directoryProfiles/);
+  assert.match(directory, /const otherProfiles = q \? \[\] : directoryProfiles/);
+  assert.match(directory, /!excludedIds\.has\(profile\.id\)/);
+});
+
+test("Find People styling is isolated in a responsive light/dark CSS module", async () => {
+  const css = await readFile(resolve("src/app/home/people/people.module.css"), "utf8");
+  const globals = await readFile(resolve("src/app/globals.css"), "utf8");
+  assert.match(css, /\.peopleDiscoveryPage/);
+  assert.match(css, /background: linear-gradient\(125deg, #fff 0%, #faf7fd 58%, #f1ebf7 100%\)/);
+  assert.match(css, /html\[data-theme="dark"\]/);
+  assert.match(css, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 980px\)/);
+  assert.match(css, /@media \(max-width: 600px\)/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(css, /people-search-label/);
+  assert.match(css, /person-card-tag/);
+  assert.doesNotMatch(css, /#ffc3df|#f19bc4|#fff0f7|#f8d8e9/i);
+  assert.doesNotMatch(globals, /FIND PEOPLE — focused rebuild/);
+  assert.doesNotMatch(globals, /\.people-discovery-page\s*\{/);
 });
