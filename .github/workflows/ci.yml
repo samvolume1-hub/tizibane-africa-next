@@ -74,7 +74,7 @@ jobs:
         run: deno check supabase/functions/web-push-notification-worker/index.ts supabase/functions/web-push-notification-worker/generate-vapid-keys.ts
 
       - name: Check account management Edge Function
-        run: deno check supabase/functions/account-management/index.ts
+        run: deno check --config=supabase/functions/deno.json supabase/functions/account-management/index.ts
 
       - name: Build production app
         run: npm run build
