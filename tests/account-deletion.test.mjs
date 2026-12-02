@@ -84,6 +84,9 @@ test("deletion recovery is durable, service-role-only and audited without storin
   assert.match(migration, /create or replace function private\.has_active_auth_user/);
   assert.match(migration, /account_deletion_jobs j[\s\S]*status in \('queued', 'running', 'retryable_error'\)/);
   assert.match(migration, /revoke_account_sessions/);
+  assert.match(migration, /reconcile_deleted_account_jobs/);
+  assert.match(migration, /reconciled_after_auth_deletion/);
+  assert.match(migration, /not exists \(select 1 from auth\.users u where u\.id = j\.target_user_id\)/);
   assert.match(migration, /on delete set null/);
 });
 
@@ -99,6 +102,7 @@ test("deletion removes orphaned cross-member references without erasing shared c
 
 test("deletion orchestration records each stage and requires fresh self-service authentication", async () => {
   const fn = await readFile("supabase/functions/account-management/index.ts", "utf8");
+  assert.match(fn, /reconcile_deleted_account_jobs/);
   assert.match(fn, /begin_account_deletion_job/);
   assert.match(fn, /revoke_account_sessions/);
   assert.match(fn, /p_stage: "revoked"/);
