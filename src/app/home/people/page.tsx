@@ -178,7 +178,7 @@ export default async function PeoplePage({
     if (coverUrl) coverUrls[profile.id] = coverUrl;
   }
 
-  const renderPersonCard = (profile: Profile) => {
+  const renderPersonCard = (profile: Profile, tag?: string) => {
     const friendship = friendByMember.get(profile.id);
     const incomingRequest = friendship?.status === "pending" && friendship.recipient_id === user.id;
     const outgoingRequest = friendship?.status === "pending" && friendship.requester_id === user.id;
