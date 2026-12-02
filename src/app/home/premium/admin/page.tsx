@@ -16,7 +16,7 @@ type Product = {
   status: string; payment_status: string; is_featured: boolean; created_at: string; image_paths: string[];
 };
 
-export default async function PremiumAdminPage({ searchParams }: { searchParams: Promise<{ error?: string; created?: string; welcome?: string; published?: string; paused?: string; deleted?: string; updated?: string; featured?: string; cleanup?: string; spotlight?: string; spotlightError?: string }> }) {
+export default async function PremiumAdminPage({ searchParams }: { searchParams: Promise<{ error?: string; created?: string; welcome?: string; published?: string; paused?: string; deleted?: string; updated?: string; featured?: string; cleanup?: string; spotlight?: string; spotlightError?: string; spotlightCleanup?: string }> }) {
   const params = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
