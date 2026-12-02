@@ -139,3 +139,58 @@
   border-color: #548d69 !important;
   color: #e8ffef !important;
 }
+
+
+
+/* TIZIBANE's own editorial showcase: a deliberate hero feature, distinct from partner topics. */
+.officialShowcase{display:grid;gap:15px}
+.officialFeature{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);overflow:hidden;min-width:0;border:1px solid #b99acb;border-radius:20px;background:#fff;box-shadow:0 14px 34px rgba(49,24,65,.16)}
+.officialFeatureArt,.officialReviewArt{position:relative;display:block;min-width:0;overflow:hidden;background:#24132f;isolation:isolate}
+.officialFeatureArt{min-height:285px}
+.officialArtImage{display:block;width:100%;height:100%;min-height:inherit;position:absolute;inset:0;object-fit:cover}
+.officialArtFallback{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:7px;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 46%,#754b91 0%,#422753 43%,#21132d 100%);color:#fff;text-align:center}
+.officialArtFallback::before,.officialArtFallback::after{position:absolute;content:"";width:min(72%,340px);aspect-ratio:1;border:1px solid rgba(241,218,255,.32);border-radius:50%;box-shadow:0 0 0 18px rgba(226,194,247,.045),0 0 0 42px rgba(226,194,247,.035),0 0 55px rgba(220,183,247,.24);pointer-events:none}
+.officialArtFallback::after{width:min(52%,240px);border-color:rgba(242,214,255,.48);transform:rotate(34deg) scaleX(.58)}
+.officialArtOrbit{position:absolute;width:min(88%,430px);aspect-ratio:1;border:1px dashed rgba(255,255,255,.22);border-radius:50%;transform:rotate(-28deg) scaleY(.46)}
+.officialArtSpark{position:relative;z-index:1;color:#f4d99c;font-size:clamp(34px,5vw,54px);line-height:1;text-shadow:0 0 24px rgba(255,226,166,.55)}
+.officialArtBrand{position:relative;z-index:1;color:#fff;font-size:clamp(22px,3vw,34px);font-weight:950;letter-spacing:.2em;text-shadow:0 3px 18px rgba(0,0,0,.3)}
+.officialArtFallback strong{position:relative;z-index:1;color:#f2d8a2;font-size:clamp(13px,1.8vw,18px);font-weight:950;letter-spacing:.32em}
+.officialArtFallback small{position:relative;z-index:1;margin-top:8px;color:#f4eaf8;font-size:9px;font-weight:850;letter-spacing:.16em}
+.officialArtStamp{position:absolute;left:14px;top:14px;z-index:2;padding:7px 10px;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:rgba(27,15,36,.72);color:#fff;font-size:9px;font-weight:950;letter-spacing:.12em;backdrop-filter:blur(8px)}
+.officialFeatureCopy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:13px;min-width:0;padding:clamp(20px,3vw,32px);background:linear-gradient(145deg,#fff 0%,#f7f1fb 100%);color:#21152c}
+.officialFeatureMeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#65407e;font-size:10px;font-weight:950;letter-spacing:.07em;text-transform:uppercase}
+.officialFeatureMeta b{padding:6px 9px;border:1px solid #c9a86d;border-radius:999px;background:#fff7e7;color:#684719;font-size:9px;letter-spacing:.08em}
+.officialFeatureMeta time{margin-left:auto;color:#716579;font-size:10px;font-weight:700;letter-spacing:0;text-transform:none}
+.officialFeatureCopy h3{margin:0;color:#21152c;font-size:clamp(22px,2.8vw,31px);font-weight:950;line-height:1.18;letter-spacing:-.035em}
+.officialFeatureCopy>p{display:-webkit-box;overflow:hidden;margin:0;color:#3d3147;font-size:14px;font-weight:550;line-height:1.8;white-space:pre-wrap;-webkit-box-orient:vertical;-webkit-line-clamp:6}
+.officialFeatureLink{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:45px;margin-top:3px;padding:11px 18px;border:1px solid #4d2865;border-radius:999px;background:linear-gradient(110deg,#4c2b63,#765095);color:#fff!important;font-size:12px;font-weight:950;text-decoration:none;box-shadow:0 8px 18px rgba(65,31,91,.2);transition:transform .18s ease,box-shadow .18s ease}
+.officialFeatureLink:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(65,31,91,.27)}
+.officialReviewGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.officialReviewCard{display:grid;grid-template-rows:auto 1fr;min-width:0;overflow:hidden;border:1px solid #d4c0e4;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(49,24,65,.08)}
+.officialReviewArt{aspect-ratio:16/7;min-height:120px}
+.officialReviewCopy{display:grid;align-content:start;gap:9px;padding:16px}
+.officialReviewCopy h3{margin:0;color:#21152c;font-size:17px;font-weight:950;line-height:1.35;overflow-wrap:anywhere}
+.officialReviewCopy>p{display:-webkit-box;overflow:hidden;margin:0;color:#3d3147;font-size:13px;line-height:1.75;white-space:pre-wrap;-webkit-box-orient:vertical;-webkit-line-clamp:4}
+.officialEmpty{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,1.3fr);align-items:center;gap:20px;overflow:hidden;padding:17px;border:1px solid #c8afd9;border-radius:18px;background:#fff;box-shadow:0 8px 22px rgba(49,24,65,.08)}
+.officialEmptyArt{display:grid;align-content:center;justify-items:center;gap:7px;min-height:155px;border-radius:13px;background:radial-gradient(circle at 50% 40%,#765091,#2a1838 78%);color:#fff}
+.officialEmptyArt span{color:#f2d8a2;font-size:32px}
+.officialEmptyArt strong{font-size:21px;font-weight:950;letter-spacing:.16em}
+.officialEmptyArt small{color:#f2d8a2;font-size:9px;font-weight:900;letter-spacing:.2em}
+.officialEmpty>div:last-child{display:grid;gap:8px}
+.officialEmpty>div:last-child>strong{color:#21152c;font-size:18px;font-weight:950}
+.officialEmpty p{margin:0;color:#51445b;font-size:13px;line-height:1.7}
+@media(max-width:760px){.officialFeature{grid-template-columns:1fr}.officialFeatureArt{min-height:220px}.officialFeatureCopy{padding:20px}.officialFeatureCopy h3{font-size:23px}}
+@media(max-width:560px){.officialReviewGrid{grid-template-columns:1fr}.officialReviewArt{aspect-ratio:16/8}.officialEmpty{grid-template-columns:1fr}.officialEmptyArt{min-height:135px}.officialFeatureCopy>p{-webkit-line-clamp:7}}
+@media(prefers-reduced-motion:reduce){.officialFeatureLink{transition:none}.officialFeatureLink:hover{transform:none}}
+
+/* Keep the official showcase legible in dark mode while preserving its artwork. */
+:global(html[data-theme="dark"]) .officialFeature,
+:global(html[data-theme="dark"]) .officialReviewCard,
+:global(html[data-theme="dark"]) .officialEmpty{background:#fff!important;border-color:#806493!important}
+:global(html[data-theme="dark"]) .officialFeatureCopy{background:linear-gradient(145deg,#fff 0%,#f7f1fb 100%)!important;color:#21152c!important}
+:global(html[data-theme="dark"]) .officialFeatureCopy h3,
+:global(html[data-theme="dark"]) .officialReviewCopy h3,
+:global(html[data-theme="dark"]) .officialEmpty>div:last-child>strong{color:#21152c!important;-webkit-text-fill-color:#21152c!important}
+:global(html[data-theme="dark"]) .officialFeatureCopy>p,
+:global(html[data-theme="dark"]) .officialReviewCopy>p,
+:global(html[data-theme="dark"]) .officialEmpty p{color:#3d3147!important;-webkit-text-fill-color:#3d3147!important}
