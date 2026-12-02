@@ -8,6 +8,7 @@ import { ContentMoreMenu } from "@/components/content-more-menu";
 import { createPremiumProduct, publishPremiumProduct, pausePremiumProduct, deletePremiumProduct, togglePremiumFeatured, updatePremiumProduct, replacePremiumProductPhotos } from "../actions";
 import { setSpotlightCompanyReviewStatus, deleteExpiredSpotlightCompanyReview, moderateSpotlightSubmission } from "../spotlight-actions";
 import { SpotlightImageForm } from "@/components/spotlight-image-form";
+import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 
 type Product = {
   id: string; product_name: string; seller_type: string; seller_name: string;
@@ -16,7 +17,7 @@ type Product = {
   status: string; payment_status: string; is_featured: boolean; created_at: string; image_paths: string[];
 };
 
-export default async function PremiumAdminPage({ searchParams }: { searchParams: Promise<{ error?: string; created?: string; welcome?: string; published?: string; paused?: string; deleted?: string; updated?: string; featured?: string; cleanup?: string; spotlight?: string; spotlightError?: string; spotlightCleanup?: string }> }) {
+export default async function PremiumAdminPage({ searchParams }: { searchParams: Promise<{ error?: string; created?: string; welcome?: string; published?: string; paused?: string; deleted?: string; updated?: string; featured?: string; cleanup?: string; spotlight?: string; spotlightError?: string }> }) {
   const params = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -122,7 +123,6 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
         </SpotlightImageForm>
       </section>
       {params.spotlight && <div className="notice" role="status">{params.spotlight === "company-created" ? "Official Spotlight feature saved." : params.spotlight === "company-updated" ? "Official feature status updated." : params.spotlight === "company-deleted" ? "Expired Spotlight permanently deleted." : "Community submission review saved."}</div>}
-      {params.spotlightCleanup && <div className="notice" role="alert">The expired Spotlight was deleted, but one or more carousel images could not be removed from Storage. Please review the spotlight-official bucket.</div>}
       {params.spotlightError && <div className="notice" role="alert">{params.spotlightError}</div>}
       <section className="premium-admin-list">
         <div className="feed-heading"><div><span className="eyebrow">OFFICIAL CONTENT</span><h2>TIZIBANE Originals</h2></div><span className="muted">{(companyReviews ?? []).length} records · newest first</span></div>
@@ -132,7 +132,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
             return <article className="premium-admin-item" key={review.id}>
               <div><strong>{review.title}</strong><p>{review.company_name} · {review.category}</p><span className={`premium-status premium-status-${expired ? "expired" : review.status}`}>{expired ? "expired" : review.status}</span> {review.is_pinned && <span className="premium-status">Featured</span>}<small>Added {new Date(review.created_at).toLocaleDateString("en-ZM")} · {review.image_paths?.length ?? 0}/4 carousel images</small><small>{review.expires_at ? `Expires ${new Date(review.expires_at).toLocaleDateString("en-ZM")}` : "Legacy feature · no expiry set"}</small><p>{review.body.slice(0,220)}{review.body.length>220?"…":""}</p></div>
               <div className="premium-admin-actions">
-                {expired ? <form action={deleteExpiredSpotlightCompanyReview}><input type="hidden" name="id" value={review.id}/><PendingIconButton className="btn danger-action" label="Permanently delete expired Spotlight" pendingLabel="Deleting…">Delete permanently</PendingIconButton></form> : <>
+                {expired ? <form action={deleteExpiredSpotlightCompanyReview}><input type="hidden" name="id" value={review.id}/><ConfirmSubmitButton className="btn danger-action" label="Permanently delete expired Spotlight" pendingLabel="Deleting…" confirmMessage="Permanently delete this expired Spotlight and its four carousel images? This cannot be undone.">Delete permanently</ConfirmSubmitButton></form> : <>
                   {review.status !== "published" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="published"/><PendingIconButton className="btn btn-primary" label="Publish company review" pendingLabel="Publishing…">Publish</PendingIconButton></form>}
                   {review.status === "published" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="archived"/><PendingIconButton className="btn" label="Archive company review" pendingLabel="Archiving…">Archive</PendingIconButton></form>}
                   {review.status === "archived" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="draft"/><PendingIconButton className="btn" label="Return company review to draft" pendingLabel="Updating…">Return to draft</PendingIconButton></form>}
