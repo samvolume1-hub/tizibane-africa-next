@@ -251,6 +251,13 @@ Deno.serve(async (req: Request) => {
     if (jobError || typeof jobId !== "string") throw new Error("Could not safely start the deletion job.");
     activeDeletionJobId = jobId;
 
+    const { error: revokeError } = await admin.rpc("revoke_account_sessions", { p_user_id: targetId });
+    if (revokeError) throw new Error("Could not revoke the member's active sessions; deletion was stopped.");
+    const { error: revokedStageError } = await admin.rpc("update_account_deletion_job", {
+      p_job_id: jobId, p_stage: "revoked", p_status: "running",
+    });
+    if (revokedStageError) throw new Error("Sessions were revoked but deletion progress could not be recorded.");
+
     const relatedRecordsBeforeDeletion = await countAccountDataRecords(admin, targetId);
     const files = await removeOwnedFiles(admin, targetId);
     const { error: storageStageError } = await admin.rpc("update_account_deletion_job", {
