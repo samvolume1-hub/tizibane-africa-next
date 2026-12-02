@@ -20,67 +20,6 @@ function refreshSpotlight() {
   revalidatePath("/home/premium/admin");
 }
 
-export async function createSpotlightCompanyReview(formData: FormData) {
-  const { supabase, user } = await requireSpotlightAdmin();
-  const title = String(formData.get("title") ?? "").trim();
-  const companyName = String(formData.get("company_name") ?? "TIZIBANE").trim();
-  const category = String(formData.get("category") ?? "Company review").trim();
-  const body = String(formData.get("body") ?? "").trim();
-  const sourceUrl = String(formData.get("source_url") ?? "").trim();
-  const status = String(formData.get("status") ?? "draft");
-  const expiryInput = String(formData.get("expires_on") ?? "").trim();
-  const expiresAt = /^\d{4}-\d{2}-\d{2}$/.test(expiryInput) ? new Date(`${expiryInput}T23:59:59.999Z`) : null;
-  const files = formData.getAll("images").filter((value): value is File => value instanceof File && value.size > 0);
-  const extensions: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
-
-  if (title.length < 3 || title.length > 140 || companyName.length < 2 || companyName.length > 100 || category.length < 2 || category.length > 60 || body.length < 20 || body.length > 5000 || !["draft", "published"].includes(status)) {
-    redirect("/home/premium/admin?spotlightError=Check%20the%20company%20review%20fields");
-  }
-  if (!expiresAt || !Number.isFinite(expiresAt.getTime()) || expiresAt.getTime() <= Date.now()) {
-    redirect("/home/premium/admin?spotlightError=Choose%20a%20future%20expiry%20date");
-  }
-  if (files.length !== 4) redirect("/home/premium/admin?spotlightError=Upload%20exactly%20four%20Spotlight%20images");
-  if (files.some(file => !extensions[file.type] || file.size > 1024 * 1024)) {
-    redirect("/home/premium/admin?spotlightError=Use%20JPG,%20PNG%20or%20WebP%20images%20up%20to%201%20MB%20each");
-  }
-  if (sourceUrl) {
-    try { const url = new URL(sourceUrl); if (url.protocol !== "https:" || url.username || url.password) throw new Error(); }
-    catch { redirect("/home/premium/admin?spotlightError=Source%20link%20must%20be%20a%20valid%20HTTPS%20URL"); }
-  }
-
-  const now = new Date().toISOString();
-  const { data: review, error: insertError } = await supabase.from("spotlight_company_reviews").insert({
-    title, company_name: companyName, category, body, source_url: sourceUrl || null,
-    status, created_by: user.id, published_at: status === "published" ? now : null,
-    is_pinned: formData.get("is_pinned") === "on", expires_at: expiresAt.toISOString(), image_paths: [],
-  }).select("id").single();
-  if (insertError || !review) redirect("/home/premium/admin?spotlightError=Company%20review%20could%20not%20be%20saved");
-
-  const uploadedPaths: string[] = [];
-  for (const file of files) {
-    const path = `${review.id}/${crypto.randomUUID()}.${extensions[file.type]}`;
-    const { error } = await supabase.storage.from("spotlight-official").upload(path, file, {
-      contentType: file.type, cacheControl: "31536000", upsert: false,
-    });
-    if (error) {
-      if (uploadedPaths.length) await supabase.storage.from("spotlight-official").remove(uploadedPaths);
-      await supabase.from("spotlight_company_reviews").delete().eq("id", review.id);
-      redirect("/home/premium/admin?spotlightError=One%20or%20more%20Spotlight%20images%20could%20not%20be%20uploaded");
-    }
-    uploadedPaths.push(path);
-  }
-
-  const { data: saved, error: saveError } = await supabase.from("spotlight_company_reviews")
-    .update({ image_paths: uploadedPaths, updated_at: now }).eq("id", review.id).select("id").maybeSingle();
-  if (saveError || !saved) {
-    await supabase.storage.from("spotlight-official").remove(uploadedPaths);
-    await supabase.from("spotlight_company_reviews").delete().eq("id", review.id);
-    redirect("/home/premium/admin?spotlightError=Spotlight%20images%20could%20not%20be%20attached%20to%20the%20post");
-  }
-  refreshSpotlight();
-  redirect("/home/premium/admin?spotlight=company-created");
-}
-
 export async function setSpotlightCompanyReviewStatus(formData: FormData) {
   const { supabase } = await requireSpotlightAdmin();
   const id = String(formData.get("id") ?? "");
