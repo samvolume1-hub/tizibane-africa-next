@@ -27,7 +27,7 @@ async function hasValidImageSignature(file: File) {
 
 export async function POST(request: Request) {
   const contentLength = request.headers.get("content-length");
-  if (contentLength !== null && (!/^\\d+$/.test(contentLength) || Number(contentLength) > MAX_REQUEST_BYTES)) {
+  if (contentLength !== null && (!/^\d+$/.test(contentLength) || Number(contentLength) > MAX_REQUEST_BYTES)) {
     return NextResponse.json({ error: "The upload is too large. Four images of up to 1 MB each are supported." }, { status: 413 });
   }
   const origin = request.headers.get("origin");
@@ -60,7 +60,9 @@ export async function POST(request: Request) {
   const status = String(formData.get("status") ?? "draft");
   const expiryInput = String(formData.get("expires_on") ?? "").trim();
   const expiryUtcInput = String(formData.get("expires_at_utc") ?? "").trim();
-  const validExpiryDate = /^\d{4}-\d{2}-\d{2}$/.test(expiryInput);
+  const validExpiryDate = /^\d{4}-\d{2}-\d{2}$/.test(expiryInput) &&
+    Number.isFinite(Date.parse(`${expiryInput}T00:00:00.000Z`)) &&
+    new Date(`${expiryInput}T00:00:00.000Z`).toISOString().slice(0, 10) === expiryInput;
   const expiresAt = validExpiryDate
     ? (expiryUtcInput ? new Date(expiryUtcInput) : new Date(`${expiryInput}T23:59:59.999Z`))
     : null;
