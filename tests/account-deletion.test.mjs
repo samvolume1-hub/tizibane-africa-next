@@ -77,6 +77,7 @@ test("deletion recovery is durable, service-role-only and audited without storin
   assert.match(migration, /revoke update, delete, truncate on private\.account_deletion_audit from service_role/);
   assert.match(migration, /begin_account_deletion_job/);
   assert.match(migration, /update_account_deletion_job/);
+  assert.match(migration, /v_job\.stage,[\s\S]*jsonb_build_object/);
   assert.match(migration, /retryable_error/);
   assert.match(migration, /grant execute on function public\.begin_account_deletion_job[\s\S]*to service_role/);
   assert.match(migration, /grant execute on function public\.update_account_deletion_job[\s\S]*to service_role/);
