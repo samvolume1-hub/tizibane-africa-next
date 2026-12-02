@@ -9,9 +9,9 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $active_auth_user$
   select exists (select 1 from auth.users where id = p_user_id);
-$;
+$active_auth_user$;
 
 create or replace function private.has_active_profile(p_user_id uuid)
 returns boolean
@@ -19,9 +19,9 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $active_profile$
   select exists (select 1 from public.profiles where id = p_user_id);
-$;
+$active_profile$;
 
 revoke all on function private.has_active_auth_user(uuid) from public, anon;
 revoke all on function private.has_active_profile(uuid) from public, anon;
