@@ -25,12 +25,17 @@ begin
   where o.bucket_id in ('community-photos', 'premium-marketplace')
     and (
       o.owner_id::text = p_user_id::text
-      or o.name like p_user_id::text || '/%'
-      or exists (
-        select 1
-        from jsonb_to_recordset(p_referenced_paths) as candidate(bucket_id text, name text)
-        where candidate.bucket_id = o.bucket_id
-          and candidate.name = o.name
+      or (
+        (o.owner_id is null or o.owner_id::text = p_user_id::text)
+        and (
+          o.name like p_user_id::text || '/%'
+          or exists (
+            select 1
+            from jsonb_to_recordset(p_referenced_paths) as candidate(bucket_id text, name text)
+            where candidate.bucket_id = o.bucket_id
+              and candidate.name = o.name
+          )
+        )
       )
     )
   order by o.bucket_id, o.name;
