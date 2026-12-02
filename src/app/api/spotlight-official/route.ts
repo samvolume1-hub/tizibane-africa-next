@@ -47,7 +47,27 @@ export async function POST(request: Request) {
 
   let formData: FormData;
   try {
-    formData = await request.formData();
+    const reader = request.body?.getReader();
+    if (!reader) return NextResponse.json({ error: "The Spotlight upload body is missing." }, { status: 400 });
+    const chunks: BlobPart[] = [];
+    let totalBytes = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > MAX_REQUEST_BYTES) {
+        await reader.cancel();
+        return NextResponse.json({ error: "The upload is too large. Four images of up to 1 MB each are supported." }, { status: 413 });
+      }
+      chunks.push(value.slice().buffer as ArrayBuffer);
+    }
+    reader.releaseLock();
+    const boundedRequest = new Request(request.url, {
+      method: "POST",
+      headers: request.headers,
+      body: new Blob(chunks),
+    });
+    formData = await boundedRequest.formData();
   } catch {
     return NextResponse.json({ error: "The Spotlight form could not be read." }, { status: 400 });
   }
