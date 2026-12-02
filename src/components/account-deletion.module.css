@@ -1,0 +1,33 @@
+.zone,.manager{display:grid;gap:14px;padding:20px;border:1px solid rgba(130,75,85,.28);border-radius:18px;background:var(--surface,rgba(255,255,255,.94));color:var(--text,#241c2b);box-shadow:0 8px 24px rgba(30,18,38,.07)}
+.zone h2,.manager h2{margin:0;font-size:21px;font-weight:850}
+.zone p,.manager p{margin:0;line-height:1.6}
+.eyebrow{font-size:11px;letter-spacing:.12em;font-weight:900;color:#76558f}
+.warning{font-weight:750;color:#7a3343}
+.protected{display:inline-flex;width:fit-content;padding:8px 12px;border-radius:10px;background:#e7f2e9;color:#245b32;font-weight:800}
+.zone label,.manager label{display:grid;gap:6px;font-size:13px;font-weight:800}
+.zone input,.manager input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #b9aec4;border-radius:10px;background:#fff;color:#201827;font:inherit}
+.zone input:focus,.manager input:focus{outline:3px solid #a88bc8;outline-offset:2px}
+.dangerButton,.dangerSmall,.secondaryButton{min-height:42px;padding:10px 16px;border-radius:999px;font-weight:850;cursor:pointer}
+.dangerButton,.dangerSmall{border:1px solid #9b3d4b;background:#8c2638;color:#fff}
+.dangerButton:disabled,.dangerSmall:disabled{opacity:.45;cursor:not-allowed}
+.dangerButton{justify-self:start}
+.dangerSmall{min-height:36px;padding:8px 13px;font-size:12px}
+.secondaryButton{border:1px solid #a99ab8;background:#f2edf7;color:#382748}
+.error{padding:10px 12px;border-radius:10px;background:#fff0f1;color:#8a1d2c;font-weight:700}
+.report{display:grid;gap:10px;padding:15px;border:1px solid #a6c9ae;border-radius:14px;background:#eff8f0;color:#173d22}
+.report h3{margin:0;font-size:17px}
+.report ul{margin:0;padding-left:20px}
+.report details{border-top:1px solid #c4ddc9;padding-top:8px}
+.managerHeader{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.managerHeader>div{display:grid;gap:7px}
+.search{max-width:520px}
+.accountList{display:grid;gap:9px}
+.account{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px;border:1px solid rgba(120,95,140,.2);border-radius:13px;background:rgba(130,105,155,.06)}
+.accountCopy{display:grid;gap:4px;min-width:0}
+.accountCopy strong,.accountCopy span,.accountCopy small{overflow-wrap:anywhere}
+.accountCopy span{font-size:13px}
+.accountCopy small{opacity:.72;font-size:11px}
+.confirmPanel{display:grid;gap:13px;padding:18px;border:2px solid #a33a4a;border-radius:16px;background:#fff8f8;color:#29191d}
+.confirmPanel h3{margin:0;font-size:18px}
+.confirmActions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+@media(max-width:600px){.zone,.manager{padding:15px}.managerHeader{display:grid}.account{align-items:flex-start;flex-direction:column}.dangerSmall{align-self:flex-start}.confirmActions>*{flex:1}.dangerButton{justify-self:stretch}}
