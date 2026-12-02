@@ -18,7 +18,8 @@ begin
 
   -- Notifications about this member's posts and sent messages become stale.
   delete from public.notifications n
-  where n.subject_id in (
+  where n.subject_id = old.id
+    or n.subject_id in (
       select p.id from public.posts p where p.author_id = old.id
     )
     or n.message_id in (
