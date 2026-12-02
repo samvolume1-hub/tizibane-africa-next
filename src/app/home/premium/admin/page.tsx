@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { CompressedImageForm } from "@/components/compressed-image-form";
 import { ContentMoreMenu } from "@/components/content-more-menu";
 import { createPremiumProduct, publishPremiumProduct, pausePremiumProduct, deletePremiumProduct, togglePremiumFeatured, updatePremiumProduct, replacePremiumProductPhotos } from "../actions";
-import { createSpotlightCompanyReview, setSpotlightCompanyReviewStatus, deleteExpiredSpotlightCompanyReview, moderateSpotlightSubmission } from "../spotlight-actions";
+import { setSpotlightCompanyReviewStatus, deleteExpiredSpotlightCompanyReview, moderateSpotlightSubmission } from "../spotlight-actions";
 import { SpotlightImageForm } from "@/components/spotlight-image-form";
 
 type Product = {
@@ -107,7 +107,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
 
       <section className="premium-admin-form" aria-labelledby="spotlight-company-admin-title">
         <div className="feed-heading"><div><span className="eyebrow">PUBLIC SPOTLIGHT · ADMIN ONLY</span><h2 id="spotlight-company-admin-title">Publish a TIZIBANE original feature</h2></div><span className="muted">Four-image carousel · Administrator only</span></div>
-        <SpotlightImageForm action={createSpotlightCompanyReview}>
+        <SpotlightImageForm>
           <label>Feature title<input name="title" required minLength={3} maxLength={140} placeholder="A strong headline for the official feature"/></label>
           <label>Company name<input name="company_name" defaultValue="TIZIBANE" required maxLength={100}/></label>
           <label>Category<input name="category" defaultValue="Company review" required maxLength={60}/></label>
