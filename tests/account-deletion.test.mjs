@@ -90,7 +90,7 @@ test("deletion recovery is durable, service-role-only and audited without storin
 test("deletion removes orphaned cross-member references without erasing shared conversation counters", async () => {
   const migration = await readFile("supabase/migrations/20261202170100_account_deletion_reference_cleanup.sql", "utf8");
   assert.match(migration, /community_activity a[\s\S]*target_type = 'post'/);
-  assert.match(migration, /notifications n[\s\S]*subject_id[\s\S]*message_id/);
+  assert.match(migration, /notifications n[\s\S]*subject_id = old\.id[\s\S]*message_id/);
   assert.match(migration, /conversation_unread_counts u[\s\S]*c\.created_by = old\.id/);
   assert.match(migration, /g\.owner_id = old\.id/);
   assert.match(migration, /before delete on public\.profiles/);
