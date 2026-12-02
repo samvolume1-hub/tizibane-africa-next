@@ -10,8 +10,9 @@ export async function GET() {
   const [{ data: userResult }, companyResult, communityResult] = await Promise.all([
     supabase.auth.getUser(),
     supabase.from("spotlight_company_reviews")
-      .select("id,title,company_name,category,body,source_url,is_pinned,published_at,created_at")
+      .select("id,title,company_name,category,body,source_url,image_paths,expires_at,is_pinned,published_at,created_at")
       .eq("status", "published")
+      .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
       .order("is_pinned", { ascending: false })
       .order("published_at", { ascending: false })
       .limit(12),
@@ -37,7 +38,12 @@ export async function GET() {
 
   return NextResponse.json({
     authenticated: Boolean(userResult.user),
-    companyReviews: companyResult.data ?? [],
+    companyReviews: (companyResult.data ?? []).map(review => ({
+      ...review,
+      image_urls: ((review.image_paths ?? []) as string[]).map(path =>
+        supabase.storage.from("spotlight-official").getPublicUrl(path).data.publicUrl,
+      ),
+    })),
     communitySubmissions: communityResult.data ?? [],
     submissions,
   }, { headers: { "Cache-Control": "private, no-store" } });
