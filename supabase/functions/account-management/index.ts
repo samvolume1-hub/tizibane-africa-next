@@ -1,7 +1,6 @@
 import { createSupabaseContext } from "npm:@supabase/server@1.10.0";
 
 type AdminClient = any;
-const PROTECTED_BUCKET = "spotlight-official";
 const USER_BUCKETS = ["community-photos", "premium-marketplace"];
 
 const corsHeaders = {
