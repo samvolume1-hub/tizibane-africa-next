@@ -62,6 +62,9 @@ jobs:
       - name: Test Spotlight publication and upload security
         run: npm run test:spotlight-security
 
+      - name: Test secure account deletion and administrator protections
+        run: npm run test:account-deletion
+
       - name: Set up Deno for the Supabase Edge Function
         uses: denoland/setup-deno@v2
         with:
@@ -69,6 +72,9 @@ jobs:
 
       - name: Check Web Push Edge Function
         run: deno check supabase/functions/web-push-notification-worker/index.ts supabase/functions/web-push-notification-worker/generate-vapid-keys.ts
+
+      - name: Check account management Edge Function
+        run: deno check supabase/functions/account-management/index.ts
 
       - name: Build production app
         run: npm run build
