@@ -1,14 +1,6 @@
-import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.118.0";
+import { createSupabaseContext } from "npm:@supabase/server@1.10.0";
 
-type AdminClient = SupabaseClient<any, any, any, any, any>;
-
-const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
-const publishableKeysRaw = Deno.env.get("SUPABASE_PUBLISHABLE_KEYS");
-const publishableKeys = publishableKeysRaw ? JSON.parse(publishableKeysRaw) as Record<string, string> : {};
-const secretKeysRaw = Deno.env.get("SUPABASE_SECRET_KEYS");
-const secretKeys = secretKeysRaw ? JSON.parse(secretKeysRaw) as Record<string, string> : {};
-const ANON_KEY = publishableKeys.default ?? Deno.env.get("SUPABASE_ANON_KEY") ?? "";
-const SERVICE_KEY = secretKeys.default ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+type AdminClient = any;
 const PROTECTED_BUCKET = "spotlight-official";
 const USER_BUCKETS = ["community-photos", "premium-marketplace"];
 
