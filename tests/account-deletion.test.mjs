@@ -56,7 +56,7 @@ test("Settings exposes self-deletion and a separate admin account manager withou
 });
 
 test("account Storage inventory is restricted to member buckets and service-role execution", async () => {
-  const migration = await readFile("supabase/migrations/20261202153000_account_storage_inventory_rpc.sql", "utf8");
+  const migration = await readFile("supabase/migrations/20261202152953_account_storage_inventory_rpc.sql", "utf8");
   assert.match(migration, /o\.bucket_id in \('community-photos', 'premium-marketplace'\)/);
   assert.doesNotMatch(migration, /spotlight-official/);
   assert.match(migration, /o\.owner_id::text = p_user_id::text/);
