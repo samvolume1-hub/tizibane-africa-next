@@ -127,7 +127,7 @@ test("mutual-connection discovery RPC is private internally and exposed through 
 test("directory search remains available when recommendation-only data fails", async () => {
   const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
   assert.match(directory, /const coreError = friendResult\.error \|\| followResult\.error \|\| blockedResult\.error \|\| preferenceResult\.error/);
-  assert.match(directory, /const recommendationSource = candidateProfiles\.length \? candidateProfiles : directoryProfiles/);
+  assert.match(directory, /const eligibleCandidates = filterDiscoveryPeople\(candidateProfiles\.map\(withDiscoverySignals\), excludedIds\)/);\n  assert.match(directory, /const eligibleDirectory = filterDiscoveryPeople\(directoryProfiles\.map\(withDiscoverySignals\), excludedIds\)/);\n  assert.match(directory, /const recommendationSource = eligibleCandidates\.length \? eligibleCandidates : eligibleDirectory/);
   assert.match(directory, /const searchResult = q/);
 });
 
