@@ -1,4 +1,6 @@
-import { createClient } from "npm:@supabase/supabase-js@2.118.0";
+import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.118.0";
+
+type AdminClient = SupabaseClient<any, any, any, any, any>;
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const publishableKeysRaw = Deno.env.get("SUPABASE_PUBLISHABLE_KEYS");
@@ -26,7 +28,7 @@ function isUuid(value: unknown): value is string {
   return typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 }
 
-async function collectReferencedPaths(admin: ReturnType<typeof createClient>, userId: string) {
+async function collectReferencedPaths(admin: AdminClient, userId: string) {
   const refs = new Map<string, Set<string>>();
   const add = (bucket: string, value: unknown) => {
     const values = Array.isArray(value) ? value : [value];
@@ -56,7 +58,7 @@ async function collectReferencedPaths(admin: ReturnType<typeof createClient>, us
   return refs;
 }
 
-async function removeOwnedFiles(admin: ReturnType<typeof createClient>, userId: string) {
+async function removeOwnedFiles(admin: AdminClient, userId: string) {
   const storage = admin.schema("storage").from("objects");
   const { data: owned, error: ownedError } = await storage
     .select("bucket_id,name")
@@ -114,7 +116,7 @@ async function removeOwnedFiles(admin: ReturnType<typeof createClient>, userId: 
 }
 
 async function verifyNoRemainingData(
-  admin: ReturnType<typeof createClient>,
+  admin: AdminClient,
   userId: string,
   removedObjects: Array<{ bucket_id: string; name: string }>,
 ) {
