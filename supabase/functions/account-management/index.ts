@@ -183,6 +183,8 @@ Deno.serve(async (req: Request) => {
 
     if (action === "list") {
       if (!isAdmin) return json({ error: "Administrator access only." }, 403, origin);
+      const { error: reconcileError } = await admin.rpc("reconcile_deleted_account_jobs");
+      if (reconcileError) throw new Error("Could not reconcile completed deletion jobs before loading accounts.");
       const accounts: Array<Record<string, unknown>> = [];
       for (let page = 1; page <= 100; page++) {
         const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 1000 });
