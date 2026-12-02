@@ -1,0 +1,95 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import styles from "./account-deletion.module.css";
+
+type Account = { id: string; email: string; created_at: string; last_sign_in_at: string | null; display_name: string; handle: string; protected: boolean };
+type Report = { auth_user_deleted: boolean; files_removed: number; storage_buckets: string[]; database: Record<string, number>; verification: { tables_checked: number; storage_objects_remaining: number } };
+
+export function AdminAccountManager() {
+  const [accounts, setAccounts] = useState<Account[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [target, setTarget] = useState<Account | null>(null);
+  const [typedEmail, setTypedEmail] = useState("");
+  const [typedWord, setTypedWord] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [report, setReport] = useState<Report | null>(null);
+  const [query, setQuery] = useState("");
+
+  const loadAccounts = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const { data, error: invokeError } = await createClient().functions.invoke("account-management", { body: { action: "list" } });
+      if (invokeError) throw new Error(data?.error ?? invokeError.message);
+      if (!Array.isArray(data?.accounts)) throw new Error(data?.error ?? "The account list could not be loaded.");
+      setAccounts(data.accounts as Account[]);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not load accounts.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { void loadAccounts(); }, [loadAccounts]);
+
+  async function confirmDelete() {
+    if (!target) return;
+    setBusy(true);
+    setError("");
+    setReport(null);
+    try {
+      const { data, error: invokeError } = await createClient().functions.invoke("account-management", {
+        body: { action: "delete", targetUserId: target.id, confirmation: typedWord, confirmedEmail: typedEmail },
+      });
+      if (invokeError) throw new Error(data?.error ?? invokeError.message);
+      if (!data?.success || !data?.report) throw new Error(data?.error ?? "Deletion was not verified.");
+      setReport(data.report as Report);
+      setTarget(null);
+      setTypedEmail("");
+      setTypedWord("");
+      await loadAccounts();
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Account deletion failed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const filtered = accounts.filter((account) => [account.email, account.display_name, account.handle].some((value) => value.toLowerCase().includes(query.toLowerCase())));
+
+  return <section className={styles.manager}>
+    <div className={styles.managerHeader}>
+      <div><span className={styles.eyebrow}>PLATFORM ADMINISTRATOR ONLY</span><h2>Member accounts</h2><p>Remove dummy or abusive member accounts and their user-owned content. Platform administrators are protected.</p></div>
+      <button type="button" className={styles.secondaryButton} onClick={() => void loadAccounts()} disabled={loading}>Refresh</button>
+    </div>
+    <label className={styles.search}>Search by email, name or handle
+      <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search accounts…"/>
+    </label>
+    {error && <p className={styles.error} role="alert">{error}</p>}
+    {report && <div className={styles.report} role="status"><h3>Deletion verified</h3><p>Auth account permanently deleted. {report.files_removed} Storage files removed. {report.verification.tables_checked} database ownership checks passed; {report.verification.storage_objects_remaining} owned files remain.</p><details><summary>Detailed removal counts</summary><ul>{Object.entries(report.database).map(([key,value])=><li key={key}>{key.replaceAll("_"," ")}: {value}</li>)}</ul></details></div>}
+    {loading ? <p>Loading accounts…</p> : filtered.length === 0 ? <p>No matching accounts.</p> :
+      <div className={styles.accountList}>{filtered.map((account) => <article className={styles.account} key={account.id}>
+        <div className={styles.accountCopy}><strong>{account.display_name || account.email || "Unnamed account"}</strong><span>{account.email}</span><small>{account.handle ? "@"+account.handle+" · " : ""}Created {new Date(account.created_at).toLocaleDateString()}</small></div>
+        {account.protected ? <span className={styles.protected}>Protected administrator</span> : <button type="button" className={styles.dangerSmall} onClick={() => { setTarget(account); setTypedEmail(""); setTypedWord(""); setError(""); }}>Delete account</button>}
+      </article>)}</div>
+    }
+    {target && <div className={styles.confirmPanel} role="dialog" aria-modal="true" aria-labelledby="confirm-delete-title">
+      <h3 id="confirm-delete-title">Permanently delete this account?</h3>
+      <p><strong>{target.email}</strong></p>
+      <p>This removes the member's account, community data and owned files. It cannot be undone. Official TIZIBANE Spotlight content is excluded.</p>
+      <label>Type the exact account email
+        <input type="email" value={typedEmail} onChange={(event) => setTypedEmail(event.target.value)} autoComplete="off"/>
+      </label>
+      <label>Type DELETE
+        <input type="text" value={typedWord} onChange={(event) => setTypedWord(event.target.value)} autoComplete="off"/>
+      </label>
+      <div className={styles.confirmActions}>
+        <button type="button" className={styles.secondaryButton} disabled={busy} onClick={() => setTarget(null)}>Cancel</button>
+        <button type="button" className={styles.dangerButton} disabled={busy || typedEmail.trim().toLowerCase() !== target.email.toLowerCase() || typedWord !== "DELETE"} onClick={confirmDelete}>{busy ? "Deleting…" : "Confirm permanent deletion"}</button>
+      </div>
+    </div>}
+  </section>;
+}
