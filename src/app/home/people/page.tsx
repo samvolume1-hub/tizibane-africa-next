@@ -12,7 +12,7 @@ import { blockMember } from "../safety-actions";
 import { toggleMemberPreference } from "../member-preference-actions";
 import { ReportControl } from "../report-control";
 import { PendingIconButton } from "@/components/pending-icon-button";
-import { filterDiscoveryPeople, rankDiscoveryPeople } from "@/lib/member-discovery";
+import { filterDiscoveryPeople, getOtherProfiles, rankDiscoveryPeople } from "@/lib/member-discovery";
 
 type Profile = {
   id: string;
@@ -129,9 +129,12 @@ export default async function PeoplePage({
     .filter((profile) => !newUserIds.has(profile.id))
     .slice(0, 12);
   const recommendationIds = new Set(recommendations.map((profile) => profile.id));
-  const otherProfiles = q ? [] : directoryProfiles
-    .filter((profile) => !excludedIds.has(profile.id) && !newUserIds.has(profile.id) && !recommendationIds.has(profile.id))
-    .slice(0, 40);
+  // Other Profiles is the full visible directory remainder, not another
+  // recommendations list. Keep existing friends, pending requests, followed
+  // and muted members visible here; their cards show the correct relationship
+  // state and actions. Blocked / non-visible profiles are already removed by
+  // the directory query and directoryProfiles filter.
+  const otherProfiles = q ? [] : getOtherProfiles(directoryProfiles, newUserIds, recommendationIds);
   const profiles = q
     ? ((searchResult?.data ?? []) as Profile[]).filter((profile) => !blockedIds.has(profile.id))
     : [...newUsers, ...recommendations, ...otherProfiles];

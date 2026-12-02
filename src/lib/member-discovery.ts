@@ -132,3 +132,14 @@ export function rankDiscoveryPosts<T extends DiscoveryPost>(posts: T[], context:
   return [...posts].sort((a, b) => scoreDiscoveryPost(b, completeContext) - scoreDiscoveryPost(a, completeContext)
     || new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
 }
+
+
+export function getOtherProfiles<T extends { id: string }>(
+  directoryProfiles: T[],
+  newUserIds: ReadonlySet<string>,
+  recommendationIds: ReadonlySet<string>,
+): T[] {
+  return directoryProfiles
+    .filter((profile) => !newUserIds.has(profile.id) && !recommendationIds.has(profile.id))
+    .slice(0, 40);
+}

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { filterDiscoveryPeople, rankDiscoveryPeople, rankDiscoveryPosts, scoreDiscoveryPerson, scoreDiscoveryPost } from "../src/lib/member-discovery.ts";
+import { filterDiscoveryPeople, getOtherProfiles, rankDiscoveryPeople, rankDiscoveryPosts, scoreDiscoveryPerson, scoreDiscoveryPost } from "../src/lib/member-discovery.ts";
 import { ALLOWED_INTERESTS, saveDiscoveryPreferences, saveProfileAndPreferences, validateProfileDiscoveryInput } from "../src/lib/profile-discovery.ts";
 
 const NOW = Date.parse("2026-11-29T12:00:00.000Z");
@@ -35,6 +35,14 @@ test("people recommendation filtering excludes friends, pending requests, follow
     .map((id) => ({ id, display_name: id }));
   const filtered = filterDiscoveryPeople(candidates, new Set(["friend", "pending", "followed", "muted", "blocked"]));
   assert.deepEqual(filtered.map((person) => person.id), ["new"]);
+});
+
+
+test("Other Profiles retains visible friends, pending requests, follows and muted members", () => {
+  const directory = ["friend", "pending", "followed", "muted", "new", "recommended"]
+    .map((id) => ({ id, display_name: id }));
+  const other = getOtherProfiles(directory, new Set(["new"]), new Set(["recommended"]));
+  assert.deepEqual(other.map((profile) => profile.id), ["friend", "pending", "followed", "muted"]);
 });
 
 test("Home and the People directory share the same discovery ranking engine", async () => {
@@ -321,8 +329,8 @@ test("Find People falls back to visible directory profiles when recommendation c
   assert.match(directory, /const recommendationSource = eligibleCandidates\.length \? eligibleCandidates : eligibleDirectory/);
   assert.match(directory, /\.order\("created_at", \{ ascending: false \}\)\.limit\(160\)/);
   assert.match(directory, /const newUsers = q \? \[\] : directoryProfiles/);
-  assert.match(directory, /const otherProfiles = q \? \[\] : directoryProfiles/);
-  assert.match(directory, /!excludedIds\.has\(profile\.id\)/);
+  assert.match(directory, /getOtherProfiles\(directoryProfiles, newUserIds, recommendationIds\)/);
+  assert.doesNotMatch(directory, /const otherProfiles[\s\S]*?!excludedIds\.has/);
 });
 
 test("Find People styling is isolated in a responsive light/dark CSS module", async () => {
