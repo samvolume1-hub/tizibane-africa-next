@@ -29,7 +29,7 @@ export async function createSpotlightCompanyReview(formData: FormData) {
   const sourceUrl = String(formData.get("source_url") ?? "").trim();
   const status = String(formData.get("status") ?? "draft");
   const expiryInput = String(formData.get("expires_on") ?? "").trim();
-  const expiresAt = /^\\d{4}-\\d{2}-\\d{2}$/.test(expiryInput) ? new Date(`${expiryInput}T23:59:59.999Z`) : null;
+  const expiresAt = /^\d{4}-\d{2}-\d{2}$/.test(expiryInput) ? new Date(`${expiryInput}T23:59:59.999Z`) : null;
   const files = formData.getAll("images").filter((value): value is File => value instanceof File && value.size > 0);
   const extensions: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
