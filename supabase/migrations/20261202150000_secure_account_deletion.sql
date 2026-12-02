@@ -1,6 +1,164 @@
 -- Secure account deletion: explicit cleanup for user-owned rows without profile cascades.
 -- Official TIZIBANE Spotlight records and storage are intentionally excluded.
 
+-- Supabase access tokens can remain cryptographically valid until expiry after Auth deletion.
+-- These private guards prevent a deleted account's still-live JWT from recreating rows.
+create or replace function private.has_active_auth_user(p_user_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select exists (select 1 from auth.users where id = p_user_id);
+$;
+
+create or replace function private.has_active_profile(p_user_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select exists (select 1 from public.profiles where id = p_user_id);
+$;
+
+revoke all on function private.has_active_auth_user(uuid) from public, anon;
+revoke all on function private.has_active_profile(uuid) from public, anon;
+grant execute on function private.has_active_auth_user(uuid) to authenticated, service_role;
+grant execute on function private.has_active_profile(uuid) to authenticated, service_role;
+
+drop policy if exists profile_create on public.profiles;
+create policy profile_create on public.profiles
+for insert to authenticated
+with check (
+  id = (select auth.uid())
+  and private.has_active_auth_user((select auth.uid()))
+);
+
+drop policy if exists member_discovery_preferences_insert_own on public.member_discovery_preferences;
+create policy member_discovery_preferences_insert_own on public.member_discovery_preferences
+for insert to authenticated
+with check (
+  (select auth.uid()) = user_id
+  and private.has_active_auth_user((select auth.uid()))
+  and private.has_active_profile((select auth.uid()))
+);
+
+drop policy if exists member_discovery_preferences_select_own on public.member_discovery_preferences;
+create policy member_discovery_preferences_select_own on public.member_discovery_preferences
+for select to authenticated
+using (
+  (select auth.uid()) = user_id
+  and private.has_active_auth_user((select auth.uid()))
+  and private.has_active_profile((select auth.uid()))
+);
+
+drop policy if exists member_discovery_preferences_update_own on public.member_discovery_preferences;
+create policy member_discovery_preferences_update_own on public.member_discovery_preferences
+for update to authenticated
+using (
+  (select auth.uid()) = user_id
+  and private.has_active_auth_user((select auth.uid()))
+  and private.has_active_profile((select auth.uid()))
+)
+with check (
+  (select auth.uid()) = user_id
+  and private.has_active_auth_user((select auth.uid()))
+  and private.has_active_profile((select auth.uid()))
+);
+
+drop policy if exists spotlight_submissions_member_insert on public.spotlight_submissions;
+create policy spotlight_submissions_member_insert on public.spotlight_submissions
+for insert to authenticated
+with check (
+  user_id = (select auth.uid())
+  and status = 'pending'
+  and reviewed_by is null
+  and reviewed_at is null
+  and private.has_active_auth_user((select auth.uid()))
+  and private.has_active_profile((select auth.uid()))
+);
+
+drop policy if exists announcement_comments_create on public.announcement_comments;
+create policy announcement_comments_create on public.announcement_comments
+for insert to authenticated
+with check (
+  author_id = (select auth.uid())
+  and private.has_active_auth_user((select auth.uid()))
+  and private.has_active_profile((select auth.uid()))
+  and exists (
+    select 1 from public.community_announcements a
+    where a.id = announcement_comments.announcement_id
+      and a.status = 'published'
+      and (a.expires_at is null or a.expires_at > now())
+  )
+);
+
+drop policy if exists announcement_comments_update_own on public.announcement_comments;
+create policy announcement_comments_update_own on public.announcement_comments
+for update to authenticated
+using (
+  author_id = (select auth.uid())
+  and private.has_active_auth_user((select auth.uid()))
+  and private.has_active_profile((select auth.uid()))
+)
+with check (
+  author_id = (select auth.uid())
+  and private.has_active_auth_user((select auth.uid()))
+  and private.has_active_profile((select auth.uid()))
+);
+
+drop policy if exists announcement_reactions_insert on public.announcement_reactions;
+create policy announcement_reactions_insert on public.announcement_reactions
+for insert to authenticated
+with check (
+  user_id = (select auth.uid())
+  and private.has_active_auth_user((select auth.uid()))
+  and private.has_active_profile((select auth.uid()))
+  and exists (
+    select 1 from public.community_announcements a
+    where a.id = announcement_reactions.announcement_id
+      and a.status = 'published'
+      and (a.expires_at is null or a.expires_at > now())
+  )
+);
+
+drop policy if exists announcement_reactions_update on public.announcement_reactions;
+create policy announcement_reactions_update on public.announcement_reactions
+for update to authenticated
+using (
+  user_id = (select auth.uid())
+  and private.has_active_auth_user((select auth.uid()))
+  and private.has_active_profile((select auth.uid()))
+)
+with check (
+  user_id = (select auth.uid())
+  and private.has_active_auth_user((select auth.uid()))
+  and private.has_active_profile((select auth.uid()))
+  and exists (
+    select 1 from public.community_announcements a
+    where a.id = announcement_reactions.announcement_id
+      and a.status = 'published'
+      and (a.expires_at is null or a.expires_at > now())
+  )
+);
+
+drop policy if exists "Members manage their own web push subscriptions" on public.web_push_subscriptions;
+create policy "Members manage their own web push subscriptions" on public.web_push_subscriptions
+for all to authenticated
+using (
+  (select auth.uid()) = user_id
+  and private.has_active_auth_user((select auth.uid()))
+  and private.has_active_profile((select auth.uid()))
+)
+with check (
+  (select auth.uid()) = user_id
+  and private.has_active_auth_user((select auth.uid()))
+  and private.has_active_profile((select auth.uid()))
+);
+
+
 create or replace function public.is_platform_admin_account(p_user_id uuid)
 returns boolean
 language sql
