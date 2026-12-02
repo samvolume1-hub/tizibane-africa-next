@@ -16,26 +16,6 @@ type CommunityPick = { id: string; category: string; title: string; public_url: 
 type PublicationResponse = { authenticated: boolean; companyReviews: CompanyReview[]; communitySubmissions: CommunityPick[]; submissions: Submission[]; error?: string };
 const categories = ["Music talent", "Music video", "Photography"];
 
-function officialReviewThumbnail(sourceUrl: string | null) {
-  if (!sourceUrl) return null;
-  try {
-    const url = new URL(sourceUrl);
-    if (url.protocol !== "https:") return null;
-    const host = url.hostname.toLowerCase();
-    if (host === "youtu.be") {
-      const id = url.pathname.split("/").filter(Boolean)[0];
-      return id ? `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg` : null;
-    }
-    if (["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com"].includes(host)) {
-      const id = url.searchParams.get("v") || url.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1];
-      return id ? `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg` : null;
-    }
-    return /\.(?:avif|gif|jpe?g|png|webp)$/i.test(url.pathname) ? url.toString() : null;
-  } catch {
-    return null;
-  }
-}
-
 function OfficialReviewArtwork({ review, className }: { review: CompanyReview; className: string }) {
   const images = review.image_urls ?? [];
   const [activeIndex, setActiveIndex] = useState(0);
