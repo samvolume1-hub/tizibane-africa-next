@@ -38,8 +38,10 @@ export async function POST(request: Request) {
   const sourceUrl = String(formData.get("source_url") ?? "").trim();
   const status = String(formData.get("status") ?? "draft");
   const expiryInput = String(formData.get("expires_on") ?? "").trim();
-  const expiresAt = /^\d{4}-\d{2}-\d{2}$/.test(expiryInput)
-    ? new Date(`${expiryInput}T23:59:59.999Z`)
+  const expiryUtcInput = String(formData.get("expires_at_utc") ?? "").trim();
+  const validExpiryDate = /^\d{4}-\d{2}-\d{2}$/.test(expiryInput);
+  const expiresAt = validExpiryDate
+    ? (expiryUtcInput ? new Date(expiryUtcInput) : new Date(`${expiryInput}T23:59:59.999Z`))
     : null;
   const files = formData.getAll("images").filter((value): value is File => value instanceof File && value.size > 0);
 
