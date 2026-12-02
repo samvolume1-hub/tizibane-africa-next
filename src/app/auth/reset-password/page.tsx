@@ -31,9 +31,9 @@ export default async function ResetPasswordPage({
             <p>Set a new password for your existing TIZIBANE account. Your profile and community data will stay as they are.</p>
             {params.error && <div className="notice" role="alert">{params.error}</div>}
             <form action={updateRecoveredPassword}>
-              <PasswordField id="new-password" name="password" label="New password" autoComplete="new-password" minLength={10} />
-              <PasswordField id="confirm-password" name="confirmPassword" label="Confirm new password" autoComplete="new-password" minLength={10} />
-              <p className="muted password-help">Use at least 10 characters and make sure both entries match.</p>
+              <PasswordField id="new-password" name="password" label="New password" autoComplete="new-password" minLength={8} />
+              <PasswordField id="confirm-password" name="confirmPassword" label="Confirm new password" autoComplete="new-password" minLength={8} />
+              <p className="muted password-help">Use at least 8 characters and make sure both entries match.</p>
               <PendingIconButton className="btn btn-primary" label="Update password" pendingLabel="Updating…">Update password</PendingIconButton>
             </form>
           </>
