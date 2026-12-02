@@ -67,7 +67,7 @@ export async function POST(request: Request) {
   const now = new Date().toISOString();
   const { data: review, error: insertError } = await supabase.from("spotlight_company_reviews").insert({
     title, company_name: companyName, category, body, source_url: sourceUrl || null,
-    status, created_by: user.id, published_at: status === "published" ? now : null,
+    status: "draft", created_by: user.id, published_at: null,
     is_pinned: formData.get("is_pinned") === "on", expires_at: expiresAt.toISOString(), image_paths: [],
   }).select("id").single();
 
@@ -90,7 +90,7 @@ export async function POST(request: Request) {
   }
 
   const { data: saved, error: saveError } = await supabase.from("spotlight_company_reviews")
-    .update({ image_paths: uploadedPaths, updated_at: now }).eq("id", review.id).select("id").maybeSingle();
+    .update({ image_paths: uploadedPaths, status, published_at: status === "published" ? now : null, updated_at: now }).eq("id", review.id).select("id").maybeSingle();
   if (saveError || !saved) {
     await supabase.storage.from("spotlight-official").remove(uploadedPaths);
     await supabase.from("spotlight_company_reviews").delete().eq("id", review.id);
