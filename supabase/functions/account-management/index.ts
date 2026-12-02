@@ -151,7 +151,7 @@ async function verifyNoRemainingData(
   return { tables_checked: results.length, storage_objects_remaining: remainingObjects.length, remaining_records: remaining };
 }
 
-let activeDeletionJobId: string | null = null;\n\nDeno.serve(async (req: Request) => {
+Deno.serve(async (req: Request) => {\n  let activeDeletionJobId: string | null = null;\n  let activeAdminClient: AdminClient | null = null;
   const origin = req.headers.get("Origin") ?? "";
   const allowedOrigins = ["https://tizibane-africa-next.onrender.com", "http://localhost:3000"];
   if (req.method === "OPTIONS") {
@@ -171,7 +171,7 @@ let activeDeletionJobId: string | null = null;\n\nDeno.serve(async (req: Request
     const admin = context.supabaseAdmin as AdminClient;
     const { data: authData, error: authError } = await userClient.auth.getUser();
     if (authError || !authData.user) return json({ error: "Your session could not be verified. Please sign in again." }, 401, origin);
-    const actor = authData.user;\n    activeDeletionJobId = null;
+    const actor = authData.user;\n    activeAdminClient = admin;
     const { data: isAdmin, error: adminCheckError } = await userClient.rpc("is_current_platform_admin");
     if (adminCheckError) throw new Error("Could not verify administrator permissions.");
 
