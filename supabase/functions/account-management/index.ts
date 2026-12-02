@@ -184,9 +184,12 @@ Deno.serve(async (req: Request) => {
         ? await admin.from("profiles").select("id,display_name,handle").in("id", ids)
         : { data: [], error: null };
       if (profileError) throw new Error("Could not load account profiles: " + profileError.message);
-      const { data: protectedIds, error: protectedError } = await admin.rpc("get_platform_admin_account_ids");
-      if (protectedError) throw new Error("Could not verify protected administrator accounts.");
-      const protectedSet = new Set((protectedIds ?? []).map((entry: { user_id: string }) => entry.user_id));
+      const protectedChecks = await Promise.all(ids.map(async (id) => {
+        const { data, error } = await admin.rpc("is_platform_admin_account", { p_user_id: id });
+        if (error) throw new Error("Could not verify protected administrator accounts.");
+        return [id, Boolean(data)] as const;
+      }));
+      const protectedSet = new Set(protectedChecks.filter((entry) => entry[1]).map((entry) => entry[0]));
       const profileMap = new Map((profiles ?? []).map((profile) => [profile.id, profile]));
       return json({ accounts: accounts.map((entry) => ({
         ...entry,
@@ -225,6 +228,9 @@ Deno.serve(async (req: Request) => {
     const verification = await verifyNoRemainingData(admin, targetId);
     const { data: authStillExists, error: authVerifyError } = await admin.auth.admin.getUserById(targetId);
     if (!authVerifyError && authStillExists?.user) throw new Error("Auth verification found the account still exists.");
+    if (authVerifyError && (authVerifyError as { status?: number }).status !== 404) {
+      throw new Error("Could not verify Auth deletion: " + authVerifyError.message);
+    }
     return json({
       success: true,
       message: "Account permanently deleted and cleanup verified.",
