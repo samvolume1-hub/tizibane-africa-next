@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ChangeEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ChangeEvent, type ReactNode } from "react";
 import styles from "./spotlight-hub.module.css";
 
 const MAX_IMAGE_BYTES = 1024 * 1024;
@@ -58,7 +58,6 @@ export function SpotlightImageForm({ action, children }: Props) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("Choose exactly 4 images. Each will be optimized to 1 MB or less.");
   const [previews, setPreviews] = useState<Preview[]>([]);
-  const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => () => previews.forEach(preview => URL.revokeObjectURL(preview.url)), [previews]);
 
@@ -77,7 +76,7 @@ export function SpotlightImageForm({ action, children }: Props) {
     event.preventDefault();
     if (busy) return;
     const form = event.currentTarget;
-    const input = inputRef.current;
+    const input = form.querySelector<HTMLInputElement>('input[type="file"][name="images"]');
     const files = Array.from(input?.files ?? []);
     if (files.length !== 4) { setMessage("Please select exactly 4 images before saving this Spotlight."); return; }
     if (files.some(file => !MIME_TYPES.has(file.type))) { setMessage("Use JPG, PNG or WebP images only."); return; }
