@@ -190,3 +190,68 @@ revoke all on function public.begin_account_deletion_job(uuid, uuid, text, text)
 revoke all on function public.update_account_deletion_job(uuid, text, text, integer, jsonb, jsonb, jsonb, text) from public, anon, authenticated;
 grant execute on function public.begin_account_deletion_job(uuid, uuid, text, text) to service_role;
 grant execute on function public.update_account_deletion_job(uuid, text, text, integer, jsonb, jsonb, jsonb, text) to service_role;
+
+
+-- Lock writes immediately when a deletion job is opened, including requests whose
+-- access token remains cryptographically valid after refresh-session revocation.
+create or replace function private.has_active_auth_user(p_user_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $active_auth_user$
+  select exists (select 1 from auth.users where id = p_user_id)
+    and exists (
+      select 1 from auth.sessions s
+      where s.user_id = p_user_id
+        and s.id::text = (select auth.jwt() ->> 'session_id')
+    )
+    and not exists (
+      select 1 from private.account_deletion_jobs j
+      where j.target_user_id = p_user_id
+        and j.status in ('queued', 'running', 'retryable_error')
+    );
+$active_auth_user$;
+
+create or replace function private.has_active_profile(p_user_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $active_profile$
+  select exists (select 1 from public.profiles where id = p_user_id)
+    and not exists (
+      select 1 from private.account_deletion_jobs j
+      where j.target_user_id = p_user_id
+        and j.status in ('queued', 'running', 'retryable_error')
+    );
+$active_profile$;
+
+revoke all on function private.has_active_auth_user(uuid) from public, anon;
+revoke all on function private.has_active_profile(uuid) from public, anon;
+grant execute on function private.has_active_auth_user(uuid) to authenticated, service_role;
+grant execute on function private.has_active_profile(uuid) to authenticated, service_role;
+
+create or replace function public.revoke_account_sessions(p_user_id uuid)
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_deleted integer;
+begin
+  if current_setting('request.jwt.claim.role', true) <> 'service_role' then
+    raise exception 'Service role required';
+  end if;
+  if p_user_id is null then raise exception 'A valid account identifier is required'; end if;
+  delete from auth.sessions where user_id = p_user_id;
+  get diagnostics v_deleted = row_count;
+  return v_deleted;
+end;
+$$;
+
+revoke all on function public.revoke_account_sessions(uuid) from public, anon, authenticated;
+grant execute on function public.revoke_account_sessions(uuid) to service_role;
