@@ -817,3 +817,68 @@ html[data-theme="dark"] body .app-layout .app-content :is(h1,h2,h3,h4,h5,p,span,
   -webkit-text-fill-color: #ffffff !important;
   opacity: 1 !important;
 }
+
+/* Spotlight submission moderation: explicit high-contrast surfaces in both themes.
+   Scoped only to the approval/rejection panel; does not alter the app background. */
+.app-layout .spotlight-moderation-admin {
+  background: #f5f1f8 !important;
+  border: 1px solid #d8cbe2 !important;
+  color: #211a29 !important;
+}
+.app-layout .spotlight-moderation-admin .feed-heading :is(h2,span,.eyebrow,.muted),
+.app-layout .spotlight-moderation-admin .premium-admin-item :is(strong,p,small,a,.premium-status),
+.app-layout .spotlight-moderation-admin .premium-admin-actions label {
+  color: #211a29 !important;
+  -webkit-text-fill-color: #211a29 !important;
+  opacity: 1 !important;
+}
+.app-layout .spotlight-moderation-admin .premium-admin-item {
+  background: #ffffff !important;
+  border: 1px solid #d8cce2 !important;
+  color: #211a29 !important;
+  box-shadow: 0 5px 16px rgba(42, 27, 54, .07) !important;
+}
+.app-layout .spotlight-moderation-admin .premium-admin-item a {
+  color: #56327b !important;
+  text-decoration: underline !important;
+  font-weight: 700 !important;
+}
+.app-layout .spotlight-moderation-admin .premium-status {
+  background: #eee6f4 !important;
+  border-color: #bca8cc !important;
+  color: #342044 !important;
+  -webkit-text-fill-color: #342044 !important;
+}
+.app-layout .spotlight-moderation-admin .premium-admin-actions textarea,
+.app-layout .spotlight-moderation-admin .content-menu-form textarea {
+  background: #ffffff !important;
+  color: #211a29 !important;
+  -webkit-text-fill-color: #211a29 !important;
+  border: 1px solid #9d89ad !important;
+  border-radius: 10px !important;
+  min-height: 76px;
+}
+.app-layout .spotlight-moderation-admin .premium-admin-actions textarea::placeholder {
+  color: #65576d !important;
+  opacity: 1 !important;
+}
+.app-layout .spotlight-moderation-admin .premium-admin-actions .btn-primary {
+  background: #56327b !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid #56327b !important;
+}
+.app-layout .spotlight-moderation-admin .premium-admin-actions .btn:not(.btn-primary) {
+  background: #ffffff !important;
+  color: #342044 !important;
+  -webkit-text-fill-color: #342044 !important;
+  border: 1px solid #8d789e !important;
+}
+html[data-theme="dark"] .app-layout .spotlight-moderation-admin {
+  background: #f5f1f8 !important;
+  color: #211a29 !important;
+}
+html[data-theme="dark"] .app-layout .spotlight-moderation-admin .premium-admin-item {
+  background: #ffffff !important;
+  color: #211a29 !important;
+}
