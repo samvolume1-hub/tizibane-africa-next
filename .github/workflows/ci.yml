@@ -59,6 +59,9 @@ jobs:
       - name: Test app-wide tactile button coverage and theme states
         run: npm run test:buttons
 
+      - name: Test Spotlight publication and upload security
+        run: npm run test:spotlight-security
+
       - name: Set up Deno for the Supabase Edge Function
         uses: denoland/setup-deno@v2
         with:
