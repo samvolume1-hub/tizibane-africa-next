@@ -20,7 +20,8 @@ test("account deletion database routine explicitly cleans non-cascading member r
 
 test("account management Edge Function authenticates callers and authorizes administrator-led deletion server-side", async () => {
   const fn = await readFile("supabase/functions/account-management/index.ts", "utf8");
-  assert.match(fn, /auth\.getUser\(token\)/);
+  assert.match(fn, /createSupabaseContext\(req, \{ auth: "user" \}\)/);
+  assert.match(fn, /auth\.getUser\(\)/);
   assert.match(fn, /rpc\("is_current_platform_admin"\)/);
   assert.match(fn, /targetId !== actor\.id && !isAdmin/);
   assert.match(fn, /rpc\("is_platform_admin_account"/);
