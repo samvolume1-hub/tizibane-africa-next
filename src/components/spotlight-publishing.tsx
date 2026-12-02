@@ -15,6 +15,41 @@ type CommunityPick = { id: string; category: string; title: string; public_url: 
 type PublicationResponse = { authenticated: boolean; companyReviews: CompanyReview[]; communitySubmissions: CommunityPick[]; submissions: Submission[]; error?: string };
 const categories = ["Music talent", "Music video", "Photography"];
 
+function officialReviewThumbnail(sourceUrl: string | null) {
+  if (!sourceUrl) return null;
+  try {
+    const url = new URL(sourceUrl);
+    if (url.protocol !== "https:") return null;
+    const host = url.hostname.toLowerCase();
+    if (host === "youtu.be") {
+      const id = url.pathname.split("/").filter(Boolean)[0];
+      return id ? `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg` : null;
+    }
+    if (["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com"].includes(host)) {
+      const id = url.searchParams.get("v") || url.pathname.match(/\\/(?:embed|shorts)\\/([^/?]+)/)?.[1];
+      return id ? `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg` : null;
+    }
+    return /\\.(?:avif|gif|jpe?g|png|webp)$/i.test(url.pathname) ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+function OfficialReviewArtwork({ review, className }: { review: CompanyReview; className: string }) {
+  const thumbnail = officialReviewThumbnail(review.source_url);
+  return <div className={className} aria-hidden="true">
+    {thumbnail ? <img className={styles.officialArtImage} src={thumbnail} alt="" loading="lazy"/> :
+      <div className={styles.officialArtFallback}>
+        <span className={styles.officialArtOrbit} />
+        <span className={styles.officialArtSpark}>✦</span>
+        <span className={styles.officialArtBrand}>TIZIBANE</span>
+        <strong>ORIGINALS</strong>
+        <small>ROYALTY STUDIOS · OFFICIAL FEATURE</small>
+      </div>}
+    <span className={styles.officialArtStamp}>OFFICIAL TIZIBANE</span>
+  </div>;
+}
+
 export function SpotlightCompanyReviews() {
   const [reviews, setReviews] = useState<CompanyReview[]>([]);
   const [loading, setLoading] = useState(true);
@@ -33,19 +68,42 @@ export function SpotlightCompanyReviews() {
     return () => { active = false; };
   }, []);
 
+  const featured = reviews.find(review => review.is_pinned) ?? reviews[0];
+  const supporting = featured ? reviews.filter(review => review.id !== featured.id) : [];
+
   return <section className={styles.companySpotlight} aria-labelledby="company-spotlight-title" id="tizibane-company-reviews">
     <div className={styles.companyHeading}>
-      <div><span className={styles.kicker}>OFFICIAL · FROM TIZIBANE</span><h2 id="company-spotlight-title">TIZIBANE Company Reviews</h2></div>
-      <span className={styles.companyPill}>Public for everyone</span>
+      <div><span className={styles.kicker}>ROYALTY STUDIOS PRESENTS · OFFICIAL</span><h2 id="company-spotlight-title">TIZIBANE Originals</h2></div>
+      <span className={styles.companyPill}>The home of our own features</span>
     </div>
-    <p className={styles.companyIntro}>Company reviews, official updates and featured work from TIZIBANE. This section is visible to every visitor; only authorised TIZIBANE administrators can publish here.</p>
-    {loading ? <p className={styles.companyEmpty}>Loading official reviews…</p> : error ? <p className={styles.companyEmpty} role="status">{error}</p> : reviews.length === 0 ?
-      <div className={styles.companyEmpty}><strong>Our official reviews will appear here.</strong><span>New TIZIBANE company reviews and announcements will be published in this space.</span></div> :
-      <div className={styles.companyReviews}>{reviews.map(review => <article className={styles.companyReview} key={review.id}>
-        <div className={styles.companyMeta}><span>{review.category}</span>{review.is_pinned && <span className={styles.featuredPill}>FEATURED</span>}{review.published_at && <time dateTime={review.published_at}>{new Date(review.published_at).toLocaleDateString("en-ZM", { day: "numeric", month: "short", year: "numeric" })}</time>}</div>
-        <h3>{review.title}</h3><p>{review.body}</p>
-        {review.source_url && <a className={styles.companySource} href={review.source_url} target="_blank" rel="noopener noreferrer">View original source ↗</a>}
-      </article>)}</div>}
+    <p className={styles.companyIntro}>Our official reviews, announcements and selected TIZIBANE features. This is our own editorial showcase, led by content published by the TIZIBANE team.</p>
+    {loading ? <p className={styles.companyEmpty}>Loading official features…</p> : error ? <p className={styles.companyEmpty} role="status">{error}</p> : !featured ?
+      <div className={styles.officialEmpty}>
+        <div className={styles.officialEmptyArt} aria-hidden="true"><span>✦</span><strong>TIZIBANE</strong><small>OUR ORIGINALS</small></div>
+        <div><strong>Our first official feature is on its way.</strong><p>When Royalty publishes an official review or announcement, it will take centre stage here with its own visual feature artwork.</p></div>
+      </div> :
+      <div className={styles.officialShowcase}>
+        <article className={styles.officialFeature}>
+          <OfficialReviewArtwork review={featured} className={styles.officialFeatureArt}/>
+          <div className={styles.officialFeatureCopy}>
+            <div className={styles.officialFeatureMeta}><span>{featured.category}</span>{featured.is_pinned && <b>✦ EDITOR'S PICK</b>}{featured.published_at && <time dateTime={featured.published_at}>{new Date(featured.published_at).toLocaleDateString("en-ZM", { day: "numeric", month: "short", year: "numeric" })}</time>}</div>
+            <h3>{featured.title}</h3>
+            <p>{featured.body}</p>
+            {featured.source_url && <a className={styles.officialFeatureLink} href={featured.source_url} target="_blank" rel="noopener noreferrer">Explore this feature <span aria-hidden="true">↗</span></a>}
+          </div>
+        </article>
+        {supporting.length > 0 && <div className={styles.officialReviewGrid} aria-label="More official TIZIBANE features">
+          {supporting.map(review => <article className={styles.officialReviewCard} key={review.id}>
+            <OfficialReviewArtwork review={review} className={styles.officialReviewArt}/>
+            <div className={styles.officialReviewCopy}>
+              <div className={styles.officialFeatureMeta}><span>{review.category}</span>{review.is_pinned && <b>FEATURED</b>}</div>
+              <h3>{review.title}</h3>
+              <p>{review.body}</p>
+              {review.source_url && <a className={styles.companySource} href={review.source_url} target="_blank" rel="noopener noreferrer">View original source ↗</a>}
+            </div>
+          </article>)}
+        </div>}
+      </div>}
   </section>;
 }
 
