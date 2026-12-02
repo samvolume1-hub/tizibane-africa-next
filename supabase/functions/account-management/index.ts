@@ -2,8 +2,12 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
-const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") ?? "";
-const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+const publishableKeysRaw = Deno.env.get("SUPABASE_PUBLISHABLE_KEYS");
+const publishableKeys = publishableKeysRaw ? JSON.parse(publishableKeysRaw) as Record<string, string> : {};
+const secretKeysRaw = Deno.env.get("SUPABASE_SECRET_KEYS");
+const secretKeys = secretKeysRaw ? JSON.parse(secretKeysRaw) as Record<string, string> : {};
+const ANON_KEY = publishableKeys.default ?? Deno.env.get("SUPABASE_ANON_KEY") ?? "";
+const SERVICE_KEY = secretKeys.default ?? Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const PROTECTED_BUCKET = "spotlight-official";
 const USER_BUCKETS = ["community-photos", "premium-marketplace"];
 
@@ -143,7 +147,7 @@ Deno.serve(async (req: Request) => {
     return new Response("ok", { headers: { ...corsHeaders, ...(origin ? { "Access-Control-Allow-Origin": origin } : {}) } });
   }
   if (req.method !== "POST") return json({ error: "Method not allowed." }, 405, origin);
-  if (origin && !allowedOrigins.includes(origin)) return json({ error: "Origin not allowed." }, 403, origin);
+  if (origin && !allowedOrigins.includes(origin)) return json({ error: "Origin not allowed." }, 403);
   if (!SUPABASE_URL || !ANON_KEY || !SERVICE_KEY) return json({ error: "Account deletion service is not configured." }, 503, origin);
 
   try {
