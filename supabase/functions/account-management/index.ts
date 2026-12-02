@@ -205,7 +205,7 @@ Deno.serve(async (req: Request) => {
       for (let page = 1; page <= 20; page++) {
         const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 100 });
         if (error) throw new Error("Could not load account list: " + error.message);
-        accounts.push(...data.users.map((entry) => ({
+        accounts.push(...data.users.map((entry: { id: string; email?: string; created_at: string; last_sign_in_at?: string | null }) => ({
           id: entry.id, email: entry.email ?? "", created_at: entry.created_at,
           last_sign_in_at: entry.last_sign_in_at ?? null,
         })));
@@ -222,7 +222,10 @@ Deno.serve(async (req: Request) => {
         return [id, Boolean(data)] as const;
       }));
       const protectedSet = new Set(protectedChecks.filter((entry) => entry[1]).map((entry) => entry[0]));
-      const profileMap = new Map((profiles ?? []).map((profile) => [profile.id, profile]));
+      const profileRows = (profiles ?? []) as Array<{ id: string; display_name?: string | null; handle?: string | null }>;
+      const profileMap = new Map<string, { display_name?: string | null; handle?: string | null }>(
+        profileRows.map((profile) => [profile.id, profile])
+      );
       return json({ accounts: accounts.map((entry) => ({
         ...entry,
         display_name: profileMap.get(String(entry.id))?.display_name ?? "",
