@@ -52,7 +52,7 @@ async function collectReferencedPaths(admin: AdminClient, userId: string) {
     const { data, error } = await admin.from(item.table).select(item.fields).eq(item.column, userId);
     if (error) throw new Error("Could not inventory account-owned files (" + item.table + "): " + error.message);
     for (const row of data ?? []) {
-      const record = row as Record<string, unknown>;
+      const record = row as unknown as Record<string, unknown>;
       for (const field of item.fields.split(",")) add(item.bucket, record[field]);
     }
   }
