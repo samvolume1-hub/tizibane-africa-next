@@ -6,13 +6,30 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 const MAX_IMAGE_BYTES = 1024 * 1024;
+const MAX_REQUEST_BYTES = 4 * MAX_IMAGE_BYTES + 64 * 1024;
 const extensions: Record<string, string> = {
   "image/jpeg": "jpg",
   "image/png": "png",
   "image/webp": "webp",
 };
 
+async function hasValidImageSignature(file: File) {
+  const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  if (file.type === "image/jpeg") return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  if (file.type === "image/png") return bytes.length >= 8 &&
+    bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 &&
+    bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a;
+  if (file.type === "image/webp") return bytes.length >= 12 &&
+    String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" &&
+    String.fromCharCode(...bytes.slice(8, 12)) === "WEBP";
+  return false;
+}
+
 export async function POST(request: Request) {
+  const contentLength = request.headers.get("content-length");
+  if (contentLength !== null && (!/^\\d+$/.test(contentLength) || Number(contentLength) > MAX_REQUEST_BYTES)) {
+    return NextResponse.json({ error: "The upload is too large. Four images of up to 1 MB each are supported." }, { status: 413 });
+  }
   const origin = request.headers.get("origin");
   if (origin && new URL(origin).origin !== new URL(request.url).origin) {
     return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
@@ -43,7 +60,8 @@ export async function POST(request: Request) {
   const expiresAt = validExpiryDate
     ? (expiryUtcInput ? new Date(expiryUtcInput) : new Date(`${expiryInput}T23:59:59.999Z`))
     : null;
-  const files = formData.getAll("images").filter((value): value is File => value instanceof File && value.size > 0);
+  const imageEntries = formData.getAll("images");
+  const files = imageEntries.filter((value): value is File => value instanceof File && value.size > 0);
 
   if (title.length < 3 || title.length > 140 || companyName.length < 2 || companyName.length > 100 ||
       category.length < 2 || category.length > 60 || body.length < 20 || body.length > 5000 ||
@@ -53,10 +71,14 @@ export async function POST(request: Request) {
   if (!expiresAt || !Number.isFinite(expiresAt.getTime()) || expiresAt.getTime() <= Date.now()) {
     return NextResponse.json({ error: "Choose a future expiry date." }, { status: 400 });
   }
-  if (files.length !== 4) return NextResponse.json({ error: "Exactly four Spotlight images are required." }, { status: 400 });
-  if (files.some(file => !extensions[file.type] || file.size > MAX_IMAGE_BYTES)) {
+  if (imageEntries.length !== 4 || files.length !== 4) return NextResponse.json({ error: "Exactly four Spotlight images are required." }, { status: 400 });
+  if (files.some(file => !extensions[file.type] || file.size > MAX_IMAGE_BYTES) || files.reduce((total, file) => total + file.size, 0) > 4 * MAX_IMAGE_BYTES) {
     return NextResponse.json({ error: "Use JPG, PNG or WebP images up to 1 MB each." }, { status: 400 });
   }
+  if (!(await Promise.all(files.map(hasValidImageSignature))).every(Boolean)) {
+    return NextResponse.json({ error: "One or more files do not contain a valid JPG, PNG or WebP image." }, { status: 400 });
+  }
+  if (sourceUrl.length > 1000) return NextResponse.json({ error: "The source link is too long." }, { status: 400 });
   if (sourceUrl) {
     try {
       const url = new URL(sourceUrl);
