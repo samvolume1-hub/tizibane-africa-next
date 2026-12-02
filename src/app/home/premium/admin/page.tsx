@@ -131,7 +131,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
             </div>
           </article>)}</div>}
       </section>
-      <section className="premium-admin-list">
+      <section className="premium-admin-list spotlight-moderation-admin">
         <div className="feed-heading"><div><span className="eyebrow">COMMUNITY MODERATION</span><h2>Spotlight submissions</h2></div><span className="muted">{(submissions ?? []).filter((item: {status:string}) => item.status === "pending").length} awaiting review · {(submissions ?? []).length} total</span></div>
         {!submissions?.length ? <div className="empty-state"><h3>No community submissions yet</h3><p>Member submissions will appear here after they are sent from the Spotlight Submission Centre.</p></div> :
           <div className="premium-admin-items">{submissions.map((item: {id:string;user_id:string;category:string;title:string;public_url:string;note:string;status:string;admin_note:string;created_at:string}) => <article className="premium-admin-item" key={item.id}>
