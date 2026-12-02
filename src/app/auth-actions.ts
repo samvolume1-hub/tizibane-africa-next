@@ -40,8 +40,8 @@ export async function signUp(data: FormData) {
   const name = String(data.get("name") ?? "").trim();
   const email = String(data.get("email") ?? "").trim();
   const password = String(data.get("password") ?? "");
-  if (!name || !email || password.length < 10) {
-    redirect("/signup?error=Enter%20your%20name%20and%20email.%20Password%20must%20be%20at%20least%2010%20characters");
+  if (!name || !email || password.length < 8) {
+    redirect("/signup?error=Enter%20your%20name%20and%20email.%20Password%20must%20be%20at%20least%208%20characters");
   }
 
   let supabase;

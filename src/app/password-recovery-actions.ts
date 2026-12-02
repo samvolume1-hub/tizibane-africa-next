@@ -41,8 +41,8 @@ export async function updateRecoveredPassword(data: FormData) {
   const password = String(data.get("password") ?? "");
   const confirmation = String(data.get("confirmPassword") ?? "");
 
-  if (password.length < 10) {
-    redirect("/auth/reset-password?error=Your%20new%20password%20must%20be%20at%20least%2010%20characters");
+  if (password.length < 8) {
+    redirect("/auth/reset-password?error=Your%20new%20password%20must%20be%20at%20least%208%20characters");
   }
   if (password !== confirmation) {
     redirect("/auth/reset-password?error=The%20passwords%20do%20not%20match");
