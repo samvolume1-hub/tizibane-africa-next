@@ -1616,17 +1616,26 @@ html[data-theme="dark"] body .app-layout .profile-page .profile-page-hero {
 
 .app-layout .reference-story-list > .reference-add-story .reference-story-add svg {
   display: block;
-  width: 20px;
-  height: 20px;
-  flex: 0 0 20px;
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px;
+  min-height: 24px;
+  flex: 0 0 24px;
+  overflow: visible;
+  stroke: #ffffff !important;
+  stroke-width: 2.4 !important;
+  fill: none !important;
+  opacity: 1 !important;
 }
 
-/* Keep the Home Add Story camera crisp white, overriding any inherited icon tint. */
+/* The Home Add Story control must show a complete, unmistakable white camera. */
 .app-layout .community-home-page .reference-story-list > .reference-add-story .reference-story-add svg,
 .app-layout .community-home-page .reference-story-list > .reference-add-story .reference-story-add svg path,
 .app-layout .community-home-page .reference-story-list > .reference-add-story .reference-story-add svg circle {
   stroke: #ffffff !important;
+  stroke-width: 2.4 !important;
   fill: none !important;
+  opacity: 1 !important;
 }
 
 .app-layout .reference-story-open,
