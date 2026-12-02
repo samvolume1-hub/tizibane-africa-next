@@ -29,6 +29,9 @@ create index if not exists account_deletion_jobs_target_created_idx
   on private.account_deletion_jobs (target_user_id, created_at desc);
 create index if not exists account_deletion_jobs_status_updated_idx
   on private.account_deletion_jobs (status, updated_at);
+create unique index if not exists account_deletion_jobs_one_active_per_target_idx
+  on private.account_deletion_jobs (target_user_id)
+  where status in ('queued', 'running', 'retryable_error');
 
 create table if not exists private.account_deletion_audit (
   id bigint generated always as identity primary key,
