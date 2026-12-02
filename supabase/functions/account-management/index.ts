@@ -2,6 +2,29 @@ import { createSupabaseContext } from "npm:@supabase/server@1.10.0";
 
 type AdminClient = any;
 const USER_BUCKETS = ["community-photos", "premium-marketplace"];
+const ACCOUNT_DATA_CHECKS: Array<[string, string]> = [
+  ["profiles", "id"],
+  ["member_discovery_preferences", "user_id"],
+  ["spotlight_submissions", "user_id"],
+  ["web_push_subscriptions", "user_id"],
+  ["community_activity", "actor_id"],
+  ["announcement_comments", "author_id"],
+  ["announcement_reactions", "user_id"],
+  ["community_announcements", "created_by"],
+  ["premium_products", "created_by"],
+  ["ad_campaigns", "created_by"],
+  ["blocked_users", "blocker_id"], ["blocked_users", "blocked_id"],
+  ["businesses", "owner_id"], ["call_participants", "user_id"], ["call_participants", "invited_by"],
+  ["call_sessions", "started_by"], ["comments", "author_id"], ["conversation_members", "user_id"],
+  ["conversations", "created_by"], ["event_attendance", "user_id"], ["events", "organizer_id"],
+  ["follows", "follower_id"], ["follows", "followed_id"], ["friendships", "requester_id"],
+  ["friendships", "recipient_id"], ["group_members", "user_id"], ["groups", "owner_id"],
+  ["member_preferences", "member_id"], ["member_preferences", "owner_id"], ["messages", "sender_id"],
+  ["notifications", "recipient_id"], ["notifications", "actor_id"], ["post_reactions", "user_id"],
+  ["posts", "author_id"], ["premium_entitlements", "user_id"], ["safety_reports", "reporter_id"],
+  ["safety_reports", "target_user_id"], ["stories", "author_id"], ["story_views", "viewer_id"],
+];
+
 
 const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
@@ -97,35 +120,22 @@ async function removeOwnedFiles(admin: AdminClient, userId: string) {
   return { removed, buckets: [...pathsByBucket.keys()], objects };
 }
 
+
+async function countAccountDataRecords(admin: AdminClient, userId: string) {
+  const entries = await Promise.all(ACCOUNT_DATA_CHECKS.map(async ([table, column]) => {
+    const { count, error } = await admin.from(table).select("*", { count: "exact", head: true }).eq(column, userId);
+    if (error) throw new Error("Could not inventory account data in " + table + "." + column + ": " + error.message);
+    return [table + "." + column, count ?? 0] as const;
+  }));
+  return Object.fromEntries(entries) as Record<string, number>;
+}
+
 async function verifyNoRemainingData(
   admin: AdminClient,
   userId: string,
   removedObjects: Array<{ bucket_id: string; name: string }>,
 ) {
-  const checks: Array<[string, string]> = [
-    ["profiles", "id"],
-    ["member_discovery_preferences", "user_id"],
-    ["spotlight_submissions", "user_id"],
-    ["web_push_subscriptions", "user_id"],
-    ["community_activity", "actor_id"],
-    ["announcement_comments", "author_id"],
-    ["announcement_reactions", "user_id"],
-    ["community_announcements", "created_by"],
-    ["premium_products", "created_by"],
-    ["ad_campaigns", "created_by"],
-    ["blocked_users", "blocker_id"], ["blocked_users", "blocked_id"],
-    ["businesses", "owner_id"], ["call_participants", "user_id"], ["call_participants", "invited_by"],
-    ["call_sessions", "started_by"], ["comments", "author_id"], ["conversation_members", "user_id"],
-    ["conversations", "created_by"], ["event_attendance", "user_id"], ["events", "organizer_id"],
-    ["follows", "follower_id"], ["follows", "followed_id"], ["friendships", "requester_id"],
-    ["friendships", "recipient_id"], ["group_members", "user_id"], ["groups", "owner_id"],
-    ["member_preferences", "member_id"], ["member_preferences", "owner_id"], ["messages", "sender_id"],
-    ["notifications", "recipient_id"], ["notifications", "actor_id"], ["post_reactions", "user_id"],
-    ["posts", "author_id"], ["premium_entitlements", "user_id"], ["safety_reports", "reporter_id"],
-    ["safety_reports", "target_user_id"], ["stories", "author_id"], ["story_views", "viewer_id"],
-  ];
-
-  const results = await Promise.all(checks.map(async ([table, column]) => {
+  const results = await Promise.all(ACCOUNT_DATA_CHECKS.map(async ([table, column]) => {
     const { count, error } = await admin.from(table).select("*", { count: "exact", head: true }).eq(column, userId);
     if (error) throw new Error("Verification failed for " + table + "." + column + ": " + error.message);
     return { table, column, count: count ?? 0 };
@@ -220,6 +230,7 @@ Deno.serve(async (req: Request) => {
     if (protectedError) throw new Error("Could not verify whether the target account is protected.");
     if (protectedAccount) return json({ error: "Platform administrator accounts are protected and cannot be deleted here." }, 403, origin);
 
+    const relatedRecordsBeforeDeletion = await countAccountDataRecords(admin, targetId);
     const files = await removeOwnedFiles(admin, targetId);
     const { data: cleanupReport, error: cleanupError } = await admin.rpc("delete_account_profile_data", { p_user_id: targetId });
     if (cleanupError) throw new Error("Storage files were cleaned, but database cleanup did not complete: " + cleanupError.message);
@@ -240,7 +251,7 @@ Deno.serve(async (req: Request) => {
     return json({
       success: true,
       message: "Account permanently deleted and cleanup verified.",
-      report: { auth_user_deleted: true, files_removed: files.removed, storage_buckets: files.buckets, database: cleanupReport, verification },
+      report: { auth_user_deleted: true, files_removed: files.removed, storage_buckets: files.buckets, database: cleanupReport, related_records_removed: relatedRecordsBeforeDeletion, verification },
     }, 200, origin);
   } catch (error) {
     return json({ error: error instanceof Error ? error.message : "Account deletion failed. No success was reported." }, 500, origin);
