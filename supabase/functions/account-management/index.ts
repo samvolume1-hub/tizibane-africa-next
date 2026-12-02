@@ -224,12 +224,14 @@ Deno.serve(async (req: Request) => {
     const { data: cleanupReport, error: cleanupError } = await admin.rpc("delete_account_profile_data", { p_user_id: targetId });
     if (cleanupError) throw new Error("Storage files were cleaned, but database cleanup did not complete: " + cleanupError.message);
 
+    // Verify every data table and user-owned Storage object before removing Auth.
+    // This keeps the Auth account available for a safe retry if verification fails.
+    const verification = await verifyNoRemainingData(admin, targetId);
     const { error: deleteError } = await admin.auth.admin.deleteUser(targetId);
     if (deleteError) {
       return json({ error: "The profile and member data were cleaned, but Auth deletion failed. Retry this same deletion to finish safely.", partial: true, files, database: cleanupReport }, 500, origin);
     }
 
-    const verification = await verifyNoRemainingData(admin, targetId);
     const { data: authStillExists, error: authVerifyError } = await admin.auth.admin.getUserById(targetId);
     if (!authVerifyError && authStillExists?.user) throw new Error("Auth verification found the account still exists.");
     if (authVerifyError && (authVerifyError as { status?: number }).status !== 404) {
