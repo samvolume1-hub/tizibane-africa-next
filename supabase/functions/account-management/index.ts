@@ -304,7 +304,7 @@ Deno.serve(async (req: Request) => {
     if (activeDeletionJobId && activeAdminClient) {
       try {
         await activeAdminClient.rpc("update_account_deletion_job", {
-          p_job_id: activeDeletionJobId, p_stage: "queued", p_status: "retryable_error", p_error: message,
+          p_job_id: activeDeletionJobId, p_stage: null, p_status: "retryable_error", p_error: message,
         });
       } catch { /* Keep the original error; retry remains safe because cleanup is idempotent. */ }
     }
