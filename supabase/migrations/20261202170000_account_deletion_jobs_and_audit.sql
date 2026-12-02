@@ -178,7 +178,7 @@ begin
          when p_status = 'blocked' then 'blocked'
          when p_status = 'retryable_error' then 'retryable_error'
          else 'started' end,
-    p_stage,
+    v_job.stage,
     jsonb_build_object(
       'storage_removed', v_job.storage_removed,
       'last_error', v_job.last_error,
