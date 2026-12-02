@@ -30,9 +30,9 @@ export default async function Signup({ searchParams }: { searchParams: Promise<{
             name="password"
             label="Create password"
             autoComplete="new-password"
-            minLength={10}
+            minLength={8}
           />
-          <p className="muted password-help">Use at least 10 characters.</p>
+          <p className="muted password-help">Use at least 8 characters.</p>
           <PendingIconButton className="btn btn-primary" label="Create my account" pendingLabel="Creating account…">Create my account</PendingIconButton>
         </form>
 
