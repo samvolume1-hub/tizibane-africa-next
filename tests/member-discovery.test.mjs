@@ -305,9 +305,9 @@ test("Spotlight uses six calm, distinct, accessible carousels and retains every 
 
 test("Find People renders separate New Users, People You May Know, Other Profiles and top-level search sections", async () => {
   const directory = await readFile(resolve("src/app/home/people/page.tsx"), "utf8");
-  assert.match(directory, /section\("New users", "Recently joined", newUsers/);
-  assert.match(directory, /section\("People you may know", "Suggested connections", recommendations/);
-  assert.match(directory, /section\("Other profiles", "Explore the community", otherProfiles/);
+  assert.match(directory, /section\("New Users", "Recently joined", newUsers/);
+  assert.match(directory, /section\("People You May Know", "Suggested connections", recommendations/);
+  assert.match(directory, /section\("Other Profiles", "Explore the community", otherProfiles/);
   assert.match(directory, /role="search"/);
   assert.match(directory, /id="people-query"/);
 });
