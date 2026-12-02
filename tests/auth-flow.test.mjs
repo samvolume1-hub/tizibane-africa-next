@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   getEmailOtpType,
   getSafeAuthNext,
@@ -60,4 +61,23 @@ test("recognizes recovery OTPs without changing signup or email confirmation typ
   assert.equal(getEmailOtpType("email"), "email");
   assert.equal(getEmailOtpType("signup"), "signup");
   assert.equal(getEmailOtpType(null), "signup");
+});
+
+
+test("registration and password recovery consistently accept the agreed 8-character minimum", () => {
+  const signupAction = readFileSync(new URL("../src/app/auth-actions.ts", import.meta.url), "utf8");
+  const signupPage = readFileSync(new URL("../src/app/signup/page.tsx", import.meta.url), "utf8");
+  const recoveryAction = readFileSync(new URL("../src/app/password-recovery-actions.ts", import.meta.url), "utf8");
+  const resetPage = readFileSync(new URL("../src/app/auth/reset-password/page.tsx", import.meta.url), "utf8");
+
+  assert.match(signupAction, /password\.length < 8/);
+  assert.match(signupPage, /minLength={8}/);
+  assert.match(signupPage, /Use at least 8 characters/);
+  assert.match(recoveryAction, /password\.length < 8/);
+  assert.match(resetPage, /minLength={8}/);
+  assert.match(resetPage, /Use at least 8 characters/);
+
+  for (const source of [signupAction, signupPage, recoveryAction, resetPage]) {
+    assert.doesNotMatch(source, /(?:password\.length < 10|minLength={10}|at least 10 characters)/);
+  }
 });
