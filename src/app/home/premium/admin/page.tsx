@@ -114,10 +114,11 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
           <label>Original source link (optional)<input name="source_url" type="url" pattern="https://.*" maxLength={1000} placeholder="https://…"/></label>
           <label className="premium-form-full">Feature / official statement<textarea name="body" required minLength={20} maxLength={5000} rows={6} placeholder="Write the complete official feature or announcement…"/></label>
           <label>Expiry date<input name="expires_on" type="date" required min={new Date().toISOString().slice(0,10)} defaultValue={new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0,10)}/></label>
+          <label>Publishing status<select name="status" defaultValue="draft"><option value="draft">Save as draft</option><option value="published">Publish now</option></select></label>
           <label><span>Featured placement</span><input type="checkbox" name="is_pinned"/> Pin this feature near the top</label>
           <label className="premium-form-full">Four carousel images <span className="muted">(exactly 4 · JPG, PNG or WebP · 1 MB maximum each)</span><input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required/></label>
           <p className="premium-form-full premium-form-hint">Images are optimized before upload. Each image is checked again by the server and Supabase Storage. Published features automatically leave public Spotlight after their expiry date.</p>
-          <PendingIconButton className="btn btn-primary premium-form-full" label="Save official Spotlight feature" pendingLabel="Saving feature…">Save official Spotlight feature</PendingIconButton>
+          <button type="submit" className="btn btn-primary premium-form-full">Save official Spotlight feature</button>
         </SpotlightImageForm>
       </section>
       {params.spotlight && <div className="notice" role="status">{params.spotlight === "company-created" ? "Official Spotlight feature saved." : params.spotlight === "company-updated" ? "Official feature status updated." : params.spotlight === "company-deleted" ? "Expired Spotlight permanently deleted." : "Community submission review saved."}</div>}
