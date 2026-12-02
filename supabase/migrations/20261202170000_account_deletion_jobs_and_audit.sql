@@ -106,9 +106,9 @@ begin
 
   if v_job_id is null then
     insert into private.account_deletion_jobs
-      (target_user_id, requested_by, request_type, reason, status, stage)
+      (target_user_id, requested_by, request_type, reason, status, stage, attempt_count)
     values
-      (p_target_user_id, p_requested_by, p_request_type, left(coalesce(p_reason, ''), 1000), 'queued', 'queued')
+      (p_target_user_id, p_requested_by, p_request_type, left(coalesce(p_reason, ''), 1000), 'queued', 'queued', 1)
     returning id into v_job_id;
   else
     update private.account_deletion_jobs
@@ -148,13 +148,13 @@ begin
   if current_setting('request.jwt.claim.role', true) <> 'service_role' then
     raise exception 'Service role required';
   end if;
-  if p_stage not in ('queued', 'revoked', 'storage_cleaned', 'database_cleaned', 'verified', 'auth_deleted', 'completed')
+  if (p_stage is not null and p_stage not in ('queued', 'revoked', 'storage_cleaned', 'database_cleaned', 'verified', 'auth_deleted', 'completed'))
      or p_status not in ('queued', 'running', 'retryable_error', 'completed', 'blocked') then
     raise exception 'Invalid deletion job transition';
   end if;
 
   update private.account_deletion_jobs
-  set stage = p_stage, status = p_status,
+  set stage = coalesce(p_stage, stage), status = p_status,
       storage_removed = coalesce(p_storage_removed, storage_removed),
       storage_objects = coalesce(p_storage_objects, storage_objects),
       database_report = coalesce(p_database_report, database_report),
