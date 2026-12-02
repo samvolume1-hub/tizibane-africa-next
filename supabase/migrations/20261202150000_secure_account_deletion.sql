@@ -10,7 +10,13 @@ stable
 security definer
 set search_path = ''
 as $active_auth_user$
-  select exists (select 1 from auth.users where id = p_user_id);
+  select exists (select 1 from auth.users where id = p_user_id)
+    and exists (
+      select 1
+      from auth.sessions s
+      where s.user_id = p_user_id
+        and s.id::text = (select auth.jwt() ->> 'session_id')
+    );
 $active_auth_user$;
 
 create or replace function private.has_active_profile(p_user_id uuid)
@@ -179,6 +185,7 @@ security definer
 set search_path = ''
 as $$
 declare
+  v_sessions integer := 0;
   v_discovery integer := 0;
   v_submissions integer := 0;
   v_push integer := 0;
@@ -197,6 +204,10 @@ begin
   if private.is_platform_admin(p_user_id) then
     raise exception 'Platform administrator accounts are protected';
   end if;
+
+  -- Revoke all refresh sessions before removing the member's data.
+  delete from auth.sessions where user_id = p_user_id;
+  get diagnostics v_sessions = row_count;
 
   delete from public.member_discovery_preferences where user_id = p_user_id;
   get diagnostics v_discovery = row_count;
@@ -231,6 +242,7 @@ begin
   get diagnostics v_profiles = row_count;
 
   return jsonb_build_object(
+    'auth_sessions', v_sessions,
     'member_discovery_preferences', v_discovery,
     'spotlight_submissions', v_submissions,
     'web_push_subscriptions', v_push,
