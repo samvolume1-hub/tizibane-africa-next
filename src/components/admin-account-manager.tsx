@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 import styles from "./account-deletion.module.css";
 
 type Account = { id: string; email: string; created_at: string; last_sign_in_at: string | null; display_name: string; handle: string; protected: boolean };
-type Report = { auth_user_deleted: boolean; files_removed: number; storage_buckets: string[]; database: Record<string, number>; verification: { tables_checked: number; storage_objects_remaining: number } };
+type Report = { auth_user_deleted: boolean; files_removed: number; storage_buckets: string[]; database: Record<string, number>; related_records_removed: Record<string, number>; verification: { tables_checked: number; storage_objects_remaining: number } };
 
 export function AdminAccountManager() {
   const [accounts, setAccounts] = useState<Account[]>([]);
@@ -69,7 +69,7 @@ export function AdminAccountManager() {
       <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search accounts…"/>
     </label>
     {error && <p className={styles.error} role="alert">{error}</p>}
-    {report && <div className={styles.report} role="status"><h3>Deletion verified</h3><p>Auth account permanently deleted. {report.files_removed} Storage files removed. {report.verification.tables_checked} database ownership checks passed; {report.verification.storage_objects_remaining} owned files remain.</p><details><summary>Detailed removal counts</summary><ul>{Object.entries(report.database).map(([key,value])=><li key={key}>{key.replaceAll("_"," ")}: {value}</li>)}</ul></details></div>}
+    {report && <div className={styles.report} role="status"><h3>Deletion verified</h3><p>Auth account permanently deleted. {report.files_removed} Storage files removed. {report.verification.tables_checked} database ownership checks passed; {report.verification.storage_objects_remaining} owned files remain.</p><details><summary>Detailed removal counts</summary><h4>Explicit cleanup</h4><ul>{Object.entries(report.database).map(([key,value])=><li key={key}>{key.replaceAll("_"," ")}: {value}</li>)}</ul><h4>Related records found and verified removed</h4><ul>{Object.entries(report.related_records_removed ?? {}).filter(([,value])=>value>0).map(([key,value])=><li key={key}>{key.replaceAll("_"," ")}: {value}</li>)}</ul></details></div>}
     {loading ? <p>Loading accounts…</p> : filtered.length === 0 ? <p>No matching accounts.</p> :
       <div className={styles.accountList}>{filtered.map((account) => <article className={styles.account} key={account.id}>
         <div className={styles.accountCopy}><strong>{account.display_name || account.email || "Unnamed account"}</strong><span>{account.email}</span><small>{account.handle ? "@"+account.handle+" · " : ""}Created {new Date(account.created_at).toLocaleDateString()}</small></div>
