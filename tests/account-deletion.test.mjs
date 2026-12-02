@@ -1,0 +1,49 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+test("account deletion database routine explicitly cleans non-cascading member records and protects administrators", async () => {
+  const migration = await readFile("supabase/migrations/20261202150000_secure_account_deletion.sql", "utf8");
+  for (const table of ["member_discovery_preferences", "spotlight_submissions", "web_push_subscriptions", "community_activity", "announcement_comments", "announcement_reactions", "community_announcements", "premium_products", "ad_campaigns"]) {
+    assert.match(migration, new RegExp("delete from public\\." + table + "\\b"));
+  }
+  assert.match(migration, /private\.is_platform_admin\(p_user_id\)/);
+  assert.match(migration, /delete from public\.profiles where id = p_user_id/);
+  assert.match(migration, /grant execute on function public\.delete_account_profile_data\(uuid\) to service_role/);
+  assert.match(migration, /revoke all on function public\.delete_account_profile_data\(uuid\) from public, anon, authenticated/);
+});
+
+test("account management Edge Function authenticates callers and authorizes administrator-led deletion server-side", async () => {
+  const fn = await readFile("supabase/functions/account-management/index.ts", "utf8");
+  assert.match(fn, /auth\.getUser\(token\)/);
+  assert.match(fn, /rpc\("is_current_platform_admin"\)/);
+  assert.match(fn, /targetId !== actor\.id && !isAdmin/);
+  assert.match(fn, /rpc\("is_platform_admin_account"/);
+  assert.match(fn, /Platform administrator accounts are protected/);
+  assert.match(fn, /auth\.admin\.deleteUser\(targetId\)/);
+});
+
+test("account deletion removes user-owned storage before database and Auth cleanup, never official Spotlight files", async () => {
+  const fn = await readFile("supabase/functions/account-management/index.ts", "utf8");
+  assert.match(fn, /const PROTECTED_BUCKET = "spotlight-official"/);
+  assert.match(fn, /\.neq\("bucket_id", PROTECTED_BUCKET\)/);
+  assert.match(fn, /removeOwnedFiles\(admin, targetId\)/);
+  assert.ok(fn.indexOf("const files = await removeOwnedFiles") < fn.indexOf("rpc(\"delete_account_profile_data\""));
+  assert.ok(fn.indexOf("rpc(\"delete_account_profile_data\"") < fn.indexOf("auth.admin.deleteUser(targetId)"));
+  assert.match(fn, /verifyNoRemainingData\(admin, targetId\)/);
+});
+
+test("Settings exposes self-deletion and a separate admin account manager without changing locked pages", async () => {
+  const settings = await readFile("src/app/home/settings/page.tsx", "utf8");
+  const panel = await readFile("src/components/account-deletion-panel.tsx", "utf8");
+  const manager = await readFile("src/components/admin-account-manager.tsx", "utf8");
+  const adminPage = await readFile("src/app/home/premium/admin/accounts/page.tsx", "utf8");
+  assert.match(settings, /AccountDeletionPanel/);
+  assert.match(settings, /\/home\/premium\/admin\/accounts/);
+  assert.match(panel, /Permanently delete my account/);
+  assert.match(panel, /typedWord !== "DELETE"/);
+  assert.match(manager, /Confirm permanent deletion/);
+  assert.match(manager, /Protected administrator/);
+  assert.match(adminPage, /is_current_platform_admin/);
+  assert.match(adminPage, /AdminAccountManager/);
+});
