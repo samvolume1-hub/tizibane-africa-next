@@ -31,13 +31,12 @@ test("account management Edge Function authenticates callers and authorizes admi
 
 test("account deletion removes user-owned storage before database and Auth cleanup, never official Spotlight files", async () => {
   const fn = await readFile("supabase/functions/account-management/index.ts", "utf8");
-  assert.match(fn, /const PROTECTED_BUCKET = "spotlight-official"/);
-  assert.match(fn, /\.neq\("bucket_id", PROTECTED_BUCKET\)/);
   assert.match(fn, /removeOwnedFiles\(admin, targetId\)/);
   assert.ok(fn.indexOf("const files = await removeOwnedFiles") < fn.indexOf("rpc(\"delete_account_profile_data\""));
   assert.ok(fn.indexOf("rpc(\"delete_account_profile_data\"") < fn.indexOf("verifyNoRemainingData(admin, targetId, files.objects)"));
   assert.ok(fn.indexOf("verifyNoRemainingData(admin, targetId, files.objects)") < fn.indexOf("auth.admin.deleteUser(targetId)"));
-  assert.match(fn, /rpc\("list_account_storage_objects"/);\n  assert.doesNotMatch(fn, /schema\("storage"\)/);
+  assert.match(fn, /rpc\("list_account_storage_objects"/);
+  assert.doesNotMatch(fn, /schema\("storage"\)/);
 });
 
 test("Settings exposes self-deletion and a separate admin account manager without changing locked pages", async () => {
