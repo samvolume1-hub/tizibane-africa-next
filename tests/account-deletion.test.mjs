@@ -26,7 +26,8 @@ test("account management Edge Function authenticates callers and authorizes admi
   assert.match(fn, /targetId !== actor\.id && !isAdmin/);
   assert.match(fn, /rpc\("is_platform_admin_account"/);
   assert.match(fn, /Platform administrator accounts are protected/);
-  assert.match(fn, /auth\.admin\.deleteUser\(targetId\)/);\n  assert.match(fn, /countAccountDataRecords\(admin, targetId\)/);\n  assert.match(fn, /related_records_removed: relatedRecordsBeforeDeletion/);
+  assert.match(fn, /auth\.admin\.deleteUser\(targetId\)/);
+  assert.match(fn, /countAccountDataRecords\(admin, targetId\)/);\n  assert.match(fn, /related_records_removed: relatedRecordsBeforeDeletion/);
 });
 
 test("account deletion removes user-owned storage before database and Auth cleanup, never official Spotlight files", async () => {
