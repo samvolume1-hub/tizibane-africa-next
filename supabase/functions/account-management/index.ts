@@ -101,16 +101,23 @@ async function removeOwnedFiles(admin: ReturnType<typeof createClient>, userId: 
     const all = [...paths];
     for (let offset = 0; offset < all.length; offset += 100) {
       const batch = all.slice(offset, offset + 100);
-      const { error } = await admin.storage.from(bucket).remove(batch);
+      const { data, error } = await admin.storage.from(bucket).remove(batch);
       if (error) throw new Error("Storage cleanup failed in " + bucket + ": " + error.message);
-      removed += batch.length;
+      removed += data?.length ?? 0;
     }
   }
 
-  return { removed, buckets: [...pathsByBucket.keys()] };
+  const objects = [...pathsByBucket.entries()].flatMap(([bucket, paths]) =>
+    [...paths].map((name) => ({ bucket_id: bucket, name }))
+  );
+  return { removed, buckets: [...pathsByBucket.keys()], objects };
 }
 
-async function verifyNoRemainingData(admin: ReturnType<typeof createClient>, userId: string) {
+async function verifyNoRemainingData(
+  admin: ReturnType<typeof createClient>,
+  userId: string,
+  removedObjects: Array<{ bucket_id: string; name: string }>,
+) {
   const checks: Array<[string, string]> = [
     ["profiles", "id"],
     ["member_discovery_preferences", "user_id"],
@@ -140,15 +147,34 @@ async function verifyNoRemainingData(admin: ReturnType<typeof createClient>, use
     return { table, column, count: count ?? 0 };
   }));
 
-  const { count: storageCount, error: storageError } = await admin.schema("storage").from("objects")
-    .select("*", { count: "exact", head: true }).eq("owner_id", userId).neq("bucket_id", PROTECTED_BUCKET);
-  if (storageError) throw new Error("Storage verification failed: " + storageError.message);
+  const storage = admin.schema("storage").from("objects");
+  const remainingObjects = new Map<string, { bucket_id: string; name: string }>();
+  const { data: stillOwned, error: ownedError } = await storage.select("bucket_id,name")
+    .eq("owner_id", userId).neq("bucket_id", PROTECTED_BUCKET);
+  if (ownedError) throw new Error("Storage ownership verification failed: " + ownedError.message);
+  for (const object of stillOwned ?? []) remainingObjects.set(object.bucket_id + "/" + object.name, object);
+
+  for (const bucket of USER_BUCKETS) {
+    const { data, error } = await storage.select("bucket_id,name").eq("bucket_id", bucket).like("name", userId + "/%");
+    if (error) throw new Error("Storage path verification failed in " + bucket + ": " + error.message);
+    for (const object of data ?? []) remainingObjects.set(object.bucket_id + "/" + object.name, object);
+  }
+
+  for (let offset = 0; offset < removedObjects.length; offset += 100) {
+    const batch = removedObjects.slice(offset, offset + 100);
+    const names = [...new Set(batch.map((object) => object.name))];
+    for (const bucket of [...new Set(batch.map((object) => object.bucket_id))]) {
+      const { data, error } = await storage.select("bucket_id,name").eq("bucket_id", bucket).in("name", names);
+      if (error) throw new Error("Storage reference verification failed in " + bucket + ": " + error.message);
+      for (const object of data ?? []) remainingObjects.set(object.bucket_id + "/" + object.name, object);
+    }
+  }
 
   const remaining = results.filter((entry) => entry.count > 0);
-  if (remaining.length || (storageCount ?? 0) > 0) {
+  if (remaining.length || remainingObjects.size > 0) {
     throw new Error("Account cleanup verification found remaining records or files.");
   }
-  return { tables_checked: results.length, storage_objects_remaining: storageCount ?? 0, remaining_records: remaining };
+  return { tables_checked: results.length, storage_objects_remaining: remainingObjects.size, remaining_records: remaining };
 }
 
 Deno.serve(async (req: Request) => {
@@ -238,10 +264,10 @@ Deno.serve(async (req: Request) => {
 
     // Verify every data table and user-owned Storage object before removing Auth.
     // This keeps the Auth account available for a safe retry if verification fails.
-    const verification = await verifyNoRemainingData(admin, targetId);
+    const verification = await verifyNoRemainingData(admin, targetId, files.objects);
     const { error: deleteError } = await admin.auth.admin.deleteUser(targetId);
     if (deleteError) {
-      return json({ error: "The profile and member data were cleaned, but Auth deletion failed. Retry this same deletion to finish safely.", partial: true, files, database: cleanupReport }, 500, origin);
+      return json({ error: "The profile and member data were cleaned, but Auth deletion failed. Retry this same deletion to finish safely.", partial: true, files: { removed: files.removed, buckets: files.buckets }, database: cleanupReport }, 500, origin);
     }
 
     const { data: authStillExists, error: authVerifyError } = await admin.auth.admin.getUserById(targetId);
