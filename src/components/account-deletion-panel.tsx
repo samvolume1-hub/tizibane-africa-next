@@ -9,6 +9,7 @@ type DeletionReport = {
   files_removed: number;
   storage_buckets: string[];
   database: Record<string, number>;
+  related_records_removed: Record<string, number>;
   verification: { tables_checked: number; storage_objects_remaining: number; remaining_records: unknown[] };
 };
 
@@ -22,8 +23,10 @@ function Report({ report }: { report: DeletionReport }) {
       <li>Database cleanup checks: {report.verification.tables_checked}</li>
       <li>Remaining owned files: {report.verification.storage_objects_remaining}</li>
     </ul>
-    <details><summary>Detailed removal counts</summary><ul>
+    <details><summary>Detailed removal counts</summary><h4>Explicit cleanup</h4><ul>
       {Object.entries(report.database).map(([key, value]) => <li key={key}>{key.replaceAll("_", " ")}: {value}</li>)}
+    </ul><h4>Related records found and verified removed</h4><ul>
+      {Object.entries(report.related_records_removed ?? {}).filter(([, value]) => value > 0).map(([key, value]) => <li key={key}>{key.replaceAll("_", " ")}: {value}</li>)}
     </ul></details>
   </div>;
 }
