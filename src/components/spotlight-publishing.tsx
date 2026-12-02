@@ -26,10 +26,10 @@ function officialReviewThumbnail(sourceUrl: string | null) {
       return id ? `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg` : null;
     }
     if (["youtube.com", "www.youtube.com", "m.youtube.com", "youtube-nocookie.com", "www.youtube-nocookie.com"].includes(host)) {
-      const id = url.searchParams.get("v") || url.pathname.match(/\\/(?:embed|shorts)\\/([^/?]+)/)?.[1];
+      const id = url.searchParams.get("v") || url.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1];
       return id ? `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg` : null;
     }
-    return /\\.(?:avif|gif|jpe?g|png|webp)$/i.test(url.pathname) ? url.toString() : null;
+    return /\.(?:avif|gif|jpe?g|png|webp)$/i.test(url.pathname) ? url.toString() : null;
   } catch {
     return null;
   }
