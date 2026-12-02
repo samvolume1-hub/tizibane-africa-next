@@ -29,7 +29,7 @@ test("official Spotlight upload keeps records draft until all four files are upl
 });
 
 test("expired official Spotlight features are hidden by both anonymous and non-admin RLS reads", async () => {
-  const migration = await readFile("supabase/migrations/20261202133000_spotlight_expiry_rls.sql", "utf8");
+  const migration = await readFile("supabase/migrations/20261202131353_spotlight_expiry_rls.sql", "utf8");
   assert.match(migration, /to anon[\s\S]*status = 'published'[\s\S]*expires_at is null or expires_at > now\(\)/);
   assert.match(migration, /to authenticated[\s\S]*status = 'published'[\s\S]*expires_at is null or expires_at > now\(\)[\s\S]*private\.is_platform_admin/);
 });
