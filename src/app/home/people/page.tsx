@@ -188,6 +188,7 @@ export default async function PeoplePage({
         {coverUrls[profile.id]
           ? <img className="person-cover-image" src={coverUrls[profile.id]} alt="" loading="lazy" decoding="async" />
           : <div className="person-cover-placeholder" aria-hidden="true" />}
+        {tag && <span className="person-card-tag">{tag}</span>}
         <div className="person-identity">
           <Link href={`/home/member/${profile.id}`} className="person-avatar-link" aria-label={`View ${profile.display_name} profile`}>
             {avatarUrls[profile.id]
@@ -246,14 +247,14 @@ export default async function PeoplePage({
 
   const coreError = friendResult.error || followResult.error || blockedResult.error || preferenceResult.error
     || (q ? searchResult?.error : directoryResult.error);
-  const section = (title: string, kicker: string, people: Profile[], empty: string) => (
+  const section = (title: string, kicker: string, people: Profile[], empty: string, tag?: string) => (
     <section className="people-discovery-section" aria-label={title}>
       <div className="people-section-heading">
         <div><span className="eyebrow">{kicker}</span><h2>{title}</h2></div>
         <span className="people-count">{people.length} {people.length === 1 ? "member" : "members"}</span>
       </div>
       {people.length
-        ? <div className="people-list">{people.map(renderPersonCard)}</div>
+        ? <div className="people-list">{people.map((profile) => renderPersonCard(profile, tag))}</div>
         : <div className="people-empty"><p>{empty}</p></div>}
     </section>
   );
@@ -276,7 +277,7 @@ export default async function PeoplePage({
               <p>Meet new members, discover familiar interests and connect with your community.</p>
             </div>
             <form method="get" className="people-search" role="search">
-              <label className="sr-only" htmlFor="people-query">Search members by name or username</label>
+              <label className="people-search-label" htmlFor="people-query">Search the member directory</label>
               <input id="people-query" name="q" defaultValue={q} maxLength={50} placeholder="Search by name or username…" />
               <button className="btn btn-primary" type="submit">Search people</button>
               {q && <Link className="btn people-clear-search" href="/home/people">Clear search</Link>}
@@ -316,9 +317,9 @@ export default async function PeoplePage({
             : q
               ? section("Search results", "Member search", profiles, "No matching profiles found. Try another name or username.")
               : <>
-                  {section("New users", "Recently joined", newUsers, "New members will appear here as people join TIZIBANE.")}
-                  {section("People you may know", "Suggested connections", recommendations, "We’ll suggest members as more people join and complete their profiles.")}
-                  {section("Other profiles", "Explore the community", otherProfiles, "There are no additional profiles to show right now.")}
+                  {section("New Users", "Recently joined", newUsers, "New members will appear here as people join TIZIBANE.", "New member")}
+                  {section("People You May Know", "Suggested connections", recommendations, "We’ll suggest members as more people join and complete their profiles.", "Suggested")}
+                  {section("Other Profiles", "Explore the community", otherProfiles, "There are no additional profiles to show right now.")}
                 </>}
 
           <p className="people-directory-note">Only profiles you are allowed to view are shown. Blocked members and members you have muted are excluded from recommendations.</p>
