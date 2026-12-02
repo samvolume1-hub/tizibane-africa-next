@@ -51,17 +51,22 @@ export async function deleteExpiredSpotlightCompanyReview(formData: FormData) {
   if (!review.expires_at || new Date(review.expires_at).getTime() > Date.now()) {
     redirect("/home/premium/admin?spotlightError=Only%20expired%20Spotlights%20can%20be%20permanently%20deleted%20here");
   }
+
+  const paths = (review.image_paths ?? []) as string[];
+  if (paths.length) {
+    const { error: cleanupError } = await supabase.storage.from("spotlight-official").remove(paths);
+    if (cleanupError) {
+      redirect("/home/premium/admin?spotlightError=Carousel%20images%20could%20not%20be%20removed.%20The%20expired%20record%20has%20been%20kept%20so%20you%20can%20retry.");
+    }
+  }
+
   const { data: deleted, error: deleteError } = await supabase.from("spotlight_company_reviews")
     .delete().eq("id", id).select("id").maybeSingle();
-  if (deleteError || !deleted) redirect("/home/premium/admin?spotlightError=Expired%20Spotlight%20could%20not%20be%20deleted");
-  const paths = (review.image_paths ?? []) as string[];
-  const { error: cleanupError } = paths.length
-    ? await supabase.storage.from("spotlight-official").remove(paths)
-    : { error: null };
+  if (deleteError || !deleted) {
+    redirect("/home/premium/admin?spotlightError=Images%20were%20removed%20but%20the%20expired%20Spotlight%20record%20could%20not%20be%20deleted.%20Please%20retry.");
+  }
   refreshSpotlight();
-  redirect(cleanupError
-    ? "/home/premium/admin?spotlight=company-deleted&spotlightCleanup=1"
-    : "/home/premium/admin?spotlight=company-deleted");
+  redirect("/home/premium/admin?spotlight=company-deleted");
 }
 
 export async function moderateSpotlightSubmission(formData: FormData) {
