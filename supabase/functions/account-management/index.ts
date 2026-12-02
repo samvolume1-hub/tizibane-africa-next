@@ -181,14 +181,15 @@ Deno.serve(async (req: Request) => {\n  let activeDeletionJobId: string | null =
     if (action === "list") {
       if (!isAdmin) return json({ error: "Administrator access only." }, 403, origin);
       const accounts: Array<Record<string, unknown>> = [];
-      for (let page = 1; page <= 20; page++) {
-        const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 100 });
+      for (let page = 1; page <= 100; page++) {
+        const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 1000 });
         if (error) throw new Error("Could not load account list: " + error.message);
         accounts.push(...data.users.map((entry: { id: string; email?: string; created_at: string; last_sign_in_at?: string | null }) => ({
           id: entry.id, email: entry.email ?? "", created_at: entry.created_at,
           last_sign_in_at: entry.last_sign_in_at ?? null,
         })));
-        if (data.users.length < 100) break;
+        if (data.users.length < 1000) break;
+        if (page === 100) throw new Error("Account list exceeds the safe pagination limit. Narrow the account search before continuing.");
       }
       const ids = accounts.map((entry) => String(entry.id));
       const { data: profiles, error: profileError } = ids.length
@@ -219,6 +220,15 @@ Deno.serve(async (req: Request) => {\n  let activeDeletionJobId: string | null =
     const confirmedEmail = String(body?.confirmedEmail ?? "").trim().toLowerCase();
     if (!isUuid(targetId)) return json({ error: "Choose a valid account." }, 400, origin);
     if (targetId !== actor.id && !isAdmin) return json({ error: "You are not authorized to delete another member's account." }, 403, origin);
+    if (targetId === actor.id) {
+      const { data: sessionData, error: sessionError } = await userClient.auth.getSession();
+      if (sessionError || !sessionData.session) return json({ error: "Your session could not be verified. Sign in again before deleting your account." }, 401, origin);
+      try {
+        const payload = JSON.parse(atob(sessionData.session.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+        const authTime = Number(payload.auth_time);
+        if (!Number.isFinite(authTime) || Date.now() / 1000 - authTime > 600) return json({ error: "For your protection, sign out and sign in again before permanently deleting your account." }, 403, origin);
+      } catch { return json({ error: "Your sign-in could not be verified. Sign in again before deleting your account." }, 401, origin); }
+    }
     if (confirmation !== "DELETE") return json({ error: "Type DELETE to confirm this permanent action." }, 400, origin);
 
     const { data: targetResult, error: targetError } = await admin.auth.admin.getUserById(targetId);
