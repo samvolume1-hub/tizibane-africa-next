@@ -146,6 +146,15 @@ test("site-wide footer markup, generated footer and obsolete artwork are removed
   assert.match(guiCss, /story-viewer-controls nav a/);
 });
 
+test("Home Add Story control renders a full-size white camera icon, not a plus mark", () => {
+  const homePage = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
+  assert.match(homePage, /aria-label="Add story"/);
+  assert.match(homePage, /<svg viewBox="0 0 24 24" width="24" height="24"[^>]*stroke="#ffffff" strokeWidth="2\.4"/);
+  assert.match(homePage, /<circle cx="12" cy="13" r="3\.25"/);
+  assert.match(guiCss, /\.reference-add-story \.reference-story-add svg[\s\S]*?width: 24px !important;[\s\S]*?stroke: #ffffff !important/);
+  assert.match(guiCss, /\.community-home-page \.reference-story-list > \.reference-add-story[\s\S]*?stroke-width: 2\.4px !important/);
+});
+
 test("story viewer controls remain app-scoped and photo-safe", () => {
   assert.match(css, /body \.app-layout \.reference-stories-page \.immersive-story-heading button/);
   assert.match(guiCss, /\.reference-stories-page \.story-viewer-controls nav a/);
