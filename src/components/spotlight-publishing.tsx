@@ -5,7 +5,8 @@ import styles from "./spotlight-hub.module.css";
 
 type CompanyReview = {
   id: string; title: string; company_name: string; category: string; body: string;
-  source_url: string | null; is_pinned: boolean; published_at: string | null; created_at: string;
+  source_url: string | null; image_urls: string[]; expires_at: string | null;
+  is_pinned: boolean; published_at: string | null; created_at: string;
 };
 type Submission = {
   id: string; category: string; title: string; public_url: string; note: string;
@@ -36,16 +37,38 @@ function officialReviewThumbnail(sourceUrl: string | null) {
 }
 
 function OfficialReviewArtwork({ review, className }: { review: CompanyReview; className: string }) {
-  const thumbnail = officialReviewThumbnail(review.source_url);
-  return <div className={className} aria-hidden="true">
-    {thumbnail ? <img className={styles.officialArtImage} src={thumbnail} alt="" loading="lazy"/> :
-      <div className={styles.officialArtFallback}>
-        <span className={styles.officialArtOrbit} />
-        <span className={styles.officialArtSpark}>✦</span>
-        <span className={styles.officialArtBrand}>TIZIBANE</span>
-        <strong>ORIGINALS</strong>
-        <small>ROYALTY STUDIOS · OFFICIAL FEATURE</small>
-      </div>}
+  const images = review.image_urls ?? [];
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (images.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setActiveIndex(current => (current + 1) % images.length), 6200);
+    return () => window.clearInterval(timer);
+  }, [images.length]);
+
+  function move(direction: number) {
+    setActiveIndex(current => (current + direction + images.length) % images.length);
+  }
+
+  return <div className={className} role="group" aria-label={`TIZIBANE feature image carousel for ${review.title}`}>
+    {images.length > 0 ? <div className={styles.officialCarouselTrack} style={{ transform: `translate3d(-${activeIndex * 100}%,0,0)` }}>
+      {images.map((url, index) => <div className={styles.officialCarouselSlide} key={`${review.id}-${index}`}>
+        <img className={styles.officialArtImage} src={url} alt={`${review.title} — image ${index + 1} of ${images.length}`} loading={index === 0 ? "eager" : "lazy"}/>
+      </div>)}
+    </div> : <div className={styles.officialArtFallback}>
+      <span className={styles.officialArtOrbit} />
+      <span className={styles.officialArtSpark}>✦</span>
+      <span className={styles.officialArtBrand}>TIZIBANE</span>
+      <strong>ORIGINALS</strong>
+      <small>ROYALTY STUDIOS · OFFICIAL FEATURE</small>
+    </div>}
+    {images.length > 1 && <div className={styles.officialCarouselControls}>
+      <button type="button" onClick={() => move(-1)} aria-label="Previous Spotlight image">‹</button>
+      <div className={styles.officialCarouselDots} aria-label={`Image ${activeIndex + 1} of ${images.length}`}>
+        {images.map((url, index) => <button type="button" key={`${url}-dot`} className={index === activeIndex ? styles.officialCarouselDotActive : styles.officialCarouselDot} onClick={() => setActiveIndex(index)} aria-label={`Show image ${index + 1}`} aria-current={index === activeIndex ? "true" : undefined}/>)}
+      </div>
+      <button type="button" onClick={() => move(1)} aria-label="Next Spotlight image">›</button>
+    </div>}
     <span className={styles.officialArtStamp}>OFFICIAL TIZIBANE</span>
   </div>;
 }
