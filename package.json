@@ -16,7 +16,8 @@
     "test:notification-vibration": "node --experimental-strip-types --test tests/notification-vibration.test.mjs",
     "test:discovery": "node --experimental-strip-types --test tests/member-discovery.test.mjs",
     "test:reference-gui": "node --test tests/reference-social-gui-accessibility.test.mjs",
-    "test:buttons": "node --test tests/global-button-system.test.mjs"
+    "test:buttons": "node --test tests/global-button-system.test.mjs",
+    "test:spotlight-security": "node --test tests/spotlight-security.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
