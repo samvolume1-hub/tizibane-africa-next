@@ -32,8 +32,8 @@ test("account deletion removes user-owned storage before database and Auth clean
   assert.match(fn, /\.neq\("bucket_id", PROTECTED_BUCKET\)/);
   assert.match(fn, /removeOwnedFiles\(admin, targetId\)/);
   assert.ok(fn.indexOf("const files = await removeOwnedFiles") < fn.indexOf("rpc(\"delete_account_profile_data\""));
-  assert.ok(fn.indexOf("rpc(\"delete_account_profile_data\"") < fn.indexOf("verifyNoRemainingData(admin, targetId)"));
-  assert.ok(fn.indexOf("verifyNoRemainingData(admin, targetId)") < fn.indexOf("auth.admin.deleteUser(targetId)"));
+  assert.ok(fn.indexOf("rpc(\"delete_account_profile_data\"") < fn.indexOf("verifyNoRemainingData(admin, targetId, files.objects)"));
+  assert.ok(fn.indexOf("verifyNoRemainingData(admin, targetId, files.objects)") < fn.indexOf("auth.admin.deleteUser(targetId)"));
   assert.match(fn, /\.like\("name", userId \+ "\/%"\)/);
 });
 
