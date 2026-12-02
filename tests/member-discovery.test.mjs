@@ -321,13 +321,19 @@ test("Find People falls back to visible directory profiles when recommendation c
   assert.match(directory, /!excludedIds\.has\(profile\.id\)/);
 });
 
-test("Find People styling is page-scoped and removes the previous pink palette without changing the app background", async () => {
-  const css = await readFile(resolve("src/app/globals.css"), "utf8");
-  const start = css.lastIndexOf("/* FIND PEOPLE — focused rebuild.");
-  assert.ok(start >= 0, "missing focused Find People style override");
-  const scoped = css.slice(start);
-  assert.match(scoped, /\.people-discovery-page/);
-  assert.match(scoped, /rgba\(47, 36, 61/);
-  assert.doesNotMatch(scoped, /#ffc3df|#f19bc4|#fff0f7|#f8d8e9/i);
-  assert.doesNotMatch(scoped, /\.app-layout\s*\{/);
+test("Find People styling is isolated in a responsive light/dark CSS module", async () => {
+  const css = await readFile(resolve("src/app/home/people/people.module.css"), "utf8");
+  const globals = await readFile(resolve("src/app/globals.css"), "utf8");
+  assert.match(css, /\.peopleDiscoveryPage/);
+  assert.match(css, /background: linear-gradient\(125deg, #fff 0%, #faf7fd 58%, #f1ebf7 100%\)/);
+  assert.match(css, /html\[data-theme="dark"\]/);
+  assert.match(css, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(css, /@media \(max-width: 980px\)/);
+  assert.match(css, /@media \(max-width: 600px\)/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(css, /people-search-label/);
+  assert.match(css, /person-card-tag/);
+  assert.doesNotMatch(css, /#ffc3df|#f19bc4|#fff0f7|#f8d8e9/i);
+  assert.doesNotMatch(globals, /FIND PEOPLE — focused rebuild/);
+  assert.doesNotMatch(globals, /\.people-discovery-page\s*\{/);
 });
