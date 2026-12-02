@@ -1,4 +1,5 @@
 import { CommunityNavigation } from "@/components/community-navigation";
+import styles from "./people.module.css";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -265,7 +266,7 @@ export default async function PeoplePage({
           <Link href="/home" className="back-link">← Community home</Link>
           <span className="muted">MEMBER DIRECTORY</span>
         </header>
-        <div className="app-content people-directory people-discovery-page">
+        <div className={`app-content people-directory people-discovery-page ${styles.peopleDiscoveryPage}`}>
           {params.error && <div className="notice" role="alert">{params.error}</div>}
           {params.status && <div className="notice" role="status">{params.status}</div>}
           <section className="people-search-panel people-title-panel" aria-labelledby="find-people-title">
