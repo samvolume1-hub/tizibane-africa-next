@@ -72,6 +72,7 @@ test("deletion recovery is durable, service-role-only and audited without storin
   const migration = await readFile("supabase/migrations/20261202170000_account_deletion_jobs_and_audit.sql", "utf8");
   assert.match(migration, /private\.account_deletion_jobs/);
   assert.match(migration, /private\.account_deletion_audit/);
+  assert.match(migration, /account_deletion_jobs_one_active_per_target_idx/);
   assert.match(migration, /enable row level security/);
   assert.match(migration, /revoke all on private\.account_deletion_jobs from public, anon, authenticated/);
   assert.match(migration, /revoke update, delete, truncate on private\.account_deletion_audit from service_role/);
