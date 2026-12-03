@@ -6,6 +6,7 @@ import styles from "./account-deletion.module.css";
 
 type Account = { id: string; email: string; created_at: string; last_sign_in_at: string | null; display_name: string; handle: string; protected: boolean };
 type Report = { auth_user_deleted: boolean; files_removed: number; storage_buckets: string[]; database: Record<string, number>; related_records_removed: Record<string, number>; verification: { tables_checked: number; storage_objects_remaining: number } };
+type AuditEntry = { id: number; requested_by: string; target_user_id: string; request_type: string; reason: string; outcome: string; stage: string; created_at: string };
 
 export function AdminAccountManager() {
   const [accounts, setAccounts] = useState<Account[]>([]);
@@ -18,6 +19,9 @@ export function AdminAccountManager() {
   const [busy, setBusy] = useState(false);
   const [report, setReport] = useState<Report | null>(null);
   const [query, setQuery] = useState("");
+  const [auditOpen, setAuditOpen] = useState(false);
+  const [auditEntries, setAuditEntries] = useState<AuditEntry[]>([]);
+  const [auditLoading, setAuditLoading] = useState(false);
 
   const loadAccounts = useCallback(async () => {
     setLoading(true);
@@ -35,6 +39,23 @@ export function AdminAccountManager() {
   }, []);
 
   useEffect(() => { void loadAccounts(); }, [loadAccounts]);
+
+  async function toggleAudit() {
+    if (auditOpen) { setAuditOpen(false); return; }
+    setAuditLoading(true);
+    setError("");
+    try {
+      const { data, error: invokeError } = await createClient().functions.invoke("account-management", { body: { action: "audit" } });
+      if (invokeError) throw new Error(data?.error ?? invokeError.message);
+      if (!Array.isArray(data?.audit)) throw new Error("The deletion audit history could not be loaded.");
+      setAuditEntries(data.audit as AuditEntry[]);
+      setAuditOpen(true);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Could not load deletion audit history.");
+    } finally {
+      setAuditLoading(false);
+    }
+  }
 
   async function confirmDelete() {
     if (!target) return;
@@ -65,12 +86,23 @@ export function AdminAccountManager() {
   return <section className={styles.manager}>
     <div className={styles.managerHeader}>
       <div><span className={styles.eyebrow}>PLATFORM ADMINISTRATOR ONLY</span><h2>Member accounts</h2><p>Remove dummy or abusive member accounts and their user-owned content. Platform administrators are protected.</p></div>
-      <button type="button" className={styles.secondaryButton} onClick={() => void loadAccounts()} disabled={loading}>Refresh</button>
+      <div className={styles.managerActions}>
+        <button type="button" className={styles.secondaryButton} onClick={toggleAudit} disabled={auditLoading}>{auditLoading ? "Loading audit…" : auditOpen ? "Hide deletion audit" : "View deletion audit"}</button>
+        <button type="button" className={styles.secondaryButton} onClick={() => void loadAccounts()} disabled={loading}>Refresh</button>
+      </div>
     </div>
     <label className={styles.search}>Search by email, name or handle
       <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search accounts…"/>
     </label>
     {error && <p className={styles.error} role="alert">{error}</p>}
+    {auditOpen && <section className={styles.audit} aria-label="Protected account deletion audit">
+      <h3>Protected deletion audit · latest 100 events</h3>
+      {auditEntries.length === 0 ? <p>No deletion events recorded.</p> : auditEntries.map((entry) => <article className={styles.auditEntry} key={entry.id}>
+        <div><strong>{entry.outcome.replaceAll("_", " ")} · {entry.stage.replaceAll("_", " ")}</strong><small>{new Date(entry.created_at).toLocaleString()} · {entry.request_type.replaceAll("_", " ")}</small></div>
+        <p>{entry.reason || "No reason supplied"}</p>
+        <small>Target: {entry.target_user_id} · Requested by: {entry.requested_by}</small>
+      </article>)}
+    </section>}
     {report && <div className={styles.report} role="status"><h3>Deletion verified</h3><p>Auth account permanently deleted. {report.files_removed} Storage files removed. {report.verification.tables_checked} database ownership checks passed; {report.verification.storage_objects_remaining} owned files remain.</p><details><summary>Detailed removal counts</summary><h4>Explicit cleanup</h4><ul>{Object.entries(report.database).map(([key,value])=><li key={key}>{key.replaceAll("_"," ")}: {value}</li>)}</ul><h4>Related records found and verified removed</h4><ul>{Object.entries(report.related_records_removed ?? {}).filter(([,value])=>value>0).map(([key,value])=><li key={key}>{key.replaceAll("_"," ")}: {value}</li>)}</ul></details></div>}
     {loading ? <p>Loading accounts…</p> : filtered.length === 0 ? <p>No matching accounts.</p> :
       <div className={styles.accountList}>{filtered.map((account) => <article className={styles.account} key={account.id}>
