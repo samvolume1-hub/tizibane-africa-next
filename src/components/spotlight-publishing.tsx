@@ -169,6 +169,46 @@ export function SpotlightCompanyReviews() {
   </section>;
 }
 
+
+export function ShareSpotlightButton({ id, title, note = "" }: { id: string; title: string; note?: string }) {
+  const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const shareUrl = typeof window !== "undefined" ? `${window.location.origin}/spotlight/${encodeURIComponent(id)}` : `https://tizibane-africa-next.onrender.com/spotlight/${encodeURIComponent(id)}`;
+  const shareText = `${title} — shared from TIZIBANE Africa${note ? `: ${note.slice(0, 180)}` : ""}`;
+  async function share() {
+    if (navigator.share) {
+      try { await navigator.share({ title, text: shareText, url: shareUrl }); setOpen(false); return; }
+      catch (error) { if (error instanceof Error && error.name === "AbortError") return; }
+    }
+    setOpen(true);
+  }
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch { setOpen(true); }
+  }
+  const encodedUrl = encodeURIComponent(shareUrl);
+  const encodedText = encodeURIComponent(shareText);
+  return <div className={styles.spotlightShare}>
+    <button type="button" className={styles.spotlightShareTrigger} onClick={() => { void share(); }} aria-expanded={open}>
+      <span aria-hidden="true">↗</span> Share
+    </button>
+    {open && <div className={styles.spotlightSharePanel} aria-label="Share Spotlight content">
+      <button type="button" onClick={() => void copyLink()}>{copied ? "Link copied" : "Copy link"}</button>
+      <a href={`https://wa.me/?text=${encodedText}%20${encodedUrl}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a href={`https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`} target="_blank" rel="noopener noreferrer">X</a>
+      <a href={`https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`} target="_blank" rel="noopener noreferrer">Telegram</a>
+      <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodedText}%0A${encodedUrl}`}>Email</a>
+      <button type="button" className={styles.spotlightShareClose} onClick={() => setOpen(false)}>Close</button>
+    </div>}
+    {copied && <span className={styles.spotlightShareStatus} role="status">Spotlight link copied</span>}
+  </div>;
+}
+
 function CommunitySpotlight({ items, loading, error, onRetry }: { items: CommunityPick[]; loading: boolean; error: string; onRetry: () => void }) {
   return <section className={styles.communitySpotlight} aria-labelledby="community-spotlight-title">
     <div className={styles.companyHeading}><div><span className={styles.kicker}>MEMBER WORK · MODERATED</span><h2 id="community-spotlight-title">Community Spotlight</h2></div><span className={styles.companyPill}>Approved submissions</span></div>
@@ -180,7 +220,7 @@ function CommunitySpotlight({ items, loading, error, onRetry }: { items: Communi
         <span>{item.category}</span><h3>{item.title}</h3>
         {item.image_urls?.length ? <div className={styles.communityPickImages}>{item.image_urls.map((url,index)=><img key={url} src={url} alt={`${item.title} — artwork ${index+1}`} loading="lazy"/> )}</div> : null}
         {item.note && <p>{item.note}</p>}
-        {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <SpotlightEmbeddedMedia url={item.public_url} title={item.title}/>}
+        {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <SpotlightEmbeddedMedia url={item.public_url} title={item.title}/>}\n        <ShareSpotlightButton id={item.id} title={item.title} note={item.note}/>
       </article>)}</div>}
   </section>;
 }
