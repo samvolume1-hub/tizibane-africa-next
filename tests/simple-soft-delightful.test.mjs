@@ -112,3 +112,24 @@ test("public Welcome and Login remain outside the refinement scope", () => {
   assert.doesNotMatch(login, /app-layout/);
   assert.doesNotMatch(css, /\.auth-wrap|\.auth-card|\.login-page|\.landing-page/);
 });
+
+
+test("specialist admin and advertising copy stays short and payment-safe", () => {
+  const announcements = readFileSync(resolve(root, "src/app/home/announcements/manage/page.tsx"), "utf8");
+  const premiumAdmin = readFileSync(resolve(root, "src/app/home/premium/admin/page.tsx"), "utf8");
+  const premium = readFileSync(resolve(root, "src/app/home/premium/page.tsx"), "utf8");
+  assert.match(announcements, /Publish now sends an in-app alert, email and browser alert where available/);
+  assert.match(announcements, /Drafts are not sent/);
+  assert.match(premiumAdmin, /Saved as unpaid drafts\. Confirm payment before publishing/);
+  assert.match(premiumAdmin, /2 MB max each/);
+  assert.match(premium, /No registered company needed/);
+  assert.match(premium, /sales and enquiries aren't guaranteed/);
+});
+
+test("specialist admin and advertising cards use the shared soft surfaces", () => {
+  assert.match(css, /\.premium-audience-card/);
+  assert.match(css, /\.premium-process/);
+  assert.match(css, /\.premium-bottom-cta/);
+  assert.match(css, /\.feature-admin-form-card/);
+  assert.match(css, /\.feature-admin-list/);
+});
