@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 type Review = {
   id: string; title: string; companyName: string; category: string; body: string;
   sourceUrl: string | null; expiresAt: string | null; status: string; isPinned: boolean;
-  imageUrls: string[];
+  imageUrls: string[]; updatedAt: string;
 };
 
 const MAX_BYTES = 1024 * 1024;
@@ -27,10 +27,29 @@ export function SpotlightEditForm({ review }: { review: Review }) {
   const [expiresOn, setExpiresOn] = useState(review.expiresAt ? review.expiresAt.slice(0, 10) : "");
   const [status, setStatus] = useState(review.status);
   const [isPinned, setIsPinned] = useState(review.isPinned);
+  const [savedUpdatedAt, setSavedUpdatedAt] = useState(review.updatedAt);
+  const hasUnsavedChanges = title !== review.title || companyName !== review.companyName || category !== review.category || body !== review.body || sourceUrl !== (review.sourceUrl ?? "") || expiresOn !== (review.expiresAt ? review.expiresAt.slice(0, 10) : "") || status !== review.status || isPinned !== review.isPinned || individualFiles.some(Boolean) || allFiles.length > 0;
   const previewUrls = useMemo(() => individualFiles.map(file => file ? URL.createObjectURL(file) : null), [individualFiles]);
   const allPreviewUrls = useMemo(() => allFiles.map(file => URL.createObjectURL(file)), [allFiles]);
   useEffect(() => () => { previewUrls.forEach(url => { if (url) URL.revokeObjectURL(url); }); }, [previewUrls]);
   useEffect(() => () => allPreviewUrls.forEach(url => URL.revokeObjectURL(url)), [allPreviewUrls]);
+  useEffect(() => {
+    if (review.updatedAt === savedUpdatedAt) return;
+    setSavedUpdatedAt(review.updatedAt);
+    setTitle(review.title); setCompanyName(review.companyName); setCategory(review.category);
+    setBody(review.body); setSourceUrl(review.sourceUrl ?? "");
+    setExpiresOn(review.expiresAt ? review.expiresAt.slice(0, 10) : "");
+    setStatus(review.status); setIsPinned(review.isPinned);
+    setIndividualFiles([null, null, null, null]); setAllFiles([]);
+    setMessage("A newer saved version was loaded. Review it before making further changes.");
+    setError("");
+  }, [review.updatedAt]);
+  useEffect(() => {
+    if (!open || !hasUnsavedChanges) return;
+    const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ""; };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [open, hasUnsavedChanges]);
 
   function chooseIndividual(index: number, event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0] ?? null;
@@ -62,6 +81,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
     try {
       const data = new FormData();
       data.set("id", review.id);
+      data.set("expected_updated_at", savedUpdatedAt);
       data.set("title", title.trim());
       data.set("company_name", companyName.trim());
       data.set("category", category.trim());
@@ -92,7 +112,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
 
   return <section className="premium-admin-form" style={{ marginTop: 12 }}>
     <div className="premium-admin-actions">
-      <button type="button" className="btn" onClick={() => setOpen(value => !value)} aria-expanded={open}>
+      <button type="button" className="btn" onClick={() => { if (open && hasUnsavedChanges && !window.confirm("You have unsaved Spotlight changes. Close without saving?")) return; setOpen(value => !value); }} aria-expanded={open}>
         {open ? "Close editor" : "Edit Spotlight"}
       </button>
       <button type="button" className="btn" onClick={() => router.refresh()}>Refresh saved content</button>
@@ -111,7 +131,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(120px,1fr))", gap: 12, marginTop: 10 }}>
           {[0,1,2,3].map(index => <div key={index}>
             <img src={previewUrls[index] ?? allPreviewUrls[index] ?? review.imageUrls[index] ?? ""} alt={`Spotlight image ${index + 1} preview`} style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: 10, background: "var(--surface-secondary,#eee)" }}/>
-            <label>Replace image {index + 1}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={event => chooseIndividual(index, event)}/></label>
+            <label>Replace image {index + 1}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={event => chooseIndividual(index, event)}/>{(individualFiles[index] || (allFiles.length === 4 && allFiles[index])) && <small role="status">Replacement selected · {(individualFiles[index] || allFiles[index]).name}</small>}</label>
           </div>)}
         </div>
       </div>
@@ -120,6 +140,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
         <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? "Saving…" : "Save Spotlight changes"}</button>
         <button type="button" className="btn" disabled={busy} onClick={() => router.refresh()}>Reload latest saved version</button>
       </div>
+      {hasUnsavedChanges && <p className="premium-form-full" role="status">You have unsaved changes.</p>}
       {message && <p role="status" className="premium-form-full">{message}</p>}
       {error && <p role="alert" className="premium-form-full">{error}</p>}
     </form>}
