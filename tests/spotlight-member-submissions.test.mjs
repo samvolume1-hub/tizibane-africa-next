@@ -160,7 +160,7 @@ test("members can attach artwork to pending submissions without changing submiss
 
 
 test("Spotlight update access uses one consolidated RLS policy", async () => {
-  const migration = await readFile("supabase/migrations/20261203055000_spotlight_submission_update_policy_consolidation.sql", "utf8");
+  const migration = await readFile("supabase/migrations/20261203054922_spotlight_submission_update_policy_consolidation.sql", "utf8");
   assert.match(migration, /drop policy if exists spotlight_submissions_admin_update/);
   assert.match(migration, /drop policy if exists spotlight_submissions_member_attach_artwork/);
   assert.match(migration, /drop policy if exists spotlight_submissions_member_resubmit/);
