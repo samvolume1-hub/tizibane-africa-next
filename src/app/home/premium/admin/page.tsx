@@ -28,16 +28,16 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
 
   const { data } = await supabase.from("premium_products").select("id,product_name,seller_type,seller_name,business_name,category,description,price_zmw,seller_location,whatsapp_number,contact_email,status,payment_status,is_featured,created_at,image_paths").order("created_at", { ascending: false }).limit(100);
   const products = (data ?? []) as Product[];
-  const submissionImagePaths = [...new Set((submissions ?? []).flatMap((item: {image_paths?:string[]}) => item.image_paths ?? []))];
-  const { data: submissionImageRows } = submissionImagePaths.length
-    ? await supabase.storage.from("spotlight-submissions").createSignedUrls(submissionImagePaths, 60 * 60)
-    : { data: [] };
-  const submissionImageUrlByPath = new Map((submissionImageRows ?? []).map(item => [item.path, item.signedUrl]));
 
   const [{ data: companyReviews }, { data: submissions }] = await Promise.all([
     supabase.from("spotlight_company_reviews").select("id,title,company_name,category,body,source_url,image_paths,expires_at,status,is_pinned,published_at,created_at,updated_at").order("created_at", { ascending: false }).limit(50),
     supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at").order("created_at", { ascending: false }).limit(100),
   ]);
+  const submissionImagePaths = [...new Set((submissions ?? []).flatMap((item: {image_paths?:string[]}) => item.image_paths ?? []))];
+  const { data: submissionImageRows } = submissionImagePaths.length
+    ? await supabase.storage.from("spotlight-submissions").createSignedUrls(submissionImagePaths, 60 * 60)
+    : { data: [] };
+  const submissionImageUrlByPath = new Map((submissionImageRows ?? []).map(item => [item.path, item.signedUrl]));
 
   return <main className="app-layout"><CommunityNavigation active="premium" /><section className="app-main">
     <header className="topbar"><Link href="/home/premium" className="back-link">← Marketplace</Link><span className="muted">PLATFORM ADMINISTRATOR</span></header>
