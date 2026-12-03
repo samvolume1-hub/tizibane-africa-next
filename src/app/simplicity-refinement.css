@@ -1,0 +1,358 @@
+/* TIZIBANE Simplicity Refinement
+   Authenticated workspace only. Public Welcome, Login and all auth routes are excluded.
+   Presentation-only: preserve navigation geometry, route behavior, and feature logic.
+   Palette: quiet lavender, warm neutrals, soft plum-charcoal. One restrained shadow.
+*/
+
+.app-layout {
+  --tz-accent: #766d80;
+  --tz-accent-strong: #62596b;
+  --tz-accent-soft: #eeebf1;
+  --tz-page: #f3f2f4;
+  --tz-surface: #fbfafc;
+  --tz-surface-raised: #ffffff;
+  --tz-border: #e2dfe6;
+  --tz-text: #302d34;
+  --tz-muted: #6e6972;
+  --tz-focus: #82758e;
+
+  /* Softer tactile controls; keep the existing control system and dimensions. */
+  --tz-button-radius: 16px;
+  --tz-button-primary-top: #93879e;
+  --tz-button-primary-bottom: #776b83;
+  --tz-button-primary-border: #6e6379;
+  --tz-button-primary-text: #ffffff;
+  --tz-button-secondary-top: #ffffff;
+  --tz-button-secondary-bg: #eeebf1;
+  --tz-button-secondary-border: #d5d0da;
+  --tz-button-secondary-text: #45404a;
+  --tz-button-shadow:
+    0 3px 0 rgba(54, 47, 61, .10),
+    0 5px 11px rgba(54, 47, 61, .09),
+    0 1px 0 rgba(255,255,255,.78) inset;
+  --tz-button-shadow-hover:
+    0 4px 0 rgba(54, 47, 61, .11),
+    0 7px 13px rgba(54, 47, 61, .11),
+    0 1px 0 rgba(255,255,255,.84) inset;
+  --tz-button-focus: #746981;
+
+  background: var(--tz-page);
+  color: var(--tz-text);
+}
+
+html[data-theme="dark"] .app-layout {
+  --tz-accent: #b9afc3;
+  --tz-accent-strong: #d0c7d7;
+  --tz-accent-soft: #34313a;
+  --tz-page: #1b1a1f;
+  --tz-surface: #232228;
+  --tz-surface-raised: #292830;
+  --tz-border: #3d3a43;
+  --tz-text: #f0eef2;
+  --tz-muted: #c4c0c9;
+  --tz-focus: #c9bdd2;
+
+  --tz-button-primary-top: #8e8299;
+  --tz-button-primary-bottom: #756a80;
+  --tz-button-primary-border: #a79bb1;
+  --tz-button-primary-text: #ffffff;
+  --tz-button-secondary-top: #34313a;
+  --tz-button-secondary-bg: #2c2932;
+  --tz-button-secondary-border: #514b58;
+  --tz-button-secondary-text: #f0edf3;
+  --tz-button-shadow:
+    0 3px 0 rgba(0,0,0,.18),
+    0 5px 12px rgba(0,0,0,.16),
+    0 1px 0 rgba(255,255,255,.07) inset;
+  --tz-button-shadow-hover:
+    0 4px 0 rgba(0,0,0,.20),
+    0 7px 14px rgba(0,0,0,.18),
+    0 1px 0 rgba(255,255,255,.09) inset;
+  --tz-button-focus: #c9bdd2;
+
+  background: var(--tz-page);
+  color: var(--tz-text);
+}
+
+/* Calm canvas and navigation surfaces. No layout, sizing or positioning changes. */
+body:not(.tizibane-call-active) .app-layout,
+body:not(.tizibane-call-active) .app-layout > .app-main,
+body:not(.tizibane-call-active) .app-layout > .app-main > .app-content {
+  background: var(--tz-page) !important;
+  color: var(--tz-text);
+}
+
+body:not(.tizibane-call-active) .app-layout :is(
+  .topbar,
+  .sidebar,
+  .secondaryRail,
+  .reference-right-rail,
+  .community-nav-section,
+  .mobile-bottom-nav,
+  .mobile-more-panel,
+  .mobileMorePanel,
+  .reference-topbar
+) {
+  background: var(--tz-surface) !important;
+  color: var(--tz-text);
+  border-color: var(--tz-border) !important;
+  box-shadow: 0 2px 9px rgba(45, 39, 52, .045);
+}
+
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  .topbar,
+  .sidebar,
+  .secondaryRail,
+  .reference-right-rail,
+  .community-nav-section,
+  .mobile-bottom-nav,
+  .mobile-more-panel,
+  .mobileMorePanel,
+  .reference-topbar
+) {
+  background: #232228 !important;
+  color: var(--tz-text);
+  border-color: var(--tz-border) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+}
+
+/* Rounded, quiet cards. Keep each card's existing layout and content. */
+body:not(.tizibane-call-active) .app-layout :is(
+  .profile-editor,
+  .post-card,
+  .person-card,
+  .notification-card,
+  .conversation-card,
+  .conversation-heading,
+  .group-card,
+  .event-card,
+  .empty-state,
+  .premium-admin-form,
+  .premium-admin-list,
+  .message-composer,
+  .module-section,
+  .module,
+  .theme-settings-card,
+  .people-search-panel,
+  .composer,
+  .home-composer,
+  .profile-card,
+  .settings-card,
+  .spotlight-card,
+  .spotlight-item,
+  .premium-package,
+  .premium-audience-card,
+  .company-link-card,
+  .company-site-row
+) {
+  border-color: var(--tz-border) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 4px 14px rgba(48, 42, 55, .055) !important;
+}
+
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .profile-editor,
+  .post-card,
+  .person-card,
+  .notification-card,
+  .conversation-card,
+  .conversation-heading,
+  .group-card,
+  .event-card,
+  .premium-admin-form,
+  .premium-admin-list,
+  .message-composer,
+  .module-section,
+  .module,
+  .theme-settings-card,
+  .people-search-panel,
+  .composer,
+  .home-composer,
+  .profile-card,
+  .settings-card,
+  .spotlight-card,
+  .spotlight-item,
+  .premium-package,
+  .premium-audience-card,
+  .company-link-card,
+  .company-site-row
+) {
+  background: var(--tz-surface-raised) !important;
+}
+
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  .profile-editor,
+  .post-card,
+  .person-card,
+  .notification-card,
+  .conversation-card,
+  .conversation-heading,
+  .group-card,
+  .event-card,
+  .premium-admin-form,
+  .premium-admin-list,
+  .message-composer,
+  .module-section,
+  .module,
+  .theme-settings-card,
+  .people-search-panel,
+  .composer,
+  .home-composer,
+  .profile-card,
+  .settings-card,
+  .spotlight-card,
+  .spotlight-item,
+  .premium-package,
+  .premium-audience-card,
+  .company-link-card,
+  .company-site-row
+) {
+  background: var(--tz-surface-raised) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .13) !important;
+}
+
+/* Navigation remains in its existing positions; only soften its surfaces. */
+body:not(.tizibane-call-active) .app-layout :is(
+  .primaryLink,
+  .side-nav a,
+  .sidebarAction,
+  .mobileLink,
+  .moreTrigger,
+  .desktopMoreTrigger,
+  .moreLink,
+  .mobile-more-menu > summary,
+  nav[aria-label="Main navigation"] a,
+  nav[aria-label="Mobile navigation"] a,
+  nav[aria-label="Mobile navigation"] button,
+  nav[aria-label="Additional destinations and page controls"] a,
+  nav[aria-label="Additional destinations and page controls"] button
+) {
+  border-radius: 15px;
+}
+
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .primaryLink,
+  .side-nav a,
+  .sidebarAction,
+  .mobileLink,
+  .moreTrigger,
+  .desktopMoreTrigger,
+  .moreLink,
+  nav[aria-label="Main navigation"] a,
+  nav[aria-label="Mobile navigation"] a,
+  nav[aria-label="Mobile navigation"] button
+) {
+  color: #514b57;
+}
+
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  .primaryLink,
+  .side-nav a,
+  .sidebarAction,
+  .mobileLink,
+  .moreTrigger,
+  .desktopMoreTrigger,
+  .moreLink,
+  nav[aria-label="Main navigation"] a,
+  nav[aria-label="Mobile navigation"] a,
+  nav[aria-label="Mobile navigation"] button
+) {
+  color: #e4e0e8;
+}
+
+/* Muted selected and hover states: visible without glowing purple. */
+body:not(.tizibane-call-active) .app-layout :is(
+  .primaryLink[aria-current="page"],
+  .side-nav a[aria-current="page"],
+  .mobileLink[aria-current="page"],
+  .moreLink[aria-current="page"],
+  nav[aria-label="Main navigation"] a[aria-current="page"],
+  nav[aria-label="Mobile navigation"] a[aria-current="page"]
+) {
+  background: var(--tz-accent-soft) !important;
+  color: var(--tz-accent-strong) !important;
+  border-color: var(--tz-border) !important;
+  box-shadow: 0 2px 6px rgba(45, 39, 52, .06) !important;
+}
+
+body:not(.tizibane-call-active) .app-layout :is(
+  .primaryLink:hover,
+  .side-nav a:hover,
+  .sidebarAction:hover,
+  .mobileLink:hover,
+  .moreLink:hover
+) {
+  background: var(--tz-accent-soft);
+  color: var(--tz-accent-strong);
+}
+
+/* Softer fields and menus, while preserving clear boundaries and focus. */
+body:not(.tizibane-call-active) .app-layout :is(
+  input:not([type="file"]),
+  select,
+  textarea,
+  .comment-form input,
+  .composer textarea
+) {
+  border-color: var(--tz-border);
+  border-radius: 15px;
+}
+
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  input:not([type="file"]),
+  select,
+  textarea,
+  .comment-form input,
+  .composer textarea
+) {
+  background-color: #ffffff;
+  color: #302d34;
+}
+
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  input:not([type="file"]),
+  select,
+  textarea,
+  .comment-form input,
+  .composer textarea
+) {
+  background-color: #1d1c22;
+  color: #f0eef2;
+}
+
+body:not(.tizibane-call-active) .app-layout :is(
+  input:not([type="file"]),
+  select,
+  textarea,
+  button,
+  a[role="button"],
+  [role="button"],
+  [role="tab"],
+  [role="switch"]
+):focus-visible {
+  outline-color: var(--tz-focus);
+}
+
+/* Keep existing text contrast strong and avoid decorative all-caps overload. */
+body:not(.tizibane-call-active) .app-layout :is(
+  .sidebarFoot,
+  .sidebar-foot,
+  .sectionLabel,
+  .section-label,
+  .muted,
+  .field-help
+) {
+  color: var(--tz-muted);
+}
+
+/* Respect reduced-motion settings; this layer adds no new motion. */
+@media (prefers-reduced-motion: reduce) {
+  body:not(.tizibane-call-active) .app-layout *,
+  body:not(.tizibane-call-active) .app-layout *::before,
+  body:not(.tizibane-call-active) .app-layout *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
