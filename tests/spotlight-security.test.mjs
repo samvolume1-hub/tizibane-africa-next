@@ -159,3 +159,33 @@ test("Spotlight edit uploads verify the returned storage path and previews revok
   assert.match(editor, /URL\.revokeObjectURL\(url\)/);
   assert.doesNotMatch(editor, /useMemo/);
 });
+
+
+test("official Spotlight deletion is admin-only, scoped to its own artwork, and distinct from archive", async () => {
+  const actions = await readFile("src/app/home/premium/spotlight-actions.ts", "utf8");
+  const admin = await readFile("src/app/home/premium/admin/page.tsx", "utf8");
+  const deletion = actions.slice(actions.indexOf("export async function deleteSpotlightCompanyReview"), actions.indexOf("export async function moderateSpotlightSubmission"));
+  assert.match(deletion, /requireSpotlightAdmin\(\)/);
+  assert.match(deletion, /from\("spotlight_company_reviews"\)[\s\S]*?\.select\("id,title,image_paths"\)/);
+  assert.match(deletion, /storage\.from\("spotlight-official"\)\.remove\(paths\)/);
+  assert.match(deletion, /path\.startsWith\(\x60\$\{id\}\/\x60\)/);
+  assert.match(deletion, /\.delete\(\)\.eq\("id", id\)/);
+  assert.match(deletion, /if \(cleanupError\)[\s\S]*?The%20post%20was%20kept/);
+  assert.match(admin, /Delete Spotlight/);
+  assert.match(admin, /PERMANENTLY DELETE/);
+  assert.match(admin, /Archive is a separate action/);
+  assert.match(admin, /setSpotlightCompanyReviewStatus/);
+});
+
+test("Spotlight provider controls hand YouTube actions to YouTube and never claim an unconfirmed success", async () => {
+  const media = await readFile("src/components/spotlight-publishing.tsx", "utf8");
+  assert.match(media, /youtubeLikeUrl: watchUrl/);
+  assert.match(media, /youtubeSubscribeUrl: \x60\$\{channelUrl\}\?sub_confirmation=1\x60/);
+  assert.match(media, /Like on YouTube/);
+  assert.match(media, /Subscribe on YouTube/);
+  assert.match(media, /Like unavailable/);
+  assert.match(media, /Subscribe unavailable/);
+  assert.match(media, /TIZIBANE does not like or subscribe on your behalf/);
+  assert.doesNotMatch(media, /Liked successfully|Subscribed successfully|setLiked|setSubscribed/);
+  assert.match(media, /Open on \$\{source\.provider\}/);
+});
