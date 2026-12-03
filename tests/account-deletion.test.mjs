@@ -50,6 +50,9 @@ test("Settings exposes self-deletion and a separate admin account manager withou
   assert.match(panel, /Permanently delete my account/);
   assert.match(panel, /typedWord !== "DELETE"/);
   assert.match(manager, /Confirm permanent deletion/);
+  assert.match(manager, /Reason for administrator deletion/);
+  assert.match(manager, /reason\.trim\(\)/);
+  assert.match(manager, /reason,\s*\}/);
   assert.match(manager, /Protected administrator/);
   assert.match(adminPage, /is_current_platform_admin/);
   assert.match(adminPage, /AdminAccountManager/);
@@ -96,6 +99,8 @@ test("deletion removes orphaned cross-member references without erasing shared c
   const migration = await readFile("supabase/migrations/20261202170100_account_deletion_reference_cleanup.sql", "utf8");
   assert.match(migration, /community_activity a[\s\S]*target_type = 'post'/);
   assert.match(migration, /notifications n[\s\S]*actor_id = old\.id[\s\S]*subject_id = old\.id[\s\S]*message_id/);
+  assert.match(migration, /f\.requester_id = old\.id or f\.recipient_id = old\.id/);
+  assert.match(migration, /c\.created_by = old\.id[\s\S]*g\.owner_id = old\.id/);
   assert.match(migration, /f\.requester_id = old\.id or f\.recipient_id = old\.id/);
   assert.match(migration, /c\.created_by = old\.id[\s\S]*g\.owner_id = old\.id/);
   assert.match(migration, /conversation_unread_counts u[\s\S]*c\.created_by = old\.id/);
