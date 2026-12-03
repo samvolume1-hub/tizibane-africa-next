@@ -161,7 +161,11 @@ export function SpotlightSubmissionCentre() {
     try {
       const response = await fetch("/api/spotlight-publication", { cache: "no-store" });
       const data = await response.json() as PublicationResponse;
-      if (!response.ok) throw new Error(data.error || "Submission status is unavailable.");
+      if (!response.ok) {
+        if (response.status === 401) setAuthenticated(false);
+        throw new Error(data.error || "Submission status is unavailable.");
+      }
+      setError("");
       setAuthenticated(data.authenticated);
       setSubmissions(data.submissions ?? []);
     } catch (reason) {
@@ -198,7 +202,7 @@ export function SpotlightSubmissionCentre() {
         else setError(data.error || "Your submission could not be saved.");
         return;
       }
-      if (data.submission) setSubmissions(current => [data.submission!, ...current]);
+      if (data.submission) setSubmissions(current => [data.submission!, ...current.filter(item => item.id !== data.submission!.id)]);
       setMessage("Your work has been received. It is private while our team reviews it and will only appear publicly after approval.");
       setTitle(""); setPublicUrl(""); setNote(""); setFiles([]); setEditingSubmissionId(null);
       setAuthenticated(true);
