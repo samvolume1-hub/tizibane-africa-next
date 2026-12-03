@@ -14,14 +14,24 @@ const extensions: Record<string, string> = {
 };
 
 async function hasValidImageSignature(file: File) {
-  const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
-  if (file.type === "image/jpeg") return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
-  if (file.type === "image/png") return bytes.length >= 8 &&
-    bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 &&
-    bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a;
-  if (file.type === "image/webp") return bytes.length >= 12 &&
-    String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" &&
-    String.fromCharCode(...bytes.slice(8, 12)) === "WEBP";
+  const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  if (file.type === "image/jpeg") {
+    if (header.length < 3 || header[0] !== 0xff || header[1] !== 0xd8 || header[2] !== 0xff || file.size < 4) return false;
+    const end = new Uint8Array(await file.slice(-2).arrayBuffer());
+    return end[0] === 0xff && end[1] === 0xd9;
+  }
+  if (file.type === "image/png") {
+    if (header.length < 8 || header[0] !== 0x89 || header[1] !== 0x50 || header[2] !== 0x4e || header[3] !== 0x47 ||
+        header[4] !== 0x0d || header[5] !== 0x0a || header[6] !== 0x1a || header[7] !== 0x0a || file.size < 20) return false;
+    const end = new Uint8Array(await file.slice(-8).arrayBuffer());
+    return String.fromCharCode(...end.slice(4)) === "IEND";
+  }
+  if (file.type === "image/webp") {
+    if (header.length < 12) return false;
+    const declaredSize = new DataView(header.buffer).getUint32(4, true);
+    return String.fromCharCode(...header.slice(0, 4)) === "RIFF" &&
+      String.fromCharCode(...header.slice(8, 12)) === "WEBP" && declaredSize === file.size - 8;
+  }
   return false;
 }
 
@@ -103,7 +113,8 @@ export async function PUT(request: Request) {
   const { data: current, error: readError } = await supabase.from("spotlight_company_reviews")
     .select("id,image_paths,status,published_at,updated_at").eq("id", id).maybeSingle();
   if (readError || !current) return NextResponse.json({ error: "The official Spotlight post could not be found." }, { status: 404 });
-  const oldPaths = (current.image_paths ?? []) as string[];
+  if (!Array.isArray(current.image_paths)) return NextResponse.json({ error: "This post has an invalid image list. No changes were made." }, { status: 409 });
+  const oldPaths = current.image_paths as string[];
   const safePath = new RegExp(`^${id}/[A-Za-z0-9_-]+\\.(?:jpg|png|webp)$`, "i");
   if (oldPaths.length !== 4 || oldPaths.some(path => typeof path !== "string" || !safePath.test(path)) || new Set(oldPaths).size !== 4) {
     return NextResponse.json({ error: "This post does not have four safely managed images. No changes were made." }, { status: 409 });
@@ -143,7 +154,10 @@ export async function PUT(request: Request) {
       contentType: file.type, cacheControl: "3600", upsert: false,
     });
     if (error) {
-      if (uploadedPaths.length) await supabase.storage.from("spotlight-official").remove(uploadedPaths);
+      if (uploadedPaths.length) {
+        const { error: rollbackError } = await supabase.storage.from("spotlight-official").remove(uploadedPaths);
+        if (rollbackError) console.error("[spotlight-edit] Upload rollback cleanup failed", { postId: id, paths: uploadedPaths, error: rollbackError.message });
+      }
       return NextResponse.json({ error: "A replacement image could not be uploaded. The saved post and its existing images were left unchanged." }, { status: 500 });
     }
     uploadedPaths.push(newPath);
@@ -160,7 +174,11 @@ export async function PUT(request: Request) {
   }).eq("id", id).eq("updated_at", expectedUpdatedAt).select("id").maybeSingle();
 
   if (saveError || !saved) {
-    if (uploadedPaths.length) await supabase.storage.from("spotlight-official").remove(uploadedPaths);
+    if (uploadedPaths.length) {
+      const { error: rollbackError } = await supabase.storage.from("spotlight-official").remove(uploadedPaths);
+      if (rollbackError) console.error("[spotlight-edit] Save rollback cleanup failed", { postId: id, paths: uploadedPaths, error: rollbackError.message });
+    }
+    if (!saveError && !saved) return NextResponse.json({ error: "This Spotlight post changed while you were saving. Refresh the editor and try again." }, { status: 409 });
     return NextResponse.json({ error: "The Spotlight update could not be saved. The existing post and images remain unchanged." }, { status: 500 });
   }
 
@@ -168,7 +186,10 @@ export async function PUT(request: Request) {
   let warning: string | undefined;
   if (replacedOldPaths.length) {
     const { error: cleanupError } = await supabase.storage.from("spotlight-official").remove(replacedOldPaths);
-    if (cleanupError) warning = "Your post was saved, but one or more old image files could not be cleaned up. Please contact support before retrying.";
+    if (cleanupError) {
+      console.error("[spotlight-edit] Replaced image cleanup failed", { postId: id, paths: replacedOldPaths, error: cleanupError.message });
+      warning = "Your post was saved, but one or more old image files could not be cleaned up. The issue has been logged for administrator review.";
+    }
   }
 
   revalidatePath("/home");
