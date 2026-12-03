@@ -60,7 +60,7 @@ export async function deleteSpotlightCompanyReview(formData: FormData) {
     redirect("/home/premium/admin?spotlightError=Artwork%20references%20failed%20safety%20checks.%20No%20content%20was%20deleted.");
   }
 
-  const { data: audit, error: auditError } = await supabase.from("admin_content_deletion_audit").insert({ actor_id: user.id, content_type: "spotlight_official", content_id: id, content_title: review.title, content_status: "official", storage_bucket: "spotlight-official", storage_paths: paths, outcome: "started" }).select("id").single();
+  const { data: audit, error: auditError } = await supabase.from("admin_content_deletion_audit").insert({ actor_id: user.id, content_type: "spotlight_official", content_id: id, content_title: review.title, content_status: review.status, storage_bucket: "spotlight-official", storage_paths: paths, outcome: "started" }).select("id").single();
   if (auditError || !audit) redirect("/home/premium/admin?spotlightError=Could%20not%20create%20the%20required%20deletion%20audit.%20Nothing%20was%20deleted.");
 
   // Remove only the artwork explicitly attached to this one official post.
@@ -75,6 +75,7 @@ export async function deleteSpotlightCompanyReview(formData: FormData) {
       const { error: archiveError } = await supabase.from("spotlight_company_reviews")
         .update({ status: "archived", updated_at: new Date().toISOString() }).eq("id", id);
       if (archiveError) console.error("[spotlight-delete] Could not hide post after artwork cleanup failure", { postId: id, error: archiveError.message });
+      else await supabase.from("admin_content_deletion_audit").update({ content_status: "archived" }).eq("id", audit.id);
       refreshSpotlight(id);
       redirect("/home/premium/admin?spotlightError=Artwork%20cleanup%20was%20incomplete.%20The%20post%20has%20been%20archived%20where%20possible%20and%20remains%20available%20for%20administrator%20retry.");
     }
@@ -89,6 +90,7 @@ export async function deleteSpotlightCompanyReview(formData: FormData) {
     const { error: archiveError } = await supabase.from("spotlight_company_reviews")
       .update({ status: "archived", updated_at: new Date().toISOString() }).eq("id", id);
     if (archiveError) console.error("[spotlight-delete] Could not hide post after failed deletion", { postId: id, error: archiveError.message });
+    else await supabase.from("admin_content_deletion_audit").update({ content_status: "archived" }).eq("id", audit.id);
     refreshSpotlight(id);
     redirect("/home/premium/admin?spotlightError=Artwork%20was%20removed%20but%20the%20post%20record%20could%20not%20be%20deleted.%20It%20has%20been%20archived%20where%20possible%20and%20remains%20available%20for%20administrator%20retry.");
   }
@@ -196,14 +198,14 @@ export async function retrySpotlightDeletionCleanup(formData: FormData) {
 
   if (audit.content_type === "spotlight_submission") {
     const { data: submission, error } = await supabase.from("spotlight_submissions")
-      .select("id,image_paths,updated_at").eq("id", audit.content_id).maybeSingle();
+      .select("id,title,status,image_paths,updated_at").eq("id", audit.content_id).maybeSingle();
     if (error) {
       await supabase.from("admin_content_deletion_audit").update({ outcome: "database_failed", details: error.message }).eq("id", audit.id);
       redirect("/home/premium/admin?spotlightError=Could%20not%20verify%20the%20submission%20record%20for%20retry");
     }
-    if (submission && JSON.stringify(submission.image_paths ?? []) !== JSON.stringify(paths)) {
-      await supabase.from("admin_content_deletion_audit").update({ outcome: "database_failed", details: "Current artwork paths differ from the audited deletion scope; manual review required." }).eq("id", audit.id);
-      redirect("/home/premium/admin?spotlightError=Submission%20artwork%20changed.%20Automatic%20retry%20was%20stopped%20to%20protect%20new%20files.");
+    if (submission && (JSON.stringify(submission.image_paths ?? []) !== JSON.stringify(paths) || submission.title !== audit.content_title || submission.status !== audit.content_status)) {
+      await supabase.from("admin_content_deletion_audit").update({ outcome: "database_failed", details: "Submission title, status or artwork references differ from the audited deletion snapshot; manual review required." }).eq("id", audit.id);
+      redirect("/home/premium/admin?spotlightError=Submission%20content%20changed.%20Automatic%20retry%20was%20stopped.");
     }
     if (submission) {
       const { error: rpcError } = await supabase.rpc("admin_delete_spotlight_submission", { p_submission_id: audit.content_id, p_expected_updated_at: submission.updated_at });
@@ -214,14 +216,14 @@ export async function retrySpotlightDeletionCleanup(formData: FormData) {
     }
   } else {
     const { data: review, error } = await supabase.from("spotlight_company_reviews")
-      .select("id,image_paths,updated_at").eq("id", audit.content_id).maybeSingle();
+      .select("id,title,status,image_paths,updated_at").eq("id", audit.content_id).maybeSingle();
     if (error) {
       await supabase.from("admin_content_deletion_audit").update({ outcome: "database_failed", details: error.message }).eq("id", audit.id);
       redirect("/home/premium/admin?spotlightError=Could%20not%20verify%20the%20official%20post%20for%20retry");
     }
-    if (review && JSON.stringify(review.image_paths ?? []) !== JSON.stringify(paths)) {
-      await supabase.from("admin_content_deletion_audit").update({ outcome: "database_failed", details: "Current artwork paths differ from the audited deletion scope; manual review required." }).eq("id", audit.id);
-      redirect("/home/premium/admin?spotlightError=Official%20artwork%20changed.%20Automatic%20retry%20was%20stopped%20to%20protect%20new%20files.");
+    if (review && (JSON.stringify(review.image_paths ?? []) !== JSON.stringify(paths) || review.title !== audit.content_title || review.status !== audit.content_status)) {
+      await supabase.from("admin_content_deletion_audit").update({ outcome: "database_failed", details: "Official post title, status or artwork references differ from the audited deletion snapshot; manual review required." }).eq("id", audit.id);
+      redirect("/home/premium/admin?spotlightError=Official%20post%20content%20changed.%20Automatic%20retry%20was%20stopped.");
     }
     if (review) {
       const { data: deleted, error: deleteError } = await supabase.from("spotlight_company_reviews").delete()
