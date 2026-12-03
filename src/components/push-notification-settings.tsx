@@ -64,7 +64,7 @@ export function PushNotificationSettings({ vapidPublicKey, userId }: Props) {
     if (!vapidPublicKey || state === "working") return;
     if (isIosHomeScreenApp()) {
       setIosInstallRequired(true);
-      setMessage("On iPhone or iPad, first add TIZIBANE to your Home Screen, then open it from its new icon and enable notifications here.");
+      setMessage("On iPhone or iPad, add TIZIBANE to your Home Screen. Open the new icon to turn on alerts.");
       return;
     }
     setState("working");
@@ -122,10 +122,10 @@ export function PushNotificationSettings({ vapidPublicKey, userId }: Props) {
       }
       try { window.localStorage.removeItem(OWNER_STORAGE_KEY); } catch { /* Ignore unavailable local storage. */ }
       setState("off");
-      setMessage("Push notifications are switched off on this device.");
+      setMessage("Alerts are off on this device.");
     } catch {
       setState("error");
-      setMessage("We could not switch off notifications on this device. Please try again.");
+      setMessage("Couldn't turn off alerts. Try again.");
     }
   }
 
@@ -173,7 +173,7 @@ export function PushNotificationSettings({ vapidPublicKey, userId }: Props) {
       )}
       {state === "not-configured" && <p style={{ color: "#f1d7a6", fontSize: 12, margin: "12px 0 0" }}>Phone alerts aren't ready yet.</p>}
       {state === "unsupported" && <p style={{ color: "#f1d7a6", fontSize: 12, margin: "12px 0 0" }}>This browser can't show push alerts. Try an updated Chrome, Edge, Firefox or Safari.</p>}
-      {iosInstallRequired && <p style={{ color: "rgba(255,255,255,.76)", fontSize: 12, lineHeight: 1.6, margin: "12px 0 0" }}>For iPhone and iPad, add TIZIBANE to your Home Screen and open it from that icon before enabling notifications.</p>}
+      {iosInstallRequired && <p style={{ color: "rgba(255,255,255,.76)", fontSize: 12, lineHeight: 1.6, margin: "12px 0 0" }}>On iPhone or iPad, add TIZIBANE to your Home Screen. Open the new icon to turn on alerts.</p>}
       {message && <p role="status" aria-live="polite" style={{ color: "rgba(255,255,255,.82)", fontSize: 12, lineHeight: 1.6, margin: "12px 0 0" }}>{message}</p>}
     </section>
   );
