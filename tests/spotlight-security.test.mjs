@@ -235,3 +235,21 @@ test("administrator Spotlight official and community deletion remain separate st
   assert.match(community, /storage\.from\("spotlight-submissions"\)/);
   assert.doesNotMatch(community, /spotlight-official/);
 });
+
+
+test("Spotlight deletion retry is limited to audited paths and stops when content artwork changes", async () => {
+  const action = await readFile("src/app/home/premium/spotlight-actions.ts", "utf8");
+  const admin = await readFile("src/app/home/premium/admin/page.tsx", "utf8");
+  const retry = action.slice(action.indexOf("export async function retrySpotlightDeletionCleanup"));
+  assert.match(retry, /requireSpotlightAdmin\(\)/);
+  assert.match(retry, /\["storage_failed","database_failed"\]/);
+  assert.match(retry, /audit\.storage_bucket !== expectedBucket/);
+  assert.match(retry, /new Set\(paths\)\.size !== paths\.length/);
+  assert.match(retry, /JSON\.stringify\(review\.image_paths/);
+  assert.match(retry, /JSON\.stringify\(submission\.image_paths/);
+  assert.match(retry, /admin_delete_spotlight_submission/);
+  assert.match(retry, /updated_at/);
+  assert.match(retry, /Retry cleanup/);
+  assert.match(admin, /retrySpotlightDeletionCleanup/);
+  assert.match(admin, /The retry will stop without deleting the new content/);
+});
