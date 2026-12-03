@@ -141,7 +141,12 @@ export async function PUT(request: Request) {
   } else {
     for (let index = 0; index < 4; index += 1) {
       const value = formData.get(`image_${index}`);
-      if (value instanceof File && value.size > 0) slots.push({ index, file: value });
+      if (value instanceof File) {
+        if (value.size === 0) {
+          return NextResponse.json({ error: `Replacement image ${index + 1} is empty. Choose a non-empty JPG, PNG or WebP file.` }, { status: 400 });
+        }
+        slots.push({ index, file: value });
+      }
     }
   }
   if (slots.some(({ file }) => !extensions[file.type] || file.size > MAX_IMAGE_BYTES) ||
@@ -181,7 +186,7 @@ export async function PUT(request: Request) {
 
   if (saveError || !saved) {
     if (uploadedPaths.length) {
-      const { error: rollbackError } = await supabase.storage.from("spotlight-official").remove(uploadedPaths);
+      const { error: rollbackError } = await removeSpotlightPathsWithRetry(supabase, uploadedPaths);
       if (rollbackError) console.error("[spotlight-edit] Save rollback cleanup failed", { postId: id, paths: uploadedPaths, error: rollbackError.message });
     }
     if (!saveError && !saved) return NextResponse.json({ error: "This Spotlight post changed while you were saving. Refresh the editor and try again." }, { status: 409 });
