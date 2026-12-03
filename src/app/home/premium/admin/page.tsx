@@ -32,8 +32,8 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
 
   const [companyReviewsResult, pendingSubmissionsResult, recentSubmissionHistoryResult] = await Promise.all([
     supabase.from("spotlight_company_reviews").select("id,title,company_name,category,body,source_url,image_paths,expires_at,status,is_pinned,published_at,created_at,updated_at").order("created_at", { ascending: false }).limit(50),
-    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at", { count: "exact" }).eq("status", "pending").order("created_at", { ascending: true }).limit(100),
-    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at").neq("status", "pending").order("created_at", { ascending: false }).limit(50),
+    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at", { count: "exact" }).eq("status", "pending").order("created_at", { ascending: true }).limit(500),
+    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at").neq("status", "pending").order("created_at", { ascending: false }).limit(500),
   ]);
   const companyReviews = companyReviewsResult.data;
   const submissions = [...(pendingSubmissionsResult.data ?? []), ...(recentSubmissionHistoryResult.data ?? [])];
