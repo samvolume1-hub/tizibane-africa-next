@@ -104,5 +104,5 @@ test("public Welcome and Login remain outside the refinement scope", () => {
   const login = readFileSync(resolve(root, "src/app/login/page.tsx"), "utf8");
   assert.doesNotMatch(welcome, /app-layout/);
   assert.doesNotMatch(login, /app-layout/);
-  assert.doesNotMatch(css, /\\.auth-wrap|\\.auth-card|\\.login-page|\\.landing-page/);
+  assert.doesNotMatch(css, /\.auth-wrap|\.auth-card|\.login-page|\.landing-page/);
 });
