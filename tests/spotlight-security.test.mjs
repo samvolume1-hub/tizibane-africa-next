@@ -64,3 +64,43 @@ test("Spotlight admin editor supports editing, four image previews, per-image an
   assert.match(editor, /router\.refresh\(\)/);
   assert.match(editor, /1 MB each/);
 });
+
+
+test("Spotlight edit validation accepts normal numeric headers and ISO calendar dates", async () => {
+  const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
+  const updateRoute = route.slice(route.indexOf("export async function PUT"), route.indexOf("export async function POST"));
+  assert.match(updateRoute, /!\/\^\\d\+\$\/\.test\(contentLength\)/);
+  assert.match(updateRoute, /\/\^\\d\{4\}-\\d\{2\}-\\d\{2\}\$\/\.test\(expiryInput\)/);
+  assert.match(updateRoute, /Number\(contentLength\) > maxUpdateBytes/);
+  assert.match(updateRoute, /totalBytes > maxUpdateBytes/);
+});
+
+test("Spotlight edits use optimistic concurrency and canonical record and storage path validation", async () => {
+  const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
+  const updateRoute = route.slice(route.indexOf("export async function PUT"), route.indexOf("export async function POST"));
+  assert.match(updateRoute, /expected_updated_at/);
+  assert.match(updateRoute, /\.eq\("updated_at", expectedUpdatedAt\)/);
+  assert.match(updateRoute, /\[0-9a-f\]\{8\}-\[0-9a-f\]\{4\}/);
+  assert.match(updateRoute, /new Set\(oldPaths\)\.size !== 4/);
+  assert.match(updateRoute, /safePath\.test\(path\)/);
+  assert.match(updateRoute, /status: 409/);
+});
+
+test("Spotlight image checks validate file endings or declared RIFF size and log failed cleanup", async () => {
+  const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
+  assert.match(route, /file\.slice\(-2\)/);
+  assert.match(route, /file\.slice\(-8\)/);
+  assert.match(route, /declaredSize === file\.size - 8/);
+  assert.match(route, /Upload rollback cleanup failed/);
+  assert.match(route, /Save rollback cleanup failed/);
+  assert.match(route, /Replaced image cleanup failed/);
+});
+
+test("Spotlight editor warns before discarding changes and identifies selected replacements", async () => {
+  const editor = await readFile("src/components/spotlight-edit-form.tsx", "utf8");
+  assert.match(editor, /You have unsaved Spotlight changes/);
+  assert.match(editor, /window\.confirm/);
+  assert.match(editor, /beforeunload/);
+  assert.match(editor, /Replacement selected/);
+  assert.match(editor, /expected_updated_at/);
+});
