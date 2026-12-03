@@ -25,6 +25,134 @@ async function hasValidImageSignature(file: File) {
   return false;
 }
 
+
+export async function PUT(request: Request) {
+  const maxUpdateBytes = 4 * MAX_IMAGE_BYTES + 128 * 1024;
+  const contentLength = request.headers.get("content-length");
+  if (contentLength !== null && (!/^\\d+$/.test(contentLength) || Number(contentLength) > maxUpdateBytes)) {
+    return NextResponse.json({ error: "The update is too large. Four images of up to 1 MB each are supported." }, { status: 413 });
+  }
+  try {
+    const origin = request.headers.get("origin");
+    if (!origin || new URL(origin).origin !== new URL(request.url).origin) {
+      return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
+    }
+  } catch {
+    return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
+  }
+
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ error: "Please sign in again." }, { status: 401 });
+  const { data: isAdmin, error: adminError } = await supabase.rpc("is_current_platform_admin");
+  if (adminError || !isAdmin) return NextResponse.json({ error: "Administrator access only." }, { status: 403 });
+
+  let formData: FormData;
+  try { formData = await request.formData(); }
+  catch { return NextResponse.json({ error: "The Spotlight update could not be read." }, { status: 400 }); }
+
+  const id = String(formData.get("id") ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return NextResponse.json({ error: "Invalid Spotlight record." }, { status: 400 });
+
+  const title = String(formData.get("title") ?? "").trim();
+  const companyName = String(formData.get("company_name") ?? "").trim();
+  const category = String(formData.get("category") ?? "").trim();
+  const body = String(formData.get("body") ?? "").trim();
+  const sourceUrl = String(formData.get("source_url") ?? "").trim();
+  const status = String(formData.get("status") ?? "");
+  const expiryInput = String(formData.get("expires_on") ?? "").trim();
+  const validExpiry = /^\\d{4}-\\d{2}-\\d{2}$/.test(expiryInput) &&
+    Number.isFinite(Date.parse(`${expiryInput}T00:00:00.000Z`)) &&
+    new Date(`${expiryInput}T00:00:00.000Z`).toISOString().slice(0, 10) === expiryInput;
+  const expiresAt = validExpiry ? new Date(`${expiryInput}T23:59:59.999Z`) : null;
+  if (title.length < 3 || title.length > 140 || companyName.length < 2 || companyName.length > 100 ||
+      category.length < 2 || category.length > 60 || body.length < 20 || body.length > 5000 ||
+      !["draft", "published", "archived"].includes(status) || !expiresAt ||
+      !Number.isFinite(expiresAt.getTime()) || expiresAt.getTime() <= Date.now()) {
+    return NextResponse.json({ error: "Check the title, company, category, feature text, status and future expiry date." }, { status: 400 });
+  }
+  if (sourceUrl.length > 1000) return NextResponse.json({ error: "The source link is too long." }, { status: 400 });
+  if (sourceUrl) {
+    try {
+      const url = new URL(sourceUrl);
+      if (url.protocol !== "https:" || url.username || url.password) throw new Error();
+    } catch { return NextResponse.json({ error: "The source link must be a valid HTTPS URL." }, { status: 400 }); }
+  }
+
+  const { data: current, error: readError } = await supabase.from("spotlight_company_reviews")
+    .select("id,image_paths,status,published_at").eq("id", id).maybeSingle();
+  if (readError || !current) return NextResponse.json({ error: "The official Spotlight post could not be found." }, { status: 404 });
+  const oldPaths = (current.image_paths ?? []) as string[];
+  if (oldPaths.length !== 4 || oldPaths.some(path => typeof path !== "string" || !path.startsWith(`${id}/`))) {
+    return NextResponse.json({ error: "This post does not have four safely managed images. No changes were made." }, { status: 409 });
+  }
+
+  const replaceAll = String(formData.get("replace_all_images") ?? "") === "true";
+  const slots: Array<{ index: number; file: File }> = [];
+  if (replaceAll) {
+    const entries = formData.getAll("images");
+    const files = entries.filter((value): value is File => value instanceof File && value.size > 0);
+    if (entries.length !== 4 || files.length !== 4) return NextResponse.json({ error: "Select exactly four replacement images." }, { status: 400 });
+    files.forEach((file, index) => slots.push({ index, file }));
+  } else {
+    for (let index = 0; index < 4; index += 1) {
+      const value = formData.get(`image_${index}`);
+      if (value instanceof File && value.size > 0) slots.push({ index, file: value });
+    }
+  }
+  if (slots.some(({ file }) => !extensions[file.type] || file.size > MAX_IMAGE_BYTES) ||
+      slots.reduce((total, slot) => total + slot.file.size, 0) > 4 * MAX_IMAGE_BYTES) {
+    return NextResponse.json({ error: "Use JPG, PNG or WebP replacement images up to 1 MB each." }, { status: 400 });
+  }
+  if (slots.length && !(await Promise.all(slots.map(({ file }) => hasValidImageSignature(file)))).every(Boolean)) {
+    return NextResponse.json({ error: "One or more replacement files are not valid JPG, PNG or WebP images." }, { status: 400 });
+  }
+
+  const nextPaths = [...oldPaths];
+  const uploadedPaths: string[] = [];
+  for (const { index, file } of slots) {
+    const newPath = `${id}/${crypto.randomUUID()}.${extensions[file.type]}`;
+    const { error } = await supabase.storage.from("spotlight-official").upload(newPath, file, {
+      contentType: file.type, cacheControl: "3600", upsert: false,
+    });
+    if (error) {
+      if (uploadedPaths.length) await supabase.storage.from("spotlight-official").remove(uploadedPaths);
+      return NextResponse.json({ error: "A replacement image could not be uploaded. The saved post and its existing images were left unchanged." }, { status: 500 });
+    }
+    uploadedPaths.push(newPath);
+    nextPaths[index] = newPath;
+  }
+
+  const now = new Date().toISOString();
+  const { data: saved, error: saveError } = await supabase.from("spotlight_company_reviews").update({
+    title, company_name: companyName, category, body, source_url: sourceUrl || null,
+    expires_at: expiresAt.toISOString(), status,
+    published_at: status === "published" ? (current.status === "published" && current.published_at ? current.published_at : now) : null,
+    is_pinned: String(formData.get("is_pinned") ?? "") === "on",
+    image_paths: nextPaths, updated_at: now,
+  }).eq("id", id).select("id").maybeSingle();
+
+  if (saveError || !saved) {
+    if (uploadedPaths.length) await supabase.storage.from("spotlight-official").remove(uploadedPaths);
+    return NextResponse.json({ error: "The Spotlight update could not be saved. The existing post and images remain unchanged." }, { status: 500 });
+  }
+
+  const replacedOldPaths = slots.map(({ index }) => oldPaths[index]);
+  let warning: string | undefined;
+  if (replacedOldPaths.length) {
+    const { error: cleanupError } = await supabase.storage.from("spotlight-official").remove(replacedOldPaths);
+    if (cleanupError) warning = "Your post was saved, but one or more old image files could not be cleaned up. Please contact support before retrying.";
+  }
+
+  revalidatePath("/home");
+  revalidatePath("/");
+  revalidatePath("/home/connect");
+  revalidatePath("/home/premium/admin");
+  return NextResponse.json({ success: true, id, warning }, {
+    status: 200, headers: { "Cache-Control": "private, no-store" },
+  });
+}
+
 export async function POST(request: Request) {
   const contentLength = request.headers.get("content-length");
   if (contentLength !== null && (!/^\d+$/.test(contentLength) || Number(contentLength) > MAX_REQUEST_BYTES)) {
