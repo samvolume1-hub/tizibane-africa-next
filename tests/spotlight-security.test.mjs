@@ -306,3 +306,14 @@ test("Spotlight admin submission queues use deterministic 50-record pagination w
   assert.match(admin, /Reviewed history pagination/);
   assert.doesNotMatch(admin, /spotlight_submissions"[\s\S]*?\.limit\(500\)/);
 });
+
+
+test("Spotlight deletion retry refuses to remove content whose title or status changed after the audit snapshot", async () => {
+  const actions = await readFile("src/app/home/premium/spotlight-actions.ts", "utf8");
+  const retry = actions.slice(actions.indexOf("export async function retrySpotlightDeletionCleanup"));
+  assert.match(retry, /submission\.title !== audit\.content_title/);
+  assert.match(retry, /submission\.status !== audit\.content_status/);
+  assert.match(retry, /review\.title !== audit\.content_title/);
+  assert.match(retry, /review\.status !== audit\.content_status/);
+  assert.match(actions, /content_status: review\.status/);
+});
