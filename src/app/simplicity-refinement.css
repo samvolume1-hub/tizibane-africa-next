@@ -118,6 +118,8 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
 
 /* Rounded, quiet cards. Keep each card's existing layout and content. */
 body:not(.tizibane-call-active) .app-layout :is(
+  .welcome,
+  .welcome,
   .profile-editor,
   .post-card,
   .person-card,
@@ -129,6 +131,7 @@ body:not(.tizibane-call-active) .app-layout :is(
   .empty-state,
   .premium-admin-form,
   .premium-admin-list,
+  .empty-state,
   .message-composer,
   .module-section,
   .module,
@@ -164,6 +167,7 @@ html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
   .event-card,
   .premium-admin-form,
   .premium-admin-list,
+  .empty-state,
   .message-composer,
   .module-section,
   .module,
