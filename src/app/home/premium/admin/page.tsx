@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { CompressedImageForm } from "@/components/compressed-image-form";
 import { ContentMoreMenu } from "@/components/content-more-menu";
 import { createPremiumProduct, publishPremiumProduct, pausePremiumProduct, deletePremiumProduct, togglePremiumFeatured, updatePremiumProduct, replacePremiumProductPhotos } from "../actions";
-import { setSpotlightCompanyReviewStatus, deleteExpiredSpotlightCompanyReview, moderateSpotlightSubmission } from "../spotlight-actions";
+import { setSpotlightCompanyReviewStatus, deleteSpotlightCompanyReview, moderateSpotlightSubmission } from "../spotlight-actions";
 import { SpotlightImageForm } from "@/components/spotlight-image-form";
 import { SpotlightEditForm, SpotlightRefreshButton } from "@/components/spotlight-edit-form";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
@@ -134,7 +134,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
           <button type="submit" className="btn btn-primary premium-form-full">Save official Spotlight feature</button>
         </SpotlightImageForm>
       </section>
-      {params.spotlight && <div className="notice" role="status">{params.spotlight === "company-created" ? "Official Spotlight feature saved." : params.spotlight === "company-updated" ? "Official feature status updated." : params.spotlight === "company-deleted" ? "Expired Spotlight permanently deleted." : "Community submission review saved."}</div>}
+      {params.spotlight && <div className="notice" role="status">{params.spotlight === "company-created" ? "Official Spotlight feature saved." : params.spotlight === "company-updated" ? "Official feature status updated." : params.spotlight === "company-deleted" ? "Official Spotlight post and its connected artwork were permanently deleted." : "Community submission review saved."}</div>}
       {params.spotlightError && <div className="notice" role="alert">{params.spotlightError}</div>}
       <section className="premium-admin-list">
         <div className="feed-heading"><div><span className="eyebrow">OFFICIAL CONTENT</span><h2>TIZIBANE Originals</h2></div><div className="premium-admin-actions"><span className="muted">{(companyReviews ?? []).length} records · newest first</span><SpotlightRefreshButton/></div></div>
@@ -144,7 +144,11 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
             return <article className="premium-admin-item" key={review.id}>
               <div><strong>{review.title}</strong><p>{review.company_name} · {review.category}</p><span className={`premium-status premium-status-${expired ? "expired" : review.status}`}>{expired ? "expired" : review.status}</span> {review.is_pinned && <span className="premium-status">Featured</span>}<small>Added {new Date(review.created_at).toLocaleDateString("en-ZM")} · {review.image_paths?.length ?? 0}/4 carousel images</small><small>{review.expires_at ? `Expires ${new Date(review.expires_at).toLocaleDateString("en-ZM")}` : "Legacy feature · no expiry set"}</small><p>{review.body.slice(0,220)}{review.body.length>220?"…":""}</p></div>
               <div className="premium-admin-actions">
-                {expired ? <form action={deleteExpiredSpotlightCompanyReview}><input type="hidden" name="id" value={review.id}/><ConfirmSubmitButton className="btn danger-action" label="Permanently delete expired Spotlight" pendingLabel="Deleting…" confirmMessage="Permanently delete this expired Spotlight and its four carousel images? This cannot be undone.">Delete permanently</ConfirmSubmitButton></form> : <>
+                <form action={deleteSpotlightCompanyReview}>
+                  <input type="hidden" name="id" value={review.id}/>
+                  <ConfirmSubmitButton className="btn danger-action" label={`Delete Spotlight: ${review.title}`} pendingLabel="Deleting…" confirmMessage={`Permanently delete “${review.title}” from TIZIBANE Originals? This removes its artwork from spotlight-official, its official post record, and explicitly linked Spotlight notifications/activity references. This cannot be undone.`}>Delete Spotlight</ConfirmSubmitButton>
+                </form>
+                {!expired && <>
                   {review.status !== "published" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="published"/><PendingIconButton className="btn btn-primary" label="Publish company review" pendingLabel="Publishing…">Publish</PendingIconButton></form>}
                   {review.status === "published" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="archived"/><PendingIconButton className="btn" label="Archive company review" pendingLabel="Archiving…">Archive</PendingIconButton></form>}
                   {review.status === "archived" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="draft"/><PendingIconButton className="btn" label="Return company review to draft" pendingLabel="Updating…">Return to draft</PendingIconButton></form>}
