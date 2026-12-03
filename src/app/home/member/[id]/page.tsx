@@ -119,7 +119,7 @@ export default async function MemberProfilePage({
                   {followResult.data ? "Following · Unfollow" : "＋ Follow"}
                 </PendingIconButton>
               </form>}
-              {isOwnProfile && <Link className="btn btn-primary member-profile-edit" href="/home/profile">Edit my profile</Link>}
+              {isOwnProfile && <Link className="btn btn-primary member-profile-edit" href="/home/profile">Edit profile</Link>}
             </div>
           </section>
           {profile.bio && <section className="member-profile-bio"><span className="eyebrow">ABOUT</span><p>{profile.bio}</p></section>}
