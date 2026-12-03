@@ -55,6 +55,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
   const currentPendingPage = Math.min(pendingPage, pendingPageCount);
   const currentHistoryPage = Math.min(historyPage, historyPageCount);
   const submissionPageHref = (pending: number, history: number) => `/home/premium/admin?pendingPage=${pending}&historyPage=${history}`;
+  if (pendingPage !== currentPendingPage || historyPage !== currentHistoryPage) redirect(submissionPageHref(currentPendingPage, currentHistoryPage));
   const submissionPagination = (kind: "pending" | "history", current: number, total: number) => {
     const isPending = kind === "pending";
     const previousPending = isPending ? current - 1 : currentPendingPage;
