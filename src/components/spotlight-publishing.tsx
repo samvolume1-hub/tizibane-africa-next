@@ -46,7 +46,7 @@ function embeddedMediaSource(value: string): EmbeddedMediaSource | null {
         };
       }
 
-      const channelMatch = url.pathname.match(/^\\/(\\@[A-Za-z0-9._-]{3,30}|(?:channel|c|user)\\/[A-Za-z0-9._-]+)(?:\\/(?:videos|shorts|streams|featured|community|about|playlists))?\\/?$/);
+      const channelMatch = url.pathname.match(/^\/(@[A-Za-z0-9._-]{3,30}|(?:channel|c|user)\/[A-Za-z0-9._-]+)(?:\/(?:videos|shorts|streams|live|featured|community|about|playlists))?\/?$/);
       if (channelMatch) {
         const channelUrl = `https://www.youtube.com/${channelMatch[1]}`;
         return {
