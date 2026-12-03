@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 
 type Review = {
   id: string; title: string; companyName: string; category: string; body: string;
-  sourceUrl: string | null; expiresAt: string | null; status: string; isPinned: boolean;
+  sourceUrl: string | null; sourceChannelUrl: string | null; expiresAt: string | null; status: string; isPinned: boolean;
   imageUrls: string[]; updatedAt: string;
 };
 
@@ -23,18 +23,18 @@ export function SpotlightEditForm({ review }: { review: Review }) {
   const [companyName, setCompanyName] = useState(review.companyName);
   const [category, setCategory] = useState(review.category);
   const [body, setBody] = useState(review.body);
-  const [sourceUrl, setSourceUrl] = useState(review.sourceUrl ?? "");
+  const [sourceUrl, setSourceUrl] = useState(review.sourceUrl ?? "");\n  const [sourceChannelUrl, setSourceChannelUrl] = useState(review.sourceChannelUrl ?? "");
   const [expiresOn, setExpiresOn] = useState(review.expiresAt ? review.expiresAt.slice(0, 10) : "");
   const [status, setStatus] = useState(review.status);
   const [isPinned, setIsPinned] = useState(review.isPinned);
   const [savedUpdatedAt, setSavedUpdatedAt] = useState(review.updatedAt);
   const [baseline, setBaseline] = useState(() => ({
     title: review.title, companyName: review.companyName, category: review.category, body: review.body,
-    sourceUrl: review.sourceUrl ?? "", expiresOn: review.expiresAt ? review.expiresAt.slice(0, 10) : "",
+    sourceUrl: review.sourceUrl ?? "", sourceChannelUrl: review.sourceChannelUrl ?? "", expiresOn: review.expiresAt ? review.expiresAt.slice(0, 10) : "",
     status: review.status, isPinned: review.isPinned,
   }));
   const hasUnsavedChanges = title !== baseline.title || companyName !== baseline.companyName || category !== baseline.category ||
-    body !== baseline.body || sourceUrl !== baseline.sourceUrl || expiresOn !== baseline.expiresOn ||
+    body !== baseline.body || sourceUrl !== baseline.sourceUrl || sourceChannelUrl !== baseline.sourceChannelUrl || expiresOn !== baseline.expiresOn ||
     status !== baseline.status || isPinned !== baseline.isPinned || individualFiles.some(Boolean) || allFiles.length > 0;
   const [previewUrls, setPreviewUrls] = useState<(string | null)[]>([]);
   const [allPreviewUrls, setAllPreviewUrls] = useState<string[]>([]);
@@ -62,7 +62,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
     setSavedUpdatedAt(review.updatedAt);
     setBaseline(nextBaseline);
     setTitle(nextBaseline.title); setCompanyName(nextBaseline.companyName); setCategory(nextBaseline.category);
-    setBody(nextBaseline.body); setSourceUrl(nextBaseline.sourceUrl); setExpiresOn(nextBaseline.expiresOn);
+    setBody(nextBaseline.body); setSourceUrl(nextBaseline.sourceUrl); setSourceChannelUrl(nextBaseline.sourceChannelUrl); setExpiresOn(nextBaseline.expiresOn);
     setStatus(nextBaseline.status); setIsPinned(nextBaseline.isPinned);
     setIndividualFiles([null, null, null, null]); setAllFiles([]);
     setMessage("A newer saved version was loaded.");
@@ -128,7 +128,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
       data.set("company_name", companyName.trim());
       data.set("category", category.trim());
       data.set("body", body.trim());
-      data.set("source_url", sourceUrl.trim());
+      data.set("source_url", sourceUrl.trim());\n      data.set("source_channel_url", sourceChannelUrl.trim());
       data.set("expires_on", expiresOn);
       data.set("status", status);
       data.set("is_pinned", isPinned ? "on" : "off");
@@ -145,7 +145,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
       if (!response.ok || !result.success) throw new Error(result.error || "The Spotlight feature could not be updated.");
       const nextBaseline = {
         title: title.trim(), companyName: companyName.trim(), category: category.trim(), body: body.trim(),
-        sourceUrl: sourceUrl.trim(), expiresOn, status, isPinned,
+        sourceUrl: sourceUrl.trim(), sourceChannelUrl: sourceChannelUrl.trim(), expiresOn, status, isPinned,
       };
       setBaseline(nextBaseline);
       if (result.updatedAt) setSavedUpdatedAt(result.updatedAt);
@@ -169,7 +169,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
       <label>Feature title<input required minLength={3} maxLength={140} value={title} onChange={event => setTitle(event.target.value)}/></label>
       <label>Company name<input required minLength={2} maxLength={100} value={companyName} onChange={event => setCompanyName(event.target.value)}/></label>
       <label>Category<input required minLength={2} maxLength={60} value={category} onChange={event => setCategory(event.target.value)}/></label>
-      <label>Original source link<input type="url" pattern="https://.*" maxLength={1000} value={sourceUrl} onChange={event => setSourceUrl(event.target.value)} placeholder="Optional HTTPS link"/></label>
+      <label>Original source link<input type="url" pattern="https://.*" maxLength={1000} value={sourceUrl} onChange={event => setSourceUrl(event.target.value)} placeholder="Optional HTTPS video / source link"/></label>\n      <label>YouTube channel link<input type="url" pattern="https://.*" maxLength={1000} value={sourceChannelUrl} onChange={event => setSourceChannelUrl(event.target.value)} placeholder="Optional channel link for Subscribe"/></label>
       <label className="premium-form-full">Feature text<textarea required minLength={20} maxLength={5000} rows={6} value={body} onChange={event => setBody(event.target.value)}/></label>
       <label>Expiry date<input required type="date" value={expiresOn} onChange={event => setExpiresOn(event.target.value)}/></label>
       <label>Publishing status<select value={status} onChange={event => setStatus(event.target.value)}><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></label>
