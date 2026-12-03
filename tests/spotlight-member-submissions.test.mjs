@@ -114,3 +114,28 @@ test("Spotlight review decisions use the existing email and web-push delivery qu
   assert.match(admin, /item\.status === "pending"/);
   assert.match(admin, /disabled=\{\(item\.image_paths/);
 });
+
+
+test("approved Spotlight work has a public share page and broad social sharing options", async () => {
+  const form = await readFile("src/components/spotlight-publishing.tsx", "utf8");
+  const page = await readFile("src/app/spotlight/[id]/page.tsx", "utf8");
+  const styles = await readFile("src/components/spotlight-hub.module.css", "utf8");
+  assert.match(form, /navigator\.share/);
+  assert.match(form, /navigator\.clipboard\.writeText/);
+  assert.match(form, /https:\/\/wa\.me/);
+  assert.match(form, /facebook\.com\/sharer/);
+  assert.match(form, /twitter\.com\/intent\/tweet/);
+  assert.match(form, /t\.me\/share\/url/);
+  assert.match(form, /linkedin\.com\/sharing\/share-offsite/);
+  assert.match(form, /mailto:/);
+  assert.match(form, /ShareSpotlightButton id=\{item\.id\}/);
+  assert.match(page, /\.eq\("status", "approved"\)/);
+  assert.match(page, /spotlight_submissions/);
+  assert.match(page, /generateMetadata/);
+  assert.match(page, /openGraph/);
+  assert.match(page, /ShareSpotlightButton/);
+  assert.match(page, /SpotlightEmbeddedMedia/);
+  assert.match(page, /robots: \{ index: false, follow: false \}/);
+  assert.match(styles, /\.spotlightSharePanel/);
+  assert.match(styles, /\.publicSpotlightPage/);
+});
