@@ -14,6 +14,7 @@ export function AdminAccountManager() {
   const [target, setTarget] = useState<Account | null>(null);
   const [typedEmail, setTypedEmail] = useState("");
   const [typedWord, setTypedWord] = useState("");
+  const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [report, setReport] = useState<Report | null>(null);
   const [query, setQuery] = useState("");
@@ -42,7 +43,7 @@ export function AdminAccountManager() {
     setReport(null);
     try {
       const { data, error: invokeError } = await createClient().functions.invoke("account-management", {
-        body: { action: "delete", targetUserId: target.id, confirmation: typedWord, confirmedEmail: typedEmail },
+        body: { action: "delete", targetUserId: target.id, confirmation: typedWord, confirmedEmail: typedEmail, reason },
       });
       if (invokeError) throw new Error(data?.error ?? invokeError.message);
       if (!data?.success || !data?.report) throw new Error(data?.error ?? "Deletion was not verified.");
@@ -73,7 +74,7 @@ export function AdminAccountManager() {
     {loading ? <p>Loading accounts…</p> : filtered.length === 0 ? <p>No matching accounts.</p> :
       <div className={styles.accountList}>{filtered.map((account) => <article className={styles.account} key={account.id}>
         <div className={styles.accountCopy}><strong>{account.display_name || account.email || "Unnamed account"}</strong><span>{account.email}</span><small>{account.handle ? "@"+account.handle+" · " : ""}Created {new Date(account.created_at).toLocaleDateString()}</small></div>
-        {account.protected ? <span className={styles.protected}>Protected administrator</span> : <button type="button" className={styles.dangerSmall} onClick={() => { setTarget(account); setTypedEmail(""); setTypedWord(""); setError(""); }}>Delete account</button>}
+        {account.protected ? <span className={styles.protected}>Protected administrator</span> : <button type="button" className={styles.dangerSmall} onClick={() => { setTarget(account); setTypedEmail(""); setTypedWord(""); setReason(""); setError(""); }}>Delete account</button>}
       </article>)}</div>
     }
     {target && <div className={styles.confirmPanel} role="dialog" aria-modal="true" aria-labelledby="confirm-delete-title">
@@ -88,7 +89,7 @@ export function AdminAccountManager() {
       </label>
       <div className={styles.confirmActions}>
         <button type="button" className={styles.secondaryButton} disabled={busy} onClick={() => setTarget(null)}>Cancel</button>
-        <button type="button" className={styles.dangerButton} disabled={busy || typedEmail.trim().toLowerCase() !== target.email.toLowerCase() || typedWord !== "DELETE"} onClick={confirmDelete}>{busy ? "Deleting…" : "Confirm permanent deletion"}</button>
+        <button type="button" className={styles.dangerButton} disabled={busy || typedEmail.trim().toLowerCase() !== target.email.toLowerCase() || typedWord !== "DELETE" || !reason.trim()} onClick={confirmDelete}>{busy ? "Deleting…" : "Confirm permanent deletion"}</button>
       </div>
     </div>}
   </section>;
