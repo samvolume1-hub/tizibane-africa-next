@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
 type Review = {
@@ -36,10 +36,18 @@ export function SpotlightEditForm({ review }: { review: Review }) {
   const hasUnsavedChanges = title !== baseline.title || companyName !== baseline.companyName || category !== baseline.category ||
     body !== baseline.body || sourceUrl !== baseline.sourceUrl || expiresOn !== baseline.expiresOn ||
     status !== baseline.status || isPinned !== baseline.isPinned || individualFiles.some(Boolean) || allFiles.length > 0;
-  const previewUrls = useMemo(() => individualFiles.map(file => file ? URL.createObjectURL(file) : null), [individualFiles]);
-  const allPreviewUrls = useMemo(() => allFiles.map(file => URL.createObjectURL(file)), [allFiles]);
-  useEffect(() => () => { previewUrls.forEach(url => { if (url) URL.revokeObjectURL(url); }); }, [previewUrls]);
-  useEffect(() => () => allPreviewUrls.forEach(url => URL.revokeObjectURL(url)), [allPreviewUrls]);
+  const [previewUrls, setPreviewUrls] = useState<(string | null)[]>([]);
+  const [allPreviewUrls, setAllPreviewUrls] = useState<string[]>([]);
+  useEffect(() => {
+    const urls = individualFiles.map(file => file ? URL.createObjectURL(file) : null);
+    setPreviewUrls(urls);
+    return () => urls.forEach(url => { if (url) URL.revokeObjectURL(url); });
+  }, [individualFiles]);
+  useEffect(() => {
+    const urls = allFiles.map(file => URL.createObjectURL(file));
+    setAllPreviewUrls(urls);
+    return () => urls.forEach(url => URL.revokeObjectURL(url));
+  }, [allFiles]);
   useEffect(() => {
     if (review.updatedAt === savedUpdatedAt) return;
     if (hasUnsavedChanges) {
