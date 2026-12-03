@@ -11,6 +11,7 @@ body:not(.tizibane-call-active) .app-layout {
   --tz-surface: #fbfafc;
   --tz-surface-raised: #ffffff;
   --tz-border: #e2dee6;
+  --tz-field-border: #93869c;
   --tz-text: #302c35;
   --tz-muted: #6c6671;
   --tz-focus: #766b83;
@@ -21,7 +22,7 @@ body:not(.tizibane-call-active) .app-layout {
   --tz-button-primary-text: #ffffff;
   --tz-button-secondary-top: #ffffff;
   --tz-button-secondary-bg: #eeebf1;
-  --tz-button-secondary-border: #d6d0dc;
+  --tz-button-secondary-border: #8a7d95;
   --tz-button-secondary-text: #443c4b;
   --tz-button-focus: #766b83;
   --tz-button-shadow:
@@ -44,6 +45,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
   --tz-surface: #222229;
   --tz-surface-raised: #26262e;
   --tz-border: #3b3942;
+  --tz-field-border: #6f6875;
   --tz-text: #f7f5f8;
   --tz-muted: #c5c0ca;
   --tz-focus: #c9bdcf;
@@ -54,7 +56,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
   --tz-button-primary-text: #ffffff;
   --tz-button-secondary-top: #393640;
   --tz-button-secondary-bg: #302e36;
-  --tz-button-secondary-border: #55515c;
+  --tz-button-secondary-border: #817889;
   --tz-button-secondary-text: #f7f5f8;
   --tz-button-focus: #d0c5d6;
   --tz-button-shadow:
@@ -131,7 +133,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
 body:not(.tizibane-call-active) .app-layout .app-content :is(
   input:not([type="file"]), select, textarea
 ) {
-  border-color: var(--tz-border) !important;
+  border-color: var(--tz-field-border) !important;
   border-radius: 14px !important;
   background: var(--tz-surface) !important;
   color: var(--tz-text) !important;
@@ -148,7 +150,7 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(input, select, text
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
   input:not([type="file"]), select, textarea
 ) {
-  border-color: #514e59 !important;
+  border-color: var(--tz-field-border) !important;
   background: #1d1d24 !important;
   color: #ffffff !important;
   color-scheme: dark;
@@ -175,7 +177,7 @@ body:not(.tizibane-call-active) .app-layout :is(
   nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
   nav[aria-label="More community destinations"] a[aria-current="page"]
 ) {
-  border-color: #c9c1d0 !important;
+  border-color: #8a7d95 !important;
   background: #eeebf1 !important;
   color: #443c4b !important;
   -webkit-text-fill-color: #443c4b !important;
@@ -198,7 +200,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
   nav[aria-label="More community destinations"] a[aria-current="page"]
 ) {
-  border-color: #68616f !important;
+  border-color: #817889 !important;
   background: #3a3741 !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
@@ -443,7 +445,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   box-shadow: 0 3px 12px rgba(0, 0, 0, .20) !important;
 }
 body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats {
-  border-color: var(--tz-border) !important;
+  border-color: var(--tz-field-border) !important;
   border-radius: 16px !important;
   background: var(--tz-surface) !important;
 }
@@ -461,7 +463,7 @@ body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button {
   color: var(--tz-text) !important;
 }
 body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button.is-selected {
-  border-color: #c9c1d0 !important;
+  border-color: #8a7d95 !important;
   background: #eeebf1 !important;
 }
 body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-light {
@@ -479,12 +481,12 @@ body:not(.tizibane-call-active) .app-layout .nav-illustration[data-icon="setting
   color: #756782 !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button {
-  border-color: #3b3942 !important;
+  border-color: #6f6875 !important;
   background: #222229 !important;
   color: #f7f5f8 !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button.is-selected {
-  border-color: #68616f !important;
+  border-color: #817889 !important;
   background: #3a3741 !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-dark {
