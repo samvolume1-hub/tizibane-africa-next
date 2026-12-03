@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { getFutureSpotlightExpiryIso, isValidContentLengthHeader } from "../src/lib/spotlight-validation.ts";
 
 test("public Spotlight community feed explicitly exposes approved submissions only", async () => {
   const route = await readFile("src/app/api/spotlight-publication/route.ts", "utf8");
@@ -32,4 +33,129 @@ test("expired official Spotlight features are hidden by both anonymous and non-a
   const migration = await readFile("supabase/migrations/20261202131353_spotlight_expiry_rls.sql", "utf8");
   assert.match(migration, /to anon[\s\S]*status = 'published'[\s\S]*expires_at is null or expires_at > now\(\)/);
   assert.match(migration, /to authenticated[\s\S]*status = 'published'[\s\S]*expires_at is null or expires_at > now\(\)[\s\S]*private\.is_platform_admin/);
+});
+
+test("official Spotlight edits are admin-only and preserve existing image files until replacement is saved", async () => {
+  const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
+  const updateRoute = route.slice(route.indexOf("export async function PUT"), route.indexOf("export async function POST"));
+  assert.ok(updateRoute.length > 0, "PUT update handler exists");
+  assert.match(updateRoute, /is_current_platform_admin/);
+  assert.match(updateRoute, /maxUpdateBytes/);
+  assert.match(updateRoute, /totalBytes > maxUpdateBytes/);
+  assert.match(updateRoute, /request\.body\?\.getReader\(\)/);
+  assert.match(updateRoute, /oldPaths\.length !== 4/);
+  assert.match(updateRoute, /safePath\.test\(path\)/);
+  assert.match(updateRoute, /replace_all_images/);
+  assert.match(updateRoute, /image_\$\{index\}/);
+  assert.ok(updateRoute.indexOf("storage.from(\"spotlight-official\").upload") < updateRoute.indexOf(".update({"));
+  assert.ok(updateRoute.indexOf(".update({") < updateRoute.indexOf("removeSpotlightPathsWithRetry(supabase, replacedOldPaths)"));
+  assert.match(updateRoute, /The existing post and images remain unchanged/);
+});
+
+test("Spotlight admin editor supports editing, four image previews, per-image and full-carousel replacement, save and refresh", async () => {
+  const editor = await readFile("src/components/spotlight-edit-form.tsx", "utf8");
+  const admin = await readFile("src/app/home/premium/admin/page.tsx", "utf8");
+  assert.match(admin, /SpotlightEditForm/);
+  assert.match(editor, /Edit Spotlight/);
+  assert.match(editor, /imageUrls\[index\]/);
+  assert.match(editor, /image_\$\{index\}/);
+  assert.match(editor, /replace_all_images/);
+  assert.match(editor, /Save Spotlight changes/);
+  assert.match(editor, /Refresh saved content/);
+  assert.match(editor, /router\.refresh\(\)/);
+  assert.match(editor, /1 MB each/);
+});
+
+
+test("Spotlight edit route uses shared request-size and expiry validators", async () => {
+  const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
+  const updateRoute = route.slice(route.indexOf("export async function PUT"), route.indexOf("export async function POST"));
+  assert.match(updateRoute, /isValidContentLengthHeader\(contentLength, maxUpdateBytes\)/);
+  assert.match(updateRoute, /getFutureSpotlightExpiryIso\(expiryInput\)/);
+  assert.match(updateRoute, /totalBytes > maxUpdateBytes/);
+});
+
+test("Spotlight content-length validation handles valid, malformed, negative and oversized headers", () => {
+  assert.equal(isValidContentLengthHeader("1048576", 1048576), true);
+  assert.equal(isValidContentLengthHeader("0", 1048576), true);
+  assert.equal(isValidContentLengthHeader("1048577", 1048576), false);
+  assert.equal(isValidContentLengthHeader("1.5", 1048576), false);
+  assert.equal(isValidContentLengthHeader("-1", 1048576), false);
+  assert.equal(isValidContentLengthHeader("not-a-number", 1048576), false);
+  assert.equal(isValidContentLengthHeader("999999999999999999999", 1048576), false);
+});
+
+test("Spotlight expiry validation accepts real future dates and rejects invalid or expired calendar dates", () => {
+  const now = Date.parse("2026-12-03T00:00:00.000Z");
+  assert.equal(getFutureSpotlightExpiryIso("2026-12-04", now), "2026-12-04T23:59:59.999Z");
+  assert.equal(getFutureSpotlightExpiryIso("2024-02-29", now), null);
+  assert.equal(getFutureSpotlightExpiryIso("2026-02-30", now), null);
+  assert.equal(getFutureSpotlightExpiryIso("2026-13-01", now), null);
+  assert.equal(getFutureSpotlightExpiryIso("2026/12/04", now), null);
+  assert.equal(getFutureSpotlightExpiryIso("2026-12-02", now), null);
+});
+
+test("Spotlight edits use optimistic concurrency and canonical record and storage path validation", async () => {
+  const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
+  const updateRoute = route.slice(route.indexOf("export async function PUT"), route.indexOf("export async function POST"));
+  assert.match(updateRoute, /expected_updated_at/);
+  assert.match(updateRoute, /\.eq\("updated_at", expectedUpdatedAt\)/);
+  assert.match(updateRoute, /\[0-9a-f\]\{8\}-\[0-9a-f\]\{4\}/);
+  assert.match(updateRoute, /new Set\(oldPaths\)\.size !== 4/);
+  assert.match(updateRoute, /safePath\.test\(path\)/);
+  assert.match(updateRoute, /status: 409/);
+});
+
+test("Spotlight image checks validate file endings or declared RIFF size and log failed cleanup", async () => {
+  const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
+  assert.match(route, /file\.slice\(-2\)/);
+  assert.match(route, /file\.slice\(-8\)/);
+  assert.match(route, /declaredSize === file\.size - 8/);
+  assert.match(route, /Upload rollback cleanup failed/);
+  assert.match(route, /Save rollback cleanup failed/);
+  assert.match(route, /Replaced image cleanup failed/);
+  assert.match(route, /removeSpotlightPathsWithRetry/);
+  assert.match(route, /if \(result\.error\) result = await storage\.remove\(paths\)/);
+});
+
+test("Spotlight editor warns before discarding changes and identifies selected replacements", async () => {
+  const editor = await readFile("src/components/spotlight-edit-form.tsx", "utf8");
+  assert.match(editor, /You have unsaved Spotlight changes/);
+  assert.match(editor, /window\.confirm/);
+  assert.match(editor, /beforeunload/);
+  assert.match(editor, /Replacement selected/);
+  assert.match(editor, /expected_updated_at/);
+});
+
+
+test("Spotlight edits reject zero-byte individual replacements and retry cleanup after failed database saves", async () => {
+  const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
+  const updateRoute = route.slice(route.indexOf("export async function PUT"), route.indexOf("export async function POST"));
+  assert.match(updateRoute, /value\.size === 0/);
+  assert.match(updateRoute, /Replacement image \$\{index \+ 1\} is empty/);
+  assert.match(updateRoute, /removeSpotlightPathsWithRetry\(supabase, uploadedPaths\)/);
+  const editor = await readFile("src/components/spotlight-edit-form.tsx", "utf8");
+  assert.match(editor, /file\.size === 0/);
+});
+
+
+test("Spotlight refresh preserves unsaved edits on concurrent changes and offers an explicit confirmed reload", async () => {
+  const editor = await readFile("src/components/spotlight-edit-form.tsx", "utf8");
+  assert.match(editor, /if \(hasUnsavedChanges\)[\s\S]*Your unsaved edits are preserved/);
+  assert.match(editor, /function reloadLatestSavedVersion/);
+  assert.match(editor, /Discard your unsaved Spotlight changes/);
+  assert.match(editor, /setBaseline\(nextBaseline\)/);
+  const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
+  assert.match(route, /updatedAt: now/);
+});
+
+
+test("Spotlight edit uploads verify the returned storage path and previews revoke object URLs safely", async () => {
+  const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
+  const updateRoute = route.slice(route.indexOf("export async function PUT"), route.indexOf("export async function POST"));
+  assert.match(updateRoute, /uploaded\?\.path !== newPath/);
+  const editor = await readFile("src/components/spotlight-edit-form.tsx", "utf8");
+  assert.match(editor, /URL\.createObjectURL\(file\)/);
+  assert.match(editor, /URL\.revokeObjectURL\(url\)/);
+  assert.doesNotMatch(editor, /useMemo/);
 });
