@@ -10,7 +10,6 @@ import "./wcag-contrast.css";
 import "./reference-social-gui.css";
 import "./global-button-system.css";
 import "./middle-content-button-sculpting.css";
-import "./simple-soft-delightful.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
 
 const siteUrl = "https://tizibane-africa-next.onrender.com";
