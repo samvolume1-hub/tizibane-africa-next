@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import styles from "./spotlight-hub.module.css";
 
 type CompanyReview = {
@@ -170,7 +170,7 @@ export function SpotlightSubmissionCentre() {
   }
   useEffect(() => { void refresh(); }, []);
 
-  function chooseFiles(event: React.ChangeEvent<HTMLInputElement>) {
+  function chooseFiles(event: ChangeEvent<HTMLInputElement>) {
     const selected = Array.from(event.target.files ?? []);
     if (selected.length > 4) { setError("Choose no more than four images."); event.target.value = ""; return; }
     if (selected.some(file => !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 1024 * 1024)) {
