@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 
 test("member Spotlight uploads are authenticated, private, bounded and image-only", async () => {
   const route = await readFile("src/app/api/spotlight-publication/route.ts", "utf8");
-  const migration = await readFile("supabase/migrations/20261203040000_spotlight_member_artwork_submissions.sql", "utf8");
+  const migration = await readFile("supabase/migrations/20261203054421_spotlight_member_artwork_submissions.sql", "utf8");
   assert.match(route, /supabase\.auth\.getUser\(\)/);
   assert.match(route, /view === "company"/);
   assert.match(route, /view === "community"/);
@@ -38,7 +38,7 @@ test("member Spotlight uploads are authenticated, private, bounded and image-onl
 
 test("pending member artwork is not public and approved artwork receives signed URLs", async () => {
   const route = await readFile("src/app/api/spotlight-publication/route.ts", "utf8");
-  const migration = await readFile("supabase/migrations/20261203040000_spotlight_member_artwork_submissions.sql", "utf8");
+  const migration = await readFile("supabase/migrations/20261203054421_spotlight_member_artwork_submissions.sql", "utf8");
   assert.match(route, /createSignedUrls\(paths, 60 \* 60\)/);
   assert.match(route, /\.eq\("status", "approved"\)/);
   assert.match(migration, /public = false/);
@@ -48,7 +48,7 @@ test("pending member artwork is not public and approved artwork receives signed 
 test("members can revise submissions after an admin requests changes", async () => {
   const route = await readFile("src/app/api/spotlight-publication/route.ts", "utf8");
   const form = await readFile("src/components/spotlight-publishing.tsx", "utf8");
-  const migration = await readFile("supabase/migrations/20261203040000_spotlight_member_artwork_submissions.sql", "utf8");
+  const migration = await readFile("supabase/migrations/20261203054421_spotlight_member_artwork_submissions.sql", "utf8");
   assert.match(route, /status", "request_changes"/);
   assert.match(route, /submission_id/);
   assert.match(route, /status: "pending"/);
@@ -68,7 +68,7 @@ test("members can revise submissions after an admin requests changes", async () 
 });
 
 test("admin decisions generate private in-app approval, change-request and decline notifications", async () => {
-  const migration = await readFile("supabase/migrations/20261203040000_spotlight_member_artwork_submissions.sql", "utf8");
+  const migration = await readFile("supabase/migrations/20261203054421_spotlight_member_artwork_submissions.sql", "utf8");
   const action = await readFile("src/app/home/premium/spotlight-actions.ts", "utf8");
   const notifications = await readFile("src/app/home/notifications/page.tsx", "utf8");
   assert.match(action, /"approved", "rejected", "request_changes"/);
@@ -96,7 +96,7 @@ test("ordinary Community posts remain separate from moderated official Spotlight
 });
 
 test("Spotlight review decisions use the existing email and web-push delivery queues", async () => {
-  const migration = await readFile("supabase/migrations/20261203040000_spotlight_member_artwork_submissions.sql", "utf8");
+  const migration = await readFile("supabase/migrations/20261203054421_spotlight_member_artwork_submissions.sql", "utf8");
   const emailWorker = await readFile("supabase/functions/activity-email-notification-worker/index.ts", "utf8");
   const pushWorker = await readFile("supabase/functions/web-push-notification-worker/index.ts", "utf8");
   assert.match(migration, /queue_web_push_notification/);
