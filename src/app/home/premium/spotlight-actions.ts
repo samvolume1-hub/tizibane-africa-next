@@ -12,7 +12,7 @@ async function requireSpotlightAdmin() {
   if (error || !isAdmin) redirect("/home/premium?error=Administrator%20access%20only");
   return { supabase, user };
 }
-function validId(value: string) { return /^[0-9a-f-]{36}$/i.test(value); }
+function validId(value: string) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value); }
 function refreshSpotlight() {
   revalidatePath("/home");
   revalidatePath("/");
@@ -74,12 +74,12 @@ export async function moderateSpotlightSubmission(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   const status = String(formData.get("status") ?? "");
   const adminNote = String(formData.get("admin_note") ?? "").trim();
-  if (!validId(id) || !["approved", "rejected", "request_changes"].includes(status) || adminNote.length > 1000 || (status === "request_changes" && adminNote.length < 5)) redirect("/home/premium/admin?spotlightError=Invalid%20submission%20review");
+  if (!validId(id) || !["approved", "rejected", "request_changes"].includes(status) || adminNote.length > 1000 || (status !== "approved" && adminNote.length < 5)) redirect("/home/premium/admin?spotlightError=Add%20a%20clear%20review%20note%20of%20at%20least%205%20characters");
   const now = new Date().toISOString();
   const { data, error } = await supabase.from("spotlight_submissions").update({
     status, admin_note: adminNote, reviewed_by: user.id, reviewed_at: now, updated_at: now,
-  }).eq("id", id).select("id").maybeSingle();
-  if (error || !data) redirect("/home/premium/admin?spotlightError=Could%20not%20save%20submission%20review");
+  }).eq("id", id).eq("status", "pending").select("id").maybeSingle();
+  if (error || !data) redirect("/home/premium/admin?spotlightError=This%20submission%20is%20no%20longer%20awaiting%20review.%20Refresh%20the%20queue.");
   refreshSpotlight();
   redirect("/home/premium/admin?spotlight=submission-reviewed");
 }
