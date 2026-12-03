@@ -9,8 +9,8 @@ test("member Spotlight uploads are authenticated, private, bounded and image-onl
   assert.match(route, /view === "company"/);
   assert.match(route, /view === "community"/);
   assert.match(route, /view === "submissions" && !user/);
-  assert.match(route, /error\\?\\.code === "42703"/);
-  assert.match(route, /legacy approved submissions visible/);
+  assert.match(route, /error\?\.code === "42703"/);
+  assert.match(route, /already-approved legacy submissions visible/);
   assert.match(route, /view === "submissions"/);
   assert.match(route, /MAX_REQUEST_BYTES/);
   assert.match(route, /total > MAX_REQUEST_BYTES/);
