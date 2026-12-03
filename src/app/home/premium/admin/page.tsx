@@ -38,7 +38,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
   const submissions = [...(pendingSubmissionsResult.data ?? []), ...(recentSubmissionHistoryResult.data ?? [])];
   const submissionsError = pendingSubmissionsResult.error || recentSubmissionHistoryResult.error;
   const pendingSubmissionCount = pendingSubmissionsResult.count ?? (pendingSubmissionsResult.data ?? []).length;
-  const submissionImagePaths = [...new Set(submissions.flatMap((item: {image_paths?:string[]}) => item.image_paths ?? []))];
+  const submissionImagePaths = [...new Set((pendingSubmissionsResult.data ?? []).flatMap((item: {image_paths?:string[]}) => item.image_paths ?? []))];
   const { data: submissionImageRows, error: submissionImageError } = submissionImagePaths.length
     ? await supabase.storage.from("spotlight-submissions").createSignedUrls(submissionImagePaths, 60 * 60)
     : { data: [], error: null };
@@ -161,8 +161,8 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
         {!submissions.length ? <div className="empty-state"><h3>No community submissions yet</h3><p>Member submissions will appear here after they are sent from the Spotlight Submission Centre.</p></div> :
           <div className="premium-admin-items">{submissions.map((item: {id:string;user_id:string;category:string;title:string;public_url:string;note:string;image_paths:string[];status:string;admin_note:string;created_at:string}) => <article className="premium-admin-item" key={item.id}>
             <div><strong>{item.title}</strong><p>{item.category} · Member {item.user_id.slice(0,8)} · {new Date(item.created_at).toLocaleDateString("en-ZM")}</p><span className={`premium-status premium-status-${item.status}`}>{item.status.replace("_"," ")}</span><p>{item.note || "No extra note."}</p>
-              {(item.image_paths ?? []).map((path,index) => { const url=submissionImageUrlByPath.get(path); return url ? <a key={path} href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={`Submitted artwork ${index+1}`} style={{width:112,height:92,objectFit:"cover",borderRadius:10,margin:"6px 8px 6px 0"}}/></a> : null; })}
-              {(item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path)) && <p role="status">One or more private artwork previews are unavailable. Refresh before making a decision.</p>}
+              {item.status === "pending" && (item.image_paths ?? []).map((path,index) => { const url=submissionImageUrlByPath.get(path); return url ? <a key={path} href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={`Submitted artwork ${index+1}`} style={{width:112,height:92,objectFit:"cover",borderRadius:10,margin:"6px 8px 6px 0"}}/></a> : null; })}
+              {item.status === "pending" && (item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path)) && <p role="status">One or more private artwork previews are unavailable. Refresh before making a decision.</p>}
               {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <a href={item.public_url} target="_blank" rel="noopener noreferrer">Open submitted link ↗</a>}
             </div>
             <div className="premium-admin-actions">
