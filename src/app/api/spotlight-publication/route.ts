@@ -11,7 +11,7 @@ const extensions: Record<string, string> = {
 };
 const categories = new Set([
   "Photography", "Digital Art & Design", "Visual Art & Illustration",
-  "Music Talent", "Music Video (link only)", "Other Creative Work",
+  "Music Talent", "Music talent", "Music Video (link only)", "Music video", "Other Creative Work",
 ]);
 
 async function validImage(file: File) {
