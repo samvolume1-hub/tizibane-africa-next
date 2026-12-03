@@ -76,12 +76,13 @@ test("call screen styles are excluded and reduced motion is respected", () => {
 test("the simplified copy keeps essential privacy and upload limits clear", () => {
   const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
   const profile = readFileSync(resolve(root, "src/app/home/profile/page.tsx"), "utf8");
+  const people = readFileSync(resolve(root, "src/app/home/people/page.tsx"), "utf8");
   const group = readFileSync(resolve(root, "src/app/home/groups/[id]/page.tsx"), "utf8");
   const blocked = readFileSync(resolve(root, "src/app/home/blocked/page.tsx"), "utf8");
   assert.match(home, /Stories will appear here\./);
   assert.match(home, /Add a caption or share text only\./);
   assert.match(profile, /Your country stays private/);
-  assert.match(profile, /Blocked and muted members are excluded/);
+  assert.match(people, /Blocked and muted members are excluded/);
   assert.match(group, /2 MB max/);
   assert.match(blocked, /Blocked people can't see your profile/);
 });
