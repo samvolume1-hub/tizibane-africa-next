@@ -46,10 +46,9 @@ function embeddedMediaSource(value: string): EmbeddedMediaSource | null {
         };
       }
 
-      const channelPath = /^\/@[A-Za-z0-9._-]{3,30}$/.test(url.pathname)
-        || /^\/(?:channel|c|user)\/[A-Za-z0-9._-]+\/?$/.test(url.pathname);
-      if (channelPath) {
-        const channelUrl = `https://www.youtube.com${url.pathname.replace(/\/$/, "")}`;
+      const channelMatch = url.pathname.match(/^\\/(\\@[A-Za-z0-9._-]{3,30}|(?:channel|c|user)\\/[A-Za-z0-9._-]+)(?:\\/(?:videos|shorts|streams|featured|community|about|playlists))?\\/?$/);
+      if (channelMatch) {
+        const channelUrl = `https://www.youtube.com/${channelMatch[1]}`;
         return {
           provider: "YouTube",
           src: null,
