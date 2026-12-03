@@ -1,0 +1,236 @@
+/* TIZIBANE — Simple, Soft & Delightful refinement
+   Authenticated application only. Public Welcome and Sign-in/Login are outside
+   .app-layout and are intentionally untouched. Presentation only: no layout,
+   routing, navigation geometry, content, data, or interaction changes. */
+
+body:not(.tizibane-call-active) .app-layout {
+  --tz-accent: #756782;
+  --tz-accent-strong: #665a72;
+  --tz-accent-soft: #ece9ef;
+  --tz-page: #f2f1f4;
+  --tz-surface: #fbfafc;
+  --tz-surface-raised: #ffffff;
+  --tz-border: #e2dee6;
+  --tz-text: #302c35;
+  --tz-muted: #6c6671;
+  --tz-focus: #766b83;
+  --tz-button-radius: 16px;
+  --tz-button-primary-top: #897d94;
+  --tz-button-primary-bottom: #756782;
+  --tz-button-primary-border: #665a72;
+  --tz-button-primary-text: #ffffff;
+  --tz-button-secondary-top: #ffffff;
+  --tz-button-secondary-bg: #eeebf1;
+  --tz-button-secondary-border: #d6d0dc;
+  --tz-button-secondary-text: #443c4b;
+  --tz-button-focus: #766b83;
+  --tz-button-shadow:
+    0 3px 0 rgba(55, 47, 63, .12),
+    0 5px 11px rgba(55, 47, 63, .10),
+    0 1px 0 rgba(255,255,255,.72) inset;
+  --tz-button-shadow-hover:
+    0 4px 0 rgba(55, 47, 63, .13),
+    0 7px 13px rgba(55, 47, 63, .13),
+    0 1px 0 rgba(255,255,255,.78) inset;
+  background: var(--tz-page) !important;
+  color: var(--tz-text);
+}
+
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
+  --tz-accent: #b8acbf;
+  --tz-accent-strong: #cec4d3;
+  --tz-accent-soft: #34313a;
+  --tz-page: #19191f;
+  --tz-surface: #222229;
+  --tz-surface-raised: #26262e;
+  --tz-border: #3b3942;
+  --tz-text: #f7f5f8;
+  --tz-muted: #c5c0ca;
+  --tz-focus: #c9bdcf;
+  --tz-button-radius: 16px;
+  --tz-button-primary-top: #897d94;
+  --tz-button-primary-bottom: #756782;
+  --tz-button-primary-border: #a99daf;
+  --tz-button-primary-text: #ffffff;
+  --tz-button-secondary-top: #393640;
+  --tz-button-secondary-bg: #302e36;
+  --tz-button-secondary-border: #55515c;
+  --tz-button-secondary-text: #f7f5f8;
+  --tz-button-focus: #d0c5d6;
+  --tz-button-shadow:
+    0 3px 0 rgba(0,0,0,.22),
+    0 5px 11px rgba(0,0,0,.20),
+    0 1px 0 rgba(255,255,255,.10) inset;
+  --tz-button-shadow-hover:
+    0 4px 0 rgba(0,0,0,.24),
+    0 7px 13px rgba(0,0,0,.24),
+    0 1px 0 rgba(255,255,255,.13) inset;
+  background: var(--tz-page) !important;
+  color: var(--tz-text);
+}
+
+/* Calm, neutral page canvas and shared chrome. Keep all existing geometry. */
+body:not(.tizibane-call-active) .app-layout > .app-main,
+body:not(.tizibane-call-active) .app-layout > .app-main > .app-content {
+  background: var(--tz-page) !important;
+  color: var(--tz-text) !important;
+  box-shadow: none !important;
+}
+body:not(.tizibane-call-active) .app-layout .topbar {
+  background: var(--tz-surface) !important;
+  border-color: var(--tz-border) !important;
+  color: var(--tz-text) !important;
+  box-shadow: 0 1px 3px rgba(42, 36, 48, .045) !important;
+}
+body:not(.tizibane-call-active) .app-layout > .sidebar,
+body:not(.tizibane-call-active) .app-layout > aside[aria-label="TIZIBANE navigation"],
+body:not(.tizibane-call-active) .app-layout .secondaryRail,
+body:not(.tizibane-call-active) .app-layout .reference-right-rail {
+  background: var(--tz-surface) !important;
+  border-color: var(--tz-border) !important;
+  color: var(--tz-text) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .topbar,
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout > .sidebar,
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout > aside[aria-label="TIZIBANE navigation"],
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .secondaryRail,
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .reference-right-rail {
+  background: #222229 !important;
+  border-color: #3b3942 !important;
+  color: #f7f5f8 !important;
+}
+
+/* Main content surfaces: softer corners, quiet edges, one restrained shadow. */
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .profile-editor, .post-card, .person-card, .notification-card,
+  .conversation-card, .conversation-heading, .group-card, .event-card,
+  .empty-state, .premium-admin-form, .premium-admin-list, .message-composer,
+  .module-section, .module, .theme-settings-card, .people-search-panel,
+  .composer, .home-composer
+) {
+  border: 1px solid var(--tz-border) !important;
+  border-radius: 20px !important;
+  background: var(--tz-surface-raised) !important;
+  color: var(--tz-text) !important;
+  box-shadow: 0 3px 10px rgba(45, 39, 52, .065) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .profile-editor, .post-card, .person-card, .notification-card,
+  .conversation-card, .conversation-heading, .group-card, .event-card,
+  .empty-state, .premium-admin-form, .premium-admin-list, .message-composer,
+  .module-section, .module, .theme-settings-card, .people-search-panel,
+  .composer, .home-composer
+) {
+  border-color: #3b3942 !important;
+  background: #26262e !important;
+  color: #f7f5f8 !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .20) !important;
+}
+
+/* Gentle form fields with clear focus and readable placeholder text. */
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  input:not([type="file"]), select, textarea
+) {
+  border-color: var(--tz-border) !important;
+  border-radius: 14px !important;
+  background: var(--tz-surface) !important;
+  color: var(--tz-text) !important;
+  box-shadow: none !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content :is(input, select, textarea)::placeholder {
+  color: var(--tz-muted) !important;
+  opacity: .9 !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--tz-focus) !important;
+  outline-offset: 2px !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
+  input:not([type="file"]), select, textarea
+) {
+  border-color: #514e59 !important;
+  background: #1d1d24 !important;
+  color: #ffffff !important;
+  color-scheme: dark;
+}
+
+/* Soften navigation colours only. Preserve its existing positions, sizes,
+   destinations, labels, spacing, responsive rules and touch targets. */
+body:not(.tizibane-call-active) .app-layout :is(
+  nav[aria-label="Main navigation"] a,
+  nav[aria-label="Mobile navigation"] a,
+  nav[aria-label="Mobile navigation"] button,
+  nav[aria-label="More community destinations"] a,
+  nav[aria-label="More community destinations"] button
+) {
+  border-color: var(--tz-border) !important;
+  background-color: var(--tz-surface) !important;
+  background-image: none !important;
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+}
+body:not(.tizibane-call-active) .app-layout :is(
+  nav[aria-label="Main navigation"] a[aria-current="page"],
+  nav[aria-label="Mobile navigation"] a[aria-current="page"],
+  nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
+  nav[aria-label="More community destinations"] a[aria-current="page"]
+) {
+  border-color: #c9c1d0 !important;
+  background: #eeebf1 !important;
+  color: #443c4b !important;
+  -webkit-text-fill-color: #443c4b !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  nav[aria-label="Main navigation"] a,
+  nav[aria-label="Mobile navigation"] a,
+  nav[aria-label="Mobile navigation"] button,
+  nav[aria-label="More community destinations"] a,
+  nav[aria-label="More community destinations"] button
+) {
+  border-color: #45424c !important;
+  background: #2a2931 !important;
+  color: #d5d0d9 !important;
+  -webkit-text-fill-color: #d5d0d9 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  nav[aria-label="Main navigation"] a[aria-current="page"],
+  nav[aria-label="Mobile navigation"] a[aria-current="page"],
+  nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
+  nav[aria-label="More community destinations"] a[aria-current="page"]
+) {
+  border-color: #68616f !important;
+  background: #3a3741 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Keep content calm and legible in both themes without dimming important copy. */
+body:not(.tizibane-call-active) .app-layout .app-content :is(h1,h2,h3,h4) {
+  color: var(--tz-text) !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content :is(.muted,.field-help,.empty-state p,.module p) {
+  color: var(--tz-muted) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(.muted,.field-help,.empty-state p,.module p) {
+  color: #c5c0ca !important;
+  -webkit-text-fill-color: #c5c0ca !important;
+}
+
+/* Keep images natural; round the frame without cropping or stretching media. */
+body:not(.tizibane-call-active) .app-layout .app-content :is(.post-photo, .profile-avatar-image, .profile-avatar-fallback) {
+  border-radius: 16px;
+}
+body:not(.tizibane-call-active) .app-layout .app-content :is(img, video) {
+  max-width: 100%;
+}
+
+/* Do not animate or lift surfaces excessively for users who reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+  body:not(.tizibane-call-active) .app-layout *,
+  body:not(.tizibane-call-active) .app-layout *::before,
+  body:not(.tizibane-call-active) .app-layout *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
