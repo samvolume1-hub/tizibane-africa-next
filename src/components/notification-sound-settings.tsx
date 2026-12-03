@@ -88,7 +88,7 @@ export function NotificationSoundSettings() {
         <button type="button" onClick={() => playNotificationSound("message", true)} style={buttonStyle}>Preview message sound</button>
         <button type="button" onClick={() => playNotificationSound("voice_call", true)} style={buttonStyle}>Preview voice call</button>
         <button type="button" onClick={() => playNotificationSound("video_call", true)} style={buttonStyle}>Preview video call</button>
-        <button type="button" onClick={() => vibrateForNotification()} style={buttonStyle}>Test vibration</button>
+        <button type="button" onClick={() => vibrateForNotification()} style={buttonStyle}>Test six-pulse vibration</button>
       </div>
       <p role="status" style={{ margin: "13px 0 0", color: "rgba(255,255,255,.55)", fontSize: 11, lineHeight: 1.5 }}>
         Your browser may require one tap on a preview before it allows sounds. Vibration depends on the phone, browser and device settings; iPhones and some desktop browsers do not expose web vibration.
