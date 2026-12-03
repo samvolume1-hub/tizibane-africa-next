@@ -134,8 +134,8 @@ function getSourceActions(value: string, channelValue?: string | null): SourceAc
   return null;
 }
 
-export function SpotlightSourceActions({ url }: { url: string }) {
-  const actions = getSourceActions(url);
+export function SpotlightSourceActions({ url, channelUrl }: { url: string; channelUrl?: string | null }) {
+  const actions = getSourceActions(url, channelUrl);
   const provider = actions?.provider ?? "Source";
   const likeLabel = actions?.likeUrl ? `Like on ${provider}` : `Like unavailable on ${provider}`;
   const subscribeLabel = actions?.subscribeUrl ? `Subscribe on ${provider}` : `Subscribe unavailable on ${provider}`;
