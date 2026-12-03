@@ -124,7 +124,8 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
           <label>Feature title<input name="title" required minLength={3} maxLength={140} placeholder="A strong headline for the official feature"/></label>
           <label>Company name<input name="company_name" defaultValue="TIZIBANE" required maxLength={100}/></label>
           <label>Category<input name="category" defaultValue="Company review" required maxLength={60}/></label>
-          <label>Original source link (optional)<input name="source_url" type="url" pattern="https://.*" maxLength={1000} placeholder="YouTube video / source URL"/></label>\n          <label>YouTube channel link (optional)<input name="source_channel_url" type="url" pattern="https://.*" maxLength={1000} placeholder="YouTube channel URL for Subscribe"/></label>
+          <label>Original source link (optional)<input name="source_url" type="url" pattern="https://.*" maxLength={1000} placeholder="YouTube video / source URL"/></label>
+          <label>YouTube channel link (optional)<input name="source_channel_url" type="url" pattern="https://.*" maxLength={1000} placeholder="YouTube channel URL for Subscribe"/></label>
           <label className="premium-form-full">Feature / official statement<textarea name="body" required minLength={20} maxLength={5000} rows={6} placeholder="Write the complete official feature or announcement…"/></label>
           <label>Expiry date<input name="expires_on" type="date" required min={new Date().toISOString().slice(0,10)} defaultValue={new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0,10)}/></label>
           <label>Publishing status<select name="status" defaultValue="draft"><option value="draft">Save as draft</option><option value="published">Publish now</option></select></label>
