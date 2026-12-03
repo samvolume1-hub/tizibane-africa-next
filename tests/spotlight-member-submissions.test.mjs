@@ -138,4 +138,10 @@ test("approved Spotlight work has a public share page and broad social sharing o
   assert.match(page, /robots: \{ index: false, follow: false \}/);
   assert.match(styles, /\.spotlightSharePanel/);
   assert.match(styles, /\.publicSpotlightPage/);
+  const officialPage = await readFile("src/app/spotlight/official/[id]/page.tsx", "utf8");
+  assert.match(form, /sharePath=\{`\/spotlight\/official/);
+  assert.match(officialPage, /spotlight_company_reviews/);
+  assert.match(officialPage, /\.eq\("status", "published"\)/);
+  assert.match(officialPage, /generateMetadata/);
+  assert.match(officialPage, /ShareSpotlightButton/);
 });
