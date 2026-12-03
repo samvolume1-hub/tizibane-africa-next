@@ -63,3 +63,18 @@ test("ordinary Community posts remain separate from moderated official Spotlight
   assert.match(form, /Private until approved/);
   assert.match(form, /Community Spotlight/);
 });
+
+test("Spotlight review decisions use the existing email and web-push delivery queues", async () => {
+  const migration = await readFile("supabase/migrations/20261203040000_spotlight_member_artwork_submissions.sql", "utf8");
+  const emailWorker = await readFile("supabase/functions/activity-email-notification-worker/index.ts", "utf8");
+  const pushWorker = await readFile("supabase/functions/web-push-notification-worker/index.ts", "utf8");
+  assert.match(migration, /queue_web_push_notification/);
+  assert.match(migration, /insert into private\.web_push_queue/);
+  assert.match(emailWorker, /spotlight_submission_approved/);
+  assert.match(emailWorker, /spotlight_submission_changes_requested/);
+  assert.match(emailWorker, /spotlight_submission_rejected/);
+  assert.match(pushWorker, /spotlight_submission_approved/);
+  assert.match(pushWorker, /spotlight_submission_changes_requested/);
+  assert.match(pushWorker, /spotlight_submission_rejected/);
+  assert.match(pushWorker, /entry\.kind\.startsWith\("spotlight_submission_"\)/);
+});
