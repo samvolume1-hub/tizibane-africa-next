@@ -131,7 +131,8 @@ export async function POST(request: Request) {
   if (!categories.has(category) || title.length < 2 || title.length > 140 || note.length > 500) {
     return NextResponse.json({ error: "Please check the category, title and description." }, { status: 400 });
   }
-  if (entries.length !== files.length || files.length > 4 || (!files.length && !urlInput)) {
+  const editingId = String(form.get("submission_id") ?? "");
+  if (entries.length !== files.length || files.length > 4 || (!files.length && !urlInput && !editingId)) {
     return NextResponse.json({ error: "Upload one to four images, share a public HTTPS link, or do both." }, { status: 400 });
   }
   if (files.some(file => !extensions[file.type] || file.size > MAX_IMAGE_BYTES) ||
@@ -144,6 +145,49 @@ export async function POST(request: Request) {
   let publicUrl: string;
   try { publicUrl = safePublicUrl(urlInput); }
   catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Enter a valid HTTPS link." }, { status: 400 }); }
+
+  if (editingId) {
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(editingId)) {
+      return NextResponse.json({ error: "That submission cannot be revised." }, { status: 400 });
+    }
+    const { data: existing, error: readError } = await supabase.from("spotlight_submissions")
+      .select("id,image_paths,public_url").eq("id", editingId).eq("user_id", user.id).eq("status", "request_changes").maybeSingle();
+    if (readError || !existing) return NextResponse.json({ error: "This submission is no longer awaiting changes." }, { status: 409 });
+    if (!urlInput && !files.length && (!existing.image_paths || existing.image_paths.length === 0)) {
+      return NextResponse.json({ error: "Please add an image or public link before resubmitting." }, { status: 400 });
+    }
+    if (!urlInput && existing.public_url) publicUrl = existing.public_url;
+    const newPaths: string[] = [];
+    for (const file of files) {
+      const path = `${user.id}/${editingId}/${crypto.randomUUID()}.${extensions[file.type]}`;
+      const { data, error } = await supabase.storage.from("spotlight-submissions").upload(path, file, {
+        contentType: file.type, cacheControl: "3600", upsert: false,
+      });
+      if (error || data?.path !== path) {
+        if (newPaths.length) await supabase.storage.from("spotlight-submissions").remove(newPaths);
+        return NextResponse.json({ error: "Replacement artwork could not be uploaded. Your previous submission is unchanged." }, { status: 500 });
+      }
+      newPaths.push(path);
+    }
+    const oldPaths = (existing.image_paths ?? []) as string[];
+    const nextPaths = newPaths.length ? newPaths : oldPaths;
+    const { data: saved, error: saveError } = await supabase.from("spotlight_submissions").update({
+      category, title, public_url: publicUrl, note, image_paths: nextPaths,
+      status: "pending", admin_note: "", reviewed_by: null, reviewed_at: null, updated_at: new Date().toISOString(),
+    }).eq("id", editingId).eq("user_id", user.id).eq("status", "request_changes").select("id").maybeSingle();
+    if (saveError || !saved) {
+      if (newPaths.length) await supabase.storage.from("spotlight-submissions").remove(newPaths);
+      return NextResponse.json({ error: "Your revised submission could not be saved. The previous version remains available." }, { status: 500 });
+    }
+    if (newPaths.length && oldPaths.length) {
+      const { error: cleanupError } = await supabase.storage.from("spotlight-submissions").remove(oldPaths);
+      if (cleanupError) console.error("[spotlight-submission] Replaced artwork cleanup failed", { submissionId: editingId, paths: oldPaths, error: cleanupError.message });
+    }
+    return NextResponse.json({ submission: {
+      id: editingId, category, title, public_url: publicUrl, note, image_urls: [], status: "pending",
+      admin_note: "", created_at: new Date().toISOString(), reviewed_at: null,
+    } }, { status: 200, headers: { "Cache-Control": "private, no-store" } });
+  }
 
   const { data: submission, error: insertError } = await supabase.from("spotlight_submissions").insert({
     user_id: user.id, category, title, public_url: publicUrl, note, status: "pending", image_paths: [],
