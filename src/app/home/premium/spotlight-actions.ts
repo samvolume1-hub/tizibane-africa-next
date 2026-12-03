@@ -43,7 +43,7 @@ export async function setSpotlightCompanyReviewStatus(formData: FormData) {
 }
 
 export async function deleteSpotlightCompanyReview(formData: FormData) {
-  const { supabase } = await requireSpotlightAdmin();
+  const { supabase, user } = await requireSpotlightAdmin();
   const id = String(formData.get("id") ?? "");
   if (!validId(id)) redirect("/home/premium/admin?spotlightError=Invalid%20Spotlight%20record");
 
@@ -58,11 +58,15 @@ export async function deleteSpotlightCompanyReview(formData: FormData) {
     redirect("/home/premium/admin?spotlightError=Artwork%20references%20failed%20safety%20checks.%20No%20content%20was%20deleted.");
   }
 
+  const { data: audit, error: auditError } = await supabase.from("admin_content_deletion_audit").insert({ actor_id: user.id, content_type: "spotlight_official", content_id: id, content_title: review.title, content_status: "official", storage_bucket: "spotlight-official", storage_paths: paths, outcome: "started" }).select("id").single();
+  if (auditError || !audit) redirect("/home/premium/admin?spotlightError=Could%20not%20create%20the%20required%20deletion%20audit.%20Nothing%20was%20deleted.");
+
   // Remove only the artwork explicitly attached to this one official post.
   // Keep the database record if Storage cleanup fails so the administrator can retry.
   if (paths.length) {
     const { error: cleanupError } = await supabase.storage.from("spotlight-official").remove(paths);
     if (cleanupError) {
+      await supabase.from("admin_content_deletion_audit").update({ outcome: "storage_failed", details: cleanupError.message }).eq("id", audit.id);
       console.error("[spotlight-delete] Artwork cleanup failed", { postId: id, error: cleanupError.message });
       // Storage may have removed some objects before returning an error. Hide the post
       // while keeping its row and remaining paths available for a safe administrator retry.
@@ -77,6 +81,7 @@ export async function deleteSpotlightCompanyReview(formData: FormData) {
   const { data: deleted, error: deleteError } = await supabase.from("spotlight_company_reviews")
     .delete().eq("id", id).eq("updated_at", review.updated_at).select("id").maybeSingle();
   if (deleteError || !deleted) {
+    await supabase.from("admin_content_deletion_audit").update({ outcome: "database_failed", details: deleteError?.message ?? "Post changed or no longer exists." }).eq("id", audit.id);
     console.error("[spotlight-delete] Database deletion failed after artwork cleanup", { postId: id, error: deleteError?.message });
     // Keep a failed deletion out of public Spotlight while retaining its admin retry control.
     const { error: archiveError } = await supabase.from("spotlight_company_reviews")
@@ -86,6 +91,8 @@ export async function deleteSpotlightCompanyReview(formData: FormData) {
     redirect("/home/premium/admin?spotlightError=Artwork%20was%20removed%20but%20the%20post%20record%20could%20not%20be%20deleted.%20It%20has%20been%20archived%20where%20possible%20and%20remains%20available%20for%20administrator%20retry.");
   }
 
+  const { error: auditCompletionError } = await supabase.from("admin_content_deletion_audit").update({ outcome: "completed", completed_at: new Date().toISOString() }).eq("id", audit.id);
+  if (auditCompletionError) console.error("[spotlight-delete] Could not finalize audit record", { postId: id, auditId: audit.id, error: auditCompletionError.message });
   refreshSpotlight(id);
   redirect("/home/premium/admin?spotlight=company-deleted");
 }
