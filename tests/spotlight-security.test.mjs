@@ -169,7 +169,7 @@ test("official Spotlight deletion is admin-only, scoped to its own artwork, and 
   assert.match(deletion, /from\("spotlight_company_reviews"\)[\s\S]*?\.select\("id,title,image_paths"\)/);
   assert.match(deletion, /storage\.from\("spotlight-official"\)\.remove\(paths\)/);
   assert.match(deletion, /path\.startsWith\(\x60\$\{id\}\/\x60\)/);
-  assert.match(deletion, /\.delete\(\)\.eq\("id", id\)/);
+  assert.match(deletion, /\.delete\(\)\.eq\("id", id\)\.eq\("updated_at", review\.updated_at\)/);
   assert.match(deletion, /if \(cleanupError\)[\s\S]*?Artwork%20cleanup%20was%20incomplete[\s\S]*?status: "archived"/);
   assert.match(deletion, /Database deletion failed after artwork cleanup[\s\S]*?status: "archived"/);
   assert.match(deletion, /refreshSpotlight\(id\)/);
