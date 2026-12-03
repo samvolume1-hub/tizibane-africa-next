@@ -43,11 +43,11 @@ test("official Spotlight edits are admin-only and preserve existing image files 
   assert.match(updateRoute, /totalBytes > maxUpdateBytes/);
   assert.match(updateRoute, /request\.body\?\.getReader\(\)/);
   assert.match(updateRoute, /oldPaths\.length !== 4/);
-  assert.match(updateRoute, /path\.startsWith\(\`\$\{id\}\/\`\)/);
+  assert.match(updateRoute, /safePath\.test\(path\)/);
   assert.match(updateRoute, /replace_all_images/);
   assert.match(updateRoute, /image_\$\{index\}/);
   assert.ok(updateRoute.indexOf("storage.from(\"spotlight-official\").upload") < updateRoute.indexOf(".update({"));
-  assert.ok(updateRoute.indexOf(".update({") < updateRoute.indexOf("storage.from(\"spotlight-official\").remove(replacedOldPaths)"));
+  assert.ok(updateRoute.indexOf(".update({") < updateRoute.indexOf("removeSpotlightPathsWithRetry(supabase, replacedOldPaths)"));
   assert.match(updateRoute, /The existing post and images remain unchanged/);
 });
 
