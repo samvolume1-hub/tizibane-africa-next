@@ -23,7 +23,8 @@ export function SpotlightEditForm({ review }: { review: Review }) {
   const [companyName, setCompanyName] = useState(review.companyName);
   const [category, setCategory] = useState(review.category);
   const [body, setBody] = useState(review.body);
-  const [sourceUrl, setSourceUrl] = useState(review.sourceUrl ?? "");\n  const [sourceChannelUrl, setSourceChannelUrl] = useState(review.sourceChannelUrl ?? "");
+  const [sourceUrl, setSourceUrl] = useState(review.sourceUrl ?? "");
+  const [sourceChannelUrl, setSourceChannelUrl] = useState(review.sourceChannelUrl ?? "");
   const [expiresOn, setExpiresOn] = useState(review.expiresAt ? review.expiresAt.slice(0, 10) : "");
   const [status, setStatus] = useState(review.status);
   const [isPinned, setIsPinned] = useState(review.isPinned);
@@ -128,7 +129,8 @@ export function SpotlightEditForm({ review }: { review: Review }) {
       data.set("company_name", companyName.trim());
       data.set("category", category.trim());
       data.set("body", body.trim());
-      data.set("source_url", sourceUrl.trim());\n      data.set("source_channel_url", sourceChannelUrl.trim());
+      data.set("source_url", sourceUrl.trim());
+      data.set("source_channel_url", sourceChannelUrl.trim());
       data.set("expires_on", expiresOn);
       data.set("status", status);
       data.set("is_pinned", isPinned ? "on" : "off");
@@ -169,7 +171,8 @@ export function SpotlightEditForm({ review }: { review: Review }) {
       <label>Feature title<input required minLength={3} maxLength={140} value={title} onChange={event => setTitle(event.target.value)}/></label>
       <label>Company name<input required minLength={2} maxLength={100} value={companyName} onChange={event => setCompanyName(event.target.value)}/></label>
       <label>Category<input required minLength={2} maxLength={60} value={category} onChange={event => setCategory(event.target.value)}/></label>
-      <label>Original source link<input type="url" pattern="https://.*" maxLength={1000} value={sourceUrl} onChange={event => setSourceUrl(event.target.value)} placeholder="Optional HTTPS video / source link"/></label>\n      <label>YouTube channel link<input type="url" pattern="https://.*" maxLength={1000} value={sourceChannelUrl} onChange={event => setSourceChannelUrl(event.target.value)} placeholder="Optional channel link for Subscribe"/></label>
+      <label>Original source link<input type="url" pattern="https://.*" maxLength={1000} value={sourceUrl} onChange={event => setSourceUrl(event.target.value)} placeholder="Optional HTTPS video / source link"/></label>
+      <label>YouTube channel link<input type="url" pattern="https://.*" maxLength={1000} value={sourceChannelUrl} onChange={event => setSourceChannelUrl(event.target.value)} placeholder="Optional channel link for Subscribe"/></label>
       <label className="premium-form-full">Feature text<textarea required minLength={20} maxLength={5000} rows={6} value={body} onChange={event => setBody(event.target.value)}/></label>
       <label>Expiry date<input required type="date" value={expiresOn} onChange={event => setExpiresOn(event.target.value)}/></label>
       <label>Publishing status<select value={status} onChange={event => setStatus(event.target.value)}><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></label>
