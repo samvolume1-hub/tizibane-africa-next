@@ -23,6 +23,7 @@ create policy spotlight_submissions_member_resubmit
     and reviewed_by is null
     and reviewed_at is null
   );
+
 drop policy if exists spotlight_submissions_member_delete_pending on public.spotlight_submissions;
 create policy spotlight_submissions_member_delete_pending
   on public.spotlight_submissions for delete to authenticated
@@ -48,7 +49,7 @@ create policy spotlight_submissions_artwork_upload_owner
       select 1 from public.spotlight_submissions s
       where s.id::text = (storage.foldername(name))[2]
         and s.user_id = (select auth.uid())
-        and s.status = 'pending'
+        and s.status in ('pending','request_changes')
     )
   );
 
@@ -61,7 +62,7 @@ create policy spotlight_submissions_artwork_read_authorized
       private.is_platform_admin((select auth.uid()))
       or exists (
         select 1 from public.spotlight_submissions s
-        where s.id = ((storage.foldername(name))[2])::uuid
+        where s.id::text = (storage.foldername(name))[2]
           and s.image_paths @> array[storage.objects.name]
           and (s.user_id = (select auth.uid()) or s.status = 'approved')
       )
@@ -79,9 +80,9 @@ create policy spotlight_submissions_artwork_delete_authorized
         (storage.foldername(name))[1] = (select auth.uid())::text
         and exists (
           select 1 from public.spotlight_submissions s
-          where s.id = ((storage.foldername(name))[2])::uuid
+          where s.id::text = (storage.foldername(name))[2]
             and s.user_id = (select auth.uid())
-            and s.status = 'pending'
+            and s.status in ('pending','request_changes')
         )
       )
     )
@@ -100,52 +101,9 @@ begin
     raise exception 'A Spotlight submission can contain no more than four images';
   end if;
   foreach v_path in array new.image_paths loop
-    if v_path is null or left(v_path, length(v_prefix)) <> v_prefix
-      or v_path !~ '^[0-9a-f-]{36}/[0-9a-f-]{36}/[A-Za-z0-9_-]+[.](jpg|jpeg|png|webp)
-create or replace function private.notify_spotlight_submission_status()
-returns trigger
-language plpgsql
-security definer
-set search_path = ''
-as $function$
-declare
-  v_kind text;
-  v_body text;
-begin
-  if old.status is not distinct from new.status then return new; end if;
-  if new.status = 'approved' then
-    v_kind := 'spotlight_submission_approved';
-    v_body := 'Your Spotlight submission has been reviewed and approved by the TIZIBANE Africa team. Your work is now published in Community Spotlight and ready to be discovered. Thank you for sharing your creativity with us.';
-  elsif new.status = 'request_changes' then
-    v_kind := 'spotlight_submission_changes_requested';
-    v_body := 'Thank you for sharing your work with TIZIBANE. Our review team has requested a few changes before it can be considered for publication. Please review the note on your submission and update your work.';
-  elsif new.status = 'rejected' then
-    v_kind := 'spotlight_submission_rejected';
-    v_body := 'Thank you for submitting your work to TIZIBANE Spotlight. After review, we are unable to approve this submission for publication at this time. Please see the review note for further information.';
-  else
-    return new;
-  end if;
-
-  insert into public.notifications (recipient_id, actor_id, kind, subject_id, metadata)
-  values (
-    new.user_id,
-    new.reviewed_by,
-    v_kind,
-    new.id,
-    jsonb_build_object('title', new.title, 'body', v_body, 'url', '/home/connect#submit-review')
-  );
-  return new;
-end;
-$function$;
-
-revoke all on function private.notify_spotlight_submission_status() from public, anon, authenticated;
-drop trigger if exists spotlight_submission_status_notification on public.spotlight_submissions;
-create trigger spotlight_submission_status_notification
-  after update of status on public.spotlight_submissions
-  for each row
-  when (old.status is distinct from new.status)
-  execute function private.notify_spotlight_submission_status();
- then
+    if v_path is null
+      or left(v_path, length(v_prefix)) <> v_prefix
+      or v_path !~ '^[0-9a-f-]{36}/[0-9a-f-]{36}/[A-Za-z0-9_-]+[.](jpg|jpeg|png|webp)$' then
       raise exception 'Spotlight artwork path does not belong to this submission';
     end if;
   end loop;
