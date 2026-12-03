@@ -11,12 +11,17 @@ test("member Spotlight uploads are authenticated, private, bounded and image-onl
   assert.match(route, /files\.length > 4/);
   assert.match(route, /file\.size > MAX_IMAGE_BYTES/);
   assert.match(route, /validImage/);
+  assert.match(route, /Music Video \\(link only\\)/);
+  assert.match(route, /Keep public links under 1,000 characters/);
   assert.match(route, /spotlight-submissions/);
   assert.match(migration, /values \('spotlight-submissions',[\s\S]*false, 1048576/);
   assert.match(migration, /spotlight_submissions_artwork_read_authorized/);
   assert.match(migration, /private\.is_platform_admin/);
   assert.match(migration, /validate_spotlight_submission_image_paths/);
   assert.match(migration, /new\.user_id::text \|\| '\/' \|\| new\.id::text/);
+  assert.match(migration, /guard_spotlight_submission_member_update/);
+  assert.match(migration, /can_upload_spotlight_submission_artwork/);
+  assert.match(migration, /pg_advisory_xact_lock/);
 });
 
 test("pending member artwork is not public and approved artwork receives signed URLs", async () => {
@@ -37,6 +42,7 @@ test("members can revise submissions after an admin requests changes", async () 
   assert.match(route, /status: "pending"/);
   assert.match(form, /Revise submission/);
   assert.match(form, /Resubmit for review/);
+  assert.match(form, /current\.filter\(item => item\.id !== data\.submission!\.id\)/);
   assert.match(migration, /spotlight_submissions_member_resubmit/);
 });
 
@@ -45,6 +51,8 @@ test("admin decisions generate private in-app approval, change-request and decli
   const action = await readFile("src/app/home/premium/spotlight-actions.ts", "utf8");
   const notifications = await readFile("src/app/home/notifications/page.tsx", "utf8");
   assert.match(action, /"approved", "rejected", "request_changes"/);
+  assert.match(action, /eq\("status", "pending"\)/);
+  assert.match(action, /adminNote\.length < 5/);
   assert.match(migration, /spotlight_submission_approved/);
   assert.match(migration, /spotlight_submission_changes_requested/);
   assert.match(migration, /spotlight_submission_rejected/);
@@ -77,4 +85,8 @@ test("Spotlight review decisions use the existing email and web-push delivery qu
   assert.match(pushWorker, /spotlight_submission_changes_requested/);
   assert.match(pushWorker, /spotlight_submission_rejected/);
   assert.match(pushWorker, /entry\.kind\.startsWith\("spotlight_submission_"\)/);
+  const admin = await readFile("src/app/home/premium/admin/page.tsx", "utf8");
+  assert.match(admin, /pendingSubmissionCount/);
+  assert.match(admin, /submissionImageError/);
+  assert.match(admin, /item\.status === "pending"/);
 });
