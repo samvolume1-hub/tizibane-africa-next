@@ -4,6 +4,8 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync(new URL("../src/app/simplicity-refinement.css", import.meta.url), "utf8");
 const layout = readFileSync(new URL("../src/app/layout.tsx", import.meta.url), "utf8");
+const home = readFileSync(new URL("../src/app/home/page.tsx", import.meta.url), "utf8");
+const navigation = readFileSync(new URL("../src/components/navigation-items.ts", import.meta.url), "utf8");
 
 test("simplicity refinement is imported after the existing app styles", () => {
   assert.ok(layout.includes('import "./simplicity-refinement.css";'));
@@ -30,4 +32,14 @@ test("navigation geometry and responsive structure are not redefined", () => {
 test("rounded surfaces and reduced-motion support are present", () => {
   assert.match(css, /border-radius:\s*22px/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
+});
+
+test("Home and navigation use short, familiar labels", () => {
+  assert.ok(home.includes("What's on your mind?"));
+  assert.ok(home.includes("Share post"));
+  assert.ok(home.includes("FOR YOU"));
+  assert.ok(navigation.includes('label: "Profile"'));
+  assert.ok(navigation.includes('label: "Activity"'));
+  assert.ok(navigation.includes('label: "Promote"'));
+  assert.ok(!navigation.includes('label: "My profile"'));
 });
