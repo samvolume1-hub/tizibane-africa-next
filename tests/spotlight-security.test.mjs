@@ -253,3 +253,40 @@ test("Spotlight deletion retry is limited to audited paths and stops when conten
   assert.match(admin, /retrySpotlightDeletionCleanup/);
   assert.match(admin, /the retry will stop without deleting the new content/i);
 });
+
+
+test("Spotlight Storage removal adapter scopes bucket and exact paths and reports success", async () => {
+  const { removeSpotlightStoragePaths } = await import("../src/app/home/premium/spotlight-actions.ts");
+  const calls = [];
+  const result = await removeSpotlightStoragePaths(async (bucket, paths) => {
+    calls.push({ bucket, paths });
+    return { error: null };
+  }, "spotlight-submissions", ["member-id/submission-id/artwork.webp"]);
+  assert.equal(result, null);
+  assert.deepEqual(calls, [{ bucket: "spotlight-submissions", paths: ["member-id/submission-id/artwork.webp"] }]);
+});
+
+test("Spotlight Storage removal adapter preserves failure details and succeeds on retry of the same scope", async () => {
+  const { removeSpotlightStoragePaths } = await import("../src/app/home/premium/spotlight-actions.ts");
+  const attempts = [];
+  let attempt = 0;
+  const remove = async (bucket, paths) => {
+    attempts.push({ bucket, paths });
+    attempt += 1;
+    return attempt === 1 ? { error: { message: "simulated Storage outage" } } : { error: null };
+  };
+  const first = await removeSpotlightStoragePaths(remove, "spotlight-submissions", ["member-id/submission-id/artwork.webp"]);
+  const retry = await removeSpotlightStoragePaths(remove, "spotlight-submissions", ["member-id/submission-id/artwork.webp"]);
+  assert.deepEqual(first, { message: "simulated Storage outage" });
+  assert.equal(retry, null);
+  assert.equal(attempts.length, 2);
+  assert.deepEqual(attempts[0], attempts[1]);
+});
+
+test("Spotlight Storage removal adapter handles thrown failures and does not call Storage for empty paths", async () => {
+  const { removeSpotlightStoragePaths } = await import("../src/app/home/premium/spotlight-actions.ts");
+  const thrown = await removeSpotlightStoragePaths(async () => { throw new Error("network unavailable"); }, "spotlight-official", ["official-id/image.webp"]);
+  const empty = await removeSpotlightStoragePaths(async () => { throw new Error("must not be called"); }, "spotlight-official", []);
+  assert.deepEqual(thrown, { message: "network unavailable" });
+  assert.equal(empty, null);
+});
