@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "TIZIBANE Africa",
-    title: "You're invited to TIZIBANE Africa",
+    title: "TIZIBANE Africa",
     description: "Join Zambia's community. Find your people, build your circle and stay connected. Connect. Belong. Grow.",
     images: [{url: previewImage, alt: "TIZIBANE Africa — You're invited to join the community"}],
   },
