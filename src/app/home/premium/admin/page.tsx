@@ -31,7 +31,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
   const products = (data ?? []) as Product[];
 
   const [companyReviewsResult, pendingSubmissionsResult, recentSubmissionHistoryResult] = await Promise.all([
-    supabase.from("spotlight_company_reviews").select("id,title,company_name,category,body,source_url,image_paths,expires_at,status,is_pinned,published_at,created_at,updated_at").order("created_at", { ascending: false }).limit(50),
+    supabase.from("spotlight_company_reviews").select("id,title,company_name,category,body,source_url,source_channel_url,image_paths,expires_at,status,is_pinned,published_at,created_at,updated_at").order("created_at", { ascending: false }).limit(50),
     supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at", { count: "exact" }).eq("status", "pending").order("created_at", { ascending: true }).limit(100),
     supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at").neq("status", "pending").order("created_at", { ascending: false }).limit(50),
   ]);
@@ -124,7 +124,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
           <label>Feature title<input name="title" required minLength={3} maxLength={140} placeholder="A strong headline for the official feature"/></label>
           <label>Company name<input name="company_name" defaultValue="TIZIBANE" required maxLength={100}/></label>
           <label>Category<input name="category" defaultValue="Company review" required maxLength={60}/></label>
-          <label>Original source link (optional)<input name="source_url" type="url" pattern="https://.*" maxLength={1000} placeholder="https://…"/></label>
+          <label>Original source link (optional)<input name="source_url" type="url" pattern="https://.*" maxLength={1000} placeholder="YouTube video / source URL"/></label>\n          <label>YouTube channel link (optional)<input name="source_channel_url" type="url" pattern="https://.*" maxLength={1000} placeholder="YouTube channel URL for Subscribe"/></label>
           <label className="premium-form-full">Feature / official statement<textarea name="body" required minLength={20} maxLength={5000} rows={6} placeholder="Write the complete official feature or announcement…"/></label>
           <label>Expiry date<input name="expires_on" type="date" required min={new Date().toISOString().slice(0,10)} defaultValue={new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0,10)}/></label>
           <label>Publishing status<select name="status" defaultValue="draft"><option value="draft">Save as draft</option><option value="published">Publish now</option></select></label>
@@ -139,7 +139,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
       <section className="premium-admin-list">
         <div className="feed-heading"><div><span className="eyebrow">OFFICIAL CONTENT</span><h2>TIZIBANE Originals</h2></div><div className="premium-admin-actions"><span className="muted">{(companyReviews ?? []).length} records · newest first</span><SpotlightRefreshButton/></div></div>
         {!companyReviews?.length ? <div className="empty-state"><h3>No official features yet</h3><p>Create the first four-image TIZIBANE Spotlight feature above.</p></div> :
-          <div className="premium-admin-items">{companyReviews.map((review: {id:string;title:string;company_name:string;category:string;body:string;source_url:string|null;image_paths:string[];expires_at:string|null;status:string;is_pinned:boolean;created_at:string;updated_at:string}) => {
+          <div className="premium-admin-items">{companyReviews.map((review: {id:string;title:string;company_name:string;category:string;body:string;source_url:string|null;source_channel_url:string|null;image_paths:string[];expires_at:string|null;status:string;is_pinned:boolean;created_at:string;updated_at:string}) => {
             const expired = Boolean(review.expires_at && new Date(review.expires_at).getTime() <= Date.now());
             return <article className="premium-admin-item" key={review.id}>
               <div><strong>{review.title}</strong><p>{review.company_name} · {review.category}</p><span className={`premium-status premium-status-${expired ? "expired" : review.status}`}>{expired ? "expired" : review.status}</span> {review.is_pinned && <span className="premium-status">Featured</span>}<small>Added {new Date(review.created_at).toLocaleDateString("en-ZM")} · {review.image_paths?.length ?? 0}/4 carousel images</small><small>{review.expires_at ? `Expires ${new Date(review.expires_at).toLocaleDateString("en-ZM")}` : "Legacy feature · no expiry set"}</small><p>{review.body.slice(0,220)}{review.body.length>220?"…":""}</p></div>
@@ -154,7 +154,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
                   {review.status === "archived" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="draft"/><PendingIconButton className="btn" label="Return company review to draft" pendingLabel="Updating…">Return to draft</PendingIconButton></form>}
                 </>}
               </div>
-              <SpotlightEditForm review={{id:review.id,title:review.title,companyName:review.company_name,category:review.category,body:review.body,sourceUrl:review.source_url,expiresAt:review.expires_at,status:review.status,isPinned:review.is_pinned,updatedAt:review.updated_at,imageUrls:(review.image_paths ?? []).map((path:string)=>supabase.storage.from("spotlight-official").getPublicUrl(path).data.publicUrl)}}/>
+              <SpotlightEditForm review={{id:review.id,title:review.title,companyName:review.company_name,category:review.category,body:review.body,sourceUrl:review.source_url,sourceChannelUrl:review.source_channel_url,expiresAt:review.expires_at,status:review.status,isPinned:review.is_pinned,updatedAt:review.updated_at,imageUrls:(review.image_paths ?? []).map((path:string)=>supabase.storage.from("spotlight-official").getPublicUrl(path).data.publicUrl)}}/>
             </article>;
           })}</div>}
       </section>
