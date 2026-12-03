@@ -53,12 +53,12 @@ export function NotificationSoundSettings() {
         </div>
       </div>
       <p style={{ color: "rgba(255,255,255,.72)", fontSize: 13, lineHeight: 1.6, margin: "8px 0 18px", maxWidth: 660 }}>
-        Soft, warm notification chimes with a little ambience. Choose sound and vibration independently. These preferences are saved on this device.
+        Gentle alerts. Set sound and vibration separately. Saved on this device.
       </p>
 
       <div style={{ display: "grid", gap: 12 }}>
         <label style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, padding: "12px 14px", borderRadius: 13, background: "rgba(255,255,255,.055)" }}>
-          <span><strong style={{ display: "block", fontSize: 14 }}>Gentle sounds</strong><small style={{ color: "rgba(255,255,255,.62)" }}>Messages, reactions, groups and events</small></span>
+          <span><strong style={{ display: "block", fontSize: 14 }}>Gentle sounds</strong><small style={{ color: "rgba(255,255,255,.62)" }}>Messages, groups and events</small></span>
           <input aria-label="Enable notification sounds" type="checkbox" checked={preferences.soundEnabled} onChange={(event) => {
             const enabled = event.target.checked;
             update({ soundEnabled: enabled });
@@ -80,7 +80,7 @@ export function NotificationSoundSettings() {
             <span>Sound level</span><span>{Math.round(preferences.volume * 100)}%</span>
           </label>
           <input id="tizibane-sound-volume" type="range" min="0.1" max="0.75" step="0.05" value={preferences.volume} onChange={(event) => update({ volume: Number(event.target.value) })} disabled={!preferences.soundEnabled} style={{ width: "100%", marginTop: 10, accentColor: "#d2a5ec" }} />
-          <small style={{ color: "rgba(255,255,255,.58)" }}>Kept deliberately soft by default.</small>
+          <small style={{ color: "rgba(255,255,255,.58)" }}>Soft by default.</small>
         </div>
       </div>
 
@@ -91,7 +91,7 @@ export function NotificationSoundSettings() {
         <button type="button" onClick={() => vibrateForNotification()} style={buttonStyle}>Test six-pulse vibration</button>
       </div>
       <p role="status" style={{ margin: "13px 0 0", color: "rgba(255,255,255,.55)", fontSize: 11, lineHeight: 1.5 }}>
-        Your browser may require one tap on a preview before it allows sounds. Vibration depends on the phone, browser and device settings; iPhones and some desktop browsers do not expose web vibration.
+        Tap a preview once to allow sound. Vibration depends on your device and browser.
       </p>
     </section>
   );
