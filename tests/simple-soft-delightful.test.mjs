@@ -8,7 +8,11 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const postcss = require("postcss");
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const css = readFileSync(resolve(root, "src/app/simple-soft-delightful.css"), "utf8");
+const styleSheet = readFileSync(resolve(root, "src/app/middle-content-button-sculpting.css"), "utf8");
+const refinementMarker = "/* TIZIBANE — Simple, Soft & Delightful refinement";
+const refinementStart = styleSheet.indexOf(refinementMarker);
+assert.notEqual(refinementStart, -1, "Refinement section must remain in the existing final stylesheet");
+const css = styleSheet.slice(refinementStart);
 const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 
 function luminance(hex) {
@@ -23,9 +27,10 @@ function contrast(a, b) {
 }
 
 test("refinement stylesheet parses and loads after the existing style stack", () => {
-  const parsed = postcss.parse(css, { from: "src/app/simple-soft-delightful.css" });
+  const parsed = postcss.parse(css, { from: "src/app/middle-content-button-sculpting.css#refinement" });
   assert.ok(parsed.nodes.length > 0);
-  assert.ok(layout.indexOf("./simple-soft-delightful.css") > layout.indexOf("./middle-content-button-sculpting.css"));
+  assert.ok(layout.includes('import "./middle-content-button-sculpting.css";'));
+  assert.doesNotMatch(layout, /simple-soft-delightful\.css/);
 });
 
 test("every refinement selector is scoped to authenticated app content", () => {
@@ -66,12 +71,19 @@ test("cards, controls and fields use the softer rounded design", () => {
   assert.match(css, /border-radius: 20px !important/);
   assert.match(css, /--tz-button-radius: 16px/);
   assert.match(css, /border-radius: 14px !important/);
-  assert.match(css, /--tz-page: #f2f1f4/);
-  assert.match(css, /--tz-page: #19191f/);
+  assert.doesNotMatch(css, /--tz-page\s*:/);
+  assert.doesNotMatch(css, /background:\s*var\(--tz-page\)/);
+  assert.doesNotMatch(css, /\.app-layout\s*>\s*\.app-main/);
   assert.match(css, /--tz-accent: #756782/);
   assert.match(css, /--tz-accent: #b8acbf/);
   assert.match(css, /--tz-field-border: #93869c/);
   assert.match(css, /--tz-field-border: #6f6875/);
+});
+
+test("protected app-wide page backgrounds are not overridden by this refinement", () => {
+  assert.doesNotMatch(css, /--tz-page\s*:/);
+  assert.doesNotMatch(css, /background(?:-color)?\s*:\s*var\(--tz-page\)/);
+  assert.doesNotMatch(css, /\.app-layout\s*>\s*\.app-main/);
 });
 
 test("call screen styles are excluded and reduced motion is respected", () => {
