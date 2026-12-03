@@ -84,7 +84,7 @@ test("text-field styling excludes native choice and action inputs", () => {
   const parsed = postcss.parse(css);
   let checked = 0;
   parsed.walkRules((rule) => {
-    if (!rule.selector.includes("input")) return;
+    if (!rule.selector.includes("input:not") && !rule.selector.includes(":is(input")) return;
     let stylesTextFields = false;
     rule.walkDecls((decl) => {
       if (["border-radius", "background", "background-color", "outline"].includes(decl.prop)) {
