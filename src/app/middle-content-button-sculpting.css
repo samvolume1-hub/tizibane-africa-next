@@ -726,8 +726,8 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 
 /* TIZIBANE — Simple, Soft & Delightful refinement
    Authenticated application only. Public Welcome and Sign-in/Login are outside
-   .app-layout and are intentionally untouched. Presentation only: no layout,
-   routing, navigation geometry, content, data, or interaction changes. */
+   .app-layout and are intentionally untouched. Presentation and microcopy only:
+   no layout, routing, navigation geometry, data, or interaction changes. */
 
 body:not(.tizibane-call-active) .app-layout {
   --tz-accent: #756782;
@@ -822,7 +822,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
 
 /* Gentle form fields with clear focus and readable placeholder text. */
 body:not(.tizibane-call-active) .app-layout .app-content :is(
-  input:not([type="file"]), select, textarea
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="color"]), select, textarea
 ) {
   border-color: var(--tz-field-border) !important;
   border-radius: 14px !important;
@@ -830,16 +830,16 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
   color: var(--tz-text) !important;
   box-shadow: none !important;
 }
-body:not(.tizibane-call-active) .app-layout .app-content :is(input, select, textarea)::placeholder {
+body:not(.tizibane-call-active) .app-layout .app-content :is(input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="color"]), select, textarea)::placeholder {
   color: var(--tz-muted) !important;
   opacity: .9 !important;
 }
-body:not(.tizibane-call-active) .app-layout .app-content :is(input, select, textarea):focus-visible {
+body:not(.tizibane-call-active) .app-layout .app-content :is(input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="color"]), select, textarea):focus-visible {
   outline: 2px solid var(--tz-focus) !important;
   outline-offset: 2px !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
-  input:not([type="file"]), select, textarea
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="color"]), select, textarea
 ) {
   border-color: var(--tz-field-border) !important;
   background: #1d1d24 !important;
