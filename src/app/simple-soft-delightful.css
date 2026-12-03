@@ -234,3 +234,46 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(img, video) {
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Editorial and overview panels share the same quiet surface language. */
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .welcome, .stories-intro, .group-welcome, .feature-announcement-card,
+  .premium-package, .premium-product-card, .premium-empty-market,
+  .feature-activity-row, .messages-start-hero, .messages-chat-placeholder,
+  .messages-list-empty, .social-profile-post, .social-profile-story
+) {
+  border-color: var(--tz-border) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg, var(--tz-surface-raised), var(--tz-surface)) !important;
+  color: var(--tz-text) !important;
+  box-shadow: 0 3px 10px rgba(45, 39, 52, .06) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .welcome, .stories-intro, .group-welcome, .feature-announcement-card,
+  .premium-package, .premium-product-card, .premium-empty-market,
+  .feature-activity-row, .messages-start-hero, .messages-chat-placeholder,
+  .messages-list-empty, .social-profile-post, .social-profile-story
+) {
+  border-color: #3b3942 !important;
+  background: linear-gradient(145deg, #292830, #24242b) !important;
+  color: #f7f5f8 !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .20) !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .welcome, .stories-intro, .group-welcome, .feature-announcement-card,
+  .premium-package, .premium-product-card, .premium-empty-market,
+  .feature-activity-row, .messages-start-hero, .messages-chat-placeholder,
+  .messages-list-empty, .social-profile-post, .social-profile-story
+) :is(h1,h2,h3,h4) {
+  color: var(--tz-text) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .welcome, .stories-intro, .group-welcome, .feature-announcement-card,
+  .premium-package, .premium-product-card, .premium-empty-market,
+  .feature-activity-row, .messages-start-hero, .messages-chat-placeholder,
+  .messages-list-empty, .social-profile-post, .social-profile-story
+) :is(h1,h2,h3,h4,p,small,span,strong) {
+  color: #f7f5f8 !important;
+  -webkit-text-fill-color: #f7f5f8 !important;
+}
