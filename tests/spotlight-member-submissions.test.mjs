@@ -25,7 +25,7 @@ test("member Spotlight uploads are authenticated, private, bounded and image-onl
   assert.match(migration, /guard_spotlight_submission_member_update/);
   assert.match(migration, /can_upload_spotlight_submission_artwork/);
   assert.match(migration, /pg_advisory_xact_lock/);
-  assert.match(migration, /spotlight_submissions_artwork_delete_authorized[\\s\\S]*or not exists/);
+  assert.match(migration, /spotlight_submissions_artwork_delete_authorized[\s\S]*or not exists/);
 });
 
 test("pending member artwork is not public and approved artwork receives signed URLs", async () => {
