@@ -62,14 +62,16 @@ export async function GET(request: Request) {
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return NextResponse.json({ error: "Please sign in to view Spotlight submissions." }, { status: 401 });
+  if (view === "submissions" && !user) {
+    return NextResponse.json({ error: "Please sign in to view your private submissions." }, { status: 401 });
+  }
 
   const response: {
     authenticated: boolean;
     companyReviews: Array<Record<string, unknown>>;
     communitySubmissions: Array<Record<string, unknown>>;
     submissions: Array<Record<string, unknown>>;
-  } = { authenticated: true, companyReviews: [], communitySubmissions: [], submissions: [] };
+  } = { authenticated: Boolean(user), companyReviews: [], communitySubmissions: [], submissions: [] };
 
   if (view === "all" || view === "company") {
     const { data, error } = await supabase.from("spotlight_company_reviews")
@@ -84,12 +86,22 @@ export async function GET(request: Request) {
   }
 
   if (view === "all" || view === "community") {
-    const { data, error } = await supabase.from("spotlight_submissions")
+    let { data, error } = await supabase.from("spotlight_submissions")
       .select("id,category,title,public_url,note,image_paths,created_at")
       .eq("status", "approved").order("created_at", { ascending: false }).limit(8);
+
+    // Keep already-approved legacy submissions visible while the artwork migration is pending.
+    // New artwork paths are signed only when the column and private bucket are available.
+    if (error?.code === "42703" && error.message.toLowerCase().includes("image_paths")) {
+      const legacy = await supabase.from("spotlight_submissions")
+        .select("id,category,title,public_url,note,created_at")
+        .eq("status", "approved").order("created_at", { ascending: false }).limit(8);
+      data = legacy.data?.map(item => ({ ...item, image_paths: [] })) ?? null;
+      error = legacy.error;
+    }
     if (error) return NextResponse.json({ error: "Approved community Spotlight work is temporarily unavailable." }, { status: 503 });
     try {
-      const urls = await signedImageUrls(supabase, data ?? []);
+      const urls = await signedImageUrls(supabase, (data ?? []) as Array<{id:string;image_paths?:string[]}>);
       response.communitySubmissions = (data ?? []).map(item => ({ ...item, image_urls: urls[item.id] ?? [] }));
     } catch {
       return NextResponse.json({ error: "Approved community artwork could not be loaded securely. Please refresh." }, { status: 503 });
