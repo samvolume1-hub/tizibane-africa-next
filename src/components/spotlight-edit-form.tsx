@@ -101,7 +101,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
     setBaseline(nextBaseline);
     setSavedUpdatedAt(review.updatedAt);
     setTitle(nextBaseline.title); setCompanyName(nextBaseline.companyName); setCategory(nextBaseline.category);
-    setBody(nextBaseline.body); setSourceUrl(nextBaseline.sourceUrl); setExpiresOn(nextBaseline.expiresOn);
+    setBody(nextBaseline.body); setSourceUrl(nextBaseline.sourceUrl); setSourceChannelUrl(nextBaseline.sourceChannelUrl); setExpiresOn(nextBaseline.expiresOn);
     setStatus(nextBaseline.status); setIsPinned(nextBaseline.isPinned);
     setIndividualFiles([null, null, null, null]); setAllFiles([]);
     setError("");
