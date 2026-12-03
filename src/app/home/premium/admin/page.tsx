@@ -8,7 +8,7 @@ import { ContentMoreMenu } from "@/components/content-more-menu";
 import { createPremiumProduct, publishPremiumProduct, pausePremiumProduct, deletePremiumProduct, togglePremiumFeatured, updatePremiumProduct, replacePremiumProductPhotos } from "../actions";
 import { setSpotlightCompanyReviewStatus, deleteExpiredSpotlightCompanyReview, moderateSpotlightSubmission } from "../spotlight-actions";
 import { SpotlightImageForm } from "@/components/spotlight-image-form";
-import { SpotlightEditForm } from "@/components/spotlight-edit-form";
+import { SpotlightEditForm, SpotlightRefreshButton } from "@/components/spotlight-edit-form";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 
 type Product = {
@@ -126,7 +126,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
       {params.spotlight && <div className="notice" role="status">{params.spotlight === "company-created" ? "Official Spotlight feature saved." : params.spotlight === "company-updated" ? "Official feature status updated." : params.spotlight === "company-deleted" ? "Expired Spotlight permanently deleted." : "Community submission review saved."}</div>}
       {params.spotlightError && <div className="notice" role="alert">{params.spotlightError}</div>}
       <section className="premium-admin-list">
-        <div className="feed-heading"><div><span className="eyebrow">OFFICIAL CONTENT</span><h2>TIZIBANE Originals</h2></div><span className="muted">{(companyReviews ?? []).length} records · newest first</span></div>
+        <div className="feed-heading"><div><span className="eyebrow">OFFICIAL CONTENT</span><h2>TIZIBANE Originals</h2></div><div className="premium-admin-actions"><span className="muted">{(companyReviews ?? []).length} records · newest first</span><SpotlightRefreshButton/></div></div>
         {!companyReviews?.length ? <div className="empty-state"><h3>No official features yet</h3><p>Create the first four-image TIZIBANE Spotlight feature above.</p></div> :
           <div className="premium-admin-items">{companyReviews.map((review: {id:string;title:string;company_name:string;category:string;body:string;source_url:string|null;image_paths:string[];expires_at:string|null;status:string;is_pinned:boolean;created_at:string}) => {
             const expired = Boolean(review.expires_at && new Date(review.expires_at).getTime() <= Date.now());
