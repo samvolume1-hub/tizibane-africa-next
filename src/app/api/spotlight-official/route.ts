@@ -111,7 +111,8 @@ export async function PUT(request: Request) {
   const category = String(formData.get("category") ?? "").trim();
   const body = String(formData.get("body") ?? "").trim();
   const sourceUrl = String(formData.get("source_url") ?? "").trim();
-  const sourceChannelInput = String(formData.get("source_channel_url") ?? "").trim();\n  const sourceChannelUrl = safeYoutubeChannelUrl(sourceChannelInput);
+  const sourceChannelInput = String(formData.get("source_channel_url") ?? "").trim();
+  const sourceChannelUrl = safeYoutubeChannelUrl(sourceChannelInput);
   const status = String(formData.get("status") ?? "");
   const expiryInput = String(formData.get("expires_on") ?? "").trim();
   const expiryIso = getFutureSpotlightExpiryIso(expiryInput);
@@ -192,7 +193,7 @@ export async function PUT(request: Request) {
 
   const now = new Date().toISOString();
   const { data: saved, error: saveError } = await supabase.from("spotlight_company_reviews").update({
-    title, company_name: companyName, category, body, source_url: sourceUrl || null, source_channel_url: sourceChannelUrl, source_channel_url: sourceChannelUrl,
+    title, company_name: companyName, category, body, source_url: sourceUrl || null, source_channel_url: sourceChannelUrl,
     expires_at: expiresAt.toISOString(), status,
     published_at: status === "published" ? (current.status === "published" && current.published_at ? current.published_at : now) : null,
     is_pinned: String(formData.get("is_pinned") ?? "") === "on",
@@ -279,7 +280,8 @@ export async function POST(request: Request) {
   const category = String(formData.get("category") ?? "Company review").trim();
   const body = String(formData.get("body") ?? "").trim();
   const sourceUrl = String(formData.get("source_url") ?? "").trim();
-  const sourceChannelInput = String(formData.get("source_channel_url") ?? "").trim();\n  const sourceChannelUrl = safeYoutubeChannelUrl(sourceChannelInput);
+  const sourceChannelInput = String(formData.get("source_channel_url") ?? "").trim();
+  const sourceChannelUrl = safeYoutubeChannelUrl(sourceChannelInput);
   const status = String(formData.get("status") ?? "draft");
   const expiryInput = String(formData.get("expires_on") ?? "").trim();
   const expiryUtcInput = String(formData.get("expires_at_utc") ?? "").trim();
@@ -320,7 +322,7 @@ export async function POST(request: Request) {
 
   const now = new Date().toISOString();
   const { data: review, error: insertError } = await supabase.from("spotlight_company_reviews").insert({
-    title, company_name: companyName, category, body, source_url: sourceUrl || null, source_channel_url: sourceChannelUrl, source_channel_url: sourceChannelUrl,
+    title, company_name: companyName, category, body, source_url: sourceUrl || null, source_channel_url: sourceChannelUrl,
     status: "draft", created_by: user.id, published_at: null,
     is_pinned: formData.get("is_pinned") === "on", expires_at: expiresAt.toISOString(), image_paths: [],
   }).select("id").single();
