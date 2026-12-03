@@ -8344,3 +8344,171 @@ body.tizibane-call-active .tizibane-notification-bell {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* Spotlight deletion history — isolated readability treatment for administrator audit records. */
+.app-layout .spotlight-audit .spotlight-audit-intro {
+  margin: 7px 0 0;
+  max-width: 620px;
+  color: var(--muted, #6f6678);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.app-layout .spotlight-audit-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+}
+.app-layout .spotlight-audit-card {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid #d9cce8;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #fff 0%, #f7f3fc 100%);
+  color: #30233d;
+  box-shadow: 0 3px 12px rgba(42, 27, 57, .07);
+}
+.app-layout .spotlight-audit-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.app-layout .spotlight-audit-title-wrap { min-width: 0; }
+.app-layout .spotlight-audit-kicker {
+  display: block;
+  margin-bottom: 5px;
+  color: #70568b;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .09em;
+}
+.app-layout .spotlight-audit-card h3 {
+  margin: 0;
+  color: #2d203a;
+  font-size: 17px;
+  font-weight: 850;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.app-layout .spotlight-audit-test-note {
+  margin: 5px 0 0;
+  color: #665474;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.app-layout .spotlight-audit-state {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 29px;
+  padding: 6px 10px;
+  border: 1px solid #d6c7e6;
+  border-radius: 999px;
+  background: #eee7f7;
+  color: #49335f;
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1.25;
+  text-align: center;
+}
+.app-layout .spotlight-audit-state.is-complete {
+  border-color: #acd7bd;
+  background: #e4f5e9;
+  color: #205b36;
+}
+.app-layout .spotlight-audit-state.is-attention {
+  border-color: #e8c18a;
+  background: #fff3df;
+  color: #74430b;
+}
+.app-layout .spotlight-audit-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 17px;
+  padding: 14px;
+  border: 1px solid #e5dced;
+  border-radius: 12px;
+  background: rgba(255,255,255,.82);
+}
+.app-layout .spotlight-audit-facts > div { min-width: 0; }
+.app-layout .spotlight-audit-facts span {
+  display: block;
+  margin-bottom: 5px;
+  color: #756a80;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.35;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+}
+.app-layout .spotlight-audit-facts strong {
+  display: block;
+  color: #30233d;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.app-layout .spotlight-audit-explanation {
+  margin: 13px 0 0;
+  color: #51445d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.app-layout .spotlight-audit-retry { margin-top: 13px; }
+.app-layout .spotlight-audit-technical {
+  margin-top: 15px;
+  padding-top: 11px;
+  border-top: 1px solid #e5dced;
+}
+.app-layout .spotlight-audit-technical summary {
+  width: fit-content;
+  color: #68527d;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.app-layout .spotlight-audit-technical summary:focus-visible {
+  outline: 2px solid #8060a5;
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+.app-layout .spotlight-audit-technical dl {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+.app-layout .spotlight-audit-technical dl > div {
+  display: grid;
+  grid-template-columns: minmax(125px, .7fr) minmax(0, 1.8fr);
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(230, 222, 239, .48);
+}
+.app-layout .spotlight-audit-technical dt {
+  color: #6d6177;
+  font-size: 11px;
+  font-weight: 750;
+}
+.app-layout .spotlight-audit-technical dd {
+  min-width: 0;
+  margin: 0;
+  color: #3b2e48;
+  font: 11px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.app-layout .spotlight-audit-technical .spotlight-audit-raw-details dd {
+  font-family: inherit;
+}
+@media (max-width: 760px) {
+  .app-layout .spotlight-audit-card { padding: 15px; }
+  .app-layout .spotlight-audit-card-top { flex-direction: column; align-items: flex-start; }
+  .app-layout .spotlight-audit-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 390px) {
+  .app-layout .spotlight-audit-facts { grid-template-columns: minmax(0, 1fr); }
+  .app-layout .spotlight-audit-technical dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
