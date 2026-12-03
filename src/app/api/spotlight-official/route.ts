@@ -24,7 +24,7 @@ async function hasValidImageSignature(file: File) {
     if (header.length < 8 || header[0] !== 0x89 || header[1] !== 0x50 || header[2] !== 0x4e || header[3] !== 0x47 ||
         header[4] !== 0x0d || header[5] !== 0x0a || header[6] !== 0x1a || header[7] !== 0x0a || file.size < 20) return false;
     const end = new Uint8Array(await file.slice(-8).arrayBuffer());
-    return String.fromCharCode(...end.slice(4)) === "IEND";
+    return String.fromCharCode(...end.slice(0, 4)) === "IEND";
   }
   if (file.type === "image/webp") {
     if (header.length < 12) return false;
