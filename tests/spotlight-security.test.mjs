@@ -94,6 +94,8 @@ test("Spotlight image checks validate file endings or declared RIFF size and log
   assert.match(route, /Upload rollback cleanup failed/);
   assert.match(route, /Save rollback cleanup failed/);
   assert.match(route, /Replaced image cleanup failed/);
+  assert.match(route, /removeSpotlightPathsWithRetry/);
+  assert.match(route, /if \(result\.error\) result = await storage\.remove\(paths\)/);
 });
 
 test("Spotlight editor warns before discarding changes and identifies selected replacements", async () => {
