@@ -134,7 +134,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
           <button type="submit" className="btn btn-primary premium-form-full">Save official Spotlight feature</button>
         </SpotlightImageForm>
       </section>
-      {params.spotlight && <div className="notice" role="status">{params.spotlight === "company-created" ? "Official Spotlight feature saved." : params.spotlight === "company-updated" ? "Official feature status updated." : params.spotlight === "company-deleted" ? "Expired Spotlight permanently deleted." : "Community submission review saved."}</div>}
+      {params.spotlight && <div className="notice" role="status">{params.spotlight === "company-created" ? "Official Spotlight feature saved." : params.spotlight === "company-updated" ? "Official feature status updated." : params.spotlight === "company-deleted" ? "Official Spotlight post and its connected artwork were permanently deleted." : "Community submission review saved."}</div>}
       {params.spotlightError && <div className="notice" role="alert">{params.spotlightError}</div>}
       <section className="premium-admin-list">
         <div className="feed-heading"><div><span className="eyebrow">OFFICIAL CONTENT</span><h2>TIZIBANE Originals</h2></div><div className="premium-admin-actions"><span className="muted">{(companyReviews ?? []).length} records · newest first</span><SpotlightRefreshButton/></div></div>
