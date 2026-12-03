@@ -397,3 +397,107 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labell
   border-color: #45424c !important;
   background: #302e36 !important;
 }
+
+
+/* Bring the remaining message workspace surfaces into the same calm palette. */
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .messages-titlebar, .messages-workspace, .messages-sidebar,
+  .messages-chat-pane, .messages-selected-heading
+) {
+  border-color: var(--tz-border) !important;
+  border-radius: 20px !important;
+  background: var(--tz-surface-raised) !important;
+  color: var(--tz-text) !important;
+  box-shadow: 0 3px 10px rgba(45, 39, 52, .06) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .messages-titlebar, .messages-workspace, .messages-sidebar,
+  .messages-chat-pane, .messages-selected-heading
+) {
+  border-color: #3b3942 !important;
+  background: #26262e !important;
+  color: #f7f5f8 !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .20) !important;
+}
+
+/* Profile editing and profile information use soft panels, not saturated blocks. */
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .social-profile-editor, .social-profile-preview, .social-profile-about,
+  .social-profile-edit-details, .stories-create-panel, .premium-admin-item,
+  .premium-admin-heading, .premium-hero
+) {
+  border-color: var(--tz-border) !important;
+  border-radius: 20px !important;
+  background: var(--tz-surface-raised) !important;
+  color: var(--tz-text) !important;
+  box-shadow: 0 3px 10px rgba(45, 39, 52, .06) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .social-profile-editor, .social-profile-preview, .social-profile-about,
+  .social-profile-edit-details, .stories-create-panel, .premium-admin-item,
+  .premium-admin-heading, .premium-hero
+) {
+  border-color: #3b3942 !important;
+  background: #26262e !important;
+  color: #f7f5f8 !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .20) !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats {
+  border-color: var(--tz-border) !important;
+  border-radius: 16px !important;
+  background: var(--tz-surface) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats,
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats div {
+  border-color: #3b3942 !important;
+  background: #222229 !important;
+}
+
+/* Theme previews now show the softer palette instead of the older pink-purple. */
+body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button {
+  border-color: var(--tz-border) !important;
+  border-radius: 16px !important;
+  background: var(--tz-surface) !important;
+  color: var(--tz-text) !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button.is-selected {
+  border-color: #c9c1d0 !important;
+  background: #eeebf1 !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-light {
+  border-color: #e2dee6 !important;
+  background: #fbfafc !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-light i {
+  background: #d9d4de !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-light i:first-child {
+  background: #756782 !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-check,
+body:not(.tizibane-call-active) .app-layout .nav-illustration[data-icon="settings"]::before {
+  color: #756782 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button {
+  border-color: #3b3942 !important;
+  background: #222229 !important;
+  color: #f7f5f8 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button.is-selected {
+  border-color: #68616f !important;
+  background: #3a3741 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-dark {
+  border-color: #3b3942 !important;
+  background: #19191f !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-dark i {
+  background: #55515c !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-dark i:first-child {
+  background: #b8acbf !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-check,
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .nav-illustration[data-icon="settings"]::before {
+  color: #b8acbf !important;
+}
