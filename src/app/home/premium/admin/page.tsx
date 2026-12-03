@@ -19,8 +19,18 @@ type Product = {
   status: string; payment_status: string; is_featured: boolean; created_at: string; image_paths: string[];
 };
 
-export default async function PremiumAdminPage({ searchParams }: { searchParams: Promise<{ error?: string; created?: string; welcome?: string; published?: string; paused?: string; deleted?: string; updated?: string; featured?: string; cleanup?: string; spotlight?: string; spotlightError?: string }> }) {
+const SPOTLIGHT_SUBMISSION_PAGE_SIZE = 50;
+function safePageNumber(value?: string) {
+  const parsed = Number.parseInt(value ?? "1", 10);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : 1;
+}
+
+export default async function PremiumAdminPage({ searchParams }: { searchParams: Promise<{ error?: string; created?: string; welcome?: string; published?: string; paused?: string; deleted?: string; updated?: string; featured?: string; cleanup?: string; spotlight?: string; spotlightError?: string; pendingPage?: string; historyPage?: string }> }) {
   const params = await searchParams;
+  const pendingPage = safePageNumber(params.pendingPage);
+  const historyPage = safePageNumber(params.historyPage);
+  const pendingOffset = (pendingPage - 1) * SPOTLIGHT_SUBMISSION_PAGE_SIZE;
+  const historyOffset = (historyPage - 1) * SPOTLIGHT_SUBMISSION_PAGE_SIZE;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
@@ -32,14 +42,31 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
 
   const [companyReviewsResult, pendingSubmissionsResult, recentSubmissionHistoryResult] = await Promise.all([
     supabase.from("spotlight_company_reviews").select("id,title,company_name,category,body,source_url,image_paths,expires_at,status,is_pinned,published_at,created_at,updated_at").order("created_at", { ascending: false }).limit(50),
-    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at", { count: "exact" }).eq("status", "pending").order("created_at", { ascending: true }).limit(500),
-    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at", { count: "exact" }).neq("status", "pending").order("created_at", { ascending: false }).limit(500),
+    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at", { count: "exact" }).eq("status", "pending").order("created_at", { ascending: true }).order("id", { ascending: true }).range(pendingOffset, pendingOffset + SPOTLIGHT_SUBMISSION_PAGE_SIZE - 1),
+    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at", { count: "exact" }).neq("status", "pending").order("created_at", { ascending: false }).order("id", { ascending: false }).range(historyOffset, historyOffset + SPOTLIGHT_SUBMISSION_PAGE_SIZE - 1),
   ]);
   const companyReviews = companyReviewsResult.data;
   const submissions = [...(pendingSubmissionsResult.data ?? []), ...(recentSubmissionHistoryResult.data ?? [])];
   const submissionsError = pendingSubmissionsResult.error || recentSubmissionHistoryResult.error;
   const pendingSubmissionCount = pendingSubmissionsResult.count ?? (pendingSubmissionsResult.data ?? []).length;
   const historySubmissionCount = recentSubmissionHistoryResult.count ?? (recentSubmissionHistoryResult.data ?? []).length;
+  const pendingPageCount = Math.max(1, Math.ceil(pendingSubmissionCount / SPOTLIGHT_SUBMISSION_PAGE_SIZE));
+  const historyPageCount = Math.max(1, Math.ceil(historySubmissionCount / SPOTLIGHT_SUBMISSION_PAGE_SIZE));
+  const currentPendingPage = Math.min(pendingPage, pendingPageCount);
+  const currentHistoryPage = Math.min(historyPage, historyPageCount);
+  const submissionPageHref = (pending: number, history: number) => `/home/premium/admin?pendingPage=${pending}&historyPage=${history}`;
+  const submissionPagination = (kind: "pending" | "history", current: number, total: number) => {
+    const isPending = kind === "pending";
+    const previousPending = isPending ? current - 1 : currentPendingPage;
+    const nextPending = isPending ? current + 1 : currentPendingPage;
+    const previousHistory = isPending ? currentHistoryPage : current - 1;
+    const nextHistory = isPending ? currentHistoryPage : current + 1;
+    return <nav aria-label={isPending ? "Pending queue pagination" : "Reviewed history pagination"} className="premium-admin-actions" style={{justifyContent:"space-between",alignItems:"center",margin:"12px 0"}}>
+      <Link className="btn" aria-disabled={current <= 1} href={submissionPageHref(Math.max(1, previousPending), Math.max(1, previousHistory))}>← Previous</Link>
+      <span className="muted">{isPending ? "Pending queue" : "Reviewed history"} · page {current} of {total}</span>
+      <Link className="btn" aria-disabled={current >= total} href={submissionPageHref(Math.min(pendingPageCount, nextPending), Math.min(historyPageCount, nextHistory))}>Next →</Link>
+    </nav>;
+  };
   const { data: deletionAuditRows, error: deletionAuditError } = await supabase.from("admin_content_deletion_audit").select("id,actor_id,content_type,content_id,content_title,content_status,storage_bucket,storage_paths,outcome,details,created_at,completed_at").order("created_at", { ascending: false }).limit(50);
   const submissionImagePaths = [...new Set(submissions.flatMap((item: {image_paths?:string[]}) => item.image_paths ?? []))];
   const { data: submissionImageRows, error: submissionImageError } = submissionImagePaths.length
@@ -159,11 +186,10 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
           })}</div>}
       </section>
       <section className="premium-admin-list spotlight-moderation-admin">
-        <div className="feed-heading"><div><span className="eyebrow">COMMUNITY MODERATION</span><h2>Spotlight submissions</h2></div><span className="muted">{pendingSubmissionCount} awaiting review · {submissions.length} shown · {historySubmissionCount} reviewed</span></div>
+        <div className="feed-heading"><div><span className="eyebrow">COMMUNITY MODERATION</span><h2>Spotlight submissions</h2></div><span className="muted">{pendingSubmissionCount} awaiting review · {historySubmissionCount} reviewed</span></div>
         {submissionsError ? <div className="notice" role="alert">Spotlight submissions could not be loaded. Refresh this page before reviewing or changing any submission.</div> : <>
-        {pendingSubmissionCount > 500 && <div className="notice" role="status">There are {pendingSubmissionCount} pending submissions. This page is showing the 500 oldest items; review the queue regularly so newer items are not overlooked.</div>}
+        {pendingSubmissionCount > 0 && submissionPagination("pending", currentPendingPage, pendingPageCount)}
         {submissionImageError && <div className="notice" role="alert">Some private artwork previews could not be loaded. Do not approve a submission until you can inspect its artwork; refresh and try again.</div>}
-        {historySubmissionCount > 500 && <div className="notice" role="status">There are {historySubmissionCount} reviewed submissions. The newest 500 are shown here; older records remain in the database and are not affected.</div>}
         {!submissions.length ? <div className="empty-state"><h3>No community submissions yet</h3><p>Member submissions will appear here after they are sent from the Spotlight Submission Centre.</p></div> :
           <div className="premium-admin-items">{submissions.map((item: {id:string;user_id:string;category:string;title:string;public_url:string;note:string;image_paths:string[];status:string;admin_note:string;created_at:string}) => <article className="premium-admin-item" key={item.id}>
             <div><strong>{item.title}</strong><p>{item.category} · Member {item.user_id.slice(0,8)} · {new Date(item.created_at).toLocaleDateString("en-ZM")}</p><span className={`premium-status premium-status-${item.status}`}>{item.status.replace("_"," ")}</span><p>{item.note || "No extra note."}</p>
@@ -183,6 +209,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
               </form>
             </div>
           </article>)}</div>}
+        {historySubmissionCount > 0 && submissionPagination("history", currentHistoryPage, historyPageCount)}
         </>}
       </section>
       <section className="premium-admin-list" aria-labelledby="content-deletion-audit-title">
