@@ -91,10 +91,10 @@ test("inline notification panels use the calm theme without changing their behav
   assert.match(css, /aria-labelledby="push-onboarding-title"/);
   assert.match(css, /aria-labelledby="push-notifications-title"/);
   assert.match(css, /aria-labelledby="notification-sound-title"/);
-  assert.match(css, /body:has\\(\\.app-layout\\)/);
+  assert.match(css, /body:has\(\.app-layout\)/);
 });
 
 test("existing image sizing and avatar geometry are left alone", () => {
   assert.doesNotMatch(css, /object-fit|aspect-ratio|profile-avatar-image|profile-avatar-fallback/);
-  assert.match(css, /\.app-content \.post-photo \\{/);
+  assert.match(css, /\.app-content \.post-photo \{/);
 });
