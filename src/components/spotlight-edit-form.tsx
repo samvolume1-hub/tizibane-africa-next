@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
 type Review = {
@@ -29,6 +29,8 @@ export function SpotlightEditForm({ review }: { review: Review }) {
   const [isPinned, setIsPinned] = useState(review.isPinned);
   const previewUrls = useMemo(() => individualFiles.map(file => file ? URL.createObjectURL(file) : null), [individualFiles]);
   const allPreviewUrls = useMemo(() => allFiles.map(file => URL.createObjectURL(file)), [allFiles]);
+  useEffect(() => () => { previewUrls.forEach(url => { if (url) URL.revokeObjectURL(url); }); }, [previewUrls]);
+  useEffect(() => () => allPreviewUrls.forEach(url => URL.revokeObjectURL(url)), [allPreviewUrls]);
 
   function chooseIndividual(index: number, event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0] ?? null;
