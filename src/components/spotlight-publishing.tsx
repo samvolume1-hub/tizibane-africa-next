@@ -151,6 +151,7 @@ export function SpotlightCompanyReviews() {
             <div className={styles.officialFeatureMeta}><span>{featured.category}</span>{featured.is_pinned && <b>✦ EDITOR'S PICK</b>}{featured.published_at && <time dateTime={featured.published_at}>{new Date(featured.published_at).toLocaleDateString("en-ZM", { day: "numeric", month: "short", year: "numeric" })}</time>}</div>
             <h3>{featured.title}</h3>
             <p>{featured.body}</p>
+            <ShareSpotlightButton id={featured.id} title={featured.title} note={featured.body} sharePath={`/spotlight/official/${encodeURIComponent(featured.id)}`}/>
             {featured.source_url && <a className={styles.officialFeatureLink} href={featured.source_url} target="_blank" rel="noopener noreferrer">Explore this feature <span aria-hidden="true">↗</span></a>}
           </div>
         </article>
@@ -161,6 +162,7 @@ export function SpotlightCompanyReviews() {
               <div className={styles.officialFeatureMeta}><span>{review.category}</span>{review.is_pinned && <b>FEATURED</b>}</div>
               <h3>{review.title}</h3>
               <p>{review.body}</p>
+              <ShareSpotlightButton id={review.id} title={review.title} note={review.body} sharePath={`/spotlight/official/${encodeURIComponent(review.id)}`}/>
               {review.source_url && <a className={styles.companySource} href={review.source_url} target="_blank" rel="noopener noreferrer">View original source ↗</a>}
             </div>
           </article>)}
@@ -170,10 +172,11 @@ export function SpotlightCompanyReviews() {
 }
 
 
-export function ShareSpotlightButton({ id, title, note = "" }: { id: string; title: string; note?: string }) {
+export function ShareSpotlightButton({ id, title, note = "", sharePath }: { id: string; title: string; note?: string; sharePath?: string }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const shareUrl = typeof window !== "undefined" ? `${window.location.origin}/spotlight/${encodeURIComponent(id)}` : `https://tizibane-africa-next.onrender.com/spotlight/${encodeURIComponent(id)}`;
+  const destination = sharePath ?? `/spotlight/${encodeURIComponent(id)}`;
+  const shareUrl = typeof window !== "undefined" ? `${window.location.origin}${destination}` : `https://tizibane-africa-next.onrender.com${destination}`;
   const shareText = `${title} — shared from TIZIBANE Africa${note ? `: ${note.slice(0, 180)}` : ""}`;
   async function share() {
     if (navigator.share) {
