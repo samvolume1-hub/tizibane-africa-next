@@ -46,7 +46,7 @@ create policy spotlight_submissions_artwork_upload_owner
     and lower(storage.extension(name)) = any (array['jpg','jpeg','png','webp'])
     and exists (
       select 1 from public.spotlight_submissions s
-      where s.id = ((storage.foldername(name))[2])::uuid
+      where s.id::text = (storage.foldername(name))[2]
         and s.user_id = (select auth.uid())
         and s.status = 'pending'
     )
