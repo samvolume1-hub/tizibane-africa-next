@@ -207,7 +207,7 @@ export async function PUT(request: Request) {
   revalidatePath("/");
   revalidatePath("/home/connect");
   revalidatePath("/home/premium/admin");
-  return NextResponse.json({ success: true, id, warning }, {
+  return NextResponse.json({ success: true, id, updatedAt: now, warning }, {
     status: 200, headers: { "Cache-Control": "private, no-store" },
   });
 }
