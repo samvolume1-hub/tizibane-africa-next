@@ -51,6 +51,7 @@ export function AdminAccountManager() {
       setTarget(null);
       setTypedEmail("");
       setTypedWord("");
+      setReason("");
       await loadAccounts();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Account deletion failed.");
@@ -83,6 +84,9 @@ export function AdminAccountManager() {
       <p>This removes the member's account, community data and owned files. It cannot be undone. Official TIZIBANE Spotlight content is excluded.</p>
       <label>Type the exact account email
         <input type="email" value={typedEmail} onChange={(event) => setTypedEmail(event.target.value)} autoComplete="off"/>
+      </label>
+      <label>Reason for administrator deletion
+        <textarea value={reason} onChange={(event) => setReason(event.target.value)} rows={3} maxLength={1000} placeholder="e.g. Disposable test account, confirmed abuse, or security risk."/>
       </label>
       <label>Type DELETE
         <input type="text" value={typedWord} onChange={(event) => setTypedWord(event.target.value)} autoComplete="off"/>
