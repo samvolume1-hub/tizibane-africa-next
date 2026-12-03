@@ -80,6 +80,27 @@ test("cards, controls and fields use the softer rounded design", () => {
   assert.match(css, /--tz-field-border: #6f6875/);
 });
 
+test("text-field styling excludes native choice and action inputs", () => {
+  const parsed = postcss.parse(css);
+  let checked = 0;
+  parsed.walkRules((rule) => {
+    if (!rule.selector.includes("input")) return;
+    let stylesTextFields = false;
+    rule.walkDecls((decl) => {
+      if (["border-radius", "background", "background-color", "outline"].includes(decl.prop)) {
+        stylesTextFields = true;
+      }
+    });
+    if (!stylesTextFields) return;
+    checked += 1;
+    assert.match(rule.selector, /not\(\[type="checkbox"\]\)/);
+    assert.match(rule.selector, /not\(\[type="radio"\]\)/);
+    assert.match(rule.selector, /not\(\[type="range"\]\)/);
+    assert.match(rule.selector, /not\(\[type="hidden"\]\)/);
+  });
+  assert.ok(checked >= 2, "Light and dark text-field rules must be covered");
+});
+
 test("protected app-wide page backgrounds are not overridden by this refinement", () => {
   assert.doesNotMatch(css, /--tz-page\s*:/);
   assert.doesNotMatch(css, /background(?:-color)?\s*:\s*var\(--tz-page\)/);
