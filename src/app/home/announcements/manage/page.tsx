@@ -18,20 +18,20 @@ export default async function ManageAnnouncements({ searchParams }: { searchPara
   return <main className="app-layout"><CommunityNavigation active="announcements"/><section className="app-main">
     <header className="topbar"><Link href="/home/announcements" className="back-link">← Official announcements</Link><span className="muted">ADMINISTRATION</span></header>
     <div className="app-content community-feature-page">
-      <section className="welcome"><span className="eyebrow">AUTHORISED ADMINISTRATORS</span><h1>Manage announcements</h1><p>Create a draft, publish a verified update, pin an important notice or archive an old one.</p></section>
-      {params.created && <div className="notice" role="status">Announcement saved successfully.</div>}
+      <section className="welcome"><span className="eyebrow">AUTHORISED ADMINISTRATORS</span><h1>Manage announcements</h1><p>Write official updates, pin notices or archive old ones.</p></section>
+      {params.created && <div className="notice" role="status">Announcement saved.</div>}
       {params.updated && <div className="notice" role="status">Announcement updated.</div>}
       {params.deleted && <div className="notice" role="status">Announcement deleted.</div>}
-      {params.broadcast !== undefined && <div className="notice" role="status">Broadcast queued for {params.broadcast} members. Confirmed email addresses and subscribed devices will receive the channels they support.</div>}
-      {params.error && <div className="notice" role="alert">{params.error === "length" ? "Check the title and message length." : params.error === "broadcast" ? "The announcement is published, but its member broadcast could not be queued. Try the broadcast action again." : "We could not complete that action. Please try again."}</div>}
-      <section className="feature-admin-form-card"><h2>Write an official update</h2><p>Choose “Publish now” to post the update and send one matching in-app notification, email and browser push to members where those channels are available. Drafts are not sent.</p><form action={createAnnouncement} className="feature-admin-form">
-        <label htmlFor="announcement-title">Announcement title</label><input id="announcement-title" name="title" minLength={3} maxLength={140} required placeholder="A clear, helpful headline"/>
-        <label htmlFor="announcement-body">Message</label><textarea id="announcement-body" name="body" minLength={3} maxLength={8000} rows={6} required placeholder="Write the official update for the TIZIBANE community…"/>
-        <div className="feature-admin-form-row"><div><label htmlFor="announcement-status">Publishing status</label><select id="announcement-status" name="status"><option value="draft">Save as draft</option><option value="published">Publish now</option></select></div><div><label htmlFor="announcement-expiry">Optional expiry</label><input id="announcement-expiry" name="expires_at" type="datetime-local"/></div></div>
-        <label className="feature-pin-check"><input type="checkbox" name="is_pinned"/> Pin this notice at the top</label>
+      {params.broadcast !== undefined && <div className="notice" role="status">Queued for {params.broadcast} members. Confirmed emails and subscribed devices will receive it where available.</div>}
+      {params.error && <div className="notice" role="alert">{params.error === "length" ? "Check the title and message length." : params.error === "broadcast" ? "Published, but the member alert wasn't queued. Try sending it again." : "Couldn't complete that. Try again."}</div>}
+      <section className="feature-admin-form-card"><h2>New announcement</h2><p>Publish now sends an in-app alert, email and browser alert where available. Drafts are not sent.</p><form action={createAnnouncement} className="feature-admin-form">
+        <label htmlFor="announcement-title">Title</label><input id="announcement-title" name="title" minLength={3} maxLength={140} required placeholder="A clear, helpful headline"/>
+        <label htmlFor="announcement-body">Message</label><textarea id="announcement-body" name="body" minLength={3} maxLength={8000} rows={6} required placeholder="Write your announcement…"/>
+        <div className="feature-admin-form-row"><div><label htmlFor="announcement-status">Status</label><select id="announcement-status" name="status"><option value="draft">Save as draft</option><option value="published">Publish now</option></select></div><div><label htmlFor="announcement-expiry">Expiry (optional)</label><input id="announcement-expiry" name="expires_at" type="datetime-local"/></div></div>
+        <label className="feature-pin-check"><input type="checkbox" name="is_pinned"/> Pin to top</label>
         <PendingIconButton className="btn btn-primary" label="Save announcement" pendingLabel="Saving…">Save announcement</PendingIconButton>
       </form></section>
-      <section className="feature-admin-list"><div className="feed-heading"><div><span className="eyebrow">CONTENT CONTROL</span><h2>All announcements</h2></div><span className="muted">{announcements.length} total</span></div>
+      <section className="feature-admin-list"><div className="feed-heading"><div><span className="eyebrow">CONTENT CONTROL</span><h2>Announcements</h2></div><span className="muted">{announcements.length} total</span></div>
         {announcements.length ? announcements.map((item) => <article className="feature-admin-item" key={item.id}><div className="feature-admin-item-copy"><span className={"feature-status status-" + item.status}>{item.status}</span>{item.is_pinned && <span className="home-pinned-label">PINNED</span>}<h3>{item.title}</h3><p>{item.body.length > 180 ? item.body.slice(0,180) + "…" : item.body}</p></div><div className="feature-admin-item-actions">
           {item.status === "published" && !item.broadcasted_at && <form action={broadcastAnnouncement}><input type="hidden" name="id" value={item.id}/><PendingIconButton className="btn btn-primary" label="Send announcement to all members" pendingLabel="Queuing…">Send to all members</PendingIconButton></form>}
           {item.broadcasted_at && <span className="feature-status status-published">SENT TO MEMBERS</span>}
@@ -40,14 +40,14 @@ export default async function ManageAnnouncements({ searchParams }: { searchPara
           <form action={deleteAnnouncement}><input type="hidden" name="id" value={item.id}/><PendingIconButton className="feature-danger-button" label="Delete announcement" pendingLabel="Deleting…">Delete</PendingIconButton></form>
         </div>
         <details className="feature-admin-edit">
-            <summary>Edit announcement text</summary>
+            <summary>Edit announcement</summary>
             <form action={editAnnouncement} className="feature-admin-form">
               <input type="hidden" name="id" value={item.id}/>
               <label htmlFor={"edit-title-" + item.id}>Title</label><input id={"edit-title-" + item.id} name="title" minLength={3} maxLength={140} required defaultValue={item.title}/>
               <label htmlFor={"edit-body-" + item.id}>Message</label><textarea id={"edit-body-" + item.id} name="body" minLength={3} maxLength={8000} rows={5} required defaultValue={item.body}/>
               <PendingIconButton className="btn btn-primary" label="Save announcement changes" pendingLabel="Saving…">Save changes</PendingIconButton>
             </form>
-          </details></article>) : <p className="home-empty-preview">Your drafts and published notices will appear here.</p>}
+          </details></article>) : <p className="home-empty-preview">Announcements will appear here.</p>}
       </section>
 </div>
   </section></main>;
