@@ -13,11 +13,12 @@ async function requireSpotlightAdmin() {
   return { supabase, user };
 }
 function validId(value: string) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value); }
-function refreshSpotlight() {
+function refreshSpotlight(officialId?: string) {
   revalidatePath("/home");
   revalidatePath("/");
   revalidatePath("/home/connect");
   revalidatePath("/home/premium/admin");
+  if (officialId) revalidatePath(`/spotlight/official/${officialId}`);
 }
 
 export async function setSpotlightCompanyReviewStatus(formData: FormData) {
@@ -71,10 +72,15 @@ export async function deleteSpotlightCompanyReview(formData: FormData) {
     .delete().eq("id", id).select("id").maybeSingle();
   if (deleteError || !deleted) {
     console.error("[spotlight-delete] Database deletion failed after artwork cleanup", { postId: id, error: deleteError?.message });
-    redirect("/home/premium/admin?spotlightError=Artwork%20was%20removed%20but%20the%20post%20record%20could%20not%20be%20deleted.%20Please%20retry%20and%20contact%20support%20if%20it%20continues.");
+    // Keep a failed deletion out of public Spotlight while retaining its admin retry control.
+    const { error: archiveError } = await supabase.from("spotlight_company_reviews")
+      .update({ status: "archived", updated_at: new Date().toISOString() }).eq("id", id);
+    if (archiveError) console.error("[spotlight-delete] Could not hide post after failed deletion", { postId: id, error: archiveError.message });
+    refreshSpotlight(id);
+    redirect("/home/premium/admin?spotlightError=Artwork%20was%20removed%20but%20the%20post%20record%20could%20not%20be%20deleted.%20It%20has%20been%20archived%20where%20possible%20and%20remains%20available%20for%20administrator%20retry.");
   }
 
-  refreshSpotlight();
+  refreshSpotlight(id);
   redirect("/home/premium/admin?spotlight=company-deleted");
 }
 
