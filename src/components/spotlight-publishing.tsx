@@ -243,7 +243,7 @@ export function SpotlightSubmissionCentre() {
       </div>}
       <div className={styles.submitControls}>
         <span className={styles.channelHint}>{authenticated === false ? "Sign in is required to submit." : authenticated ? "Signed-in members can submit for review." : "Checking your sign-in…"}</span>
-        <button type="submit" className={styles.submitButton} disabled={busy || (!files.length && !publicUrl.trim())}>{busy ? "Sending for review…" : editingSubmissionId ? "Resubmit for review" : "Send for review"}</button>
+        <button type="submit" className={styles.submitButton} disabled={busy || (!files.length && !publicUrl.trim() && !editingSubmissionId)}>{busy ? "Sending for review…" : editingSubmissionId ? "Resubmit for review" : "Send for review"}</button>
       </div>
       {error && <p className={styles.formError} role="alert">{error} {error.includes("sign in") && <a href="/login">Sign in ↗</a>}</p>}
       {message && <p className={styles.formSuccess} role="status">{message}</p>}
