@@ -38,6 +38,7 @@ async function validImage(file: File) {
 
 function safePublicUrl(value: string) {
   if (!value) return "https://tizibane-africa-next.onrender.com/home/connect";
+  if (value.length > 1000) throw new Error("Keep public links under 1,000 characters.");
   const url = new URL(value);
   if (url.protocol !== "https:" || url.username || url.password) throw new Error("Enter a valid public HTTPS link.");
   return url.toString();
@@ -135,6 +136,9 @@ export async function POST(request: Request) {
   const editingId = String(form.get("submission_id") ?? "");
   if (entries.length !== files.length || files.length > 4 || (!files.length && !urlInput && !editingId)) {
     return NextResponse.json({ error: "Upload one to four images, share a public HTTPS link, or do both." }, { status: 400 });
+  }
+  if (category === "Music Video (link only)" && (files.length > 0 || !urlInput)) {
+    return NextResponse.json({ error: "For music videos, share a public HTTPS link only. Video files cannot be uploaded." }, { status: 400 });
   }
   if (files.some(file => !extensions[file.type] || file.size > MAX_IMAGE_BYTES) ||
     files.reduce((sum, file) => sum + file.size, 0) > 4 * MAX_IMAGE_BYTES) {
