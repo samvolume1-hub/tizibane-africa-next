@@ -125,7 +125,7 @@ export async function deleteSpotlightSubmission(formData: FormData) {
   if (!Array.isArray(paths) || paths.length > 4 || paths.some((path: unknown) =>
     typeof path !== "string" ||
     !path.startsWith(`${submission.user_id}/${id}/`) ||
-    !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/[A-Za-z0-9_-]+\\.(jpg|jpeg|png|webp)$/i.test(path)
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(path)
   ) || new Set(paths).size !== paths.length) {
     redirect("/home/premium/admin?spotlightError=Submission%20artwork%20references%20failed%20safety%20checks.%20Nothing%20was%20deleted.");
   }
@@ -180,8 +180,8 @@ export async function retrySpotlightDeletionCleanup(formData: FormData) {
   }
   const paths = audit.storage_paths as string[];
   const safePaths = paths.every(path => typeof path === "string" && !path.includes("..") && !path.startsWith("/") && (audit.content_type === "spotlight_submission"
-    ? /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/[A-Za-z0-9_-]+\\.(jpg|jpeg|png|webp)$/i.test(path) && path.split("/")[1] === audit.content_id
-    : path.startsWith(`${audit.content_id}/`) && /^[0-9a-f-]{36}\\/[A-Za-z0-9_-]+\\.(jpg|jpeg|png|webp)$/i.test(path)));
+    ? /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(path) && path.split("/")[1] === audit.content_id
+    : path.startsWith(`${audit.content_id}/`) && /^[0-9a-f-]{36}\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(path)));
   if (!safePaths || new Set(paths).size !== paths.length) redirect("/home/premium/admin?spotlightError=Stored%20artwork%20paths%20failed%20safety%20checks");
 
   if (paths.length) {
