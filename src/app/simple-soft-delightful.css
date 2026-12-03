@@ -503,3 +503,55 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .nav-illustration[data-icon="settings"]::before {
   color: #b8acbf !important;
 }
+
+
+/* Specialist admin and advertising panels use the same calm surfaces. */
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .premium-audience-card, .premium-process, .premium-bottom-cta,
+  .feature-admin-form-card, .feature-admin-list, .feature-admin-item,
+  .premium-admin-shortcut
+) {
+  border: 1px solid var(--tz-border) !important;
+  border-radius: 20px !important;
+  background: var(--tz-surface-raised) !important;
+  color: var(--tz-text) !important;
+  box-shadow: 0 3px 10px rgba(45, 39, 52, .065) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .premium-audience-card, .premium-process, .premium-bottom-cta,
+  .feature-admin-form-card, .feature-admin-list, .feature-admin-item,
+  .premium-admin-shortcut
+) {
+  border-color: #3b3942 !important;
+  background: #26262e !important;
+  color: #f7f5f8 !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .20) !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .premium-audience-card, .premium-process, .premium-bottom-cta,
+  .feature-admin-form-card, .feature-admin-list, .feature-admin-item,
+  .premium-admin-shortcut
+) :is(h2,h3,h4,strong) {
+  color: var(--tz-text) !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .premium-audience-card, .premium-process, .premium-bottom-cta,
+  .feature-admin-form-card, .feature-admin-list, .feature-admin-item,
+  .premium-admin-shortcut
+) :is(p,li,small) {
+  color: var(--tz-muted) !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content .premium-card-symbol {
+  border-color: var(--tz-field-border) !important;
+  background: var(--tz-accent-soft) !important;
+  color: var(--tz-accent) !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .premium-card-label, .premium-featured-label, .premium-steps b,
+  .premium-package-number
+) {
+  color: var(--tz-accent) !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content .premium-steps > div {
+  border-left-color: var(--tz-field-border) !important;
+}
