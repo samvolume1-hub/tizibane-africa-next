@@ -14,6 +14,19 @@ const extensions: Record<string, string> = {
   "image/webp": "webp",
 };
 
+function safeYoutubeChannelUrl(value: string) {
+  if (!value) return null;
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase();
+    const channelPath = url.pathname.split("/").filter(Boolean);
+    const validHost = host === "youtube.com" || host === "www.youtube.com" || host === "m.youtube.com";
+    const validPath = channelPath[0]?.startsWith("@") || ["channel", "c", "user"].includes(channelPath[0] ?? "");
+    if (url.protocol !== "https:" || !validHost || url.username || url.password || !validPath) return undefined;
+    return url.toString();
+  } catch { return undefined; }
+}
+
 async function hasValidImageSignature(file: File) {
   const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
   if (file.type === "image/jpeg") {
@@ -98,6 +111,8 @@ export async function PUT(request: Request) {
   const category = String(formData.get("category") ?? "").trim();
   const body = String(formData.get("body") ?? "").trim();
   const sourceUrl = String(formData.get("source_url") ?? "").trim();
+  const sourceChannelInput = String(formData.get("source_channel_url") ?? "").trim();
+  const sourceChannelUrl = safeYoutubeChannelUrl(sourceChannelInput);
   const status = String(formData.get("status") ?? "");
   const expiryInput = String(formData.get("expires_on") ?? "").trim();
   const expiryIso = getFutureSpotlightExpiryIso(expiryInput);
@@ -108,7 +123,8 @@ export async function PUT(request: Request) {
       !Number.isFinite(expiresAt.getTime()) || expiresAt.getTime() <= Date.now()) {
     return NextResponse.json({ error: "Check the title, company, category, feature text, status and future expiry date." }, { status: 400 });
   }
-  if (sourceUrl.length > 1000) return NextResponse.json({ error: "The source link is too long." }, { status: 400 });
+  if (sourceUrl.length > 1000 || sourceChannelInput.length > 1000) return NextResponse.json({ error: "The source link is too long." }, { status: 400 });
+  if (sourceChannelUrl === undefined) return NextResponse.json({ error: "The channel link must be a valid YouTube channel URL (for example, youtube.com/@channel)." }, { status: 400 });
   if (sourceUrl) {
     try {
       const url = new URL(sourceUrl);
@@ -177,7 +193,7 @@ export async function PUT(request: Request) {
 
   const now = new Date().toISOString();
   const { data: saved, error: saveError } = await supabase.from("spotlight_company_reviews").update({
-    title, company_name: companyName, category, body, source_url: sourceUrl || null,
+    title, company_name: companyName, category, body, source_url: sourceUrl || null, source_channel_url: sourceChannelUrl,
     expires_at: expiresAt.toISOString(), status,
     published_at: status === "published" ? (current.status === "published" && current.published_at ? current.published_at : now) : null,
     is_pinned: String(formData.get("is_pinned") ?? "") === "on",
@@ -264,6 +280,8 @@ export async function POST(request: Request) {
   const category = String(formData.get("category") ?? "Company review").trim();
   const body = String(formData.get("body") ?? "").trim();
   const sourceUrl = String(formData.get("source_url") ?? "").trim();
+  const sourceChannelInput = String(formData.get("source_channel_url") ?? "").trim();
+  const sourceChannelUrl = safeYoutubeChannelUrl(sourceChannelInput);
   const status = String(formData.get("status") ?? "draft");
   const expiryInput = String(formData.get("expires_on") ?? "").trim();
   const expiryUtcInput = String(formData.get("expires_at_utc") ?? "").trim();
@@ -291,7 +309,8 @@ export async function POST(request: Request) {
   if (!(await Promise.all(files.map(hasValidImageSignature))).every(Boolean)) {
     return NextResponse.json({ error: "One or more files do not contain a valid JPG, PNG or WebP image." }, { status: 400 });
   }
-  if (sourceUrl.length > 1000) return NextResponse.json({ error: "The source link is too long." }, { status: 400 });
+  if (sourceUrl.length > 1000 || sourceChannelInput.length > 1000) return NextResponse.json({ error: "The source link is too long." }, { status: 400 });
+  if (sourceChannelUrl === undefined) return NextResponse.json({ error: "The channel link must be a valid YouTube channel URL (for example, youtube.com/@channel)." }, { status: 400 });
   if (sourceUrl) {
     try {
       const url = new URL(sourceUrl);
@@ -303,7 +322,7 @@ export async function POST(request: Request) {
 
   const now = new Date().toISOString();
   const { data: review, error: insertError } = await supabase.from("spotlight_company_reviews").insert({
-    title, company_name: companyName, category, body, source_url: sourceUrl || null,
+    title, company_name: companyName, category, body, source_url: sourceUrl || null, source_channel_url: sourceChannelUrl,
     status: "draft", created_by: user.id, published_at: null,
     is_pinned: formData.get("is_pinned") === "on", expires_at: expiresAt.toISOString(), image_paths: [],
   }).select("id").single();

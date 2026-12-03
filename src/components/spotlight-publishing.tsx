@@ -5,7 +5,7 @@ import styles from "./spotlight-hub.module.css";
 
 type CompanyReview = {
   id: string; title: string; company_name: string; category: string; body: string;
-  source_url: string | null; image_urls: string[]; expires_at: string | null;
+  source_url: string | null; source_channel_url: string | null; image_urls: string[]; expires_at: string | null;
   is_pinned: boolean; published_at: string | null; created_at: string;
 };
 type Submission = {
@@ -72,6 +72,80 @@ export function SpotlightEmbeddedMedia({ url, title }: { url: string; title: str
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen/>
     </div>
+  </div>;
+}
+
+
+type SourceActions = {
+  provider: string;
+  likeUrl?: string;
+  subscribeUrl?: string;
+  likeUnavailable?: string;
+  subscribeUnavailable?: string;
+};
+
+function getSourceActions(value: string, channelValue?: string | null): SourceActions | null {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password) return null;
+    const host = url.hostname.toLowerCase();
+    const isHost = (domain: string) => host === domain || host.endsWith("." + domain);
+    if (host === "youtu.be" || isHost("youtube.com") || isHost("youtube-nocookie.com")) {
+      const parts = url.pathname.split("/").filter(Boolean);
+      const channelPath = parts[0]?.startsWith("@") || ["channel", "c", "user"].includes(parts[0] ?? "");
+      if (channelPath) {
+        const channelUrl = new URL(url.toString());
+        channelUrl.searchParams.set("sub_confirmation", "1");
+        return { provider: "YouTube", subscribeUrl: channelUrl.toString(), likeUnavailable: "A video link is required to like", subscribeUnavailable: "Channel action unavailable" };
+      }
+      const videoId = host === "youtu.be" ? parts[0] : url.searchParams.get("v") || (["embed", "shorts", "live", "v"].includes(parts[0] ?? "") ? parts[1] : "");
+      if (!videoId || !/^[A-Za-z0-9_-]{11}$/.test(videoId)) return null;
+      let subscribeUrl: string | undefined;
+      if (channelValue) {
+        try {
+          const channel = new URL(channelValue);
+          const channelParts = channel.pathname.split("/").filter(Boolean);
+          const validChannelHost = ["youtube.com", "www.youtube.com", "m.youtube.com"].includes(channel.hostname.toLowerCase());
+          const validChannelPath = channelParts[0]?.startsWith("@") || ["channel", "c", "user"].includes(channelParts[0] ?? "");
+          if (channel.protocol === "https:" && validChannelHost && !channel.username && !channel.password && validChannelPath) {
+            channel.searchParams.set("sub_confirmation", "1");
+            subscribeUrl = channel.toString();
+          }
+        } catch { /* Keep Subscribe disabled when the channel URL is invalid. */ }
+      }
+      return { provider: "YouTube", likeUrl: `https://www.youtube.com/watch?v=${videoId}`, subscribeUrl, subscribeUnavailable: "Add a verified YouTube channel link to enable Subscribe" };
+    }
+    if (isHost("vimeo.com")) {
+      const id = url.pathname.split("/").filter(Boolean).find(part => /^\d+$/.test(part));
+      if (id) return { provider: "Vimeo", likeUrl: `https://vimeo.com/${id}`, subscribeUnavailable: "Vimeo does not provide a Subscribe action for this video" };
+    }
+    if (host === "dai.ly" || isHost("dailymotion.com")) {
+      const parts = url.pathname.split("/").filter(Boolean);
+      const id = host === "dai.ly" ? parts[0] : parts[0] === "video" ? parts[1] : "";
+      if (id && /^[A-Za-z0-9]+$/.test(id)) return { provider: "Dailymotion", likeUrl: `https://www.dailymotion.com/video/${id}`, subscribeUnavailable: "A verified creator channel link is required" };
+    }
+    if (isHost("soundcloud.com") && url.pathname.split("/").filter(Boolean).length >= 2) {
+      return { provider: "SoundCloud", likeUrl: url.toString(), subscribeUnavailable: "A verified artist profile link is required to Follow" };
+    }
+    if (isHost("open.spotify.com")) {
+      return { provider: "Spotify", likeUnavailable: "Save/Like requires Spotify account authorization", subscribeUnavailable: "Spotify does not provide a Subscribe action for this item" };
+    }
+  } catch { return null; }
+  return null;
+}
+
+export function SpotlightSourceActions({ url, channelUrl }: { url: string; channelUrl?: string | null }) {
+  const actions = getSourceActions(url, channelUrl);
+  const provider = actions?.provider ?? "Source";
+  const likeLabel = actions?.likeUrl ? `Like on ${provider}` : `Like unavailable on ${provider}`;
+  const subscribeLabel = actions?.subscribeUrl ? `Subscribe on ${provider}` : `Subscribe unavailable on ${provider}`;
+  return <div className={styles.sourceActions} aria-label={`${provider} engagement actions`}>
+    {actions?.likeUrl
+      ? <a className={styles.sourceAction} href={actions.likeUrl} target="_blank" rel="noopener noreferrer">{likeLabel} ↗</a>
+      : <button className={styles.sourceActionDisabled} type="button" disabled title={actions?.likeUnavailable ?? "This provider does not expose a verified Like action"}>{likeLabel}</button>}
+    {actions?.subscribeUrl
+      ? <a className={styles.sourceAction} href={actions.subscribeUrl} target="_blank" rel="noopener noreferrer">{subscribeLabel} ↗</a>
+      : <button className={styles.sourceActionDisabled} type="button" disabled title={actions?.subscribeUnavailable ?? "This provider does not expose a verified Subscribe action"}>{subscribeLabel}</button>}
   </div>;
 }
 
@@ -151,7 +225,7 @@ export function SpotlightCompanyReviews() {
             <div className={styles.officialFeatureMeta}><span>{featured.category}</span>{featured.is_pinned && <b>✦ EDITOR'S PICK</b>}{featured.published_at && <time dateTime={featured.published_at}>{new Date(featured.published_at).toLocaleDateString("en-ZM", { day: "numeric", month: "short", year: "numeric" })}</time>}</div>
             <h3>{featured.title}</h3>
             <p>{featured.body}</p>
-            <ShareSpotlightButton id={featured.id} title={featured.title} note={featured.body} sharePath={`/spotlight/official/${encodeURIComponent(featured.id)}`}/>
+            <ShareSpotlightButton id={featured.id} title={featured.title} note={featured.body} sharePath={`/spotlight/official/${encodeURIComponent(featured.id)}`}/>{featured.source_url && <SpotlightSourceActions url={featured.source_url} channelUrl={featured.source_channel_url}/>}
             {featured.source_url && <a className={styles.officialFeatureLink} href={featured.source_url} target="_blank" rel="noopener noreferrer">Explore this feature <span aria-hidden="true">↗</span></a>}
           </div>
         </article>
@@ -162,7 +236,7 @@ export function SpotlightCompanyReviews() {
               <div className={styles.officialFeatureMeta}><span>{review.category}</span>{review.is_pinned && <b>FEATURED</b>}</div>
               <h3>{review.title}</h3>
               <p>{review.body}</p>
-              <ShareSpotlightButton id={review.id} title={review.title} note={review.body} sharePath={`/spotlight/official/${encodeURIComponent(review.id)}`}/>
+              <ShareSpotlightButton id={review.id} title={review.title} note={review.body} sharePath={`/spotlight/official/${encodeURIComponent(review.id)}`}/>{review.source_url && <SpotlightSourceActions url={review.source_url} channelUrl={review.source_channel_url}/>}
               {review.source_url && <a className={styles.companySource} href={review.source_url} target="_blank" rel="noopener noreferrer">View original source ↗</a>}
             </div>
           </article>)}
