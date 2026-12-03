@@ -171,9 +171,14 @@ test("official Spotlight deletion is admin-only, scoped to its own artwork, and 
   assert.match(deletion, /path\.startsWith\(\x60\$\{id\}\/\x60\)/);
   assert.match(deletion, /\.delete\(\)\.eq\("id", id\)/);
   assert.match(deletion, /if \(cleanupError\)[\s\S]*?The%20post%20was%20kept/);
+  assert.match(deletion, /Database deletion failed after artwork cleanup[\s\S]*?status: "archived"/);
+  assert.match(deletion, /refreshSpotlight\(id\)/);
+  assert.match(actions, /if \(officialId\) revalidatePath\(\x60\/spotlight\/official\/\$\{officialId\}\x60\)/);
   assert.match(admin, /Delete Spotlight/);
   assert.match(admin, /PERMANENTLY DELETE/);
   assert.match(admin, /Archive is a separate action/);
+  assert.match(admin, /Official Spotlight post and its connected artwork were permanently deleted/);
+  assert.doesNotMatch(admin, /Expired Spotlight permanently deleted/);
   assert.match(admin, /setSpotlightCompanyReviewStatus/);
 });
 
