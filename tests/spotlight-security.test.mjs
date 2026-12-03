@@ -249,7 +249,7 @@ test("Spotlight deletion retry is limited to audited paths and stops when conten
   assert.match(retry, /JSON\.stringify\(submission\.image_paths/);
   assert.match(retry, /admin_delete_spotlight_submission/);
   assert.match(retry, /updated_at/);
-  assert.match(retry, /Retry cleanup/);
+  assert.match(admin, /Retry cleanup/);
   assert.match(admin, /retrySpotlightDeletionCleanup/);
   assert.match(admin, /the retry will stop without deleting the new content/i);
 });
