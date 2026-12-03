@@ -48,8 +48,29 @@ export async function PUT(request: Request) {
   if (adminError || !isAdmin) return NextResponse.json({ error: "Administrator access only." }, { status: 403 });
 
   let formData: FormData;
-  try { formData = await request.formData(); }
-  catch { return NextResponse.json({ error: "The Spotlight update could not be read." }, { status: 400 }); }
+  try {
+    const reader = request.body?.getReader();
+    if (!reader) return NextResponse.json({ error: "The Spotlight update body is missing." }, { status: 400 });
+    const chunks: BlobPart[] = [];
+    let totalBytes = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > maxUpdateBytes) {
+        await reader.cancel();
+        return NextResponse.json({ error: "The update is too large. Four images of up to 1 MB each are supported." }, { status: 413 });
+      }
+      chunks.push(value.slice().buffer as ArrayBuffer);
+    }
+    reader.releaseLock();
+    const boundedRequest = new Request(request.url, {
+      method: "PUT", headers: request.headers, body: new Blob(chunks),
+    });
+    formData = await boundedRequest.formData();
+  } catch {
+    return NextResponse.json({ error: "The Spotlight update could not be read." }, { status: 400 });
+  }
 
   const id = String(formData.get("id") ?? "");
   if (!/^[0-9a-f-]{36}$/i.test(id)) return NextResponse.json({ error: "Invalid Spotlight record." }, { status: 400 });
