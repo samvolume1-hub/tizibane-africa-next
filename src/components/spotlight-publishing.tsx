@@ -216,7 +216,7 @@ export function SpotlightSubmissionCentre() {
     <form className={styles.reviewForm} onSubmit={submit}>
       <label>Creative category
         <select value={category} onChange={event => setCategory(event.target.value)}>
-          {["Photography", "Digital Art & Design", "Visual Art & Illustration", "Music Talent", "Music Video (link only)", "Other Creative Work"].map(item => <option key={item}>{item}</option>)}
+          {["Photography", "Digital Art & Design", "Visual Art & Illustration", "Music Talent", "Music talent", "Music Video (link only)", "Music video", "Other Creative Work"].map(item => <option key={item}>{item}</option>)}
         </select>
       </label>
       <label>Title or artist name
