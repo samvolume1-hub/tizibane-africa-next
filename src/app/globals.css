@@ -2729,7 +2729,7 @@ main > .landing-contacts .landing-contact-panel a {
   .photo-picker, .photo-picker *, .reaction-choice, .reaction-choice *,
   .person-actions *, .group-card-actions *, .event-actions *,
   .post-interactions *, .comment-form *, .premium-admin-actions *,
-  .premium-admin-item *, .premium-status *, .event-date *,
+  .premium-admin-item *, .premium-status *, .event-date *, .spotlight-audit-card *,
   .group-category *, .group-privacy *, .event-kicker *,
   .member-state *, .pending-state *, .spotlight *,
   .premium-product-card *, .message-bubble *,
@@ -2754,7 +2754,7 @@ main > .landing-contacts .landing-contact-panel a {
   .premium-admin-list,
   .message-composer
 ) :is(p,small,time,li):not(
-  .spotlight *, .premium-product-card *, .premium-admin-item *,
+  .spotlight *, .spotlight-audit-card *, .premium-product-card *, .premium-admin-item *,
   .message-bubble *, .message-chat-toolbar *
 ) {
   color: var(--content-copy) !important;
