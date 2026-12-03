@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { getFutureSpotlightExpiryIso, isValidContentLengthHeader } from "../src/lib/spotlight-validation.ts";
 
 test("public Spotlight community feed explicitly exposes approved submissions only", async () => {
   const route = await readFile("src/app/api/spotlight-publication/route.ts", "utf8");
@@ -66,13 +67,32 @@ test("Spotlight admin editor supports editing, four image previews, per-image an
 });
 
 
-test("Spotlight edit validation accepts normal numeric headers and ISO calendar dates", async () => {
+test("Spotlight edit route uses shared request-size and expiry validators", async () => {
   const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
   const updateRoute = route.slice(route.indexOf("export async function PUT"), route.indexOf("export async function POST"));
-  assert.match(updateRoute, /!\/\^\\d\+\$\/\.test\(contentLength\)/);
-  assert.match(updateRoute, /\/\^\\d\{4\}-\\d\{2\}-\\d\{2\}\$\/\.test\(expiryInput\)/);
-  assert.match(updateRoute, /Number\(contentLength\) > maxUpdateBytes/);
+  assert.match(updateRoute, /isValidContentLengthHeader\(contentLength, maxUpdateBytes\)/);
+  assert.match(updateRoute, /getFutureSpotlightExpiryIso\(expiryInput\)/);
   assert.match(updateRoute, /totalBytes > maxUpdateBytes/);
+});
+
+test("Spotlight content-length validation handles valid, malformed, negative and oversized headers", () => {
+  assert.equal(isValidContentLengthHeader("1048576", 1048576), true);
+  assert.equal(isValidContentLengthHeader("0", 1048576), true);
+  assert.equal(isValidContentLengthHeader("1048577", 1048576), false);
+  assert.equal(isValidContentLengthHeader("1.5", 1048576), false);
+  assert.equal(isValidContentLengthHeader("-1", 1048576), false);
+  assert.equal(isValidContentLengthHeader("not-a-number", 1048576), false);
+  assert.equal(isValidContentLengthHeader("999999999999999999999", 1048576), false);
+});
+
+test("Spotlight expiry validation accepts real future dates and rejects invalid or expired calendar dates", () => {
+  const now = Date.parse("2026-12-03T00:00:00.000Z");
+  assert.equal(getFutureSpotlightExpiryIso("2026-12-04", now), "2026-12-04T23:59:59.999Z");
+  assert.equal(getFutureSpotlightExpiryIso("2024-02-29", now), null);
+  assert.equal(getFutureSpotlightExpiryIso("2026-02-30", now), null);
+  assert.equal(getFutureSpotlightExpiryIso("2026-13-01", now), null);
+  assert.equal(getFutureSpotlightExpiryIso("2026/12/04", now), null);
+  assert.equal(getFutureSpotlightExpiryIso("2026-12-02", now), null);
 });
 
 test("Spotlight edits use optimistic concurrency and canonical record and storage path validation", async () => {
