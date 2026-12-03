@@ -167,7 +167,7 @@ test("official Spotlight deletion is admin-only, scoped to its own artwork, and 
   const deletion = actions.slice(actions.indexOf("export async function deleteSpotlightCompanyReview"), actions.indexOf("export async function moderateSpotlightSubmission"));
   assert.match(deletion, /requireSpotlightAdmin\(\)/);
   assert.match(deletion, /from\("spotlight_company_reviews"\)[\s\S]*?\.select\("id,title,image_paths,updated_at"\)/);
-  assert.match(deletion, /storage\.from\("spotlight-official"\)\.remove\(paths\)/);
+  assert.match(deletion, /removeSpotlightStoragePaths\([\s\S]*?"spotlight-official", paths\)/);
   assert.match(deletion, /path\.startsWith\(\x60\$\{id\}\/\x60\)/);
   assert.match(deletion, /\.delete\(\)\.eq\("id", id\)\.eq\("updated_at", review\.updated_at\)/);
   assert.match(deletion, /if \(cleanupError\)[\s\S]*?Artwork%20cleanup%20was%20incomplete[\s\S]*?status: "archived"/);
@@ -205,7 +205,7 @@ test("administrator Spotlight submission deletion is separately authorized, audi
   const deletion = action.slice(action.indexOf("export async function deleteSpotlightSubmission"));
   assert.match(deletion, /requireSpotlightAdmin\(\)/);
   assert.match(deletion, /from\("spotlight_submissions"\)/);
-  assert.match(deletion, /storage\.from\("spotlight-submissions"\)\.remove\(paths\)/);
+  assert.match(deletion, /removeSpotlightStoragePaths\([\s\S]*?"spotlight-submissions", paths\)/);
   assert.match(deletion, /admin_delete_spotlight_submission/);
   assert.match(deletion, /p_expected_updated_at: submission\.updated_at/);
   assert.match(deletion, /content_type: "spotlight_submission"/);
@@ -229,10 +229,10 @@ test("administrator Spotlight official and community deletion remain separate st
   const official = action.slice(action.indexOf("export async function deleteSpotlightCompanyReview"), action.indexOf("export async function moderateSpotlightSubmission"));
   const community = action.slice(action.indexOf("export async function deleteSpotlightSubmission"), action.indexOf("export async function retrySpotlightDeletionCleanup"));
   assert.match(official, /from\("spotlight_company_reviews"\)/);
-  assert.match(official, /storage\.from\("spotlight-official"\)/);
+  assert.match(official, /removeSpotlightStoragePaths\([\s\S]*?"spotlight-official", paths\)/);
   assert.doesNotMatch(official, /spotlight-submissions/);
   assert.match(community, /from\("spotlight_submissions"\)/);
-  assert.match(community, /storage\.from\("spotlight-submissions"\)/);
+  assert.match(community, /removeSpotlightStoragePaths\([\s\S]*?"spotlight-submissions", paths\)/);
   assert.doesNotMatch(community, /spotlight-official/);
 });
 
