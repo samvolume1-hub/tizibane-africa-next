@@ -164,7 +164,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
             <div><strong>{item.title}</strong><p>{item.category} · Member {item.user_id.slice(0,8)} · {new Date(item.created_at).toLocaleDateString("en-ZM")}</p><span className={`premium-status premium-status-${item.status}`}>{item.status.replace("_"," ")}</span><p>{item.note || "No extra note."}</p>
               {item.status === "pending" && (item.image_paths ?? []).map((path,index) => { const url=submissionImageUrlByPath.get(path); return url ? <a key={path} href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={`Submitted artwork ${index+1}`} style={{width:112,height:92,objectFit:"cover",borderRadius:10,margin:"6px 8px 6px 0"}}/></a> : null; })}
               {item.status === "pending" && (item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path)) && <p role="status">One or more private artwork previews are unavailable. Refresh before making a decision.</p>}
-              {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <SpotlightEmbeddedMedia url={item.public_url} title={item.title}/ >}
+              {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <SpotlightEmbeddedMedia url={item.public_url} title={item.title}/>}
             </div>
             <div className="premium-admin-actions">
               {item.status === "pending" ? <>
