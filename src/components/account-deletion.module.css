@@ -6,7 +6,8 @@
 .protected{display:inline-flex;width:fit-content;padding:8px 12px;border-radius:10px;background:#e7f2e9;color:#245b32;font-weight:800}
 .zone label,.manager label{display:grid;gap:6px;font-size:13px;font-weight:800}
 .zone input,.manager input,.manager textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid #b9aec4;border-radius:10px;background:#fff;color:#201827;font:inherit}
-.zone input:focus,.manager input:focus,.manager textarea:focus{outline:3px solid #a88bc8;outline-offset:2px}\n.manager textarea{width:100%;padding:10px 12px;border:1px solid #b9aec4;border-radius:10px;background:#fff;color:#201827;font:inherit;resize:vertical}
+.zone input:focus,.manager input:focus,.manager textarea:focus{outline:3px solid #a88bc8;outline-offset:2px}
+.manager textarea{width:100%;padding:10px 12px;border:1px solid #b9aec4;border-radius:10px;background:#fff;color:#201827;font:inherit;resize:vertical}
 .dangerButton,.dangerSmall,.secondaryButton{min-height:42px;padding:10px 16px;border-radius:999px;font-weight:850;cursor:pointer}
 .dangerButton,.dangerSmall{border:1px solid #9b3d4b;background:#8c2638;color:#fff}
 .dangerButton:disabled,.dangerSmall:disabled{opacity:.45;cursor:not-allowed}
