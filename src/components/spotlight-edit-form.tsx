@@ -28,22 +28,38 @@ export function SpotlightEditForm({ review }: { review: Review }) {
   const [status, setStatus] = useState(review.status);
   const [isPinned, setIsPinned] = useState(review.isPinned);
   const [savedUpdatedAt, setSavedUpdatedAt] = useState(review.updatedAt);
-  const hasUnsavedChanges = title !== review.title || companyName !== review.companyName || category !== review.category || body !== review.body || sourceUrl !== (review.sourceUrl ?? "") || expiresOn !== (review.expiresAt ? review.expiresAt.slice(0, 10) : "") || status !== review.status || isPinned !== review.isPinned || individualFiles.some(Boolean) || allFiles.length > 0;
+  const [baseline, setBaseline] = useState(() => ({
+    title: review.title, companyName: review.companyName, category: review.category, body: review.body,
+    sourceUrl: review.sourceUrl ?? "", expiresOn: review.expiresAt ? review.expiresAt.slice(0, 10) : "",
+    status: review.status, isPinned: review.isPinned,
+  }));
+  const hasUnsavedChanges = title !== baseline.title || companyName !== baseline.companyName || category !== baseline.category ||
+    body !== baseline.body || sourceUrl !== baseline.sourceUrl || expiresOn !== baseline.expiresOn ||
+    status !== baseline.status || isPinned !== baseline.isPinned || individualFiles.some(Boolean) || allFiles.length > 0;
   const previewUrls = useMemo(() => individualFiles.map(file => file ? URL.createObjectURL(file) : null), [individualFiles]);
   const allPreviewUrls = useMemo(() => allFiles.map(file => URL.createObjectURL(file)), [allFiles]);
   useEffect(() => () => { previewUrls.forEach(url => { if (url) URL.revokeObjectURL(url); }); }, [previewUrls]);
   useEffect(() => () => allPreviewUrls.forEach(url => URL.revokeObjectURL(url)), [allPreviewUrls]);
   useEffect(() => {
     if (review.updatedAt === savedUpdatedAt) return;
+    if (hasUnsavedChanges) {
+      setError("Another administrator has updated this post. Your unsaved edits are preserved; reload the latest version before saving.");
+      return;
+    }
+    const nextBaseline = {
+      title: review.title, companyName: review.companyName, category: review.category, body: review.body,
+      sourceUrl: review.sourceUrl ?? "", expiresOn: review.expiresAt ? review.expiresAt.slice(0, 10) : "",
+      status: review.status, isPinned: review.isPinned,
+    };
     setSavedUpdatedAt(review.updatedAt);
-    setTitle(review.title); setCompanyName(review.companyName); setCategory(review.category);
-    setBody(review.body); setSourceUrl(review.sourceUrl ?? "");
-    setExpiresOn(review.expiresAt ? review.expiresAt.slice(0, 10) : "");
-    setStatus(review.status); setIsPinned(review.isPinned);
+    setBaseline(nextBaseline);
+    setTitle(nextBaseline.title); setCompanyName(nextBaseline.companyName); setCategory(nextBaseline.category);
+    setBody(nextBaseline.body); setSourceUrl(nextBaseline.sourceUrl); setExpiresOn(nextBaseline.expiresOn);
+    setStatus(nextBaseline.status); setIsPinned(nextBaseline.isPinned);
     setIndividualFiles([null, null, null, null]); setAllFiles([]);
-    setMessage("A newer saved version was loaded. Review it before making further changes.");
+    setMessage("A newer saved version was loaded.");
     setError("");
-  }, [review, savedUpdatedAt]);
+  }, [review, savedUpdatedAt, hasUnsavedChanges]);
   useEffect(() => {
     if (!open || !hasUnsavedChanges) return;
     const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ""; };
@@ -64,6 +80,24 @@ export function SpotlightEditForm({ review }: { review: Review }) {
     setAllFiles(files);
     setError("");
     setMessage(files.length === 4 ? "Four replacement images selected." : `Select exactly four images (you selected ${files.length}).`);
+  }
+
+  function reloadLatestSavedVersion() {
+    if (hasUnsavedChanges && !window.confirm("Discard your unsaved Spotlight changes and load the latest saved version?")) return;
+    const nextBaseline = {
+      title: review.title, companyName: review.companyName, category: review.category, body: review.body,
+      sourceUrl: review.sourceUrl ?? "", expiresOn: review.expiresAt ? review.expiresAt.slice(0, 10) : "",
+      status: review.status, isPinned: review.isPinned,
+    };
+    setBaseline(nextBaseline);
+    setSavedUpdatedAt(review.updatedAt);
+    setTitle(nextBaseline.title); setCompanyName(nextBaseline.companyName); setCategory(nextBaseline.category);
+    setBody(nextBaseline.body); setSourceUrl(nextBaseline.sourceUrl); setExpiresOn(nextBaseline.expiresOn);
+    setStatus(nextBaseline.status); setIsPinned(nextBaseline.isPinned);
+    setIndividualFiles([null, null, null, null]); setAllFiles([]);
+    setError("");
+    setMessage("Latest saved Spotlight version loaded.");
+    router.refresh();
   }
 
   async function save(event: FormEvent<HTMLFormElement>) {
@@ -99,8 +133,14 @@ export function SpotlightEditForm({ review }: { review: Review }) {
       const response = await fetch("/api/spotlight-official", {
         method: "PUT", body: data, headers: { Accept: "application/json" },
       });
-      const result = await response.json() as { success?: boolean; error?: string; warning?: string };
+      const result = await response.json() as { success?: boolean; error?: string; warning?: string; updatedAt?: string };
       if (!response.ok || !result.success) throw new Error(result.error || "The Spotlight feature could not be updated.");
+      const nextBaseline = {
+        title: title.trim(), companyName: companyName.trim(), category: category.trim(), body: body.trim(),
+        sourceUrl: sourceUrl.trim(), expiresOn, status, isPinned,
+      };
+      setBaseline(nextBaseline);
+      if (result.updatedAt) setSavedUpdatedAt(result.updatedAt);
       setMessage(result.warning || "Spotlight saved successfully. The latest content is now loaded.");
       setIndividualFiles([null, null, null, null]); setAllFiles([]);
       router.refresh();
@@ -115,7 +155,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
       <button type="button" className="btn" onClick={() => { if (open && hasUnsavedChanges && !window.confirm("You have unsaved Spotlight changes. Close without saving?")) return; setOpen(value => !value); }} aria-expanded={open}>
         {open ? "Close editor" : "Edit Spotlight"}
       </button>
-      <button type="button" className="btn" onClick={() => router.refresh()}>Refresh saved content</button>
+      <button type="button" className="btn" onClick={reloadLatestSavedVersion}>Refresh saved content</button>
     </div>
     {open && <form onSubmit={save} className="premium-listing-form" style={{ marginTop: 14 }}>
       <label>Feature title<input required minLength={3} maxLength={140} value={title} onChange={event => setTitle(event.target.value)}/></label>
@@ -138,7 +178,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
       <label className="premium-form-full">Or replace all four images together<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={chooseAll}/><small>Select exactly four JPG, PNG or WebP images. Each must be 1 MB or less.</small></label>
       <div className="premium-admin-actions premium-form-full">
         <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? "Saving…" : "Save Spotlight changes"}</button>
-        <button type="button" className="btn" disabled={busy} onClick={() => router.refresh()}>Reload latest saved version</button>
+        <button type="button" className="btn" disabled={busy} onClick={reloadLatestSavedVersion}>Reload latest saved version</button>
       </div>
       {hasUnsavedChanges && <p className="premium-form-full" role="status">You have unsaved changes.</p>}
       {message && <p role="status" className="premium-form-full">{message}</p>}
