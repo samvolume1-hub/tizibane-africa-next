@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { CompressedImageForm } from "@/components/compressed-image-form";
 import { ContentMoreMenu } from "@/components/content-more-menu";
 import { createPremiumProduct, publishPremiumProduct, pausePremiumProduct, deletePremiumProduct, togglePremiumFeatured, updatePremiumProduct, replacePremiumProductPhotos } from "../actions";
-import { setSpotlightCompanyReviewStatus, deleteExpiredSpotlightCompanyReview, moderateSpotlightSubmission } from "../spotlight-actions";
+import { setSpotlightCompanyReviewStatus, deleteSpotlightCompanyReview, moderateSpotlightSubmission } from "../spotlight-actions";
 import { SpotlightImageForm } from "@/components/spotlight-image-form";
 import { SpotlightEditForm, SpotlightRefreshButton } from "@/components/spotlight-edit-form";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
@@ -144,11 +144,13 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
             return <article className="premium-admin-item" key={review.id}>
               <div><strong>{review.title}</strong><p>{review.company_name} · {review.category}</p><span className={`premium-status premium-status-${expired ? "expired" : review.status}`}>{expired ? "expired" : review.status}</span> {review.is_pinned && <span className="premium-status">Featured</span>}<small>Added {new Date(review.created_at).toLocaleDateString("en-ZM")} · {review.image_paths?.length ?? 0}/4 carousel images</small><small>{review.expires_at ? `Expires ${new Date(review.expires_at).toLocaleDateString("en-ZM")}` : "Legacy feature · no expiry set"}</small><p>{review.body.slice(0,220)}{review.body.length>220?"…":""}</p></div>
               <div className="premium-admin-actions">
-                {expired ? <form action={deleteExpiredSpotlightCompanyReview}><input type="hidden" name="id" value={review.id}/><ConfirmSubmitButton className="btn danger-action" label="Permanently delete expired Spotlight" pendingLabel="Deleting…" confirmMessage="Permanently delete this expired Spotlight and its four carousel images? This cannot be undone.">Delete permanently</ConfirmSubmitButton></form> : <>
-                  {review.status !== "published" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="published"/><PendingIconButton className="btn btn-primary" label="Publish company review" pendingLabel="Publishing…">Publish</PendingIconButton></form>}
-                  {review.status === "published" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="archived"/><PendingIconButton className="btn" label="Archive company review" pendingLabel="Archiving…">Archive</PendingIconButton></form>}
-                  {review.status === "archived" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="draft"/><PendingIconButton className="btn" label="Return company review to draft" pendingLabel="Updating…">Return to draft</PendingIconButton></form>}
-                </>}
+                {review.status === "published" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="archived"/><PendingIconButton className="btn" label="Archive company review" pendingLabel="Archiving…">Archive</PendingIconButton></form>}
+                {review.status === "archived" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="draft"/><PendingIconButton className="btn" label="Return company review to draft" pendingLabel="Updating…">Return to draft</PendingIconButton></form>}
+                {review.status === "draft" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="published"/><PendingIconButton className="btn btn-primary" label="Publish company review" pendingLabel="Publishing…">Publish</PendingIconButton></form>}
+                <form action={deleteSpotlightCompanyReview}>
+                  <input type="hidden" name="id" value={review.id}/>
+                  <ConfirmSubmitButton className="btn danger-action" label={`Permanently delete Spotlight: ${review.title}`} pendingLabel="Deleting permanently…" confirmMessage={`PERMANENTLY DELETE “${review.title}”? This removes this official post, its connected artwork from spotlight-official, and its database record. This cannot be undone. Archive is a separate action and does not delete content.`}>Delete Spotlight</ConfirmSubmitButton>
+                </form>
               </div>
               <SpotlightEditForm review={{id:review.id,title:review.title,companyName:review.company_name,category:review.category,body:review.body,sourceUrl:review.source_url,expiresAt:review.expires_at,status:review.status,isPinned:review.is_pinned,updatedAt:review.updated_at,imageUrls:(review.image_paths ?? []).map((path:string)=>supabase.storage.from("spotlight-official").getPublicUrl(path).data.publicUrl)}}/>
             </article>;
