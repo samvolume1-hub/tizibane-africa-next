@@ -170,7 +170,7 @@ test("official Spotlight deletion is admin-only, scoped to its own artwork, and 
   assert.match(deletion, /storage\.from\("spotlight-official"\)\.remove\(paths\)/);
   assert.match(deletion, /path\.startsWith\(\x60\$\{id\}\/\x60\)/);
   assert.match(deletion, /\.delete\(\)\.eq\("id", id\)/);
-  assert.match(deletion, /if \(cleanupError\)[\s\S]*?The%20post%20was%20kept/);
+  assert.match(deletion, /if \(cleanupError\)[\s\S]*?Artwork%20cleanup%20was%20incomplete[\s\S]*?status: "archived"/);
   assert.match(deletion, /Database deletion failed after artwork cleanup[\s\S]*?status: "archived"/);
   assert.match(deletion, /refreshSpotlight\(id\)/);
   assert.match(actions, /if \(officialId\) revalidatePath\(\x60\/spotlight\/official\/\$\{officialId\}\x60\)/);
