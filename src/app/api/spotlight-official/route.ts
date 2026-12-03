@@ -35,6 +35,13 @@ async function hasValidImageSignature(file: File) {
   return false;
 }
 
+async function removeSpotlightPathsWithRetry(supabase: Awaited<ReturnType<typeof createClient>>, paths: string[]) {
+  const storage = supabase.storage.from("spotlight-official");
+  let result = await storage.remove(paths);
+  if (result.error) result = await storage.remove(paths);
+  return result;
+}
+
 
 export async function PUT(request: Request) {
   const maxUpdateBytes = 4 * MAX_IMAGE_BYTES + 128 * 1024;
@@ -155,7 +162,7 @@ export async function PUT(request: Request) {
     });
     if (error) {
       if (uploadedPaths.length) {
-        const { error: rollbackError } = await supabase.storage.from("spotlight-official").remove(uploadedPaths);
+        const { error: rollbackError } = await removeSpotlightPathsWithRetry(supabase, uploadedPaths);
         if (rollbackError) console.error("[spotlight-edit] Upload rollback cleanup failed", { postId: id, paths: uploadedPaths, error: rollbackError.message });
       }
       return NextResponse.json({ error: "A replacement image could not be uploaded. The saved post and its existing images were left unchanged." }, { status: 500 });
@@ -185,7 +192,7 @@ export async function PUT(request: Request) {
   const replacedOldPaths = slots.map(({ index }) => oldPaths[index]);
   let warning: string | undefined;
   if (replacedOldPaths.length) {
-    const { error: cleanupError } = await supabase.storage.from("spotlight-official").remove(replacedOldPaths);
+    const { error: cleanupError } = await removeSpotlightPathsWithRetry(supabase, replacedOldPaths);
     if (cleanupError) {
       console.error("[spotlight-edit] Replaced image cleanup failed", { postId: id, paths: replacedOldPaths, error: cleanupError.message });
       warning = "Your post was saved, but one or more old image files could not be cleaned up. The issue has been logged for administrator review.";
