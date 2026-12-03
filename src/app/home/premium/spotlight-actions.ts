@@ -38,7 +38,7 @@ export async function setSpotlightCompanyReviewStatus(formData: FormData) {
     status, published_at: status === "published" ? now : null, updated_at: now,
   }).eq("id", id).select("id").maybeSingle();
   if (error || !data) redirect("/home/premium/admin?spotlightError=Could%20not%20update%20company%20review");
-  refreshSpotlight();
+  refreshSpotlight(id);
   redirect("/home/premium/admin?spotlight=company-updated");
 }
 
