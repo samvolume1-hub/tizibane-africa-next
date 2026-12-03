@@ -7,12 +7,14 @@ export function PendingIconButton({
   label,
   pressed,
   pendingLabel,
+  disabled = false,
   children,
 }: {
   className: string;
   label: string;
   pressed?: boolean;
   pendingLabel?: string;
+  disabled?: boolean;
   children: React.ReactNode;
 }) {
   const { pending } = useFormStatus();
@@ -20,7 +22,7 @@ export function PendingIconButton({
     <button
       className={className}
       type="submit"
-      disabled={pending}
+      disabled={pending || disabled}
       aria-label={label}
       title={label}
       aria-pressed={pressed}
