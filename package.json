@@ -18,6 +18,7 @@
     "test:reference-gui": "node --test tests/reference-social-gui-accessibility.test.mjs",
     "test:buttons": "node --test tests/global-button-system.test.mjs",
     "test:spotlight-security": "node --experimental-strip-types --test tests/spotlight-security.test.mjs",
+    "test:spotlight-member-submissions": "node --test tests/spotlight-member-submissions.test.mjs",
     "test:account-deletion": "node --test tests/account-deletion.test.mjs"
   },
   "dependencies": {

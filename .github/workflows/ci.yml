@@ -62,6 +62,9 @@ jobs:
       - name: Test Spotlight publication and upload security
         run: npm run test:spotlight-security
 
+      - name: Test member Spotlight artwork uploads and approval workflow
+        run: npm run test:spotlight-member-submissions
+
       - name: Test secure account deletion and administrator protections
         run: npm run test:account-deletion
 
@@ -75,6 +78,9 @@ jobs:
 
       - name: Check account management Edge Function
         run: deno check --config=supabase/functions/deno.json supabase/functions/account-management/index.ts
+
+      - name: Check activity email notification Edge Function
+        run: deno check supabase/functions/activity-email-notification-worker/index.ts
 
       - name: Build production app
         run: npm run build

@@ -59,6 +59,9 @@ function notificationText(kind: string, actor: string, metadata: Record<string, 
         : "";
       return productName ? "New Premium listing: " + productName + "." : "A new Premium listing is available in TIZIBANE.";
     }
+    case "spotlight_submission_approved": return "Your Spotlight work has been approved and published. Open TIZIBANE to see it."; 
+    case "spotlight_submission_changes_requested": return "The Spotlight team has requested a few changes. Open TIZIBANE to review the note."; 
+    case "spotlight_submission_rejected": return "There is an update on your Spotlight submission. Open TIZIBANE to review it."; 
     case "trending_post": return "A community post is receiving attention on TIZIBANE.";
     default: return "You have a new community update on TIZIBANE.";
   }
@@ -157,10 +160,15 @@ Deno.serve(async (request: Request) => {
           && !entry.metadata.url.startsWith("//")
           ? entry.metadata.url
           : "/home/announcements";
+        const spotlightDecisionTitles: Record<string, string> = {
+          spotlight_submission_approved: "Spotlight approved",
+          spotlight_submission_changes_requested: "Spotlight changes requested",
+          spotlight_submission_rejected: "Spotlight submission update",
+        };
         await send(stored.subscription, JSON.stringify({
-          title: entry.kind === "platform_update" && updateTitle ? updateTitle : "TIZIBANE",
+          title: spotlightDecisionTitles[entry.kind] ?? (entry.kind === "platform_update" && updateTitle ? updateTitle : "TIZIBANE"),
           body: notificationText(entry.kind, actorName, entry.metadata),
-          url: entry.kind === "platform_update" ? updatePath : entry.kind === "premium_ad" ? "/home/premium" : "/home/notifications",
+          url: entry.kind.startsWith("spotlight_submission_") ? "/home/connect#submit-review" : entry.kind === "platform_update" ? updatePath : entry.kind === "premium_ad" ? "/home/premium" : "/home/notifications",
           tag: "tz-" + pushEventId.replace(/-/g, "").slice(0, 24),
         }), {
           vapid,
