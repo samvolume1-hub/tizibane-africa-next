@@ -14,7 +14,6 @@ type Submission = {
 };
 type CommunityPick = { id: string; category: string; title: string; public_url: string; note: string; created_at: string; image_urls?: string[] };
 type PublicationResponse = { authenticated: boolean; companyReviews: CompanyReview[]; communitySubmissions: CommunityPick[]; submissions: Submission[]; error?: string };
-const categories = ["Music talent", "Music video", "Photography"];
 
 function OfficialReviewArtwork({ review, className }: { review: CompanyReview; className: string }) {
   const images = review.image_urls ?? [];
@@ -139,7 +138,8 @@ export function SpotlightCommunityPicks() {
 }
 
 export function SpotlightSubmissionCentre() {
-  const [category, setCategory] = useState(categories[0]);
+  const [category, setCategory] = useState("Photography");
+  const [editingSubmissionId, setEditingSubmissionId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
   const [publicUrl, setPublicUrl] = useState("");
   const [note, setNote] = useState("");
@@ -187,6 +187,7 @@ export function SpotlightSubmissionCentre() {
       const form = new FormData();
       form.set("category", category); form.set("title", title.trim());
       form.set("public_url", publicUrl.trim()); form.set("note", note.trim());
+      if (editingSubmissionId) form.set("submission_id", editingSubmissionId);
       files.forEach(file => form.append("images", file));
       const response = await fetch("/api/spotlight-publication", {
         method: "POST", headers: { Accept: "application/json" }, body: form,
@@ -199,7 +200,7 @@ export function SpotlightSubmissionCentre() {
       }
       if (data.submission) setSubmissions(current => [data.submission!, ...current]);
       setMessage("Your work has been received. It is private while our team reviews it and will only appear publicly after approval.");
-      setTitle(""); setPublicUrl(""); setNote(""); setFiles([]);
+      setTitle(""); setPublicUrl(""); setNote(""); setFiles([]); setEditingSubmissionId(null);
       setAuthenticated(true);
     } catch {
       setError("A connection problem prevented the submission. Please try again.");
@@ -242,7 +243,7 @@ export function SpotlightSubmissionCentre() {
       </div>}
       <div className={styles.submitControls}>
         <span className={styles.channelHint}>{authenticated === false ? "Sign in is required to submit." : authenticated ? "Signed-in members can submit for review." : "Checking your sign-in…"}</span>
-        <button type="submit" className={styles.submitButton} disabled={busy || (!files.length && !publicUrl.trim())}>{busy ? "Sending for review…" : "Send for review"}</button>
+        <button type="submit" className={styles.submitButton} disabled={busy || (!files.length && !publicUrl.trim())}>{busy ? "Sending for review…" : editingSubmissionId ? "Resubmit for review" : "Send for review"}</button>
       </div>
       {error && <p className={styles.formError} role="alert">{error} {error.includes("sign in") && <a href="/login">Sign in ↗</a>}</p>}
       {message && <p className={styles.formSuccess} role="status">{message}</p>}
@@ -251,7 +252,7 @@ export function SpotlightSubmissionCentre() {
     {authenticated && <div className={styles.submissionStatus}>
       <div className={styles.sectionHeading}><div><span className={styles.kicker}>YOUR ACCOUNT</span><h3>Your submissions</h3></div><button type="button" className={styles.refreshStatus} onClick={() => void refresh()}>Refresh status</button></div>
       {submissions.length === 0 ? <p className={styles.companyEmpty}>You have not submitted any work yet.</p> : submissions.map(item => <article className={styles.submissionRow} key={item.id}>
-        <div><strong>{item.title}</strong><span>{item.category} · {new Date(item.created_at).toLocaleDateString("en-ZM")}</span>{item.admin_note && <small>Review note: {item.admin_note}</small>}</div>
+        <div><strong>{item.title}</strong><span>{item.category} · {new Date(item.created_at).toLocaleDateString("en-ZM")}</span>{item.admin_note && <small>Review note: {item.admin_note}</small>}{item.status === "request_changes" && <button type="button" className={styles.refreshStatus} onClick={() => { setEditingSubmissionId(item.id); setCategory(item.category); setTitle(item.title); setPublicUrl(item.public_url === "https://tizibane-africa-next.onrender.com/home/connect" ? "" : item.public_url); setNote(item.note); setFiles([]); setMessage("Update your work below, then send it back for review."); document.getElementById("submit-review")?.scrollIntoView({behavior:"smooth",block:"start"}); }}>Revise submission</button>}</div>
         <span className={item.status === "approved" ? styles.statusApproved : item.status === "rejected" ? styles.statusRejected : styles.statusPending}>{item.status === "approved" ? "Approved" : item.status === "rejected" ? "Not approved" : item.status === "request_changes" ? "Changes requested" : "Awaiting review"}</span>
       </article>)}
     </div>}
