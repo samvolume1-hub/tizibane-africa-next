@@ -64,7 +64,13 @@ export async function deleteSpotlightCompanyReview(formData: FormData) {
     const { error: cleanupError } = await supabase.storage.from("spotlight-official").remove(paths);
     if (cleanupError) {
       console.error("[spotlight-delete] Artwork cleanup failed", { postId: id, error: cleanupError.message });
-      redirect("/home/premium/admin?spotlightError=Artwork%20could%20not%20be%20removed.%20The%20post%20was%20kept%20so%20you%20can%20retry.");
+      // Storage may have removed some objects before returning an error. Hide the post
+      // while keeping its row and remaining paths available for a safe administrator retry.
+      const { error: archiveError } = await supabase.from("spotlight_company_reviews")
+        .update({ status: "archived", updated_at: new Date().toISOString() }).eq("id", id);
+      if (archiveError) console.error("[spotlight-delete] Could not hide post after artwork cleanup failure", { postId: id, error: archiveError.message });
+      refreshSpotlight(id);
+      redirect("/home/premium/admin?spotlightError=Artwork%20cleanup%20was%20incomplete.%20The%20post%20has%20been%20archived%20where%20possible%20and%20remains%20available%20for%20administrator%20retry.");
     }
   }
 
