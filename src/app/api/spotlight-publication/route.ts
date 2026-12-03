@@ -177,7 +177,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "That submission cannot be revised." }, { status: 400 });
     }
     const { data: existing, error: readError } = await supabase.from("spotlight_submissions")
-      .select("id,image_paths,public_url").eq("id", editingId).eq("user_id", user.id).eq("status", "request_changes").maybeSingle();
+      .select("id,image_paths,public_url,created_at").eq("id", editingId).eq("user_id", user.id).eq("status", "request_changes").maybeSingle();
     if (readError || !existing) return NextResponse.json({ error: "This submission is no longer awaiting changes." }, { status: 409 });
     if (!urlInput && !files.length && (!existing.image_paths || existing.image_paths.length === 0)) {
       return NextResponse.json({ error: "Please add an image or public link before resubmitting." }, { status: 400 });
@@ -211,7 +211,7 @@ export async function POST(request: Request) {
     }
     return NextResponse.json({ submission: {
       id: editingId, category, title, public_url: publicUrl, note, image_urls: [], status: "pending",
-      admin_note: "", created_at: new Date().toISOString(), reviewed_at: null,
+      admin_note: "", created_at: existing.created_at, reviewed_at: null,
     } }, { status: 200, headers: { "Cache-Control": "private, no-store" } });
   }
 
