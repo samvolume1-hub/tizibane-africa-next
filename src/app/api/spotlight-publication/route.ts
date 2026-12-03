@@ -108,7 +108,7 @@ export async function GET(request: Request) {
     }
   }
 
-  if (view === "all" || view === "submissions") {
+  if ((view === "all" || view === "submissions") && user) {
     const { data, error } = await supabase.from("spotlight_submissions")
       .select("id,category,title,public_url,note,image_paths,status,admin_note,created_at,reviewed_at")
       .eq("user_id", user.id).order("created_at", { ascending: false }).limit(20);
