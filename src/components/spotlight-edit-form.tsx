@@ -1,0 +1,125 @@
+"use client";
+
+import { useMemo, useState, type ChangeEvent, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+
+type Review = {
+  id: string; title: string; companyName: string; category: string; body: string;
+  sourceUrl: string | null; expiresAt: string | null; status: string; isPinned: boolean;
+  imageUrls: string[];
+};
+
+const MAX_BYTES = 1024 * 1024;
+
+export function SpotlightEditForm({ review }: { review: Review }) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [individualFiles, setIndividualFiles] = useState<(File | null)[]>([null, null, null, null]);
+  const [allFiles, setAllFiles] = useState<File[]>([]);
+  const [title, setTitle] = useState(review.title);
+  const [companyName, setCompanyName] = useState(review.companyName);
+  const [category, setCategory] = useState(review.category);
+  const [body, setBody] = useState(review.body);
+  const [sourceUrl, setSourceUrl] = useState(review.sourceUrl ?? "");
+  const [expiresOn, setExpiresOn] = useState(review.expiresAt ? review.expiresAt.slice(0, 10) : "");
+  const [status, setStatus] = useState(review.status);
+  const [isPinned, setIsPinned] = useState(review.isPinned);
+  const previewUrls = useMemo(() => individualFiles.map(file => file ? URL.createObjectURL(file) : null), [individualFiles]);
+  const allPreviewUrls = useMemo(() => allFiles.map(file => URL.createObjectURL(file)), [allFiles]);
+
+  function chooseIndividual(index: number, event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0] ?? null;
+    setAllFiles([]);
+    setIndividualFiles(current => current.map((item, slot) => slot === index ? file : item));
+    setError(""); setMessage(file ? `Image ${index + 1} selected. Save changes to replace it.` : "");
+  }
+
+  function chooseAll(event: ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(event.target.files ?? []);
+    setIndividualFiles([null, null, null, null]);
+    setAllFiles(files);
+    setError("");
+    setMessage(files.length === 4 ? "Four replacement images selected." : `Select exactly four images (you selected ${files.length}).`);
+  }
+
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy) return;
+    if (!title.trim() || title.trim().length < 3 || !body.trim() || body.trim().length < 20 || !expiresOn) {
+      setError("Complete the title, feature text and expiry date before saving."); return;
+    }
+    if (allFiles.length && allFiles.length !== 4) { setError("Choose exactly four images when replacing all images."); return; }
+    const files = allFiles.length ? allFiles : individualFiles.filter((file): file is File => Boolean(file));
+    if (files.some(file => !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > MAX_BYTES)) {
+      setError("Use JPG, PNG or WebP images up to 1 MB each."); return;
+    }
+    setBusy(true); setError(""); setMessage("Saving your Spotlight changes…");
+    try {
+      const data = new FormData();
+      data.set("id", review.id);
+      data.set("title", title.trim());
+      data.set("company_name", companyName.trim());
+      data.set("category", category.trim());
+      data.set("body", body.trim());
+      data.set("source_url", sourceUrl.trim());
+      data.set("expires_on", expiresOn);
+      data.set("status", status);
+      data.set("is_pinned", isPinned ? "on" : "off");
+      if (allFiles.length === 4) {
+        data.set("replace_all_images", "true");
+        allFiles.forEach(file => data.append("images", file));
+      } else {
+        individualFiles.forEach((file, index) => { if (file) data.set(`image_${index}`, file); });
+      }
+      const response = await fetch("/api/spotlight-official", {
+        method: "PUT", body: data, headers: { Accept: "application/json" },
+      });
+      const result = await response.json() as { success?: boolean; error?: string; warning?: string };
+      if (!response.ok || !result.success) throw new Error(result.error || "The Spotlight feature could not be updated.");
+      setMessage(result.warning || "Spotlight saved successfully. The latest content is now loaded.");
+      setIndividualFiles([null, null, null, null]); setAllFiles([]);
+      router.refresh();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "The Spotlight could not be saved. Please try again.");
+      setMessage("");
+    } finally { setBusy(false); }
+  }
+
+  return <section className="premium-admin-form" style={{ marginTop: 12 }}>
+    <div className="premium-admin-actions">
+      <button type="button" className="btn" onClick={() => setOpen(value => !value)} aria-expanded={open}>
+        {open ? "Close editor" : "Edit Spotlight"}
+      </button>
+      <button type="button" className="btn" onClick={() => router.refresh()}>Refresh saved content</button>
+    </div>
+    {open && <form onSubmit={save} className="premium-listing-form" style={{ marginTop: 14 }}>
+      <label>Feature title<input required minLength={3} maxLength={140} value={title} onChange={event => setTitle(event.target.value)}/></label>
+      <label>Company name<input required minLength={2} maxLength={100} value={companyName} onChange={event => setCompanyName(event.target.value)}/></label>
+      <label>Category<input required minLength={2} maxLength={60} value={category} onChange={event => setCategory(event.target.value)}/></label>
+      <label>Original source link<input type="url" pattern="https://.*" maxLength={1000} value={sourceUrl} onChange={event => setSourceUrl(event.target.value)} placeholder="Optional HTTPS link"/></label>
+      <label className="premium-form-full">Feature text<textarea required minLength={20} maxLength={5000} rows={6} value={body} onChange={event => setBody(event.target.value)}/></label>
+      <label>Expiry date<input required type="date" value={expiresOn} onChange={event => setExpiresOn(event.target.value)}/></label>
+      <label>Publishing status<select value={status} onChange={event => setStatus(event.target.value)}><option value="draft">Draft</option><option value="published">Published</option><option value="archived">Archived</option></select></label>
+      <label><input type="checkbox" checked={isPinned} onChange={event => setIsPinned(event.target.checked)}/> Pin as featured</label>
+      <div className="premium-form-full">
+        <strong>Current four images</strong>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(120px,1fr))", gap: 12, marginTop: 10 }}>
+          {[0,1,2,3].map(index => <div key={index}>
+            <img src={previewUrls[index] ?? allPreviewUrls[index] ?? review.imageUrls[index] ?? ""} alt={`Spotlight image ${index + 1} preview`} style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: 10, background: "var(--surface-secondary,#eee)" }}/>
+            <label>Replace image {index + 1}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={event => chooseIndividual(index, event)}/></label>
+          </div>)}
+        </div>
+      </div>
+      <label className="premium-form-full">Or replace all four images together<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={chooseAll}/><small>Select exactly four JPG, PNG or WebP images. Each must be 1 MB or less.</small></label>
+      <div className="premium-admin-actions premium-form-full">
+        <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? "Saving…" : "Save Spotlight changes"}</button>
+        <button type="button" className="btn" disabled={busy} onClick={() => router.refresh()}>Reload latest saved version</button>
+      </div>
+      {message && <p role="status" className="premium-form-full">{message}</p>}
+      {error && <p role="alert" className="premium-form-full">{error}</p>}
+    </form>}
+  </section>;
+}
