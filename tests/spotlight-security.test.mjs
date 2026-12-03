@@ -137,3 +137,14 @@ test("Spotlight edits reject zero-byte individual replacements and retry cleanup
   const editor = await readFile("src/components/spotlight-edit-form.tsx", "utf8");
   assert.match(editor, /file\.size === 0/);
 });
+
+
+test("Spotlight refresh preserves unsaved edits on concurrent changes and offers an explicit confirmed reload", async () => {
+  const editor = await readFile("src/components/spotlight-edit-form.tsx", "utf8");
+  assert.match(editor, /if \(hasUnsavedChanges\)[\s\S]*Your unsaved edits are preserved/);
+  assert.match(editor, /function reloadLatestSavedVersion/);
+  assert.match(editor, /Discard your unsaved Spotlight changes/);
+  assert.match(editor, /setBaseline\(nextBaseline\)/);
+  const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
+  assert.match(route, /updatedAt: now/);
+});
