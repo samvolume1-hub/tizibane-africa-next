@@ -134,11 +134,18 @@ create policy spotlight_submissions_artwork_delete_authorized
       private.is_platform_admin((select auth.uid()))
       or (
         (storage.foldername(name))[1] = (select auth.uid())::text
-        and exists (
-          select 1 from public.spotlight_submissions s
-          where s.id::text = (storage.foldername(name))[2]
-            and s.user_id = (select auth.uid())
-            and s.status in ('pending','request_changes')
+        and (
+          exists (
+            select 1 from public.spotlight_submissions s
+            where s.id::text = (storage.foldername(name))[2]
+              and s.user_id = (select auth.uid())
+              and s.status in ('pending','request_changes')
+          )
+          or not exists (
+            select 1 from public.spotlight_submissions s
+            where s.id::text = (storage.foldername(name))[2]
+              and s.user_id = (select auth.uid())
+          )
         )
       )
     )
