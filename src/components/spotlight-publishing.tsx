@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import styles from "./spotlight-hub.module.css";
 
 type CompanyReview = {
@@ -190,7 +190,7 @@ export function SpotlightCommunityPicks() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function refresh() {
+  const refresh = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
@@ -203,7 +203,7 @@ export function SpotlightCommunityPicks() {
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
   useEffect(() => {
     void refresh();
@@ -214,7 +214,7 @@ export function SpotlightCommunityPicks() {
       window.removeEventListener("focus", onFocus);
       document.removeEventListener("visibilitychange", onFocus);
     };
-  }, []);
+  }, [refresh]);
 
   return <CommunitySpotlight items={items} loading={loading} error={error} onRetry={() => void refresh()}/>;
 }
