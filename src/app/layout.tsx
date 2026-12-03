@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "TIZIBANE Africa",
+    title: "You're invited to TIZIBANE Africa",
     description: "Join Zambia's community. Find your people, build your circle and stay connected.",
     images: [previewImage],
   },
