@@ -74,7 +74,7 @@ export async function moderateSpotlightSubmission(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   const status = String(formData.get("status") ?? "");
   const adminNote = String(formData.get("admin_note") ?? "").trim();
-  if (!validId(id) || !["approved", "rejected"].includes(status) || adminNote.length > 1000) redirect("/home/premium/admin?spotlightError=Invalid%20submission%20review");
+  if (!validId(id) || !["approved", "rejected", "request_changes"].includes(status) || adminNote.length > 1000 || (status === "request_changes" && adminNote.length < 5)) redirect("/home/premium/admin?spotlightError=Invalid%20submission%20review");
   const now = new Date().toISOString();
   const { data, error } = await supabase.from("spotlight_submissions").update({
     status, admin_note: adminNote, reviewed_by: user.id, reviewed_at: now, updated_at: now,
