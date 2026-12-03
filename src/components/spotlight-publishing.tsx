@@ -143,11 +143,19 @@ export function SpotlightSubmissionCentre() {
   const [title, setTitle] = useState("");
   const [publicUrl, setPublicUrl] = useState("");
   const [note, setNote] = useState("");
+  const [files, setFiles] = useState<File[]>([]);
+  const [previews, setPreviews] = useState<string[]>([]);
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const urls = files.map(file => URL.createObjectURL(file));
+    setPreviews(urls);
+    return () => urls.forEach(url => URL.revokeObjectURL(url));
+  }, [files]);
 
   async function refresh() {
     try {
@@ -162,14 +170,26 @@ export function SpotlightSubmissionCentre() {
   }
   useEffect(() => { void refresh(); }, []);
 
+  function chooseFiles(event: React.ChangeEvent<HTMLInputElement>) {
+    const selected = Array.from(event.target.files ?? []);
+    if (selected.length > 4) { setError("Choose no more than four images."); event.target.value = ""; return; }
+    if (selected.some(file => !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 1024 * 1024)) {
+      setError("Use JPG, PNG or WebP images up to 1 MB each."); event.target.value = ""; return;
+    }
+    setError("");
+    setFiles(selected);
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true); setError(""); setMessage("");
     try {
+      const form = new FormData();
+      form.set("category", category); form.set("title", title.trim());
+      form.set("public_url", publicUrl.trim()); form.set("note", note.trim());
+      files.forEach(file => form.append("images", file));
       const response = await fetch("/api/spotlight-publication", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ category, title, publicUrl, note }),
+        method: "POST", headers: { Accept: "application/json" }, body: form,
       });
       const data = await response.json() as { submission?: Submission; error?: string; signInRequired?: boolean };
       if (!response.ok) {
@@ -178,8 +198,8 @@ export function SpotlightSubmissionCentre() {
         return;
       }
       if (data.submission) setSubmissions(current => [data.submission!, ...current]);
-      setMessage("Your submission has been received and is awaiting review. It is not public yet.");
-      setTitle(""); setPublicUrl(""); setNote("");
+      setMessage("Your work has been received. It is private while our team reviews it and will only appear publicly after approval.");
+      setTitle(""); setPublicUrl(""); setNote(""); setFiles([]);
       setAuthenticated(true);
     } catch {
       setError("A connection problem prevented the submission. Please try again.");
@@ -188,41 +208,51 @@ export function SpotlightSubmissionCentre() {
 
   return <section className={styles.reviewSection} id="submit-review" aria-labelledby="submit-review-title">
     <div className={styles.sectionHeading}>
-      <div><span className={styles.kicker}>THE COMMUNITY SUBMISSION CENTRE</span><h2 id="submit-review-title">Submit your work for review</h2></div>
+      <div><span className={styles.kicker}>THE COMMUNITY SUBMISSION CENTRE</span><h2 id="submit-review-title">Share your creativity with Spotlight</h2></div>
       <span className={styles.pill}>Private until approved</span>
     </div>
-    <p className={styles.sectionIntro}>Share a public HTTPS link to music talent, a music video or photography. Your submission is saved privately to your account and sent to the TIZIBANE review queue. It only becomes visible to visitors after an administrator approves it. No media is uploaded or stored by TIZIBANE.</p>
+    <p className={styles.sectionIntro}>Upload your best artwork, photography or creative work, or share a public link. Your submission goes to the TIZIBANE review team. It will not appear in the official Spotlight showcase until an authorised administrator approves it. Ordinary Community posts remain available separately from the Community home page.</p>
     <form className={styles.reviewForm} onSubmit={submit}>
-      <label>What are you submitting?
-        <select value={category} onChange={event => setCategory(event.target.value)}>{categories.map(item => <option key={item}>{item}</option>)}</select>
+      <label>Creative category
+        <select value={category} onChange={event => setCategory(event.target.value)}>
+          {["Photography", "Digital Art & Design", "Visual Art & Illustration", "Music Talent", "Music Video (link only)", "Other Creative Work"].map(item => <option key={item}>{item}</option>)}
+        </select>
       </label>
       <label>Title or artist name
-        <input required minLength={2} maxLength={140} value={title} onChange={event => setTitle(event.target.value)} placeholder="Artist, song, video or photography title"/>
+        <input required minLength={2} maxLength={140} value={title} onChange={event => setTitle(event.target.value)} placeholder="Give your work a memorable title"/>
       </label>
-      <label className={styles.fullField}>Public link
-        <input required type="url" pattern="https://.*" title="Use a public HTTPS link." maxLength={1000} value={publicUrl} onChange={event => setPublicUrl(event.target.value)} placeholder="https://…"/>
-        <small>Use a public YouTube, TikTok, Instagram, Facebook, portfolio or website link.</small>
+      <label className={styles.fullField}>Upload artwork or photographs <span className={styles.optional}>Optional · up to 4 images</span>
+        <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={chooseFiles}/>
+        <small>JPG, PNG or WebP · maximum 1 MB per image · no video or music uploads.</small>
       </label>
-      <label className={styles.fullField}>Brief note <span className={styles.optional}>Optional · 500 characters</span>
-        <textarea maxLength={500} rows={3} value={note} onChange={event => setNote(event.target.value)} placeholder="Tell our review team a little about this work…"/>
+      {previews.length > 0 && <div className={styles.spotlightUploadPreviews} aria-label="Submission image previews">
+        {previews.map((url, index) => <div className={styles.spotlightUploadPreview} key={url}><img src={url} alt={files[index]?.name || "Artwork preview"}/><span>{files[index]?.name}</span></div>)}
+        <p className={styles.spotlightUploadStatus}>{files.length} image{files.length === 1 ? "" : "s"} selected · ready for private review</p>
+      </div>}
+      <label className={styles.fullField}>Public link <span className={styles.optional}>Optional · HTTPS only</span>
+        <input type="url" pattern="https://.*" title="Use a public HTTPS link." maxLength={1000} value={publicUrl} onChange={event => setPublicUrl(event.target.value)} placeholder="https://…"/>
+        <small>For external portfolios, websites or music/video links. Video and music files are not uploaded to TIZIBANE.</small>
       </label>
-      {(title || publicUrl || note) && <div className={styles.submissionPreview}>
+      <label className={styles.fullField}>Tell us about your work <span className={styles.optional}>Optional · 500 characters</span>
+        <textarea maxLength={500} rows={3} value={note} onChange={event => setNote(event.target.value)} placeholder="Add a short description, inspiration or credit…"/>
+      </label>
+      {(title || publicUrl || note || previews.length > 0) && <div className={styles.submissionPreview}>
         <strong>Your private preview</strong><span>{category}</span><b>{title || "Your title will appear here"}</b>
-        {note && <p>{note}</p>}{publicUrl.startsWith("https://") && <a href={publicUrl} target="_blank" rel="noopener noreferrer">{publicUrl}</a>}
+        {note && <p>{note}</p>}{publicUrl.startsWith("https://") && <a href={publicUrl} target="_blank" rel="noopener noreferrer">Open your supplied link ↗</a>}
       </div>}
       <div className={styles.submitControls}>
         <span className={styles.channelHint}>{authenticated === false ? "Sign in is required to submit." : authenticated ? "Signed-in members can submit for review." : "Checking your sign-in…"}</span>
-        <button type="submit" className={styles.submitButton} disabled={busy}>{busy ? "Sending for review…" : "Send for review"}</button>
+        <button type="submit" className={styles.submitButton} disabled={busy || (!files.length && !publicUrl.trim())}>{busy ? "Sending for review…" : "Send for review"}</button>
       </div>
       {error && <p className={styles.formError} role="alert">{error} {error.includes("sign in") && <a href="/login">Sign in ↗</a>}</p>}
       {message && <p className={styles.formSuccess} role="status">{message}</p>}
-      <p className={styles.privacyNote}>Your submissions and review status are private to your account and authorised moderators. Approval is required before a submission can appear publicly. You can return here to check its status.</p>
+      <p className={styles.privacyNote}>Pending artwork is stored privately. Only you and authorised administrators can access it before approval. Approved artwork is then shown in the Community Spotlight area of the official Spotlight page.</p>
     </form>
     {authenticated && <div className={styles.submissionStatus}>
       <div className={styles.sectionHeading}><div><span className={styles.kicker}>YOUR ACCOUNT</span><h3>Your submissions</h3></div><button type="button" className={styles.refreshStatus} onClick={() => void refresh()}>Refresh status</button></div>
       {submissions.length === 0 ? <p className={styles.companyEmpty}>You have not submitted any work yet.</p> : submissions.map(item => <article className={styles.submissionRow} key={item.id}>
         <div><strong>{item.title}</strong><span>{item.category} · {new Date(item.created_at).toLocaleDateString("en-ZM")}</span>{item.admin_note && <small>Review note: {item.admin_note}</small>}</div>
-        <span className={item.status === "approved" ? styles.statusApproved : item.status === "rejected" ? styles.statusRejected : styles.statusPending}>{item.status === "approved" ? "Approved" : item.status === "rejected" ? "Not approved" : "Awaiting review"}</span>
+        <span className={item.status === "approved" ? styles.statusApproved : item.status === "rejected" ? styles.statusRejected : styles.statusPending}>{item.status === "approved" ? "Approved" : item.status === "rejected" ? "Not approved" : item.status === "request_changes" ? "Changes requested" : "Awaiting review"}</span>
       </article>)}
     </div>}
   </section>;
