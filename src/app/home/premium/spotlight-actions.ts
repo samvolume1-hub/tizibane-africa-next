@@ -48,7 +48,7 @@ export async function deleteSpotlightCompanyReview(formData: FormData) {
   if (!validId(id)) redirect("/home/premium/admin?spotlightError=Invalid%20Spotlight%20record");
 
   const { data: review, error: readError } = await supabase.from("spotlight_company_reviews")
-    .select("id,title,image_paths").eq("id", id).maybeSingle();
+    .select("id,title,image_paths,updated_at").eq("id", id).maybeSingle();
   if (readError || !review) redirect("/home/premium/admin?spotlightError=Spotlight%20post%20could%20not%20be%20found");
 
   const paths = review.image_paths;
@@ -75,7 +75,7 @@ export async function deleteSpotlightCompanyReview(formData: FormData) {
   }
 
   const { data: deleted, error: deleteError } = await supabase.from("spotlight_company_reviews")
-    .delete().eq("id", id).select("id").maybeSingle();
+    .delete().eq("id", id).eq("updated_at", review.updated_at).select("id").maybeSingle();
   if (deleteError || !deleted) {
     console.error("[spotlight-delete] Database deletion failed after artwork cleanup", { postId: id, error: deleteError?.message });
     // Keep a failed deletion out of public Spotlight while retaining its admin retry control.
