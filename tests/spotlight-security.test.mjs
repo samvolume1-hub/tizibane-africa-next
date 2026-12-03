@@ -256,7 +256,7 @@ test("Spotlight deletion retry is limited to audited paths and stops when conten
 
 
 test("Spotlight Storage removal adapter scopes bucket and exact paths and reports success", async () => {
-  const { removeSpotlightStoragePaths } = await import("../src/app/home/premium/spotlight-actions.ts");
+  const { removeSpotlightStoragePaths } = await import("../src/lib/spotlight-storage-cleanup.ts");
   const calls = [];
   const result = await removeSpotlightStoragePaths(async (bucket, paths) => {
     calls.push({ bucket, paths });
@@ -267,7 +267,7 @@ test("Spotlight Storage removal adapter scopes bucket and exact paths and report
 });
 
 test("Spotlight Storage removal adapter preserves failure details and succeeds on retry of the same scope", async () => {
-  const { removeSpotlightStoragePaths } = await import("../src/app/home/premium/spotlight-actions.ts");
+  const { removeSpotlightStoragePaths } = await import("../src/lib/spotlight-storage-cleanup.ts");
   const attempts = [];
   let attempt = 0;
   const remove = async (bucket, paths) => {
@@ -284,7 +284,7 @@ test("Spotlight Storage removal adapter preserves failure details and succeeds o
 });
 
 test("Spotlight Storage removal adapter handles thrown failures and does not call Storage for empty paths", async () => {
-  const { removeSpotlightStoragePaths } = await import("../src/app/home/premium/spotlight-actions.ts");
+  const { removeSpotlightStoragePaths } = await import("../src/lib/spotlight-storage-cleanup.ts");
   const thrown = await removeSpotlightStoragePaths(async () => { throw new Error("network unavailable"); }, "spotlight-official", ["official-id/image.webp"]);
   const empty = await removeSpotlightStoragePaths(async () => { throw new Error("must not be called"); }, "spotlight-official", []);
   assert.deepEqual(thrown, { message: "network unavailable" });
