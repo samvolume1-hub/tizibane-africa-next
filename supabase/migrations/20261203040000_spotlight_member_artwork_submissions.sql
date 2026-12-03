@@ -12,6 +12,18 @@ alter table public.spotlight_submissions
   add constraint spotlight_submissions_image_paths_check
   check (cardinality(image_paths) <= 4 and array_position(image_paths, ''::text) is null);
 
+alter table public.notifications
+  drop constraint if exists notifications_kind_check;
+alter table public.notifications
+  add constraint notifications_kind_check
+  check (kind = any (array[
+    'friend_request','friend_accepted','friend_declined','message','reaction','comment',
+    'group','event','business_ad','trending_post','follow','event_attendance',
+    'group_join_request','group_join_approved','group_join_declined',
+    'spotlight_new','spotlight_updated','spotlight_digest',
+    'spotlight_submission_approved','spotlight_submission_changes_requested','spotlight_submission_rejected'
+  ]));
+
 grant delete, update on public.spotlight_submissions to authenticated;
 drop policy if exists spotlight_submissions_member_resubmit on public.spotlight_submissions;
 create policy spotlight_submissions_member_resubmit
