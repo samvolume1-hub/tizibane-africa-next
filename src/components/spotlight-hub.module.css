@@ -234,3 +234,28 @@
 :global(html[data-theme="dark"]) .embedUnavailable{background:#30223b;border-color:#725a82;color:#f3eafa}
 :global(html[data-theme="dark"]) .embedUnavailable strong,:global(html[data-theme="dark"]) .embedUnavailable span{color:#f3eafa}
 @media(max-width:560px){.embeddedMediaHeader{font-size:9px}.embeddedMediaFrame{border-radius:10px}}
+
+
+/* Spotlight sharing controls and public, no-login share destination. */
+.spotlightShare{position:relative;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.spotlightShareTrigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 16px;border:1px solid #59316f;border-radius:999px;background:linear-gradient(110deg,#4c2b63,#765095);color:#fff;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 5px 14px rgba(65,31,91,.16)}
+.spotlightShareTrigger:hover{filter:brightness(1.08)}
+.spotlightSharePanel{display:flex;align-items:center;gap:7px;flex-wrap:wrap;width:100%;padding:10px;border:1px solid #d8c9e3;border-radius:13px;background:#faf7fd;color:#352540}
+.spotlightSharePanel a,.spotlightSharePanel button{display:inline-flex;align-items:center;justify-content:center;min-height:35px;padding:7px 11px;border:1px solid #d8c9e3;border-radius:999px;background:#fff;color:#4d2865!important;font-size:11px;font-weight:850;text-decoration:none;cursor:pointer}
+.spotlightSharePanel a:hover,.spotlightSharePanel button:hover{background:#f1e8f8}
+.spotlightSharePanel .spotlightShareClose{margin-left:auto;background:#eee8f2}
+.spotlightShareStatus{color:#28613a;font-size:11px;font-weight:850}
+.publicSpotlightPage{display:grid;align-content:start;gap:18px;width:min(900px,100%);min-height:100vh;margin:0 auto;padding:clamp(16px,4vw,36px);background:#faf7fd;color:#21152c}
+.publicSpotlightHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px}
+.publicSpotlightHeader a{color:#59316f!important;font-size:16px;font-weight:950;text-decoration:none}
+.publicSpotlightHeader span,.publicSpotlightKicker{color:#684083;font-size:10px;font-weight:950;letter-spacing:.12em;text-transform:uppercase}
+.publicSpotlightCard{display:grid;gap:14px;min-width:0;padding:clamp(18px,4vw,34px);border:1px solid #d8c6e7;border-radius:22px;background:#fff;box-shadow:0 14px 40px rgba(50,15,50,.1)}
+.publicSpotlightCard h1{margin:0;color:#21152c;font-size:clamp(25px,5vw,40px);font-weight:950;line-height:1.16;overflow-wrap:anywhere}
+.publicSpotlightNote{margin:0;color:#3d3147;font-size:15px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.publicSpotlightFooter{margin:4px 0 0;padding-top:12px;border-top:1px solid #eee5f3;color:#766b7d;font-size:11px;font-weight:750}
+:global(html[data-theme="dark"]) .publicSpotlightPage{background:#21182a;color:#f7f1fb}
+:global(html[data-theme="dark"]) .publicSpotlightCard{background:#2a2033;border-color:#60496f}
+:global(html[data-theme="dark"]) .publicSpotlightCard h1,:global(html[data-theme="dark"]) .publicSpotlightNote{color:#fffaff}
+:global(html[data-theme="dark"]) .publicSpotlightFooter{border-color:#60496f;color:#e0d3e9}
+:global(html[data-theme="dark"]) .spotlightSharePanel{background:#30223b;border-color:#725a82}
+@media(max-width:560px){.publicSpotlightPage{padding:13px}.publicSpotlightCard{border-radius:16px}.publicSpotlightHeader{align-items:flex-start;flex-direction:column}}
