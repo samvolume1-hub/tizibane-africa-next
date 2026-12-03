@@ -372,7 +372,7 @@ export default async function Home({
         </header>
         <div className="app-content community-home-page">
           <section className="reference-stories-strip" aria-label="Community stories">
-            <div className="reference-strip-heading"><div><span className="eyebrow">MOMENTS FROM YOUR COMMUNITY</span><h2>Stories</h2></div><Link href="/home/stories">View all <span aria-hidden="true">↗</span></Link></div>
+            <div className="reference-strip-heading"><div><span className="eyebrow">COMMUNITY MOMENTS</span><h2>Stories</h2></div><Link href="/home/stories">View all <span aria-hidden="true">↗</span></Link></div>
             <div className="reference-story-list">
               <Link className="reference-story-tile reference-add-story" href="/home/stories" aria-label="Add story"><span className="reference-story-add" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M3.25 8.25a1.75 1.75 0 0 1 1.75-1.75h3.1l1.55-2h4.7l1.55 2H19a1.75 1.75 0 0 1 1.75 1.75v9.5A1.75 1.75 0 0 1 19 19.5H5a1.75 1.75 0 0 1-1.75-1.75z" /><circle cx="12" cy="13" r="3.25" /></svg></span></Link>
               {activeStories.slice(0, 6).map((story) => {
@@ -382,7 +382,7 @@ export default async function Home({
                   <strong>{author?.display_name || "Member"}</strong>
                 </Link>;
               })}
-              {storyPreviewResult.error ? <p className="reference-stories-empty" role="status">Stories are temporarily unavailable.</p> : !activeStories.length && <p className="reference-stories-empty">Your community's latest moments will appear here.</p>}
+              {storyPreviewResult.error ? <p className="reference-stories-empty" role="status">Stories are temporarily unavailable.</p> : !activeStories.length && <p className="reference-stories-empty">Stories will show here.</p>}
             </div>
           </section>
           <div className="reference-home-columns">
@@ -403,16 +403,16 @@ export default async function Home({
               </Link>
               <div>
                 <div className="home-section-kicker">YOUR VOICE</div>
-                <div className="eyebrow">Start a conversation</div>
+                <div className="eyebrow">Share a post</div>
               </div>
             </div>
             <CompressedImageForm action={createPost}>
-              <label className="eyebrow post-caption-label" htmlFor="post-body">Post description</label>
-              <textarea id="post-body" name="body" placeholder="Tell the community what this photo is about, share a story or write an update…" maxLength={3000} aria-describedby="post-caption-help" />
-              <p className="field-help" id="post-caption-help">Your description will appear above the photo. You can also share a text-only update.</p>
+              <label className="eyebrow post-caption-label" htmlFor="post-body">Your post</label>
+              <textarea id="post-body" name="body" placeholder="What's on your mind?" maxLength={3000} aria-describedby="post-caption-help" />
+              <p className="field-help" id="post-caption-help">Add a caption or share a text post.</p>
               <div className="composer-bottom">
                 <div className="composer-options">
-                  <label className="photo-picker" htmlFor="post-photo" aria-label="Upload photo" title="Upload photo"><span aria-hidden="true">＋</span><span>Upload photo</span></label>
+                  <label className="photo-picker" htmlFor="post-photo" aria-label="Add photo" title="Upload photo"><span aria-hidden="true">＋</span><span>Upload photo</span></label>
                   <input id="post-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" />
                   <select name="visibility" aria-label="Who can see this post">
                     <option value="public">Everyone</option>
@@ -420,22 +420,22 @@ export default async function Home({
                     <option value="private">Only me</option>
                   </select>
                 </div>
-                <button className="btn btn-primary" type="submit">Share update</button>
+                <button className="btn btn-primary" type="submit">Share post</button>
               </div>
-              <p className="field-help">Photos are optimized toward 1 MB · Maximum 2 MB after optimization.</p>
+              <p className="field-help">Photos are optimized to about 1 MB (2 MB max).</p>
             </CompressedImageForm>
           </section>
           {params.posted && <div className="notice" role="status">{params.posted === "photo" ? "Your photo and post have been uploaded, saved and shared with your selected audience." : "Your post has been saved and shared with your selected audience."}</div>}
           {params.error && <div className="notice" role="alert">{params.error}</div>}
 
           <div className="feed-heading home-feed-heading">
-            <div><span className="eyebrow">CONTENT YOU MIGHT BE INTERESTED IN</span><h2>What's happening</h2></div>
+            <div><span className="eyebrow">FOR YOU</span><h2>What's happening</h2></div>
           </div>
 
           {postCandidateLoadError ? (
             <div className="module"><h3>Feed is temporarily unavailable</h3><p>We could not load community posts right now. Please refresh in a moment.</p></div>
           ) : posts.length === 0 ? (
-            <div className="empty-state"><div className="empty-symbol">✦</div><h3>Your community starts here.</h3><p>There are no posts to show yet. Share the first update and start a conversation.</p></div>
+            <div className="empty-state"><div className="empty-symbol">✦</div><h3>Start here</h3><p>No posts yet. Be the first to share.</p></div>
           ) : (
             <div className="feed-list">
               {posts.map((post) => {
@@ -513,7 +513,7 @@ export default async function Home({
                   <span className="reference-story-caption">{story.caption || "A moment shared with the community"}</span>
                   <span className="reference-story-open">View stories <span aria-hidden="true">↗</span></span>
                 </Link>;
-              })() : <div className="reference-story-empty"><span className="reference-story-empty-icon">✦</span><strong>Your community, in the moment.</strong><p>Photo stories shared by members will appear here.</p></div>}
+              })() : <div className="reference-story-empty"><span className="reference-story-empty-icon">✦</span><strong>Community moments</strong><p>Member stories will show here.</p></div>}
             </aside>
           </div>
         </div>
@@ -524,22 +524,22 @@ export default async function Home({
             {avatarUrls[user.id] ? <img src={avatarUrls[user.id]} alt="" /> : <span>{initialsFromName(displayName)}</span>}
             <div><strong>{displayName}</strong><small>{ownProfile?.handle ? `@${ownProfile.handle}` : "TIZIBANE member"}</small></div>
           </div>
-          <p>{ownProfile?.location || "Your community profile"}</p>
+          <p>{ownProfile?.location || "Your profile"}</p>
         </section>
         <section className="reference-rail-card">
-          <div className="reference-rail-heading"><h2>Trending in Community</h2><Link href="/home/activity">See all</Link></div>
-          {recentActivity.length ? recentActivity.slice(0, 3).map((item) => <div className="reference-trend-row" key={item.id}><span className="reference-trend-icon">✦</span><span><strong>{item.event_type === "public_post" ? "New community post" : item.event_type === "public_comment" ? "Community conversation" : item.event_type === "public_reaction" ? "Member reaction" : item.event_type === "public_group_created" ? "New community group" : item.event_type === "public_event_created" ? "New community event" : "Community update"}</strong><small>{new Date(item.created_at).toLocaleDateString("en-ZM", { day: "numeric", month: "short" })}</small></span></div>) : <p className="reference-rail-empty">Community activity will appear here.</p>}
+          <div className="reference-rail-heading"><h2>Trending</h2><Link href="/home/activity">See all</Link></div>
+          {recentActivity.length ? recentActivity.slice(0, 3).map((item) => <div className="reference-trend-row" key={item.id}><span className="reference-trend-icon">✦</span><span><strong>{item.event_type === "public_post" ? "New community post" : item.event_type === "public_comment" ? "Community conversation" : item.event_type === "public_reaction" ? "Member reaction" : item.event_type === "public_group_created" ? "New community group" : item.event_type === "public_event_created" ? "New community event" : "Community update"}</strong><small>{new Date(item.created_at).toLocaleDateString("en-ZM", { day: "numeric", month: "short" })}</small></span></div>) : <p className="reference-rail-empty">Activity will show here.</p>}
         </section>
         <section className="reference-rail-card">
           <div className="reference-rail-heading"><h2>People you may know</h2><Link href="/home/people">See all</Link></div>
-          {!suggestionsAvailable ? <p className="reference-rail-empty" role="status">People suggestions are temporarily unavailable.</p> : suggestedPeople.length ? suggestedPeople.map((person) => <Link className="reference-suggestion-row reference-person-suggestion" href={`/home/member/${person.id}`} key={person.id}>
+          {!suggestionsAvailable ? <p className="reference-rail-empty" role="status">Suggestions are unavailable right now.</p> : suggestedPeople.length ? suggestedPeople.map((person) => <Link className="reference-suggestion-row reference-person-suggestion" href={`/home/member/${person.id}`} key={person.id}>
             {person.avatar_path && signedUrlByPath.get(person.avatar_path) ? <img className="reference-suggestion-avatar" src={signedUrlByPath.get(person.avatar_path)!} alt="" loading="lazy" /> : <span className="reference-suggestion-icon">{person.initials || initialsFromName(person.display_name)}</span>}
             <span><strong>{person.display_name || "TIZIBANE member"}</strong><small>{person.handle ? `@${person.handle}` : person.location || "Community member"}</small></span><span className="reference-suggestion-arrow">↗</span>
-          </Link>) : <p className="reference-rail-empty">New member suggestions will appear here as more people join.</p>}
+          </Link>) : <p className="reference-rail-empty">New people will appear here as they join.</p>}
         </section>
         <section className="reference-rail-card">
           <div className="reference-rail-heading"><h2>Coming up</h2><Link href="/home/events">See all</Link></div>
-          {upcomingEvents.length ? upcomingEvents.slice(0, 2).map((event) => <Link className="reference-event-row" href={"/home/events#event-" + event.id} key={event.id}><span className="reference-event-date"><strong>{new Date(event.starts_at).toLocaleDateString("en-ZM", { day: "2-digit" })}</strong><small>{new Date(event.starts_at).toLocaleDateString("en-ZM", { month: "short" })}</small></span><span><strong>{event.name}</strong><small>{event.location || event.category || "Community event"}</small></span></Link>) : <p className="reference-rail-empty">New community events will appear here.</p>}
+          {upcomingEvents.length ? upcomingEvents.slice(0, 2).map((event) => <Link className="reference-event-row" href={"/home/events#event-" + event.id} key={event.id}><span className="reference-event-date"><strong>{new Date(event.starts_at).toLocaleDateString("en-ZM", { day: "2-digit" })}</strong><small>{new Date(event.starts_at).toLocaleDateString("en-ZM", { month: "short" })}</small></span><span><strong>{event.name}</strong><small>{event.location || event.category || "Community event"}</small></span></Link>) : <p className="reference-rail-empty">Events will show here.</p>}
         </section>
       </aside>
     </main>
