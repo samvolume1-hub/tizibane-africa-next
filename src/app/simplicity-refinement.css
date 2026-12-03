@@ -18,9 +18,9 @@
 
   /* Softer tactile controls; keep the existing control system and dimensions. */
   --tz-button-radius: 16px;
-  --tz-button-primary-top: #93879e;
-  --tz-button-primary-bottom: #776b83;
-  --tz-button-primary-border: #6e6379;
+  --tz-button-primary-top: #7d7287;
+  --tz-button-primary-bottom: #6c6176;
+  --tz-button-primary-border: #62586d;
   --tz-button-primary-text: #ffffff;
   --tz-button-secondary-top: #ffffff;
   --tz-button-secondary-bg: #eeebf1;
@@ -52,9 +52,9 @@ html[data-theme="dark"] .app-layout {
   --tz-muted: #c4c0c9;
   --tz-focus: #c9bdd2;
 
-  --tz-button-primary-top: #8e8299;
-  --tz-button-primary-bottom: #756a80;
-  --tz-button-primary-border: #a79bb1;
+  --tz-button-primary-top: #7c7186;
+  --tz-button-primary-bottom: #6a6074;
+  --tz-button-primary-border: #93879d;
   --tz-button-primary-text: #ffffff;
   --tz-button-secondary-top: #34313a;
   --tz-button-secondary-bg: #2c2932;
