@@ -2,8 +2,56 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
-const categories = new Set(["Music talent", "Music video", "Photography"]);
+const MAX_IMAGE_BYTES = 1024 * 1024;
+const MAX_REQUEST_BYTES = 4 * MAX_IMAGE_BYTES + 96 * 1024;
+const extensions: Record<string, string> = {
+  "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp",
+};
+const categories = new Set([
+  "Photography", "Digital Art & Design", "Visual Art & Illustration",
+  "Music Talent", "Music Video (link only)", "Other Creative Work",
+]);
+
+async function validImage(file: File) {
+  const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  if (file.type === "image/jpeg") {
+    if (head[0] !== 0xff || head[1] !== 0xd8 || head[2] !== 0xff || file.size < 4) return false;
+    const tail = new Uint8Array(await file.slice(-2).arrayBuffer());
+    return tail[0] === 0xff && tail[1] === 0xd9;
+  }
+  if (file.type === "image/png") {
+    if (head.length < 8 || head[0] !== 0x89 || head[1] !== 0x50 || head[2] !== 0x4e || head[3] !== 0x47 ||
+      head[4] !== 0x0d || head[5] !== 0x0a || head[6] !== 0x1a || head[7] !== 0x0a || file.size < 20) return false;
+    const tail = new Uint8Array(await file.slice(-8).arrayBuffer());
+    return String.fromCharCode(...tail.slice(0, 4)) === "IEND";
+  }
+  if (file.type === "image/webp") {
+    if (head.length < 12) return false;
+    return String.fromCharCode(...head.slice(0, 4)) === "RIFF" &&
+      String.fromCharCode(...head.slice(8, 12)) === "WEBP" &&
+      new DataView(head.buffer).getUint32(4, true) === file.size - 8;
+  }
+  return false;
+}
+
+function safePublicUrl(value: string) {
+  if (!value) return "https://tizibane-africa-next.onrender.com/home/connect";
+  const url = new URL(value);
+  if (url.protocol !== "https:" || url.username || url.password) throw new Error("Enter a valid public HTTPS link.");
+  return url.toString();
+}
+
+async function signedImageUrls(supabase: Awaited<ReturnType<typeof createClient>>, rows: Array<{ id: string; image_paths?: string[] }>) {
+  const paths = [...new Set(rows.flatMap(row => Array.isArray(row.image_paths) ? row.image_paths : []))];
+  const { data, error } = paths.length
+    ? await supabase.storage.from("spotlight-submissions").createSignedUrls(paths, 60 * 60)
+    : { data: [], error: null };
+  if (error) throw new Error("Submission artwork could not be loaded securely.");
+  const urls = new Map((data ?? []).map(item => [item.path, item.signedUrl]));
+  return Object.fromEntries(rows.map(row => [row.id, (row.image_paths ?? []).map(path => urls.get(path)).filter((url): url is string => Boolean(url))]));
+}
 
 export async function GET() {
   const supabase = await createClient();
@@ -11,77 +59,120 @@ export async function GET() {
     supabase.auth.getUser(),
     supabase.from("spotlight_company_reviews")
       .select("id,title,company_name,category,body,source_url,image_paths,expires_at,is_pinned,published_at,created_at")
-      .eq("status", "published")
-      .or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
-      .order("is_pinned", { ascending: false })
-      .order("published_at", { ascending: false })
-      .limit(12),
+      .eq("status", "published").or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
+      .order("is_pinned", { ascending: false }).order("published_at", { ascending: false }).limit(12),
     supabase.from("spotlight_submissions")
-      .select("id,category,title,public_url,note,created_at")
-      .eq("status", "approved")
-      .order("created_at", { ascending: false })
-      .limit(8),
+      .select("id,category,title,public_url,note,image_paths,created_at")
+      .eq("status", "approved").order("created_at", { ascending: false }).limit(8),
   ]);
-
-  if (companyResult.error) {
-    return NextResponse.json({ error: "Spotlight reviews are temporarily unavailable." }, { status: 503 });
-  }
+  if (companyResult.error || communityResult.error) return NextResponse.json({ error: "Spotlight content is temporarily unavailable." }, { status: 503 });
 
   let submissions: Array<Record<string, unknown>> = [];
   if (userResult.user) {
-    const { data } = await supabase.from("spotlight_submissions")
-      .select("id,category,title,public_url,note,status,admin_note,created_at,reviewed_at")
-      .eq("user_id", userResult.user.id)
-      .order("created_at", { ascending: false })
-      .limit(20);
-    submissions = data ?? [];
+    const { data, error } = await supabase.from("spotlight_submissions")
+      .select("id,category,title,public_url,note,image_paths,status,admin_note,created_at,reviewed_at")
+      .eq("user_id", userResult.user.id).order("created_at", { ascending: false }).limit(20);
+    if (error) return NextResponse.json({ error: "Your submission status is temporarily unavailable." }, { status: 503 });
+    const urls = await signedImageUrls(supabase, data ?? []);
+    submissions = (data ?? []).map(item => ({ ...item, image_urls: urls[item.id] ?? [] }));
   }
-
+  const communityRows = communityResult.data ?? [];
+  const communityUrls = await signedImageUrls(supabase, communityRows);
   return NextResponse.json({
     authenticated: Boolean(userResult.user),
     companyReviews: (companyResult.data ?? []).map(review => ({
       ...review,
-      image_urls: ((review.image_paths ?? []) as string[]).map(path =>
-        supabase.storage.from("spotlight-official").getPublicUrl(path).data.publicUrl,
-      ),
+      image_urls: ((review.image_paths ?? []) as string[]).map(path => supabase.storage.from("spotlight-official").getPublicUrl(path).data.publicUrl),
     })),
-    communitySubmissions: communityResult.data ?? [],
+    communitySubmissions: communityRows.map(item => ({ ...item, image_urls: communityUrls[item.id] ?? [] })),
     submissions,
   }, { headers: { "Cache-Control": "private, no-store" } });
 }
 
 export async function POST(request: Request) {
+  const origin = request.headers.get("origin");
+  try {
+    if (!origin || new URL(origin).origin !== new URL(request.url).origin) {
+      return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
+    }
+  } catch { return NextResponse.json({ error: "This request could not be verified." }, { status: 403 }); }
+
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Please sign in to submit work for review.", signInRequired: true }, { status: 401 });
 
-  let payload: Record<string, unknown>;
+  const length = request.headers.get("content-length");
+  if (length !== null && (!/^\d+$/.test(length) || Number(length) > MAX_REQUEST_BYTES)) {
+    return NextResponse.json({ error: "The submission is too large. Upload up to four images of 1 MB each." }, { status: 413 });
+  }
+  let form: FormData;
   try {
-    payload = await request.json() as Record<string, unknown>;
-  } catch {
-    return NextResponse.json({ error: "The submission could not be read." }, { status: 400 });
+    const reader = request.body?.getReader();
+    if (!reader) return NextResponse.json({ error: "The submission is empty." }, { status: 400 });
+    const chunks: BlobPart[] = [];
+    let total = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_REQUEST_BYTES) { await reader.cancel(); return NextResponse.json({ error: "The submission is too large." }, { status: 413 }); }
+      chunks.push(value.slice().buffer as ArrayBuffer);
+    }
+    reader.releaseLock();
+    form = await new Request(request.url, { method: "POST", headers: request.headers, body: new Blob(chunks) }).formData();
+  } catch { return NextResponse.json({ error: "The submission could not be read." }, { status: 400 }); }
+
+  const category = String(form.get("category") ?? "").trim();
+  const title = String(form.get("title") ?? "").trim();
+  const note = String(form.get("note") ?? "").trim();
+  const urlInput = String(form.get("public_url") ?? "").trim();
+  const entries = form.getAll("images");
+  const files = entries.filter((item): item is File => item instanceof File && item.size > 0);
+  if (!categories.has(category) || title.length < 2 || title.length > 140 || note.length > 500) {
+    return NextResponse.json({ error: "Please check the category, title and description." }, { status: 400 });
   }
-
-  const category = typeof payload.category === "string" ? payload.category.trim() : "";
-  const title = typeof payload.title === "string" ? payload.title.trim() : "";
-  const publicUrl = typeof payload.publicUrl === "string" ? payload.publicUrl.trim() : "";
-  const note = typeof payload.note === "string" ? payload.note.trim() : "";
-
-  let parsedUrl: URL;
-  try { parsedUrl = new URL(publicUrl); } catch { return NextResponse.json({ error: "Enter a valid public HTTPS link." }, { status: 400 }); }
-  if (!categories.has(category) || title.length < 2 || title.length > 140 || parsedUrl.protocol !== "https:" || parsedUrl.username || parsedUrl.password || note.length > 500) {
-    return NextResponse.json({ error: "Please check the category, title, public HTTPS link and note." }, { status: 400 });
+  if (entries.length !== files.length || files.length > 4 || (!files.length && !urlInput)) {
+    return NextResponse.json({ error: "Upload one to four images, share a public HTTPS link, or do both." }, { status: 400 });
   }
+  if (files.some(file => !extensions[file.type] || file.size > MAX_IMAGE_BYTES) ||
+    files.reduce((sum, file) => sum + file.size, 0) > 4 * MAX_IMAGE_BYTES) {
+    return NextResponse.json({ error: "Use JPG, PNG or WebP images up to 1 MB each." }, { status: 400 });
+  }
+  if (!(await Promise.all(files.map(validImage))).every(Boolean)) {
+    return NextResponse.json({ error: "One or more files are not valid JPG, PNG or WebP images." }, { status: 400 });
+  }
+  let publicUrl: string;
+  try { publicUrl = safePublicUrl(urlInput); }
+  catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Enter a valid HTTPS link." }, { status: 400 }); }
 
-  const { data, error } = await supabase.from("spotlight_submissions").insert({
-    user_id: user.id,
-    category,
-    title,
-    public_url: parsedUrl.toString(),
-    note,
-    status: "pending",
-  }).select("id,category,title,public_url,note,status,admin_note,created_at,reviewed_at").single();
+  const { data: submission, error: insertError } = await supabase.from("spotlight_submissions").insert({
+    user_id: user.id, category, title, public_url: publicUrl, note, status: "pending", image_paths: [],
+  }).select("id").single();
+  if (insertError || !submission) return NextResponse.json({ error: "Your submission could not be saved. Please try again." }, { status: 500 });
 
-  if (error || !data) return NextResponse.json({ error: "Your submission could not be saved. Please try again." }, { status: 500 });
-  return NextResponse.json({ submission: data }, { status: 201, headers: { "Cache-Control": "private, no-store" } });
+  const paths: string[] = [];
+  for (const file of files) {
+    const path = `${user.id}/${submission.id}/${crypto.randomUUID()}.${extensions[file.type]}`;
+    const { data, error } = await supabase.storage.from("spotlight-submissions").upload(path, file, {
+      contentType: file.type, cacheControl: "3600", upsert: false,
+    });
+    if (error || data?.path !== path) {
+      if (paths.length) await supabase.storage.from("spotlight-submissions").remove(paths);
+      await supabase.from("spotlight_submissions").delete().eq("id", submission.id).eq("user_id", user.id);
+      return NextResponse.json({ error: "Artwork could not be uploaded. Your submission was not sent for review; please try again." }, { status: 500 });
+    }
+    paths.push(path);
+  }
+  const { data: saved, error: saveError } = await supabase.from("spotlight_submissions")
+    .update({ image_paths: paths, updated_at: new Date().toISOString() })
+    .eq("id", submission.id).eq("user_id", user.id).eq("status", "pending").select("id").maybeSingle();
+  if (saveError || !saved) {
+    if (paths.length) await supabase.storage.from("spotlight-submissions").remove(paths);
+    await supabase.from("spotlight_submissions").delete().eq("id", submission.id).eq("user_id", user.id);
+    return NextResponse.json({ error: "Your artwork could not be attached to the submission. Nothing was sent for review." }, { status: 500 });
+  }
+  return NextResponse.json({ submission: {
+    id: submission.id, category, title, public_url: publicUrl, note, image_urls: [], status: "pending",
+    admin_note: "", created_at: new Date().toISOString(), reviewed_at: null,
+  } }, { status: 201, headers: { "Cache-Control": "private, no-store" } });
 }
