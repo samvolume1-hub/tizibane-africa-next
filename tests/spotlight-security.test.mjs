@@ -187,5 +187,5 @@ test("Spotlight provider controls hand YouTube actions to YouTube and never clai
   assert.match(media, /Subscribe unavailable/);
   assert.match(media, /TIZIBANE does not like or subscribe on your behalf/);
   assert.doesNotMatch(media, /Liked successfully|Subscribed successfully|setLiked|setSubscribed/);
-  assert.match(media, /Open on \\{source\\.provider\\}/);
+  assert.match(media, /Open on \{source\.provider\}/);
 });
