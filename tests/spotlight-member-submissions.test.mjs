@@ -51,7 +51,7 @@ test("members can revise submissions after an admin requests changes", async () 
   assert.match(form, /Resubmit for review/);
   assert.match(form, /existingImageUrls/);
   assert.match(form, /SpotlightEmbeddedMedia/);
-  assert.match(form, /youtube-nocookie\\.com\\/embed/);
+  assert.match(form, /youtube-nocookie\.com\/embed/);
   assert.match(form, /Vimeo/);
   assert.match(form, /Dailymotion/);
   assert.match(form, /SoundCloud/);
