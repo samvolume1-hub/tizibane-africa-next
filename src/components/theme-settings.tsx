@@ -34,7 +34,7 @@ export function ThemeSettings() {
       <div className="theme-settings-copy">
         <span className="eyebrow">ACCESSIBILITY</span>
         <h2 id="theme-settings-title">Appearance</h2>
-        <p>Choose the display that feels most comfortable. Your choice is saved on this device and can be changed at any time.</p>
+        <p>Choose a look you like. Your choice is saved on this device.</p>
       </div>
       <div className="theme-choice-group" role="group" aria-label="Choose app appearance">
         <button
