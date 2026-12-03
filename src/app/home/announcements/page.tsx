@@ -51,9 +51,9 @@ export default async function AnnouncementsPage({ searchParams }: { searchParams
     reactionMap.set(reaction.announcement_id, items);
   }
   return <main className="app-layout"><CommunityNavigation active="announcements" /><section className="app-main">
-    <header className="topbar"><Link href="/home" className="back-link">← Community home</Link><span className="muted">OFFICIAL TIZIBANE UPDATES</span></header>
+    <header className="topbar"><Link href="/home" className="back-link">← Community home</Link><span className="muted">TIZIBANE UPDATES</span></header>
     <div className="app-content community-feature-page">
-      <section className="welcome announcement-hero-card"><span className="eyebrow">FROM THE TIZIBANE TEAM</span><h1>Official announcements</h1><p>Verified updates and important news from the people responsible for the platform.</p></section>
+      <section className="welcome announcement-hero-card"><span className="eyebrow">FROM THE TIZIBANE TEAM</span><h1>Announcements</h1><p>News and updates from the TIZIBANE team.</p></section>
       {params.notice && <div className="notice" role="status">{params.notice === "commented" ? "Your comment has been added." : params.notice === "comment-updated" ? "Your comment has been updated." : params.notice === "comment-deleted" ? "Your comment has been deleted." : params.notice}</div>}
       {params.error === "admin" && <div className="notice" role="alert">Administrator access is required for that area.</div>}
       {adminFlag === true && <div className="feature-admin-link"><span>Platform administration</span><Link href="/home/announcements/manage" className="btn btn-primary">Manage announcements</Link></div>}
