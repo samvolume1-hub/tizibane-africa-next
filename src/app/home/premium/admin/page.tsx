@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { CompressedImageForm } from "@/components/compressed-image-form";
 import { ContentMoreMenu } from "@/components/content-more-menu";
 import { createPremiumProduct, publishPremiumProduct, pausePremiumProduct, deletePremiumProduct, togglePremiumFeatured, updatePremiumProduct, replacePremiumProductPhotos } from "../actions";
-import { setSpotlightCompanyReviewStatus, deleteSpotlightCompanyReview, moderateSpotlightSubmission } from "../spotlight-actions";
+import { setSpotlightCompanyReviewStatus, deleteSpotlightCompanyReview, moderateSpotlightSubmission, deleteSpotlightSubmission } from "../spotlight-actions";
 import { SpotlightImageForm } from "@/components/spotlight-image-form";
 import { SpotlightEditForm, SpotlightRefreshButton } from "@/components/spotlight-edit-form";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
@@ -39,7 +39,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
   const submissions = [...(pendingSubmissionsResult.data ?? []), ...(recentSubmissionHistoryResult.data ?? [])];
   const submissionsError = pendingSubmissionsResult.error || recentSubmissionHistoryResult.error;
   const pendingSubmissionCount = pendingSubmissionsResult.count ?? (pendingSubmissionsResult.data ?? []).length;
-  const submissionImagePaths = [...new Set((pendingSubmissionsResult.data ?? []).flatMap((item: {image_paths?:string[]}) => item.image_paths ?? []))];
+  const submissionImagePaths = [...new Set(submissions.flatMap((item: {image_paths?:string[]}) => item.image_paths ?? []))];
   const { data: submissionImageRows, error: submissionImageError } = submissionImagePaths.length
     ? await supabase.storage.from("spotlight-submissions").createSignedUrls(submissionImagePaths, 60 * 60)
     : { data: [], error: null };
@@ -134,7 +134,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
           <button type="submit" className="btn btn-primary premium-form-full">Save official Spotlight feature</button>
         </SpotlightImageForm>
       </section>
-      {params.spotlight && <div className="notice" role="status">{params.spotlight === "company-created" ? "Official Spotlight feature saved." : params.spotlight === "company-updated" ? "Official feature status updated." : params.spotlight === "company-deleted" ? "Official Spotlight post and its connected artwork were permanently deleted." : "Community submission review saved."}</div>}
+      {params.spotlight && <div className="notice" role="status">{params.spotlight === "company-created" ? "Official Spotlight feature saved." : params.spotlight === "company-updated" ? "Official feature status updated." : params.spotlight === "company-deleted" ? "Official Spotlight post and its connected artwork were permanently deleted." : params.spotlight === "submission-deleted" ? "Spotlight submission, its private artwork and linked review notifications were permanently deleted." : "Community submission review saved."}</div>}
       {params.spotlightError && <div className="notice" role="alert">{params.spotlightError}</div>}
       <section className="premium-admin-list">
         <div className="feed-heading"><div><span className="eyebrow">OFFICIAL CONTENT</span><h2>TIZIBANE Originals</h2></div><div className="premium-admin-actions"><span className="muted">{(companyReviews ?? []).length} records · newest first</span><SpotlightRefreshButton/></div></div>
@@ -164,8 +164,8 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
         {!submissions.length ? <div className="empty-state"><h3>No community submissions yet</h3><p>Member submissions will appear here after they are sent from the Spotlight Submission Centre.</p></div> :
           <div className="premium-admin-items">{submissions.map((item: {id:string;user_id:string;category:string;title:string;public_url:string;note:string;image_paths:string[];status:string;admin_note:string;created_at:string}) => <article className="premium-admin-item" key={item.id}>
             <div><strong>{item.title}</strong><p>{item.category} · Member {item.user_id.slice(0,8)} · {new Date(item.created_at).toLocaleDateString("en-ZM")}</p><span className={`premium-status premium-status-${item.status}`}>{item.status.replace("_"," ")}</span><p>{item.note || "No extra note."}</p>
-              {item.status === "pending" && (item.image_paths ?? []).map((path,index) => { const url=submissionImageUrlByPath.get(path); return url ? <a key={path} href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={`Submitted artwork ${index+1}`} style={{width:112,height:92,objectFit:"cover",borderRadius:10,margin:"6px 8px 6px 0"}}/></a> : null; })}
-              {item.status === "pending" && (item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path)) && <p role="status">One or more private artwork previews are unavailable. Refresh before making a decision.</p>}
+              {(item.image_paths ?? []).map((path,index) => { const url=submissionImageUrlByPath.get(path); return url ? <a key={path} href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={`Submitted artwork ${index+1}`} style={{width:112,height:92,objectFit:"cover",borderRadius:10,margin:"6px 8px 6px 0"}}/></a> : null; })}
+              {(item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path)) && <p role="status">One or more private artwork previews are unavailable. Refresh before making a decision.</p>}
               {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <SpotlightEmbeddedMedia url={item.public_url} title={item.title}/>}
             </div>
             <div className="premium-admin-actions">
@@ -174,6 +174,10 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
                 <form action={moderateSpotlightSubmission} className="content-menu-form"><input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value="request_changes"/><label>What should the member change?<textarea name="admin_note" rows={2} maxLength={1000} minLength={5} required/></label><PendingIconButton className="btn" label="Request changes from member" pendingLabel="Sending…" disabled={(item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path))}>Request changes</PendingIconButton></form>
                 <form action={moderateSpotlightSubmission} className="content-menu-form"><input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value="rejected"/><label>Reason / private note<textarea name="admin_note" rows={2} maxLength={1000} minLength={5} required/></label><PendingIconButton className="btn" label="Decline submission" pendingLabel="Declining…" disabled={(item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path))}>Decline</PendingIconButton></form>
               </> : <p className="muted">{item.status === "request_changes" ? "Waiting for the member to revise and resubmit this work." : "This submission has already been reviewed. Its decision is retained in the review history."}</p>}
+              <form action={deleteSpotlightSubmission} className="content-menu-form">
+                <input type="hidden" name="id" value={item.id}/>
+                <ConfirmSubmitButton className="btn danger-action" label={`Permanently delete submission: ${item.title}`} pendingLabel="Deleting submission…" confirmMessage={`PERMANENTLY DELETE THE COMMUNITY SUBMISSION “${item.title}” (status: ${item.status})? This removes only this submission, its attached artwork from spotlight-submissions, and its linked review notifications. It does NOT delete a TIZIBANE Originals post or any carousel topic images. This cannot be undone.`}>Delete submission</ConfirmSubmitButton>
+              </form>
             </div>
           </article>)}</div>}
         </>}
