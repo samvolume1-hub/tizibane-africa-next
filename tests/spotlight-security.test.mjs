@@ -39,6 +39,9 @@ test("official Spotlight edits are admin-only and preserve existing image files 
   const updateRoute = route.slice(route.indexOf("export async function PUT"), route.indexOf("export async function POST"));
   assert.ok(updateRoute.length > 0, "PUT update handler exists");
   assert.match(updateRoute, /is_current_platform_admin/);
+  assert.match(updateRoute, /maxUpdateBytes/);
+  assert.match(updateRoute, /totalBytes > maxUpdateBytes/);
+  assert.match(updateRoute, /request\.body\?\.getReader\(\)/);
   assert.match(updateRoute, /oldPaths\.length !== 4/);
   assert.match(updateRoute, /path\.startsWith\(\`\$\{id\}\/\`\)/);
   assert.match(updateRoute, /replace_all_images/);
