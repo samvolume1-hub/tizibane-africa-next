@@ -172,3 +172,21 @@ create trigger spotlight_submission_status_notification
   for each row
   when (old.status is distinct from new.status)
   execute function private.notify_spotlight_submission_status();
+
+
+-- Spotlight review decisions are transactional alerts, not the scheduled editorial news digest.
+create or replace function private.queue_web_push_notification()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+begin
+  if new.kind in ('spotlight_new','spotlight_updated','spotlight_digest') then return new; end if;
+  if not exists (select 1 from public.web_push_subscriptions s where s.user_id = new.recipient_id) then return new; end if;
+  insert into private.web_push_queue(notification_id,recipient_id,actor_id,kind,metadata)
+  values (new.id,new.recipient_id,new.actor_id,new.kind,coalesce(new.metadata,'{}'::jsonb))
+  on conflict (notification_id) do nothing;
+  return new;
+end;
+$function$;
