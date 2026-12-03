@@ -48,7 +48,7 @@ test("admin decisions generate private in-app approval, change-request and decli
   assert.match(migration, /spotlight_submission_approved/);
   assert.match(migration, /spotlight_submission_changes_requested/);
   assert.match(migration, /spotlight_submission_rejected/);
-  assert.match(migration, /notifications_kind_check[\\s\\S]*spotlight_submission_changes_requested/);
+  assert.match(migration, /notifications_kind_check[\s\S]*spotlight_submission_changes_requested/);
   assert.match(migration, /after update of status/);
   assert.match(notifications, /spotlight_submission_approved/);
   assert.match(notifications, /spotlight_submission_changes_requested/);
