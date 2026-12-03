@@ -59,7 +59,7 @@ export function SpotlightCompanyReviews() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/spotlight-publication", { cache: "no-store" })
+    fetch("/api/spotlight-publication?view=company", { cache: "no-store" })
       .then(async response => {
         const data = await response.json() as PublicationResponse;
         if (!response.ok) throw new Error(data.error || "Company reviews could not be loaded.");
@@ -126,7 +126,7 @@ export function SpotlightCommunityPicks() {
   const [items, setItems] = useState<CommunityPick[]>([]);
   useEffect(() => {
     let active = true;
-    fetch("/api/spotlight-publication", { cache: "no-store" })
+    fetch("/api/spotlight-publication?view=community", { cache: "no-store" })
       .then(async response => {
         const data = await response.json() as PublicationResponse;
         if (response.ok && active) setItems(data.communitySubmissions ?? []);
@@ -160,7 +160,7 @@ export function SpotlightSubmissionCentre() {
 
   async function refresh() {
     try {
-      const response = await fetch("/api/spotlight-publication", { cache: "no-store" });
+      const response = await fetch("/api/spotlight-publication?view=submissions", { cache: "no-store" });
       const data = await response.json() as PublicationResponse;
       if (!response.ok) {
         if (response.status === 401) setAuthenticated(false);
