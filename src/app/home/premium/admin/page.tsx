@@ -214,12 +214,48 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
         {historySubmissionCount > 0 && submissionPagination("history", currentHistoryPage, historyPageCount)}
         </>}
       </section>
-      <section className="premium-admin-list" aria-labelledby="content-deletion-audit-title">
-        <div className="feed-heading"><div><span className="eyebrow">ADMINISTRATOR RECORDS</span><h2 id="content-deletion-audit-title">Content deletion audit</h2></div><span className="muted">Latest 50 events</span></div>
-        {deletionAuditError ? <div className="notice" role="alert">Deletion audit records could not be loaded. The audit table remains protected; refresh to retry.</div> : !deletionAuditRows?.length ? <div className="empty-state"><h3>No content deletions recorded</h3><p>Administrator deletions will be recorded here.</p></div> :
-          <div className="premium-admin-items">{deletionAuditRows.map((entry: {id:string;actor_id:string;content_type:string;content_id:string;content_title:string;content_status:string;storage_bucket:string;storage_paths:string[];outcome:string;details:string|null;created_at:string;completed_at:string|null}) => <article className="premium-admin-item" key={entry.id}>
-            <div><strong>{entry.content_title}</strong><p>{entry.content_type === "spotlight_submission" ? "Community Spotlight submission" : "Official TIZIBANE Originals post"} · Previous status: {entry.content_status}</p><span className="premium-status">{entry.outcome.replaceAll("_"," ")}</span><small>{new Date(entry.created_at).toLocaleString("en-ZM")} · Admin {entry.actor_id.slice(0,8)} · {entry.storage_bucket} · {entry.storage_paths.length} artwork file(s)</small>{entry.details && <p role="alert">{entry.details}</p>}<small>Record ID: {entry.content_id}</small>{["storage_failed","database_failed"].includes(entry.outcome) && <form action={retrySpotlightDeletionCleanup} className="content-menu-form"><input type="hidden" name="audit_id" value={entry.id}/><ConfirmSubmitButton className="btn danger-action" label={`Retry deletion cleanup: ${entry.content_title}`} pendingLabel="Retrying cleanup…" confirmMessage={`RETRY THE INCOMPLETE DELETION OF “${entry.content_title}”? The system will remove only the exact artwork paths recorded in this audit, verify the current content still references those same paths, and finish removing the matching record and linked review notifications. If the content or artwork has changed, the retry will stop without deleting the new content.`}>Retry cleanup</ConfirmSubmitButton></form>}</div>
-          </article>)}</div>}
+      <section className="premium-admin-list spotlight-audit" aria-labelledby="content-deletion-audit-title">
+        <div className="feed-heading">
+          <div><span className="eyebrow">ADMINISTRATOR RECORDS</span><h2 id="content-deletion-audit-title">Deletion history</h2><p className="spotlight-audit-intro">A clear record of content removals and any cleanup that still needs attention.</p></div>
+          <span className="muted">Latest 50 records</span>
+        </div>
+        {deletionAuditError ? <div className="notice" role="alert">Deletion history could not be loaded. Refresh this page to try again.</div> : !deletionAuditRows?.length ? <div className="empty-state"><h3>No deletions recorded</h3><p>When an administrator deletes Spotlight content, a record will appear here.</p></div> :
+          <div className="spotlight-audit-list">{deletionAuditRows.map((entry: {id:string;actor_id:string;content_type:string;content_id:string;content_title:string;content_status:string;storage_bucket:string;storage_paths:string[];outcome:string;details:string|null;created_at:string;completed_at:string|null}) => {
+            const isTestRecord = entry.content_title?.startsWith("[AUTOMATED TEST]") || entry.details?.toLowerCase().includes("disposable") === true;
+            const contentKind = entry.content_type === "spotlight_submission" ? "Community Spotlight submission" : "TIZIBANE Originals";
+            const outcomeLabel = entry.outcome === "completed" ? "Deletion completed" : entry.outcome === "storage_failed" ? "Artwork cleanup needs attention" : entry.outcome === "database_failed" ? "Record cleanup needs attention" : entry.outcome.replaceAll("_"," ");
+            const eventDate = new Date(entry.created_at);
+            const fileCount = entry.storage_paths?.length ?? 0;
+            return <article className="spotlight-audit-card" key={entry.id}>
+              <div className="spotlight-audit-card-top">
+                <div className="spotlight-audit-title-wrap">
+                  <span className="spotlight-audit-kicker">{isTestRecord ? "SYSTEM VERIFICATION" : contentKind}</span>
+                  <h3>{isTestRecord ? "Automated deletion test" : entry.content_title}</h3>
+                  {isTestRecord && <p className="spotlight-audit-test-note">Test record only — this is not a member-content deletion.</p>}
+                </div>
+                <span className={`spotlight-audit-state ${entry.outcome === "completed" ? "is-complete" : "is-attention"}`}>{outcomeLabel}</span>
+              </div>
+              <div className="spotlight-audit-facts">
+                <div><span>Content type</span><strong>{isTestRecord ? "Disposable test submission" : contentKind}</strong></div>
+                <div><span>Previous status</span><strong>{entry.content_status?.replaceAll("_"," ") || "Not recorded"}</strong></div>
+                <div><span>Artwork files</span><strong>{fileCount === 0 ? "No artwork files recorded" : `${fileCount} file${fileCount === 1 ? "" : "s"} in cleanup record`}</strong></div>
+                <div><span>Recorded</span><strong>{Number.isNaN(eventDate.getTime()) ? "Date unavailable" : eventDate.toLocaleString("en-ZM", {dateStyle:"medium",timeStyle:"short"})}</strong></div>
+              </div>
+              {isTestRecord ? <p className="spotlight-audit-explanation">The disposable verification completed successfully. No member content or artwork files were removed by this test record.</p> : entry.details && <p className="spotlight-audit-explanation">{entry.outcome === "completed" ? "The selected content cleanup was recorded as complete." : "The cleanup did not finish. Review the technical details and retry when it is safe."}</p>}
+              {["storage_failed","database_failed"].includes(entry.outcome) && <form action={retrySpotlightDeletionCleanup} className="spotlight-audit-retry"><input type="hidden" name="audit_id" value={entry.id}/><ConfirmSubmitButton className="btn danger-action" label={`Retry deletion cleanup: ${entry.content_title}`} pendingLabel="Retrying cleanup…" confirmMessage={`RETRY THE INCOMPLETE DELETION OF “${entry.content_title}”? The system will remove only the exact artwork paths recorded in this audit, verify the current content still references those same paths, and finish removing the matching record and linked review notifications. If the content or artwork has changed, the retry will stop without deleting the new content.`}>Retry cleanup</ConfirmSubmitButton></form>}
+              <details className="spotlight-audit-technical">
+                <summary>Technical record details</summary>
+                <dl>
+                  <div><dt>Administrator reference</dt><dd>{entry.actor_id}</dd></div>
+                  <div><dt>Storage location</dt><dd>{entry.storage_bucket}</dd></div>
+                  <div><dt>Content record ID</dt><dd>{entry.content_id}</dd></div>
+                  <div><dt>Audit record ID</dt><dd>{entry.id}</dd></div>
+                  {entry.details && <div className="spotlight-audit-raw-details"><dt>System message</dt><dd>{entry.details}</dd></div>}
+                  {entry.completed_at && <div><dt>Completed</dt><dd>{new Date(entry.completed_at).toLocaleString("en-ZM", {dateStyle:"medium",timeStyle:"short"})}</dd></div>}
+                </dl>
+              </details>
+            </article>;
+          })}</div>}
       </section>
     </div>
   </section></main>;
