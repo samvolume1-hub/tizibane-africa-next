@@ -104,3 +104,56 @@ export async function moderateSpotlightSubmission(formData: FormData) {
   refreshSpotlight();
   redirect("/home/premium/admin?spotlight=submission-reviewed");
 }
+
+export async function deleteSpotlightSubmission(formData: FormData) {
+  const { supabase, user } = await requireSpotlightAdmin();
+  const id = String(formData.get("id") ?? "");
+  if (!validId(id)) redirect("/home/premium/admin?spotlightError=Invalid%20submission%20record");
+
+  const { data: submission, error: readError } = await supabase.from("spotlight_submissions")
+    .select("id,user_id,title,status,image_paths").eq("id", id).maybeSingle();
+  if (readError || !submission) redirect("/home/premium/admin?spotlightError=Spotlight%20submission%20could%20not%20be%20found");
+
+  const paths = submission.image_paths;
+  if (!Array.isArray(paths) || paths.length > 4 || paths.some((path: unknown) =>
+    typeof path !== "string" ||
+    !path.startsWith(`${submission.user_id}/${id}/`) ||
+    !/^[0-9a-f-]{36}\/[0-9a-f-]{36}\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(path)
+  ) || new Set(paths).size !== paths.length) {
+    redirect("/home/premium/admin?spotlightError=Submission%20artwork%20references%20failed%20safety%20checks.%20Nothing%20was%20deleted.");
+  }
+
+  const { data: audit, error: auditError } = await supabase.from("admin_content_deletion_audit").insert({
+    actor_id: user.id, content_type: "spotlight_submission", content_id: id,
+    content_title: submission.title, content_status: submission.status,
+    storage_bucket: "spotlight-submissions", storage_paths: paths, outcome: "started",
+  }).select("id").single();
+  if (auditError || !audit) redirect("/home/premium/admin?spotlightError=Could%20not%20create%20the%20required%20deletion%20audit.%20Nothing%20was%20deleted.");
+
+  if (paths.length) {
+    const { error } = await supabase.storage.from("spotlight-submissions").remove(paths);
+    if (error) {
+      await supabase.from("admin_content_deletion_audit").update({ outcome: "storage_failed", details: error.message }).eq("id", audit.id);
+      redirect("/home/premium/admin?spotlightError=Artwork%20cleanup%20failed.%20The%20submission%20record%20was%20kept%20so%20you%20can%20retry.");
+    }
+  }
+
+  const { error: notificationError } = await supabase.from("notifications").delete()
+    .eq("recipient_id", submission.user_id).eq("subject_id", id)
+    .in("kind", ["spotlight_submission_approved", "spotlight_submission_changes_requested", "spotlight_submission_rejected"]);
+  if (notificationError) {
+    await supabase.from("admin_content_deletion_audit").update({ outcome: "notification_cleanup_failed", details: notificationError.message }).eq("id", audit.id);
+    redirect("/home/premium/admin?spotlightError=Artwork%20was%20removed%20but%20notification%20cleanup%20failed.%20Submission%20record%20was%20retained%20for%20retry.");
+  }
+
+  const { data: deleted, error: deleteError } = await supabase.from("spotlight_submissions")
+    .delete().eq("id", id).eq("user_id", submission.user_id).select("id").maybeSingle();
+  if (deleteError || !deleted) {
+    await supabase.from("admin_content_deletion_audit").update({ outcome: "database_failed", details: deleteError?.message ?? "Submission changed or no longer exists." }).eq("id", audit.id);
+    redirect("/home/premium/admin?spotlightError=Artwork%20was%20removed%20but%20the%20submission%20record%20could%20not%20be%20deleted.%20Retry%20after%20refreshing.");
+  }
+
+  await supabase.from("admin_content_deletion_audit").update({ outcome: "completed", completed_at: new Date().toISOString() }).eq("id", audit.id);
+  refreshSpotlight();
+  redirect("/home/premium/admin?spotlight=submission-deleted");
+}
