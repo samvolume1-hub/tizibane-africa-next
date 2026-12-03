@@ -14,7 +14,7 @@ test("member Spotlight uploads are authenticated, private, bounded and image-onl
   assert.match(route, /files\.length > 4/);
   assert.match(route, /file\.size > MAX_IMAGE_BYTES/);
   assert.match(route, /validImage/);
-  assert.match(route, /Music Video \\(link only\\)/);
+  assert.match(route, /Music Video \(link only\)/);
   assert.match(route, /Keep public links under 1,000 characters/);
   assert.match(route, /spotlight-submissions/);
   assert.match(migration, /values \('spotlight-submissions',[\s\S]*false, 1048576/);
