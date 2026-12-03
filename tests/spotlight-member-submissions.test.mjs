@@ -6,6 +6,9 @@ test("member Spotlight uploads are authenticated, private, bounded and image-onl
   const route = await readFile("src/app/api/spotlight-publication/route.ts", "utf8");
   const migration = await readFile("supabase/migrations/20261203040000_spotlight_member_artwork_submissions.sql", "utf8");
   assert.match(route, /supabase\.auth\.getUser\(\)/);
+  assert.match(route, /view === "company"/);
+  assert.match(route, /view === "community"/);
+  assert.match(route, /view === "submissions"/);
   assert.match(route, /MAX_REQUEST_BYTES/);
   assert.match(route, /total > MAX_REQUEST_BYTES/);
   assert.match(route, /files\.length > 4/);
@@ -42,6 +45,8 @@ test("members can revise submissions after an admin requests changes", async () 
   assert.match(route, /status: "pending"/);
   assert.match(form, /Revise submission/);
   assert.match(form, /Resubmit for review/);
+  assert.match(form, /existingImageUrls/);
+  assert.match(form, /View original work/);
   assert.match(form, /current\.filter\(item => item\.id !== data\.submission!\.id\)/);
   assert.match(migration, /spotlight_submissions_member_resubmit/);
 });
@@ -89,4 +94,5 @@ test("Spotlight review decisions use the existing email and web-push delivery qu
   assert.match(admin, /pendingSubmissionCount/);
   assert.match(admin, /submissionImageError/);
   assert.match(admin, /item\.status === "pending"/);
+  assert.match(admin, /disabled=\{\(item\.image_paths/);
 });
