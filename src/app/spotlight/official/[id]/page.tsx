@@ -36,8 +36,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${item.title} | TIZIBANE Originals`,
     description,
     alternates: { canonical: url },
-    openGraph: { type: "article", url, siteName: "TIZIBANE Africa", title: item.title, description, images: [{ url: shareImage, alt: "TIZIBANE Africa Originals" }] },
-    twitter: { card: "summary_large_image", title: item.title, description, images: [shareImage] },
+    openGraph: { type: "article", url, siteName: "TIZIBANE Africa", title: item.title, description, images: [{ url: item.image_urls[0] ?? shareImage, alt: item.title }] },
+    twitter: { card: "summary_large_image", title: item.title, description, images: [item.image_urls[0] ?? shareImage] },
   };
 }
 
