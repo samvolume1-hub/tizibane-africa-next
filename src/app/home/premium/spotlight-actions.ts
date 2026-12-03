@@ -161,3 +161,82 @@ export async function deleteSpotlightSubmission(formData: FormData) {
   refreshSpotlight();
   redirect("/home/premium/admin?spotlight=submission-deleted");
 }
+
+export async function retrySpotlightDeletionCleanup(formData: FormData) {
+  const { supabase } = await requireSpotlightAdmin();
+  const auditId = String(formData.get("audit_id") ?? "");
+  if (!validId(auditId)) redirect("/home/premium/admin?spotlightError=Invalid%20deletion%20audit%20record");
+
+  const { data: audit, error: auditReadError } = await supabase.from("admin_content_deletion_audit")
+    .select("id,content_type,content_id,storage_bucket,storage_paths,outcome")
+    .eq("id", auditId).maybeSingle();
+  if (auditReadError || !audit || !["storage_failed","database_failed"].includes(audit.outcome)) {
+    redirect("/home/premium/admin?spotlightError=This%20deletion%20record%20is%20not%20eligible%20for%20a%20cleanup%20retry");
+  }
+
+  const expectedBucket = audit.content_type === "spotlight_submission" ? "spotlight-submissions" : audit.content_type === "spotlight_official" ? "spotlight-official" : "";
+  if (!expectedBucket || audit.storage_bucket !== expectedBucket || !Array.isArray(audit.storage_paths) || audit.storage_paths.length > 4) {
+    redirect("/home/premium/admin?spotlightError=Deletion%20audit%20scope%20failed%20safety%20checks");
+  }
+  const paths = audit.storage_paths as string[];
+  const safePaths = paths.every(path => typeof path === "string" && !path.includes("..") && !path.startsWith("/") && (audit.content_type === "spotlight_submission"
+    ? /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/[A-Za-z0-9_-]+\\.(jpg|jpeg|png|webp)$/i.test(path) && path.split("/")[1] === audit.content_id
+    : path.startsWith(`${audit.content_id}/`) && /^[0-9a-f-]{36}\\/[A-Za-z0-9_-]+\\.(jpg|jpeg|png|webp)$/i.test(path)));
+  if (!safePaths || new Set(paths).size !== paths.length) redirect("/home/premium/admin?spotlightError=Stored%20artwork%20paths%20failed%20safety%20checks");
+
+  if (paths.length) {
+    const { error } = await supabase.storage.from(expectedBucket).remove(paths);
+    if (error) {
+      await supabase.from("admin_content_deletion_audit").update({ outcome: "storage_failed", details: error.message }).eq("id", audit.id);
+      redirect("/home/premium/admin?spotlightError=Storage%20cleanup%20retry%20failed.%20The%20audit%20record%20has%20been%20retained.");
+    }
+  }
+
+  if (audit.content_type === "spotlight_submission") {
+    const { data: submission, error } = await supabase.from("spotlight_submissions")
+      .select("id,image_paths,updated_at").eq("id", audit.content_id).maybeSingle();
+    if (error) {
+      await supabase.from("admin_content_deletion_audit").update({ outcome: "database_failed", details: error.message }).eq("id", audit.id);
+      redirect("/home/premium/admin?spotlightError=Could%20not%20verify%20the%20submission%20record%20for%20retry");
+    }
+    if (submission && JSON.stringify(submission.image_paths ?? []) !== JSON.stringify(paths)) {
+      await supabase.from("admin_content_deletion_audit").update({ outcome: "database_failed", details: "Current artwork paths differ from the audited deletion scope; manual review required." }).eq("id", audit.id);
+      redirect("/home/premium/admin?spotlightError=Submission%20artwork%20changed.%20Automatic%20retry%20was%20stopped%20to%20protect%20new%20files.");
+    }
+    if (submission) {
+      const { error: rpcError } = await supabase.rpc("admin_delete_spotlight_submission", { p_submission_id: audit.content_id, p_expected_updated_at: submission.updated_at });
+      if (rpcError) {
+        await supabase.from("admin_content_deletion_audit").update({ outcome: "database_failed", details: rpcError.message }).eq("id", audit.id);
+        redirect("/home/premium/admin?spotlightError=Submission%20database%20cleanup%20retry%20failed");
+      }
+    }
+  } else {
+    const { data: review, error } = await supabase.from("spotlight_company_reviews")
+      .select("id,image_paths,updated_at").eq("id", audit.content_id).maybeSingle();
+    if (error) {
+      await supabase.from("admin_content_deletion_audit").update({ outcome: "database_failed", details: error.message }).eq("id", audit.id);
+      redirect("/home/premium/admin?spotlightError=Could%20not%20verify%20the%20official%20post%20for%20retry");
+    }
+    if (review && JSON.stringify(review.image_paths ?? []) !== JSON.stringify(paths)) {
+      await supabase.from("admin_content_deletion_audit").update({ outcome: "database_failed", details: "Current artwork paths differ from the audited deletion scope; manual review required." }).eq("id", audit.id);
+      redirect("/home/premium/admin?spotlightError=Official%20artwork%20changed.%20Automatic%20retry%20was%20stopped%20to%20protect%20new%20files.");
+    }
+    if (review) {
+      const { data: deleted, error: deleteError } = await supabase.from("spotlight_company_reviews").delete()
+        .eq("id", audit.content_id).eq("updated_at", review.updated_at).select("id").maybeSingle();
+      if (deleteError || !deleted) {
+        await supabase.from("admin_content_deletion_audit").update({ outcome: "database_failed", details: deleteError?.message ?? "Official post changed during retry." }).eq("id", audit.id);
+        redirect("/home/premium/admin?spotlightError=Official%20post%20database%20cleanup%20retry%20failed");
+      }
+    }
+  }
+
+  const { error: completionError } = await supabase.from("admin_content_deletion_audit")
+    .update({ outcome: "completed", completed_at: new Date().toISOString(), details: null }).eq("id", audit.id);
+  if (completionError) {
+    console.error("[spotlight-delete-retry] Could not finalize audit", { auditId, error: completionError.message });
+    redirect("/home/premium/admin?spotlightError=Deletion%20cleanup%20finished%20but%20the%20audit%20could%20not%20be%20finalized");
+  }
+  refreshSpotlight(audit.content_type === "spotlight_official" ? audit.content_id : undefined);
+  redirect("/home/premium/admin?spotlight=deletion-retried");
+}
