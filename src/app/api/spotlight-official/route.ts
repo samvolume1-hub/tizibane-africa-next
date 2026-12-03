@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { getFutureSpotlightExpiryIso, isValidContentLengthHeader } from "@/lib/spotlight-validation";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -46,7 +47,7 @@ async function removeSpotlightPathsWithRetry(supabase: Awaited<ReturnType<typeof
 export async function PUT(request: Request) {
   const maxUpdateBytes = 4 * MAX_IMAGE_BYTES + 128 * 1024;
   const contentLength = request.headers.get("content-length");
-  if (contentLength !== null && (!/^\d+$/.test(contentLength) || Number(contentLength) > maxUpdateBytes)) {
+  if (contentLength !== null && !isValidContentLengthHeader(contentLength, maxUpdateBytes)) {
     return NextResponse.json({ error: "The update is too large. Four images of up to 1 MB each are supported." }, { status: 413 });
   }
   try {
@@ -99,10 +100,8 @@ export async function PUT(request: Request) {
   const sourceUrl = String(formData.get("source_url") ?? "").trim();
   const status = String(formData.get("status") ?? "");
   const expiryInput = String(formData.get("expires_on") ?? "").trim();
-  const validExpiry = /^\d{4}-\d{2}-\d{2}$/.test(expiryInput) &&
-    Number.isFinite(Date.parse(`${expiryInput}T00:00:00.000Z`)) &&
-    new Date(`${expiryInput}T00:00:00.000Z`).toISOString().slice(0, 10) === expiryInput;
-  const expiresAt = validExpiry ? new Date(`${expiryInput}T23:59:59.999Z`) : null;
+  const expiryIso = getFutureSpotlightExpiryIso(expiryInput);
+  const expiresAt = expiryIso ? new Date(expiryIso) : null;
   if (title.length < 3 || title.length > 140 || companyName.length < 2 || companyName.length > 100 ||
       category.length < 2 || category.length > 60 || body.length < 20 || body.length > 5000 ||
       !["draft", "published", "archived"].includes(status) || !expiresAt ||
