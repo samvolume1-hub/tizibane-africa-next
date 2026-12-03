@@ -181,6 +181,13 @@ Deno.serve(async (req: Request) => {
     const body = await req.json().catch(() => ({}));
     const action = body?.action;
 
+    if (action === "audit") {
+      if (!isAdmin) return json({ error: "Administrator access only." }, 403, origin);
+      const { data: audit, error: auditError } = await admin.rpc("get_account_deletion_audit", { p_limit: 100 });
+      if (auditError) throw new Error("Could not load the protected deletion audit history.");
+      return json({ audit: Array.isArray(audit) ? audit : [] }, 200, origin);
+    }
+
     if (action === "list") {
       if (!isAdmin) return json({ error: "Administrator access only." }, 403, origin);
       const { error: reconcileError } = await admin.rpc("reconcile_deleted_account_jobs");
