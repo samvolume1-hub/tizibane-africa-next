@@ -55,8 +55,9 @@ async function signedImageUrls(supabase: Awaited<ReturnType<typeof createClient>
 
 export async function GET() {
   const supabase = await createClient();
-  const [{ data: userResult }, companyResult, communityResult] = await Promise.all([
-    supabase.auth.getUser(),
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return NextResponse.json({ error: "Please sign in to view Spotlight submissions." }, { status: 401 });
+  const [companyResult, communityResult] = await Promise.all([
     supabase.from("spotlight_company_reviews")
       .select("id,title,company_name,category,body,source_url,image_paths,expires_at,is_pinned,published_at,created_at")
       .eq("status", "published").or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
@@ -68,10 +69,10 @@ export async function GET() {
   if (companyResult.error || communityResult.error) return NextResponse.json({ error: "Spotlight content is temporarily unavailable." }, { status: 503 });
 
   let submissions: Array<Record<string, unknown>> = [];
-  if (userResult.user) {
+  if (user) {
     const { data, error } = await supabase.from("spotlight_submissions")
       .select("id,category,title,public_url,note,image_paths,status,admin_note,created_at,reviewed_at")
-      .eq("user_id", userResult.user.id).order("created_at", { ascending: false }).limit(20);
+      .eq("user_id", user.id).order("created_at", { ascending: false }).limit(20);
     if (error) return NextResponse.json({ error: "Your submission status is temporarily unavailable." }, { status: 503 });
     const urls = await signedImageUrls(supabase, data ?? []);
     submissions = (data ?? []).map(item => ({ ...item, image_urls: urls[item.id] ?? [] }));
@@ -79,7 +80,7 @@ export async function GET() {
   const communityRows = communityResult.data ?? [];
   const communityUrls = await signedImageUrls(supabase, communityRows);
   return NextResponse.json({
-    authenticated: Boolean(userResult.user),
+    authenticated: true,
     companyReviews: (companyResult.data ?? []).map(review => ({
       ...review,
       image_urls: ((review.image_paths ?? []) as string[]).map(path => supabase.storage.from("spotlight-official").getPublicUrl(path).data.publicUrl),
