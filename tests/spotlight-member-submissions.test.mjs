@@ -148,7 +148,7 @@ test("approved Spotlight work has a public share page and broad social sharing o
 
 
 test("members can attach artwork to pending submissions without changing submission or reviewer fields", async () => {
-  const migration = await readFile("supabase/migrations/20261203054500_spotlight_member_pending_artwork_attachment.sql", "utf8");
+  const migration = await readFile("supabase/migrations/20261203054743_spotlight_member_pending_artwork_attachment.sql", "utf8");
   const route = await readFile("src/app/api/spotlight-publication/route.ts", "utf8");
   assert.match(migration, /spotlight_submissions_member_attach_artwork/);
   assert.match(migration, /using \(user_id = \(select auth\.uid\(\)\) and status = 'pending'\)/);
