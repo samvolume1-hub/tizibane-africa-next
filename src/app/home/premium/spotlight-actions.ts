@@ -118,7 +118,7 @@ export async function deleteSpotlightSubmission(formData: FormData) {
   if (!validId(id)) redirect("/home/premium/admin?spotlightError=Invalid%20submission%20record");
 
   const { data: submission, error: readError } = await supabase.from("spotlight_submissions")
-    .select("id,user_id,title,status,image_paths").eq("id", id).maybeSingle();
+    .select("id,user_id,title,status,image_paths,updated_at").eq("id", id).maybeSingle();
   if (readError || !submission) redirect("/home/premium/admin?spotlightError=Spotlight%20submission%20could%20not%20be%20found");
 
   const paths = submission.image_paths;
@@ -145,22 +145,19 @@ export async function deleteSpotlightSubmission(formData: FormData) {
     }
   }
 
-  const { error: notificationError } = await supabase.from("notifications").delete()
-    .eq("recipient_id", submission.user_id).eq("subject_id", id)
-    .in("kind", ["spotlight_submission_approved", "spotlight_submission_changes_requested", "spotlight_submission_rejected"]);
-  if (notificationError) {
-    await supabase.from("admin_content_deletion_audit").update({ outcome: "notification_cleanup_failed", details: notificationError.message }).eq("id", audit.id);
-    redirect("/home/premium/admin?spotlightError=Artwork%20was%20removed%20but%20notification%20cleanup%20failed.%20Submission%20record%20was%20retained%20for%20retry.");
+  const { error: databaseCleanupError } = await supabase.rpc("admin_delete_spotlight_submission", {
+    p_submission_id: id,
+    p_expected_updated_at: submission.updated_at,
+  });
+  if (databaseCleanupError) {
+    const { error: auditUpdateError } = await supabase.from("admin_content_deletion_audit")
+      .update({ outcome: "database_failed", details: databaseCleanupError.message }).eq("id", audit.id);
+    if (auditUpdateError) console.error("[spotlight-submission-delete] Audit update failed", { submissionId: id, error: auditUpdateError.message });
+    redirect("/home/premium/admin?spotlightError=Artwork%20was%20removed%20but%20the%20submission%20or%20notification%20records%20could%20not%20be%20cleaned.%20Refresh%20and%20retry.");
   }
 
-  const { data: deleted, error: deleteError } = await supabase.from("spotlight_submissions")
-    .delete().eq("id", id).eq("user_id", submission.user_id).select("id").maybeSingle();
-  if (deleteError || !deleted) {
-    await supabase.from("admin_content_deletion_audit").update({ outcome: "database_failed", details: deleteError?.message ?? "Submission changed or no longer exists." }).eq("id", audit.id);
-    redirect("/home/premium/admin?spotlightError=Artwork%20was%20removed%20but%20the%20submission%20record%20could%20not%20be%20deleted.%20Retry%20after%20refreshing.");
-  }
-
-  await supabase.from("admin_content_deletion_audit").update({ outcome: "completed", completed_at: new Date().toISOString() }).eq("id", audit.id);
+  const { error: auditCompletionError } = await supabase.from("admin_content_deletion_audit").update({ outcome: "completed", completed_at: new Date().toISOString() }).eq("id", audit.id);
+  if (auditCompletionError) console.error("[spotlight-submission-delete] Could not finalize audit record", { submissionId: id, auditId: audit.id, error: auditCompletionError.message });
   refreshSpotlight();
   redirect("/home/premium/admin?spotlight=submission-deleted");
 }
