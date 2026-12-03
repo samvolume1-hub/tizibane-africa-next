@@ -245,7 +245,7 @@ $function$;
   from public.spotlight_submissions s
   where s.id = v_submission_id and s.user_id = v_user_id;
 
-  if v_status not in ('pending', 'request_changes') then return false; end if;
+  if v_status is null or v_status not in ('pending', 'request_changes') then return false; end if;
 
   select count(*) into v_object_count
   from storage.objects o
