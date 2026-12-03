@@ -43,7 +43,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
     setIndividualFiles([null, null, null, null]); setAllFiles([]);
     setMessage("A newer saved version was loaded. Review it before making further changes.");
     setError("");
-  }, [review.updatedAt]);
+  }, [review, savedUpdatedAt]);
   useEffect(() => {
     if (!open || !hasUnsavedChanges) return;
     const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ""; };
@@ -74,7 +74,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
     }
     if (allFiles.length && allFiles.length !== 4) { setError("Choose exactly four images when replacing all images."); return; }
     const files = allFiles.length ? allFiles : individualFiles.filter((file): file is File => Boolean(file));
-    if (files.some(file => !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > MAX_BYTES)) {
+    if (files.some(file => !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size === 0 || file.size > MAX_BYTES)) {
       setError("Use JPG, PNG or WebP images up to 1 MB each."); return;
     }
     setBusy(true); setError(""); setMessage("Saving your Spotlight changes…");
