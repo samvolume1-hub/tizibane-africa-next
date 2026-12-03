@@ -186,6 +186,7 @@ test("Spotlight provider controls hand YouTube actions to YouTube and never clai
   const media = await readFile("src/components/spotlight-publishing.tsx", "utf8");
   assert.match(media, /youtubeLikeUrl: watchUrl/);
   assert.match(media, /youtubeSubscribeUrl: \x60\$\{channelUrl\}\?sub_confirmation=1\x60/);
+  assert.match(media, /channelMatch = url\.pathname\.match/);
   assert.match(media, /Like on YouTube/);
   assert.match(media, /Subscribe on YouTube/);
   assert.match(media, /Like unavailable/);
