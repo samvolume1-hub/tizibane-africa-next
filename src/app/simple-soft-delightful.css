@@ -220,9 +220,6 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
 body:not(.tizibane-call-active) .app-layout .app-content .post-photo {
   border-radius: 16px;
 }
-body:not(.tizibane-call-active) .app-layout .app-content :is(img, video) {
-  max-width: 100%;
-}
 
 /* Do not animate or lift surfaces excessively for users who reduce motion. */
 @media (prefers-reduced-motion: reduce) {
