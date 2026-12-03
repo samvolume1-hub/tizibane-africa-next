@@ -424,7 +424,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
 body:not(.tizibane-call-active) .app-layout .app-content :is(
   .social-profile-editor, .social-profile-preview, .social-profile-about,
   .social-profile-edit-details, .stories-create-panel, .premium-admin-item,
-  .premium-admin-heading, .premium-hero
+  .premium-admin-heading
 ) {
   border-color: var(--tz-border) !important;
   border-radius: 20px !important;
@@ -435,7 +435,7 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
   .social-profile-editor, .social-profile-preview, .social-profile-about,
   .social-profile-edit-details, .stories-create-panel, .premium-admin-item,
-  .premium-admin-heading, .premium-hero
+  .premium-admin-heading
 ) {
   border-color: #3b3942 !important;
   background: #26262e !important;
