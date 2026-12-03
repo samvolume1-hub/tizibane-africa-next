@@ -290,3 +290,19 @@ test("Spotlight Storage removal adapter handles thrown failures and does not cal
   assert.deepEqual(thrown, { message: "network unavailable" });
   assert.equal(empty, null);
 });
+
+
+test("Spotlight admin submission queues use deterministic 50-record pagination without a fixed history ceiling", async () => {
+  const admin = await readFile("src/app/home/premium/admin/page.tsx", "utf8");
+  assert.match(admin, /SPOTLIGHT_SUBMISSION_PAGE_SIZE = 50/);
+  assert.match(admin, /pendingPage\?: string; historyPage\?: string/);
+  assert.match(admin, /\.range\(pendingOffset, pendingOffset \+ SPOTLIGHT_SUBMISSION_PAGE_SIZE - 1\)/);
+  assert.match(admin, /\.range\(historyOffset, historyOffset \+ SPOTLIGHT_SUBMISSION_PAGE_SIZE - 1\)/);
+  assert.match(admin, /\.order\("id", \{ ascending: true \}\)/);
+  assert.match(admin, /\.order\("id", \{ ascending: false \}\)/);
+  assert.match(admin, /pendingPageCount/);
+  assert.match(admin, /historyPageCount/);
+  assert.match(admin, /Pending queue pagination/);
+  assert.match(admin, /Reviewed history pagination/);
+  assert.doesNotMatch(admin, /spotlight_submissions"[\s\S]*?\.limit\(500\)/);
+});
