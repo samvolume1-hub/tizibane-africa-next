@@ -116,7 +116,7 @@ function CommunitySpotlight({ items }: { items: CommunityPick[] }) {
     {items.length === 0 ? <p className={styles.companyEmpty}>Approved member submissions will appear here.</p> :
       <div className={styles.communityPicks}>{items.map(item => <article className={styles.communityPick} key={item.id}>
         <span>{item.category}</span><h3>{item.title}</h3>{item.image_urls?.length ? <div className={styles.communityPickImages}>{item.image_urls.map((url,index)=><img key={url} src={url} alt={`${item.title} — artwork ${index+1}`} loading="lazy"/> )}</div> : null}{item.note && <p>{item.note}</p>}
-        <a href={item.public_url} target="_blank" rel="noopener noreferrer">View original work ↗</a>
+        {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <a href={item.public_url} target="_blank" rel="noopener noreferrer">View original work ↗</a>}
       </article>)}</div>}
   </section>;
 }
@@ -144,6 +144,7 @@ export function SpotlightSubmissionCentre() {
   const [publicUrl, setPublicUrl] = useState("");
   const [note, setNote] = useState("");
   const [files, setFiles] = useState<File[]>([]);
+  const [existingImageUrls, setExistingImageUrls] = useState<string[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
   const [submissions, setSubmissions] = useState<Submission[]>([]);
@@ -204,7 +205,7 @@ export function SpotlightSubmissionCentre() {
       }
       if (data.submission) setSubmissions(current => [data.submission!, ...current.filter(item => item.id !== data.submission!.id)]);
       setMessage("Your work has been received. It is private while our team reviews it and will only appear publicly after approval.");
-      setTitle(""); setPublicUrl(""); setNote(""); setFiles([]); setEditingSubmissionId(null);
+      setTitle(""); setPublicUrl(""); setNote(""); setFiles([]); setExistingImageUrls([]); setEditingSubmissionId(null);
       setAuthenticated(true);
     } catch {
       setError("A connection problem prevented the submission. Please try again.");
@@ -230,6 +231,11 @@ export function SpotlightSubmissionCentre() {
         <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={chooseFiles}/>
         <small>JPG, PNG or WebP · maximum 1 MB per image · no video or music uploads.</small>
       </label>
+      {editingSubmissionId && existingImageUrls.length > 0 && files.length === 0 && <div className={styles.spotlightUploadPreviews} aria-label="Current submission artwork">
+        <strong>Current artwork</strong>{existingImageUrls.map((url, index) => <div className={styles.spotlightUploadPreview} key={url}><img src={url} alt={`Current artwork ${index + 1}`}/></div>)}
+        <p className={styles.spotlightUploadStatus}>These images will be kept unless you choose replacements.</p>
+      </div>}
+      {editingSubmissionId && files.length > 0 && <p className={styles.spotlightUploadStatus}>The new images will replace the current artwork when you resubmit.</p>}
       {previews.length > 0 && <div className={styles.spotlightUploadPreviews} aria-label="Submission image previews">
         {previews.map((url, index) => <div className={styles.spotlightUploadPreview} key={url}><img src={url} alt={files[index]?.name || "Artwork preview"}/><span>{files[index]?.name}</span></div>)}
         <p className={styles.spotlightUploadStatus}>{files.length} image{files.length === 1 ? "" : "s"} selected · ready for private review</p>
@@ -256,7 +262,7 @@ export function SpotlightSubmissionCentre() {
     {authenticated && <div className={styles.submissionStatus}>
       <div className={styles.sectionHeading}><div><span className={styles.kicker}>YOUR ACCOUNT</span><h3>Your submissions</h3></div><button type="button" className={styles.refreshStatus} onClick={() => void refresh()}>Refresh status</button></div>
       {submissions.length === 0 ? <p className={styles.companyEmpty}>You have not submitted any work yet.</p> : submissions.map(item => <article className={styles.submissionRow} key={item.id}>
-        <div><strong>{item.title}</strong><span>{item.category} · {new Date(item.created_at).toLocaleDateString("en-ZM")}</span>{item.admin_note && <small>Review note: {item.admin_note}</small>}{item.status === "request_changes" && <button type="button" className={styles.refreshStatus} onClick={() => { setEditingSubmissionId(item.id); setCategory(item.category); setTitle(item.title); setPublicUrl(item.public_url === "https://tizibane-africa-next.onrender.com/home/connect" ? "" : item.public_url); setNote(item.note); setFiles([]); setMessage("Update your work below, then send it back for review."); document.getElementById("submit-review")?.scrollIntoView({behavior:"smooth",block:"start"}); }}>Revise submission</button>}</div>
+        <div><strong>{item.title}</strong><span>{item.category} · {new Date(item.created_at).toLocaleDateString("en-ZM")}</span>{item.admin_note && <small>Review note: {item.admin_note}</small>}{item.status === "request_changes" && <button type="button" className={styles.refreshStatus} onClick={() => { setEditingSubmissionId(item.id); setCategory(item.category); setTitle(item.title); setPublicUrl(item.public_url === "https://tizibane-africa-next.onrender.com/home/connect" ? "" : item.public_url); setNote(item.note); setFiles([]); setExistingImageUrls(item.image_urls ?? []); setMessage("Update your work below, then send it back for review."); document.getElementById("submit-review")?.scrollIntoView({behavior:"smooth",block:"start"}); }}>Revise submission</button>}</div>
         <span className={item.status === "approved" ? styles.statusApproved : item.status === "rejected" ? styles.statusRejected : styles.statusPending}>{item.status === "approved" ? "Approved" : item.status === "rejected" ? "Not approved" : item.status === "request_changes" ? "Changes requested" : "Awaiting review"}</span>
       </article>)}
     </div>}
