@@ -217,7 +217,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
 }
 
 /* Keep images natural; round the frame without cropping or stretching media. */
-body:not(.tizibane-call-active) .app-layout .app-content :is(.post-photo, .profile-avatar-image, .profile-avatar-fallback) {
+body:not(.tizibane-call-active) .app-layout .app-content .post-photo {
   border-radius: 16px;
 }
 body:not(.tizibane-call-active) .app-layout .app-content :is(img, video) {
