@@ -126,3 +126,14 @@ test("Spotlight editor warns before discarding changes and identifies selected r
   assert.match(editor, /Replacement selected/);
   assert.match(editor, /expected_updated_at/);
 });
+
+
+test("Spotlight edits reject zero-byte individual replacements and retry cleanup after failed database saves", async () => {
+  const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
+  const updateRoute = route.slice(route.indexOf("export async function PUT"), route.indexOf("export async function POST"));
+  assert.match(updateRoute, /value\.size === 0/);
+  assert.match(updateRoute, /Replacement image \$\{index \+ 1\} is empty/);
+  assert.match(updateRoute, /removeSpotlightPathsWithRetry\(supabase, uploadedPaths\)/);
+  const editor = await readFile("src/components/spotlight-edit-form.tsx", "utf8");
+  assert.match(editor, /file\.size === 0/);
+});
