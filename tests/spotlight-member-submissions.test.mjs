@@ -8,6 +8,9 @@ test("member Spotlight uploads are authenticated, private, bounded and image-onl
   assert.match(route, /supabase\.auth\.getUser\(\)/);
   assert.match(route, /view === "company"/);
   assert.match(route, /view === "community"/);
+  assert.match(route, /view === "submissions" && !user/);
+  assert.match(route, /error\\?\\.code === "42703"/);
+  assert.match(route, /legacy approved submissions visible/);
   assert.match(route, /view === "submissions"/);
   assert.match(route, /MAX_REQUEST_BYTES/);
   assert.match(route, /total > MAX_REQUEST_BYTES/);
@@ -47,7 +50,14 @@ test("members can revise submissions after an admin requests changes", async () 
   assert.match(form, /Revise submission/);
   assert.match(form, /Resubmit for review/);
   assert.match(form, /existingImageUrls/);
-  assert.match(form, /View original work/);
+  assert.match(form, /SpotlightEmbeddedMedia/);
+  assert.match(form, /youtube-nocookie\\.com\\/embed/);
+  assert.match(form, /Vimeo/);
+  assert.match(form, /Dailymotion/);
+  assert.match(form, /SoundCloud/);
+  assert.match(form, /Spotify/);
+  assert.match(form, /Plays inside TIZIBANE/);
+  assert.match(form, /In-app playback is not available for this link/);
   assert.match(form, /current\.filter\(item => item\.id !== data\.submission!\.id\)/);
   assert.match(migration, /spotlight_submissions_member_resubmit/);
 });
@@ -75,6 +85,8 @@ test("ordinary Community posts remain separate from moderated official Spotlight
   assert.match(home, /CompressedImageForm action=\{createPost\}/);
   assert.match(home, /Upload photo/);
   assert.match(form, /Private until approved/);
+  assert.match(form, /Community Spotlight could not be loaded/);
+  assert.match(form, /Try again/);
   assert.match(form, /Community Spotlight/);
 });
 
