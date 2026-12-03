@@ -86,3 +86,15 @@ test("the simplified copy keeps essential privacy and upload limits clear", () =
   assert.match(group, /2 MB max/);
   assert.match(blocked, /Blocked people can't see your profile/);
 });
+
+test("inline notification panels use the calm theme without changing their behavior", () => {
+  assert.match(css, /aria-labelledby="push-onboarding-title"/);
+  assert.match(css, /aria-labelledby="push-notifications-title"/);
+  assert.match(css, /aria-labelledby="notification-sound-title"/);
+  assert.match(css, /body:has\\(\\.app-layout\\)/);
+});
+
+test("existing image sizing and avatar geometry are left alone", () => {
+  assert.doesNotMatch(css, /object-fit|aspect-ratio|profile-avatar-image|profile-avatar-fallback/);
+  assert.match(css, /\.app-content \.post-photo \\{/);
+});
