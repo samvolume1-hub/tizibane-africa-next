@@ -62,6 +62,9 @@ jobs:
       - name: Test Spotlight publication and upload security
         run: npm run test:spotlight-security
 
+      - name: Test member Spotlight artwork uploads and approval workflow
+        run: npm run test:spotlight-member-submissions
+
       - name: Test secure account deletion and administrator protections
         run: npm run test:account-deletion
 
