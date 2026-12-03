@@ -145,3 +145,15 @@ test("approved Spotlight work has a public share page and broad social sharing o
   assert.match(officialPage, /generateMetadata/);
   assert.match(officialPage, /ShareSpotlightButton/);
 });
+
+
+test("members can attach artwork to pending submissions without changing submission or reviewer fields", async () => {
+  const migration = await readFile("supabase/migrations/20261203054500_spotlight_member_pending_artwork_attachment.sql", "utf8");
+  const route = await readFile("src/app/api/spotlight-publication/route.ts", "utf8");
+  assert.match(migration, /spotlight_submissions_member_attach_artwork/);
+  assert.match(migration, /using \(user_id = \(select auth\.uid\(\)\) and status = 'pending'\)/);
+  assert.match(migration, /old\.status = 'pending' and new\.status = 'pending'/);
+  assert.match(migration, /new\.category is distinct from old\.category/);
+  assert.match(migration, /new\.reviewed_by is distinct from old\.reviewed_by/);
+  assert.match(route, /\.update\(\{ image_paths: paths, updated_at:/);
+});
