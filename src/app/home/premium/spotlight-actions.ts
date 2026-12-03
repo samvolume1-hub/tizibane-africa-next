@@ -50,7 +50,7 @@ export async function deleteSpotlightCompanyReview(formData: FormData) {
   if (!validId(id)) redirect("/home/premium/admin?spotlightError=Invalid%20Spotlight%20record");
 
   const { data: review, error: readError } = await supabase.from("spotlight_company_reviews")
-    .select("id,title,image_paths,updated_at").eq("id", id).maybeSingle();
+    .select("id,title,status,image_paths,updated_at").eq("id", id).maybeSingle();
   if (readError || !review) redirect("/home/premium/admin?spotlightError=Spotlight%20post%20could%20not%20be%20found");
 
   const paths = review.image_paths;
@@ -172,7 +172,7 @@ export async function retrySpotlightDeletionCleanup(formData: FormData) {
   if (!validId(auditId)) redirect("/home/premium/admin?spotlightError=Invalid%20deletion%20audit%20record");
 
   const { data: audit, error: auditReadError } = await supabase.from("admin_content_deletion_audit")
-    .select("id,content_type,content_id,storage_bucket,storage_paths,outcome")
+    .select("id,content_type,content_id,content_title,content_status,storage_bucket,storage_paths,outcome")
     .eq("id", auditId).maybeSingle();
   if (auditReadError || !audit || !["storage_failed","database_failed"].includes(audit.outcome)) {
     redirect("/home/premium/admin?spotlightError=This%20deletion%20record%20is%20not%20eligible%20for%20a%20cleanup%20retry");
