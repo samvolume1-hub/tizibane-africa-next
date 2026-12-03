@@ -126,3 +126,19 @@ test("deletion orchestration records each stage and requires fresh self-service 
   assert.match(fn, /data\.users\.length < 1000/);
   assert.match(fn, /safe pagination limit/);
 });
+
+
+test("administrator audit history is exposed only through a protected service-role RPC", async () => {
+  const migration = await readFile("supabase/migrations/20261202170200_account_deletion_audit_reader.sql", "utf8");
+  const fn = await readFile("supabase/functions/account-management/index.ts", "utf8");
+  const manager = await readFile("src/components/admin-account-manager.tsx", "utf8");
+  assert.match(migration, /private\.account_deletion_audit/);
+  assert.match(migration, /limit least\(greatest\(coalesce\(p_limit, 50\), 1\), 100\)/);
+  assert.match(migration, /revoke all on function public\.get_account_deletion_audit\(integer\) from public, anon, authenticated/);
+  assert.match(migration, /grant execute on function public\.get_account_deletion_audit\(integer\) to service_role/);
+  assert.match(fn, /if \(action === "audit"\)[\s\S]*if \(!isAdmin\)/);
+  assert.match(fn, /rpc\("get_account_deletion_audit"/);
+  assert.match(manager, /View deletion audit/);
+  assert.match(manager, /Protected deletion audit/);
+  assert.match(manager, /target_user_id/);
+});
