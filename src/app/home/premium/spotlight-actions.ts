@@ -125,7 +125,7 @@ export async function deleteSpotlightSubmission(formData: FormData) {
   if (!Array.isArray(paths) || paths.length > 4 || paths.some((path: unknown) =>
     typeof path !== "string" ||
     !path.startsWith(`${submission.user_id}/${id}/`) ||
-    !/^[0-9a-f-]{36}\/[0-9a-f-]{36}\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(path)
+    !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\\/[A-Za-z0-9_-]+\\.(jpg|jpeg|png|webp)$/i.test(path)
   ) || new Set(paths).size !== paths.length) {
     redirect("/home/premium/admin?spotlightError=Submission%20artwork%20references%20failed%20safety%20checks.%20Nothing%20was%20deleted.");
   }
