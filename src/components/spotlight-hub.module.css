@@ -260,3 +260,12 @@
 :global(html[data-theme="dark"]) .publicSpotlightFooter{border-color:#60496f;color:#e0d3e9}
 :global(html[data-theme="dark"]) .spotlightSharePanel{background:#30223b;border-color:#725a82}
 @media(max-width:560px){.publicSpotlightPage{padding:13px}.publicSpotlightCard{border-radius:16px}.publicSpotlightHeader{align-items:flex-start;flex-direction:column}}
+
+
+/* Provider actions are outbound links only; disabled actions are visibly unavailable. */
+.sourceActions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+.sourceAction,.sourceActionDisabled{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 12px;border:1px solid #684083;border-radius:999px;background:#fff;color:#4d2865!important;font-size:11px;font-weight:900;line-height:1.25;text-decoration:none;cursor:pointer}
+.sourceAction:hover{background:#f4edf9;text-decoration:underline;text-underline-offset:3px}
+.sourceActionDisabled,.sourceActionDisabled:disabled{border-color:#c9c4ce;background:#eeecf0;color:#77717d!important;-webkit-text-fill-color:#77717d!important;cursor:not-allowed;opacity:1}
+:global(html[data-theme="dark"]) .sourceAction{border-color:#a98bc0;background:#493451;color:#f7edff!important;-webkit-text-fill-color:#f7edff!important}
+:global(html[data-theme="dark"]) .sourceActionDisabled,:global(html[data-theme="dark"]) .sourceActionDisabled:disabled{border-color:#62596a;background:#39323f;color:#aaa2b1!important;-webkit-text-fill-color:#aaa2b1!important}
