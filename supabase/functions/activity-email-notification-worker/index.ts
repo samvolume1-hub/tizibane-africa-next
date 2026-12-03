@@ -25,6 +25,9 @@ function describe(kind:string,actor:string,m:Record<string,unknown>){
  event:{subject:"A TIZIBANE event update",heading:"Event update",detail:"There is a new update about a community event."},
  event_attendance:{subject:"A community event attendance update",heading:"Event attendance update",detail:actor+" updated an event attendance response."},
  business_ad:{subject:"A new TIZIBANE business advertisement",heading:"Business Hub update",detail:"There is a new business promotion to discover in TIZIBANE."},
+ spotlight_submission_approved:{subject:"Your Spotlight submission has been approved",heading:"Your work is approved and published",detail:String(m.body??"Your work has been approved and published in TIZIBANE Community Spotlight.").trim().slice(0,8000)+(context?"\n\nSubmission: "+context:"")},
+ spotlight_submission_changes_requested:{subject:"Action needed: update your Spotlight submission",heading:"A few changes are requested",detail:String(m.body??"Our review team has requested a few changes before your work can be published.").trim().slice(0,8000)+(context?"\n\nSubmission: "+context:"")},
+ spotlight_submission_rejected:{subject:"An update on your Spotlight submission",heading:"Thank you for sharing your work",detail:String(m.body??"Thank you for submitting your work. We are unable to approve it for publication at this time.").trim().slice(0,8000)+(context?"\n\nSubmission: "+context:"")},
  trending_post:{subject:"A post is trending on TIZIBANE",heading:"Trending community post",detail:"A community post is receiving attention. Open TIZIBANE to explore it."}
  };
  return {...(map[kind]??{subject:"You have a new TIZIBANE notification",heading:"A new community update",detail:actor==="TIZIBANE"?"There is a new update from TIZIBANE.":actor+" has a new update for you on TIZIBANE."}),context};
