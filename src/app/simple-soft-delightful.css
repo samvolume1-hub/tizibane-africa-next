@@ -457,7 +457,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
 
 /* Theme previews now show the softer palette instead of the older pink-purple. */
 body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button {
-  border-color: var(--tz-border) !important;
+  border-color: var(--tz-field-border) !important;
   border-radius: 16px !important;
   background: var(--tz-surface) !important;
   color: var(--tz-text) !important;
