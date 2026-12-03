@@ -75,7 +75,7 @@ export async function GET(request: Request) {
 
   if (view === "all" || view === "company") {
     const { data, error } = await supabase.from("spotlight_company_reviews")
-      .select("id,title,company_name,category,body,source_url,image_paths,expires_at,is_pinned,published_at,created_at")
+      .select("id,title,company_name,category,body,source_url,source_channel_url,image_paths,expires_at,is_pinned,published_at,created_at")
       .eq("status", "published").or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
       .order("is_pinned", { ascending: false }).order("published_at", { ascending: false }).limit(12);
     if (error) return NextResponse.json({ error: "Official Spotlight features are temporarily unavailable." }, { status: 503 });
