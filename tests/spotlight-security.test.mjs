@@ -148,3 +148,14 @@ test("Spotlight refresh preserves unsaved edits on concurrent changes and offers
   const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
   assert.match(route, /updatedAt: now/);
 });
+
+
+test("Spotlight edit uploads verify the returned storage path and previews revoke object URLs safely", async () => {
+  const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
+  const updateRoute = route.slice(route.indexOf("export async function PUT"), route.indexOf("export async function POST"));
+  assert.match(updateRoute, /uploaded\?\.path !== newPath/);
+  const editor = await readFile("src/components/spotlight-edit-form.tsx", "utf8");
+  assert.match(editor, /URL\.createObjectURL\(file\)/);
+  assert.match(editor, /URL\.revokeObjectURL\(url\)/);
+  assert.doesNotMatch(editor, /useMemo/);
+});
