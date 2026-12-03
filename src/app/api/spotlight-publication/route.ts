@@ -54,41 +54,62 @@ async function signedImageUrls(supabase: Awaited<ReturnType<typeof createClient>
   return Object.fromEntries(rows.map(row => [row.id, (row.image_paths ?? []).map(path => urls.get(path)).filter((url): url is string => Boolean(url))]));
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const view = new URL(request.url).searchParams.get("view") ?? "all";
+  if (!["all", "company", "community", "submissions"].includes(view)) {
+    return NextResponse.json({ error: "That Spotlight content view is not available." }, { status: 400 });
+  }
+
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Please sign in to view Spotlight submissions." }, { status: 401 });
-  const [companyResult, communityResult] = await Promise.all([
-    supabase.from("spotlight_company_reviews")
+
+  const response: {
+    authenticated: boolean;
+    companyReviews: Array<Record<string, unknown>>;
+    communitySubmissions: Array<Record<string, unknown>>;
+    submissions: Array<Record<string, unknown>>;
+  } = { authenticated: true, companyReviews: [], communitySubmissions: [], submissions: [] };
+
+  if (view === "all" || view === "company") {
+    const { data, error } = await supabase.from("spotlight_company_reviews")
       .select("id,title,company_name,category,body,source_url,image_paths,expires_at,is_pinned,published_at,created_at")
       .eq("status", "published").or(`expires_at.is.null,expires_at.gt.${new Date().toISOString()}`)
-      .order("is_pinned", { ascending: false }).order("published_at", { ascending: false }).limit(12),
-    supabase.from("spotlight_submissions")
-      .select("id,category,title,public_url,note,image_paths,created_at")
-      .eq("status", "approved").order("created_at", { ascending: false }).limit(8),
-  ]);
-  if (companyResult.error || communityResult.error) return NextResponse.json({ error: "Spotlight content is temporarily unavailable." }, { status: 503 });
+      .order("is_pinned", { ascending: false }).order("published_at", { ascending: false }).limit(12);
+    if (error) return NextResponse.json({ error: "Official Spotlight features are temporarily unavailable." }, { status: 503 });
+    response.companyReviews = (data ?? []).map(review => ({
+      ...review,
+      image_urls: ((review.image_paths ?? []) as string[]).map(path => supabase.storage.from("spotlight-official").getPublicUrl(path).data.publicUrl),
+    }));
+  }
 
-  let submissions: Array<Record<string, unknown>> = [];
-  if (user) {
+  if (view === "all" || view === "community") {
+    const { data, error } = await supabase.from("spotlight_submissions")
+      .select("id,category,title,public_url,note,image_paths,created_at")
+      .eq("status", "approved").order("created_at", { ascending: false }).limit(8);
+    if (error) return NextResponse.json({ error: "Approved community Spotlight work is temporarily unavailable." }, { status: 503 });
+    try {
+      const urls = await signedImageUrls(supabase, data ?? []);
+      response.communitySubmissions = (data ?? []).map(item => ({ ...item, image_urls: urls[item.id] ?? [] }));
+    } catch {
+      return NextResponse.json({ error: "Approved community artwork could not be loaded securely. Please refresh." }, { status: 503 });
+    }
+  }
+
+  if (view === "all" || view === "submissions") {
     const { data, error } = await supabase.from("spotlight_submissions")
       .select("id,category,title,public_url,note,image_paths,status,admin_note,created_at,reviewed_at")
       .eq("user_id", user.id).order("created_at", { ascending: false }).limit(20);
     if (error) return NextResponse.json({ error: "Your submission status is temporarily unavailable." }, { status: 503 });
-    const urls = await signedImageUrls(supabase, data ?? []);
-    submissions = (data ?? []).map(item => ({ ...item, image_urls: urls[item.id] ?? [] }));
+    try {
+      const urls = await signedImageUrls(supabase, data ?? []);
+      response.submissions = (data ?? []).map(item => ({ ...item, image_urls: urls[item.id] ?? [] }));
+    } catch {
+      return NextResponse.json({ error: "Your private submission artwork could not be loaded securely. Please refresh." }, { status: 503 });
+    }
   }
-  const communityRows = communityResult.data ?? [];
-  const communityUrls = await signedImageUrls(supabase, communityRows);
-  return NextResponse.json({
-    authenticated: true,
-    companyReviews: (companyResult.data ?? []).map(review => ({
-      ...review,
-      image_urls: ((review.image_paths ?? []) as string[]).map(path => supabase.storage.from("spotlight-official").getPublicUrl(path).data.publicUrl),
-    })),
-    communitySubmissions: communityRows.map(item => ({ ...item, image_urls: communityUrls[item.id] ?? [] })),
-    submissions,
-  }, { headers: { "Cache-Control": "private, no-store" } });
+
+  return NextResponse.json(response, { headers: { "Cache-Control": "private, no-store" } });
 }
 
 export async function POST(request: Request) {
