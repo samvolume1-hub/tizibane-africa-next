@@ -90,6 +90,7 @@ test("the simplified copy keeps essential privacy and upload limits clear", () =
   assert.match(profile, /Your country stays private/);
   assert.match(people, /Blocked and muted members are excluded/);
   assert.match(group, /2 MB max/);
+  assert.match(group, /aim for 1 MB/);
   assert.match(blocked, /Blocked people can't see your profile/);
 });
 
@@ -132,4 +133,20 @@ test("specialist admin and advertising cards use the shared soft surfaces", () =
   assert.match(css, /\.premium-bottom-cta/);
   assert.match(css, /\.feature-admin-form-card/);
   assert.match(css, /\.feature-admin-list/);
+});
+
+
+test("upload guidance keeps the preferred target and hard size limit clear", () => {
+  const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
+  const stories = readFileSync(resolve(root, "src/app/home/stories/page.tsx"), "utf8");
+  const premiumAdmin = readFileSync(resolve(root, "src/app/home/premium/admin/page.tsx"), "utf8");
+  assert.match(home, /Aim for 1 MB per photo · 2 MB max/);
+  assert.match(stories, /aim for 1 MB · 2 MB max/);
+  assert.match(premiumAdmin, /aim for 1 MB · 2 MB max each/);
+});
+
+test("notification empty state uses clear, non-repetitive wording", () => {
+  const notifications = readFileSync(resolve(root, "src/app/home/notifications/page.tsx"), "utf8");
+  assert.match(notifications, /unread alerts/);
+  assert.match(notifications, /New activity will appear here/);
 });

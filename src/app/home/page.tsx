@@ -422,7 +422,7 @@ export default async function Home({
                 </div>
                 <button className="btn btn-primary" type="submit">Share update</button>
               </div>
-              <p className="field-help">Photos aim for 1 MB · 2 MB max.</p>
+              <p className="field-help">Aim for 1 MB per photo · 2 MB max.</p>
             </CompressedImageForm>
           </section>
           {params.posted && <div className="notice" role="status">{params.posted === "photo" ? "Your photo and post have been uploaded, saved and shared with your selected audience." : "Your post has been saved and shared with your selected audience."}</div>}

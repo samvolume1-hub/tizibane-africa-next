@@ -94,7 +94,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
           <label>Seller WhatsApp number<input name="whatsapp_number" required placeholder="e.g. +260 97 000 0000"/></label>
           <label>Email (optional)<input name="contact_email" type="email" maxLength={254} placeholder="seller@example.com"/></label>
           <label className="premium-form-full">Description<textarea name="description" rows={4} maxLength={1200} placeholder="Describe the product, key features and useful details…"/></label>
-          <label className="premium-form-full">Photos <span className="muted">(2–4 · JPG, PNG or WebP · 1 MB aim · 2 MB max each)</span><input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required/></label>
+          <label className="premium-form-full">Photos <span className="muted">(2–4 · JPG, PNG or WebP · aim for 1 MB · 2 MB max each)</span><input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required/></label>
           <p className="premium-form-full premium-form-hint">Saved as unpaid drafts. Confirm payment before publishing. Publishing marks the listing as paid and starts its ad period.</p>
           <PendingIconButton className="btn btn-primary premium-form-full" label="Save draft" pendingLabel="Saving…">Save draft</PendingIconButton>
         </CompressedImageForm>

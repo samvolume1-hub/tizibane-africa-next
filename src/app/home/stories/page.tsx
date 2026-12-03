@@ -74,7 +74,7 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
                 </div>
                 <button className="btn btn-primary" type="submit">Share story</button>
               </div>
-              <p className="field-help">JPG, PNG or WebP · 1 MB aim · 2 MB max. Stories are text and photos only, and disappear after 24 hours.</p>
+              <p className="field-help">JPG, PNG or WebP · aim for 1 MB · 2 MB max. Stories are text and photos only, and disappear after 24 hours.</p>
             </CompressedImageForm>
           </section>
           {params.created && <div className="notice" role="status">{params.created === "photo" ? "Your story photo and caption have been uploaded, saved and published." : "Your story has been saved and published."}</div>}
