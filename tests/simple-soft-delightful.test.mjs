@@ -44,6 +44,10 @@ test("light and dark text and primary controls meet WCAG AA contrast", () => {
   assert.ok(contrast("#ffffff", "#756782") >= 4.5);
   assert.ok(contrast("#f7f5f8", "#19191f") >= 4.5);
   assert.ok(contrast("#c5c0ca", "#26262e") >= 4.5);
+  assert.ok(contrast("#93869c", "#fbfafc") >= 3);
+  assert.ok(contrast("#6f6875", "#1d1d24") >= 3);
+  assert.ok(contrast("#8a7d95", "#eeebf1") >= 3);
+  assert.ok(contrast("#817889", "#302e36") >= 3);
 });
 
 test("navigation refinements change colours only, not layout or destinations", () => {
@@ -66,6 +70,8 @@ test("cards, controls and fields use the softer rounded design", () => {
   assert.match(css, /--tz-page: #19191f/);
   assert.match(css, /--tz-accent: #756782/);
   assert.match(css, /--tz-accent: #b8acbf/);
+  assert.match(css, /--tz-field-border: #93869c/);
+  assert.match(css, /--tz-field-border: #6f6875/);
 });
 
 test("call screen styles are excluded and reduced motion is respected", () => {
