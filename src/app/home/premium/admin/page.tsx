@@ -8,6 +8,7 @@ import { ContentMoreMenu } from "@/components/content-more-menu";
 import { createPremiumProduct, publishPremiumProduct, pausePremiumProduct, deletePremiumProduct, togglePremiumFeatured, updatePremiumProduct, replacePremiumProductPhotos } from "../actions";
 import { setSpotlightCompanyReviewStatus, deleteExpiredSpotlightCompanyReview, moderateSpotlightSubmission } from "../spotlight-actions";
 import { SpotlightImageForm } from "@/components/spotlight-image-form";
+import { SpotlightEditForm } from "@/components/spotlight-edit-form";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 
 type Product = {
@@ -138,6 +139,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
                   {review.status === "archived" && <form action={setSpotlightCompanyReviewStatus}><input type="hidden" name="id" value={review.id}/><input type="hidden" name="status" value="draft"/><PendingIconButton className="btn" label="Return company review to draft" pendingLabel="Updating…">Return to draft</PendingIconButton></form>}
                 </>}
               </div>
+              <SpotlightEditForm review={{id:review.id,title:review.title,companyName:review.company_name,category:review.category,body:review.body,sourceUrl:review.source_url,expiresAt:review.expires_at,status:review.status,isPinned:review.is_pinned,imageUrls:(review.image_paths ?? []).map((path:string)=>supabase.storage.from("spotlight-official").getPublicUrl(path).data.publicUrl)}}/>
             </article>;
           })}</div>}
       </section>
