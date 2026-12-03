@@ -48,7 +48,7 @@ export function NotificationSoundSettings() {
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 6 }}>
         <span aria-hidden="true" style={{ fontSize: 22, color: "#e4c4f2" }}>♫</span>
         <div>
-          <span style={{ display: "block", color: "#d8b6eb", fontSize: 10, letterSpacing: ".18em", fontWeight: 700 }}>YOUR TIZIBANE EXPERIENCE</span>
+          <span style={{ display: "block", color: "#d8b6eb", fontSize: 10, letterSpacing: ".18em", fontWeight: 700 }}>SOUND SETTINGS</span>
           <h2 id="notification-sound-title" style={{ margin: "3px 0 0", fontSize: 20, color: "#fff" }}>Sound & vibration</h2>
         </div>
       </div>
@@ -67,7 +67,7 @@ export function NotificationSoundSettings() {
         </label>
 
         <label style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, padding: "12px 14px", borderRadius: 13, background: "rgba(255,255,255,.055)" }}>
-          <span><strong style={{ display: "block", fontSize: 14 }}>Vibration</strong><small style={{ color: "rgba(255,255,255,.62)" }}>Six clear pulses for every alert, where supported</small></span>
+          <span><strong style={{ display: "block", fontSize: 14 }}>Vibration</strong><small style={{ color: "rgba(255,255,255,.62)" }}>Six gentle pulses, where supported</small></span>
           <input aria-label="Enable notification vibration" type="checkbox" checked={preferences.vibrationEnabled} onChange={(event) => {
             const enabled = event.target.checked;
             update({ vibrationEnabled: enabled });
@@ -85,10 +85,10 @@ export function NotificationSoundSettings() {
       </div>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 9, marginTop: 15 }}>
-        <button type="button" onClick={() => playNotificationSound("message", true)} style={buttonStyle}>Preview message chime</button>
-        <button type="button" onClick={() => playNotificationSound("voice_call", true)} style={buttonStyle}>Preview voice-call tone</button>
-        <button type="button" onClick={() => playNotificationSound("video_call", true)} style={buttonStyle}>Preview video-call tone</button>
-        <button type="button" onClick={() => vibrateForNotification()} style={buttonStyle}>Test six-pulse vibration</button>
+        <button type="button" onClick={() => playNotificationSound("message", true)} style={buttonStyle}>Preview message sound</button>
+        <button type="button" onClick={() => playNotificationSound("voice_call", true)} style={buttonStyle}>Preview voice call</button>
+        <button type="button" onClick={() => playNotificationSound("video_call", true)} style={buttonStyle}>Preview video call</button>
+        <button type="button" onClick={() => vibrateForNotification()} style={buttonStyle}>Test vibration</button>
       </div>
       <p role="status" style={{ margin: "13px 0 0", color: "rgba(255,255,255,.55)", fontSize: 11, lineHeight: 1.5 }}>
         Your browser may require one tap on a preview before it allows sounds. Vibration depends on the phone, browser and device settings; iPhones and some desktop browsers do not expose web vibration.
