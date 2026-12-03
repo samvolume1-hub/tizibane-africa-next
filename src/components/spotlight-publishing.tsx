@@ -103,7 +103,7 @@ function getSourceActions(value: string): SourceActions | null {
       return { provider: "YouTube", likeUrl: `https://www.youtube.com/watch?v=${videoId}`, subscribeUnavailable: "Add a verified YouTube channel link to enable Subscribe" };
     }
     if (isHost("vimeo.com")) {
-      const id = url.pathname.split("/").filter(Boolean).find(part => /^\\d+$/.test(part));
+      const id = url.pathname.split("/").filter(Boolean).find(part => /^\d+$/.test(part));
       if (id) return { provider: "Vimeo", likeUrl: `https://vimeo.com/${id}`, subscribeUnavailable: "Vimeo does not provide a Subscribe action for this video" };
     }
     if (host === "dai.ly" || isHost("dailymotion.com")) {
