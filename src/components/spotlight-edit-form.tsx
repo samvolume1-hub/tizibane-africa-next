@@ -57,7 +57,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
     }
     const nextBaseline = {
       title: review.title, companyName: review.companyName, category: review.category, body: review.body,
-      sourceUrl: review.sourceUrl ?? "", expiresOn: review.expiresAt ? review.expiresAt.slice(0, 10) : "",
+      sourceUrl: review.sourceUrl ?? "", sourceChannelUrl: review.sourceChannelUrl ?? "", expiresOn: review.expiresAt ? review.expiresAt.slice(0, 10) : "",
       status: review.status, isPinned: review.isPinned,
     };
     setSavedUpdatedAt(review.updatedAt);
@@ -95,7 +95,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
     if (hasUnsavedChanges && !window.confirm("Discard your unsaved Spotlight changes and load the latest saved version?")) return;
     const nextBaseline = {
       title: review.title, companyName: review.companyName, category: review.category, body: review.body,
-      sourceUrl: review.sourceUrl ?? "", expiresOn: review.expiresAt ? review.expiresAt.slice(0, 10) : "",
+      sourceUrl: review.sourceUrl ?? "", sourceChannelUrl: review.sourceChannelUrl ?? "", expiresOn: review.expiresAt ? review.expiresAt.slice(0, 10) : "",
       status: review.status, isPinned: review.isPinned,
     };
     setBaseline(nextBaseline);
