@@ -10,9 +10,9 @@ type CompanyReview = {
 };
 type Submission = {
   id: string; category: string; title: string; public_url: string; note: string;
-  status: "pending" | "approved" | "rejected"; admin_note: string; created_at: string; reviewed_at: string | null;
+  status: "pending" | "approved" | "rejected" | "request_changes"; admin_note: string; created_at: string; reviewed_at: string | null; image_urls?: string[];
 };
-type CommunityPick = { id: string; category: string; title: string; public_url: string; note: string; created_at: string };
+type CommunityPick = { id: string; category: string; title: string; public_url: string; note: string; created_at: string; image_urls?: string[] };
 type PublicationResponse = { authenticated: boolean; companyReviews: CompanyReview[]; communitySubmissions: CommunityPick[]; submissions: Submission[]; error?: string };
 const categories = ["Music talent", "Music video", "Photography"];
 
@@ -116,7 +116,7 @@ function CommunitySpotlight({ items }: { items: CommunityPick[] }) {
     <p className={styles.companyIntro}>Selected work shared by TIZIBANE members. Every item is checked by the review team before it appears here.</p>
     {items.length === 0 ? <p className={styles.companyEmpty}>Approved member submissions will appear here.</p> :
       <div className={styles.communityPicks}>{items.map(item => <article className={styles.communityPick} key={item.id}>
-        <span>{item.category}</span><h3>{item.title}</h3>{item.note && <p>{item.note}</p>}
+        <span>{item.category}</span><h3>{item.title}</h3>{item.image_urls?.length ? <div className={styles.communityPickImages}>{item.image_urls.map((url,index)=><img key={url} src={url} alt={`${item.title} — artwork ${index+1}`} loading="lazy"/> )}</div> : null}{item.note && <p>{item.note}</p>}
         <a href={item.public_url} target="_blank" rel="noopener noreferrer">View original work ↗</a>
       </article>)}</div>}
   </section>;
