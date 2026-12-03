@@ -28,10 +28,15 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
 
   const { data } = await supabase.from("premium_products").select("id,product_name,seller_type,seller_name,business_name,category,description,price_zmw,seller_location,whatsapp_number,contact_email,status,payment_status,is_featured,created_at,image_paths").order("created_at", { ascending: false }).limit(100);
   const products = (data ?? []) as Product[];
+  const submissionImagePaths = [...new Set((submissions ?? []).flatMap((item: {image_paths?:string[]}) => item.image_paths ?? []))];
+  const { data: submissionImageRows } = submissionImagePaths.length
+    ? await supabase.storage.from("spotlight-submissions").createSignedUrls(submissionImagePaths, 60 * 60)
+    : { data: [] };
+  const submissionImageUrlByPath = new Map((submissionImageRows ?? []).map(item => [item.path, item.signedUrl]));
 
   const [{ data: companyReviews }, { data: submissions }] = await Promise.all([
     supabase.from("spotlight_company_reviews").select("id,title,company_name,category,body,source_url,image_paths,expires_at,status,is_pinned,published_at,created_at,updated_at").order("created_at", { ascending: false }).limit(50),
-    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,status,admin_note,created_at").order("created_at", { ascending: false }).limit(100),
+    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at").order("created_at", { ascending: false }).limit(100),
   ]);
 
   return <main className="app-layout"><CommunityNavigation active="premium" /><section className="app-main">
@@ -146,12 +151,16 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
       <section className="premium-admin-list spotlight-moderation-admin">
         <div className="feed-heading"><div><span className="eyebrow">COMMUNITY MODERATION</span><h2>Spotlight submissions</h2></div><span className="muted">{(submissions ?? []).filter((item: {status:string}) => item.status === "pending").length} awaiting review · {(submissions ?? []).length} total</span></div>
         {!submissions?.length ? <div className="empty-state"><h3>No community submissions yet</h3><p>Member submissions will appear here after they are sent from the Spotlight Submission Centre.</p></div> :
-          <div className="premium-admin-items">{submissions.map((item: {id:string;user_id:string;category:string;title:string;public_url:string;note:string;status:string;admin_note:string;created_at:string}) => <article className="premium-admin-item" key={item.id}>
-            <div><strong>{item.title}</strong><p>{item.category} · Member {item.user_id.slice(0,8)} · {new Date(item.created_at).toLocaleDateString("en-ZM")}</p><span className={`premium-status premium-status-${item.status}`}>{item.status}</span><p>{item.note || "No extra note."}</p><a href={item.public_url} target="_blank" rel="noopener noreferrer">Open submitted work ↗</a></div>
-            {item.status === "pending" ? <div className="premium-admin-actions">
-              <form action={moderateSpotlightSubmission} className="content-menu-form"><input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value="approved"/><label>Optional note to member<textarea name="admin_note" rows={2} maxLength={1000} defaultValue={item.admin_note}/></label><PendingIconButton className="btn btn-primary" label="Approve and publish submission" pendingLabel="Approving…">Approve & publish</PendingIconButton></form>
-              <form action={moderateSpotlightSubmission} className="content-menu-form"><input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value="rejected"/><label>Reason / private note<textarea name="admin_note" rows={2} maxLength={1000} defaultValue={item.admin_note}/></label><PendingIconButton className="btn" label="Reject submission" pendingLabel="Rejecting…">Reject</PendingIconButton></form>
-            </div> : <div className="premium-admin-actions"><form action={moderateSpotlightSubmission} className="content-menu-form"><input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value={item.status === "approved" ? "rejected" : "approved"}/><label>Review note<textarea name="admin_note" rows={2} maxLength={1000} defaultValue={item.admin_note}/></label><PendingIconButton className="btn" label={item.status === "approved" ? "Unpublish submission" : "Approve submission"} pendingLabel="Updating…">{item.status === "approved" ? "Unpublish" : "Approve & publish"}</PendingIconButton></form></div>}
+          <div className="premium-admin-items">{submissions.map((item: {id:string;user_id:string;category:string;title:string;public_url:string;note:string;image_paths:string[];status:string;admin_note:string;created_at:string}) => <article className="premium-admin-item" key={item.id}>
+            <div><strong>{item.title}</strong><p>{item.category} · Member {item.user_id.slice(0,8)} · {new Date(item.created_at).toLocaleDateString("en-ZM")}</p><span className={`premium-status premium-status-${item.status}`}>{item.status.replace("_"," ")}</span><p>{item.note || "No extra note."}</p>
+              {(item.image_paths ?? []).map((path,index) => { const url=submissionImageUrlByPath.get(path); return url ? <a key={path} href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={`Submitted artwork ${index+1}`} style={{width:112,height:92,objectFit:"cover",borderRadius:10,margin:"6px 8px 6px 0"}}/></a> : null; })}
+              {item.public_url && <a href={item.public_url} target="_blank" rel="noopener noreferrer">Open submitted link ↗</a>}
+            </div>
+            <div className="premium-admin-actions">
+              <form action={moderateSpotlightSubmission} className="content-menu-form"><input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value="approved"/><label>Approval note (optional)<textarea name="admin_note" rows={2} maxLength={1000} defaultValue={item.admin_note}/></label><PendingIconButton className="btn btn-primary" label="Approve and publish submission" pendingLabel="Approving…">Approve & publish</PendingIconButton></form>
+              <form action={moderateSpotlightSubmission} className="content-menu-form"><input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value="request_changes"/><label>What should the member change?<textarea name="admin_note" rows={2} maxLength={1000} defaultValue={item.status === "request_changes" ? item.admin_note : ""}/></label><PendingIconButton className="btn" label="Request changes from member" pendingLabel="Sending…">Request changes</PendingIconButton></form>
+              <form action={moderateSpotlightSubmission} className="content-menu-form"><input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value="rejected"/><label>Reason / private note<textarea name="admin_note" rows={2} maxLength={1000} defaultValue={item.status === "rejected" ? item.admin_note : ""}/></label><PendingIconButton className="btn" label="Decline submission" pendingLabel="Declining…">Decline</PendingIconButton></form>
+            </div>
           </article>)}</div>}
       </section>
     </div>
