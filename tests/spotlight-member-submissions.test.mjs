@@ -1,0 +1,64 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+test("member Spotlight uploads are authenticated, private, bounded and image-only", async () => {
+  const route = await readFile("src/app/api/spotlight-publication/route.ts", "utf8");
+  const migration = await readFile("supabase/migrations/20261203040000_spotlight_member_artwork_submissions.sql", "utf8");
+  assert.match(route, /supabase\.auth\.getUser\(\)/);
+  assert.match(route, /MAX_REQUEST_BYTES/);
+  assert.match(route, /total > MAX_REQUEST_BYTES/);
+  assert.match(route, /files\.length > 4/);
+  assert.match(route, /file\.size > MAX_IMAGE_BYTES/);
+  assert.match(route, /validImage/);
+  assert.match(route, /spotlight-submissions/);
+  assert.match(migration, /values \('spotlight-submissions',[\s\S]*false, 1048576/);
+  assert.match(migration, /spotlight_submissions_artwork_read_authorized/);
+  assert.match(migration, /private\.is_platform_admin/);
+  assert.match(migration, /validate_spotlight_submission_image_paths/);
+  assert.match(migration, /new\.user_id::text \|\| '\/' \|\| new\.id::text/);
+});
+
+test("pending member artwork is not public and approved artwork receives signed URLs", async () => {
+  const route = await readFile("src/app/api/spotlight-publication/route.ts", "utf8");
+  const migration = await readFile("supabase/migrations/20261203040000_spotlight_member_artwork_submissions.sql", "utf8");
+  assert.match(route, /createSignedUrls\(paths, 60 \* 60\)/);
+  assert.match(route, /\.eq\("status", "approved"\)/);
+  assert.match(migration, /public = false/);
+  assert.match(migration, /s\.user_id = \(select auth\.uid\(\)\) or s\.status = 'approved'/);
+});
+
+test("members can revise submissions after an admin requests changes", async () => {
+  const route = await readFile("src/app/api/spotlight-publication/route.ts", "utf8");
+  const form = await readFile("src/components/spotlight-publishing.tsx", "utf8");
+  const migration = await readFile("supabase/migrations/20261203040000_spotlight_member_artwork_submissions.sql", "utf8");
+  assert.match(route, /status", "request_changes"/);
+  assert.match(route, /submission_id/);
+  assert.match(route, /status: "pending"/);
+  assert.match(form, /Revise submission/);
+  assert.match(form, /Resubmit for review/);
+  assert.match(migration, /spotlight_submissions_member_resubmit/);
+});
+
+test("admin decisions generate private in-app approval, change-request and decline notifications", async () => {
+  const migration = await readFile("supabase/migrations/20261203040000_spotlight_member_artwork_submissions.sql", "utf8");
+  const action = await readFile("src/app/home/premium/spotlight-actions.ts", "utf8");
+  const notifications = await readFile("src/app/home/notifications/page.tsx", "utf8");
+  assert.match(action, /"approved", "rejected", "request_changes"/);
+  assert.match(migration, /spotlight_submission_approved/);
+  assert.match(migration, /spotlight_submission_changes_requested/);
+  assert.match(migration, /spotlight_submission_rejected/);
+  assert.match(migration, /after update of status/);
+  assert.match(notifications, /spotlight_submission_approved/);
+  assert.match(notifications, /spotlight_submission_changes_requested/);
+  assert.match(notifications, /spotlight_submission_rejected/);
+});
+
+test("ordinary Community posts remain separate from moderated official Spotlight submissions", async () => {
+  const home = await readFile("src/app/home/page.tsx", "utf8");
+  const form = await readFile("src/components/spotlight-publishing.tsx", "utf8");
+  assert.match(home, /CompressedImageForm action=\{createPost\}/);
+  assert.match(home, /Upload photo/);
+  assert.match(form, /Private until approved/);
+  assert.match(form, /Community Spotlight/);
+});
