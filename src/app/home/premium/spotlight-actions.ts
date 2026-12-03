@@ -4,6 +4,23 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
+type SpotlightStorageRemove = (bucket: string, paths: string[]) => Promise<{ error: { message: string } | null }>;
+
+/** Adapter boundary for deterministic tests of scoped Storage cleanup and retry behavior. */
+export async function removeSpotlightStoragePaths(
+  remove: SpotlightStorageRemove,
+  bucket: string,
+  paths: string[],
+): Promise<{ message: string } | null> {
+  if (!paths.length) return null;
+  try {
+    const { error } = await remove(bucket, paths);
+    return error ? { message: error.message } : null;
+  } catch (error) {
+    return { message: error instanceof Error ? error.message : "Storage removal failed unexpectedly" };
+  }
+}
+
 async function requireSpotlightAdmin() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -63,8 +80,8 @@ export async function deleteSpotlightCompanyReview(formData: FormData) {
 
   // Remove only the artwork explicitly attached to this one official post.
   // Keep the database record if Storage cleanup fails so the administrator can retry.
-  if (paths.length) {
-    const { error: cleanupError } = await supabase.storage.from("spotlight-official").remove(paths);
+  {
+    const cleanupError = await removeSpotlightStoragePaths((bucket, scopedPaths) => supabase.storage.from(bucket).remove(scopedPaths), "spotlight-official", paths);
     if (cleanupError) {
       await supabase.from("admin_content_deletion_audit").update({ outcome: "storage_failed", details: cleanupError.message }).eq("id", audit.id);
       console.error("[spotlight-delete] Artwork cleanup failed", { postId: id, error: cleanupError.message });
@@ -137,8 +154,8 @@ export async function deleteSpotlightSubmission(formData: FormData) {
   }).select("id").single();
   if (auditError || !audit) redirect("/home/premium/admin?spotlightError=Could%20not%20create%20the%20required%20deletion%20audit.%20Nothing%20was%20deleted.");
 
-  if (paths.length) {
-    const { error } = await supabase.storage.from("spotlight-submissions").remove(paths);
+  {
+    const error = await removeSpotlightStoragePaths((bucket, scopedPaths) => supabase.storage.from(bucket).remove(scopedPaths), "spotlight-submissions", paths);
     if (error) {
       await supabase.from("admin_content_deletion_audit").update({ outcome: "storage_failed", details: error.message }).eq("id", audit.id);
       redirect("/home/premium/admin?spotlightError=Artwork%20cleanup%20failed.%20The%20submission%20record%20was%20kept%20so%20you%20can%20retry.");
@@ -184,8 +201,8 @@ export async function retrySpotlightDeletionCleanup(formData: FormData) {
     : path.startsWith(`${audit.content_id}/`) && /^[0-9a-f-]{36}\/[A-Za-z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(path)));
   if (!safePaths || new Set(paths).size !== paths.length) redirect("/home/premium/admin?spotlightError=Stored%20artwork%20paths%20failed%20safety%20checks");
 
-  if (paths.length) {
-    const { error } = await supabase.storage.from(expectedBucket).remove(paths);
+  {
+    const error = await removeSpotlightStoragePaths((bucket, scopedPaths) => supabase.storage.from(bucket).remove(scopedPaths), expectedBucket, paths);
     if (error) {
       await supabase.from("admin_content_deletion_audit").update({ outcome: "storage_failed", details: error.message }).eq("id", audit.id);
       redirect("/home/premium/admin?spotlightError=Storage%20cleanup%20retry%20failed.%20The%20audit%20record%20has%20been%20retained.");
