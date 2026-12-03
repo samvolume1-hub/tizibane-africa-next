@@ -15,6 +15,66 @@ type Submission = {
 type CommunityPick = { id: string; category: string; title: string; public_url: string; note: string; created_at: string; image_urls?: string[] };
 type PublicationResponse = { authenticated: boolean; companyReviews: CompanyReview[]; communitySubmissions: CommunityPick[]; submissions: Submission[]; error?: string };
 
+function embeddedMediaSource(value: string) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:" || url.username || url.password) return null;
+    const host = url.hostname.toLowerCase();
+    const isHost = (domain: string) => host === domain || host.endsWith("." + domain);
+
+    if (host === "youtu.be" || isHost("youtube.com") || isHost("youtube-nocookie.com")) {
+      const parts = url.pathname.split("/").filter(Boolean);
+      const id = host === "youtu.be" ? parts[0] : url.searchParams.get("v") || (
+        ["embed", "shorts", "live", "v"].includes(parts[0] ?? "") ? parts[1] : ""
+      );
+      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
+      return { provider: "YouTube", src: `https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0` };
+    }
+
+    if (isHost("vimeo.com")) {
+      const id = url.pathname.split("/").filter(Boolean).find(part => /^\d+$/.test(part));
+      if (id) return { provider: "Vimeo", src: `https://player.vimeo.com/video/${id}` };
+    }
+
+    if (host === "dai.ly" || isHost("dailymotion.com")) {
+      const parts = url.pathname.split("/").filter(Boolean);
+      const id = host === "dai.ly" ? parts[0] : parts[0] === "video" ? parts[1] : "";
+      if (id && /^[A-Za-z0-9]+$/.test(id)) return { provider: "Dailymotion", src: `https://www.dailymotion.com/embed/video/${id}` };
+    }
+
+    if (isHost("open.spotify.com")) {
+      const parts = url.pathname.split("/").filter(Boolean);
+      if (["track", "album", "playlist", "episode", "show", "artist"].includes(parts[0] ?? "") && parts[1]) {
+        return { provider: "Spotify", src: `https://open.spotify.com/embed/${parts[0]}/${encodeURIComponent(parts[1])}` };
+      }
+    }
+
+    if (isHost("soundcloud.com") && url.pathname.split("/").filter(Boolean).length >= 2) {
+      return { provider: "SoundCloud", src: `https://w.soundcloud.com/player/?url=${encodeURIComponent(url.toString())}&auto_play=false&hide_related=true&show_comments=true&show_user=true&visual=true` };
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+export function SpotlightEmbeddedMedia({ url, title }: { url: string; title: string }) {
+  const source = embeddedMediaSource(url);
+  if (!source) return <div className={styles.embedUnavailable} role="note">
+    <strong>In-app playback is not available for this link.</strong>
+    <span>For videos and audio, use a supported YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link. Other websites cannot always be displayed inside TIZIBANE.</span>
+  </div>;
+  return <div className={styles.embeddedMedia}>
+    <div className={styles.embeddedMediaHeader}><span>{source.provider}</span><span>Plays inside TIZIBANE</span></div>
+    <div className={styles.embeddedMediaFrame}>
+      <iframe src={source.src} title={`${title} — ${source.provider} player`} loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen/>
+    </div>
+  </div>;
+}
+
 function OfficialReviewArtwork({ review, className }: { review: CompanyReview; className: string }) {
   const images = review.image_urls ?? [];
   const [activeIndex, setActiveIndex] = useState(0);
@@ -109,32 +169,54 @@ export function SpotlightCompanyReviews() {
   </section>;
 }
 
-function CommunitySpotlight({ items }: { items: CommunityPick[] }) {
+function CommunitySpotlight({ items, loading, error, onRetry }: { items: CommunityPick[]; loading: boolean; error: string; onRetry: () => void }) {
   return <section className={styles.communitySpotlight} aria-labelledby="community-spotlight-title">
     <div className={styles.companyHeading}><div><span className={styles.kicker}>MEMBER WORK · MODERATED</span><h2 id="community-spotlight-title">Community Spotlight</h2></div><span className={styles.companyPill}>Approved submissions</span></div>
     <p className={styles.companyIntro}>Selected work shared by TIZIBANE members. Every item is checked by the review team before it appears here.</p>
-    {items.length === 0 ? <p className={styles.companyEmpty}>Approved member submissions will appear here.</p> :
+    {loading ? <p className={styles.companyEmpty} role="status">Loading approved community work…</p> :
+      error ? <div className={styles.embedUnavailable} role="alert"><strong>Community Spotlight could not be loaded.</strong><span>{error}</span><button type="button" onClick={onRetry}>Try again</button></div> :
+      items.length === 0 ? <p className={styles.companyEmpty}>Approved member submissions will appear here.</p> :
       <div className={styles.communityPicks}>{items.map(item => <article className={styles.communityPick} key={item.id}>
-        <span>{item.category}</span><h3>{item.title}</h3>{item.image_urls?.length ? <div className={styles.communityPickImages}>{item.image_urls.map((url,index)=><img key={url} src={url} alt={`${item.title} — artwork ${index+1}`} loading="lazy"/> )}</div> : null}{item.note && <p>{item.note}</p>}
-        {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <a href={item.public_url} target="_blank" rel="noopener noreferrer">View original work ↗</a>}
+        <span>{item.category}</span><h3>{item.title}</h3>
+        {item.image_urls?.length ? <div className={styles.communityPickImages}>{item.image_urls.map((url,index)=><img key={url} src={url} alt={`${item.title} — artwork ${index+1}`} loading="lazy"/> )}</div> : null}
+        {item.note && <p>{item.note}</p>}
+        {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <SpotlightEmbeddedMedia url={item.public_url} title={item.title}/>}
       </article>)}</div>}
   </section>;
 }
 
-
 export function SpotlightCommunityPicks() {
   const [items, setItems] = useState<CommunityPick[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  async function refresh() {
+    setLoading(true);
+    setError("");
+    try {
+      const response = await fetch("/api/spotlight-publication?view=community", { cache: "no-store" });
+      const data = await response.json() as PublicationResponse;
+      if (!response.ok) throw new Error(data.error || "Approved member work could not be loaded.");
+      setItems(data.communitySubmissions ?? []);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Approved member work could not be loaded.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
   useEffect(() => {
-    let active = true;
-    fetch("/api/spotlight-publication?view=community", { cache: "no-store" })
-      .then(async response => {
-        const data = await response.json() as PublicationResponse;
-        if (response.ok && active) setItems(data.communitySubmissions ?? []);
-      })
-      .catch(() => undefined);
-    return () => { active = false; };
+    void refresh();
+    const onFocus = () => { if (document.visibilityState === "visible") void refresh(); };
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onFocus);
+    return () => {
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onFocus);
+    };
   }, []);
-  return <CommunitySpotlight items={items}/>;
+
+  return <CommunitySpotlight items={items} loading={loading} error={error} onRetry={() => void refresh()}/>;
 }
 
 export function SpotlightSubmissionCentre() {
@@ -249,7 +331,7 @@ export function SpotlightSubmissionCentre() {
       </label>
       {(title || publicUrl || note || previews.length > 0) && <div className={styles.submissionPreview}>
         <strong>Your private preview</strong><span>{category}</span><b>{title || "Your title will appear here"}</b>
-        {note && <p>{note}</p>}{publicUrl.startsWith("https://") && <a href={publicUrl} target="_blank" rel="noopener noreferrer">Open your supplied link ↗</a>}
+        {note && <p>{note}</p>}{publicUrl.startsWith("https://") && <SpotlightEmbeddedMedia url={publicUrl} title={title || "Your submission"}/>}
       </div>}
       <div className={styles.submitControls}>
         <span className={styles.channelHint}>{authenticated === false ? "Sign in is required to submit." : authenticated ? "Signed-in members can submit for review." : "Checking your sign-in…"}</span>
