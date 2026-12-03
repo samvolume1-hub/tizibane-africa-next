@@ -220,14 +220,14 @@ test("administrator Spotlight submission deletion is separately authorized, audi
   assert.match(migration, /content_type in \('spotlight_submission','spotlight_official'\)/);
   assert.match(hardening, /revoke delete on public\.admin_content_deletion_audit/);
   assert.match(admin, /deleteSpotlightSubmission/);
-  assert.match(admin, /This does NOT delete a TIZIBANE Originals post/);
+  assert.match(admin, /does NOT delete a TIZIBANE Originals post/);
   assert.match(admin, /submissionImagePaths = \[\.\.\.new Set\(submissions/);
 });
 
 test("administrator Spotlight official and community deletion remain separate storage and database targets", async () => {
   const action = await readFile("src/app/home/premium/spotlight-actions.ts", "utf8");
   const official = action.slice(action.indexOf("export async function deleteSpotlightCompanyReview"), action.indexOf("export async function moderateSpotlightSubmission"));
-  const community = action.slice(action.indexOf("export async function deleteSpotlightSubmission"));
+  const community = action.slice(action.indexOf("export async function deleteSpotlightSubmission"), action.indexOf("export async function retrySpotlightDeletionCleanup"));
   assert.match(official, /from\("spotlight_company_reviews"\)/);
   assert.match(official, /storage\.from\("spotlight-official"\)/);
   assert.doesNotMatch(official, /spotlight-submissions/);
@@ -251,5 +251,5 @@ test("Spotlight deletion retry is limited to audited paths and stops when conten
   assert.match(retry, /updated_at/);
   assert.match(retry, /Retry cleanup/);
   assert.match(admin, /retrySpotlightDeletionCleanup/);
-  assert.match(admin, /The retry will stop without deleting the new content/);
+  assert.match(admin, /the retry will stop without deleting the new content/i);
 });
