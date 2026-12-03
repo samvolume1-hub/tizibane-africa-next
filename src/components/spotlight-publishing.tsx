@@ -199,6 +199,7 @@ export function ShareSpotlightButton({ id, title, note = "", sharePath }: { id: 
       <span aria-hidden="true">↗</span> Share
     </button>
     {open && <div className={styles.spotlightSharePanel} aria-label="Share Spotlight content">
+      <input className={styles.spotlightShareUrl} readOnly value={shareUrl} onFocus={event => event.currentTarget.select()} aria-label="Spotlight share link" />
       <button type="button" onClick={() => void copyLink()}>{copied ? "Link copied" : "Copy link"}</button>
       <a href={`https://wa.me/?text=${encodedText}%20${encodedUrl}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`} target="_blank" rel="noopener noreferrer">Facebook</a>
