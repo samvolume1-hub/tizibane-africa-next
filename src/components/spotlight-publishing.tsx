@@ -15,7 +15,15 @@ type Submission = {
 type CommunityPick = { id: string; category: string; title: string; public_url: string; note: string; created_at: string; image_urls?: string[] };
 type PublicationResponse = { authenticated: boolean; companyReviews: CompanyReview[]; communitySubmissions: CommunityPick[]; submissions: Submission[]; error?: string };
 
-function embeddedMediaSource(value: string) {
+type EmbeddedMediaSource = {
+  provider: string;
+  src: string | null;
+  openUrl: string;
+  youtubeLikeUrl?: string | null;
+  youtubeSubscribeUrl?: string | null;
+};
+
+function embeddedMediaSource(value: string): EmbeddedMediaSource | null {
   try {
     const url = new URL(value);
     if (url.protocol !== "https:" || url.username || url.password) return null;
@@ -27,30 +35,52 @@ function embeddedMediaSource(value: string) {
       const id = host === "youtu.be" ? parts[0] : url.searchParams.get("v") || (
         ["embed", "shorts", "live", "v"].includes(parts[0] ?? "") ? parts[1] : ""
       );
-      if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
-      return { provider: "YouTube", src: `https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0` };
+      if (id && /^[A-Za-z0-9_-]{11}$/.test(id)) {
+        const watchUrl = `https://www.youtube.com/watch?v=${id}`;
+        return {
+          provider: "YouTube",
+          src: `https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0`,
+          openUrl: watchUrl,
+          youtubeLikeUrl: watchUrl,
+          youtubeSubscribeUrl: null,
+        };
+      }
+
+      const channelMatch = url.pathname.match(/^\/(@[A-Za-z0-9._-]{3,30}|(?:channel|c|user)\/[A-Za-z0-9._-]+)(?:\/(?:videos|shorts|streams|live|featured|community|about|playlists))?\/?$/);
+      if (channelMatch) {
+        const channelUrl = `https://www.youtube.com/${channelMatch[1]}`;
+        return {
+          provider: "YouTube",
+          src: null,
+          openUrl: channelUrl,
+          youtubeLikeUrl: null,
+          youtubeSubscribeUrl: `${channelUrl}?sub_confirmation=1`,
+        };
+      }
+      return null;
     }
 
     if (isHost("vimeo.com")) {
       const id = url.pathname.split("/").filter(Boolean).find(part => /^\d+$/.test(part));
-      if (id) return { provider: "Vimeo", src: `https://player.vimeo.com/video/${id}` };
+      if (id) return { provider: "Vimeo", src: `https://player.vimeo.com/video/${id}`, openUrl: `https://vimeo.com/${id}` };
     }
 
     if (host === "dai.ly" || isHost("dailymotion.com")) {
       const parts = url.pathname.split("/").filter(Boolean);
       const id = host === "dai.ly" ? parts[0] : parts[0] === "video" ? parts[1] : "";
-      if (id && /^[A-Za-z0-9]+$/.test(id)) return { provider: "Dailymotion", src: `https://www.dailymotion.com/embed/video/${id}` };
+      if (id && /^[A-Za-z0-9]+$/.test(id)) return { provider: "Dailymotion", src: `https://www.dailymotion.com/embed/video/${id}`, openUrl: `https://www.dailymotion.com/video/${id}` };
     }
 
     if (isHost("open.spotify.com")) {
       const parts = url.pathname.split("/").filter(Boolean);
       if (["track", "album", "playlist", "episode", "show", "artist"].includes(parts[0] ?? "") && parts[1]) {
-        return { provider: "Spotify", src: `https://open.spotify.com/embed/${parts[0]}/${encodeURIComponent(parts[1])}` };
+        const openUrl = `https://open.spotify.com/${parts[0]}/${encodeURIComponent(parts[1])}`;
+        return { provider: "Spotify", src: `https://open.spotify.com/embed/${parts[0]}/${encodeURIComponent(parts[1])}`, openUrl };
       }
     }
 
     if (isHost("soundcloud.com") && url.pathname.split("/").filter(Boolean).length >= 2) {
-      return { provider: "SoundCloud", src: `https://w.soundcloud.com/player/?url=${encodeURIComponent(url.toString())}&auto_play=false&hide_related=true&show_comments=true&show_user=true&visual=true` };
+      return { provider: "SoundCloud", src: `https://w.soundcloud.com/player/?url=${encodeURIComponent(url.toString())}&auto_play=false&hide_related=true&show_comments=true&show_user=true&visual=true`, openUrl: url.toString() };
     }
   } catch {
     return null;
@@ -65,13 +95,26 @@ export function SpotlightEmbeddedMedia({ url, title }: { url: string; title: str
     <span>For videos and audio, use a supported YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link. Other websites cannot always be displayed inside TIZIBANE.</span>
   </div>;
   return <div className={styles.embeddedMedia}>
-    <div className={styles.embeddedMediaHeader}><span>{source.provider}</span><span>Plays inside TIZIBANE</span></div>
-    <div className={styles.embeddedMediaFrame}>
+    <div className={styles.embeddedMediaHeader}><span>{source.provider}</span><span>{source.src ? "Plays inside TIZIBANE" : "Open channel on YouTube"}</span></div>
+    {source.src && <div className={styles.embeddedMediaFrame}>
       <iframe src={source.src} title={`${title} — ${source.provider} player`} loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen/>
+    </div>}
+    <div className={styles.providerActions} aria-label={`${source.provider} actions`}>
+      {source.provider === "YouTube" ? <>
+        {source.youtubeLikeUrl
+          ? <a href={source.youtubeLikeUrl} target="_blank" rel="noopener noreferrer">Like on YouTube ↗</a>
+          : <span className={styles.providerActionDisabled} aria-disabled="true" title="A video link is required to like a video">Like unavailable</span>}
+        {source.youtubeSubscribeUrl
+          ? <a href={source.youtubeSubscribeUrl} target="_blank" rel="noopener noreferrer">Subscribe on YouTube ↗</a>
+          : <span className={styles.providerActionDisabled} aria-disabled="true" title="A channel link is required to subscribe">Subscribe unavailable</span>}
+      </> : <a href={source.openUrl} target="_blank" rel="noopener noreferrer">Open on {source.provider} ↗</a>}
     </div>
+    <p className={styles.providerActionNote}>{source.provider === "YouTube"
+      ? "These links open YouTube. Sign in there and confirm the action yourself; TIZIBANE does not like or subscribe on your behalf."
+      : `TIZIBANE only provides the supported ${source.provider} playback and open action. Provider account actions are not available here.`}</p>
   </div>;
 }
 

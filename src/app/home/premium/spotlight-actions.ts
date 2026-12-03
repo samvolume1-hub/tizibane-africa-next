@@ -13,11 +13,12 @@ async function requireSpotlightAdmin() {
   return { supabase, user };
 }
 function validId(value: string) { return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value); }
-function refreshSpotlight() {
+function refreshSpotlight(officialId?: string) {
   revalidatePath("/home");
   revalidatePath("/");
   revalidatePath("/home/connect");
   revalidatePath("/home/premium/admin");
+  if (officialId) revalidatePath(`/spotlight/official/${officialId}`);
 }
 
 export async function setSpotlightCompanyReviewStatus(formData: FormData) {
@@ -37,35 +38,55 @@ export async function setSpotlightCompanyReviewStatus(formData: FormData) {
     status, published_at: status === "published" ? now : null, updated_at: now,
   }).eq("id", id).select("id").maybeSingle();
   if (error || !data) redirect("/home/premium/admin?spotlightError=Could%20not%20update%20company%20review");
-  refreshSpotlight();
+  refreshSpotlight(id);
   redirect("/home/premium/admin?spotlight=company-updated");
 }
 
-export async function deleteExpiredSpotlightCompanyReview(formData: FormData) {
+export async function deleteSpotlightCompanyReview(formData: FormData) {
   const { supabase } = await requireSpotlightAdmin();
   const id = String(formData.get("id") ?? "");
   if (!validId(id)) redirect("/home/premium/admin?spotlightError=Invalid%20Spotlight%20record");
+
   const { data: review, error: readError } = await supabase.from("spotlight_company_reviews")
-    .select("expires_at,image_paths").eq("id", id).maybeSingle();
-  if (readError || !review) redirect("/home/premium/admin?spotlightError=Expired%20Spotlight%20could%20not%20be%20found");
-  if (!review.expires_at || new Date(review.expires_at).getTime() > Date.now()) {
-    redirect("/home/premium/admin?spotlightError=Only%20expired%20Spotlights%20can%20be%20permanently%20deleted%20here");
+    .select("id,title,image_paths,updated_at").eq("id", id).maybeSingle();
+  if (readError || !review) redirect("/home/premium/admin?spotlightError=Spotlight%20post%20could%20not%20be%20found");
+
+  const paths = review.image_paths;
+  if (!Array.isArray(paths) || paths.some((path: unknown) =>
+    typeof path !== "string" || !path.startsWith(`${id}/`) || path.includes("..") || path.startsWith("/")
+  ) || new Set(paths).size !== paths.length) {
+    redirect("/home/premium/admin?spotlightError=Artwork%20references%20failed%20safety%20checks.%20No%20content%20was%20deleted.");
   }
 
-  const paths = (review.image_paths ?? []) as string[];
+  // Remove only the artwork explicitly attached to this one official post.
+  // Keep the database record if Storage cleanup fails so the administrator can retry.
   if (paths.length) {
     const { error: cleanupError } = await supabase.storage.from("spotlight-official").remove(paths);
     if (cleanupError) {
-      redirect("/home/premium/admin?spotlightError=Carousel%20images%20could%20not%20be%20removed.%20The%20expired%20record%20has%20been%20kept%20so%20you%20can%20retry.");
+      console.error("[spotlight-delete] Artwork cleanup failed", { postId: id, error: cleanupError.message });
+      // Storage may have removed some objects before returning an error. Hide the post
+      // while keeping its row and remaining paths available for a safe administrator retry.
+      const { error: archiveError } = await supabase.from("spotlight_company_reviews")
+        .update({ status: "archived", updated_at: new Date().toISOString() }).eq("id", id);
+      if (archiveError) console.error("[spotlight-delete] Could not hide post after artwork cleanup failure", { postId: id, error: archiveError.message });
+      refreshSpotlight(id);
+      redirect("/home/premium/admin?spotlightError=Artwork%20cleanup%20was%20incomplete.%20The%20post%20has%20been%20archived%20where%20possible%20and%20remains%20available%20for%20administrator%20retry.");
     }
   }
 
   const { data: deleted, error: deleteError } = await supabase.from("spotlight_company_reviews")
-    .delete().eq("id", id).select("id").maybeSingle();
+    .delete().eq("id", id).eq("updated_at", review.updated_at).select("id").maybeSingle();
   if (deleteError || !deleted) {
-    redirect("/home/premium/admin?spotlightError=Images%20were%20removed%20but%20the%20expired%20Spotlight%20record%20could%20not%20be%20deleted.%20Please%20retry.");
+    console.error("[spotlight-delete] Database deletion failed after artwork cleanup", { postId: id, error: deleteError?.message });
+    // Keep a failed deletion out of public Spotlight while retaining its admin retry control.
+    const { error: archiveError } = await supabase.from("spotlight_company_reviews")
+      .update({ status: "archived", updated_at: new Date().toISOString() }).eq("id", id);
+    if (archiveError) console.error("[spotlight-delete] Could not hide post after failed deletion", { postId: id, error: archiveError.message });
+    refreshSpotlight(id);
+    redirect("/home/premium/admin?spotlightError=Artwork%20was%20removed%20but%20the%20post%20record%20could%20not%20be%20deleted.%20It%20has%20been%20archived%20where%20possible%20and%20remains%20available%20for%20administrator%20retry.");
   }
-  refreshSpotlight();
+
+  refreshSpotlight(id);
   redirect("/home/premium/admin?spotlight=company-deleted");
 }
 
