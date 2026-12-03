@@ -79,37 +79,37 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
   return <main className="app-layout"><CommunityNavigation active="premium" /><section className="app-main">
     <header className="topbar"><Link href="/home/premium" className="back-link">← Marketplace</Link><span className="muted">PLATFORM ADMINISTRATOR</span></header>
     <div className="app-content premium-content">
-      <section className="premium-admin-heading"><span className="eyebrow">ROYALTY CONTROL CENTRE</span><h1>Premium advertising</h1><p>Create client listings, confirm payment and publish advertisements for the TIZIBANE community.</p></section>
+      <section className="premium-admin-heading"><span className="eyebrow">ROYALTY CONTROL CENTRE</span><h1>Premium advertising</h1><p>Create listings, confirm payment and publish ads.</p></section>
       {params.welcome && <div className="notice" role="status">Logged in successfully. Welcome back!</div>}
       <section className="premium-admin-form">
-        <div className="feed-heading"><div><span className="eyebrow">NEW CLIENT ADVERTISEMENT</span><h2>Create product canvas</h2></div><span className="muted">Administrator only</span></div>
+        <div className="feed-heading"><div><span className="eyebrow">NEW LISTING</span><h2>Create listing</h2></div><span className="muted">ADMIN ONLY</span></div>
         <CompressedImageForm action={createPremiumProduct} className="premium-listing-form">
           <label>Seller type<select name="seller_type" required defaultValue="business"><option value="business">Business</option><option value="individual">Individual</option></select></label>
           <label>Product name<input name="product_name" required maxLength={120} placeholder="e.g. Handmade leather handbag"/></label>
           <label>Category<select name="category" defaultValue="Fashion"><option>Fashion</option><option>Shoes & Accessories</option><option>Beauty & Cosmetics</option><option>Electronics</option><option>Furniture & Home</option><option>Food & Catering</option><option>Art & Crafts</option><option>Services</option><option>Other</option></select></label>
           <label>Price in ZMW (optional)<input name="price_zmw" type="number" min="0" step="0.01" placeholder="e.g. 450"/></label>
-          <label>Seller / contact name<input name="seller_name" required maxLength={100} placeholder="Name shown to customers"/></label>
+          <label>Seller name<input name="seller_name" required maxLength={100} placeholder="Name shown to customers"/></label>
           <label>Business name (required for businesses)<input name="business_name" maxLength={120} placeholder="Business or shop name"/></label>
           <label>Seller location<input name="seller_location" maxLength={120} placeholder="Town / area"/></label>
           <label>Seller WhatsApp number<input name="whatsapp_number" required placeholder="e.g. +260 97 000 0000"/></label>
-          <label>Contact email (optional)<input name="contact_email" type="email" maxLength={254} placeholder="seller@example.com"/></label>
-          <label className="premium-form-full">Product description<textarea name="description" rows={4} maxLength={1200} placeholder="Describe the product, key features and useful details…"/></label>
-          <label className="premium-form-full">Product photographs <span className="muted">(2–4 photos · JPG, PNG or WebP · optimized toward 1 MB each · maximum 2 MB each)</span><input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required/></label>
-          <p className="premium-form-full premium-form-hint">Listings are saved as unpaid drafts. After you verify the client's payment, use Publish below to mark the payment as confirmed and set the advertising period. Do not publish until payment has actually been received.</p>
-          <PendingIconButton className="btn btn-primary premium-form-full" label="Save product as draft" pendingLabel="Saving…">Save product as draft</PendingIconButton>
+          <label>Email (optional)<input name="contact_email" type="email" maxLength={254} placeholder="seller@example.com"/></label>
+          <label className="premium-form-full">Description<textarea name="description" rows={4} maxLength={1200} placeholder="Describe the product, key features and useful details…"/></label>
+          <label className="premium-form-full">Photos <span className="muted">(2–4 · JPG, PNG or WebP · 1 MB aim · 2 MB max each)</span><input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required/></label>
+          <p className="premium-form-full premium-form-hint">Saved as unpaid drafts. Confirm payment before publishing. Publishing marks the listing as paid and starts its ad period.</p>
+          <PendingIconButton className="btn btn-primary premium-form-full" label="Save draft" pendingLabel="Saving…">Save draft</PendingIconButton>
         </CompressedImageForm>
       </section>
-      {params.created && <div className="notice" role="status">Your listing and photos have been saved as a draft. Confirm payment before publishing.</div>}
-      {params.published && <div className="notice" role="status">The listing is now published and marked as paid.</div>}
-      {params.paused && <div className="notice" role="status">The listing has been paused.</div>}
-      {params.featured && <div className="notice" role="status">The featured placement has been updated.</div>}
-      {params.deleted && <div className="notice" role="status">The listing has been deleted from the database.</div>}
-      {params.updated && <div className="notice" role="status">{params.updated === "photos" ? "The product photographs have been replaced." : "The listing details have been updated."}</div>}
-      {params.cleanup && <div className="notice" role="alert">The database change succeeded, but one or more old images could not be removed from storage. Please review the listing's image storage.</div>}
+      {params.created && <div className="notice" role="status">Draft saved. Confirm payment before publishing.</div>}
+      {params.published && <div className="notice" role="status">Listing published and marked as paid.</div>}
+      {params.paused && <div className="notice" role="status">Listing paused.</div>}
+      {params.featured && <div className="notice" role="status">Featured placement updated.</div>}
+      {params.deleted && <div className="notice" role="status">Listing deleted.</div>}
+      {params.updated && <div className="notice" role="status">{params.updated === "photos" ? "Photos replaced." : "Listing updated."}</div>}
+      {params.cleanup && <div className="notice" role="alert">Listing updated, but some old photos remain in storage. Review the listing's files.</div>}
       {params.error && <div className="notice" role="alert">{params.error}</div>}
       <section className="premium-admin-list">
-        <div className="feed-heading"><div><span className="eyebrow">LISTING MANAGEMENT</span><h2>Client advertisements</h2></div><span className="muted">{products.length} records · newest first</span></div>
-        {products.length === 0 ? <div className="empty-state"><h3>No product listings yet</h3><p>New client advertisements will appear here after you save them.</p></div> :
+        <div className="feed-heading"><div><span className="eyebrow">LISTINGS</span><h2>Listings</h2></div><span className="muted">{products.length} listings · newest first</span></div>
+        {products.length === 0 ? <div className="empty-state"><h3>No listings yet</h3><p>Saved listings will appear here.</p></div> :
         <div className="premium-admin-items">{products.map(product => <article className="premium-admin-item" key={product.id}>
           <div><strong>{product.product_name}</strong><p>{product.seller_type === "business" ? product.business_name : product.seller_name} · {product.category}{product.price_zmw !== null ? ` · K${Number(product.price_zmw).toFixed(2)}` : ""}</p><span className={`premium-status premium-status-${product.status}`}>{product.status.replace("_"," ")}</span> <span className="premium-status">Payment: {product.payment_status}</span><small>Added {new Date(product.created_at).toLocaleDateString("en-ZM")}</small></div>
           <div className="premium-admin-actions">
@@ -150,7 +150,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
       </section>
 
       <section className="premium-admin-form" aria-labelledby="spotlight-company-admin-title">
-        <div className="feed-heading"><div><span className="eyebrow">PUBLIC SPOTLIGHT · ADMIN ONLY</span><h2 id="spotlight-company-admin-title">Publish a TIZIBANE original feature</h2></div><span className="muted">Four-image carousel · Administrator only</span></div>
+        <div className="feed-heading"><div><span className="eyebrow">PUBLIC SPOTLIGHT · ADMIN ONLY</span><h2 id="spotlight-company-admin-title">Publish a TIZIBANE original feature</h2></div><span className="muted">Four-image carousel · ADMIN ONLY</span></div>
         <SpotlightImageForm>
           <label>Feature title<input name="title" required minLength={3} maxLength={140} placeholder="A strong headline for the official feature"/></label>
           <label>Company name<input name="company_name" defaultValue="TIZIBANE" required maxLength={100}/></label>
