@@ -58,7 +58,7 @@ export function NotificationSoundSettings() {
 
       <div style={{ display: "grid", gap: 12 }}>
         <label style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, padding: "12px 14px", borderRadius: 13, background: "rgba(255,255,255,.055)" }}>
-          <span><strong style={{ display: "block", fontSize: 14 }}>Gentle sounds</strong><small style={{ color: "rgba(255,255,255,.62)" }}>Messages, groups and events</small></span>
+          <span><strong style={{ display: "block", fontSize: 14 }}>Gentle sounds</strong><small style={{ color: "rgba(255,255,255,.62)" }}>Messages, reactions, groups and events</small></span>
           <input aria-label="Enable notification sounds" type="checkbox" checked={preferences.soundEnabled} onChange={(event) => {
             const enabled = event.target.checked;
             update({ soundEnabled: enabled });
@@ -91,7 +91,7 @@ export function NotificationSoundSettings() {
         <button type="button" onClick={() => vibrateForNotification()} style={buttonStyle}>Test six-pulse vibration</button>
       </div>
       <p role="status" style={{ margin: "13px 0 0", color: "rgba(255,255,255,.55)", fontSize: 11, lineHeight: 1.5 }}>
-        Tap a preview once to allow sound. Vibration depends on your device and browser.
+        Tap a preview once to allow sound. Vibration depends on your device and browser. Some phones and browsers do not support it.
       </p>
     </section>
   );
