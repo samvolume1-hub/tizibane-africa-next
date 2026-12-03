@@ -1,0 +1,87 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const postcss = require("postcss");
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const css = readFileSync(resolve(root, "src/app/simple-soft-delightful.css"), "utf8");
+const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+
+function luminance(hex) {
+  const channels = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const linear = channels.map((v) => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+}
+function contrast(a, b) {
+  const x = luminance(a.replace("#", ""));
+  const y = luminance(b.replace("#", ""));
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+
+test("refinement stylesheet parses and loads after the existing style stack", () => {
+  const parsed = postcss.parse(css, { from: "src/app/simple-soft-delightful.css" });
+  assert.ok(parsed.nodes.length > 0);
+  assert.ok(layout.indexOf("./simple-soft-delightful.css") > layout.indexOf("./middle-content-button-sculpting.css"));
+});
+
+test("every refinement selector is scoped to authenticated app content", () => {
+  const parsed = postcss.parse(css);
+  parsed.walkRules((rule) => {
+    for (const selector of rule.selectors) {
+      assert.ok(selector.includes(".app-layout"), "Unscoped selector: " + selector);
+    }
+  });
+  assert.doesNotMatch(css, /\.tizibane-landing|\.login-page|\.auth-page/);
+});
+
+test("light and dark text and primary controls meet WCAG AA contrast", () => {
+  assert.ok(contrast("#302c35", "#f2f1f4") >= 4.5);
+  assert.ok(contrast("#6c6671", "#ffffff") >= 4.5);
+  assert.ok(contrast("#ffffff", "#756782") >= 4.5);
+  assert.ok(contrast("#f7f5f8", "#19191f") >= 4.5);
+  assert.ok(contrast("#c5c0ca", "#26262e") >= 4.5);
+});
+
+test("navigation refinements change colours only, not layout or destinations", () => {
+  const parsed = postcss.parse(css);
+  const allowed = new Set(["border-color", "background-color", "background-image", "background", "color", "-webkit-text-fill-color"]);
+  parsed.walkRules((rule) => {
+    if (!rule.selector.includes('nav[aria-label="Main navigation"]') &&
+        !rule.selector.includes('nav[aria-label="Mobile navigation"]') &&
+        !rule.selector.includes('nav[aria-label="More community destinations"]')) return;
+    rule.walkDecls((decl) => assert.ok(allowed.has(decl.prop), "Navigation geometry changed: " + decl.prop));
+  });
+  assert.doesNotMatch(css, /nav\[aria-label="(?:Main navigation|Mobile navigation|More community destinations)"\][^{]*\{[^}]*grid-template|nav\[aria-label="(?:Main navigation|Mobile navigation|More community destinations)"\][^{]*\{[^}]*min-height/s);
+});
+
+test("cards, controls and fields use the softer rounded design", () => {
+  assert.match(css, /border-radius: 20px !important/);
+  assert.match(css, /--tz-button-radius: 16px/);
+  assert.match(css, /border-radius: 14px !important/);
+  assert.match(css, /--tz-page: #f2f1f4/);
+  assert.match(css, /--tz-page: #19191f/);
+  assert.match(css, /--tz-accent: #756782/);
+  assert.match(css, /--tz-accent: #b8acbf/);
+});
+
+test("call screen styles are excluded and reduced motion is respected", () => {
+  assert.match(css, /body:not\(\.tizibane-call-active\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+});
+
+test("the simplified copy keeps essential privacy and upload limits clear", () => {
+  const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
+  const profile = readFileSync(resolve(root, "src/app/home/profile/page.tsx"), "utf8");
+  const group = readFileSync(resolve(root, "src/app/home/groups/[id]/page.tsx"), "utf8");
+  const blocked = readFileSync(resolve(root, "src/app/home/blocked/page.tsx"), "utf8");
+  assert.match(home, /Stories will appear here\./);
+  assert.match(home, /Add a caption or share text only\./);
+  assert.match(profile, /Your country stays private/);
+  assert.match(profile, /Blocked and muted members are excluded/);
+  assert.match(group, /2 MB max/);
+  assert.match(blocked, /Blocked people can't see your profile/);
+});
