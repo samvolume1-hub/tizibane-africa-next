@@ -166,8 +166,8 @@ test("official Spotlight deletion is admin-only, scoped to its own artwork, and 
   const admin = await readFile("src/app/home/premium/admin/page.tsx", "utf8");
   const deletion = actions.slice(actions.indexOf("export async function deleteSpotlightCompanyReview"), actions.indexOf("export async function moderateSpotlightSubmission"));
   assert.match(deletion, /requireSpotlightAdmin\(\)/);
-  assert.match(deletion, /from\("spotlight_company_reviews"\)[\s\S]*?\.select\("id,title,image_paths,updated_at"\)/);
-  assert.match(deletion, /storage\.from\("spotlight-official"\)\.remove\(paths\)/);
+  assert.match(deletion, /from\("spotlight_company_reviews"\)[\s\S]*?\.select\("id,title,status,image_paths,updated_at"\)/);
+  assert.match(deletion, /removeSpotlightStoragePaths\([\s\S]*?"spotlight-official", paths\)/);
   assert.match(deletion, /path\.startsWith\(\x60\$\{id\}\/\x60\)/);
   assert.match(deletion, /\.delete\(\)\.eq\("id", id\)\.eq\("updated_at", review\.updated_at\)/);
   assert.match(deletion, /if \(cleanupError\)[\s\S]*?Artwork%20cleanup%20was%20incomplete[\s\S]*?status: "archived"/);
@@ -194,4 +194,126 @@ test("Spotlight provider controls hand YouTube actions to YouTube and never clai
   assert.match(media, /TIZIBANE does not like or subscribe on your behalf/);
   assert.doesNotMatch(media, /Liked successfully|Subscribed successfully|setLiked|setSubscribed/);
   assert.match(media, /Open on \{source\.provider\}/);
+});
+
+
+test("administrator Spotlight submission deletion is separately authorized, audited, path-scoped and concurrency-safe", async () => {
+  const action = await readFile("src/app/home/premium/spotlight-actions.ts", "utf8");
+  const migration = await readFile("supabase/migrations/20261203100000_admin_content_deletion_audit.sql", "utf8");
+  const hardening = await readFile("supabase/migrations/20261203103000_harden_spotlight_deletion.sql", "utf8");
+  const admin = await readFile("src/app/home/premium/admin/page.tsx", "utf8");
+  const deletion = action.slice(action.indexOf("export async function deleteSpotlightSubmission"));
+  assert.match(deletion, /requireSpotlightAdmin\(\)/);
+  assert.match(deletion, /from\("spotlight_submissions"\)/);
+  assert.match(deletion, /removeSpotlightStoragePaths\([\s\S]*?"spotlight-submissions", paths\)/);
+  assert.match(deletion, /admin_delete_spotlight_submission/);
+  assert.match(deletion, /p_expected_updated_at: submission\.updated_at/);
+  assert.match(deletion, /content_type: "spotlight_submission"/);
+  assert.match(deletion, /outcome: "started"/);
+  assert.match(deletion, /outcome: "completed"/);
+  assert.match(hardening, /delete from public\.notifications/);
+  assert.match(hardening, /n\.recipient_id = v_user_id/);
+  assert.match(hardening, /n\.subject_id = p_submission_id/);
+  assert.match(hardening, /for update/);
+  assert.match(hardening, /private\.is_platform_admin/);
+  assert.match(migration, /enable row level security/);
+  assert.match(migration, /content_type in \('spotlight_submission','spotlight_official'\)/);
+  assert.match(hardening, /revoke delete on public\.admin_content_deletion_audit/);
+  assert.match(admin, /deleteSpotlightSubmission/);
+  assert.match(admin, /does NOT delete a TIZIBANE Originals post/);
+  assert.match(admin, /submissionImagePaths = \[\.\.\.new Set\(submissions/);
+});
+
+test("administrator Spotlight official and community deletion remain separate storage and database targets", async () => {
+  const action = await readFile("src/app/home/premium/spotlight-actions.ts", "utf8");
+  const official = action.slice(action.indexOf("export async function deleteSpotlightCompanyReview"), action.indexOf("export async function moderateSpotlightSubmission"));
+  const community = action.slice(action.indexOf("export async function deleteSpotlightSubmission"), action.indexOf("export async function retrySpotlightDeletionCleanup"));
+  assert.match(official, /from\("spotlight_company_reviews"\)/);
+  assert.match(official, /removeSpotlightStoragePaths\([\s\S]*?"spotlight-official", paths\)/);
+  assert.doesNotMatch(official, /spotlight-submissions/);
+  assert.match(community, /from\("spotlight_submissions"\)/);
+  assert.match(community, /removeSpotlightStoragePaths\([\s\S]*?"spotlight-submissions", paths\)/);
+  assert.doesNotMatch(community, /spotlight-official/);
+});
+
+
+test("Spotlight deletion retry is limited to audited paths and stops when content artwork changes", async () => {
+  const action = await readFile("src/app/home/premium/spotlight-actions.ts", "utf8");
+  const admin = await readFile("src/app/home/premium/admin/page.tsx", "utf8");
+  const retry = action.slice(action.indexOf("export async function retrySpotlightDeletionCleanup"));
+  assert.match(retry, /requireSpotlightAdmin\(\)/);
+  assert.match(retry, /\["storage_failed","database_failed"\]/);
+  assert.match(retry, /audit\.storage_bucket !== expectedBucket/);
+  assert.match(retry, /new Set\(paths\)\.size !== paths\.length/);
+  assert.match(retry, /JSON\.stringify\(review\.image_paths/);
+  assert.match(retry, /JSON\.stringify\(submission\.image_paths/);
+  assert.match(retry, /admin_delete_spotlight_submission/);
+  assert.match(retry, /updated_at/);
+  assert.match(admin, /Retry cleanup/);
+  assert.match(admin, /retrySpotlightDeletionCleanup/);
+  assert.match(admin, /the retry will stop without deleting the new content/i);
+});
+
+
+test("Spotlight Storage removal adapter scopes bucket and exact paths and reports success", async () => {
+  const { removeSpotlightStoragePaths } = await import("../src/lib/spotlight-storage-cleanup.ts");
+  const calls = [];
+  const result = await removeSpotlightStoragePaths(async (bucket, paths) => {
+    calls.push({ bucket, paths });
+    return { error: null };
+  }, "spotlight-submissions", ["member-id/submission-id/artwork.webp"]);
+  assert.equal(result, null);
+  assert.deepEqual(calls, [{ bucket: "spotlight-submissions", paths: ["member-id/submission-id/artwork.webp"] }]);
+});
+
+test("Spotlight Storage removal adapter preserves failure details and succeeds on retry of the same scope", async () => {
+  const { removeSpotlightStoragePaths } = await import("../src/lib/spotlight-storage-cleanup.ts");
+  const attempts = [];
+  let attempt = 0;
+  const remove = async (bucket, paths) => {
+    attempts.push({ bucket, paths });
+    attempt += 1;
+    return attempt === 1 ? { error: { message: "simulated Storage outage" } } : { error: null };
+  };
+  const first = await removeSpotlightStoragePaths(remove, "spotlight-submissions", ["member-id/submission-id/artwork.webp"]);
+  const retry = await removeSpotlightStoragePaths(remove, "spotlight-submissions", ["member-id/submission-id/artwork.webp"]);
+  assert.deepEqual(first, { message: "simulated Storage outage" });
+  assert.equal(retry, null);
+  assert.equal(attempts.length, 2);
+  assert.deepEqual(attempts[0], attempts[1]);
+});
+
+test("Spotlight Storage removal adapter handles thrown failures and does not call Storage for empty paths", async () => {
+  const { removeSpotlightStoragePaths } = await import("../src/lib/spotlight-storage-cleanup.ts");
+  const thrown = await removeSpotlightStoragePaths(async () => { throw new Error("network unavailable"); }, "spotlight-official", ["official-id/image.webp"]);
+  const empty = await removeSpotlightStoragePaths(async () => { throw new Error("must not be called"); }, "spotlight-official", []);
+  assert.deepEqual(thrown, { message: "network unavailable" });
+  assert.equal(empty, null);
+});
+
+
+test("Spotlight admin submission queues use deterministic 50-record pagination without a fixed history ceiling", async () => {
+  const admin = await readFile("src/app/home/premium/admin/page.tsx", "utf8");
+  assert.match(admin, /SPOTLIGHT_SUBMISSION_PAGE_SIZE = 50/);
+  assert.match(admin, /pendingPage\?: string; historyPage\?: string/);
+  assert.match(admin, /\.range\(pendingOffset, pendingOffset \+ SPOTLIGHT_SUBMISSION_PAGE_SIZE - 1\)/);
+  assert.match(admin, /\.range\(historyOffset, historyOffset \+ SPOTLIGHT_SUBMISSION_PAGE_SIZE - 1\)/);
+  assert.match(admin, /\.order\("id", \{ ascending: true \}\)/);
+  assert.match(admin, /\.order\("id", \{ ascending: false \}\)/);
+  assert.match(admin, /pendingPageCount/);
+  assert.match(admin, /historyPageCount/);
+  assert.match(admin, /Pending queue pagination/);
+  assert.match(admin, /Reviewed history pagination/);
+  assert.doesNotMatch(admin, /spotlight_submissions"[\s\S]*?\.limit\(500\)/);
+});
+
+
+test("Spotlight deletion retry refuses to remove content whose title or status changed after the audit snapshot", async () => {
+  const actions = await readFile("src/app/home/premium/spotlight-actions.ts", "utf8");
+  const retry = actions.slice(actions.indexOf("export async function retrySpotlightDeletionCleanup"));
+  assert.match(retry, /submission\.title !== audit\.content_title/);
+  assert.match(retry, /submission\.status !== audit\.content_status/);
+  assert.match(retry, /review\.title !== audit\.content_title/);
+  assert.match(retry, /review\.status !== audit\.content_status/);
+  assert.match(actions, /content_status: review\.status/);
 });

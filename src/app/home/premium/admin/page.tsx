@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { CompressedImageForm } from "@/components/compressed-image-form";
 import { ContentMoreMenu } from "@/components/content-more-menu";
 import { createPremiumProduct, publishPremiumProduct, pausePremiumProduct, deletePremiumProduct, togglePremiumFeatured, updatePremiumProduct, replacePremiumProductPhotos } from "../actions";
-import { setSpotlightCompanyReviewStatus, deleteSpotlightCompanyReview, moderateSpotlightSubmission } from "../spotlight-actions";
+import { setSpotlightCompanyReviewStatus, deleteSpotlightCompanyReview, moderateSpotlightSubmission, deleteSpotlightSubmission, retrySpotlightDeletionCleanup } from "../spotlight-actions";
 import { SpotlightImageForm } from "@/components/spotlight-image-form";
 import { SpotlightEditForm, SpotlightRefreshButton } from "@/components/spotlight-edit-form";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
@@ -19,8 +19,19 @@ type Product = {
   status: string; payment_status: string; is_featured: boolean; created_at: string; image_paths: string[];
 };
 
-export default async function PremiumAdminPage({ searchParams }: { searchParams: Promise<{ error?: string; created?: string; welcome?: string; published?: string; paused?: string; deleted?: string; updated?: string; featured?: string; cleanup?: string; spotlight?: string; spotlightError?: string }> }) {
+const SPOTLIGHT_SUBMISSION_PAGE_SIZE = 50;
+function safePageNumber(value?: string) {
+  if (!value || !/^\\d+$/.test(value)) return 1;
+  const parsed = Number(value);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? Math.min(parsed, 1_000_000) : 1;
+}
+
+export default async function PremiumAdminPage({ searchParams }: { searchParams: Promise<{ error?: string; created?: string; welcome?: string; published?: string; paused?: string; deleted?: string; updated?: string; featured?: string; cleanup?: string; spotlight?: string; spotlightError?: string; pendingPage?: string; historyPage?: string }> }) {
   const params = await searchParams;
+  const pendingPage = safePageNumber(params.pendingPage);
+  const historyPage = safePageNumber(params.historyPage);
+  const pendingOffset = (pendingPage - 1) * SPOTLIGHT_SUBMISSION_PAGE_SIZE;
+  const historyOffset = (historyPage - 1) * SPOTLIGHT_SUBMISSION_PAGE_SIZE;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
@@ -32,14 +43,34 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
 
   const [companyReviewsResult, pendingSubmissionsResult, recentSubmissionHistoryResult] = await Promise.all([
     supabase.from("spotlight_company_reviews").select("id,title,company_name,category,body,source_url,image_paths,expires_at,status,is_pinned,published_at,created_at,updated_at").order("created_at", { ascending: false }).limit(50),
-    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at", { count: "exact" }).eq("status", "pending").order("created_at", { ascending: true }).limit(100),
-    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at").neq("status", "pending").order("created_at", { ascending: false }).limit(50),
+    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at", { count: "exact" }).eq("status", "pending").order("created_at", { ascending: true }).order("id", { ascending: true }).range(pendingOffset, pendingOffset + SPOTLIGHT_SUBMISSION_PAGE_SIZE - 1),
+    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at", { count: "exact" }).neq("status", "pending").order("created_at", { ascending: false }).order("id", { ascending: false }).range(historyOffset, historyOffset + SPOTLIGHT_SUBMISSION_PAGE_SIZE - 1),
   ]);
   const companyReviews = companyReviewsResult.data;
   const submissions = [...(pendingSubmissionsResult.data ?? []), ...(recentSubmissionHistoryResult.data ?? [])];
   const submissionsError = pendingSubmissionsResult.error || recentSubmissionHistoryResult.error;
   const pendingSubmissionCount = pendingSubmissionsResult.count ?? (pendingSubmissionsResult.data ?? []).length;
-  const submissionImagePaths = [...new Set((pendingSubmissionsResult.data ?? []).flatMap((item: {image_paths?:string[]}) => item.image_paths ?? []))];
+  const historySubmissionCount = recentSubmissionHistoryResult.count ?? (recentSubmissionHistoryResult.data ?? []).length;
+  const pendingPageCount = Math.max(1, Math.ceil(pendingSubmissionCount / SPOTLIGHT_SUBMISSION_PAGE_SIZE));
+  const historyPageCount = Math.max(1, Math.ceil(historySubmissionCount / SPOTLIGHT_SUBMISSION_PAGE_SIZE));
+  const currentPendingPage = Math.min(pendingPage, pendingPageCount);
+  const currentHistoryPage = Math.min(historyPage, historyPageCount);
+  const submissionPageHref = (pending: number, history: number) => `/home/premium/admin?pendingPage=${pending}&historyPage=${history}`;
+  if (pendingPage !== currentPendingPage || historyPage !== currentHistoryPage) redirect(submissionPageHref(currentPendingPage, currentHistoryPage));
+  const submissionPagination = (kind: "pending" | "history", current: number, total: number) => {
+    const isPending = kind === "pending";
+    const previousPending = isPending ? current - 1 : currentPendingPage;
+    const nextPending = isPending ? current + 1 : currentPendingPage;
+    const previousHistory = isPending ? currentHistoryPage : current - 1;
+    const nextHistory = isPending ? currentHistoryPage : current + 1;
+    return <nav aria-label={isPending ? "Pending queue pagination" : "Reviewed history pagination"} className="premium-admin-actions" style={{justifyContent:"space-between",alignItems:"center",margin:"12px 0"}}>
+      <Link className="btn" aria-disabled={current <= 1} href={submissionPageHref(Math.max(1, previousPending), Math.max(1, previousHistory))}>← Previous</Link>
+      <span className="muted">{isPending ? "Pending queue" : "Reviewed history"} · page {current} of {total}</span>
+      <Link className="btn" aria-disabled={current >= total} href={submissionPageHref(Math.min(pendingPageCount, nextPending), Math.min(historyPageCount, nextHistory))}>Next →</Link>
+    </nav>;
+  };
+  const { data: deletionAuditRows, error: deletionAuditError } = await supabase.from("admin_content_deletion_audit").select("id,actor_id,content_type,content_id,content_title,content_status,storage_bucket,storage_paths,outcome,details,created_at,completed_at").order("created_at", { ascending: false }).limit(50);
+  const submissionImagePaths = [...new Set(submissions.flatMap((item: {image_paths?:string[]}) => item.image_paths ?? []))];
   const { data: submissionImageRows, error: submissionImageError } = submissionImagePaths.length
     ? await supabase.storage.from("spotlight-submissions").createSignedUrls(submissionImagePaths, 60 * 60)
     : { data: [], error: null };
@@ -134,7 +165,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
           <button type="submit" className="btn btn-primary premium-form-full">Save official Spotlight feature</button>
         </SpotlightImageForm>
       </section>
-      {params.spotlight && <div className="notice" role="status">{params.spotlight === "company-created" ? "Official Spotlight feature saved." : params.spotlight === "company-updated" ? "Official feature status updated." : params.spotlight === "company-deleted" ? "Official Spotlight post and its connected artwork were permanently deleted." : "Community submission review saved."}</div>}
+      {params.spotlight && <div className="notice" role="status">{params.spotlight === "company-created" ? "Official Spotlight feature saved." : params.spotlight === "company-updated" ? "Official feature status updated." : params.spotlight === "company-deleted" ? "Official Spotlight post and its connected artwork were permanently deleted." : params.spotlight === "submission-deleted" ? "Spotlight submission, its private artwork and linked review notifications were permanently deleted." : params.spotlight === "deletion-retried" ? "The previously incomplete Spotlight deletion has now been fully cleaned up." : "Community submission review saved."}</div>}
       {params.spotlightError && <div className="notice" role="alert">{params.spotlightError}</div>}
       <section className="premium-admin-list">
         <div className="feed-heading"><div><span className="eyebrow">OFFICIAL CONTENT</span><h2>TIZIBANE Originals</h2></div><div className="premium-admin-actions"><span className="muted">{(companyReviews ?? []).length} records · newest first</span><SpotlightRefreshButton/></div></div>
@@ -157,15 +188,15 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
           })}</div>}
       </section>
       <section className="premium-admin-list spotlight-moderation-admin">
-        <div className="feed-heading"><div><span className="eyebrow">COMMUNITY MODERATION</span><h2>Spotlight submissions</h2></div><span className="muted">{pendingSubmissionCount} awaiting review · {submissions.length} shown</span></div>
+        <div className="feed-heading"><div><span className="eyebrow">COMMUNITY MODERATION</span><h2>Spotlight submissions</h2></div><span className="muted">{pendingSubmissionCount} awaiting review · {historySubmissionCount} reviewed</span></div>
         {submissionsError ? <div className="notice" role="alert">Spotlight submissions could not be loaded. Refresh this page before reviewing or changing any submission.</div> : <>
-        {pendingSubmissionCount > 100 && <div className="notice" role="status">There are {pendingSubmissionCount} pending submissions. This page is showing the 100 oldest items; review the queue regularly so newer items are not overlooked.</div>}
+        {pendingSubmissionCount > 0 && submissionPagination("pending", currentPendingPage, pendingPageCount)}
         {submissionImageError && <div className="notice" role="alert">Some private artwork previews could not be loaded. Do not approve a submission until you can inspect its artwork; refresh and try again.</div>}
         {!submissions.length ? <div className="empty-state"><h3>No community submissions yet</h3><p>Member submissions will appear here after they are sent from the Spotlight Submission Centre.</p></div> :
           <div className="premium-admin-items">{submissions.map((item: {id:string;user_id:string;category:string;title:string;public_url:string;note:string;image_paths:string[];status:string;admin_note:string;created_at:string}) => <article className="premium-admin-item" key={item.id}>
             <div><strong>{item.title}</strong><p>{item.category} · Member {item.user_id.slice(0,8)} · {new Date(item.created_at).toLocaleDateString("en-ZM")}</p><span className={`premium-status premium-status-${item.status}`}>{item.status.replace("_"," ")}</span><p>{item.note || "No extra note."}</p>
-              {item.status === "pending" && (item.image_paths ?? []).map((path,index) => { const url=submissionImageUrlByPath.get(path); return url ? <a key={path} href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={`Submitted artwork ${index+1}`} style={{width:112,height:92,objectFit:"cover",borderRadius:10,margin:"6px 8px 6px 0"}}/></a> : null; })}
-              {item.status === "pending" && (item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path)) && <p role="status">One or more private artwork previews are unavailable. Refresh before making a decision.</p>}
+              {(item.image_paths ?? []).map((path,index) => { const url=submissionImageUrlByPath.get(path); return url ? <a key={path} href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={`Submitted artwork ${index+1}`} style={{width:112,height:92,objectFit:"cover",borderRadius:10,margin:"6px 8px 6px 0"}}/></a> : null; })}
+              {(item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path)) && <p role="status">One or more private artwork previews are unavailable. Refresh before making a decision.</p>}
               {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <SpotlightEmbeddedMedia url={item.public_url} title={item.title}/>}
             </div>
             <div className="premium-admin-actions">
@@ -174,9 +205,21 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
                 <form action={moderateSpotlightSubmission} className="content-menu-form"><input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value="request_changes"/><label>What should the member change?<textarea name="admin_note" rows={2} maxLength={1000} minLength={5} required/></label><PendingIconButton className="btn" label="Request changes from member" pendingLabel="Sending…" disabled={(item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path))}>Request changes</PendingIconButton></form>
                 <form action={moderateSpotlightSubmission} className="content-menu-form"><input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value="rejected"/><label>Reason / private note<textarea name="admin_note" rows={2} maxLength={1000} minLength={5} required/></label><PendingIconButton className="btn" label="Decline submission" pendingLabel="Declining…" disabled={(item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path))}>Decline</PendingIconButton></form>
               </> : <p className="muted">{item.status === "request_changes" ? "Waiting for the member to revise and resubmit this work." : "This submission has already been reviewed. Its decision is retained in the review history."}</p>}
+              <form action={deleteSpotlightSubmission} className="content-menu-form">
+                <input type="hidden" name="id" value={item.id}/>
+                <ConfirmSubmitButton className="btn danger-action" label={`Permanently delete submission: ${item.title}`} pendingLabel="Deleting submission…" confirmMessage={`PERMANENTLY DELETE THE COMMUNITY SUBMISSION “${item.title}” (status: ${item.status})? This removes only this submission, its attached artwork from spotlight-submissions, and its linked review notifications. It does NOT delete a TIZIBANE Originals post or any carousel topic images. This cannot be undone.`}>Delete submission</ConfirmSubmitButton>
+              </form>
             </div>
           </article>)}</div>}
+        {historySubmissionCount > 0 && submissionPagination("history", currentHistoryPage, historyPageCount)}
         </>}
+      </section>
+      <section className="premium-admin-list" aria-labelledby="content-deletion-audit-title">
+        <div className="feed-heading"><div><span className="eyebrow">ADMINISTRATOR RECORDS</span><h2 id="content-deletion-audit-title">Content deletion audit</h2></div><span className="muted">Latest 50 events</span></div>
+        {deletionAuditError ? <div className="notice" role="alert">Deletion audit records could not be loaded. The audit table remains protected; refresh to retry.</div> : !deletionAuditRows?.length ? <div className="empty-state"><h3>No content deletions recorded</h3><p>Administrator deletions will be recorded here.</p></div> :
+          <div className="premium-admin-items">{deletionAuditRows.map((entry: {id:string;actor_id:string;content_type:string;content_id:string;content_title:string;content_status:string;storage_bucket:string;storage_paths:string[];outcome:string;details:string|null;created_at:string;completed_at:string|null}) => <article className="premium-admin-item" key={entry.id}>
+            <div><strong>{entry.content_title}</strong><p>{entry.content_type === "spotlight_submission" ? "Community Spotlight submission" : "Official TIZIBANE Originals post"} · Previous status: {entry.content_status}</p><span className="premium-status">{entry.outcome.replaceAll("_"," ")}</span><small>{new Date(entry.created_at).toLocaleString("en-ZM")} · Admin {entry.actor_id.slice(0,8)} · {entry.storage_bucket} · {entry.storage_paths.length} artwork file(s)</small>{entry.details && <p role="alert">{entry.details}</p>}<small>Record ID: {entry.content_id}</small>{["storage_failed","database_failed"].includes(entry.outcome) && <form action={retrySpotlightDeletionCleanup} className="content-menu-form"><input type="hidden" name="audit_id" value={entry.id}/><ConfirmSubmitButton className="btn danger-action" label={`Retry deletion cleanup: ${entry.content_title}`} pendingLabel="Retrying cleanup…" confirmMessage={`RETRY THE INCOMPLETE DELETION OF “${entry.content_title}”? The system will remove only the exact artwork paths recorded in this audit, verify the current content still references those same paths, and finish removing the matching record and linked review notifications. If the content or artwork has changed, the retry will stop without deleting the new content.`}>Retry cleanup</ConfirmSubmitButton></form>}</div>
+          </article>)}</div>}
       </section>
     </div>
   </section></main>;
