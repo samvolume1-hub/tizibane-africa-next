@@ -155,24 +155,24 @@ export function PushNotificationSettings({ vapidPublicKey, userId }: Props) {
         <span aria-hidden="true" style={{ fontSize: 22, color: "#e4c4f2" }}>♢</span>
         <div>
           <span style={{ display: "block", color: "#d8b6eb", fontSize: 10, letterSpacing: ".18em", fontWeight: 700 }}>STAY CONNECTED</span>
-          <h2 id="push-notifications-title" style={{ margin: "3px 0 0", fontSize: 20, color: "#fff" }}>Phone & browser notifications</h2>
+          <h2 id="push-notifications-title" style={{ margin: "3px 0 0", fontSize: 20, color: "#fff" }}>Notifications</h2>
         </div>
       </div>
       <p style={{ color: "rgba(255,255,255,.74)", fontSize: 13, lineHeight: 1.65, margin: "8px 0 16px", maxWidth: 700 }}>
-        Get a discreet alert when someone connects with you, comments on your post or shares a community update. Private message contents are never included.
+        Get alerts for messages, comments, connections and updates. Private message contents stay private.
       </p>
       {state === "on" ? (
         <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
           <span role="status" style={{ color: "#b8edcf", fontSize: 13, fontWeight: 700 }}>✓ This device is enabled</span>
-          <button type="button" onClick={disable} disabled={busy} style={buttonStyle}>Turn off on this device</button>
+          <button type="button" onClick={disable} disabled={busy} style={buttonStyle}>Turn off here</button>
         </div>
       ) : (
         <button type="button" onClick={enable} disabled={busy || state === "unsupported" || state === "not-configured"} style={buttonStyle}>
-          {state === "checking" || state === "working" ? "Please wait…" : "Enable phone notifications"}
+          {state === "checking" || state === "working" ? "Please wait…" : "Enable alerts"}
         </button>
       )}
-      {state === "not-configured" && <p style={{ color: "#f1d7a6", fontSize: 12, margin: "12px 0 0" }}>Phone notifications are being prepared and are not active yet.</p>}
-      {state === "unsupported" && <p style={{ color: "#f1d7a6", fontSize: 12, margin: "12px 0 0" }}>This browser does not support web push notifications. Try a current version of Chrome, Edge, Firefox or Safari.</p>}
+      {state === "not-configured" && <p style={{ color: "#f1d7a6", fontSize: 12, margin: "12px 0 0" }}>Phone alerts aren't ready yet.</p>}
+      {state === "unsupported" && <p style={{ color: "#f1d7a6", fontSize: 12, margin: "12px 0 0" }}>This browser can't show push alerts. Try an updated Chrome, Edge, Firefox or Safari.</p>}
       {iosInstallRequired && <p style={{ color: "rgba(255,255,255,.76)", fontSize: 12, lineHeight: 1.6, margin: "12px 0 0" }}>For iPhone and iPad, add TIZIBANE to your Home Screen and open it from that icon before enabling notifications.</p>}
       {message && <p role="status" aria-live="polite" style={{ color: "rgba(255,255,255,.82)", fontSize: 12, lineHeight: 1.6, margin: "12px 0 0" }}>{message}</p>}
     </section>
