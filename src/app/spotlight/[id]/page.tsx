@@ -37,7 +37,7 @@ async function getApprovedSpotlight(id: string): Promise<SpotlightItem | null> {
   if (error || !data) return null;
 
   const paths = Array.isArray(data.image_paths) ? data.image_paths : [];
-  const { data: signed, error: signedError } = paths.length
+  const { data: signed } = paths.length
     ? await supabase.storage.from("spotlight-submissions").createSignedUrls(paths, 60 * 60)
     : { data: [], error: null };
   // A temporary artwork-signing issue must not make an otherwise approved share link disappear.
