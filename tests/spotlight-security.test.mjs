@@ -166,7 +166,7 @@ test("official Spotlight deletion is admin-only, scoped to its own artwork, and 
   const admin = await readFile("src/app/home/premium/admin/page.tsx", "utf8");
   const deletion = actions.slice(actions.indexOf("export async function deleteSpotlightCompanyReview"), actions.indexOf("export async function moderateSpotlightSubmission"));
   assert.match(deletion, /requireSpotlightAdmin\(\)/);
-  assert.match(deletion, /from\("spotlight_company_reviews"\)[\s\S]*?\.select\("id,title,image_paths"\)/);
+  assert.match(deletion, /from\("spotlight_company_reviews"\)[\s\S]*?\.select\("id,title,image_paths,updated_at"\)/);
   assert.match(deletion, /storage\.from\("spotlight-official"\)\.remove\(paths\)/);
   assert.match(deletion, /path\.startsWith\(\x60\$\{id\}\/\x60\)/);
   assert.match(deletion, /\.delete\(\)\.eq\("id", id\)\.eq\("updated_at", review\.updated_at\)/);
