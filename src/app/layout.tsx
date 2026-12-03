@@ -10,6 +10,7 @@ import "./wcag-contrast.css";
 import "./reference-social-gui.css";
 import "./global-button-system.css";
 import "./middle-content-button-sculpting.css";
+import "./simple-soft-delightful.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
 
 const siteUrl = "https://tizibane-africa-next.onrender.com";
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "You're invited to TIZIBANE Africa",
+    title: "TIZIBANE Africa",
     description: "Join Zambia's community. Find your people, build your circle and stay connected.",
     images: [previewImage],
   },
