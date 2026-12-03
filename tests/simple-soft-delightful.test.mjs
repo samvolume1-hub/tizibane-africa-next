@@ -98,3 +98,11 @@ test("existing image sizing and avatar geometry are left alone", () => {
   assert.doesNotMatch(css, /object-fit|aspect-ratio|profile-avatar-image|profile-avatar-fallback/);
   assert.match(css, /\.app-content \.post-photo \{/);
 });
+
+test("public Welcome and Login remain outside the refinement scope", () => {
+  const welcome = readFileSync(resolve(root, "src/app/page.tsx"), "utf8");
+  const login = readFileSync(resolve(root, "src/app/login/page.tsx"), "utf8");
+  assert.doesNotMatch(welcome, /app-layout/);
+  assert.doesNotMatch(login, /app-layout/);
+  assert.doesNotMatch(css, /\\.auth-wrap|\\.auth-card|\\.login-page|\\.landing-page/);
+});
