@@ -33,12 +33,14 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
   const [companyReviewsResult, pendingSubmissionsResult, recentSubmissionHistoryResult] = await Promise.all([
     supabase.from("spotlight_company_reviews").select("id,title,company_name,category,body,source_url,image_paths,expires_at,status,is_pinned,published_at,created_at,updated_at").order("created_at", { ascending: false }).limit(50),
     supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at", { count: "exact" }).eq("status", "pending").order("created_at", { ascending: true }).limit(500),
-    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at").neq("status", "pending").order("created_at", { ascending: false }).limit(500),
+    supabase.from("spotlight_submissions").select("id,user_id,category,title,public_url,note,image_paths,status,admin_note,created_at", { count: "exact" }).neq("status", "pending").order("created_at", { ascending: false }).limit(500),
   ]);
   const companyReviews = companyReviewsResult.data;
   const submissions = [...(pendingSubmissionsResult.data ?? []), ...(recentSubmissionHistoryResult.data ?? [])];
   const submissionsError = pendingSubmissionsResult.error || recentSubmissionHistoryResult.error;
   const pendingSubmissionCount = pendingSubmissionsResult.count ?? (pendingSubmissionsResult.data ?? []).length;
+  const historySubmissionCount = recentSubmissionHistoryResult.count ?? (recentSubmissionHistoryResult.data ?? []).length;
+  const { data: deletionAuditRows, error: deletionAuditError } = await supabase.from("admin_content_deletion_audit").select("id,actor_id,content_type,content_id,content_title,content_status,storage_bucket,storage_paths,outcome,details,created_at,completed_at").order("created_at", { ascending: false }).limit(50);
   const submissionImagePaths = [...new Set(submissions.flatMap((item: {image_paths?:string[]}) => item.image_paths ?? []))];
   const { data: submissionImageRows, error: submissionImageError } = submissionImagePaths.length
     ? await supabase.storage.from("spotlight-submissions").createSignedUrls(submissionImagePaths, 60 * 60)
@@ -157,9 +159,9 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
           })}</div>}
       </section>
       <section className="premium-admin-list spotlight-moderation-admin">
-        <div className="feed-heading"><div><span className="eyebrow">COMMUNITY MODERATION</span><h2>Spotlight submissions</h2></div><span className="muted">{pendingSubmissionCount} awaiting review · {submissions.length} shown</span></div>
+        <div className="feed-heading"><div><span className="eyebrow">COMMUNITY MODERATION</span><h2>Spotlight submissions</h2></div><span className="muted">{pendingSubmissionCount} awaiting review · {submissions.length} shown · {historySubmissionCount} reviewed</span></div>
         {submissionsError ? <div className="notice" role="alert">Spotlight submissions could not be loaded. Refresh this page before reviewing or changing any submission.</div> : <>
-        {pendingSubmissionCount > 100 && <div className="notice" role="status">There are {pendingSubmissionCount} pending submissions. This page is showing the 100 oldest items; review the queue regularly so newer items are not overlooked.</div>}
+        {pendingSubmissionCount > 100 && <div className="notice" role="status">There are {pendingSubmissionCount} pending submissions. This page is showing the 500 oldest items; review the queue regularly so newer items are not overlooked.</div>}
         {submissionImageError && <div className="notice" role="alert">Some private artwork previews could not be loaded. Do not approve a submission until you can inspect its artwork; refresh and try again.</div>}
         {!submissions.length ? <div className="empty-state"><h3>No community submissions yet</h3><p>Member submissions will appear here after they are sent from the Spotlight Submission Centre.</p></div> :
           <div className="premium-admin-items">{submissions.map((item: {id:string;user_id:string;category:string;title:string;public_url:string;note:string;image_paths:string[];status:string;admin_note:string;created_at:string}) => <article className="premium-admin-item" key={item.id}>
@@ -181,6 +183,13 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
             </div>
           </article>)}</div>}
         </>}
+      </section>
+      <section className="premium-admin-list" aria-labelledby="content-deletion-audit-title">
+        <div className="feed-heading"><div><span className="eyebrow">ADMINISTRATOR RECORDS</span><h2 id="content-deletion-audit-title">Content deletion audit</h2></div><span className="muted">Latest 50 events</span></div>
+        {deletionAuditError ? <div className="notice" role="alert">Deletion audit records could not be loaded. The audit table remains protected; refresh to retry.</div> : !deletionAuditRows?.length ? <div className="empty-state"><h3>No content deletions recorded</h3><p>Administrator deletions will be recorded here.</p></div> :
+          <div className="premium-admin-items">{deletionAuditRows.map((entry: {id:string;actor_id:string;content_type:string;content_id:string;content_title:string;content_status:string;storage_bucket:string;storage_paths:string[];outcome:string;details:string|null;created_at:string;completed_at:string|null}) => <article className="premium-admin-item" key={entry.id}>
+            <div><strong>{entry.content_title}</strong><p>{entry.content_type === "spotlight_submission" ? "Community Spotlight submission" : "Official TIZIBANE Originals post"} · Previous status: {entry.content_status}</p><span className="premium-status">{entry.outcome.replaceAll("_"," ")}</span><small>{new Date(entry.created_at).toLocaleString("en-ZM")} · Admin {entry.actor_id.slice(0,8)} · {entry.storage_bucket} · {entry.storage_paths.length} artwork file(s)</small>{entry.details && <p role="alert">{entry.details}</p>}<small>Record ID: {entry.content_id}</small></div>
+          </article>)}</div>}
       </section>
     </div>
   </section></main>;
