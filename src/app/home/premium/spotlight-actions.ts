@@ -41,30 +41,64 @@ export async function setSpotlightCompanyReviewStatus(formData: FormData) {
   redirect("/home/premium/admin?spotlight=company-updated");
 }
 
-export async function deleteExpiredSpotlightCompanyReview(formData: FormData) {
+export async function deleteSpotlightCompanyReview(formData: FormData) {
   const { supabase } = await requireSpotlightAdmin();
   const id = String(formData.get("id") ?? "");
   if (!validId(id)) redirect("/home/premium/admin?spotlightError=Invalid%20Spotlight%20record");
+
   const { data: review, error: readError } = await supabase.from("spotlight_company_reviews")
-    .select("expires_at,image_paths").eq("id", id).maybeSingle();
-  if (readError || !review) redirect("/home/premium/admin?spotlightError=Expired%20Spotlight%20could%20not%20be%20found");
-  if (!review.expires_at || new Date(review.expires_at).getTime() > Date.now()) {
-    redirect("/home/premium/admin?spotlightError=Only%20expired%20Spotlights%20can%20be%20permanently%20deleted%20here");
+    .select("id,title,image_paths").eq("id", id).maybeSingle();
+  if (readError || !review) redirect("/home/premium/admin?spotlightError=Spotlight%20post%20could%20not%20be%20found");
+
+  // All official artwork is uploaded to a folder named with this exact review UUID.
+  // Validate recorded paths and enumerate the folder so orphaned replacements are also cleaned.
+  const storage = supabase.storage.from("spotlight-official");
+  const recordedPaths = Array.isArray(review.image_paths) ? review.image_paths as string[] : [];
+  const validObjectPath = new RegExp(`^${id}/[A-Za-z0-9_-]+\\.(?:jpg|png|webp)$`, "i");
+  if (recordedPaths.some(path => typeof path !== "string" || !validObjectPath.test(path))) {
+    redirect("/home/premium/admin?spotlightError=The%20post%20contains%20an%20unexpected%20artwork%20path.%20Nothing%20was%20deleted.");
   }
 
-  const paths = (review.image_paths ?? []) as string[];
-  if (paths.length) {
-    const { error: cleanupError } = await supabase.storage.from("spotlight-official").remove(paths);
-    if (cleanupError) {
-      redirect("/home/premium/admin?spotlightError=Carousel%20images%20could%20not%20be%20removed.%20The%20expired%20record%20has%20been%20kept%20so%20you%20can%20retry.");
+  const discoveredPaths: string[] = [];
+  for (let offset = 0; ; offset += 100) {
+    const { data: files, error: listError } = await storage.list(id, { limit: 100, offset, sortBy: { column: "name", order: "asc" } });
+    if (listError) redirect("/home/premium/admin?spotlightError=Artwork%20could%20not%20be%20listed.%20The%20post%20was%20kept%20so%20you%20can%20retry.");
+    const entries = files ?? [];
+    for (const file of entries) {
+      if (!file.name || !validObjectPath.test(`${id}/${file.name}`)) {
+        redirect("/home/premium/admin?spotlightError=An%20unexpected%20object%20was%20found%20in%20this%20post%27s%20artwork%20folder.%20Nothing%20was%20deleted.");
+      }
+      discoveredPaths.push(`${id}/${file.name}`);
     }
+    if (entries.length < 100) break;
   }
+
+  const artworkPaths = [...new Set([...recordedPaths, ...discoveredPaths])];
+  if (artworkPaths.length) {
+    const { error: storageError } = await storage.remove(artworkPaths);
+    if (storageError) redirect("/home/premium/admin?spotlightError=Some%20Spotlight%20artwork%20could%20not%20be%20removed.%20The%20post%20record%20was%20kept%20so%20you%20can%20retry.");
+  }
+
+  // Only remove references explicitly typed/marked for official Spotlight.
+  // Generic post notifications and community activity are deliberately untouched.
+  const { error: notificationSubjectError } = await supabase.from("notifications")
+    .delete().eq("kind", "official_spotlight").eq("subject_id", id);
+  if (notificationSubjectError) redirect("/home/premium/admin?spotlightError=Artwork%20was%20removed%2C%20but%20official%20Spotlight%20notifications%20could%20not%20be%20cleaned.%20The%20post%20was%20kept%20so%20you%20can%20retry.");
+
+  const { error: notificationMetadataError } = await supabase.from("notifications")
+    .delete().contains("metadata", { spotlight_company_review_id: id });
+  if (notificationMetadataError) redirect("/home/premium/admin?spotlightError=Artwork%20was%20removed%2C%20but%20marked%20notification%20references%20could%20not%20be%20cleaned.%20The%20post%20was%20kept%20so%20you%20can%20retry.");
+
+  const { error: activityError } = await supabase.from("community_activity")
+    .delete().eq("target_type", "official_spotlight").eq("target_id", id);
+  if (activityError) redirect("/home/premium/admin?spotlightError=Artwork%20was%20removed%2C%20but%20official%20activity%20references%20could%20not%20be%20cleaned.%20The%20post%20was%20kept%20so%20you%20can%20retry.");
 
   const { data: deleted, error: deleteError } = await supabase.from("spotlight_company_reviews")
     .delete().eq("id", id).select("id").maybeSingle();
   if (deleteError || !deleted) {
-    redirect("/home/premium/admin?spotlightError=Images%20were%20removed%20but%20the%20expired%20Spotlight%20record%20could%20not%20be%20deleted.%20Please%20retry.");
+    redirect("/home/premium/admin?spotlightError=Artwork%20and%20known%20references%20were%20cleaned%2C%20but%20the%20post%20record%20could%20not%20be%20deleted.%20Please%20retry.");
   }
+
   refreshSpotlight();
   redirect("/home/premium/admin?spotlight=company-deleted");
 }
