@@ -100,7 +100,7 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
         </header>
         <div className="app-content messages-page">
           <header className="messages-titlebar">
-            <div><h1>Messaging</h1><p>Your private conversations on TIZIBANE.</p></div>
+            <div><h1>Messages</h1><p>Your chats.</p></div>
           </header>
           {params.error && <div className="notice" role="alert">{params.error}</div>}
           <section className={"messages-workspace messages-workspace-live" + (activeConversation ? " messages-workspace-has-active" : "")} aria-label="Messaging workspace">
@@ -150,7 +150,7 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
                     <Link href="/home/messages" className="messages-back-to-chats" aria-label="Back to chats"><span aria-hidden="true">←</span> Chats</Link>
                     <div className="person-identity">
                       {activeAvatar ? <img src={activeAvatar} alt="" className="person-avatar" /> : <div className="person-avatar person-avatar-fallback" style={{ background: activeProfile?.avatar_color || undefined }}>{activeProfile?.initials || "TZ"}</div>}
-                      <div><h2>{activeName}</h2><span>{activeProfile?.handle ? "@" + activeProfile.handle : "TIZIBANE connection"}</span></div>
+                      <div><h2>{activeName}</h2><span>{activeProfile?.handle ? "@" + activeProfile.handle : "Connection"}</span></div>
                     </div>
                   </header>
                   {activeMessageError ? <div className="messages-list-empty"><strong>Messages couldn't load</strong><p>Please refresh to try again.</p></div> : (
@@ -161,7 +161,7 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
                 <div className="messages-chat-placeholder messages-start-hero">
                   <span className="messages-hero-eyebrow">YOUR PRIVATE INBOX</span>
                   <div className="messages-placeholder-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 11.5h32v23H8z" /><path d="m9 13 15 12 15-12" /><path d="M15 29h8" /></svg></div>
-                  <h2>Start a conversation.</h2>
+                  <h2>Start a chat.</h2>
                   <p>Choose a friend and open their chat. At the top of the conversation, select Voice call or Video call. When they call you, choose Answer.</p>
                   <Link href="/home/people" className="messages-start-link messages-start-primary"><span aria-hidden="true">＋</span> Choose a friend</Link>
                   <div className="messages-start-steps" aria-label="How to start messaging">

@@ -84,7 +84,7 @@ export function CommunityNavigation({ active }: { active: string }) {
           </span>
         </div>
 
-        <div className={styles.sectionLabel}>Your community</div>
+        <div className={styles.sectionLabel}>Community</div>
         <nav className={styles.primaryNav} aria-label="Main navigation">
           {primaryItems.map((item) => (
             <Link
@@ -127,8 +127,8 @@ export function CommunityNavigation({ active }: { active: string }) {
           </Link>
           {confirmSidebarLogout ? (
             <div className={styles.sidebarLogoutConfirm} role="group" aria-label="Confirm sign out">
-              <span>Are you sure you want to sign out?</span>
-              <form action={signOut}><button type="submit">Yes, sign out</button></form>
+              <span>Sign out?</span>
+              <form action={signOut}><button type="submit">Sign out</button></form>
               <button type="button" onClick={() => setConfirmSidebarLogout(false)}>Cancel</button>
             </div>
           ) : (
@@ -139,7 +139,7 @@ export function CommunityNavigation({ active }: { active: string }) {
           )}
         </div>
 
-        <div className={styles.sidebarFoot}>A home for Zambian communities.</div>
+        <div className={styles.sidebarFoot}>Made for Zambia.</div>
 
         <nav className={styles.mobileBar} aria-label="Mobile navigation">
           {mobileItems.map((item) => (

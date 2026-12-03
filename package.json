@@ -19,7 +19,8 @@
     "test:buttons": "node --test tests/global-button-system.test.mjs",
     "test:spotlight-security": "node --experimental-strip-types --test tests/spotlight-security.test.mjs",
     "test:spotlight-member-submissions": "node --test tests/spotlight-member-submissions.test.mjs",
-    "test:account-deletion": "node --test tests/account-deletion.test.mjs"
+    "test:account-deletion": "node --test tests/account-deletion.test.mjs",
+    "test:simplicity-refinement": "node --test tests/simplicity-refinement.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

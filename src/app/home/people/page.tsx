@@ -278,9 +278,9 @@ export default async function PeoplePage({
               <p>Meet new members, discover familiar interests and connect with your community.</p>
             </div>
             <form method="get" className="people-search" role="search">
-              <label className="people-search-label" htmlFor="people-query">Search the member directory</label>
-              <input id="people-query" name="q" defaultValue={q} maxLength={50} placeholder="Search by name or username…" />
-              <button className="btn btn-primary" type="submit">Search people</button>
+              <label className="people-search-label" htmlFor="people-query">Search people</label>
+              <input id="people-query" name="q" defaultValue={q} maxLength={50} placeholder="Name or username" />
+              <button className="btn btn-primary" type="submit">Search</button>
               {q && <Link className="btn people-clear-search" href="/home/people">Clear search</Link>}
             </form>
           </section>
@@ -288,7 +288,7 @@ export default async function PeoplePage({
           {incoming.length > 0 && (
             <section className="module-section people-requests-section">
               <div className="people-section-heading">
-                <div><span className="eyebrow">Your inbox</span><h2>Friend requests</h2></div>
+                <div><span className="eyebrow">Inbox</span><h2>Requests</h2></div>
                 <span className="people-count">{incoming.length} waiting</span>
               </div>
               <div className="people-list">
@@ -314,7 +314,7 @@ export default async function PeoplePage({
           )}
 
           {coreError
-            ? <div className="module"><h3>Member directory is temporarily unavailable</h3><p>Please refresh in a moment. Your account and existing connections have not been changed.</p></div>
+            ? <div className="module"><h3>People are unavailable right now</h3><p>Please try again shortly. Your account and connections are safe.</p></div>
             : q
               ? section("Search results", "Member search", profiles, "No matching profiles found. Try another name or username.")
               : <>

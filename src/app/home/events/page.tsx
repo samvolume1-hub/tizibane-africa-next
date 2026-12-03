@@ -131,7 +131,7 @@ export default async function EventsPage({
         <div className="app-content">
           <section className="welcome groups-welcome">
             <img className="photo-backdrop" src="/images/TJGQqBIoB8TE7nFx0yNv5FKE0KywI8NCXQPo9sPxTRz7GL3wDoS9X3Yr_oCbox8P1v8wsw95DLhOhb2y-lW2WxJs1DA_L2cAAF-nZee_Hn-9J0828avLeqAN2f8qhb8KqFGS3GL2-OSa4d93-JHwulzMfWmcdsoVmNITjKM0vOxcmD1BfCRX_o5Z5CcNJ8TW.jpg" alt="" aria-hidden="true" loading="eager" />
-            <h1 style={{ fontWeight: 800 }}>Create Events</h1>
+            <h1 style={{ fontWeight: 800 }}>Create event</h1>
           </section>
 
           {params.error && <div className="notice" role="alert">{params.error}</div>}
@@ -143,7 +143,7 @@ export default async function EventsPage({
 
           <section className="module-section events-create-section">
             <div className="section-title-row">
-              <div><span className="eyebrow">Host a gathering</span><h2>Create Events</h2></div>
+              <div><span className="eyebrow">HOST AN EVENT</span><h2>Create event</h2></div>
             </div>
             <form action={createEvent} className="module-form">
               <TimezoneOffsetField />
@@ -194,14 +194,14 @@ export default async function EventsPage({
           </section>
 
           <div className="feed-heading">
-            <div><span className="eyebrow">Coming up</span><h2>Upcoming events</h2></div>
+            <div><span className="eyebrow">Coming up</span><h2>Upcoming</h2></div>
             <span className="muted">{events.length} events</span>
           </div>
 
           {error ? (
             <div className="module"><h3>Events are temporarily unavailable</h3><p>Please refresh in a moment.</p></div>
           ) : events.length === 0 ? (
-            <div className="empty-state"><div className="empty-symbol">◇</div><h3>No upcoming events yet.</h3><p>Create the first gathering and invite your community.</p></div>
+            <div className="empty-state"><div className="empty-symbol">◇</div><h3>No upcoming events yet.</h3><p>Create the first event and invite others.</p></div>
           ) : (
             <div className="event-list">
               {events.map((event) => {

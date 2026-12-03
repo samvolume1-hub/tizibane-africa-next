@@ -68,6 +68,9 @@ jobs:
       - name: Test secure account deletion and administrator protections
         run: npm run test:account-deletion
 
+      - name: Test calm colours, rounded surfaces and concise app copy
+        run: npm run test:simplicity-refinement
+
       - name: Set up Deno for the Supabase Edge Function
         uses: denoland/setup-deno@v2
         with:

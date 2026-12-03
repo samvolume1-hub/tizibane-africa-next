@@ -76,7 +76,7 @@ export default async function ProfilePage({
     <main className="app-layout profile-page">
       <CommunityNavigation active="profile" />
       <section className="app-main">
-        <header className="topbar"><Link href="/home" className="back-link">← Community home</Link><span className="muted">ACCOUNT PROFILE</span></header>
+        <header className="topbar"><Link href="/home" className="back-link">← Community home</Link><span className="muted">PROFILE</span></header>
         <div className="app-content">
           <section className="profile-cover-preview profile-cover-shared profile-page-hero social-profile-cover-shell" aria-label="My Profile">
             {avatarUrl ? <img src={avatarUrl} alt="Profile hero" className="profile-cover-image" /> : <div className="profile-cover-placeholder" />}
@@ -101,14 +101,14 @@ export default async function ProfilePage({
               <div className="profile-image-controls profile-avatar-controls">
                 <CompressedImageForm action={replaceProfileImage} className="profile-direct-upload" confirmMessage={avatarUrl || profile?.cover_path ? "Your new photo will replace the current one. The old photo will be deleted only after the new photo has been saved successfully." : undefined}>
                   <input type="hidden" name="image_kind" value="avatar" />
-                  <label className="btn profile-image-picker">{avatarUrl ? "Choose new photo" : "Upload profile photo"}<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required /></label>
-                  <button className="btn btn-primary" type="submit">Save photo</button>
+                  <label className="btn profile-image-picker">{avatarUrl ? "Change photo" : "Add photo"}<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required /></label>
+                  <button className="btn btn-primary" type="submit">Save</button>
                 </CompressedImageForm>
                 {avatarUrl && <details className="profile-remove-confirm"><summary>Remove photo</summary><ConfirmActionForm action={removeProfileImage} className="profile-remove-form" confirmTitle="Remove profile photo?" confirmYesLabel="Yes, remove" confirmMessage="This removes your photo from your profile and Home Feed hero. This action cannot be undone."><input type="hidden" name="image_kind" value="avatar" /><button className="btn profile-remove-button" type="submit">Confirm removal</button></ConfirmActionForm></details>}
               </div>
             </details>
             <nav className="social-profile-tabs" aria-label="Profile sections"><a href="#profile-posts">Posts</a><a href="#profile-stories">Stories</a><a href="#profile-about">About</a></nav>
-            <div className="social-profile-stats" aria-label="Profile activity"><div><strong>{postCount ?? 0}</strong><span>Posts shared</span></div><div><strong>{storyCount ?? 0}</strong><span>Stories shared</span></div><div><strong>{selectedInterests.size}</strong><span>Interests</span></div></div>
+            <div className="social-profile-stats" aria-label="Profile activity"><div><strong>{postCount ?? 0}</strong><span>Posts</span></div><div><strong>{storyCount ?? 0}</strong><span>Stories</span></div><div><strong>{selectedInterests.size}</strong><span>Interests</span></div></div>
             <section id="profile-about" className="social-profile-about"><span className="eyebrow">ABOUT</span><p>{profile?.bio || "This member has not added a bio yet."}</p><small>{profile?.location || "Location not shared"}</small></section>
             <section id="profile-posts" className="social-profile-content">
               <div className="feed-heading"><div><span className="eyebrow">RECENT ACTIVITY</span><h2>Posts</h2></div></div>
@@ -142,15 +142,15 @@ export default async function ProfilePage({
               </fieldset>
               <fieldset className={discoveryStyles.section}>
                 <legend className={discoveryStyles.legend}>LOCATION</legend>
-                <div className="field"><label htmlFor="location">City or region (optional)</label><input id="location" name="location" defaultValue={profile?.location || ""} maxLength={120} placeholder="e.g. Chipata, Eastern Province" /></div>
+                <div className="field"><label htmlFor="location">Location (optional)</label><input id="location" name="location" defaultValue={profile?.location || ""} maxLength={120} placeholder="e.g. Chipata, Eastern Province" /></div>
                 <p className={discoveryStyles.hint}>Your existing profile visibility setting controls who can see your location. It also helps prioritise nearby community content.</p>
               </fieldset>
               <fieldset className={discoveryStyles.section}>
                 <legend className={discoveryStyles.legend}>COUNTRY</legend>
-                <div className="field"><label htmlFor="country">Your country (optional)</label><input id="country" name="country" defaultValue={String(discoveryPreferences?.country ?? "")} maxLength={80} autoComplete="country-name" placeholder="e.g. Zambia" /></div>
+                <div className="field"><label htmlFor="country">Country (optional)</label><input id="country" name="country" defaultValue={String(discoveryPreferences?.country ?? "")} maxLength={80} autoComplete="country-name" placeholder="e.g. Zambia" /></div>
                 <p className={discoveryStyles.hint}>Your country is kept private and used to make country-relevant recommendations.</p>
               </fieldset>
-              <div className="field"><label htmlFor="visibility">Who can discover your profile?</label><select id="visibility" name="visibility" defaultValue={profile?.visibility || "public"}><option value="public">Public to signed-in members</option><option value="members">All registered members</option><option value="friends">Accepted friends</option><option value="private">Only me</option></select></div>
+              <div className="field"><label htmlFor="visibility">Who can find you?</label><select id="visibility" name="visibility" defaultValue={profile?.visibility || "public"}><option value="public">Public to signed-in members</option><option value="members">All registered members</option><option value="friends">Accepted friends</option><option value="private">Only me</option></select></div>
               <p className="field-help">Your single profile photo is shared across your profile and Home Feed hero. Photos are optimized toward 1 MB, with a 2 MB maximum.</p>
               <div className="profile-form-actions"><PendingIconButton className="btn btn-primary" label="Save profile" pendingLabel="Saving…">Save profile</PendingIconButton></div>
             </form>
