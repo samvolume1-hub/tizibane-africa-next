@@ -161,10 +161,10 @@ export async function PUT(request: Request) {
   const uploadedPaths: string[] = [];
   for (const { index, file } of slots) {
     const newPath = `${id}/${crypto.randomUUID()}.${extensions[file.type]}`;
-    const { error } = await supabase.storage.from("spotlight-official").upload(newPath, file, {
+    const { data: uploaded, error } = await supabase.storage.from("spotlight-official").upload(newPath, file, {
       contentType: file.type, cacheControl: "3600", upsert: false,
     });
-    if (error) {
+    if (error || uploaded?.path !== newPath) {
       if (uploadedPaths.length) {
         const { error: rollbackError } = await removeSpotlightPathsWithRetry(supabase, uploadedPaths);
         if (rollbackError) console.error("[spotlight-edit] Upload rollback cleanup failed", { postId: id, paths: uploadedPaths, error: rollbackError.message });
