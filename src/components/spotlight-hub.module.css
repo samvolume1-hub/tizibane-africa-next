@@ -215,3 +215,8 @@
 :global(html[data-theme="dark"]) .spotlightUploadStatus{color:#f0e7f6}
 @media(max-width:560px){.spotlightUploadPreviews{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.officialCarouselTrack,.officialCarouselDots button{transition:none!important}}
+
+/* Member artwork previews in the moderated Community Spotlight gallery. */
+.communityPickImages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.communityPickImages img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:#eee}
+@media(max-width:560px){.communityPickImages{grid-template-columns:repeat(2,minmax(0,1fr))}}
