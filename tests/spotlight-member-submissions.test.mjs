@@ -22,6 +22,11 @@ test("member Spotlight uploads are authenticated, private, bounded and image-onl
   assert.match(route, /spotlight-submissions/);
   assert.match(migration, /values \('spotlight-submissions',[\s\S]*false, 1048576/);
   assert.match(migration, /spotlight_submissions_artwork_read_authorized/);
+  assert.match(migration, /grant select \\(id, category, title, public_url, note, image_paths, created_at, status\\)[\\s\\S]*to anon/);
+  assert.match(migration, /spotlight_submissions_artwork_public_read_approved[\\s\\S]*for select to anon[\\s\\S]*s\\.status = 'approved'/);
+  assert.equal((migration.match(/create policy spotlight_submissions_artwork_upload_owner/g) ?? []).length, 1);
+  assert.equal((migration.match(/create or replace function private\\.can_upload_spotlight_submission_artwork/g) ?? []).length, 1);
+  assert.match(migration, /if v_user_id is null[\\s\\S]*then\\s+return false/);
   assert.match(migration, /private\.is_platform_admin/);
   assert.match(migration, /validate_spotlight_submission_image_paths/);
   assert.match(migration, /new\.user_id::text \|\| '\/' \|\| new\.id::text/);
