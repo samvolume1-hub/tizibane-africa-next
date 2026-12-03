@@ -125,3 +125,8 @@ export function SpotlightEditForm({ review }: { review: Review }) {
     </form>}
   </section>;
 }
+
+export function SpotlightRefreshButton() {
+  const router = useRouter();
+  return <button type="button" className="btn" onClick={() => router.refresh()}>Refresh official Spotlight list</button>;
+}
