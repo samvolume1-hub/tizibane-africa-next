@@ -408,7 +408,7 @@ export default async function Home({
             </div>
             <CompressedImageForm action={createPost}>
               <label className="eyebrow post-caption-label" htmlFor="post-body">Caption</label>
-              <textarea id="post-body" name="body" placeholder="Tell the community what this photo is about, share a story or write an update…" maxLength={3000} aria-describedby="post-caption-help" />
+              <textarea id="post-body" name="body" placeholder="Share a moment or update…" maxLength={3000} aria-describedby="post-caption-help" />
               <p className="field-help" id="post-caption-help">Add a caption or share text only.</p>
               <div className="composer-bottom">
                 <div className="composer-options">
@@ -433,7 +433,7 @@ export default async function Home({
           </div>
 
           {postCandidateLoadError ? (
-            <div className="module"><h3>Feed is temporarily unavailable</h3><p>We could not load community posts right now. Please refresh in a moment.</p></div>
+            <div className="module"><h3>Feed is temporarily unavailable</h3><p>Posts couldn't load. Please refresh.</p></div>
           ) : posts.length === 0 ? (
             <div className="empty-state"><div className="empty-symbol">✦</div><h3>Start the conversation.</h3><p>No posts yet. Share the first update.</p></div>
           ) : (
