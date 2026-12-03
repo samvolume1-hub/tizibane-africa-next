@@ -274,3 +274,126 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   color: #f7f5f8 !important;
   -webkit-text-fill-color: #f7f5f8 !important;
 }
+
+
+/* Inline-styled notification panels also follow the softer theme. These
+   selectors identify authenticated-only controls; the onboarding card sits
+   beside the app shell, so :has(.app-layout) keeps it out of public pages. */
+body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] {
+  border: 1px solid #e2dee6 !important;
+  border-radius: 22px !important;
+  background: linear-gradient(145deg, #fbfafc, #f2f1f4) !important;
+  color: #302c35 !important;
+  box-shadow: 0 8px 24px rgba(45, 39, 52, .12) !important;
+}
+body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] :is(h2,p,span):not(button *) {
+  color: #302c35 !important;
+  -webkit-text-fill-color: #302c35 !important;
+}
+body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] :is(p:not([role="status"]), h2) {
+  color: #302c35 !important;
+  -webkit-text-fill-color: #302c35 !important;
+}
+body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] > div > span[aria-hidden="true"] {
+  border-radius: 14px !important;
+  background: #eeebf1 !important;
+  color: #756782 !important;
+}
+body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] button:not([aria-label]) {
+  border: 1px solid #665a72 !important;
+  border-radius: 16px !important;
+  background: #756782 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: 0 3px 8px rgba(55, 47, 63, .14) !important;
+}
+body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] button[aria-label] {
+  color: #6c6671 !important;
+  -webkit-text-fill-color: #6c6671 !important;
+}
+body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] p[role="status"] {
+  color: #76541f !important;
+  -webkit-text-fill-color: #76541f !important;
+}
+html[data-theme="dark"] body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] {
+  border-color: #3b3942 !important;
+  background: linear-gradient(145deg, #292830, #24242b) !important;
+  color: #f7f5f8 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .30) !important;
+}
+html[data-theme="dark"] body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] :is(h2,p,span):not(button *) {
+  color: #f7f5f8 !important;
+  -webkit-text-fill-color: #f7f5f8 !important;
+}
+html[data-theme="dark"] body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] button[aria-label] {
+  color: #c5c0ca !important;
+  -webkit-text-fill-color: #c5c0ca !important;
+}
+html[data-theme="dark"] body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] p[role="status"] {
+  color: #e5c68f !important;
+  -webkit-text-fill-color: #e5c68f !important;
+}
+
+/* Notification and sound settings cards retain their controls and copy,
+   but replace the saturated plum inline surfaces with calm theme surfaces. */
+body:not(.tizibane-call-active) .app-layout [aria-labelledby="push-notifications-title"],
+body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] {
+  border: 1px solid var(--tz-border) !important;
+  border-radius: 20px !important;
+  background: linear-gradient(145deg, var(--tz-surface-raised), var(--tz-surface)) !important;
+  color: var(--tz-text) !important;
+  box-shadow: 0 3px 10px rgba(45, 39, 52, .065) !important;
+}
+body:not(.tizibane-call-active) .app-layout [aria-labelledby="push-notifications-title"] :is(h2,p,span,strong,small,label):not(button *),
+body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] :is(h2,p,span,strong,small,label):not(button *) {
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+}
+body:not(.tizibane-call-active) .app-layout [aria-labelledby="push-notifications-title"] :is(p,small):not([role="status"]),
+body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] :is(p,small):not([role="status"]) {
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+}
+body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] label,
+body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] div:has(> input[type="range"]) {
+  border: 1px solid var(--tz-border) !important;
+  border-radius: 14px !important;
+  background: #f2f0f4 !important;
+}
+body:not(.tizibane-call-active) .app-layout [aria-labelledby="push-notifications-title"] button,
+body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] button {
+  border: 1px solid var(--tz-button-primary-border) !important;
+  border-radius: var(--tz-button-radius) !important;
+  background: var(--tz-button-primary-bottom) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  box-shadow: var(--tz-button-shadow) !important;
+}
+body:not(.tizibane-call-active) .app-layout [aria-labelledby="push-notifications-title"] input,
+body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] input {
+  accent-color: #756782 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="push-notifications-title"],
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] {
+  border-color: #3b3942 !important;
+  background: linear-gradient(145deg, #292830, #24242b) !important;
+  color: #f7f5f8 !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .20) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="push-notifications-title"] :is(h2,p,span,strong,small,label):not(button *),
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] :is(h2,p,span,strong,small,label):not(button *) {
+  color: #f7f5f8 !important;
+  -webkit-text-fill-color: #f7f5f8 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="push-notifications-title"] :is(p,small):not([role="status"]),
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] :is(p,small):not([role="status"]) {
+  color: #c5c0ca !important;
+  -webkit-text-fill-color: #c5c0ca !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] label,
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] div:has(> input[type="range"]) {
+  border-color: #45424c !important;
+  background: #302e36 !important;
+}
