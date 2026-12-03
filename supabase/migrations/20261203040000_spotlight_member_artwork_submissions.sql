@@ -12,7 +12,17 @@ alter table public.spotlight_submissions
   add constraint spotlight_submissions_image_paths_check
   check (cardinality(image_paths) <= 4 and array_position(image_paths, ''::text) is null);
 
-grant delete on public.spotlight_submissions to authenticated;
+grant delete, update on public.spotlight_submissions to authenticated;
+drop policy if exists spotlight_submissions_member_resubmit on public.spotlight_submissions;
+create policy spotlight_submissions_member_resubmit
+  on public.spotlight_submissions for update to authenticated
+  using (user_id = (select auth.uid()) and status = 'request_changes')
+  with check (
+    user_id = (select auth.uid())
+    and status = 'pending'
+    and reviewed_by is null
+    and reviewed_at is null
+  );
 drop policy if exists spotlight_submissions_member_delete_pending on public.spotlight_submissions;
 create policy spotlight_submissions_member_delete_pending
   on public.spotlight_submissions for delete to authenticated
