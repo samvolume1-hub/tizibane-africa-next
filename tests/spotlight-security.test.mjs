@@ -195,3 +195,43 @@ test("Spotlight provider controls hand YouTube actions to YouTube and never clai
   assert.doesNotMatch(media, /Liked successfully|Subscribed successfully|setLiked|setSubscribed/);
   assert.match(media, /Open on \{source\.provider\}/);
 });
+
+
+test("administrator Spotlight submission deletion is separately authorized, audited, path-scoped and concurrency-safe", async () => {
+  const action = await readFile("src/app/home/premium/spotlight-actions.ts", "utf8");
+  const migration = await readFile("supabase/migrations/20261203100000_admin_content_deletion_audit.sql", "utf8");
+  const hardening = await readFile("supabase/migrations/20261203103000_harden_spotlight_deletion.sql", "utf8");
+  const admin = await readFile("src/app/home/premium/admin/page.tsx", "utf8");
+  const deletion = action.slice(action.indexOf("export async function deleteSpotlightSubmission"));
+  assert.match(deletion, /requireSpotlightAdmin\(\)/);
+  assert.match(deletion, /from\("spotlight_submissions"\)/);
+  assert.match(deletion, /storage\.from\("spotlight-submissions"\)\.remove\(paths\)/);
+  assert.match(deletion, /admin_delete_spotlight_submission/);
+  assert.match(deletion, /p_expected_updated_at: submission\.updated_at/);
+  assert.match(deletion, /content_type: "spotlight_submission"/);
+  assert.match(deletion, /outcome: "started"/);
+  assert.match(deletion, /outcome: "completed"/);
+  assert.match(hardening, /delete from public\.notifications/);
+  assert.match(hardening, /n\.recipient_id = v_user_id/);
+  assert.match(hardening, /n\.subject_id = p_submission_id/);
+  assert.match(hardening, /for update/);
+  assert.match(hardening, /private\.is_platform_admin/);
+  assert.match(migration, /enable row level security/);
+  assert.match(migration, /content_type in \('spotlight_submission','spotlight_official'\)/);
+  assert.match(hardening, /revoke delete on public\.admin_content_deletion_audit/);
+  assert.match(admin, /deleteSpotlightSubmission/);
+  assert.match(admin, /This does NOT delete a TIZIBANE Originals post/);
+  assert.match(admin, /submissionImagePaths = \[\.\.\.new Set\(submissions/);
+});
+
+test("administrator Spotlight official and community deletion remain separate storage and database targets", async () => {
+  const action = await readFile("src/app/home/premium/spotlight-actions.ts", "utf8");
+  const official = action.slice(action.indexOf("export async function deleteSpotlightCompanyReview"), action.indexOf("export async function moderateSpotlightSubmission"));
+  const community = action.slice(action.indexOf("export async function deleteSpotlightSubmission"));
+  assert.match(official, /from\("spotlight_company_reviews"\)/);
+  assert.match(official, /storage\.from\("spotlight-official"\)/);
+  assert.doesNotMatch(official, /spotlight-submissions/);
+  assert.match(community, /from\("spotlight_submissions"\)/);
+  assert.match(community, /storage\.from\("spotlight-submissions"\)/);
+  assert.doesNotMatch(community, /spotlight-official/);
+});
