@@ -21,8 +21,9 @@ type Product = {
 
 const SPOTLIGHT_SUBMISSION_PAGE_SIZE = 50;
 function safePageNumber(value?: string) {
-  const parsed = Number.parseInt(value ?? "1", 10);
-  return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : 1;
+  if (!value || !/^\\d+$/.test(value)) return 1;
+  const parsed = Number(value);
+  return Number.isSafeInteger(parsed) && parsed > 0 ? Math.min(parsed, 1_000_000) : 1;
 }
 
 export default async function PremiumAdminPage({ searchParams }: { searchParams: Promise<{ error?: string; created?: string; welcome?: string; published?: string; paused?: string; deleted?: string; updated?: string; featured?: string; cleanup?: string; spotlight?: string; spotlightError?: string; pendingPage?: string; historyPage?: string }> }) {
