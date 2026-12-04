@@ -1481,3 +1481,47 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page 
   color: var(--tz-text) !important;
   -webkit-text-fill-color: var(--tz-text) !important;
 }
+
+
+/* PREMIUM ADVERTISING — remove the legacy independent plum Dark Mode.
+   Existing premium cards use the same 15%-darker shared surfaces; editorial
+   intro/steps/pricing notes remain unboxed just as they are in Light Mode. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content.premium-content :is(
+  .premium-audience-card,.premium-package,.premium-process,.premium-bottom-cta,
+  .premium-empty-market,.premium-admin-shortcut
+) {
+  border-color: var(--tz-border) !important;
+  background: linear-gradient(145deg,var(--tz-surface-raised),var(--tz-surface)) !important;
+  color: var(--tz-text) !important;
+  box-shadow: 0 3px 10px rgba(45,39,52,.065) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content.premium-content :is(
+  .premium-steps,.premium-intro,.premium-pricing-note
+) {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--tz-text) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content.premium-content :is(
+  .premium-audience-card,.premium-package,.premium-process,.premium-bottom-cta,
+  .premium-empty-market,.premium-admin-shortcut,.premium-steps,.premium-intro
+) :is(h1,h2,h3,h4,p,span,strong,small,li,b) {
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content.premium-content :is(
+  .premium-audience-card,.premium-package,.premium-process,.premium-bottom-cta,
+  .premium-empty-market,.premium-admin-shortcut,.premium-steps,.premium-intro
+) :is(p,small,li,.premium-pricing-note) {
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content.premium-content :is(
+  .premium-card-label,.premium-package-note,.premium-steps b
+) {
+  color: var(--tz-accent-strong) !important;
+  -webkit-text-fill-color: var(--tz-accent-strong) !important;
+}
