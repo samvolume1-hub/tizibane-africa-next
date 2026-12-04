@@ -1137,3 +1137,109 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
 body:not(.tizibane-call-active) .app-layout .app-content .premium-steps > div {
   border-left-color: var(--tz-field-border) !important;
 }
+
+
+/* Authenticated text/surface parity audit — preserve the Light Mode artwork.
+   Dark Mode below is the same existing fixed-colour treatment at 85% RGB.
+   These selectors repair legacy fixed colours that otherwise bypass the shared
+   theme tokens. No layout, navigation, image sizing, or interaction changes. */
+
+/* MEMBER PROFILE — the legacy hero and bio use fixed dark colours in Light Mode.
+   Dark Mode darkens those exact colours by 15%; text is also darkened while
+   retaining WCAG AA contrast against the corresponding darkened surfaces. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-hero {
+  border-color: rgba(187,162,196,.153) !important;
+  background: linear-gradient(145deg,#1c1326,#301e39 58%,#14101e) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-cover-fallback {
+  background: linear-gradient(120deg,#2e1b3a,#5f395c 54%,#1f1c35) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-avatar {
+  border-color: #1c1326 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-avatar-fallback,
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-comment-fallback {
+  color: #d9d9d9 !important;
+  -webkit-text-fill-color: #d9d9d9 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-identity h1 {
+  color: #d9d9d9 !important;
+  -webkit-text-fill-color: #d9d9d9 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-identity span {
+  color: #b1a7b7 !important;
+  -webkit-text-fill-color: #b1a7b7 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-bio {
+  border-color: rgba(187,162,196,.136) !important;
+  background: rgba(24,17,31,.72) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-bio p {
+  color: #c2bbc6 !important;
+  -webkit-text-fill-color: #c2bbc6 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-comment p {
+  background: rgba(217,217,217,.047) !important;
+  color: #c4bec7 !important;
+  -webkit-text-fill-color: #c4bec7 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-comment p strong {
+  color: #d9d9d9 !important;
+  -webkit-text-fill-color: #d9d9d9 !important;
+}
+
+/* STORIES — preserve the existing dark story-card treatment, darkened uniformly
+   by 15%. Captions, author names and expiry timestamps remain high contrast. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content.community-stories-page .story-card {
+  border-color: #bab4c6 !important;
+  background: linear-gradient(145deg,#111814,#0b0f0d) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content.community-stories-page .story-card .story-author strong {
+  color: #d9d9d9 !important;
+  -webkit-text-fill-color: #d9d9d9 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content.community-stories-page .story-card :is(.story-caption,.story-author small,.story-expiry,.story-viewer-controls a) {
+  color: #bfc6c0 !important;
+  -webkit-text-fill-color: #bfc6c0 !important;
+}
+
+/* NOTIFICATIONS — the original notification copy was pale on a light card.
+   Use the approved theme text tokens in both themes, including timestamps. */
+body:not(.tizibane-call-active) .app-layout .app-content .notification-card .notification-copy p,
+body:not(.tizibane-call-active) .app-layout .app-content .notification-card .notification-copy li {
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content .notification-card .notification-copy > span,
+body:not(.tizibane-call-active) .app-layout .app-content .notification-card .notification-copy li span {
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+  opacity: 1 !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content .notification-card .notification-copy a.text-action,
+body:not(.tizibane-call-active) .app-layout .app-content .notification-card .notification-action-button {
+  color: var(--tz-accent-strong) !important;
+  -webkit-text-fill-color: var(--tz-accent-strong) !important;
+}
+
+/* ANNOUNCEMENTS — keep headings, copy, labels and dates legible on the shared
+   theme surfaces. Semantic status/pinned badges retain their own colours. */
+body:not(.tizibane-call-active) .app-layout .app-content .community-feature-page :is(
+  .feature-announcement-card,.feature-admin-form-card,.feature-admin-list,.feature-admin-item
+) :is(h1,h2,h3,h4,p,small,label,time,summary,li,strong,span):not([class*="status"]):not([class*="Status"]):not(.home-pinned-label) {
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content .community-feature-page :is(
+  .feature-announcement-card,.feature-admin-form-card,.feature-admin-list,.feature-admin-item
+) :is(.muted,.feature-announcement-meta,.feature-announcement-author,.feature-announcement-comment) {
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content .community-feature-page :is(
+  .feature-admin-form-card,.feature-admin-list
+) :is(input,textarea,select)::placeholder {
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+  opacity: 1 !important;
+}
