@@ -1144,68 +1144,63 @@ body:not(.tizibane-call-active) .app-layout .app-content .premium-steps > div {
 }
 
 
-/* Authenticated text/surface parity audit — preserve the Light Mode artwork.
-   Dark Mode below is the same existing fixed-colour treatment at 90% RGB.
-   These selectors repair legacy fixed colours that otherwise bypass the shared
-   theme tokens. No layout, navigation, image sizing, or interaction changes. */
+/* Authenticated text/surface parity audit — legacy fixed colours now use the shared
+   derived theme tokens. No layout, navigation, image sizing, or interaction changes. */
 
-/* MEMBER PROFILE — the legacy hero and bio use fixed dark colours in Light Mode.
-   Dark Mode retains contrast-safe text on the existing legacy fixed surfaces while
-   retaining WCAG AA contrast against the corresponding darkened surfaces. */
+/* MEMBER PROFILE — use the shared derived surfaces and text tokens in Dark Mode. */
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-hero {
-  border-color: rgba(187,162,196,.18) !important;
-  background: linear-gradient(145deg,#1c1326,#301e39 58%,#14101e) !important;
+  border-color: var(--tz-border) !important;
+  background: linear-gradient(145deg,var(--tz-surface-raised),var(--tz-surface)) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-cover-fallback {
-  background: linear-gradient(120deg,#2e1b3a,#5f395c 54%,#1f1c35) !important;
+  background: linear-gradient(120deg,var(--tz-surface-raised),var(--tz-surface)) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-avatar {
-  border-color: #1c1326 !important;
+  border-color: var(--tz-border) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-avatar-fallback,
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-comment-fallback {
-  color: #d9d9d9 !important;
-  -webkit-text-fill-color: #d9d9d9 !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-identity h1 {
-  color: #d9d9d9 !important;
-  -webkit-text-fill-color: #d9d9d9 !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-identity span {
-  color: #b1a7b7 !important;
-  -webkit-text-fill-color: #b1a7b7 !important;
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-bio {
-  border-color: rgba(187,162,196,.16) !important;
-  background: rgba(24,17,31,.72) !important;
+  border-color: var(--tz-border) !important;
+  background: var(--tz-surface-raised) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-bio p {
-  color: #c2bbc6 !important;
-  -webkit-text-fill-color: #c2bbc6 !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-comment p {
-  background: rgba(217,217,217,.055) !important;
-  color: #c4bec7 !important;
-  -webkit-text-fill-color: #c4bec7 !important;
+  background: var(--tz-surface) !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-comment p strong {
-  color: #d9d9d9 !important;
-  -webkit-text-fill-color: #d9d9d9 !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
 }
 
-/* STORIES — preserve the existing dark story-card treatment, darkened uniformly
-   with the shared theme tokens. Captions, author names and expiry timestamps remain high contrast. */
+/* STORIES — preserve card structure and use the same derived theme surfaces and text. */
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content.community-stories-page .story-card {
-  border-color: #bab4c6 !important;
-  background: linear-gradient(145deg,#111814,#0b0f0d) !important;
+  border-color: var(--tz-border) !important;
+  background: linear-gradient(145deg,var(--tz-surface-raised),var(--tz-surface)) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content.community-stories-page .story-card .story-author strong {
-  color: #d9d9d9 !important;
-  -webkit-text-fill-color: #d9d9d9 !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content.community-stories-page .story-card :is(.story-caption,.story-author small,.story-expiry,.story-viewer-controls a) {
-  color: #bfc6c0 !important;
-  -webkit-text-fill-color: #bfc6c0 !important;
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
 }
 
 /* NOTIFICATIONS — the original notification copy was pale on a light card.
@@ -1444,16 +1439,16 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
   opacity: 1 !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .message-own {
-  background: linear-gradient(145deg,#213127,#132018) !important;
-  border-color: rgba(184,154,91,.2) !important;
+  background: linear-gradient(145deg,var(--tz-surface-raised),var(--tz-surface)) !important;
+  border-color: var(--tz-border) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .message-theirs {
-  background: #0f1612 !important;
-  border-color: rgba(192,203,192,.1) !important;
+  background: var(--tz-surface) !important;
+  border-color: var(--tz-border) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .message-bubble :is(p,span,strong) {
-  color: #d9d9d9 !important;
-  -webkit-text-fill-color: #d9d9d9 !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
 }
 
 
@@ -1468,8 +1463,8 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page 
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="groups-category-chips"] a[aria-current="page"] {
   border-color: #ad9d8e !important;
   background: #76145c !important;
-  color: #d9d9d9 !important;
-  -webkit-text-fill-color: #d9d9d9 !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="groups-search-row"] :is(input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="color"]),select) {
   border-color: #c0b8b1 !important;
@@ -1486,6 +1481,6 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page 
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="groups-search-row"] .btn {
   border-color: #76145c !important;
   background: #76145c !important;
-  color: #d9d9d9 !important;
-  -webkit-text-fill-color: #d9d9d9 !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
 }
