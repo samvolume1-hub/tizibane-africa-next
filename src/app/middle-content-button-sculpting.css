@@ -1148,7 +1148,7 @@ body:not(.tizibane-call-active) .app-layout .app-content .premium-steps > div {
    theme tokens. No layout, navigation, image sizing, or interaction changes. */
 
 /* MEMBER PROFILE — the legacy hero and bio use fixed dark colours in Light Mode.
-   Dark Mode darkens those exact colours by 15%; text is also darkened while
+   Dark Mode retains contrast-safe text on the existing legacy fixed surfaces while
    retaining WCAG AA contrast against the corresponding darkened surfaces. */
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-hero {
   border-color: rgba(187,162,196,.18) !important;
@@ -1192,7 +1192,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
 }
 
 /* STORIES — preserve the existing dark story-card treatment, darkened uniformly
-   by 15%. Captions, author names and expiry timestamps remain high contrast. */
+   with the shared theme tokens. Captions, author names and expiry timestamps remain high contrast. */
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content.community-stories-page .story-card {
   border-color: #bab4c6 !important;
   background: linear-gradient(145deg,#111814,#0b0f0d) !important;
