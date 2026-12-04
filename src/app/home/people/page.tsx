@@ -275,10 +275,10 @@ export default async function PeoplePage({
             <div className="people-hero-copy">
               <span className="people-hero-kicker">Grow your community</span>
               <h1 id="find-people-title">Find people</h1>
-              <p>Meet new members, discover familiar interests and connect with your community.</p>
+              <p>Meet people and find shared interests.</p>
             </div>
             <form method="get" className="people-search" role="search">
-              <label className="people-search-label" htmlFor="people-query">Search the member directory</label>
+              <label className="people-search-label" htmlFor="people-query">Search people</label>
               <input id="people-query" name="q" defaultValue={q} maxLength={50} placeholder="Search by name or username…" />
               <button className="btn btn-primary" type="submit">Search people</button>
               {q && <Link className="btn people-clear-search" href="/home/people">Clear search</Link>}
@@ -323,7 +323,7 @@ export default async function PeoplePage({
                   {section("Other Profiles", "Explore the community", otherProfiles, "There are no additional profiles to show right now.")}
                 </>}
 
-          <p className="people-directory-note">Only profiles you are allowed to view are shown. Blocked members and members you have muted are excluded from recommendations.</p>
+          <p className="people-directory-note">Only profiles you can view appear. Blocked and muted members are excluded.</p>
         </div>
       </section>
     </main>

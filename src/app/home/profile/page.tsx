@@ -112,20 +112,20 @@ export default async function ProfilePage({
             <section id="profile-about" className="social-profile-about"><span className="eyebrow">ABOUT</span><p>{profile?.bio || "This member has not added a bio yet."}</p><small>{profile?.location || "Location not shared"}</small></section>
             <section id="profile-posts" className="social-profile-content">
               <div className="feed-heading"><div><span className="eyebrow">RECENT ACTIVITY</span><h2>Posts</h2></div></div>
-              {recentPosts.length ? <div className="social-profile-post-grid">{recentPosts.map((post) => <article className="social-profile-post" key={post.id}>{post.photo_path && profileImageUrlByPath.get(post.photo_path) ? <img src={profileImageUrlByPath.get(post.photo_path)!} alt="Photo from your post" loading="lazy" /> : <div className="social-profile-post-text">{post.body || "Shared a moment with the community"}</div>}<small>{new Date(post.created_at).toLocaleDateString("en-ZM",{day:"numeric",month:"short",year:"numeric"})}</small></article>)}</div> : <p className="reference-rail-empty">Your posts will appear here when you share with the community.</p>}
+              {recentPosts.length ? <div className="social-profile-post-grid">{recentPosts.map((post) => <article className="social-profile-post" key={post.id}>{post.photo_path && profileImageUrlByPath.get(post.photo_path) ? <img src={profileImageUrlByPath.get(post.photo_path)!} alt="Photo from your post" loading="lazy" /> : <div className="social-profile-post-text">{post.body || "Shared a moment with the community"}</div>}<small>{new Date(post.created_at).toLocaleDateString("en-ZM",{day:"numeric",month:"short",year:"numeric"})}</small></article>)}</div> : <p className="reference-rail-empty">Your posts will appear here.</p>}
             </section>
             <section id="profile-stories" className="social-profile-content">
               <div className="feed-heading"><div><span className="eyebrow">YOUR MOMENTS</span><h2>Active stories</h2></div></div>
               {recentStories.length ? <div className="social-profile-story-list">{recentStories.map((story) => <Link href={`/home/stories#story-${story.id}`} className="social-profile-story" key={story.id}>{story.photo_path && profileImageUrlByPath.get(story.photo_path) ? <img src={profileImageUrlByPath.get(story.photo_path)!} alt="" loading="lazy" /> : <span>✦</span>}<strong>{story.caption || "Your story"}</strong></Link>)}</div> : <p className="reference-rail-empty">Your active stories will appear here.</p>}
             </section>
             <details className="social-profile-edit-details social-profile-settings">
-              <summary>Edit profile details and discovery preferences</summary>
+              <summary>Edit profile & privacy</summary>
               <form action={updateProfile} className="profile-form">
               <div className="field"><label htmlFor="display_name">Display name</label><input id="display_name" name="display_name" defaultValue={profile?.display_name || String(user.user_metadata?.display_name || "")} maxLength={80} required /></div>
               <div className="field"><label htmlFor="bio">About you</label><textarea id="bio" name="bio" defaultValue={profile?.bio || ""} maxLength={240} rows={4} placeholder="A few words about you..." /></div>
               <fieldset className={discoveryStyles.section}>
                 <legend className={discoveryStyles.legend}>YOUR INTERESTS</legend>
-                <p className={discoveryStyles.hint}>Choose up to 12 topics. These stay private unless you explicitly enable discoverability below.</p>
+                <p className={discoveryStyles.hint}>Choose up to 12 topics. They stay private unless you turn on discovery.</p>
                 <div className={discoveryStyles.grid}>
                   {INTEREST_OPTIONS.map((interest) => (
                     <label className={discoveryStyles.option} key={interest}>
@@ -136,21 +136,21 @@ export default async function ProfilePage({
                 </div>
                 <label className={discoveryStyles.option}>
                   <input type="checkbox" name="interests_discoverable" value="true" defaultChecked={discoveryPreferences?.interests_discoverable === true} />
-                  <span>Allow my selected interests to help other members discover relevant connections</span>
+                  <span>Use my interests to help others find me</span>
                 </label>
-                <p className={discoveryStyles.hint}>Off by default. When enabled, only the topics you selected above can be used for matching. Your country and other private preferences stay private.</p>
+                <p className={discoveryStyles.hint}>Off by default. Only selected topics are used. Your country and private settings stay private.</p>
               </fieldset>
               <fieldset className={discoveryStyles.section}>
                 <legend className={discoveryStyles.legend}>LOCATION</legend>
                 <div className="field"><label htmlFor="location">City or region (optional)</label><input id="location" name="location" defaultValue={profile?.location || ""} maxLength={120} placeholder="e.g. Chipata, Eastern Province" /></div>
-                <p className={discoveryStyles.hint}>Your existing profile visibility setting controls who can see your location. It also helps prioritise nearby community content.</p>
+                <p className={discoveryStyles.hint}>Your profile settings control who sees your location. It also helps show nearby content.</p>
               </fieldset>
               <fieldset className={discoveryStyles.section}>
                 <legend className={discoveryStyles.legend}>COUNTRY</legend>
                 <div className="field"><label htmlFor="country">Your country (optional)</label><input id="country" name="country" defaultValue={String(discoveryPreferences?.country ?? "")} maxLength={80} autoComplete="country-name" placeholder="e.g. Zambia" /></div>
-                <p className={discoveryStyles.hint}>Your country is kept private and used to make country-relevant recommendations.</p>
+                <p className={discoveryStyles.hint}>Your country stays private and helps tailor suggestions.</p>
               </fieldset>
-              <div className="field"><label htmlFor="visibility">Who can discover your profile?</label><select id="visibility" name="visibility" defaultValue={profile?.visibility || "public"}><option value="public">Public to signed-in members</option><option value="members">All registered members</option><option value="friends">Accepted friends</option><option value="private">Only me</option></select></div>
+              <div className="field"><label htmlFor="visibility">Who can find you?</label><select id="visibility" name="visibility" defaultValue={profile?.visibility || "public"}><option value="public">All signed-in members</option><option value="members">All registered members</option><option value="friends">Accepted friends</option><option value="private">Only me</option></select></div>
               <p className="field-help">Your single profile photo is shared across your profile and Home Feed hero. Photos are optimized toward 1 MB, with a 2 MB maximum.</p>
               <div className="profile-form-actions"><PendingIconButton className="btn btn-primary" label="Save profile" pendingLabel="Saving…">Save profile</PendingIconButton></div>
             </form>

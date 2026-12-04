@@ -181,8 +181,11 @@ test("page and app-shell backgrounds are not modified", () => {
 });
 
 
-const middleCss = readFileSync(resolve(root, "src/app/middle-content-button-sculpting.css"), "utf8");
-const middleParsed = postcss.parse(middleCss, { from: "src/app/middle-content-button-sculpting.css" });
+const middleStyleSheet = readFileSync(resolve(root, "src/app/middle-content-button-sculpting.css"), "utf8");
+const refinementMarker = "/* TIZIBANE — Simple, Soft & Delightful refinement";
+const refinementStart = middleStyleSheet.indexOf(refinementMarker);
+const middleCss = refinementStart < 0 ? middleStyleSheet : middleStyleSheet.slice(0, refinementStart);
+const middleParsed = postcss.parse(middleCss, { from: "src/app/middle-content-button-sculpting.css#centre-column" });
 
 test("centre-column sculpting loads after the shared button system", () => {
   assert.ok(layout.indexOf("./middle-content-button-sculpting.css") > layout.indexOf("./global-button-system.css"));

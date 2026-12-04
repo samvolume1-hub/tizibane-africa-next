@@ -34,7 +34,7 @@ export function ThemeSettings() {
       <div className="theme-settings-copy">
         <span className="eyebrow">ACCESSIBILITY</span>
         <h2 id="theme-settings-title">Appearance</h2>
-        <p>Choose the display that feels most comfortable. Your choice is saved on this device and can be changed at any time.</p>
+        <p>Choose a look you like. Your choice is saved on this device.</p>
       </div>
       <div className="theme-choice-group" role="group" aria-label="Choose app appearance">
         <button
@@ -54,7 +54,7 @@ export function ThemeSettings() {
           onClick={() => chooseTheme("dark")}
         >
           <span className="theme-choice-preview theme-choice-preview-dark" aria-hidden="true"><i /><i /><i /></span>
-          <span><strong>Dark mode</strong><small>A darker, softer display</small></span>
+          <span><strong>Dark mode</strong><small>15% darker</small></span>
           {theme === "dark" && <span className="theme-choice-check" aria-hidden="true">✓</span>}
         </button>
       </div>

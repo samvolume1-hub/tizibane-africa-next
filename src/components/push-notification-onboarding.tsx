@@ -105,7 +105,7 @@ export function PushNotificationOnboarding({ userId, vapidPublicKey }: Props) {
           if ("Notification" in window && Notification.permission === "granted") {
             setState("hidden");
           } else {
-            setMessage("We couldn't finish setting up notifications on this device. You can try again from Notifications.");
+            setMessage("We couldn't set up alerts. Try again from Notifications.");
             setState("error");
           }
         }
@@ -132,8 +132,8 @@ export function PushNotificationOnboarding({ userId, vapidPublicKey }: Props) {
       if (permission !== "granted") {
         setState(permission === "denied" ? "denied" : "prompt");
         setMessage(permission === "denied"
-          ? "Your browser blocked notifications. You can allow them in this site's browser settings."
-          : "No problem. You can turn notifications on later from your Notifications page.");
+          ? "Your browser blocked alerts. Allow them in site settings."
+          : "You can turn on alerts later in Notifications.");
         return;
       }
 
@@ -157,7 +157,7 @@ export function PushNotificationOnboarding({ userId, vapidPublicKey }: Props) {
       setState("enabled");
     } catch (error) {
       console.error("[TIZIBANE push onboarding] permission setup failed", error);
-      setMessage("Notifications couldn't be enabled just now. Please try again from your Notifications page.");
+      setMessage("Alerts couldn't be enabled. Try again from Notifications.");
       setState("error");
     }
   }
@@ -196,7 +196,7 @@ export function PushNotificationOnboarding({ userId, vapidPublicKey }: Props) {
         <div style={{ minWidth: 0, flex: 1 }}>
           <span style={{ color: "#d9b8ed", fontSize: 10, fontWeight: 800, letterSpacing: ".16em" }}>STAY IN THE LOOP</span>
           <h2 id="push-onboarding-title" style={{ margin: "4px 0 6px", color: "#fff", fontSize: 18, lineHeight: 1.2 }}>
-            {state === "ios-install" ? "Add TIZIBANE to your Home Screen" : state === "denied" ? "Allow notifications in your browser" : "Never miss a moment"}
+            {state === "ios-install" ? "Add to Home Screen" : state === "denied" ? "Allow notifications in your browser" : "Get updates"}
           </h2>
         </div>
         <button type="button" onClick={dismiss} aria-label="Dismiss notification invitation" style={{
@@ -207,12 +207,12 @@ export function PushNotificationOnboarding({ userId, vapidPublicKey }: Props) {
 
       <p style={{ color: "rgba(255,255,255,.82)", fontSize: 13, lineHeight: 1.6, margin: "10px 0 16px" }}>
         {state === "ios-install"
-          ? "On iPhone or iPad, tap Share, choose Add to Home Screen, then open TIZIBANE from its new icon. You can enable alerts there."
-          : state === "denied" ? "Notifications are currently blocked for this site. Open your browser or device site settings, change Notifications to Allow, then return to TIZIBANE." : "Get timely alerts for messages, friend requests, group activity and community updates—even when TIZIBANE isn't open. Your private message contents stay private."}
+          ? "On iPhone or iPad, tap Share, then Add to Home Screen. Open TIZIBANE from the new icon to turn on alerts."
+          : state === "denied" ? "Notifications are blocked. Allow them in your browser settings, then return here." : "Get alerts for messages, friend requests and community updates. Private message contents stay private."}
       </p>
 
       {state === "denied" ? (
-        <a href="/home/notifications" style={{ display: "block", textAlign: "center", textDecoration: "none", border: "1px solid rgba(255,255,255,.2)", borderRadius: 999, padding: "12px 18px", background: "rgba(255,255,255,.1)", color: "#fff", fontSize: 13, fontWeight: 800 }}>Open notification settings</a>
+        <a href="/home/notifications" style={{ display: "block", textAlign: "center", textDecoration: "none", border: "1px solid rgba(255,255,255,.2)", borderRadius: 999, padding: "12px 18px", background: "rgba(255,255,255,.1)", color: "#fff", fontSize: 13, fontWeight: 800 }}>Notification settings</a>
       ) : state !== "ios-install" && (
         <button type="button" onClick={enableNotifications} disabled={state === "working"} style={{
           width: "100%", border: "1px solid rgba(255,255,255,.2)", borderRadius: 999,
@@ -220,7 +220,7 @@ export function PushNotificationOnboarding({ userId, vapidPublicKey }: Props) {
           color: "#fff", fontSize: 13, fontWeight: 800, cursor: state === "working" ? "wait" : "pointer",
           boxShadow: "0 8px 22px rgba(12, 4, 20, .24)",
         }}>
-          {state === "working" ? "Setting up your alerts…" : "Turn on my notifications"}
+          {state === "working" ? "Setting up…" : "Turn on alerts"}
         </button>
       )}
 

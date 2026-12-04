@@ -57,7 +57,7 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
       <section className="app-main">
         <header className="topbar"><Link href="/home" className="back-link">← Community home</Link><span className="muted">COMMUNITY STORIES</span></header>
         <div className="app-content community-stories-page reference-stories-page">
-          <section className="welcome stories-intro"><div><span className="eyebrow">A moment from your world</span><h1>Stories</h1><p>Share a photo or a short update. Stories expire automatically after 24 hours.</p></div><span className="stories-intro-mark" aria-hidden="true">✦</span></section>
+          <section className="welcome stories-intro"><div><span className="eyebrow">A moment from your world</span><h1>Stories</h1><p>Share a photo or update. Stories disappear after 24 hours.</p></div><span className="stories-intro-mark" aria-hidden="true">✦</span></section>
           {params.updated && <div className="notice" role="status">Your story has been updated.</div>}
           {params.deleted && <div className="notice" role="status">Your story has been deleted from TIZIBANE.</div>}
           {params.cleanup && <div className="notice" role="alert">Your story change was saved, but an old photo could not be cleared from storage. Please contact support.</div>}
@@ -74,12 +74,12 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
                 </div>
                 <button className="btn btn-primary" type="submit">Share story</button>
               </div>
-              <p className="field-help">JPG, PNG or WebP · optimized toward 1 MB · maximum 2 MB. Stories are text and photo only and expire after 24 hours.</p>
+              <p className="field-help">JPG, PNG or WebP · aim for 1 MB · 2 MB max. Stories are text and photos only, and disappear after 24 hours.</p>
             </CompressedImageForm>
           </section>
           {params.created && <div className="notice" role="status">{params.created === "photo" ? "Your story photo and caption have been uploaded, saved and published." : "Your story has been saved and published."}</div>}
           {params.error && <div className="notice" role="alert">{params.error}</div>}
-          <div className="feed-heading story-viewer-heading"><div><span className="eyebrow">MOMENTS, FULL SCREEN</span><h2>Community story viewer</h2></div><span className="muted">{stories.length} active stories · scroll or use the arrows</span></div>
+          <div className="feed-heading story-viewer-heading"><div><span className="eyebrow">FULL-SCREEN STORIES</span><h2>Story viewer</h2></div><span className="muted">{stories.length} active stories · scroll or use the arrows</span></div>
           {error ? <div className="module"><h3>Stories are temporarily unavailable</h3><p>Please refresh in a moment.</p></div> : stories.length === 0 ? <div className="empty-state"><h3>No active stories yet.</h3><p>Share the first moment with your community.</p></div> : (
             <div className="story-list story-viewer-track" aria-label="Immersive community stories">
               {stories.map((story, storyIndex) => {
