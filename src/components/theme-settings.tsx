@@ -54,7 +54,7 @@ export function ThemeSettings() {
           onClick={() => chooseTheme("dark")}
         >
           <span className="theme-choice-preview theme-choice-preview-dark" aria-hidden="true"><i /><i /><i /></span>
-          <span><strong>Dark mode</strong><small>A darker, softer display</small></span>
+          <span><strong>Dark mode</strong><small>15% darker</small></span>
           {theme === "dark" && <span className="theme-choice-check" aria-hidden="true">✓</span>}
         </button>
       </div>
