@@ -247,3 +247,71 @@ body.tizibane-call-active .app-layout { background: initial !important; }
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* High-specificity final pass: defeat earlier legacy !important palette rules. */
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .welcome,.composer,.home-composer,.post-card,.profile-editor,.person-card,
+  .notification-card,.conversation-card,.conversation-heading,.group-card,.event-card,
+  .empty-state,.premium-hero,.premium-audience-card,.premium-individual-card,
+  .premium-package,.premium-process,.premium-bottom-cta,.premium-product-card,
+  .premium-empty-market,.premium-admin-heading,.premium-admin-form,.premium-admin-list,
+  .premium-admin-item,.premium-admin-shortcut,.module-section,.module,.theme-settings-card,
+  .people-search-panel,.messages-titlebar,.messages-workspace,.messages-sidebar,
+  .messages-chat-pane,.messages-selected-heading,.social-profile-editor,
+  .social-profile-preview,.social-profile-about,.social-profile-edit-details,
+  .stories-create-panel,.feature-announcement-card,.feature-admin-form-card,
+  .feature-admin-list,.feature-admin-item,.feature-activity-row,.messages-start-hero,
+  .messages-chat-placeholder,.messages-list-empty,.social-profile-post,.social-profile-story,
+  .member-profile-hero,.member-profile-bio,.story-card,.spotlight-audit-card
+) {
+  background: var(--tz-surface-raised) !important;
+  background-image: none !important;
+  border-color: var(--tz-border) !important;
+  color: var(--tz-text) !important;
+  box-shadow: var(--tz-shadow) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .welcome,.composer,.home-composer,.post-card,.profile-editor,.person-card,
+  .notification-card,.conversation-card,.conversation-heading,.group-card,.event-card,
+  .empty-state,.premium-hero,.premium-audience-card,.premium-individual-card,
+  .premium-package,.premium-process,.premium-bottom-cta,.premium-product-card,
+  .premium-empty-market,.premium-admin-heading,.premium-admin-form,.premium-admin-list,
+  .premium-admin-item,.premium-admin-shortcut,.module-section,.module,.theme-settings-card,
+  .people-search-panel,.messages-titlebar,.messages-workspace,.messages-sidebar,
+  .messages-chat-pane,.messages-selected-heading,.social-profile-editor,
+  .social-profile-preview,.social-profile-about,.social-profile-edit-details,
+  .stories-create-panel,.feature-announcement-card,.feature-admin-form-card,
+  .feature-admin-list,.feature-admin-item,.feature-activity-row,.messages-start-hero,
+  .messages-chat-placeholder,.messages-list-empty,.social-profile-post,.social-profile-story,
+  .member-profile-hero,.member-profile-bio,.story-card,.spotlight-audit-card
+) {
+  background: var(--tz-surface-raised) !important;
+  background-image: none !important;
+  border-color: var(--tz-border) !important;
+  color: #ffffff !important;
+  box-shadow: var(--tz-shadow) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  nav[aria-label="Main navigation"],nav[aria-label="Mobile navigation"],
+  nav[aria-label="More community destinations"],nav[aria-label="Additional destinations and page controls"],
+  .community-nav-section,.mobile-more-panel
+) {
+  background: var(--tz-surface) !important;
+  background-image: none !important;
+  border-color: var(--tz-border) !important;
+  color: #ffffff !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  nav[aria-label="Main navigation"] a,nav[aria-label="Mobile navigation"] a,
+  nav[aria-label="Mobile navigation"] button,nav[aria-label="More community destinations"] a,
+  nav[aria-label="More community destinations"] button,
+  nav[aria-label="Additional destinations and page controls"] a,
+  nav[aria-label="Additional destinations and page controls"] button
+) {
+  background: var(--tz-surface) !important;
+  background-image: none !important;
+  border-color: var(--tz-border) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
