@@ -725,6 +725,11 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 
 
 
+/* TIZIBANE — Simple, Soft & Delightful refinement
+   Authenticated application only. Public Welcome and Sign-in/Login are outside
+   .app-layout and are intentionally untouched. Presentation and microcopy only:
+   no layout, routing, navigation geometry, data, or interaction changes. */
+
 /* Dark mode is the exact light palette, gently reduced by 10%.
    Keep the same hues, contrast relationships and component language. */
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
@@ -742,11 +747,11 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
   --tz-button-primary-bottom: #a69bb3;
   --tz-button-primary-border: #5c5167;
   --tz-button-primary-text: #2b2830;
-  --tz-button-secondary-top: #e6e5e5;
+  --tz-button-secondary-top: #e6e6e6;
   --tz-button-secondary-bg: #d9cacf;
   --tz-button-secondary-border: #7c7186;
   --tz-button-secondary-text: #3d3644;
-  --tz-button-focus: #6b6176;
+  --tz-button-focus: #6a6076;
   --tz-button-shadow:
     0 3px 0 rgba(55, 47, 63, .12),
     0 5px 11px rgba(55, 47, 63, .10),
@@ -758,10 +763,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
   color: var(--tz-text);
 }
 
-/* TIZIBANE — Simple, Soft & Delightful refinement
-   Authenticated application only. Public Welcome and Sign-in/Login are outside
-   .app-layout and are intentionally untouched. Presentation and microcopy only:
-   no layout, routing, navigation geometry, data, or interaction changes. */
+
 
 body:not(.tizibane-call-active) .app-layout {
   --tz-accent: #756782;
