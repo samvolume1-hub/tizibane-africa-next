@@ -728,17 +728,17 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 /* Dark mode is the exact light palette, gently reduced by 10%.
    Keep the same hues, contrast relationships and component language. */
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
-  --tz-accent: #6a5e74;
+  --tz-accent: #695d75;
   --tz-accent-strong: #5c5167;
   --tz-accent-soft: #d9cacf;
   --tz-surface: #deddd8;
-  --tz-surface-raised: #e6e5e5;
-  --tz-border: #c4bfd2;
-  --tz-field-border: #857987;
+  --tz-surface-raised: #e6e5e1;
+  --tz-border: #c5bfd2;
+  --tz-field-border: #84798c;
   --tz-text: #2b2830;
   --tz-muted: #615c66;
-  --tz-focus: #6b6176;
-  --tz-button-primary-top: #b1abbf;
+  --tz-focus: #6a6076;
+  --tz-button-primary-top: #b1acbd;
   --tz-button-primary-bottom: #a69bb3;
   --tz-button-primary-border: #5c5167;
   --tz-button-primary-text: #2b2830;
