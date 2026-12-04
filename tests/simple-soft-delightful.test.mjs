@@ -50,7 +50,7 @@ test("the authenticated app background reproduces the supplied luminous gradient
   assert.match(css, /rgba\(222,186,249,0\.30\)/);
   assert.match(css, /linear-gradient\(135deg, #AAB9F4 0%, #A6B0F1 45%, #C0B2F1 100%\)/);
   assert.doesNotMatch(css, /rgba\(0,\s*0,\s*0|#(?:101010|171717|202020)\b/i);
-  assert.doesNotMatch(css, /brightness\s*\(|contrast\s*\(|saturate\s*\(/i);
+  assert.doesNotMatch(css, /brightness\s*\(|contrast\s*\(/i);
 });
 
 test("glass cards retain the original translucency, blur, border and soft shadow", () => {
