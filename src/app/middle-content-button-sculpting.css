@@ -1525,3 +1525,33 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   color: var(--tz-accent-strong) !important;
   -webkit-text-fill-color: var(--tz-accent-strong) !important;
 }
+
+
+/* MESSAGES — sidebar and selected-conversation headings use shared text tokens;
+   message bubbles retain their original green semantics at 85% RGB. */
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .messages-titlebar,.messages-sidebar,.messages-selected-heading
+) :is(h1,h2,h3,h4,p,span,strong,small,label,time) {
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+  opacity: 1 !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .messages-titlebar,.messages-sidebar,.messages-selected-heading
+) :is(.muted,.conversation-time,.field-help) {
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .message-own {
+  background: linear-gradient(145deg,#213127,#132018) !important;
+  border-color: rgba(184,150,91,.2) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .message-theirs {
+  background: #0f1612 !important;
+  border-color: rgba(192,203,192,.085) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .message-bubble :is(p,span,strong) {
+  color: #d9d9d9 !important;
+  -webkit-text-fill-color: #d9d9d9 !important;
+}
