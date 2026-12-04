@@ -1545,11 +1545,11 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .message-own {
   background: linear-gradient(145deg,#213127,#132018) !important;
-  border-color: rgba(184,150,91,.2) !important;
+  border-color: rgba(184,154,91,.2) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .message-theirs {
   background: #0f1612 !important;
-  border-color: rgba(192,203,192,.085) !important;
+  border-color: rgba(192,203,192,.1) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .message-bubble :is(p,span,strong) {
   color: #d9d9d9 !important;
