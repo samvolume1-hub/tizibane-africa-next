@@ -57,8 +57,8 @@ test("light and dark text and primary controls meet WCAG AA contrast", () => {
 
 
 test("actual light and dark theme tokens meet WCAG contrast thresholds", () => {
-  const lightBlock = css.match(/body:not\\(\\.tizibane-call-active\\) \\.app-layout \\{([\\s\\S]*?)\\n\\}/)?.[1];
-  const darkBlock = css.match(/html\\[data-theme="dark"\\] body:not\\(\\.tizibane-call-active\\) \\.app-layout \\{([\\s\\S]*?)\\n\\}/)?.[1];
+  const lightBlock = css.match(/body:not\(\.tizibane-call-active\) \.app-layout \{([\s\S]*?)\n\}/)?.[1];
+  const darkBlock = css.match(/html\[data-theme="dark"\] body:not\(\.tizibane-call-active\) \.app-layout \{([\s\S]*?)\n\}/)?.[1];
   assert.ok(lightBlock, "Light theme token block must exist");
   assert.ok(darkBlock, "Dark theme token block must exist");
 
