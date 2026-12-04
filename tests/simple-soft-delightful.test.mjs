@@ -95,7 +95,7 @@ test("the supplied mobile breakpoints change only card corner treatment", () => 
 });
 
 test("the canonical Dark Mode does not introduce app-wide filters, image overlays or motion", () => {
-  assert.doesNotMatch(css, /(?:^|[;{])\\s*filter\\s*:/im);
+  assert.doesNotMatch(css, /(?:^|[;{])\s*filter\s*:/im);
   assert.doesNotMatch(css, /brightness\s*\(|contrast\s*\(/i);
   assert.match(css, /\.reference-story-shade\s*\{\s*background:\s*transparent !important/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
