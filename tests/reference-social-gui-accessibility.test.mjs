@@ -36,7 +36,7 @@ test("light-theme component boundaries meet 3:1 on the approved pastel surfaces"
 });
 
 test("dark-theme boundaries use the same light values darkened by exactly 15 percent", () => {
-  assert.match(palette, /--tz-border:\s*color-mix\\(in srgb, var\\(--tz-border-light\\) 85%, #000 15%\\)/);
+  assert.match(palette, /--tz-border:\s*color-mix\(in srgb, var\(--tz-border-light\) 85%, #000 15%\)/);
   assert.ok(contrast(darken15("#8b7899"), darken15("#f4edf3")) >= 3);
 });
 
