@@ -65,7 +65,7 @@ test("the final palette removes old background images and plum fills from app su
   assert.doesNotMatch(css, /background:\s*linear-gradient\([^)]*#(?:21142d|281733|1c1226|342044|68408b)/i);
 });
 
-test("photos, video, avatars and call UI are preserved", () => {
+test("Welcome and Sign-in backgrounds use the same approved palette without layout changes", () => {\n  assert.match(css, /body main\\.tizibane-landing/);\n  assert.match(css, /body \\.auth-wrap\\.login-page/);\n  assert.match(css, /html\\[data-theme="dark"\\] body \\.auth-wrap\\.login-page/);\n  assert.match(css, /color-mix\\(in srgb,#f4edf3 85%,#000 15%\\)/);\n});\n\ntest("photos, video, avatars and call UI are preserved", () => {
   assert.match(css, /:is\(img,video,canvas,iframe,svg/);
   assert.match(css, /body\.tizibane-call-active/);
   assert.doesNotMatch(css, /object-fit\s*:/);
