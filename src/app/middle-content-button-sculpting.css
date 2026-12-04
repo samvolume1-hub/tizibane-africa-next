@@ -730,29 +730,29 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
    .app-layout and are intentionally untouched. Presentation and microcopy only:
    no layout, routing, navigation geometry, data, or interaction changes. */
 
-/* Dark mode is the exact light palette, gently reduced by 10%.
+/* Dark mode is the exact light palette, darkened by 15% (each RGB channel multiplied by 0.85).
    Keep the same hues, contrast relationships and component language. */
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
-  --tz-accent: #695d75;
-  --tz-accent-strong: #5c5167;
-  --tz-accent-soft: #d9cacf;
-  --tz-surface: #deddd8;
-  --tz-surface-raised: #e6e5e1;
-  --tz-border: #c5bfd2;
-  --tz-field-border: #84798c;
-  --tz-text: #2b2830;
-  --tz-muted: #615c66;
-  --tz-focus: #6a6076;
-  --tz-button-primary-top: #b1acbd;
-  --tz-button-primary-bottom: #a69bb3;
-  --tz-button-primary-border: #5c5167;
-  --tz-button-primary-text: #2b2830;
-  --tz-button-secondary-top: #e6e6e6;
-  --tz-button-secondary-bg: #d9cacf;
-  --tz-button-secondary-border: #695d75;
-  --tz-button-secondary-text: #3d3644;
-  --tz-button-focus: #6a6076;
-  --tz-status: #6a4c1c;
+  --tz-accent: #63586e;
+  --tz-accent-strong: #574c61;
+  --tz-accent-soft: #cdbec4;
+  --tz-surface: #d2d1cc;
+  --tz-surface-raised: #d9d8d4;
+  --tz-border: #bab4c6;
+  --tz-field-border: #7c7184;
+  --tz-text: #29252d;
+  --tz-muted: #5c5760;
+  --tz-focus: #645b6f;
+  --tz-button-primary-top: #a7a2b2;
+  --tz-button-primary-bottom: #9c92a9;
+  --tz-button-primary-border: #574c61;
+  --tz-button-primary-text: #29252d;
+  --tz-button-secondary-top: #d9d9d9;
+  --tz-button-secondary-bg: #cdbec4;
+  --tz-button-secondary-border: #63586e;
+  --tz-button-secondary-text: #3a3340;
+  --tz-button-focus: #645b6f;
+  --tz-status: #64471a;
   --tz-button-shadow:
     0 3px 0 rgba(55, 47, 63, .12),
     0 5px 11px rgba(55, 47, 63, .10),
@@ -872,10 +872,10 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
   nav[aria-label="More community destinations"] a[aria-current="page"]
 ) {
-  border-color: #7c7186 !important;
-  background: #c5bfd2 !important;
-  color: #3d3644 !important;
-  -webkit-text-fill-color: #3d3644 !important;
+  border-color: #7c7184 !important;
+  background: #bab4c6 !important;
+  color: #3a3340 !important;
+  -webkit-text-fill-color: #3a3340 !important;
 }
 
 /* Keep content calm and legible in both themes without dimming important copy. */
