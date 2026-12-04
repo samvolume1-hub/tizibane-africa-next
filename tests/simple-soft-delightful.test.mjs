@@ -17,15 +17,14 @@ test("approved palette stylesheet parses and loads last", () => {
   assert.ok(layout.indexOf('import "./approved-palette-overrides.css";') > layout.indexOf('import "./middle-content-button-sculpting.css";'));
 });
 
-test("palette overrides stay within the authenticated app and leave the active call surface alone", () => {
+test("palette overrides are scoped to app, Welcome or Sign-in surfaces and preserve the call UI", () => {
   const parsed = postcss.parse(css);
   parsed.walkRules(rule => {
     for (const selector of rule.selectors) {
-      assert.match(selector, /\.app-layout/, "Unscoped selector: " + selector);
+      assert.ok(/\.app-layout|\.tizibane-landing|\.auth-wrap/.test(selector), "Unscoped selector: " + selector);
     }
   });
   assert.match(css, /body\.tizibane-call-active/);
-  assert.doesNotMatch(css, /\.auth-wrap|\.auth-card|\.login-page|\.landing-page/);
 });
 
 test("light palette follows the calm pink-lavender-blue reference and avoids harsh white or deep purple surfaces", () => {
@@ -65,7 +64,14 @@ test("the final palette removes old background images and plum fills from app su
   assert.doesNotMatch(css, /background:\s*linear-gradient\([^)]*#(?:21142d|281733|1c1226|342044|68408b)/i);
 });
 
-test("Welcome and Sign-in backgrounds use the same approved palette without layout changes", () => {\n  assert.match(css, /body main\\.tizibane-landing/);\n  assert.match(css, /body \\.auth-wrap\\.login-page/);\n  assert.match(css, /html\\[data-theme="dark"\\] body \\.auth-wrap\\.login-page/);\n  assert.match(css, /color-mix\\(in srgb,#f4edf3 85%,#000 15%\\)/);\n});\n\ntest("photos, video, avatars and call UI are preserved", () => {
+test("Welcome and Sign-in backgrounds use the same approved palette without changing layout", () => {
+  assert.match(css, /body main\.tizibane-landing/);
+  assert.match(css, /body \.auth-wrap\.login-page/);
+  assert.match(css, /html\[data-theme="dark"\] body \.auth-wrap\.login-page/);
+  assert.match(css, /color-mix\(in srgb,#f4edf3 85%,#000 15%\)/);
+});
+
+test("photos, video, avatars and call UI are preserved", () => {
   assert.match(css, /:is\(img,video,canvas,iframe,svg/);
   assert.match(css, /body\.tizibane-call-active/);
   assert.doesNotMatch(css, /object-fit\s*:/);
