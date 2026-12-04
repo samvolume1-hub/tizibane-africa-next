@@ -11,7 +11,7 @@
   --tz-pink-light: #eedce8;
   --tz-lavender-light: #e5deef;
   --tz-blue-light: #e1ebf4;
-  --tz-border-light: #d9cfdf;
+  --tz-border-light: #887b92;
   --tz-text: #302d35;
   --tz-muted: #68636d;
   --tz-focus: #8b7899;
@@ -32,6 +32,7 @@ html[data-theme="dark"] .app-layout .app-content {
   --tz-lavender: color-mix(in srgb, var(--tz-lavender-light) 85%, #000 15%);
   --tz-blue: color-mix(in srgb, var(--tz-blue-light) 85%, #000 15%);
   --tz-border: color-mix(in srgb, var(--tz-border-light) 85%, #000 15%);
+  --tz-muted: #58545d;
 }
 
 /* One shared surface rule replaces page-by-page colour overrides. */
