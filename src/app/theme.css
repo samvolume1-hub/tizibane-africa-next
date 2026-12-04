@@ -1,177 +1,3 @@
-/* User-controlled appearance. Light mode remains the unchanged default. */
-html[data-theme="dark"] {
-  color-scheme: dark;
-  background: #100b18;
-}
-html[data-theme="dark"] body {
-  background: #100b18;
-  color: #f5eff9;
-}
-html[data-theme="dark"] .app-layout {
-  background: linear-gradient(145deg, #100b18 0%, #1a1024 52%, #120b1b 100%) !important;
-  color: #f5eff9 !important;
-}
-html[data-theme="dark"] .app-layout > .app-main > .app-content {
-  background: #17101f !important;
-  color: #f5eff9 !important;
-  box-shadow: 0 14px 36px rgba(0,0,0,.24) !important;
-}
-html[data-theme="dark"] .app-layout .topbar {
-  background: linear-gradient(110deg, #21142d, #281733 58%, #1c1226) !important;
-  border-color: #4b3458 !important;
-  color: #f5eff9 !important;
-}
-html[data-theme="dark"] .app-layout > .sidebar {
-  background: linear-gradient(180deg, #1c1227, #24152f 54%, #1a1024) !important;
-  border-color: #4b3458 !important;
-}
-html[data-theme="dark"] .app-layout .community-nav-section,
-html[data-theme="dark"] .app-layout .mobile-more-panel {
-  background: linear-gradient(155deg, #21132e, #2b193b 58%, #1a1025) !important;
-  border-color: #684982 !important;
-  color: #f8f0fc !important;
-}
-html[data-theme="dark"] .app-layout .community-nav-section .side-nav a,
-html[data-theme="dark"] .app-layout .mobile-bottom-nav > a,
-html[data-theme="dark"] .app-layout .mobile-bottom-nav .mobile-more-menu > summary,
-html[data-theme="dark"] .app-layout .mobile-more-panel > a {
-  background: linear-gradient(145deg, #342044, #291735) !important;
-  border-color: #76558d !important;
-  color: #f8f0fc !important;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 3px 9px rgba(0,0,0,.2) !important;
-}
-html[data-theme="dark"] .app-layout .community-nav-section .side-nav a.active,
-html[data-theme="dark"] .app-layout .community-nav-section .side-nav a:hover,
-html[data-theme="dark"] .app-layout .mobile-bottom-nav > a.active,
-html[data-theme="dark"] .app-layout .mobile-more-panel > a.active {
-  background: linear-gradient(145deg, #68408b, #48265f) !important;
-  border-color: #bd91d8 !important;
-  color: #fff !important;
-}
-html[data-theme="dark"] .app-layout .community-nav-section .side-nav a .nav-illustration,
-html[data-theme="dark"] .app-layout .mobile-bottom-nav .nav-icon {
-  filter: brightness(1.35);
-}
-html[data-theme="dark"] .app-layout .app-content :is(.profile-editor,.composer,.post-card,.person-card,.notification-card,.conversation-card,.conversation-heading,.group-card,.event-card,.empty-state,.premium-admin-form,.premium-admin-list,.message-composer,.module-section,.module,.theme-settings-card,.people-search-panel) {
-  background: linear-gradient(145deg, #281a32, #211529) !important;
-  border-color: #50385e !important;
-  box-shadow: 0 9px 24px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.035) !important;
-  color: #f5eff9 !important;
-}
-html[data-theme="dark"] .app-layout .app-content :is(h1,h2,h3,h4,p,span,small,strong,time,li,label,.muted,.field-help,.eyebrow,.back-link) {
-  color: #f1e8f6 !important;
-  -webkit-text-fill-color: #f1e8f6 !important;
-  text-shadow: none !important;
-}
-html[data-theme="dark"] .app-layout .app-content :is(.muted,.field-help,.empty-state p,.module p,.group-card p,.event-details p) {
-  color: #c6b7d0 !important;
-  -webkit-text-fill-color: #c6b7d0 !important;
-}
-html[data-theme="dark"] .app-layout .app-content :is(input:not([type="file"]),select,textarea),
-html[data-theme="dark"] .app-layout .app-content .composer textarea,
-html[data-theme="dark"] .app-layout .app-content .message-composer textarea,
-html[data-theme="dark"] .app-layout .app-content .comment-form input {
-  background: #160f20 !important;
-  border-color: #634a72 !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-  caret-color: #fff !important;
-  color-scheme: dark !important;
-}
-html[data-theme="dark"] .app-layout .app-content :is(input,textarea,select)::placeholder {
-  color: #c2b1cd !important;
-  -webkit-text-fill-color: #c2b1cd !important;
-  opacity: 1 !important;
-}
-html[data-theme="dark"] .app-layout .app-content .welcome {
-  background: linear-gradient(120deg, #48263f, #3b2148 58%, #302044) !important;
-  border-color: #765078 !important;
-}
-html[data-theme="dark"] .app-layout .app-content .welcome :is(h1,h2,h3,p,.eyebrow) {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-}
-html[data-theme="dark"] .app-layout .app-content .composer,
-html[data-theme="dark"] .app-layout .app-content .home-composer {
-  background: linear-gradient(145deg, #4b2944, #38203f) !important;
-  border-color: #805273 !important;
-}
-html[data-theme="dark"] .app-layout .app-content .composer :is(h1,h2,h3,p,span,label,.eyebrow,.field-help) {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-}
-html[data-theme="dark"] .app-layout .app-content .composer textarea,
-html[data-theme="dark"] .app-layout .app-content .composer select {
-  background: #28172d !important;
-}
-html[data-theme="dark"] .app-layout .app-content .btn,
-html[data-theme="dark"] .app-layout .app-content button:not(.text-action),
-html[data-theme="dark"] .app-layout .mobile-bottom-nav > a,
-html[data-theme="dark"] .app-layout .mobile-more-panel > a {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-}
-html[data-theme="dark"] .app-layout .app-content .text-action,
-html[data-theme="dark"] .app-layout .app-content a:not(.btn) {
-  color: #e4c8f4 !important;
-  -webkit-text-fill-color: #e4c8f4 !important;
-}
-html[data-theme="dark"] .app-layout .app-content .message-bubble,
-html[data-theme="dark"] .app-layout .app-content .message-bubble :is(p,span,strong) {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-}
-html[data-theme="dark"] .app-layout .app-content .message-theirs {
-  background: #30213a !important;
-  border-color: #624975 !important;
-}
-html[data-theme="dark"] .app-layout .app-content .message-own {
-  background: #52336c !important;
-  border-color: #8c67a5 !important;
-}
-html[data-theme="dark"] .app-layout .app-content .conversation-card {
-  background: linear-gradient(145deg, #2b1b36, #24172e) !important;
-  border-color: #5a4168 !important;
-}
-html[data-theme="dark"] .app-layout .app-content .conversation-card :is(strong,span,p) {
-  color: #f5eff9 !important;
-  -webkit-text-fill-color: #f5eff9 !important;
-}
-html[data-theme="dark"] .app-layout .app-content .notice {
-  background: #30223a !important;
-  border-color: #72548a !important;
-  color: #f5eff9 !important;
-}
-html[data-theme="dark"] .app-layout .app-content .feature-announcement-card {
-  background: #29264f !important;
-}
-html[data-theme="dark"] .app-layout .app-content .feature-announcement-card * {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-}
-html[data-theme="dark"] .app-layout .app-content .premium-product-card,
-html[data-theme="dark"] .app-layout .app-content .premium-hero-photo {
-  color: #fff !important;
-}
-html[data-theme="dark"] .app-layout .app-content .premium-product-card * {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-}
-html[data-theme="dark"] .theme-settings-card {
-  background: linear-gradient(145deg, #281a32, #211529) !important;
-  border-color: #624771 !important;
-}
-html[data-theme="dark"] .theme-choice-button {
-  background: #1b1224 !important;
-  border-color: #61456f !important;
-  color: #f8f0fc !important;
-}
-html[data-theme="dark"] .theme-choice-button.is-selected {
-  background: #3d2850 !important;
-  border-color: #c09bd8 !important;
-}
-
-
 /* Give the new Settings destination a clear icon without changing the existing navigation artwork. */
 .app-layout .nav-illustration[data-icon="settings"] {
   display: grid !important;
@@ -181,12 +7,12 @@ html[data-theme="dark"] .theme-choice-button.is-selected {
 .app-layout .nav-illustration[data-icon="settings"]::before {
   content: "⚙";
   display: block;
-  color: #563078;
+  color: #302d35;
   font-size: 20px;
   line-height: 1;
 }
 html[data-theme="dark"] .app-layout .nav-illustration[data-icon="settings"]::before {
-  color: #e8d4f5;
+  color: #9581a7;
 }
 .app-layout .settings-page { display: grid; gap: 20px; }
 .app-layout .settings-welcome { margin-bottom: 0; }
@@ -197,59 +23,59 @@ html[data-theme="dark"] .app-layout .nav-illustration[data-icon="settings"]::bef
   border: 1px solid #e8dfd8;
   border-radius: 18px;
   background: #faf8f6;
-  color: #211a22;
+  color: #302d35;
   box-shadow: 0 8px 22px rgba(48,33,24,.055);
 }
-.theme-settings-copy h2 { margin: 7px 0; font: 800 22px/1.2 Manrope,sans-serif; color: #382438; }
-.theme-settings-copy p { max-width: 650px; margin: 0; color: #665c68; font-size: 13px; line-height: 1.7; }
+.theme-settings-copy h2 { margin: 7px 0; font: 800 22px/1.2 Manrope,sans-serif; color: #302d35; }
+.theme-settings-copy p { max-width: 650px; margin: 0; color: #302d35; font-size: 13px; line-height: 1.7; }
 .theme-choice-group { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .theme-choice-button {
   display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 78px; padding: 12px 14px;
-  border: 1px solid #d9c9df; border-radius: 14px; background: #fff; color: #302632; text-align: left; cursor: pointer;
+  border: 1px solid #d9cfdf; border-radius: 14px; background: #fff; color: #302d35; text-align: left; cursor: pointer;
 }
-.theme-choice-button.is-selected { border: 2px solid #70458d; padding: 11px 13px; background: #f5eff9; }
+.theme-choice-button.is-selected { border: 2px solid #d9cfdf; padding: 11px 13px; background: #e5deef; }
 .theme-choice-button > span:nth-child(2) { display: grid; gap: 4px; min-width: 0; }
 .theme-choice-button strong { font-size: 13px; }
 .theme-choice-button small { color: #756b75; font-size: 11px; }
 .theme-choice-preview { display: grid; flex: 0 0 48px; gap: 4px; width: 48px; height: 48px; padding: 8px; border: 1px solid #d7cbdc; border-radius: 9px; }
 .theme-choice-preview i { display: block; height: 5px; border-radius: 4px; }
-.theme-choice-preview-light { background: #fff8fc; }
-.theme-choice-preview-light i { background: #e6b6cf; }
-.theme-choice-preview-light i:first-child { width: 100%; background: #70458d; }
-.theme-choice-preview-dark { background: #191020; border-color: #614675; }
+.theme-choice-preview-light { background: #eedce8; }
+.theme-choice-preview-light i { background: #eedce8; }
+.theme-choice-preview-light i:first-child { width: 100%; background: #e5deef; }
+.theme-choice-preview-dark { background: #f4edf3; border-color: #d9cfdf; }
 .theme-choice-preview-dark i { background: #6f5681; }
-.theme-choice-preview-dark i:first-child { width: 100%; background: #bd8fd8; }
-.theme-choice-check { margin-left: auto; color: #68408b; font-size: 18px; font-weight: 900; }
+.theme-choice-preview-dark i:first-child { width: 100%; background: #e5deef; }
+.theme-choice-check { margin-left: auto; color: #302d35; font-size: 18px; font-weight: 900; }
 .theme-settings-note { margin: 0; color: #756b75; font-size: 12px; }
 @media (max-width: 600px) { .theme-settings-card { padding: 17px; } .theme-choice-group { grid-template-columns: 1fr; } }
 
 /* Keep the Light/Dark choices as selectable cards rather than inheriting the app's global action-button treatment. */
 .app-layout .app-content .theme-choice-button {
-  border: 1px solid #d9c9df !important;
+  border: 1px solid #d9cfdf !important;
   background: #ffffff !important;
-  color: #302632 !important;
+  color: #302d35 !important;
   text-shadow: none !important;
   box-shadow: none !important;
   transform: none !important;
 }
 .app-layout .app-content .theme-choice-button.is-selected {
-  border: 2px solid #70458d !important;
-  background: #f5eff9 !important;
+  border: 2px solid #d9cfdf !important;
+  background: #e5deef !important;
 }
 html[data-theme="dark"] .app-layout .app-content .theme-choice-button {
-  border-color: #61456f !important;
-  background: #1b1224 !important;
-  color: #f8f0fc !important;
+  border-color: #d9cfdf !important;
+  background: #f4edf3 !important;
+  color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .app-content .theme-choice-button.is-selected {
-  border-color: #c09bd8 !important;
-  background: #3d2850 !important;
+  border-color: #d9cfdf !important;
+  background: #f4edf3 !important;
 }
 
 
 /* Dark-mode contrast repair: inbox, community activity and Spotlight surfaces. */
 html[data-theme="dark"] .app-layout .app-content.messages-page {
-  color: #f5eff9 !important;
+  color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .messages-titlebar,
 html[data-theme="dark"] .app-layout .messages-workspace,
@@ -259,17 +85,17 @@ html[data-theme="dark"] .app-layout .messages-selected-heading,
 html[data-theme="dark"] .app-layout .messages-chat-placeholder,
 html[data-theme="dark"] .app-layout .messages-start-hero,
 html[data-theme="dark"] .app-layout .messages-list-empty {
-  background: linear-gradient(145deg, #281a32, #211529) !important;
-  border-color: #50385e !important;
-  color: #f5eff9 !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
+  border-color: #d9cfdf !important;
+  color: #9581a7 !important;
   box-shadow: 0 10px 28px rgba(0,0,0,.24) !important;
 }
 html[data-theme="dark"] .app-layout .messages-sidebar {
-  border-right-color: #50385e !important;
+  border-right-color: #d9cfdf !important;
 }
 html[data-theme="dark"] .app-layout .messages-sidebar-heading,
 html[data-theme="dark"] .app-layout .messages-selected-heading {
-  border-color: #50385e !important;
+  border-color: #d9cfdf !important;
 }
 html[data-theme="dark"] .app-layout .messages-sidebar-heading h2,
 html[data-theme="dark"] .app-layout .messages-selected-heading h2,
@@ -280,30 +106,30 @@ html[data-theme="dark"] .app-layout .messages-start-hero :is(h2,p,span),
 html[data-theme="dark"] .app-layout .messages-list-empty :is(strong,p,span),
 html[data-theme="dark"] .app-layout .messages-sidebar .conversation-card :is(strong,span,p),
 html[data-theme="dark"] .app-layout .messages-sidebar .conversation-card .conversation-time {
-  color: #f1e8f6 !important;
-  -webkit-text-fill-color: #f1e8f6 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .messages-sidebar .conversation-card {
-  border-bottom-color: #493451 !important;
+  border-bottom-color: #d9cfdf !important;
   background: transparent !important;
 }
 html[data-theme="dark"] .app-layout .messages-sidebar .conversation-card:hover,
 html[data-theme="dark"] .app-layout .messages-sidebar .conversation-card:focus-visible,
 html[data-theme="dark"] .app-layout .messages-sidebar .conversation-card.is-active {
-  background: #392448 !important;
+  background: #f4edf3 !important;
 }
 html[data-theme="dark"] .app-layout .messages-sidebar-heading > span {
-  background: #493451 !important;
-  color: #f5eff9 !important;
+  background: #f4edf3 !important;
+  color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .messages-open-full,
 html[data-theme="dark"] .app-layout .messages-back-to-chats {
   border-color: #72558a !important;
-  color: #e8d4f5 !important;
-  -webkit-text-fill-color: #e8d4f5 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .messages-open-full:hover {
-  background: #392448 !important;
+  background: #f4edf3 !important;
 }
 html[data-theme="dark"] .app-layout .conversation-card-copy p,
 html[data-theme="dark"] .app-layout .messages-titlebar p,
@@ -312,31 +138,31 @@ html[data-theme="dark"] .app-layout .messages-chat-placeholder p {
   -webkit-text-fill-color: #cbbbd4 !important;
 }
 html[data-theme="dark"] .app-layout .conversation-unread {
-  background: #8053a0 !important;
+  background: #e5deef !important;
   color: #fff !important;
 }
 
 /* Community Activity uses its own light-only feed styling in globals.css. */
 html[data-theme="dark"] .app-layout .community-activity-page .feature-activity-feed {
-  background: linear-gradient(145deg, #281a32, #211529 62%, #1d1426) !important;
-  border-color: #50385e !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3 62%, #f4edf3) !important;
+  border-color: #d9cfdf !important;
 }
 html[data-theme="dark"] .app-layout .community-activity-page .feature-activity-row {
-  border-bottom-color: #493451 !important;
+  border-bottom-color: #d9cfdf !important;
 }
 html[data-theme="dark"] .app-layout .community-activity-page .feature-activity-icon {
-  background: #493451 !important;
-  color: #ead8f5 !important;
+  background: #f4edf3 !important;
+  color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .community-activity-page .feature-activity-row p,
 html[data-theme="dark"] .app-layout .community-activity-page .feature-activity-row p strong,
 html[data-theme="dark"] .app-layout .community-activity-page .feature-activity-row time {
-  color: #f1e8f6 !important;
-  -webkit-text-fill-color: #f1e8f6 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .community-activity-page .feature-activity-row p a {
-  color: #e4c8f4 !important;
-  -webkit-text-fill-color: #e4c8f4 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 
 /* Spotlight is built from CSS modules with deliberately light surfaces. Keep its
@@ -354,13 +180,13 @@ html[data-theme="dark"] #tizibane-spotlight-page [class*="reader"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="storyChoice"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="submissionRow"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="submissionPreview"] {
-  background: linear-gradient(145deg, #2b1c36, #211529) !important;
-  border-color: #594267 !important;
-  color: #f5eff9 !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
+  border-color: #d9cfdf !important;
+  color: #9581a7 !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page :is(h1,h2,h3,h4,p,span,strong,small,time,label,b) {
-  color: #f1e8f6 !important;
-  -webkit-text-fill-color: #f1e8f6 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   text-shadow: none !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page :is([class*="submitButton"],[class*="submitLink"],[class*="readStory"],[class*="readMoreButton"],[class*="readerClose"],[class*="backToStories"],[class*="navButton"],[class*="notificationsLink"],[class*="premiumButton"]) {
@@ -376,20 +202,20 @@ html[data-theme="dark"] #tizibane-spotlight-page [class*="cardCopy"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="expanded"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="readerTopline"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="topicActions"] {
-  background: #24172e !important;
-  border-color: #594267 !important;
+  background: #f4edf3 !important;
+  border-color: #d9cfdf !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page [class*="headline"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="storyChoiceCopy"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="readerBody"] {
-  color: #f5eff9 !important;
+  color: #9581a7 !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page [class*="storyChoice"] {
-  background: #30213a !important;
+  background: #f4edf3 !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page [class*="pill"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="storyCount"] {
-  background: #493451 !important;
+  background: #f4edf3 !important;
   border-color: #72558a !important;
 }
 
@@ -398,13 +224,13 @@ html[data-theme="dark"] #tizibane-spotlight-page [class*="card"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="reader"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="expanded"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="reviewSection"] {
-  background: #281a32 !important;
-  border-color: #594267 !important;
+  background: #f4edf3 !important;
+  border-color: #d9cfdf !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page [class*="cardTrigger"] {
-  background: #281a32 !important;
-  color: #f5eff9 !important;
-  -webkit-text-fill-color: #f5eff9 !important;
+  background: #f4edf3 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 
 
@@ -412,207 +238,207 @@ html[data-theme="dark"] #tizibane-spotlight-page [class*="cardTrigger"] {
    Keep the existing layout and interactions; replace light-only component canvases
    and low-contrast helper text with the established plum palette. */
 html[data-theme="dark"] .app-layout .topbar :is(.muted,.back-link) {
-  color: #eadcf4 !important;
-  -webkit-text-fill-color: #eadcf4 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .app-content :is(.field label,.field small,.field-help,
 .image-compression-status,.composer-bottom small,.composer-options small,.post-meta,
 .post-date,.post-time,.notification-copy span,.message-composer small,.message-composer p) {
-  color: #d4c6df !important;
-  -webkit-text-fill-color: #d4c6df !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 
 /* Home and Stories composers: headings, upload guidance and empty states. */
 html[data-theme="dark"] .app-layout .community-home-page .composer,
 html[data-theme="dark"] .app-layout .community-stories-page .story-composer {
-  background: linear-gradient(145deg, #38243f, #291a34) !important;
-  border-color: #765482 !important;
-  color: #f8f2fc !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
+  border-color: #d9cfdf !important;
+  color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .community-home-page .composer :is(h1,h2,h3,h4,p,span,strong,label,small,.eyebrow,.field-help,.home-section-kicker),
 html[data-theme="dark"] .app-layout .community-stories-page .story-composer :is(h1,h2,h3,h4,p,span,strong,label,small,.eyebrow,.field-help) {
-  color: #f5edf9 !important;
-  -webkit-text-fill-color: #f5edf9 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .community-home-page .composer :is(.field-help,.image-compression-status,.composer-options small,.composer-bottom small),
 html[data-theme="dark"] .app-layout .community-stories-page .story-composer :is(.field-help,.image-compression-status,.composer-options small,.composer-bottom small) {
-  color: #d8c9e2 !important;
-  -webkit-text-fill-color: #d8c9e2 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .community-home-page .empty-state,
 html[data-theme="dark"] .app-layout .community-stories-page .empty-state,
 html[data-theme="dark"] .app-layout.events-page .empty-state,
 html[data-theme="dark"] .app-layout.groups-page .empty-state {
-  background: #24182e !important;
-  border-color: #654b75 !important;
-  color: #f5eff9 !important;
+  background: #f4edf3 !important;
+  border-color: #d9cfdf !important;
+  color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .community-home-page .empty-state :is(h1,h2,h3,p,span,strong),
 html[data-theme="dark"] .app-layout .community-stories-page .empty-state :is(h1,h2,h3,p,span,strong),
 html[data-theme="dark"] .app-layout.events-page .empty-state :is(h1,h2,h3,p,span,strong),
 html[data-theme="dark"] .app-layout.groups-page .empty-state :is(h1,h2,h3,p,span,strong) {
-  color: #f1e8f6 !important;
-  -webkit-text-fill-color: #f1e8f6 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 
 /* My Profile: restore contrast for the member identity, labels and photo controls. */
 html[data-theme="dark"] .app-layout .profile-editor {
-  background: linear-gradient(145deg, #281a32, #211529) !important;
-  border-color: #594267 !important;
-  color: #f5eff9 !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
+  border-color: #d9cfdf !important;
+  color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .profile-editor :is(strong,span,label,small,p,.field-help,.muted) {
-  color: #f1e8f6 !important;
-  -webkit-text-fill-color: #f1e8f6 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .profile-editor :is(.profile-preview span,.field-help,.profile-form .field small) {
-  color: #d1c2dc !important;
-  -webkit-text-fill-color: #d1c2dc !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .profile-editor :is(.profile-remove-confirm,.profile-remove-form button) {
-  color: #f5eff9 !important;
-  -webkit-text-fill-color: #f5eff9 !important;
-  border-color: #76558d !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
+  border-color: #d9cfdf !important;
 }
 
 /* Official announcements: admin editor and published announcement cards. */
 html[data-theme="dark"] .app-layout .community-feature-page :is(.feature-announcement-card,.feature-admin-form-card,.feature-admin-list) {
-  background: linear-gradient(145deg, #2b1c36, #211529 70%, #1d1426) !important;
-  border-color: #60496f !important;
-  color: #f5eff9 !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3 70%, #f4edf3) !important;
+  border-color: #d9cfdf !important;
+  color: #9581a7 !important;
   box-shadow: 0 8px 22px rgba(0,0,0,.22) !important;
 }
 html[data-theme="dark"] .app-layout .community-feature-page :is(.feature-admin-form-card,.feature-admin-list) :is(h1,h2,h3,h4,p,span,strong,small,label,time,summary) {
-  color: #f1e8f6 !important;
-  -webkit-text-fill-color: #f1e8f6 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .community-feature-page :is(.feature-admin-form-card,.feature-admin-list) :is(p,.muted,.eyebrow,.feature-admin-item-copy p) {
-  color: #d1c2dc !important;
-  -webkit-text-fill-color: #d1c2dc !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .community-feature-page .feature-announcement-reactions,
 html[data-theme="dark"] .app-layout .community-feature-page .feature-announcement-comments,
 html[data-theme="dark"] .app-layout .community-feature-page .feature-admin-item {
-  border-color: #594267 !important;
+  border-color: #d9cfdf !important;
 }
 html[data-theme="dark"] .app-layout .community-feature-page .feature-reaction {
-  background: #382545 !important;
+  background: #f4edf3 !important;
   border-color: #72558a !important;
-  color: #f5eff9 !important;
-  -webkit-text-fill-color: #f5eff9 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 
 /* Groups: CSS-module forms and editorial panels intentionally use light palettes
    in the default theme; switch those surfaces only when dark mode is active. */
 html[data-theme="dark"] .app-layout.groups-page .app-content {
-  background: #17101f !important;
-  color: #f5eff9 !important;
+  background: #f4edf3 !important;
+  color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="shell"] {
-  background: linear-gradient(145deg, #2b1c36, #211529) !important;
-  border-color: #60496f !important;
-  color: #f5eff9 !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
+  border-color: #d9cfdf !important;
+  color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="shell"] :is(h1,h2,h3,p,span,strong,small,label,summary) {
-  color: #f1e8f6 !important;
-  -webkit-text-fill-color: #f1e8f6 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="shell"] :is([class*="hint"],[class*="footerHint"],[class*="choiceCopy"] span,[class*="fileInput"]) {
-  color: #d1c2dc !important;
-  -webkit-text-fill-color: #d1c2dc !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="choice"] {
-  background: #30213a !important;
-  border-color: #654b75 !important;
+  background: #f4edf3 !important;
+  border-color: #d9cfdf !important;
 }
 html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="coverBox"] {
-  background: #24182e !important;
+  background: #f4edf3 !important;
   border-color: #72558a !important;
 }
 html[data-theme="dark"] .app-layout.groups-page :is(.group-card,.module-section,.module,.groups-discovery-toolbar,.request-row) {
-  background: #24182e !important;
-  border-color: #594267 !important;
-  color: #f5eff9 !important;
+  background: #f4edf3 !important;
+  border-color: #d9cfdf !important;
+  color: #9581a7 !important;
   box-shadow: 0 6px 18px rgba(0,0,0,.18) !important;
 }
 html[data-theme="dark"] .app-layout.groups-page :is(.group-card,.module-section,.module,.groups-discovery-toolbar,.request-row) :is(h1,h2,h3,p,span,strong,small,label,summary,li) {
-  color: #f1e8f6 !important;
-  -webkit-text-fill-color: #f1e8f6 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout.groups-page :is(.group-card,.module-section,.module,.groups-discovery-toolbar,.request-row) :is(.muted,.group-meta,.hint) {
-  color: #d1c2dc !important;
-  -webkit-text-fill-color: #d1c2dc !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 
 /* Events and notifications: empty-state copy and notification timestamps. */
 html[data-theme="dark"] .app-layout.events-page .event-card,
 html[data-theme="dark"] .app-layout.notifications-page .notification-card {
-  background: linear-gradient(145deg, #281a32, #211529) !important;
-  border-color: #594267 !important;
-  color: #f5eff9 !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
+  border-color: #d9cfdf !important;
+  color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout.notifications-page .notification-copy :is(p,span,time) {
-  color: #e2d7eb !important;
-  -webkit-text-fill-color: #e2d7eb !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 
 /* Messaging composer footer: character count, privacy note and helper copy. */
 html[data-theme="dark"] .app-layout .messages-page .message-composer :is(p,span,small,label,.muted,.field-help) {
-  color: #d7c8e1 !important;
-  -webkit-text-fill-color: #d7c8e1 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .messages-page .message-composer {
-  background: #24182e !important;
-  border-color: #594267 !important;
+  background: #f4edf3 !important;
+  border-color: #d9cfdf !important;
 }
 
 /* Premium Advertising: replace pale marketing canvases that were carrying
    near-white text in dark mode; retain the existing purple premium accents. */
 html[data-theme="dark"] .app-layout .premium-content :is(.premium-audience-card,.premium-package,.premium-steps,.premium-process,
 .premium-bottom-cta,.premium-intro,.premium-pricing-note,.premium-empty-market,.premium-admin-shortcut) {
-  background: linear-gradient(145deg, #2b1c36, #211529) !important;
-  border-color: #60496f !important;
-  color: #f5eff9 !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
+  border-color: #d9cfdf !important;
+  color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .premium-content :is(.premium-audience-card,.premium-package,.premium-steps,.premium-process,
 .premium-bottom-cta,.premium-intro,.premium-empty-market,.premium-admin-shortcut) :is(h1,h2,h3,h4,p,span,strong,small,li,b) {
-  color: #f1e8f6 !important;
-  -webkit-text-fill-color: #f1e8f6 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .premium-content :is(.premium-audience-card,.premium-package,.premium-steps,.premium-process,
 .premium-bottom-cta,.premium-intro,.premium-empty-market,.premium-admin-shortcut) :is(p,small,li,.premium-package-note) {
-  color: #d1c2dc !important;
-  -webkit-text-fill-color: #d1c2dc !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .premium-content :is(.premium-pricing-note,.premium-process p) {
-  color: #d1c2dc !important;
-  -webkit-text-fill-color: #d1c2dc !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 
 /* Spotlight: ensure all independently styled CSS-module cards and forms use
    readable dark surfaces and preserve white action labels. */
 html[data-theme="dark"] #tizibane-spotlight-page {
-  background-color: #24182e !important;
-  border-color: #594267 !important;
-  color: #f5eff9 !important;
+  background-color: #f4edf3 !important;
+  border-color: #d9cfdf !important;
+  color: #9581a7 !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page :is(h1,h2,h3,h4,p,span,strong,small,time,label,b,li) {
-  color: #f1e8f6 !important;
-  -webkit-text-fill-color: #f1e8f6 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page :is([class*="kicker"],[class*="pill"],[class*="topicLabel"],[class*="toggle"],[class*="storyMeta"],[class*="readerEyebrow"],[class*="readerTopic"]) {
-  color: #e0c9f0 !important;
-  -webkit-text-fill-color: #e0c9f0 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page :is(input,select,textarea) {
-  background: #160f20 !important;
+  background: #f4edf3 !important;
   border-color: #72558a !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page :is([class*="submitButton"],[class*="submitLink"],[class*="readStory"],[class*="readerClose"],[class*="backToStories"],[class*="navButton"],[class*="notificationsLink"],[class*="premiumButton"]) {
-  background: #59316f !important;
-  border-color: #956bb0 !important;
+  background: #f4edf3 !important;
+  border-color: #d9cfdf !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
@@ -626,37 +452,37 @@ html[data-theme="dark"] #tizibane-spotlight-page :is([class*="submitButton"],[cl
 /* Core hierarchy: primary copy, supporting copy, links and form guidance. */
 html[data-theme="dark"] .app-layout .app-content :is(h1,h2,h3,h4),
 html[data-theme="dark"] .app-layout .app-content :is(.post-author strong,.person-identity strong,.section-title-row strong) {
-  color: #fffaff !important;
-  -webkit-text-fill-color: #fffaff !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
 html[data-theme="dark"] .app-layout .app-content :is(p,li,label,small,time,dt,dd,legend,.muted,.field-help,.eyebrow,.back-link,.form-hint,.helper-text,.empty-state p) {
-  color: #eee5f5 !important;
-  -webkit-text-fill-color: #eee5f5 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
 html[data-theme="dark"] .app-layout .app-content :is(.muted,.field-help,.form-hint,.helper-text,.post-meta,.post-date,.post-time,.eyebrow,.event-meta,.event-kicker,.story-expiry,.conversation-time,.notification-copy span) {
-  color: #e0d4eb !important;
-  -webkit-text-fill-color: #e0d4eb !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .app-content a:not(.btn):not([class*="button"]) {
-  color: #e8ceff !important;
-  -webkit-text-fill-color: #e8ceff !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 html[data-theme="dark"] .app-layout .app-content :is(input,select,textarea) {
-  color: #fffaff !important;
-  -webkit-text-fill-color: #fffaff !important;
-  caret-color: #fffaff !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
+  caret-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .app-content :is(input,select,textarea)::placeholder {
-  color: #d8c9e2 !important;
-  -webkit-text-fill-color: #d8c9e2 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .app-content :is(input,select,textarea):disabled {
@@ -671,20 +497,20 @@ html[data-theme="dark"] .app-layout .app-content.community-home-page :is(
   .composer-bottom,.photo-picker,.home-announcement-copy,.home-announcement-preview,
   .home-pinned-label,.post-author,.post-body,.post-interactions,.feed-heading
 ) :is(h1,h2,h3,p,span,strong,small,label,time) {
-  color: #f4edf9 !important;
-  -webkit-text-fill-color: #f4edf9 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .app-content.community-home-page .composer :is(
   .field-help,.composer-options small,.composer-bottom small,.image-compression-status
 ) {
-  color: #e4d8ee !important;
-  -webkit-text-fill-color: #e4d8ee !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .app-content.community-home-page .composer :is(input,textarea,select)::placeholder {
-  color: #e0d3e9 !important;
-  -webkit-text-fill-color: #e0d3e9 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 
@@ -693,21 +519,21 @@ html[data-theme="dark"] .app-layout .app-content .profile-editor :is(
   h1,h2,h3,p,span,strong,label,small,.field-help,.muted,
   .profile-preview,.profile-form,.profile-image-controls
 ) {
-  color: #f4edf9 !important;
-  -webkit-text-fill-color: #f4edf9 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .app-content .profile-editor :is(
   .profile-preview span,.field-help,.profile-form .field small
 ) {
-  color: #e0d4eb !important;
-  -webkit-text-fill-color: #e0d4eb !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .app-content .profile-editor :is(
   .profile-remove-confirm,.profile-remove-confirm summary,.profile-remove-form button
 ) {
-  color: #fffaff !important;
-  -webkit-text-fill-color: #fffaff !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 
@@ -715,15 +541,15 @@ html[data-theme="dark"] .app-layout .app-content .profile-editor :is(
 html[data-theme="dark"] .app-layout.events-page .app-content :is(
   .event-card,.event-details,.event-meta,.event-rsvp-list,.event-actions,.member-state,.empty-state
 ) :is(h1,h2,h3,h4,p,span,strong,small,time,label,li) {
-  color: #f0e8f5 !important;
-  -webkit-text-fill-color: #f0e8f5 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout.events-page .app-content :is(
   .event-details p,.event-meta,.event-kicker,.member-state,.empty-state p
 ) {
-  color: #e0d4eb !important;
-  -webkit-text-fill-color: #e0d4eb !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 
 /* STORIES — composer instructions, audience controls, captions and expiry details. */
@@ -731,32 +557,32 @@ html[data-theme="dark"] .app-layout .app-content.community-stories-page :is(
   .welcome,.story-composer,.story-create-form,.story-card,.story-card-heading,
   .story-author,.story-caption,.story-expiry,.feed-heading,.empty-state
 ) :is(h1,h2,h3,p,span,strong,small,label,time) {
-  color: #f4edf9 !important;
-  -webkit-text-fill-color: #f4edf9 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .app-content.community-stories-page :is(
   .field-help,.story-expiry,.composer-options small,.composer-bottom small
 ) {
-  color: #e0d4eb !important;
-  -webkit-text-fill-color: #e0d4eb !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 
 /* NOTIFICATIONS — notification descriptions, timestamps and action labels. */
 html[data-theme="dark"] .app-layout.notifications-page .app-content .notification-copy :is(
   p,span,time,strong,a
 ) {
-  color: #f0e8f5 !important;
-  -webkit-text-fill-color: #f0e8f5 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout.notifications-page .app-content .notification-copy span {
-  color: #e0d4eb !important;
-  -webkit-text-fill-color: #e0d4eb !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout.notifications-page .app-content .notification-action-button {
-  color: #f4e8ff !important;
-  -webkit-text-fill-color: #f4e8ff !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 
 /* MESSAGES — conversation names, preview copy, timestamps and composer guidance. */
@@ -765,21 +591,21 @@ html[data-theme="dark"] .app-layout .messages-page :is(
   .messages-chat-placeholder,.messages-start-hero,.messages-list-empty,
   .conversation-card-copy,.message-composer,.messages-privacy-note
 ) :is(h1,h2,h3,p,span,strong,small,label,time) {
-  color: #f4edf9 !important;
-  -webkit-text-fill-color: #f4edf9 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .messages-page :is(
   .conversation-card-meta,.conversation-time,.messages-privacy-note,
   .message-composer small,.message-composer p
 ) {
-  color: #e0d4eb !important;
-  -webkit-text-fill-color: #e0d4eb !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .messages-page .message-composer :is(input,textarea)::placeholder {
-  color: #d8c9e2 !important;
-  -webkit-text-fill-color: #d8c9e2 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 
@@ -788,35 +614,35 @@ html[data-theme="dark"] .app-layout .app-content :is(
   .group-card,.request-row,.groups-discovery-toolbar,.groups-search-label,
   .groups-category-chips,.group-welcome,.group-composer,.empty-state,.feed-heading
 ) :is(h1,h2,h3,p,span,strong,small,label,time,li,a) {
-  color: #f4edf9 !important;
-  -webkit-text-fill-color: #f4edf9 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .app-content :is(
   .group-meta,.group-category,.group-privacy,.member-state,.request-row span,
   .groups-search-label,.group-composer .field-help
 ) {
-  color: #e0d4eb !important;
-  -webkit-text-fill-color: #e0d4eb !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="shell"] :is(
   h1,h2,h3,p,span,strong,small,label,summary,[class*="hint"],[class*="footerHint"],
   [class*="choiceCopy"],[class*="coverHeader"],[class*="accessTitle"]
 ) {
-  color: #f4edf9 !important;
-  -webkit-text-fill-color: #f4edf9 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="shell"] :is(
   input,textarea,select
 ) {
-  color: #fffaff !important;
-  -webkit-text-fill-color: #fffaff !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="shell"] :is(
   input,textarea,select)::placeholder {
-  color: #d8c9e2 !important;
-  -webkit-text-fill-color: #d8c9e2 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 
@@ -826,22 +652,22 @@ html[data-theme="dark"] .app-layout .community-feature-page :is(
   .feature-announcement-meta,.feature-announcement-author,.feature-announcement-body,
   .feature-announcement-comments,.feature-announcement-comment
 ) :is(h1,h2,h3,h4,p,span,strong,small,label,time,summary) {
-  color: #f4edf9 !important;
-  -webkit-text-fill-color: #f4edf9 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .community-feature-page :is(
   .feature-admin-form-card p,.feature-admin-list p,.feature-announcement-meta,
   .feature-announcement-author,.feature-announcement-comment
 ) {
-  color: #e0d4eb !important;
-  -webkit-text-fill-color: #e0d4eb !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .community-feature-page :is(
   .feature-admin-form-card,.feature-admin-list
 ) :is(input,textarea,select)::placeholder {
-  color: #d8c9e2 !important;
-  -webkit-text-fill-color: #d8c9e2 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 
@@ -853,8 +679,8 @@ html[data-theme="dark"] .app-layout .premium-content :is(
   .premium-product-category,.premium-product-price,.premium-seller-details,
   .premium-seller-email
 ) :is(h1,h2,h3,h4,p,span,strong,small,li,b,time) {
-  color: #f4edf9 !important;
-  -webkit-text-fill-color: #f4edf9 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .premium-content :is(
@@ -862,16 +688,16 @@ html[data-theme="dark"] .app-layout .premium-content :is(
   .premium-process p,.premium-audience-card p,.premium-seller-details,
   .premium-seller-email,.premium-product-category
 ) {
-  color: #e0d4eb !important;
-  -webkit-text-fill-color: #e0d4eb !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 
 /* SPOTLIGHT — page cards, story reader, company reviews and reusable review panels. */
 html[data-theme="dark"] #tizibane-spotlight-page :is(
   h1,h2,h3,h4,p,span,strong,small,time,label,b,li
 ):not([class*="status"]):not([class*="Status"]):not([class*="pill"]):not([class*="Pill"]):not([class*="Error"]):not([class*="Success"]) {
-  color: #f4edf9 !important;
-  -webkit-text-fill-color: #f4edf9 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
@@ -882,24 +708,24 @@ html[data-theme="dark"] #tizibane-spotlight-page :is(
   [class*="optional"],[class*="topicFallback"],[class*="readerEyebrow"],
   [class*="readerTopic"],[class*="kicker"]
 ) {
-  color: #e0d4eb !important;
-  -webkit-text-fill-color: #e0d4eb !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page :is(
   [class*="companySource"],[class*="directContact"] a,
   [class*="communityPick"] a,[class*="originalSource"]
 ) {
-  color: #e8ceff !important;
-  -webkit-text-fill-color: #e8ceff !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page :is(input,select,textarea) {
-  color: #fffaff !important;
-  -webkit-text-fill-color: #fffaff !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page :is(input,select,textarea)::placeholder {
-  color: #d8c9e2 !important;
-  -webkit-text-fill-color: #d8c9e2 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 
@@ -911,8 +737,8 @@ html[data-theme="dark"] #tizibane-spotlight-page :is(input,select,textarea)::pla
 html[data-theme="dark"] body :is(#tz-contrast-priority#tz-contrast-priority, *) .app-layout .community-feature-page :is(
   .feature-admin-link,.feature-admin-form-card,.feature-admin-item-actions
 ) :is(button,.btn) {
-  background: linear-gradient(110deg,#76265f,#9b397e) !important;
-  border: 1px solid #d28abd !important;
+  background: linear-gradient(110deg,#f4edf3,#eedce8) !important;
+  border: 1px solid #d9cfdf !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   font-weight: 800 !important;
@@ -932,40 +758,40 @@ html[data-theme="dark"] body :is(#tz-contrast-priority#tz-contrast-priority, *) 
    Keep this scoped to the Events page; do not alter shared empty states or other pages. */
 html[data-theme="dark"] .app-layout.events-page .app-content .event-list + .empty-state,
 html[data-theme="dark"] .app-layout.events-page .app-content > .empty-state {
-  color: #f5eff9 !important;
+  color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout.events-page .app-content .empty-state > h3,
 html[data-theme="dark"] .app-layout.events-page .app-content .empty-state > p {
-  color: #f5eff9 !important;
-  -webkit-text-fill-color: #f5eff9 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
 html[data-theme="dark"] .app-layout.events-page .app-content .empty-state > p {
-  color: #e0d4eb !important;
-  -webkit-text-fill-color: #e0d4eb !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
 }
 
 
 /* EVENTS ONLY — make the two top-bar labels readable in the annotated dark-mode view. */
 html[data-theme="dark"] .app-layout.events-page > .app-main > .topbar > .back-link,
 html[data-theme="dark"] .app-layout.events-page > .app-main > .topbar > .muted {
-  color: #eadcf4 !important;
-  -webkit-text-fill-color: #eadcf4 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 
 
 /* BLOCKED PAGE ONLY — keep the empty-state message readable on its dark card. */
 html[data-theme="dark"] .app-layout.blocked-members-page .app-content > .empty-state > h3 {
-  color: #f5eff9 !important;
-  -webkit-text-fill-color: #f5eff9 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
 html[data-theme="dark"] .app-layout.blocked-members-page .app-content > .empty-state > p {
-  color: #e0d4eb !important;
-  -webkit-text-fill-color: #e0d4eb !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
@@ -973,10 +799,10 @@ html[data-theme="dark"] .app-layout.blocked-members-page .app-content > .empty-s
 
 /* BLOCKED PAGE ONLY — improve visibility of the empty-state symbol in dark mode. */
 html[data-theme="dark"] .app-layout.blocked-members-page .app-content > .empty-state > .empty-symbol {
-  color: #e8c4ff !important;
-  -webkit-text-fill-color: #e8c4ff !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
-  text-shadow: 0 0 12px rgba(216, 175, 255, .28) !important;
+  text-shadow: 0 0 12px rgba(58,52,65, .28) !important;
 }
 
 
@@ -986,7 +812,7 @@ html[data-theme="dark"] .app-layout.blocked-members-page .app-content > .empty-s
 
 /* LIGHT MODE: crisp white labels/icons on the existing purple actions. */
 html[data-theme="light"] body .app-layout .community-home-page .home-composer :is(.photo-picker, .btn.btn-primary) {
-  background: linear-gradient(145deg, #75458f 0%, #59316f 100%) !important;
+  background: linear-gradient(145deg, #e5deef 0%, #f4edf3 100%) !important;
   border: 1px solid #8d69a2 !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
@@ -1000,13 +826,13 @@ html[data-theme="light"] body .app-layout .community-home-page .home-composer :i
   font-weight: 800 !important;
 }
 html[data-theme="light"] body .app-layout .community-home-page .home-feed-heading > div > .eyebrow {
-  color: #5b3b70 !important;
-  -webkit-text-fill-color: #5b3b70 !important;
+  color: #302d35 !important;
+  -webkit-text-fill-color: #302d35 !important;
   font-weight: 900 !important;
   opacity: 1 !important;
 }
 html[data-theme="light"] body .app-layout .community-home-page .comment-form .comment-submit-icon {
-  background: linear-gradient(145deg, #75458f 0%, #59316f 100%) !important;
+  background: linear-gradient(145deg, #e5deef 0%, #f4edf3 100%) !important;
   border: 1px solid #8d69a2 !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
@@ -1017,8 +843,8 @@ html[data-theme="light"] body .app-layout .community-home-page .comment-form .co
 
 /* DARK MODE: bright white labels/icons with a distinct plum action surface. */
 html[data-theme="dark"] body .app-layout .community-home-page .home-composer :is(.photo-picker, .btn.btn-primary) {
-  background: linear-gradient(145deg, #75458f 0%, #59316f 100%) !important;
-  border: 1px solid #bd9bd0 !important;
+  background: linear-gradient(145deg, #e5deef 0%, #f4edf3 100%) !important;
+  border: 1px solid #d9cfdf !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   font-weight: 900 !important;
@@ -1032,15 +858,15 @@ html[data-theme="dark"] body .app-layout .community-home-page .home-composer :is
   font-weight: 900 !important;
 }
 html[data-theme="dark"] body .app-layout .community-home-page .home-feed-heading > div > .eyebrow {
-  color: #eadcf4 !important;
-  -webkit-text-fill-color: #eadcf4 !important;
+  color: #9581a7 !important;
+  -webkit-text-fill-color: #9581a7 !important;
   font-weight: 900 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
 html[data-theme="dark"] body .app-layout .community-home-page .comment-form .comment-submit-icon {
-  background: linear-gradient(145deg, #75458f 0%, #59316f 100%) !important;
-  border: 1px solid #bd9bd0 !important;
+  background: linear-gradient(145deg, #e5deef 0%, #f4edf3 100%) !important;
+  border: 1px solid #d9cfdf !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   font-weight: 900 !important;
@@ -1058,7 +884,7 @@ html[data-theme="light"] body .app-layout .community-home-page .comment-form .co
 html[data-theme="dark"] body .app-layout .community-home-page .comment-form .comment-submit-icon:focus-visible,
 html[data-theme="light"] body .app-layout .community-home-page .home-composer :is(.photo-picker,.btn.btn-primary):focus-visible,
 html[data-theme="dark"] body .app-layout .community-home-page .home-composer :is(.photo-picker,.btn.btn-primary):focus-visible {
-  outline: 3px solid #c6a5dd !important;
+  outline: 3px solid #d9cfdf !important;
   outline-offset: 3px !important;
 }
 
@@ -1070,9 +896,9 @@ html[data-theme="dark"] body .app-layout .community-home-page .report-control .r
   place-items: center !important;
   min-width: 38px !important;
   min-height: 38px !important;
-  border: 1px solid #bd9bd0 !important;
+  border: 1px solid #d9cfdf !important;
   border-radius: 50% !important;
-  background: linear-gradient(145deg, #75458f 0%, #59316f 100%) !important;
+  background: linear-gradient(145deg, #e5deef 0%, #f4edf3 100%) !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   font-weight: 900 !important;
@@ -1086,6 +912,6 @@ html[data-theme="dark"] body .app-layout .community-home-page .report-control .r
 }
 html[data-theme="light"] body .app-layout .community-home-page .report-control .report-menu-trigger:focus-visible,
 html[data-theme="dark"] body .app-layout .community-home-page .report-control .report-menu-trigger:focus-visible {
-  outline: 3px solid #c6a5dd !important;
+  outline: 3px solid #d9cfdf !important;
   outline-offset: 3px !important;
 }
