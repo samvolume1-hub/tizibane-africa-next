@@ -1010,10 +1010,10 @@ body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboardi
   -webkit-text-fill-color: #76541f !important;
 }
 html[data-theme="dark"] body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] {
-  border-color: #3b3942 !important;
-  background: linear-gradient(145deg, #292830, #24242b) !important;
-  color: #f7f5f8 !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .30) !important;
+  border-color: #c5bfd2 !important;
+  background: linear-gradient(145deg, #e6e5df, #deddd7) !important;
+  color: #302c35 !important;
+  box-shadow: 0 8px 24px rgba(45, 39, 52, .10) !important;
 }
 html[data-theme="dark"] body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] :is(h2,p,span):not(button *) {
   color: #302c35 !important;
@@ -1087,8 +1087,8 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labell
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] label,
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] div:has(> input[type="range"]) {
-  border-color: #45424c !important;
-  background: #302e36 !important;
+  border-color: #c5bfd2 !important;
+  background: #e6d5db !important;
 }
 
 
@@ -1142,8 +1142,8 @@ body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats {
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats,
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats div {
-  border-color: #3b3942 !important;
-  background: #222229 !important;
+  border-color: #c5bfd2 !important;
+  background: #deddd7 !important;
 }
 
 /* Theme previews now show the softer palette instead of the older pink-purple. */
@@ -1172,13 +1172,13 @@ body:not(.tizibane-call-active) .app-layout .nav-illustration[data-icon="setting
   color: #756782 !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button {
-  border-color: #6f6875 !important;
-  background: #222229 !important;
-  color: #f7f5f8 !important;
+  border-color: #8a7d95 !important;
+  background: #deddd7 !important;
+  color: #302c35 !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button.is-selected {
-  border-color: #817889 !important;
-  background: #3a3741 !important;
+  border-color: #8a7d95 !important;
+  background: #c5bfd2 !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-dark {
   border-color: #3b3942 !important;
