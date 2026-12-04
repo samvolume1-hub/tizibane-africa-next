@@ -63,7 +63,7 @@ test("actual light and dark theme tokens meet WCAG contrast thresholds", () => {
   assert.ok(darkBlock, "Dark theme token block must exist");
 
   const token = (block, name) => {
-    const value = block.match(new RegExp("--" + name + ":\\\\s*(#[0-9a-f]{6})", "i"))?.[1];
+    const value = block.match(new RegExp("--" + name + ":\\s*(#[0-9a-f]{6})", "i"))?.[1];
     assert.ok(value, "Missing theme token: " + name);
     return value;
   };
