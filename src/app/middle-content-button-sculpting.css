@@ -1086,18 +1086,18 @@ body:not(.tizibane-call-active) .app-layout .nav-illustration[data-icon="setting
 
 
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-dark {
-  border-color: #c0bdc4 !important;
-  background: #d5d5d6 !important;
+  border-color: var(--tz-border) !important;
+  background: var(--tz-surface) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-dark i {
-  background: #b8b4bd !important;
+  background: var(--tz-button-primary-top) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-dark i:first-child {
-  background: #9c92a9 !important;
+  background: var(--tz-button-primary-bottom) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-check,
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .nav-illustration[data-icon="settings"]::before {
-  color: #63586f !important;
+  color: var(--tz-accent) !important;
 }
 
 
@@ -1452,23 +1452,22 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
 }
 
 
-/* Groups filters and search controls — darken the existing light controls,
-   while keeping the selected category visibly selected. */
+/* Groups filter and search controls share the same derived theme tokens. */
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="groups-category-chips"] a {
-  border-color: #c2bbb4 !important;
-  background: #d0ccc8 !important;
-  color: var(--tz-text) !important;
-  -webkit-text-fill-color: var(--tz-text) !important;
+  border-color: var(--tz-button-secondary-border) !important;
+  background: var(--tz-button-secondary-bg) !important;
+  color: var(--tz-button-secondary-text) !important;
+  -webkit-text-fill-color: var(--tz-button-secondary-text) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="groups-category-chips"] a[aria-current="page"] {
-  border-color: #ad9d8e !important;
-  background: #76145c !important;
-  color: var(--tz-text) !important;
-  -webkit-text-fill-color: var(--tz-text) !important;
+  border-color: var(--tz-button-primary-border) !important;
+  background: var(--tz-button-primary-bottom) !important;
+  color: var(--tz-button-primary-text) !important;
+  -webkit-text-fill-color: var(--tz-button-primary-text) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="groups-search-row"] :is(input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="color"]),select) {
-  border-color: #c0b8b1 !important;
-  background: #d0ccc8 !important;
+  border-color: var(--tz-field-border) !important;
+  background: var(--tz-surface) !important;
   color: var(--tz-text) !important;
   -webkit-text-fill-color: var(--tz-text) !important;
   color-scheme: light !important;
@@ -1477,10 +1476,4 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page 
   color: var(--tz-muted) !important;
   -webkit-text-fill-color: var(--tz-muted) !important;
   opacity: 1 !important;
-}
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="groups-search-row"] .btn {
-  border-color: #76145c !important;
-  background: #76145c !important;
-  color: var(--tz-text) !important;
-  -webkit-text-fill-color: var(--tz-text) !important;
 }
