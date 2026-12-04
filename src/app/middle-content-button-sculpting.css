@@ -1081,18 +1081,18 @@ body:not(.tizibane-call-active) .app-layout .nav-illustration[data-icon="setting
 
 
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-dark {
-  border-color: #3b3942 !important;
-  background: #19191f !important;
+  border-color: #c0bdc4 !important;
+  background: #d5d5d6 !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-dark i {
-  background: #55515c !important;
+  background: #b8b4bd !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-dark i:first-child {
-  background: #b8acbf !important;
+  background: #9c92a9 !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-check,
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .nav-illustration[data-icon="settings"]::before {
-  color: #695d75 !important;
+  color: #63586f !important;
 }
 
 
