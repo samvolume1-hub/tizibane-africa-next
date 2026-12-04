@@ -59,88 +59,88 @@ test("dark mode is the same light palette, exactly 15 percent darker", () => {
   assert.ok(lightBlock, "Light theme token block must exist");
   assert.ok(darkBlock, "Dark theme token block must exist");
   const token = (block, name) => block.match(new RegExp("--tz-" + name + ":\\s*(#[0-9a-f]{6})", "i"))?.[1].toLowerCase();
-  const expected = {
-    accent: [
-        "#756782",
-        "#63586e"
-    ],
-    accent-strong: [
-        "#665a72",
-        "#574c61"
-    ],
-    accent-soft: [
-        "#f1e0e6",
-        "#cdbec4"
-    ],
-    surface: [
-        "#f7f6f0",
-        "#d2d1cc"
-    ],
-    surface-raised: [
-        "#fffefa",
-        "#d9d8d4"
-    ],
-    border: [
-        "#dbd4e9",
-        "#bab4c6"
-    ],
-    field-border: [
-        "#93869c",
-        "#7c7184"
-    ],
-    text: [
-        "#302c35",
-        "#29252d"
-    ],
-    muted: [
-        "#6c6671",
-        "#5c5760"
-    ],
-    focus: [
-        "#766b83",
-        "#645b6f"
-    ],
-    button-focus: [
-        "#766b83",
-        "#645b6f"
-    ],
-    button-primary-top: [
-        "#c5bfd2",
-        "#a7a2b2"
-    ],
-    button-primary-bottom: [
-        "#b8acc7",
-        "#9c92a9"
-    ],
-    button-primary-border: [
-        "#665a72",
-        "#574c61"
-    ],
-    button-primary-text: [
-        "#302c35",
-        "#29252d"
-    ],
-    button-secondary-top: [
-        "#ffffff",
-        "#d9d9d9"
-    ],
-    button-secondary-bg: [
-        "#f1e0e6",
-        "#cdbec4"
-    ],
-    button-secondary-text: [
-        "#443c4b",
-        "#3a3340"
-    ],
-    button-secondary-border: [
-        "#756782",
-        "#63586e"
-    ]
-};
+  const expected =   {
+      "accent": [
+          "#756782",
+          "#63586e"
+      ],
+      "accent-strong": [
+          "#665a72",
+          "#574c61"
+      ],
+      "accent-soft": [
+          "#f1e0e6",
+          "#cdbec4"
+      ],
+      "surface": [
+          "#f7f6f0",
+          "#d2d1cc"
+      ],
+      "surface-raised": [
+          "#fffefa",
+          "#d9d8d4"
+      ],
+      "border": [
+          "#dbd4e9",
+          "#bab4c6"
+      ],
+      "field-border": [
+          "#93869c",
+          "#7c7184"
+      ],
+      "text": [
+          "#302c35",
+          "#29252d"
+      ],
+      "muted": [
+          "#6c6671",
+          "#5c5760"
+      ],
+      "focus": [
+          "#766b83",
+          "#645b6f"
+      ],
+      "button-focus": [
+          "#766b83",
+          "#645b6f"
+      ],
+      "button-primary-top": [
+          "#c5bfd2",
+          "#a7a2b2"
+      ],
+      "button-primary-bottom": [
+          "#b8acc7",
+          "#9c92a9"
+      ],
+      "button-primary-border": [
+          "#665a72",
+          "#574c61"
+      ],
+      "button-primary-text": [
+          "#302c35",
+          "#29252d"
+      ],
+      "button-secondary-top": [
+          "#ffffff",
+          "#d9d9d9"
+      ],
+      "button-secondary-bg": [
+          "#f1e0e6",
+          "#cdbec4"
+      ],
+      "button-secondary-text": [
+          "#443c4b",
+          "#3a3340"
+      ],
+      "button-secondary-border": [
+          "#756782",
+          "#63586e"
+      ]
+  };
   const darken = (hex) => "#" + [1,3,5].map(i => Math.round(parseInt(hex.slice(i,i+2),16)*0.85).toString(16).padStart(2,"0")).join("");
   for (const [name, [light, dark]] of Object.entries(expected)) {
     assert.equal(token(lightBlock,name), light, "Light " + name + " changed");
-    assert.equal(token(darkBlock,name), dark, "Dark " + name + " must be 10% darker");
+    assert.equal(token(darkBlock,name), dark, "Dark " + name + " must be 15% darker");
     assert.equal(dark, darken(light), name + " must be derived from the light colour");
   }
   const parsed = postcss.parse(css);
