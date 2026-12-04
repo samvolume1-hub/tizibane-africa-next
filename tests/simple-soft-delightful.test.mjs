@@ -322,3 +322,17 @@ test("notification and announcement copy use shared theme text tokens in both mo
   assert.ok(contrast("#29252d", "#d2d1cc") >= 4.5);
   assert.ok(contrast("#5c5760", "#d2d1cc") >= 4.5);
 });
+
+
+test("shared authenticated surfaces enforce readable text, muted copy, disabled and focus states", () => {
+  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* Shared text hierarchy for the existing soft surfaces."));
+  assert.match(audit, /\.profile-editor,.post-card,.person-card,.notification-card/);
+  assert.match(audit, /color: var\(--tz-text\) !important/);
+  assert.match(audit, /color: var\(--tz-muted\) !important/);
+  assert.match(audit, /:disabled,\[aria-disabled="true"\]/);
+  assert.match(audit, /:focus-visible/);
+  assert.match(audit, /\.home-pinned-label/);
+  assert.match(audit, /\.feature-status|\[class\*="status"\]/);
+  assert.ok(contrast("#29252d", "#d9d8d5") >= 4.5);
+  assert.ok(contrast("#5c5760", "#d9d8d5") >= 4.5);
+});
