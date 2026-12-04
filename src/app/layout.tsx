@@ -5,12 +5,11 @@ import "./theme.css";
 import "./app-polish.css";
 import "./calling.css";
 import "./text-contrast-overrides.css";
-import "./soft-3d-lavender.css";
 import "./wcag-contrast.css";
 import "./reference-social-gui.css";
 import "./global-button-system.css";
 import "./middle-content-button-sculpting.css";
-import "./approved-palette-overrides.css";
+import "./liquid-glass-theme.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
 
 const siteUrl = "https://tizibane-africa-next.onrender.com";
