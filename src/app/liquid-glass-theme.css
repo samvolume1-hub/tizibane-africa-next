@@ -50,8 +50,8 @@
   border:1px solid var(--tz-border);
   border-radius:20px;
   box-shadow:var(--tz-shadow);
-  backdrop-filter:blur(18px) saturate(115%);
-  -webkit-backdrop-filter:blur(18px) saturate(115%);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
 }
 .app-layout :is(.post-card,.person-card,.group-card,.event-card,.module,.module-section,
 .profile-editor,.notification-card,.conversation-card,.messages-chat-pane) {
@@ -59,7 +59,7 @@
 }
 .app-layout :is(.post-body,.person-copy p,.group-card p,.event-details p,.comment p,
 .member-profile-bio p,.message-bubble,.premium-description) { color:var(--tz-text); }
-.app-layout :is(.btn,button.btn,button[type="submit"],.photo-picker,.text-action,
+.app-layout :is(.btn,button.btn,button[type="submit"],.photo-picker,.theme-choice-button,.text-action,
 .comment-submit-icon,.report-menu-trigger,.profile-image-picker,.messages-open-full,
 .messages-back-to-chats,.feature-secondary-button,.mobile-more-menu>summary) {
   min-height:42px;
@@ -168,7 +168,7 @@ html[data-theme="dark"] .app-layout {
     radial-gradient(ellipse at 58% 92%, color-mix(in srgb,rgba(236,190,224,.34) 85%,#000 15%), transparent 42%),
     var(--tz-page);
 }
-html[data-theme="dark"] .app-layout :is(.btn,button.btn,button[type="submit"],.photo-picker,
+html[data-theme="dark"] .app-layout :is(.btn,button.btn,button[type="submit"],.photo-picker,.theme-choice-button,
 .text-action,.comment-submit-icon,.report-menu-trigger,.profile-image-picker,
 .messages-open-full,.messages-back-to-chats,.feature-secondary-button,.mobile-more-menu>summary) {
   color:#fff;
@@ -219,3 +219,8 @@ html[data-theme="dark"] .app-layout .empty-state { background:rgba(0,0,0,.08); }
     scroll-behavior:auto !important;
   }
 }
+
+.app-layout .theme-choice-button { color:var(--tz-text); }
+.app-layout .theme-choice-button.is-selected { background:var(--tz-accent-soft); }
+html[data-theme="dark"] .app-layout .theme-choice-button,
+html[data-theme="dark"] .app-layout .theme-choice-button.is-selected { color:#fff; background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.28); }
