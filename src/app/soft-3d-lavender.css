@@ -6,11 +6,11 @@
 html:not([data-theme="dark"]) .app-layout {
   --tz-accent: #d9cfdf;
   --tz-accent-strong: #d9cfdf;
-  --tz-accent-soft: #eee8f4;
+  --tz-accent-soft: #b7a5c6;
   --tz-page: #efedf2;
-  --tz-surface: #faf8fc;
-  --tz-surface-raised: #fcfafd;
-  --tz-border: #ded6e7;
+  --tz-surface: #e5deef;
+  --tz-surface-raised: #e5deef;
+  --tz-border: #d9cfdf;
   --tz-text: #302d35;
   --tz-muted: #b7a5c6;
   --tz-focus: #b7a5c6;
@@ -35,36 +35,36 @@ html:not([data-theme="dark"]) .app-layout .app-content :is(
   background: var(--tz-surface-raised);
   border: 1px solid var(--tz-border);
   color: var(--tz-text);
-  box-shadow: 0 3px 9px rgba(55, 39, 72, .085), 0 1px 0 rgba(255,255,255,.88) inset;
+  box-shadow: 0 3px 9px rgba(58,52,65, .085), 0 1px 0 rgba(255,255,255,.88) inset;
 }
 
 /* TZ-LM-03 — tactile controls; avoid styling destructive actions as primary. */
 html:not([data-theme="dark"]) .app-layout .app-content :is(.btn, button.btn, button[type="submit"]):not(.feature-danger-button):not(.danger-button) {
-  border-color: #bba8cc;
+  border-color: #d9cfdf;
   border-radius: 11px;
   background: #d9cfdf;
   color: #fff;
-  box-shadow: 0 2px 5px rgba(58, 39, 76, .16), 0 1px 0 rgba(255,255,255,.2) inset;
+  box-shadow: 0 2px 5px rgba(58,52,65, .16), 0 1px 0 rgba(255,255,255,.2) inset;
   transition: transform .14s ease, box-shadow .14s ease, background-color .14s ease, border-color .14s ease;
 }
 
 html:not([data-theme="dark"]) .app-layout .app-content :is(.btn, button.btn, button[type="submit"]):not(.feature-danger-button):not(.danger-button):hover {
   border-color: #b7a5c6;
   background: #b7a5c6;
-  box-shadow: 0 4px 8px rgba(58, 39, 76, .18), 0 1px 0 rgba(255,255,255,.22) inset;
+  box-shadow: 0 4px 8px rgba(58,52,65, .18), 0 1px 0 rgba(255,255,255,.22) inset;
   transform: translateY(-1px);
 }
 
 html:not([data-theme="dark"]) .app-layout .app-content :is(.btn, button.btn, button[type="submit"]):not(.feature-danger-button):not(.danger-button):active {
-  box-shadow: 0 1px 3px rgba(58, 39, 76, .16) inset;
+  box-shadow: 0 1px 3px rgba(58,52,65, .16) inset;
   transform: translateY(0);
 }
 
 html:not([data-theme="dark"]) .app-layout .app-content :is(.btn-secondary, .button-secondary, .feature-secondary-button) {
-  border-color: #d4c7df;
-  background: #f1ebf6;
+  border-color: #d9cfdf;
+  background: #e5deef;
   color: #d9cfdf;
-  box-shadow: 0 2px 5px rgba(58, 39, 76, .09), 0 1px 0 rgba(255,255,255,.9) inset;
+  box-shadow: 0 2px 5px rgba(58,52,65, .09), 0 1px 0 rgba(255,255,255,.9) inset;
 }
 
 html:not([data-theme="dark"]) .app-layout .app-content :is(button, a, summary):focus-visible {
@@ -79,21 +79,21 @@ html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button,
 html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] a,
 html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] button {
-  border: 1px solid #e0d7e8;
+  border: 1px solid #d9cfdf;
   border-radius: 11px;
-  background: #faf8fc;
+  background: #e5deef;
   color: #d9cfdf;
-  box-shadow: 0 2px 5px rgba(55, 39, 72, .08), 0 1px 0 rgba(255,255,255,.92) inset;
+  box-shadow: 0 2px 5px rgba(58,52,65, .08), 0 1px 0 rgba(255,255,255,.92) inset;
 }
 
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Main navigation"] a[aria-current="page"],
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] a[aria-current="page"],
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
 html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] a[aria-current="page"] {
-  border-color: #bda8d0;
-  background: #eae1f1;
+  border-color: #d9cfdf;
+  background: #e5deef;
   color: #d9cfdf;
-  box-shadow: 0 2px 6px rgba(68, 45, 88, .12), 0 1px 0 rgba(255,255,255,.9) inset;
+  box-shadow: 0 2px 6px rgba(58,52,65, .12), 0 1px 0 rgba(255,255,255,.9) inset;
   font-weight: 800;
 }
 
@@ -102,15 +102,15 @@ html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"
 html:not([data-theme="dark"]) .app-layout aside[aria-label="TIZIBANE navigation"] nav[aria-label="Mobile navigation"] button:hover,
 html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] a:hover,
 html:not([data-theme="dark"]) .app-layout nav[aria-label="Additional destinations and page controls"] button:hover {
-  border-color: #c9b8d7;
-  background: #f2edf6;
+  border-color: #d9cfdf;
+  background: #e5deef;
   color: #d9cfdf;
 }
 
 html:not([data-theme="dark"]) .app-layout #tizibane-more-destinations {
   border-color: #d8cde1;
-  background: #f4f0f7;
-  box-shadow: 0 8px 20px rgba(48, 34, 63, .16);
+  background: #e5deef;
+  box-shadow: 0 8px 20px rgba(58,52,65, .16);
 }
 
 @media (prefers-reduced-motion: reduce) {
