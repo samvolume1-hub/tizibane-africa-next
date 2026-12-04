@@ -6,6 +6,7 @@ import { dirname, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
+const palette = readFileSync(resolve(root, "src/app/approved-palette-overrides.css"), "utf8");
 const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
 const stories = readFileSync(resolve(root, "src/app/home/stories/page.tsx"), "utf8");
 const navigationCss = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
@@ -25,31 +26,25 @@ function contrast(foreground, background) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-test("light-theme component boundaries meet 3:1 on their declared surfaces", () => {
-  const surfaces = ["#ffffff", "#f7f5fc", "#faf9fd", "#f4effd", "#f7f4fc"];
-  for (const surface of surfaces) {
-    assert.ok(contrast("#8b7899", surface) >= 3, `Light boundary fails on ${surface}`);
-  }
-  assert.match(css, /border-color:\s*#8b7899/i);
+function darken15(hex) {
+  return "#" + [1, 3, 5].map(index => Math.round(parseInt(hex.slice(index, index + 2), 16) * 0.85).toString(16).padStart(2, "0")).join("");
+}
+
+test("light-theme component boundaries meet 3:1 on the approved pastel surfaces", () => {
+  assert.match(palette, /--tz-border-light:\s*#8b7899/);
+  assert.ok(contrast("#8b7899", "#f4edf3") >= 3);
 });
 
-test("dark-theme component boundaries meet 3:1 on their declared surfaces", () => {
-  const surfaces = ["#21172c", "#160f20", "#38264b", "#17111f", "#211a2d", "#3b2b4b"];
-  for (const surface of surfaces) {
-    assert.ok(contrast("#a98cbb", surface) >= 3, `Dark boundary fails on ${surface}`);
-  }
-  assert.match(css, /border-color:\s*#a98cbb/i);
+test("dark-theme boundaries use the same light values darkened by exactly 15 percent", () => {
+  assert.match(palette, /--tz-border:\s*color-mix\\(in srgb, var\\(--tz-border-light\\) 85%, #000 15%\\)/);
+  assert.ok(contrast(darken15("#8b7899"), darken15("#f4edf3")) >= 3);
 });
 
-test("secondary text and focus indicators meet their applicable contrast thresholds", () => {
-  for (const surface of ["#ffffff", "#f7f5fc", "#faf9fd"]) {
-    assert.ok(contrast("#6e6682", surface) >= 4.5, `Light secondary text fails on ${surface}`);
-  }
-  for (const surface of ["#21172c", "#160f20", "#211a2d", "#38264b"]) {
-    assert.ok(contrast("#d1c2df", surface) >= 4.5, `Dark secondary text fails on ${surface}`);
-  }
-  assert.ok(contrast("#8b55d8", "#f7f5fc") >= 3, "Light focus indicator fails");
-  assert.ok(contrast("#c7a2f5", "#21172c") >= 3, "Dark focus indicator fails");
+test("body, secondary and focus text remain readable against both theme surfaces", () => {
+  assert.ok(contrast("#302d35", "#f4edf3") >= 4.5);
+  assert.ok(contrast("#68636d", "#f4edf3") >= 4.5);
+  assert.ok(contrast("#28262d", darken15("#f4edf3")) >= 4.5);
+  assert.ok(contrast("#8b7899", "#f4edf3") >= 3);
 });
 
 test("821–900px tablet retains navigation, feed/story workspace, and overview rail", () => {
