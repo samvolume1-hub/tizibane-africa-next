@@ -119,7 +119,7 @@ function contrastRatio(foreground, background) {
 test("legacy global stylesheets contain no deep purple or saturated pink colour literals", () => {
   for (const file of legacyPaletteFiles) {
     const source = readFileSync(resolve(root, file), "utf8");
-    const colours = [...new Set(source.match(/#(?:[0-9a-f]{3}|[0-9a-f]{6})\\b/ig) || [])];
+    const colours = [...new Set(source.match(/#(?:[0-9a-f]{3}|[0-9a-f]{6})\b/ig) || [])];
     const forbidden = colours.filter(hex => {
       const value = hexHsl(hex);
       if (!value) return false;
