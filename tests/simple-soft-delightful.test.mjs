@@ -77,7 +77,8 @@ test("dark mode is the same light palette, exactly 10 percent darker", () => {
     "button-primary-text": ["#302c35", "#2b2830"],
     "button-secondary-top": ["#ffffff", "#e6e6e6"],
     "button-secondary-bg": ["#f1e0e6", "#d9cacf"],
-    "button-secondary-text": ["#443c4b", "#3d3644"]
+    "button-secondary-text": ["#443c4b", "#3d3644"],
+    "button-secondary-border": ["#756782", "#695d75"]
   };
   const darken = (hex) => "#" + [1,3,5].map(i => Math.round(parseInt(hex.slice(i,i+2),16)*0.9).toString(16).padStart(2,"0")).join("");
   for (const [name, [light, dark]] of Object.entries(expected)) {
