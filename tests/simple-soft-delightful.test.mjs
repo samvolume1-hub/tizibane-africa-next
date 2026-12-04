@@ -121,7 +121,8 @@ test("dark mode is the same light palette, exactly 10 percent darker", () => {
       ]
   };
   const darken = (hex) => "#" + [1,3,5].map(i => Math.round(parseInt(hex.slice(i,i+2),16)*0.9).toString(16).padStart(2,"0")).join("");
-  for (const [name, [light]] of Object.entries(expected)) {\n    const dark = darken(light);
+  for (const [name, [light]] of Object.entries(expected)) {
+    const dark = darken(light);
     assert.equal(token(lightBlock,name), light, "Light " + name + " changed");
     assert.equal(token(darkBlock,name), dark, "Dark " + name + " must be 10% darker");
     if (name === "field-border") {
@@ -300,8 +301,8 @@ test("notification and announcement copy use shared theme text tokens in both mo
   assert.match(audit, /:not\(\.home-pinned-label\)/);
   assert.ok(contrast("#302c35", "#f7f6f0") >= 4.5);
   assert.ok(contrast("#6c6671", "#f7f6f0") >= 4.5);
-  assert.ok(contrast("#29252d", "#d2d1cc") >= 4.5);
-  assert.ok(contrast("#5c5760", "#d2d1cc") >= 4.5);
+  assert.ok(contrast("#2b2830", "#deddd8") >= 4.5);
+  assert.ok(contrast("#615c66", "#deddd8") >= 4.5);
 });
 
 
@@ -337,8 +338,8 @@ test("Premium advertising no longer introduces an independent plum Dark Mode", (
   assert.match(audit, /\.premium-steps,.premium-intro,.premium-pricing-note[\s\S]*?background: transparent/);
   assert.match(audit, /color: var\(--tz-text\) !important/);
   assert.match(audit, /color: var\(--tz-muted\) !important/);
-  assert.ok(contrast("#29252d", "#d9d8d5") >= 4.5);
-  assert.ok(contrast("#5c5760", "#d9d8d5") >= 4.5);
+  assert.ok(contrast("#2b2830", "#e6e5e1") >= 4.5);
+  assert.ok(contrast("#615c66", "#e6e5e1") >= 4.5);
 });
 
 
