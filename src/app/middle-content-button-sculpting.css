@@ -1406,7 +1406,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page 
   opacity: 1 !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] :is(
-  input:not([type="checkbox"]):not([type="radio"]),textarea,select
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="color"]),textarea,select
 ) {
   border-color: #c1b8b2 !important;
   background: #d9d7d5 !important;
