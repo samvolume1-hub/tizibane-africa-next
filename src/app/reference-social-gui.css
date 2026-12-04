@@ -6,7 +6,7 @@ body .app-layout:has(.reference-right-rail) {
   align-items: start;
   min-height: 100vh;
   background: var(--tz-page);
-  color: #17143b;
+  color: #302d35;
 }
 body .app-layout:has(.reference-right-rail) > .app-main {
   grid-column: 2;
@@ -45,7 +45,7 @@ body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigat
 }
 .reference-topbar h1 {
   margin: 0;
-  color: #17143b;
+  color: #302d35;
   font: 800 clamp(21px, 2vw, 28px)/1.1 Manrope, sans-serif;
   letter-spacing: -.045em;
 }
@@ -68,7 +68,7 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   border: 0;
   padding: 10px 0;
   background: transparent;
-  color: #17143b;
+  color: #302d35;
   box-shadow: none;
   font-size: 12px;
 }
@@ -80,7 +80,7 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   height: 38px;
   place-items: center;
   border-radius: 50%;
-  color: #17143b;
+  color: #302d35;
   font-size: 20px;
   text-decoration: none;
 }
@@ -89,7 +89,7 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   overflow: hidden;
   border: 2px solid #ded0ff;
   background: #eee7ff;
-  color: #5121b9;
+  color: #9581a7;
   font-size: 12px;
   font-weight: 800;
 }
@@ -99,7 +99,7 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   max-width: none;
   padding: 18px 22px 32px;
   background: var(--tz-page);
-  color: #17143b;
+  color: #302d35;
 }
 .reference-stories-strip {
   margin: 0 0 17px;
@@ -116,9 +116,9 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   gap: 12px;
 }
 .reference-strip-heading .eyebrow { color: #786a94; font-size: 9px; letter-spacing: .13em; }
-.reference-strip-heading h2 { margin: 3px 0 0; color: #17143b; font: 800 17px/1.2 Manrope,sans-serif; }
+.reference-strip-heading h2 { margin: 3px 0 0; color: #302d35; font: 800 17px/1.2 Manrope,sans-serif; }
 .reference-strip-heading > a, .reference-rail-heading > a {
-  color: #5a16d6;
+  color: #9581a7;
   font-size: 11px;
   font-weight: 800;
   white-space: nowrap;
@@ -137,7 +137,7 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   justify-items: center;
   gap: 6px;
   min-width: 0;
-  color: #211947;
+  color: #302d35;
   text-decoration: none;
 }
 .reference-story-ring {
@@ -148,7 +148,7 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   place-items: center;
   border: 2px solid #7418ef;
   border-radius: 50%;
-  background: linear-gradient(135deg,#ff4ca5,#7d24f2 58%,#ff9b43);
+  background: linear-gradient(135deg,#eedce8,#e5deef 58%,#e1ebf4);
 }
 .reference-story-ring img, .reference-story-ring > span {
   display: grid;
@@ -167,7 +167,7 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
 .reference-story-tile > strong {
   max-width: 72px;
   overflow: hidden;
-  color: #211947;
+  color: #302d35;
   font-size: 10px;
   font-weight: 700;
   text-overflow: ellipsis;
@@ -209,19 +209,19 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   border: 1px solid #e3dced;
   border-radius: 12px;
   background: #faf9fd;
-  color: #211947;
+  color: #302d35;
   font-size: 12px;
 }
 .community-home-page .home-composer textarea::placeholder { color: #77708e; opacity: 1; }
 .community-home-page .home-composer .photo-picker {
   border: 1px solid #d9c9f0;
   border-radius: 10px;
-  background: #f4effd;
-  color: #5121a7;
+  background: #e1ebf4;
+  color: #9581a7;
 }
 .community-home-page .home-composer .field-help { color: #716984; }
 .community-home-page .feed-heading { margin: 18px 0 12px; }
-.community-home-page .feed-heading h2 { margin: 4px 0 0; color: #17143b; font-size: 21px; }
+.community-home-page .feed-heading h2 { margin: 4px 0 0; color: #302d35; font-size: 21px; }
 .community-home-page .feed-heading .eyebrow { color: #776b91; font-size: 9px; }
 .community-home-page .feed-list { gap: 14px; }
 .community-home-page .post-card {
@@ -235,9 +235,9 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   box-shadow: 0 5px 17px rgba(49, 32, 91, .065);
 }
 .community-home-page .post-author { padding: 13px 15px; }
-.community-home-page .post-author strong { color: #19153d; font-size: 12px; }
+.community-home-page .post-author strong { color: #302d35; font-size: 12px; }
 .community-home-page .post-author span { color: #716987; }
-.community-home-page .post-body { margin: 0; padding: 0 15px 12px; color: #272044; font-size: 12px; }
+.community-home-page .post-body { margin: 0; padding: 0 15px 12px; color: #302d35; font-size: 12px; }
 .community-home-page .post-photo {
   display: block;
   width: 100%;
@@ -253,7 +253,7 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
 .community-home-page .comment strong { color: #4c237e; }
 .community-home-page .comment p { color: #504764; }
 .community-home-page .comment-form { margin: 0 14px 14px; }
-.community-home-page .comment-form input { background: #faf9fd; color: #211947; }
+.community-home-page .comment-form input { background: #faf9fd; color: #302d35; }
 .community-home-page .home-discovery-grid, .community-home-page .home-recent-activity { margin-top: 16px; }
 .reference-story-viewer { position: sticky; top: 94px; min-width: 0; }
 .reference-story-spotlight {
@@ -265,15 +265,15 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   justify-content: space-between;
   overflow: hidden;
   padding: 15px;
-  border: 1px solid #37265f;
+  border: 1px solid #d9cfdf;
   border-radius: 16px;
-  background: #110c2d;
+  background: #f4edf3;
   color: #fff;
   box-shadow: 0 9px 24px rgba(31, 18, 70, .2);
   text-decoration: none;
 }
 .reference-story-background { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
-.reference-story-no-photo { background: radial-gradient(ellipse at 60% 30%,#7240a7,#17102e 64%,#0d0a20); }
+.reference-story-no-photo { background: radial-gradient(ellipse at 60% 30%,#b7a5c6,#f4edf3 64%,#f4edf3); }
 .reference-story-shade { position: absolute; inset: 0; background: linear-gradient(180deg,rgba(9,6,28,.5),transparent 32%,rgba(9,6,28,.12) 55%,rgba(9,6,28,.85)); }
 .reference-story-progress, .reference-story-author, .reference-story-caption, .reference-story-open { position: relative; z-index: 1; }
 .reference-story-progress { display: flex; gap: 4px; }
@@ -294,7 +294,7 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
 .reference-story-empty-icon { color: #7624e8; font-size: 35px; }
 .reference-story-empty strong { margin-top: 12px; color: #201741; font: 800 15px Manrope,sans-serif; }
 .reference-story-empty p { color: #6f6682; font-size: 11px; line-height: 1.6; }
-.reference-story-empty a { color: #5a16d6; font-size: 11px; font-weight: 800; }
+.reference-story-empty a { color: #9581a7; font-size: 11px; font-weight: 800; }
 .reference-right-rail {
   position: sticky;
   top: 0;
@@ -323,10 +323,10 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   object-fit: cover; font-size: 16px; font-weight: 800;
 }
 .reference-profile-heading > div { display: grid; gap: 4px; min-width: 0; }
-.reference-profile-heading strong { overflow-wrap: anywhere; color: #19153d; font: 800 14px/1.25 Manrope,sans-serif; }
+.reference-profile-heading strong { overflow-wrap: anywhere; color: #302d35; font: 800 14px/1.25 Manrope,sans-serif; }
 .reference-profile-heading small { color: #746b8d; font-size: 10px; }
 .reference-profile-card > p { margin: 10px 0; color: #6e6682; font-size: 11px; }
-.reference-profile-card > a { display: inline-flex; color: #5b16d7; font-size: 11px; font-weight: 800; }
+.reference-profile-card > a { display: inline-flex; color: #9581a7; font-size: 11px; font-weight: 800; }
 .reference-rail-heading { margin-bottom: 11px; }
 .reference-rail-heading h2 { margin: 0; color: #211943; font: 800 12px Manrope,sans-serif; }
 .reference-trend-row, .reference-suggestion-row, .reference-event-row {
@@ -335,17 +335,17 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
 }
 .reference-trend-icon, .reference-suggestion-icon {
   display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center;
-  border-radius: 11px; background: #f1eaff; color: #6c22d8; font-size: 17px;
+  border-radius: 11px; background: #f1eaff; color: #9581a7; font-size: 17px;
 }
 .reference-trend-row > span:last-child, .reference-suggestion-row > span:nth-child(2), .reference-event-row > span:last-child { display: grid; gap: 4px; min-width: 0; }
 .reference-trend-row strong, .reference-suggestion-row strong, .reference-event-row strong { overflow: hidden; color: #211943; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .reference-trend-row small, .reference-suggestion-row small, .reference-event-row small { color: #77708d; font-size: 9px; }
-.reference-suggestion-arrow { margin-left: auto; color: #6c22d8; }
+.reference-suggestion-arrow { margin-left: auto; color: #9581a7; }
 .reference-event-date {
   display: grid; width: 39px; height: 42px; flex: 0 0 39px; place-items: center; align-content: center;
-  border-radius: 10px; background: #f0e8ff; color: #5c20b7;
+  border-radius: 10px; background: #f0e8ff; color: #9581a7;
 }
-.reference-event-date strong { color: #5c20b7; font-size: 15px; }
+.reference-event-date strong { color: #9581a7; font-size: 15px; }
 .reference-event-date small { color: #6f5b91; font-size: 9px; }
 .reference-rail-empty { margin: 0; color: #77708d; font-size: 10px; line-height: 1.6; }
 .reference-community-cta {
@@ -803,12 +803,12 @@ html[data-theme="dark"] .social-profile-stats strong { color: #e5d1ff; }
 .reference-rail-heading > a:focus-visible,
 .reference-story-tile:focus-visible,
 .reference-story-spotlight:focus-visible {
-  outline: 3px solid #8b55d8;
+  outline: 3px solid #b7a5c6;
   outline-offset: 3px;
 }
 .reference-action-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .reference-top-actions .reference-top-action { display: grid; place-items: center; }
-body .app-layout:has(.reference-right-rail) > .app-main .reference-search input:focus-visible { outline: 2px solid #8b55d8; outline-offset: 2px; border-radius: 6px; }
+body .app-layout:has(.reference-right-rail) > .app-main .reference-search input:focus-visible { outline: 2px solid #b7a5c6; outline-offset: 2px; border-radius: 6px; }
 .reference-profile-heading,.reference-rail-card,.reference-profile-card { min-width: 0; }
 .reference-trend-row strong,.reference-suggestion-row strong,.reference-event-row strong { overflow-wrap: anywhere; }
 html[data-theme="dark"] body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
@@ -827,15 +827,15 @@ html[data-theme="dark"] .reference-story-spotlight:focus-visible { outline-color
 
 /* High-specificity colour-only bridges for the legacy authenticated link rules.
    Geometry stays at component specificity so tablet/phone breakpoints can resize it. */
-body .app-layout:has(.reference-right-rail) .reference-top-actions > a { color: #17143b; }
-body .app-layout:has(.reference-right-rail) .reference-top-actions .reference-top-avatar { color: #5121b9; }
+body .app-layout:has(.reference-right-rail) .reference-top-actions > a { color: #302d35; }
+body .app-layout:has(.reference-right-rail) .reference-top-actions .reference-top-avatar { color: #9581a7; }
 body .app-layout:has(.reference-right-rail) .reference-strip-heading > a,
-body .app-layout:has(.reference-right-rail) .reference-rail-heading > a { color: #5a16d6; }
-body .app-layout:has(.reference-right-rail) .reference-story-tile { color: #211947; }
+body .app-layout:has(.reference-right-rail) .reference-rail-heading > a { color: #9581a7; }
+body .app-layout:has(.reference-right-rail) .reference-story-tile { color: #302d35; }
 body .app-layout:has(.reference-right-rail) .reference-story-spotlight { color: #fff; }
 body .app-layout:has(.reference-right-rail) .reference-story-background { border-radius: 0; }
-body .app-layout:has(.reference-right-rail) .reference-story-empty a { color: #5a16d6; }
-body .app-layout:has(.reference-right-rail) .reference-profile-card > a { color: #5b16d7; }
+body .app-layout:has(.reference-right-rail) .reference-story-empty a { color: #9581a7; }
+body .app-layout:has(.reference-right-rail) .reference-profile-card > a { color: #9581a7; }
 body .app-layout:has(.reference-right-rail) .reference-trend-row,
 body .app-layout:has(.reference-right-rail) .reference-suggestion-row,
 body .app-layout:has(.reference-right-rail) .reference-event-row { color: #211943; }
@@ -1000,7 +1000,7 @@ html:not([data-theme="dark"]) .reference-event-row small { color: #6e6682; }
 /* The right rail is outside .app-content, so it needs its own keyboard focus
    treatment instead of relying on the general app-content focus rule. */
 body .app-layout:has(.reference-right-rail) > .reference-right-rail a:focus-visible {
-  outline: 3px solid #8b55d8;
+  outline: 3px solid #b7a5c6;
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -1176,7 +1176,7 @@ html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) .commu
 }
 .profile-page .social-profile-edit-details > summary {
   cursor: pointer;
-  color: #5121a7;
+  color: #9581a7;
   font-weight: 800;
   padding: 5px 0;
 }
@@ -1189,7 +1189,7 @@ html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) .commu
 .profile-page .social-profile-tabs a {
   padding: 8px 15px;
   border-radius: 999px;
-  color: #5121a7;
+  color: #9581a7;
   font-size: 12px;
   font-weight: 800;
   text-decoration: none;
@@ -1208,7 +1208,7 @@ html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) .commu
 }
 .profile-page .social-profile-about p {
   margin: 8px 0;
-  color: #211947;
+  color: #302d35;
   line-height: 1.65;
 }
 .profile-page .social-profile-about small { color: #625a75; }
@@ -1236,7 +1236,7 @@ html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) .commu
 .profile-page .social-profile-post-text {
   min-height: 110px;
   padding: 12px;
-  color: #211947;
+  color: #302d35;
   font-size: 12px;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -1252,7 +1252,7 @@ html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) .commu
   display: grid;
   flex: 0 0 116px;
   gap: 7px;
-  color: #211947;
+  color: #302d35;
   font-size: 11px;
   text-decoration: none;
 }
@@ -1264,7 +1264,7 @@ html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) .commu
   place-items: center;
   border-radius: 13px;
   background: #eee7fa;
-  color: #5121a7;
+  color: #9581a7;
   object-fit: cover;
   font-size: 25px;
 }
