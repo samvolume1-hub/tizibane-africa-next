@@ -26,26 +26,30 @@ function contrast(foreground, background) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-function darken15(hex) {
-  return "#" + [1, 3, 5].map(index => Math.round(parseInt(hex.slice(index, index + 2), 16) * 0.85).toString(16).padStart(2, "0")).join("");
-}
-
-test("light-theme component boundaries meet 3:1 on the approved pastel surfaces", () => {
-  assert.match(palette, /--tz-border-light:\s*#887b92/);
-  assert.ok(contrast("#887b92", "#f4edf3") >= 3);
+test("Light Mode remains the existing approved source design", () => {
+  const light = readFileSync(resolve(root, "src/app/soft-3d-lavender.css"), "utf8");
+  assert.match(light, /html:not\(\[data-theme="dark"\]\) \.app-layout/);
+  assert.match(light, /--tz-page:\s*#efedf2/);
+  assert.match(light, /--tz-surface:\s*#e5deef/);
+  assert.doesNotMatch(light, /html\[data-theme="dark"\]/);
 });
 
-test("dark-theme boundaries use the same light values darkened by exactly 15 percent", () => {
-  assert.match(palette, /--tz-border:\s*color-mix\(in srgb, var\(--tz-border-light\) 85%, #000 15%\)/);
-  assert.ok(contrast(darken15("#887b92"), darken15("#f4edf3")) >= 3);
+test("Dark Mode reproduces the supplied bright reference palette instead of darkening Light Mode", () => {
+  for (const colour of ["#AEB9F4", "#8FA7EF", "#B9B3F3", "#C7A9F2", "#E4B5F0", "#7899EB", "#A5B9F7", "#A18BEF", "#C0A7F5", "#D0C2FA", "#E7B4EF"]) {
+    assert.ok(palette.includes(colour), "Missing reference colour " + colour);
+  }
+  assert.match(palette, /linear-gradient\(135deg, #AAB9F4 0%, #A6B0F1 45%, #C0B2F1 100%\)/);
+  assert.doesNotMatch(palette, /color-mix\(in srgb,[^)]*#000\s*15%/);
 });
 
-test("body, secondary and focus text remain readable against both theme surfaces", () => {
-  assert.ok(contrast("#302d35", "#f4edf3") >= 4.5);
-  assert.ok(contrast("#68636d", "#f4edf3") >= 4.5);
-  assert.ok(contrast("#58545d", darken15("#f4edf3")) >= 4.5);
-  assert.ok(contrast("#28262d", darken15("#f4edf3")) >= 4.5);
-  assert.ok(contrast("#887b92", "#f4edf3") >= 3);
+test("Dark Mode uses the supplied luminous white typography and glass boundaries", () => {
+  assert.match(palette, /--tz-text-primary:\s*#FFFFFF/);
+  assert.match(palette, /--tz-text-secondary:\s*#F4F2FF/);
+  assert.match(palette, /--tz-text-muted:\s*#E8E8FF/);
+  assert.match(palette, /rgba\(255,255,255,0\.28\)/);
+  assert.match(palette, /rgba\(255,255,255,0\.38\)/);
+  assert.match(palette, /rgba\(255,255,255,0\.16\)/);
+  assert.doesNotMatch(palette, /#(?:101010|171717|202020)\b|rgba\(0,\s*0,\s*0/i);
 });
 
 test("821–900px tablet retains navigation, feed/story workspace, and overview rail", () => {
