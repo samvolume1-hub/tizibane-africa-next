@@ -764,24 +764,24 @@ body:not(.tizibane-call-active) .app-layout {
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
   --tz-accent: #756782;
   --tz-accent-strong: #665a72;
-  --tz-accent-soft: #e5d4da;
-  --tz-surface: #deddd7;
-  --tz-surface-raised: #e6e5df;
+  --tz-accent-soft: #d9cacf;
+  --tz-surface: #deddd8;
+  --tz-surface-raised: #e6e5e5;
   --tz-border: #c5bfd2;
-  --tz-field-border: #8a7d95;
+  --tz-field-border: #857987;
   --tz-text: #302c35;
   --tz-muted: #625b66;
   --tz-focus: #756782;
   --tz-button-radius: 16px;
   --tz-button-primary-top: #c5bfd2;
-  --tz-button-primary-bottom: #b8acc7;
-  --tz-button-primary-border: #8a7d95;
+  --tz-button-primary-bottom: #a69bb3;
+  --tz-button-primary-border: #857987;
   --tz-button-primary-text: #302c35;
-  --tz-button-secondary-top: #f1e0e6;
-  --tz-button-secondary-bg: #e6d5db;
+  --tz-button-secondary-top: #d9cacf;
+  --tz-button-secondary-bg: #d9cacf;
   --tz-button-secondary-border: #c5bfd2;
   --tz-button-secondary-text: #443c4b;
-  --tz-button-focus: #d0c5d6;
+  --tz-button-focus: #c5bfd2;
   --tz-button-shadow:
     0 3px 0 rgba(0,0,0,.22),
     0 5px 11px rgba(0,0,0,.20),
@@ -815,7 +815,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   .composer, .home-composer
 ) {
   border-color: #c5bfd2 !important;
-  background: #e6e5df !important;
+  background: #e6e5e5 !important;
   color: #302c35 !important;
   box-shadow: 0 3px 10px rgba(45, 39, 52, .08) !important;
 }
@@ -842,7 +842,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="color"]), select, textarea
 ) {
   border-color: var(--tz-field-border) !important;
-  background: #deddd7 !important;
+  background: #deddd8 !important;
   color: #302c35 !important;
   color-scheme: light;
 }
@@ -881,7 +881,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   nav[aria-label="More community destinations"] button
 ) {
   border-color: #c5bfd2 !important;
-  background: #deddd7 !important;
+  background: #deddd8 !important;
   color: #625b66 !important;
   -webkit-text-fill-color: #625b66 !important;
 }
@@ -1108,7 +1108,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   .messages-chat-pane, .messages-selected-heading
 ) {
   border-color: #c5bfd2 !important;
-  background: #e6e5df !important;
+  background: #e6e5e5 !important;
   color: #302c35 !important;
   box-shadow: 0 3px 10px rgba(45, 39, 52, .08) !important;
 }
@@ -1131,7 +1131,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   .premium-admin-heading
 ) {
   border-color: #c5bfd2 !important;
-  background: #e6e5df !important;
+  background: #e6e5e5 !important;
   color: #302c35 !important;
   box-shadow: 0 3px 10px rgba(45, 39, 52, .08) !important;
 }
@@ -1143,7 +1143,7 @@ body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats {
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats,
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats div {
   border-color: #c5bfd2 !important;
-  background: #deddd7 !important;
+  background: #deddd8 !important;
 }
 
 /* Theme previews now show the softer palette instead of the older pink-purple. */
@@ -1173,7 +1173,7 @@ body:not(.tizibane-call-active) .app-layout .nav-illustration[data-icon="setting
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button {
   border-color: #8a7d95 !important;
-  background: #deddd7 !important;
+  background: #deddd8 !important;
   color: #302c35 !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button.is-selected {
@@ -1214,7 +1214,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   .premium-admin-shortcut
 ) {
   border-color: #c5bfd2 !important;
-  background: #e6e5df !important;
+  background: #e6e5e5 !important;
   color: #302c35 !important;
   box-shadow: 0 3px 10px rgba(45, 39, 52, .08) !important;
 }
