@@ -1148,7 +1148,7 @@ body:not(.tizibane-call-active) .app-layout .app-content .premium-steps > div {
    Dark Mode darkens those exact colours by 15%; text is also darkened while
    retaining WCAG AA contrast against the corresponding darkened surfaces. */
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-hero {
-  border-color: rgba(187,162,196,.153) !important;
+  border-color: rgba(187,162,196,.18) !important;
   background: linear-gradient(145deg,#1c1326,#301e39 58%,#14101e) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-cover-fallback {
@@ -1171,7 +1171,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   -webkit-text-fill-color: #b1a7b7 !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-bio {
-  border-color: rgba(187,162,196,.136) !important;
+  border-color: rgba(187,162,196,.16) !important;
   background: rgba(24,17,31,.72) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-bio p {
@@ -1179,7 +1179,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   -webkit-text-fill-color: #c2bbc6 !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .member-profile-comment p {
-  background: rgba(217,217,217,.047) !important;
+  background: rgba(217,217,217,.055) !important;
   color: #c4bec7 !important;
   -webkit-text-fill-color: #c4bec7 !important;
 }
@@ -1226,7 +1226,7 @@ body:not(.tizibane-call-active) .app-layout .app-content .notification-card .not
    theme surfaces. Semantic status/pinned badges retain their own colours. */
 body:not(.tizibane-call-active) .app-layout .app-content .community-feature-page :is(
   .feature-announcement-card,.feature-admin-form-card,.feature-admin-list,.feature-admin-item
-) :is(h1,h2,h3,h4,p,small,label,time,summary,li,strong,span):not([class*="status"]):not([class*="Status"]):not(.home-pinned-label) {
+) :is(h1,h2,h3,h4,p,small,label,time,summary,li,strong,span):not([class*="status"]):not([class*="Status"]):not(.home-pinned-label):not(.muted):not(.feature-announcement-meta):not(.feature-announcement-author):not(.feature-announcement-comment) {
   color: var(--tz-text) !important;
   -webkit-text-fill-color: var(--tz-text) !important;
 }
