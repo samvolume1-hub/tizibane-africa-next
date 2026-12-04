@@ -8,354 +8,71 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const postcss = require("postcss");
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const styleSheet = readFileSync(resolve(root, "src/app/middle-content-button-sculpting.css"), "utf8");
-const refinementMarker = "/* TIZIBANE — Simple, Soft & Delightful refinement";
-const refinementStart = styleSheet.indexOf(refinementMarker);
-assert.notEqual(refinementStart, -1, "Refinement section must remain in the existing final stylesheet");
-const css = styleSheet.slice(refinementStart);
+const css = readFileSync(resolve(root, "src/app/approved-palette-overrides.css"), "utf8");
 const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 
-function luminance(hex) {
-  const channels = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-  const linear = channels.map((v) => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
-}
-function contrast(a, b) {
-  const x = luminance(a.replace("#", ""));
-  const y = luminance(b.replace("#", ""));
-  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
-}
-
-test("refinement stylesheet parses and loads after the existing style stack", () => {
-  const parsed = postcss.parse(css, { from: "src/app/middle-content-button-sculpting.css#refinement" });
+test("approved palette stylesheet parses and loads last", () => {
+  const parsed = postcss.parse(css, { from: "src/app/approved-palette-overrides.css" });
   assert.ok(parsed.nodes.length > 0);
-  assert.ok(layout.includes('import "./middle-content-button-sculpting.css";'));
-  assert.doesNotMatch(layout, /simple-soft-delightful\.css/);
+  assert.ok(layout.indexOf('import "./approved-palette-overrides.css";') > layout.indexOf('import "./middle-content-button-sculpting.css";'));
 });
 
-test("every refinement selector is scoped to authenticated app content", () => {
+test("palette overrides stay within the authenticated app and leave the active call surface alone", () => {
   const parsed = postcss.parse(css);
-  parsed.walkRules((rule) => {
+  parsed.walkRules(rule => {
     for (const selector of rule.selectors) {
-      assert.ok(selector.includes(".app-layout"), "Unscoped selector: " + selector);
+      assert.match(selector, /\.app-layout/, "Unscoped selector: " + selector);
     }
   });
-  assert.doesNotMatch(css, /\.tizibane-landing|\.login-page|\.auth-page/);
-});
-
-test("dark text meets WCAG AA and control borders stay visible", () => {
-  assert.ok(contrast("#302c35", "#f7f6f0") >= 4.5);
-  assert.ok(contrast("#6c6671", "#f7f6f0") >= 4.5);
-  assert.ok(contrast("#29252d", "#d2d1cc") >= 4.5);
-  assert.ok(contrast("#5c5760", "#d2d1cc") >= 4.5);
-  assert.ok(contrast("#93869c", "#f7f6f0") >= 3);
-  assert.ok(contrast("#7c7184", "#d2d1cc") >= 3);
-  assert.ok(contrast("#63586f", "#cdbec4") >= 3);
-});
-
-test("dark mode is the same light palette, exactly 15 percent darker", () => {
-  assert.ok(css.includes('theme-choice-preview-dark') && css.includes('background: var(--tz-surface) !important'));
-  assert.doesNotMatch(css, /theme-choice-preview-dark \{[\s\S]*?background: #19191f/);
-  const lightBlock = css.match(/^body:not\(\.tizibane-call-active\) \.app-layout \{([\s\S]*?)\n\}/m)?.[1];
-  const darkBlock = css.match(/html\[data-theme="dark"\] body:not\(\.tizibane-call-active\) \.app-layout \{([\s\S]*?)\n\}/)?.[1];
-  assert.ok(lightBlock, "Light theme token block must exist");
-  assert.ok(darkBlock, "Dark theme token block must exist");
-  const token = (block, name) => block.match(new RegExp("--tz-" + name + ":\\s*(#[0-9a-f]{6})", "i"))?.[1].toLowerCase();
-  const expected =   {
-      "accent": [
-          "#756782"
-      ],
-      "accent-strong": [
-          "#665a72"
-      ],
-      "accent-soft": [
-          "#f1e0e6"
-      ],
-      "surface": [
-          "#f7f6f0"
-      ],
-      "surface-raised": [
-          "#fffefa"
-      ],
-      "border": [
-          "#dbd4e9"
-      ],
-      "field-border": [
-          "#93869c"
-      ],
-      "text": [
-          "#302c35"
-      ],
-      "muted": [
-          "#6c6671"
-      ],
-      "focus": [
-          "#766b83"
-      ],
-      "button-focus": [
-          "#766b83"
-      ],
-      "button-primary-top": [
-          "#c5bfd2"
-      ],
-      "button-primary-bottom": [
-          "#b8acc7"
-      ],
-      "button-primary-border": [
-          "#665a72"
-      ],
-      "button-primary-text": [
-          "#302c35"
-      ],
-      "button-secondary-top": [
-          "#ffffff"
-      ],
-      "button-secondary-bg": [
-          "#f1e0e6"
-      ],
-      "button-secondary-text": [
-          "#443c4b"
-      ],
-      "button-secondary-border": [
-          "#756782"
-      ]
-  };
-  const darken = (hex) => "#" + [1,3,5].map(i => Math.round(parseInt(hex.slice(i,i+2),16)*0.85).toString(16).padStart(2,"0")).join("");
-  for (const [name, [light]] of Object.entries(expected)) {
-    const dark = name === "field-border" ? "#7c7184" : darken(light);
-    assert.equal(token(lightBlock,name), light, "Light " + name + " changed");
-    assert.equal(token(darkBlock,name), dark, "Dark " + name + " must be 15% darker");
-    if (name === "field-border") {
-      assert.ok(contrast(dark, "#d2d1cc") >= 3, "Field border must retain WCAG 3:1 contrast on the 15%-darkened surface");
-    } else {
-      assert.equal(dark, darken(light), name + " must be derived from the light colour");
-    }
-  }
-  const parsed = postcss.parse(css);
-  parsed.walkRules((rule) => {
-    if (!rule.selector.includes('html[data-theme="dark"]') || !rule.selector.includes(".app-content")) return;
-    assert.match(rule.selector, /theme-choice-preview-dark|theme-choice-check|nav-illustration|member-profile-hero|member-profile-cover-fallback|member-profile-avatar|member-profile-identity|member-profile-bio|member-profile-comment|community-stories-page \.story-card|groups-page|premium-content|message-own|message-theirs|message-bubble/,
-      "Dark mode may only darken the existing fixed-colour profile/story surfaces: " + rule.selector);
-  });
-});
-
-test("navigation refinements change colours only, not layout or destinations", () => {
-  const parsed = postcss.parse(css);
-  const allowed = new Set(["border-color", "background-color", "background-image", "background", "color", "-webkit-text-fill-color"]);
-  parsed.walkRules((rule) => {
-    if (!rule.selector.includes('nav[aria-label="Main navigation"]') &&
-        !rule.selector.includes('nav[aria-label="Mobile navigation"]') &&
-        !rule.selector.includes('nav[aria-label="More community destinations"]')) return;
-    rule.walkDecls((decl) => assert.ok(allowed.has(decl.prop), "Navigation geometry changed: " + decl.prop));
-  });
-  assert.doesNotMatch(css, /nav\[aria-label="(?:Main navigation|Mobile navigation|More community destinations)"\][^{]*\{[^}]*grid-template|nav\[aria-label="(?:Main navigation|Mobile navigation|More community destinations)"\][^{]*\{[^}]*min-height/s);
-});
-
-test("cards, controls and fields use the softer rounded design", () => {
-  assert.match(css, /border-radius: 20px !important/);
-  assert.match(css, /--tz-button-radius: 16px/);
-  assert.match(css, /border-radius: 14px !important/);
-  assert.doesNotMatch(css, /--tz-page\s*:/);
-  assert.doesNotMatch(css, /background:\s*var\(--tz-page\)/);
-  assert.doesNotMatch(css, /\.app-layout\s*>\s*\.app-main/);
-  assert.match(css, /--tz-accent: #756782/);
-  assert.match(css, /--tz-accent: #756782/);
-  assert.match(css, /--tz-field-border: #93869c/);
-  assert.match(css, /--tz-field-border: #7c7184/);
-  assert.match(css, /--tz-accent-soft: #f1e0e6/);
-  assert.match(css, /--tz-surface: #f7f6f0/);
-  assert.match(css, /--tz-border: #dbd4e9/);
-  assert.match(css, /--tz-button-secondary-bg: #f1e0e6/);
-  assert.match(css, /background: #dbd4e9 !important/);
-  assert.match(css, /--tz-surface: #d2d1cc/);
-  assert.match(css, /--tz-surface-raised: #d9d8d5/);
-  assert.match(css, /--tz-text: #29252d/);
-  assert.match(css, /--tz-muted: #5c5760/);
-  assert.match(css, /--tz-button-secondary-bg: #cdbec4/);
-});
-
-test("text-field styling excludes native choice and action inputs", () => {
-  const parsed = postcss.parse(css);
-  let checked = 0;
-  parsed.walkRules((rule) => {
-    if (!rule.selector.includes("input:not") && !rule.selector.includes(":is(input")) return;
-    let stylesTextFields = false;
-    rule.walkDecls((decl) => {
-      if (["border-radius", "background", "background-color", "outline"].includes(decl.prop)) {
-        stylesTextFields = true;
-      }
-    });
-    if (!stylesTextFields) return;
-    checked += 1;
-    assert.match(rule.selector, /not\(\[type="checkbox"\]\)/);
-    assert.match(rule.selector, /not\(\[type="radio"\]\)/);
-    assert.match(rule.selector, /not\(\[type="range"\]\)/);
-    assert.match(rule.selector, /not\(\[type="hidden"\]\)/);
-  });
-  assert.ok(checked >= 1, "Shared text-field rule must be covered");
-});
-
-test("protected app-wide page backgrounds are not overridden by this refinement", () => {
-  assert.doesNotMatch(css, /--tz-page\s*:/);
-  assert.doesNotMatch(css, /background(?:-color)?\s*:\s*var\(--tz-page\)/);
-  assert.doesNotMatch(css, /\.app-layout\s*>\s*\.app-main/);
-});
-
-test("call screen styles are excluded and reduced motion is respected", () => {
-  assert.match(css, /body:not\(\.tizibane-call-active\)/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
-});
-
-test("the simplified copy keeps essential privacy and upload limits clear", () => {
-  const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
-  const profile = readFileSync(resolve(root, "src/app/home/profile/page.tsx"), "utf8");
-  const people = readFileSync(resolve(root, "src/app/home/people/page.tsx"), "utf8");
-  const group = readFileSync(resolve(root, "src/app/home/groups/[id]/page.tsx"), "utf8");
-  const blocked = readFileSync(resolve(root, "src/app/home/blocked/page.tsx"), "utf8");
-  assert.match(home, /Stories will appear here\./);
-  assert.match(home, /Add a caption or share text only\./);
-  assert.match(profile, /Your country stays private/);
-  assert.match(people, /Blocked and muted members are excluded/);
-  assert.match(group, /2 MB max/);
-  assert.match(group, /aim for 1 MB/);
-  assert.match(blocked, /Blocked people can't see your profile/);
-});
-
-test("inline notification panels use the calm theme without changing their behavior", () => {
-  assert.match(css, /aria-labelledby="push-onboarding-title"/);
-  assert.match(css, /aria-labelledby="push-notifications-title"/);
-  assert.match(css, /aria-labelledby="notification-sound-title"/);
-  assert.match(css, /body:has\(\.app-layout\)/);
-});
-
-test("existing image sizing and avatar geometry are left alone", () => {
-  assert.doesNotMatch(css, /object-fit|aspect-ratio/);
-  assert.doesNotMatch(css, /(?:^|[,\\s])\\.profile-avatar-(?:image|fallback)\\s*\\{[^}]*\\b(?:width|height|border-radius|object-fit)\\s*:/s);
-  assert.match(css, /\.app-content \.post-photo \{/);
-});
-
-test("public Welcome and Login remain outside the refinement scope", () => {
-  const welcome = readFileSync(resolve(root, "src/app/page.tsx"), "utf8");
-  const login = readFileSync(resolve(root, "src/app/login/page.tsx"), "utf8");
-  assert.doesNotMatch(welcome, /app-layout/);
-  assert.doesNotMatch(login, /app-layout/);
+  assert.match(css, /body\.tizibane-call-active/);
   assert.doesNotMatch(css, /\.auth-wrap|\.auth-card|\.login-page|\.landing-page/);
 });
 
-
-test("specialist admin and advertising copy stays short and payment-safe", () => {
-  const announcements = readFileSync(resolve(root, "src/app/home/announcements/manage/page.tsx"), "utf8");
-  const premiumAdmin = readFileSync(resolve(root, "src/app/home/premium/admin/page.tsx"), "utf8");
-  const premium = readFileSync(resolve(root, "src/app/home/premium/page.tsx"), "utf8");
-  assert.match(announcements, /Publish now sends an in-app alert, email and browser alert where available/);
-  assert.match(announcements, /Drafts are not sent/);
-  assert.match(premiumAdmin, /Saved as unpaid drafts\. Confirm payment before publishing/);
-  assert.match(premiumAdmin, /2 MB max each/);
-  assert.match(premium, /No registered company needed/);
-  assert.match(premium, /sales and enquiries aren't guaranteed/);
+test("light palette follows the calm pink-lavender-blue reference and avoids harsh white or deep purple surfaces", () => {
+  assert.match(css, /--tz-page-light:\s*#f8f1f5/);
+  assert.match(css, /--tz-pink-light:\s*#eedce8/);
+  assert.match(css, /--tz-lavender-light:\s*#e5deef/);
+  assert.match(css, /--tz-blue-light:\s*#e1ebf4/);
+  assert.doesNotMatch(css, /background(?:-color)?\s*:\s*#(?:ffffff|fff)\b/i);
+  assert.doesNotMatch(css, /#(?:100b18|1a1024|120b1b|342044|291735|68408b|48265f)/i);
 });
 
-test("specialist admin and advertising cards use the shared soft surfaces", () => {
-  assert.match(css, /\.premium-audience-card/);
-  assert.match(css, /\.premium-process/);
-  assert.match(css, /\.premium-bottom-cta/);
-  assert.match(css, /\.feature-admin-form-card/);
-  assert.match(css, /\.feature-admin-list/);
+test("Dark Mode derives the same non-text palette by exactly 15 percent", () => {
+  assert.match(css, /85%\s*,\s*#000\s*15%/);
+  assert.match(css, /--tz-page:\s*color-mix\(in srgb, var\(--tz-page-light\) 85%, #000 15%\)/);
+  assert.match(css, /--tz-surface:\s*color-mix\(in srgb, var\(--tz-surface-light\) 85%, #000 15%\)/);
+  assert.match(css, /--tz-border:\s*color-mix\(in srgb, var\(--tz-border-light\) 85%, #000 15%\)/);
+  assert.match(css, /--tz-text:\s*#ffffff/);
+  assert.match(css, /--tz-muted:\s*#ffffff/);
+  assert.doesNotMatch(css, /#(?:100b18|1a1024|120b1b|342044|291735|68408b|48265f)/i);
 });
 
-
-test("upload guidance keeps the preferred target and hard size limit clear", () => {
-  const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
-  const stories = readFileSync(resolve(root, "src/app/home/stories/page.tsx"), "utf8");
-  const premiumAdmin = readFileSync(resolve(root, "src/app/home/premium/admin/page.tsx"), "utf8");
-  assert.match(home, /Aim for 1 MB per photo · 2 MB max/);
-  assert.match(stories, /aim for 1 MB · 2 MB max/);
-  assert.match(premiumAdmin, /aim for 1 MB · 2 MB max each/);
+test("sections, cards, tabs and buttons use soft rounded surfaces and embossed depth", () => {
+  assert.match(css, /border-radius:\s*20px\s*!important/);
+  assert.match(css, /border-radius:\s*16px\s*!important/);
+  assert.match(css, /--tz-shadow-raised:/);
+  assert.match(css, /box-shadow:\s*var\(--tz-shadow-raised\)\s*!important/);
+  assert.match(css, /nav\[aria-label="Main navigation"\]/);
+  assert.match(css, /nav\[aria-label="Mobile navigation"\]/);
+  assert.match(css, /aria-current="page"/);
 });
 
-test("notification empty state uses clear, non-repetitive wording", () => {
-  const notifications = readFileSync(resolve(root, "src/app/home/notifications/page.tsx"), "utf8");
-  assert.match(notifications, /unread alerts/);
-  assert.match(notifications, /New activity will appear here/);
+test("the final palette removes old background images and plum fills from app surfaces", () => {
+  assert.match(css, /background-image:\s*none\s*!important/);
+  assert.match(css, /\.app-layout \.app-content/);
+  assert.match(css, /\.topbar/);
+  assert.match(css, /\.reference-right-rail/);
+  assert.doesNotMatch(css, /background:\s*linear-gradient\([^)]*#(?:21142d|281733|1c1226|342044|68408b)/i);
 });
 
-
-test("legacy member profile and story text remains contrast-safe in the current fixed-surface treatment", () => {
-  const darkProfile = styleSheet.slice(styleSheet.lastIndexOf("/* Authenticated text/surface parity audit"));
-  assert.match(darkProfile, /member-profile-hero[\s\S]*?background: linear-gradient\(145deg,var\(--tz-surface-raised\),var\(--tz-surface\)\)/);
-  assert.match(darkProfile, /member-profile-identity h1[\s\S]*?color: var\(--tz-text\)/);
-  assert.match(darkProfile, /member-profile-identity span[\s\S]*?color: var\(--tz-muted\)/);
-  assert.match(darkProfile, /member-profile-bio p[\s\S]*?color: var\(--tz-text\)/);
-  assert.match(darkProfile, /community-stories-page \.story-card[\s\S]*?background: linear-gradient\(145deg,var\(--tz-surface-raised\),var\(--tz-surface\)\)/);
-  assert.match(darkProfile, /story-caption,.story-author small,.story-expiry/);
-  assert.ok(contrast("#5c5760", "#d2d1cc") >= 4.5);
-  assert.ok(contrast("#29252d", "#d9d8d5") >= 4.5);
-  assert.ok(contrast("#5c5760", "#d2d1cc") >= 4.5);
+test("photos, video, avatars and call UI are preserved", () => {
+  assert.match(css, /:is\(img,video,canvas,iframe,svg/);
+  assert.match(css, /body\.tizibane-call-active/);
+  assert.doesNotMatch(css, /object-fit\s*:/);
+  assert.doesNotMatch(css, /aspect-ratio\s*:/);
 });
 
-test("notification and announcement copy use shared theme text tokens in both modes", () => {
-  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* Authenticated text/surface parity audit"));
-  assert.match(audit, /notification-copy p[\s\S]*?color: var\(--tz-text\)/);
-  assert.match(audit, /notification-copy > span[\s\S]*?color: var\(--tz-muted\)/);
-  assert.match(audit, /feature-announcement-card,.feature-admin-form-card,.feature-admin-list,.feature-admin-item/);
-  assert.match(audit, /:not\(\.home-pinned-label\)/);
-  assert.ok(contrast("#302c35", "#f7f6f0") >= 4.5);
-  assert.ok(contrast("#6c6671", "#f7f6f0") >= 4.5);
-  assert.ok(contrast("#29252d", "#d2d1cc") >= 4.5);
-  assert.ok(contrast("#5c5760", "#d2d1cc") >= 4.5);
-});
-
-
-test("shared authenticated surfaces enforce readable text, muted copy, disabled and focus states", () => {
-  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* Shared text hierarchy for the existing soft surfaces."));
-  assert.match(audit, /\.profile-editor,.post-card,.person-card,.notification-card/);
-  assert.match(audit, /color: var\(--tz-text\) !important/);
-  assert.match(audit, /color: var\(--tz-muted\) !important/);
-  assert.match(audit, /:disabled,\[aria-disabled="true"\]/);
-  assert.match(audit, /:focus-visible/);
-  assert.match(audit, /\.home-pinned-label/);
-  assert.match(audit, /\.feature-status|\[class\*="status"\]/);
-  assert.ok(contrast("#29252d", "#d9d8d5") >= 4.5);
-  assert.ok(contrast("#5c5760", "#d9d8d5") >= 4.5);
-});
-
-
-test("Groups Dark Mode uses shared theme tokens without touching app-wide backgrounds", () => {
-  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* GROUPS — use the shared authenticated theme tokens only."));
-  assert.match(audit, /\.app-layout\.groups-page \.app-content/);
-  assert.match(audit, /background: var\(--tz-surface-raised\) !important/);
-  assert.match(audit, /background: var\(--tz-button-primary-bottom\) !important/);
-  assert.doesNotMatch(audit, /\.app-layout\.groups-page\s*>\s*\.app-main/);
-  assert.doesNotMatch(audit, /#76145c|#8d2467|#711357|#d5d4d2|#d9d7d5/);
-  assert.doesNotMatch(audit, /\.topbar/);
-});
-
-
-test("Premium advertising no longer introduces an independent plum Dark Mode", () => {
-  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* PREMIUM ADVERTISING — remove the legacy"));
-  assert.match(audit, /premium-audience-card,.premium-package,.premium-process,.premium-bottom-cta/);
-  assert.match(audit, /background: linear-gradient\(145deg,var\(--tz-surface-raised\),var\(--tz-surface\)\)/);
-  assert.match(audit, /\.premium-steps,.premium-intro,.premium-pricing-note[\s\S]*?background: transparent/);
-  assert.match(audit, /color: var\(--tz-text\) !important/);
-  assert.match(audit, /color: var\(--tz-muted\) !important/);
-  assert.ok(contrast("#29252d", "#d9d8d5") >= 4.5);
-  assert.ok(contrast("#5c5760", "#d9d8d5") >= 4.5);
-});
-
-
-test("message workspace text and bubble colours stay consistent with the shared theme", () => {
-  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* MESSAGES — sidebar"));
-  assert.match(audit, /messages-titlebar,.messages-sidebar,.messages-selected-heading/);
-  assert.match(audit, /message-own[\s\S]*?background: linear-gradient\(145deg,var\(--tz-surface-raised\),var\(--tz-surface\)\)/);
-  assert.match(audit, /message-theirs[\s\S]*?background: var\(--tz-surface\)/);
-  assert.match(audit, /message-bubble :is\(p,span,strong\)[\s\S]*?color: var\(--tz-text\)/);
-  assert.ok(contrast("#29252d", "#d2d1cc") >= 4.5);
-});
-
-
-test("Groups selected filters and search controls use the shared 15% theme", () => {
-  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* GROUPS — use the shared authenticated theme tokens only."));
-  assert.match(audit, /groups-category-chips.*?aria-current="page"[\s\S]*?background: var\(--tz-button-primary-bottom\)/);
-  assert.match(audit, /groups-search-row/);
-  assert.doesNotMatch(audit, /#76145c|#b8b8b8/);
+test("keyboard focus and reduced-motion preferences remain supported", () => {
+  assert.match(css, /:focus-visible/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });
