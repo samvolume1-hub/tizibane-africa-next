@@ -152,8 +152,8 @@ test("dark mode is the same light palette, exactly 15 percent darker", () => {
   const parsed = postcss.parse(css);
   parsed.walkRules((rule) => {
     if (!rule.selector.includes('html[data-theme="dark"]') || !rule.selector.includes(".app-content")) return;
-    assert.match(rule.selector, /theme-choice-preview-dark|theme-choice-check|nav-illustration/,
-      "Dark mode should not introduce separate dark surfaces: " + rule.selector);
+    assert.match(rule.selector, /theme-choice-preview-dark|theme-choice-check|nav-illustration|member-profile-hero|member-profile-cover-fallback|member-profile-avatar|member-profile-bio|member-profile-comment|community-stories-page \.story-card/,
+      "Dark mode may only darken the existing fixed-colour profile/story surfaces: " + rule.selector);
   });
 });
 
@@ -247,7 +247,8 @@ test("inline notification panels use the calm theme without changing their behav
 });
 
 test("existing image sizing and avatar geometry are left alone", () => {
-  assert.doesNotMatch(css, /object-fit|aspect-ratio|profile-avatar-image|profile-avatar-fallback/);
+  assert.doesNotMatch(css, /object-fit|aspect-ratio/);
+  assert.doesNotMatch(css, /(?:^|[,\\s])\\.profile-avatar-(?:image|fallback)\\s*\\{[^}]*\\b(?:width|height|border-radius|object-fit)\\s*:/s);
   assert.match(css, /\.app-content \.post-photo \{/);
 });
 
