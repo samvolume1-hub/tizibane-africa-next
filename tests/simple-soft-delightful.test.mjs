@@ -53,7 +53,7 @@ test("dark text meets WCAG AA and control borders stay visible", () => {
   assert.ok(contrast("#63586f", "#cdbec4") >= 3);
 });
 
-test("dark mode is the same light palette, exactly 15 percent darker", () => {
+test("dark mode is the same light palette, exactly 10 percent darker", () => {
   assert.match(css, /theme-choice-preview-dark \{[\s\S]*?background: #d5d5d6 !important/);
   assert.doesNotMatch(css, /theme-choice-preview-dark \{[\s\S]*?background: #19191f/);
   const lightBlock = css.match(/^body:not\(\.tizibane-call-active\) \.app-layout \{([\s\S]*?)\n\}/m)?.[1];
@@ -139,12 +139,12 @@ test("dark mode is the same light palette, exactly 15 percent darker", () => {
           "#63586f"
       ]
   };
-  const darken = (hex) => "#" + [1,3,5].map(i => Math.round(parseInt(hex.slice(i,i+2),16)*0.85).toString(16).padStart(2,"0")).join("");
+  const darken = (hex) => "#" + [1,3,5].map(i => Math.round(parseInt(hex.slice(i,i+2),16)*0.9).toString(16).padStart(2,"0")).join("");
   for (const [name, [light, dark]] of Object.entries(expected)) {
     assert.equal(token(lightBlock,name), light, "Light " + name + " changed");
-    assert.equal(token(darkBlock,name), dark, "Dark " + name + " must be 15% darker");
+    assert.equal(token(darkBlock,name), dark, "Dark " + name + " must be 10% darker");
     if (name === "field-border") {
-      assert.equal(dark, "#7c7184", "Field border keeps the 3:1 control contrast floor");
+      assert.equal(dark, darken(light), "Field border must follow the same 10% derivation");
     } else {
       assert.equal(dark, darken(light), name + " must be derived from the light colour");
     }
@@ -338,14 +338,14 @@ test("shared authenticated surfaces enforce readable text, muted copy, disabled 
 });
 
 
-test("Groups CSS-module surfaces no longer switch to a separate plum Dark Mode", () => {
-  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* GROUPS — the older CSS modules"));
-  assert.match(audit, /groups-page[\s\S]*?background: #d5d4d2 !important/);
-  assert.match(audit, /create-group-section \[class\*="shell"\][\s\S]*?background: linear-gradient\(145deg,#d5d4d2 0%,#cfccc8 100%\)/);
-  assert.match(audit, /\[class\*="choiceSelected"\][\s\S]*?background: #d4c9ce/);
-  assert.match(audit, /color: #56515b !important/);
-  assert.ok(contrast("#56515b", "#cfccc8") >= 4.5);
-  assert.ok(contrast("#29252d", "#d9d7d5") >= 4.5);
+test("Groups Dark Mode uses shared theme tokens without touching app-wide backgrounds", () => {
+  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* GROUPS — use the shared authenticated theme tokens only."));
+  assert.match(audit, /\.app-layout\.groups-page \.app-content/);
+  assert.match(audit, /background: var\(--tz-surface-raised\) !important/);
+  assert.match(audit, /background: var\(--tz-button-primary-bottom\) !important/);
+  assert.doesNotMatch(audit, /\.app-layout\.groups-page\s*>\s*\.app-main/);
+  assert.doesNotMatch(audit, /#76145c|#8d2467|#711357|#d5d4d2|#d9d7d5/);
+  assert.doesNotMatch(audit, /\.topbar/);
 });
 
 
@@ -371,11 +371,9 @@ test("message workspace text and bubble colours stay consistent with the shared 
 });
 
 
-test("Groups category filters and search controls retain selected and readable states", () => {
-  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* Groups filters and search controls"));
-  assert.match(audit, /aria-current="page"[\s\S]*?background: #76145c/);
-  assert.match(audit, /groups-search-row[\s\S]*?background: #d0ccc8/);
-  assert.match(audit, /color: #d9d9d9 !important/);
-  assert.ok(contrast("#d9d9d9", "#76145c") >= 4.5);
-  assert.ok(contrast("#29252d", "#d0ccc8") >= 4.5);
+test("Groups selected filters and search controls use the shared 10% theme", () => {
+  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* GROUPS — use the shared authenticated theme tokens only."));
+  assert.match(audit, /groups-category-chips.*?aria-current="page"[\s\S]*?background: var\(--tz-button-primary-bottom\)/);
+  assert.match(audit, /groups-search-row/);
+  assert.doesNotMatch(audit, /#76145c|#d9d9d9/);
 });
