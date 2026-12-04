@@ -124,9 +124,9 @@ test("dark mode is the same light palette, exactly 15 percent darker", () => {
   for (const [name, [light]] of Object.entries(expected)) {
     const dark = darken(light);
     assert.equal(token(lightBlock,name), light, "Light " + name + " changed");
-    assert.equal(token(darkBlock,name), dark, "Dark " + name + " must be 10% darker");
+    assert.equal(token(darkBlock,name), dark, "Dark " + name + " must be 15% darker");
     if (name === "field-border") {
-      assert.equal(dark, darken(light), "Field border must follow the same 10% derivation");
+      assert.equal(dark, darken(light), "Field border must follow the same 15% derivation");
     } else {
       assert.equal(dark, darken(light), name + " must be derived from the light colour");
     }
