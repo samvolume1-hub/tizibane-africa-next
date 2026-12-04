@@ -46,11 +46,11 @@ test("every refinement selector is scoped to authenticated app content", () => {
 test("dark text meets WCAG AA and control borders stay visible", () => {
   assert.ok(contrast("#302c35", "#f7f6f0") >= 4.5);
   assert.ok(contrast("#6c6671", "#f7f6f0") >= 4.5);
-  assert.ok(contrast("#29252d", "#d2d1cc") >= 4.5);
-  assert.ok(contrast("#5c5760", "#d2d1cc") >= 4.5);
+  assert.ok(contrast("#2b2830", "#deddd8") >= 4.5);
+  assert.ok(contrast("#615c66", "#deddd8") >= 4.5);
   assert.ok(contrast("#93869c", "#f7f6f0") >= 3);
-  assert.ok(contrast("#7c7184", "#d2d1cc") >= 3);
-  assert.ok(contrast("#63586f", "#cdbec4") >= 3);
+  assert.ok(contrast("#84798c", "#deddd8") >= 3);
+  assert.ok(contrast("#695d75", "#d9cacf") >= 3);
 });
 
 test("dark mode is the same light palette, exactly 10 percent darker", () => {
@@ -160,17 +160,17 @@ test("cards, controls and fields use the softer rounded design", () => {
   assert.match(css, /--tz-accent: #756782/);
   assert.match(css, /--tz-accent: #756782/);
   assert.match(css, /--tz-field-border: #93869c/);
-  assert.match(css, /--tz-field-border: #7c7184/);
+  assert.match(css, /--tz-field-border: #84798c/);
   assert.match(css, /--tz-accent-soft: #f1e0e6/);
   assert.match(css, /--tz-surface: #f7f6f0/);
   assert.match(css, /--tz-border: #dbd4e9/);
   assert.match(css, /--tz-button-secondary-bg: #f1e0e6/);
   assert.match(css, /background: #dbd4e9 !important/);
-  assert.match(css, /--tz-surface: #d2d1cc/);
-  assert.match(css, /--tz-surface-raised: #d9d8d5/);
-  assert.match(css, /--tz-text: #29252d/);
-  assert.match(css, /--tz-muted: #5c5760/);
-  assert.match(css, /--tz-button-secondary-bg: #cdbec4/);
+  assert.match(css, /--tz-surface: #deddd8/);
+  assert.match(css, /--tz-surface-raised: #e6e5e1/);
+  assert.match(css, /--tz-text: #2b2830/);
+  assert.match(css, /--tz-muted: #615c66/);
+  assert.match(css, /--tz-button-secondary-bg: #d9cacf/);
 });
 
 test("text-field styling excludes native choice and action inputs", () => {
@@ -282,14 +282,14 @@ test("notification empty state uses clear, non-repetitive wording", () => {
 test("legacy member profile and story text remains contrast-safe in the current fixed-surface treatment", () => {
   const darkProfile = styleSheet.slice(styleSheet.lastIndexOf("/* Authenticated text/surface parity audit"));
   assert.match(darkProfile, /member-profile-hero[\s\S]*?background: linear-gradient\(145deg,#1c1326,#301e39 58%,#14101e\)/);
-  assert.match(darkProfile, /member-profile-identity h1[\s\S]*?color: #d9d9d9/);
-  assert.match(darkProfile, /member-profile-identity span[\s\S]*?color: #b1a7b7/);
-  assert.match(darkProfile, /member-profile-bio p[\s\S]*?color: #c2bbc6/);
-  assert.match(darkProfile, /community-stories-page \.story-card[\s\S]*?background: linear-gradient\(145deg,#111814,#0b0f0d\)/);
+  assert.match(darkProfile, /member-profile-identity h1[\s\S]*?color: var\(--tz-text\)/);
+  assert.match(darkProfile, /member-profile-identity span[\s\S]*?color: var\(--tz-muted\)/);
+  assert.match(darkProfile, /member-profile-bio p[\s\S]*?color: var\(--tz-text\)/);
+  assert.match(darkProfile, /community-stories-page \.story-card[\s\S]*?background: linear-gradient\(145deg,var\(--tz-surface-raised\),var\(--tz-surface\)\)/);
   assert.match(darkProfile, /story-caption,.story-author small,.story-expiry/);
-  assert.ok(contrast("#b1a7b7", "#14101e") >= 4.5);
-  assert.ok(contrast("#c2bbc6", "#18111f") >= 4.5);
-  assert.ok(contrast("#bfc6c0", "#0b0f0d") >= 4.5);
+  assert.ok(contrast("#615c66", "#deddd8") >= 4.5);
+  assert.ok(contrast("#2b2830", "#e6e5e1") >= 4.5);
+  assert.ok(contrast("#615c66", "#deddd8") >= 4.5);
 });
 
 test("notification and announcement copy use shared theme text tokens in both modes", () => {
@@ -314,8 +314,8 @@ test("shared authenticated surfaces enforce readable text, muted copy, disabled 
   assert.match(audit, /:focus-visible/);
   assert.match(audit, /\.home-pinned-label/);
   assert.match(audit, /\.feature-status|\[class\*="status"\]/);
-  assert.ok(contrast("#29252d", "#d9d8d5") >= 4.5);
-  assert.ok(contrast("#5c5760", "#d9d8d5") >= 4.5);
+  assert.ok(contrast("#2b2830", "#e6e5e1") >= 4.5);
+  assert.ok(contrast("#615c66", "#e6e5e1") >= 4.5);
 });
 
 
@@ -345,10 +345,10 @@ test("Premium advertising no longer introduces an independent plum Dark Mode", (
 test("message workspace text and bubble colours stay consistent with the shared theme", () => {
   const audit = styleSheet.slice(styleSheet.lastIndexOf("/* MESSAGES — sidebar"));
   assert.match(audit, /messages-titlebar,.messages-sidebar,.messages-selected-heading/);
-  assert.match(audit, /message-own[\s\S]*?background: linear-gradient\(145deg,#213127,#132018\)/);
-  assert.match(audit, /message-theirs[\s\S]*?background: #0f1612/);
-  assert.match(audit, /message-bubble :is\(p,span,strong\)[\s\S]*?color: #d9d9d9/);
-  assert.ok(contrast("#d9d9d9", "#0f1612") >= 4.5);
+  assert.match(audit, /message-own[\s\S]*?background: linear-gradient\(145deg,var\(--tz-surface-raised\),var\(--tz-surface\)\)/);
+  assert.match(audit, /message-theirs[\s\S]*?background: var\(--tz-surface\)/);
+  assert.match(audit, /message-bubble :is\(p,span,strong\)[\s\S]*?color: var\(--tz-text\)/);
+  assert.ok(contrast("#2b2830", "#deddd8") >= 4.5);
 });
 
 
