@@ -147,7 +147,7 @@ html body .app-layout .app-content :is(
 html[data-theme="dark"] body .app-layout .app-content :is(
   button:not(.danger):not(.reject):not(.delete):not(.remove):not(.feature-danger-button),
   .btn:not(.danger):not(.reject):not(.delete):not(.remove):not(.feature-danger-button),
-  a[role="button"],[role="tab"],[role="switch],summary,
+  a[role="button"],[role="tab"],[role="switch"],summary,
   .social-profile-tabs a,.groups-category-chips a,
   nav[aria-label] a,nav[aria-label] button
 ) {
