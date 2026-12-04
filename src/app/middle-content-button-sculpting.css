@@ -1555,3 +1555,37 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   color: #d9d9d9 !important;
   -webkit-text-fill-color: #d9d9d9 !important;
 }
+
+
+/* Groups filters and search controls — darken the existing light controls,
+   while keeping the selected category visibly selected. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="groups-category-chips"] a {
+  border-color: #c2bbb4 !important;
+  background: #d0ccc8 !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="groups-category-chips"] a[aria-current="page"] {
+  border-color: #ad9d8e !important;
+  background: #76145c !important;
+  color: #d9d9d9 !important;
+  -webkit-text-fill-color: #d9d9d9 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="groups-search-row"] :is(input,select) {
+  border-color: #c0b8b1 !important;
+  background: #d0ccc8 !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+  color-scheme: light !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="groups-search-row"] input::placeholder {
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="groups-search-row"] .btn {
+  border-color: #76145c !important;
+  background: #76145c !important;
+  color: #d9d9d9 !important;
+  -webkit-text-fill-color: #d9d9d9 !important;
+}
