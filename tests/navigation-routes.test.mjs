@@ -32,6 +32,11 @@ test("every navigation destination resolves to an existing Next.js page", () => 
   }
 });
 
+test("primary navigation prioritises core features and nests secondary destinations", () => {
+  assert.deepEqual(primaryNavigationItems.map((item) => item.key), [\n    "home", "profile", "people", "messages", "groups", "stories", "notifications",\n  ]);
+  assert.deepEqual(secondaryNavigationItems.map((item) => item.key), [\n    "connect", "announcements", "activity", "events", "premium", "blocked", "settings",\n  ]);
+});
+
 test("mobile navigation contains the original five primary destinations", () => {
   assert.deepEqual(mobileNavigationItems.map((item) => item.key), [
     "home", "profile", "people", "messages", "groups",
