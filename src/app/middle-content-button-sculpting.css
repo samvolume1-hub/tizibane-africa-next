@@ -734,27 +734,29 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
    Keep the same hues, contrast relationships and component language. */
 /* Dark Mode is the same Light Mode design, with every theme colour
    derived from its Light Mode value at 90% RGB (10% darker). */
+/* Dark Mode is the same Light Mode design, with every theme colour
+   derived from the Light Mode value at 90% RGB (10% darker). */
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
-  --tz-accent: #594f64;
-  --tz-accent-strong: #4e4557;
-  --tz-accent-soft: #b9abb0;
-  --tz-surface: #bdbcb8;
-  --tz-surface-raised: #c3c2c0;
-  --tz-border: #a7a2b2;
-  --tz-field-border: #706677;
-  --tz-text: #252129;
-  --tz-muted: #534e56;
-  --tz-focus: #5a5264;
-  --tz-button-primary-top: #9692a1;
-  --tz-button-primary-bottom: #8c8398;
-  --tz-button-primary-border: #4e4557;
-  --tz-button-primary-text: #252129;
-  --tz-button-secondary-top: #c3c3c3;
-  --tz-button-secondary-bg: #b9abb0;
-  --tz-button-secondary-border: #594f64;
-  --tz-button-secondary-text: #342e3a;
-  --tz-button-focus: #5a5264;
-  --tz-status: #5a4017;
+  --tz-accent: #695d75;
+  --tz-accent-strong: #5c5167;
+  --tz-accent-soft: #d9cacf;
+  --tz-surface: #deddd8;
+  --tz-surface-raised: #e6e5e1;
+  --tz-border: #c5bfd2;
+  --tz-field-border: #84798c;
+  --tz-text: #2b2830;
+  --tz-muted: #615c66;
+  --tz-focus: #6a6076;
+  --tz-button-primary-top: #b1acbd;
+  --tz-button-primary-bottom: #a69bb3;
+  --tz-button-primary-border: #5c5167;
+  --tz-button-primary-text: #2b2830;
+  --tz-button-secondary-top: #e6e6e6;
+  --tz-button-secondary-bg: #d9cacf;
+  --tz-button-secondary-border: #695d75;
+  --tz-button-secondary-text: #3d3644;
+  --tz-button-focus: #6a6076;
+  --tz-status: #6a4c1c;
   --tz-button-radius: 16px;
   --tz-button-shadow:
     0 3px 0 rgba(55, 47, 63, .12),
