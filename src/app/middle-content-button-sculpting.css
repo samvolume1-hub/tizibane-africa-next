@@ -741,7 +741,7 @@ body:not(.tizibane-call-active) .app-layout {
   --tz-muted: #6c6671;
   --tz-focus: #766b83;
   --tz-button-radius: 16px;
-  --tz-button-primary-top: #b1abbf;
+  --tz-button-primary-top: #c5bfd2;
   --tz-button-primary-bottom: #b8acc7;
   --tz-button-primary-border: #665a72;
   --tz-button-primary-text: #302c35;
@@ -773,7 +773,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
   --tz-muted: #625b66;
   --tz-focus: #756782;
   --tz-button-radius: 16px;
-  --tz-button-primary-top: #c5bfd2;
+  --tz-button-primary-top: #b1abbf;
   --tz-button-primary-bottom: #a69bb3;
   --tz-button-primary-border: #857987;
   --tz-button-primary-text: #302c35;
