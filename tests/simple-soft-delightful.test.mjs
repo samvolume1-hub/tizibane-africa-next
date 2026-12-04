@@ -46,11 +46,11 @@ test("every refinement selector is scoped to authenticated app content", () => {
 test("dark text meets WCAG AA and control borders stay visible", () => {
   assert.ok(contrast("#302c35", "#f7f6f0") >= 4.5);
   assert.ok(contrast("#6c6671", "#f7f6f0") >= 4.5);
-  assert.ok(contrast("#29262d", "#d2d1cc") >= 4.5);
-  assert.ok(contrast("#5c575f", "#d2d1cc") >= 4.5);
+  assert.ok(contrast("#232026", "#b3b2ad") >= 4.5);
+  assert.ok(contrast("#4e4a51", "#b3b2ad") >= 4.5);
   assert.ok(contrast("#93869c", "#f7f6f0") >= 3);
-  assert.ok(contrast("#7d7285", "#d2d1cc") >= 3);
-  assert.ok(contrast("#63586f", "#cdbec3") >= 3);
+  assert.ok(contrast("#7d7285", "#b3b2ad") >= 3);
+  assert.ok(contrast("#554a5e", "#aea2a6") >= 3);
 });
 
 test("dark mode is the same light palette, exactly 15 percent darker", () => {
@@ -96,7 +96,7 @@ test("dark mode is the same light palette, exactly 15 percent darker", () => {
           "#766b83"
       ],
       "button-primary-top": [
-          "#bbb5c6"
+          "#9f9aa8"
       ],
       "button-primary-bottom": [
           "#b8acc7"
@@ -126,7 +126,7 @@ test("dark mode is the same light palette, exactly 15 percent darker", () => {
     assert.equal(token(lightBlock,name), light, "Light " + name + " changed");
     assert.equal(token(darkBlock,name), dark, "Dark " + name + " must be 15% darker");
     if (name === "field-border") {
-      assert.ok(contrast(dark, "#d2d1cc") >= 3, "Field border must retain WCAG 3:1 contrast on the 15%-darkened surface");
+      assert.ok(contrast(dark, "#b3b2ad") >= 3, "Field border must retain WCAG 3:1 contrast on the 15%-darkened surface");
     } else {
       assert.equal(dark, darken(light), name + " must be derived from the light colour");
     }
@@ -167,11 +167,11 @@ test("cards, controls and fields use the softer rounded design", () => {
   assert.match(css, /--tz-border: #dbd4e9/);
   assert.match(css, /--tz-button-secondary-bg: #f1e0e6/);
   assert.match(css, /background: #dbd4e9 !important/);
-  assert.match(css, /--tz-surface: #d2d1cc/);
-  assert.match(css, /--tz-surface-raised: #d9d8d4/);
-  assert.match(css, /--tz-text: #29262d/);
-  assert.match(css, /--tz-muted: #5c575f/);
-  assert.match(css, /--tz-button-secondary-bg: #cdbec3/);
+  assert.match(css, /--tz-surface: #b3b2ad/);
+  assert.match(css, /--tz-surface-raised: #b8b8b4/);
+  assert.match(css, /--tz-text: #232026/);
+  assert.match(css, /--tz-muted: #4e4a51/);
+  assert.match(css, /--tz-button-secondary-bg: #aea2a6/);
 });
 
 test("text-field styling excludes native choice and action inputs", () => {
@@ -288,9 +288,9 @@ test("legacy member profile and story text remains contrast-safe in the current 
   assert.match(darkProfile, /member-profile-bio p[\s\S]*?color: var\(--tz-text\)/);
   assert.match(darkProfile, /community-stories-page \.story-card[\s\S]*?background: linear-gradient\(145deg,var\(--tz-surface-raised\),var\(--tz-surface\)\)/);
   assert.match(darkProfile, /story-caption,.story-author small,.story-expiry/);
-  assert.ok(contrast("#5c575f", "#d2d1cc") >= 4.5);
-  assert.ok(contrast("#29262d", "#d9d8d4") >= 4.5);
-  assert.ok(contrast("#5c575f", "#d2d1cc") >= 4.5);
+  assert.ok(contrast("#4e4a51", "#b3b2ad") >= 4.5);
+  assert.ok(contrast("#232026", "#b8b8b4") >= 4.5);
+  assert.ok(contrast("#4e4a51", "#b3b2ad") >= 4.5);
 });
 
 test("notification and announcement copy use shared theme text tokens in both modes", () => {
@@ -301,8 +301,8 @@ test("notification and announcement copy use shared theme text tokens in both mo
   assert.match(audit, /:not\(\.home-pinned-label\)/);
   assert.ok(contrast("#302c35", "#f7f6f0") >= 4.5);
   assert.ok(contrast("#6c6671", "#f7f6f0") >= 4.5);
-  assert.ok(contrast("#29262d", "#d2d1cc") >= 4.5);
-  assert.ok(contrast("#5c575f", "#d2d1cc") >= 4.5);
+  assert.ok(contrast("#232026", "#b3b2ad") >= 4.5);
+  assert.ok(contrast("#4e4a51", "#b3b2ad") >= 4.5);
 });
 
 
@@ -315,8 +315,8 @@ test("shared authenticated surfaces enforce readable text, muted copy, disabled 
   assert.match(audit, /:focus-visible/);
   assert.match(audit, /\.home-pinned-label/);
   assert.match(audit, /\.feature-status|\[class\*="status"\]/);
-  assert.ok(contrast("#29262d", "#d9d8d4") >= 4.5);
-  assert.ok(contrast("#5c575f", "#d9d8d4") >= 4.5);
+  assert.ok(contrast("#232026", "#b8b8b4") >= 4.5);
+  assert.ok(contrast("#4e4a51", "#b8b8b4") >= 4.5);
 });
 
 
@@ -338,8 +338,8 @@ test("Premium advertising no longer introduces an independent plum Dark Mode", (
   assert.match(audit, /\.premium-steps,.premium-intro,.premium-pricing-note[\s\S]*?background: transparent/);
   assert.match(audit, /color: var\(--tz-text\) !important/);
   assert.match(audit, /color: var\(--tz-muted\) !important/);
-  assert.ok(contrast("#29262d", "#d9d8d4") >= 4.5);
-  assert.ok(contrast("#5c575f", "#d9d8d4") >= 4.5);
+  assert.ok(contrast("#232026", "#b8b8b4") >= 4.5);
+  assert.ok(contrast("#4e4a51", "#b8b8b4") >= 4.5);
 });
 
 
@@ -349,7 +349,7 @@ test("message workspace text and bubble colours stay consistent with the shared 
   assert.match(audit, /message-own[\s\S]*?background: linear-gradient\(145deg,var\(--tz-surface-raised\),var\(--tz-surface\)\)/);
   assert.match(audit, /message-theirs[\s\S]*?background: var\(--tz-surface\)/);
   assert.match(audit, /message-bubble :is\(p,span,strong\)[\s\S]*?color: var\(--tz-text\)/);
-  assert.ok(contrast("#29262d", "#d2d1cc") >= 4.5);
+  assert.ok(contrast("#232026", "#b3b2ad") >= 4.5);
 });
 
 
@@ -357,5 +357,5 @@ test("Groups selected filters and search controls use the shared 15% theme", () 
   const audit = styleSheet.slice(styleSheet.lastIndexOf("/* GROUPS — use the shared authenticated theme tokens only."));
   assert.match(audit, /groups-category-chips.*?aria-current="page"[\s\S]*?background: var\(--tz-button-primary-bottom\)/);
   assert.match(audit, /groups-search-row/);
-  assert.doesNotMatch(audit, /#76145c|#d9d9d9/);
+  assert.doesNotMatch(audit, /#76145c|#b8b8b8/);
 });
