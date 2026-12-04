@@ -31,20 +31,21 @@ function darken15(hex) {
 }
 
 test("light-theme component boundaries meet 3:1 on the approved pastel surfaces", () => {
-  assert.match(palette, /--tz-border-light:\s*#8b7899/);
-  assert.ok(contrast("#8b7899", "#f4edf3") >= 3);
+  assert.match(palette, /--tz-border-light:\s*#887b92/);
+  assert.ok(contrast("#887b92", "#f4edf3") >= 3);
 });
 
 test("dark-theme boundaries use the same light values darkened by exactly 15 percent", () => {
   assert.match(palette, /--tz-border:\s*color-mix\(in srgb, var\(--tz-border-light\) 85%, #000 15%\)/);
-  assert.ok(contrast(darken15("#8b7899"), darken15("#f4edf3")) >= 3);
+  assert.ok(contrast(darken15("#887b92"), darken15("#f4edf3")) >= 3);
 });
 
 test("body, secondary and focus text remain readable against both theme surfaces", () => {
   assert.ok(contrast("#302d35", "#f4edf3") >= 4.5);
   assert.ok(contrast("#68636d", "#f4edf3") >= 4.5);
+  assert.ok(contrast("#58545d", darken15("#f4edf3")) >= 4.5);
   assert.ok(contrast("#28262d", darken15("#f4edf3")) >= 4.5);
-  assert.ok(contrast("#8b7899", "#f4edf3") >= 3);
+  assert.ok(contrast("#887b92", "#f4edf3") >= 3);
 });
 
 test("821–900px tablet retains navigation, feed/story workspace, and overview rail", () => {
