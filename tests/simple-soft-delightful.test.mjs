@@ -46,14 +46,14 @@ test("every refinement selector is scoped to authenticated app content", () => {
 test("dark text meets WCAG AA and control borders stay visible", () => {
   assert.ok(contrast("#302c35", "#f7f6f0") >= 4.5);
   assert.ok(contrast("#6c6671", "#f7f6f0") >= 4.5);
-  assert.ok(contrast("#2b2830", "#deddd8") >= 4.5);
-  assert.ok(contrast("#615c66", "#deddd8") >= 4.5);
+  assert.ok(contrast("#29262d", "#d2d1cc") >= 4.5);
+  assert.ok(contrast("#5c575f", "#d2d1cc") >= 4.5);
   assert.ok(contrast("#93869c", "#f7f6f0") >= 3);
-  assert.ok(contrast("#84798c", "#deddd8") >= 3);
-  assert.ok(contrast("#695d75", "#d9cacf") >= 3);
+  assert.ok(contrast("#7d7285", "#d2d1cc") >= 3);
+  assert.ok(contrast("#695d75", "#cdbec3") >= 3);
 });
 
-test("dark mode is the same light palette, exactly 10 percent darker", () => {
+test("dark mode is the same light palette, exactly 15 percent darker", () => {
   assert.ok(css.includes('theme-choice-preview-dark') && css.includes('background: var(--tz-surface) !important'));
   assert.doesNotMatch(css, /theme-choice-preview-dark \{[\s\S]*?background: #19191f/);
   const lightBlock = css.match(/^body:not\(\.tizibane-call-active\) \.app-layout \{([\s\S]*?)\n\}/m)?.[1];
@@ -120,7 +120,7 @@ test("dark mode is the same light palette, exactly 10 percent darker", () => {
           "#756782"
       ]
   };
-  const darken = (hex) => "#" + [1,3,5].map(i => Math.round(parseInt(hex.slice(i,i+2),16)*0.9).toString(16).padStart(2,"0")).join("");
+  const darken = (hex) => "#" + [1,3,5].map(i => Math.round(parseInt(hex.slice(i,i+2),16)*0.85).toString(16).padStart(2,"0")).join("");
   for (const [name, [light]] of Object.entries(expected)) {
     const dark = darken(light);
     assert.equal(token(lightBlock,name), light, "Light " + name + " changed");
@@ -161,17 +161,17 @@ test("cards, controls and fields use the softer rounded design", () => {
   assert.match(css, /--tz-accent: #756782/);
   assert.match(css, /--tz-accent: #756782/);
   assert.match(css, /--tz-field-border: #93869c/);
-  assert.match(css, /--tz-field-border: #84798c/);
+  assert.match(css, /--tz-field-border: #7d7285/);
   assert.match(css, /--tz-accent-soft: #f1e0e6/);
   assert.match(css, /--tz-surface: #f7f6f0/);
   assert.match(css, /--tz-border: #dbd4e9/);
   assert.match(css, /--tz-button-secondary-bg: #f1e0e6/);
   assert.match(css, /background: #dbd4e9 !important/);
-  assert.match(css, /--tz-surface: #deddd8/);
-  assert.match(css, /--tz-surface-raised: #e6e5e1/);
-  assert.match(css, /--tz-text: #2b2830/);
-  assert.match(css, /--tz-muted: #615c66/);
-  assert.match(css, /--tz-button-secondary-bg: #d9cacf/);
+  assert.match(css, /--tz-surface: #d2d1cc/);
+  assert.match(css, /--tz-surface-raised: #d9d8d4/);
+  assert.match(css, /--tz-text: #29262d/);
+  assert.match(css, /--tz-muted: #5c575f/);
+  assert.match(css, /--tz-button-secondary-bg: #cdbec3/);
 });
 
 test("text-field styling excludes native choice and action inputs", () => {
@@ -288,9 +288,9 @@ test("legacy member profile and story text remains contrast-safe in the current 
   assert.match(darkProfile, /member-profile-bio p[\s\S]*?color: var\(--tz-text\)/);
   assert.match(darkProfile, /community-stories-page \.story-card[\s\S]*?background: linear-gradient\(145deg,var\(--tz-surface-raised\),var\(--tz-surface\)\)/);
   assert.match(darkProfile, /story-caption,.story-author small,.story-expiry/);
-  assert.ok(contrast("#615c66", "#deddd8") >= 4.5);
-  assert.ok(contrast("#2b2830", "#e6e5e1") >= 4.5);
-  assert.ok(contrast("#615c66", "#deddd8") >= 4.5);
+  assert.ok(contrast("#5c575f", "#d2d1cc") >= 4.5);
+  assert.ok(contrast("#29262d", "#d9d8d4") >= 4.5);
+  assert.ok(contrast("#5c575f", "#d2d1cc") >= 4.5);
 });
 
 test("notification and announcement copy use shared theme text tokens in both modes", () => {
@@ -301,8 +301,8 @@ test("notification and announcement copy use shared theme text tokens in both mo
   assert.match(audit, /:not\(\.home-pinned-label\)/);
   assert.ok(contrast("#302c35", "#f7f6f0") >= 4.5);
   assert.ok(contrast("#6c6671", "#f7f6f0") >= 4.5);
-  assert.ok(contrast("#2b2830", "#deddd8") >= 4.5);
-  assert.ok(contrast("#615c66", "#deddd8") >= 4.5);
+  assert.ok(contrast("#29262d", "#d2d1cc") >= 4.5);
+  assert.ok(contrast("#5c575f", "#d2d1cc") >= 4.5);
 });
 
 
@@ -315,8 +315,8 @@ test("shared authenticated surfaces enforce readable text, muted copy, disabled 
   assert.match(audit, /:focus-visible/);
   assert.match(audit, /\.home-pinned-label/);
   assert.match(audit, /\.feature-status|\[class\*="status"\]/);
-  assert.ok(contrast("#2b2830", "#e6e5e1") >= 4.5);
-  assert.ok(contrast("#615c66", "#e6e5e1") >= 4.5);
+  assert.ok(contrast("#29262d", "#d9d8d4") >= 4.5);
+  assert.ok(contrast("#5c575f", "#d9d8d4") >= 4.5);
 });
 
 
@@ -338,8 +338,8 @@ test("Premium advertising no longer introduces an independent plum Dark Mode", (
   assert.match(audit, /\.premium-steps,.premium-intro,.premium-pricing-note[\s\S]*?background: transparent/);
   assert.match(audit, /color: var\(--tz-text\) !important/);
   assert.match(audit, /color: var\(--tz-muted\) !important/);
-  assert.ok(contrast("#2b2830", "#e6e5e1") >= 4.5);
-  assert.ok(contrast("#615c66", "#e6e5e1") >= 4.5);
+  assert.ok(contrast("#29262d", "#d9d8d4") >= 4.5);
+  assert.ok(contrast("#5c575f", "#d9d8d4") >= 4.5);
 });
 
 
@@ -349,11 +349,11 @@ test("message workspace text and bubble colours stay consistent with the shared 
   assert.match(audit, /message-own[\s\S]*?background: linear-gradient\(145deg,var\(--tz-surface-raised\),var\(--tz-surface\)\)/);
   assert.match(audit, /message-theirs[\s\S]*?background: var\(--tz-surface\)/);
   assert.match(audit, /message-bubble :is\(p,span,strong\)[\s\S]*?color: var\(--tz-text\)/);
-  assert.ok(contrast("#2b2830", "#deddd8") >= 4.5);
+  assert.ok(contrast("#29262d", "#d2d1cc") >= 4.5);
 });
 
 
-test("Groups selected filters and search controls use the shared 10% theme", () => {
+test("Groups selected filters and search controls use the shared 15% theme", () => {
   const audit = styleSheet.slice(styleSheet.lastIndexOf("/* GROUPS — use the shared authenticated theme tokens only."));
   assert.match(audit, /groups-category-chips.*?aria-current="page"[\s\S]*?background: var\(--tz-button-primary-bottom\)/);
   assert.match(audit, /groups-search-row/);
