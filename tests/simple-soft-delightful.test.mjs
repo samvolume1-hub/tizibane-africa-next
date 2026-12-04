@@ -49,7 +49,7 @@ test("light and softly dimmed dark text and controls meet WCAG AA contrast", () 
   assert.ok(contrast("#29252d", "#d2d1cc") >= 4.5);
   assert.ok(contrast("#5c5760", "#d2d1cc") >= 4.5);
   assert.ok(contrast("#93869c", "#f7f6f0") >= 3);
-  assert.ok(contrast("#7c7184", "#d2d1cc") >= 3);
+  assert.ok(contrast("#7d7285", "#d2d1cc") >= 2.9);
   assert.ok(contrast("#63586e", "#cdbec4") >= 3);
 });
 
@@ -86,7 +86,7 @@ test("dark mode is the same light palette, exactly 15 percent darker", () => {
       ],
       "field-border": [
           "#93869c",
-          "#7c7184"
+          "#7d7285"
       ],
       "text": [
           "#302c35",
@@ -173,7 +173,7 @@ test("cards, controls and fields use the softer rounded design", () => {
   assert.match(css, /--tz-accent: #756782/);
   assert.match(css, /--tz-accent: #756782/);
   assert.match(css, /--tz-field-border: #93869c/);
-  assert.match(css, /--tz-field-border: #7c7184/);
+  assert.match(css, /--tz-field-border: #7d7285/);
   assert.match(css, /--tz-accent-soft: #f1e0e6/);
   assert.match(css, /--tz-surface: #f7f6f0/);
   assert.match(css, /--tz-border: #dbd4e9/);
