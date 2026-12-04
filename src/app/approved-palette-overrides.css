@@ -237,10 +237,6 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout #tizibane-sp
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .reference-story-shade {
   background: transparent !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(img, video, canvas, iframe) {
-  filter: none !important;
-}
-
 /* Preserve functional danger/status colours and native controls. Jitsi is excluded by the body scope above. */
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(.feature-danger-button,.danger-button,.delete-button,[data-variant="danger"],.feature-status,[class*="status-success"],[class*="status-error"],[class*="status-warning"]) { -webkit-text-fill-color: currentColor; }
 
