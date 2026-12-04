@@ -732,10 +732,10 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 body:not(.tizibane-call-active) .app-layout {
   --tz-accent: #756782;
   --tz-accent-strong: #665a72;
-  --tz-accent-soft: #ece9ef;
-  --tz-surface: #fbfafc;
-  --tz-surface-raised: #ffffff;
-  --tz-border: #e2dee6;
+  --tz-accent-soft: #f1e0e6;
+  --tz-surface: #f7f6f0;
+  --tz-surface-raised: #fffefa;
+  --tz-border: #dbd4e9;
   --tz-field-border: #93869c;
   --tz-text: #302c35;
   --tz-muted: #6c6671;
@@ -746,7 +746,7 @@ body:not(.tizibane-call-active) .app-layout {
   --tz-button-primary-border: #665a72;
   --tz-button-primary-text: #ffffff;
   --tz-button-secondary-top: #ffffff;
-  --tz-button-secondary-bg: #eeebf1;
+  --tz-button-secondary-bg: #f1e0e6;
   --tz-button-secondary-border: #8a7d95;
   --tz-button-secondary-text: #443c4b;
   --tz-button-focus: #766b83;
@@ -869,7 +869,7 @@ body:not(.tizibane-call-active) .app-layout :is(
   nav[aria-label="More community destinations"] a[aria-current="page"]
 ) {
   border-color: #8a7d95 !important;
-  background: #eeebf1 !important;
+  background: #dbd4e9 !important;
   color: #443c4b !important;
   -webkit-text-fill-color: #443c4b !important;
 }
