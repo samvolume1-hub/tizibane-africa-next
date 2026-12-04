@@ -11,117 +11,92 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(resolve(root, "src/app/approved-palette-overrides.css"), "utf8");
 const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 
-test("the canonical authenticated-surface stylesheet parses and loads after legacy styles", () => {
+test("the canonical Dark Mode stylesheet parses and loads after every legacy stylesheet", () => {
   const parsed = postcss.parse(css, { from: "src/app/approved-palette-overrides.css" });
   assert.ok(parsed.nodes.length > 0);
-  assert.ok(layout.indexOf('import "./approved-palette-overrides.css";') > layout.indexOf('import "./middle-content-button-sculpting.css";'));
+  const imports = [...layout.matchAll(/import ["']\.\/([^"']+\.css)["'];/g)].map(match => match[1]);
+  assert.equal(imports.at(-1), "approved-palette-overrides.css");
+  assert.ok(imports.includes("theme.css"));
+  assert.ok(imports.includes("reference-social-gui.css"));
+  assert.ok(imports.includes("globals.css"));
 });
 
-test("every palette selector is scoped to authenticated content only", () => {
+test("all theme selectors stay inside the authenticated app and exclude public auth and Jitsi", () => {
   const parsed = postcss.parse(css);
   parsed.walkRules(rule => {
     for (const selector of rule.selectors) {
-      assert.match(selector, /\.app-layout\s+\.app-content/, "Selector escapes authenticated content: " + selector);
-      assert.doesNotMatch(selector, /tizibane-landing|auth-wrap|login-page|\.topbar|reference-right-rail/);
+      assert.match(selector, /\.app-layout/, "Selector escapes authenticated app: " + selector);
+      assert.doesNotMatch(selector, /tizibane-landing|auth-wrap|login-page|\.auth-card/);
+      assert.match(selector, /body:not\(\.tizibane-call-active\)/, "Selector must exclude active Jitsi call UI: " + selector);
     }
   });
-  assert.doesNotMatch(css, /\.app-layout\s*>\s*\.app-main|(^|\\n)\\s*(?:html|body|:root)\\s*\\{/);
 });
 
-test("Light Mode uses the approved soft blush, lavender and blue reference values", () => {
-  assert.match(css, /--tz-surface-light:\s*#f4edf3/);
-  assert.match(css, /--tz-pink-light:\s*#eedce8/);
-  assert.match(css, /--tz-lavender-light:\s*#e5deef/);
-  assert.match(css, /--tz-blue-light:\s*#e1ebf4/);
-  assert.doesNotMatch(css, /background(?:-color)?\s*:\s*#(?:ffffff|fff)\b/i);
+test("the exact supplied bright blue-lavender-pink palette is present", () => {
+  for (const token of [
+    "--tz-bg-base: #AEB9F4", "--tz-bg-blue: #8FA7EF",
+    "--tz-bg-lavender: #B9B3F3", "--tz-bg-purple: #C7A9F2",
+    "--tz-bg-pink: #E4B5F0", "--tz-blue: #7899EB",
+    "--tz-blue-light: #A5B9F7", "--tz-purple: #A18BEF",
+    "--tz-purple-light: #C0A7F5", "--tz-lavender: #D0C2FA",
+    "--tz-pink: #E7B4EF", "--tz-text-primary: #FFFFFF",
+    "--tz-text-secondary: #F4F2FF", "--tz-text-muted: #E8E8FF"
+  ]) assert.ok(css.includes(token), "Missing reference token: " + token);
 });
 
-test("Dark Mode derives each shared non-text surface and border at exactly 85 percent", () => {
-  assert.match(css, /color-mix\(in srgb, var\(--tz-surface-light\) 85%, #000 15%\)/);
-  assert.match(css, /color-mix\(in srgb, var\(--tz-raised-light\) 85%, #000 15%\)/);
-  assert.match(css, /color-mix\(in srgb, var\(--tz-border-light\) 85%, #000 15%\)/);
-  assert.ok(css.includes("--tz-border-light: #887b92"));
-  assert.ok(css.includes("--tz-muted: #58545d"));
-  assert.doesNotMatch(css, /--tz-text\s*:\s*#fff/i);
-  assert.doesNotMatch(css, /--tz-muted\s*:\s*#fff/i);
+test("the authenticated app background reproduces the supplied luminous gradient without dark overlays", () => {
+  assert.match(css, /rgba\(225,190,255,0\.36\)/);
+  assert.match(css, /rgba\(144,174,255,0\.30\)/);
+  assert.match(css, /rgba\(222,186,249,0\.30\)/);
+  assert.match(css, /linear-gradient\(135deg, #AAB9F4 0%, #A6B0F1 45%, #C0B2F1 100%\)/);
+  assert.doesNotMatch(css, /rgba\(0,\s*0,\s*0|#(?:101010|171717|202020)\b/i);
+  assert.doesNotMatch(css, /brightness\s*\(|contrast\s*\(|saturate\s*\(/i);
 });
 
-test("cards share one rounded surface rule and fields share the same tokens", () => {
-  assert.match(css, /border-radius:\s*20px/);
-  assert.match(css, /background:\s*var\(--tz-raised\)\s*!important/);
-  assert.match(css, /border-radius:\s*14px/);
-  assert.match(css, /background:\s*var\(--tz-surface\)\s*!important/);
-  assert.doesNotMatch(css, /nav\[aria-label=|aria-current=|button:not\(/);
+test("glass cards retain the original translucency, blur, border and soft shadow", () => {
+  assert.match(css, /rgba\(255,255,255,0\.18\)/);
+  assert.match(css, /rgba\(255,255,255,0\.09\)/);
+  assert.match(css, /border: 1px solid rgba\(255,255,255,0\.28\)/);
+  assert.match(css, /blur\(18px\) saturate\(115%\)/);
+  assert.match(css, /0 4px 14px rgba\(104,115,205,0\.08\)/);
+  assert.doesNotMatch(css, /background:\s*#(?:101010|171717|202020)\b/i);
 });
 
-test("the canonical stylesheet does not override the locked app canvas or public auth pages", () => {
-  assert.doesNotMatch(css, /tizibane-landing|auth-wrap|login-page|\.app-layout\s*>\s*\.app-main/);
-  assert.doesNotMatch(css, /background:\s*var\(--tz-page\)/);
+test("navigation colours change without changing navigation geometry or destinations", () => {
+  const parsed = postcss.parse(css);
+  const forbiddenGeometry = new Set([
+    "display", "position", "width", "height", "min-height", "max-width",
+    "grid-template-columns", "grid-column", "grid-row", "flex", "flex-direction",
+    "gap", "padding", "margin", "top", "left", "right", "bottom"
+  ]);
+  parsed.walkRules(rule => {
+    if (!/navigation|reference-topbar|reference-right-rail/.test(rule.selector)) return;
+    rule.walkDecls(decl => assert.ok(!forbiddenGeometry.has(decl.prop), "Navigation geometry changed: " + decl.prop));
+  });
+  assert.match(css, /linear-gradient\(135deg, #AE96F5, #9277EB\)/);
+  assert.match(css, /rgba\(255,255,255,0\.17\)/);
 });
 
-test("text and muted labels remain readable on both 15-percent surface treatments", () => {
-  const darken15 = hex => "#" + [1, 3, 5].map(index =>
-    Math.round(parseInt(hex.slice(index, index + 2), 16) * 0.85).toString(16).padStart(2, "0")
-  ).join("");
-  const luminance = hex => {
-    const rgb = [1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16) / 255);
-    const linear = rgb.map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
-    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
-  };
-  const contrast = (foreground, background) => {
-    const a = luminance(foreground), b = luminance(background);
-    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
-  };
-  for (const surface of ["#f4edf3", "#f6eff5"]) {
-    assert.ok(contrast("#302d35", surface) >= 4.5);
-    assert.ok(contrast("#68636d", surface) >= 4.5);
-    assert.ok(contrast("#302d35", darken15(surface)) >= 4.5);
-    assert.ok(contrast("#58545d", darken15(surface)) >= 4.5);
-    assert.ok(contrast(darken15("#887b92"), darken15(surface)) >= 3);
-  }
-});
-
-test("media remains native and keyboard focus and reduced motion are preserved", () => {
-  assert.match(css, /:is\(img, video, canvas, iframe, svg\)/);
-  assert.doesNotMatch(css, /object-fit\s*:|aspect-ratio\s*:/);
+test("buttons, inputs, white typography and icons follow the reference treatment", () => {
+  assert.match(css, /background: rgba\(255,255,255,0\.16\) !important/);
+  assert.match(css, /background: rgba\(255,255,255,0\.13\) !important/);
+  assert.match(css, /rgba\(255,255,255,0\.82\)/);
+  assert.match(css, /color: #FFFFFF !important/);
+  assert.match(css, /color: #E8E8FF !important/);
   assert.match(css, /:focus-visible/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(css, /feature-danger-button/);
+  assert.match(css, /body:not\(\.tizibane-call-active\)/);
 });
 
-const legacyPaletteFiles = [
-  "src/app/theme.css",
-  "src/app/soft-3d-lavender.css",
-  "src/app/reference-social-gui.css",
-  "src/app/globals.css",
-];
+test("the supplied mobile breakpoints change only card corner treatment", () => {
+  assert.match(css, /@media \(max-width: 768px\)/);
+  assert.match(css, /@media \(max-width: 420px\)/);
+  assert.doesNotMatch(css, /@media[^{}]*\{[^}]*grid-template-columns|@media[^{}]*\{[^}]*display:\s*(?:grid|flex)/s);
+});
 
-function hexHsl(hex) {
-  let value = hex.slice(1);
-  if (value.length === 3) value = [...value].map(char => char + char).join("");
-  if (value.length !== 6) return null;
-  const [r, g, b] = [0, 2, 4].map(index => parseInt(value.slice(index, index + 2), 16) / 255);
-  const max = Math.max(r, g, b), min = Math.min(r, g, b), delta = max - min;
-  const lightness = (max + min) / 2;
-  let hue = 0, saturation = 0;
-  if (delta) {
-    saturation = delta / (1 - Math.abs(2 * lightness - 1));
-    hue = max === r ? ((g - b) / delta) % 6 : max === g ? (b - r) / delta + 2 : (r - g) / delta + 4;
-    hue = (hue * 60 + 360) % 360;
-  }
-  return { hue, saturation, lightness };
-}
-
-test("legacy global stylesheets contain no deep purple or saturated pink colour literals", () => {
-  for (const file of legacyPaletteFiles) {
-    const source = readFileSync(resolve(root, file), "utf8");
-    const colours = [...new Set(source.match(/#(?:[0-9a-f]{3}|[0-9a-f]{6})\b/ig) || [])];
-    const forbidden = colours.filter(hex => {
-      const value = hexHsl(hex);
-      if (!value) return false;
-      const deepPurple = value.hue >= 235 && value.hue <= 315 && value.lightness < 0.42 && value.saturation > 0.25;
-      const strongPink = value.hue >= 315 && value.hue < 345 && value.saturation > 0.42;
-      return deepPurple || strongPink;
-    });
-    assert.deepEqual(forbidden, [], file + " still contains rejected palette colours");
-  }
+test("the canonical Dark Mode does not introduce app-wide filters, image overlays or motion", () => {
+  assert.doesNotMatch(css, /filter\s*:\s*(?!none)/i);
+  assert.doesNotMatch(css, /brightness\s*\(|contrast\s*\(/i);
+  assert.match(css, /\.reference-story-shade\s*\{\s*background:\s*transparent !important/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });
