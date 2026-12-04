@@ -82,3 +82,56 @@ test("keyboard focus and reduced-motion preferences remain supported", () => {
   assert.match(css, /:focus-visible/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });
+
+const legacyPaletteFiles = [
+  "src/app/theme.css",
+  "src/app/soft-3d-lavender.css",
+  "src/app/reference-social-gui.css",
+  "src/app/globals.css",
+];
+
+function hexHsl(hex) {
+  let value = hex.slice(1);
+  if (value.length === 3) value = [...value].map(char => char + char).join("");
+  if (value.length !== 6) return null;
+  const [r, g, b] = [0, 2, 4].map(index => parseInt(value.slice(index, index + 2), 16) / 255);
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), delta = max - min;
+  const lightness = (max + min) / 2;
+  let hue = 0, saturation = 0;
+  if (delta) {
+    saturation = delta / (1 - Math.abs(2 * lightness - 1));
+    hue = max === r ? ((g - b) / delta) % 6 : max === g ? (b - r) / delta + 2 : (r - g) / delta + 4;
+    hue = (hue * 60 + 360) % 360;
+  }
+  return { hue, saturation, lightness };
+}
+
+function contrastRatio(foreground, background) {
+  const luminance = hex => {
+    const rgb = [0, 2, 4].map(index => parseInt(hex.slice(index + 1, index + 3), 16) / 255);
+    const linear = rgb.map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+  };
+  const a = luminance(foreground), b = luminance(background);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+test("legacy global stylesheets contain no deep purple or saturated pink colour literals", () => {
+  for (const file of legacyPaletteFiles) {
+    const source = readFileSync(resolve(root, file), "utf8");
+    const colours = [...new Set(source.match(/#(?:[0-9a-f]{3}|[0-9a-f]{6})\\b/ig) || [])];
+    const forbidden = colours.filter(hex => {
+      const value = hexHsl(hex);
+      if (!value) return false;
+      const deepPurple = value.hue >= 235 && value.hue <= 315 && value.lightness < 0.42 && value.saturation > 0.25;
+      const strongPink = value.hue >= 315 && value.hue < 345 && value.saturation > 0.42;
+      return deepPurple || strongPink;
+    });
+    assert.deepEqual(forbidden, [], file + " still contains rejected palette colours");
+  }
+});
+
+test("light-theme body and muted text meet WCAG AA contrast", () => {
+  assert.ok(contrastRatio("#302d35", "#f4edf3") >= 4.5);
+  assert.ok(contrastRatio("#68636d", "#f4edf3") >= 4.5);
+});
