@@ -359,3 +359,13 @@ test("Premium advertising no longer introduces an independent plum Dark Mode", (
   assert.ok(contrast("#29252d", "#d9d8d5") >= 4.5);
   assert.ok(contrast("#5c5760", "#d9d8d5") >= 4.5);
 });
+
+
+test("message workspace text and bubble colours stay consistent with the shared theme", () => {
+  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* MESSAGES — sidebar"));
+  assert.match(audit, /messages-titlebar,.messages-sidebar,.messages-selected-heading/);
+  assert.match(audit, /message-own[\s\S]*?background: linear-gradient\(145deg,#213127,#132018\)/);
+  assert.match(audit, /message-theirs[\s\S]*?background: #0f1612/);
+  assert.match(audit, /message-bubble :is\(p,span,strong\)[\s\S]*?color: #d9d9d9/);
+  assert.ok(contrast("#d9d9d9", "#0f1612") >= 4.5);
+});
