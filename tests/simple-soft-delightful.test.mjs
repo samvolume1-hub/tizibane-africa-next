@@ -336,3 +336,14 @@ test("shared authenticated surfaces enforce readable text, muted copy, disabled 
   assert.ok(contrast("#29252d", "#d9d8d5") >= 4.5);
   assert.ok(contrast("#5c5760", "#d9d8d5") >= 4.5);
 });
+
+
+test("Groups CSS-module surfaces no longer switch to a separate plum Dark Mode", () => {
+  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* GROUPS — the older CSS modules"));
+  assert.match(audit, /groups-page[\s\S]*?background: #d5d4d2 !important/);
+  assert.match(audit, /create-group-section \[class\*="shell"\][\s\S]*?background: linear-gradient\(145deg,#d5d4d2 0%,#cfccc8 100%\)/);
+  assert.match(audit, /\[class\*="choiceSelected"\][\s\S]*?background: #d4c9ce/);
+  assert.match(audit, /color: #56515b !important/);
+  assert.ok(contrast("#56515b", "#cfccc8") >= 4.5);
+  assert.ok(contrast("#29252d", "#d9d7d5") >= 4.5);
+});
