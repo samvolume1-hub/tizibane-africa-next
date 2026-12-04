@@ -179,7 +179,7 @@ test("cards, controls and fields use the softer rounded design", () => {
   assert.match(css, /--tz-accent: #756782/);
   assert.match(css, /--tz-accent: #756782/);
   assert.match(css, /--tz-field-border: #93869c/);
-  assert.match(css, /--tz-field-border: #7d7285/);
+  assert.match(css, /--tz-field-border: #7c7184/);
   assert.match(css, /--tz-accent-soft: #f1e0e6/);
   assert.match(css, /--tz-surface: #f7f6f0/);
   assert.match(css, /--tz-border: #dbd4e9/);
