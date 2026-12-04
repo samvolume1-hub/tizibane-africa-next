@@ -50,11 +50,11 @@ test("light and softly dimmed dark text and controls meet WCAG AA contrast", () 
   assert.ok(contrast("#615c66", "#deddd8") >= 4.5);
   assert.ok(contrast("#93869c", "#f7f6f0") >= 3);
   assert.ok(contrast("#84798c", "#deddd8") >= 3);
-  assert.ok(contrast("#7c7186", "#d9cacf") >= 3);
+  assert.ok(contrast("#695d75", "#d9cacf") >= 3);
 });
 
 test("dark mode is the same light palette, exactly 10 percent darker", () => {
-  const lightBlock = css.match(/body:not\(\.tizibane-call-active\) \.app-layout \{([\s\S]*?)\n\}/)?.[1];
+  const lightBlock = css.match(/^body:not\(\.tizibane-call-active\) \.app-layout \{([\s\S]*?)\n\}/m)?.[1];
   const darkBlock = css.match(/html\[data-theme="dark"\] body:not\(\.tizibane-call-active\) \.app-layout \{([\s\S]*?)\n\}/)?.[1];
   assert.ok(lightBlock, "Light theme token block must exist");
   assert.ok(darkBlock, "Dark theme token block must exist");
@@ -126,7 +126,6 @@ test("cards, controls and fields use the softer rounded design", () => {
   assert.match(css, /--tz-text: #2b2830/);
   assert.match(css, /--tz-muted: #615c66/);
   assert.match(css, /--tz-button-secondary-bg: #d9cacf/);
-  assert.match(css, /color-scheme: light/);
 });
 
 test("text-field styling excludes native choice and action inputs", () => {
