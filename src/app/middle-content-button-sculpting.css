@@ -1321,3 +1321,159 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
   color: var(--tz-accent-strong) !important;
   -webkit-text-fill-color: var(--tz-accent-strong) !important;
 }
+
+
+/* GROUPS — the older CSS modules had a separate plum Dark Mode. Replace only
+   those colour overrides with the existing Light Mode surfaces darkened 15%.
+   Geometry, editorial composition, photographs, navigation and destinations
+   remain untouched. Text uses the shared contrast-safe theme tokens. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page > .app-main {
+  background: #d2d0cc !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page > .app-main > .topbar {
+  background: #d5d4d2 !important;
+  border-color: #c6c0b8 !important;
+  color: var(--tz-text) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page > .app-main > .topbar :is(.back-link,.muted) {
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page > .app-main > .app-content {
+  background: #d5d4d2 !important;
+  color: var(--tz-text) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content :is(
+  [class*="editorialNote"],[class*="group-welcome"],[class*="group-composer"],
+  [class*="group-management-panel"]
+) {
+  border-color: #c6c0b8 !important;
+  background: #cdc9c5 !important;
+  color: var(--tz-text) !important;
+  box-shadow: 0 3px 10px rgba(45,39,52,.065) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content :is(
+  [class*="editorialIntro"],[class*="editorialNote"],[class*="group-welcome"],
+  [class*="group-composer"],[class*="group-management-panel"]
+) :is(h1,h2,h3,h4,p,strong,span,small,a) {
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content :is(
+  [class*="editorialIntro"],[class*="editorialNote"],[class*="group-welcome"],
+  [class*="group-composer"],[class*="group-management-panel"]
+) :is(p,.muted,[class*="kicker"],[class*="footnote"],[class*="hint"],[class*="footerHint"]) {
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content :is(
+  .group-card,.module-section,.module,.empty-state,.groups-discovery-toolbar,.request-row
+) {
+  border-color: #c6c0b8 !important;
+  background: #d9d7d5 !important;
+  color: var(--tz-text) !important;
+  box-shadow: 0 3px 10px rgba(45,39,52,.065) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content :is(
+  .group-card,.module-section,.module,.empty-state,.groups-discovery-toolbar,.request-row
+) :is(h1,h2,h3,h4,p,span,strong,small,label,summary,li,a:not(.btn),.muted,.group-meta,.hint) {
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content :is(
+  .group-card,.module-section,.module,.empty-state,.groups-discovery-toolbar,.request-row
+) :is(p,.muted,.group-meta,.hint) {
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] {
+  border-color: #c6bdc3 !important;
+  background: linear-gradient(145deg,#d5d4d2 0%,#cfccc8 100%) !important;
+  color: var(--tz-text) !important;
+  box-shadow: 0 3px 10px rgba(45,39,52,.065) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] :is(
+  h1,h2,h3,h4,label,strong,summary,.coverHeader,.accessTitle
+) {
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] :is(
+  p,small,[class*="hint"],[class*="footerHint"],[class*="choiceCopy"] span,[class*="fileInput"]
+) {
+  color: #56515b !important;
+  -webkit-text-fill-color: #56515b !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] :is(
+  input:not([type="checkbox"]):not([type="radio"]),textarea,select
+) {
+  border-color: #c1b8b2 !important;
+  background: #d9d7d5 !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+  color-scheme: light !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] :is(input,textarea)::placeholder {
+  color: #56515b !important;
+  -webkit-text-fill-color: #56515b !important;
+  opacity: 1 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] [class*="choice"] {
+  border-color: #c5bec0 !important;
+  background: #d9d7d5 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] [class*="choiceSelected"] {
+  border-color: #a99aa2 !important;
+  background: #d4c9ce !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] :is(
+  [class*="headingIcon"],[class*="choiceIcon"],[class*="coverIcon"]
+) {
+  border-color: #c4b4bd !important;
+  background: #cfc4ca !important;
+  color: var(--tz-accent-strong) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] [class*="coverBox"] {
+  border-color: #b7a79d !important;
+  background: #d4d2ce !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] :is(
+  [class*="details"],[class*="form"] 
+) {
+  border-color: #c5bec0 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] :is(
+  [class*="details"] summary,[class*="choiceCheck"],[class*="coverIcon"]
+) {
+  color: var(--tz-accent-strong) !important;
+  -webkit-text-fill-color: var(--tz-accent-strong) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] :is(
+  [class*="submit"],[class*="fileInput"]::file-selector-button
+) {
+  border-color: #711357 !important;
+  background: linear-gradient(100deg,#711357,#8d2467) !important;
+  color: #d9d9d9 !important;
+  -webkit-text-fill-color: #d9d9d9 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content :is(
+  [class*="createAction"],[class*="group-card-actions"] .btn,[class*="group-card-actions"] button
+) {
+  border-color: #711357 !important;
+  background: #8d2467 !important;
+  color: #d9d9d9 !important;
+  -webkit-text-fill-color: #d9d9d9 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="exploreAction"] {
+  border-color: #c1b8b2 !important;
+  background: #d9d7d5 !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .notice {
+  border-color: #c4b9ae !important;
+  background: #cecac4 !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+}
