@@ -61,23 +61,23 @@ test("dark mode is the same light palette, exactly 10 percent darker", () => {
   const token = (block, name) => block.match(new RegExp("--tz-" + name + ":\\s*(#[0-9a-f]{6})", "i"))?.[1].toLowerCase();
   const expected = {
     accent: ["#756782", "#695d75"],
-    accent-strong: ["#665a72", "#5c5167"],
-    accent-soft: ["#f1e0e6", "#d9cacf"],
+    "accent-strong": ["#665a72", "#5c5167"],
+    "accent-soft": ["#f1e0e6", "#d9cacf"],
     surface: ["#f7f6f0", "#deddd8"],
-    surface-raised: ["#fffefa", "#e6e5e1"],
+    "surface-raised": ["#fffefa", "#e6e5e1"],
     border: ["#dbd4e9", "#c5bfd2"],
-    field-border: ["#93869c", "#84798c"],
+    "field-border": ["#93869c", "#84798c"],
     text: ["#302c35", "#2b2830"],
     muted: ["#6c6671", "#615c66"],
     focus: ["#766b83", "#6a6076"],
-    button-focus: ["#766b83", "#6a6076"],
-    button-primary-top: ["#c5bfd2", "#b1acbd"],
-    button-primary-bottom: ["#b8acc7", "#a69bb3"],
-    button-primary-border: ["#665a72", "#5c5167"],
-    button-primary-text: ["#302c35", "#2b2830"],
-    button-secondary-top: ["#ffffff", "#e6e6e6"],
-    button-secondary-bg: ["#f1e0e6", "#d9cacf"],
-    button-secondary-text: ["#443c4b", "#3d3644"]
+    "button-focus": ["#766b83", "#6a6076"],
+    "button-primary-top": ["#c5bfd2", "#b1acbd"],
+    "button-primary-bottom": ["#b8acc7", "#a69bb3"],
+    "button-primary-border": ["#665a72", "#5c5167"],
+    "button-primary-text": ["#302c35", "#2b2830"],
+    "button-secondary-top": ["#ffffff", "#e6e6e6"],
+    "button-secondary-bg": ["#f1e0e6", "#d9cacf"],
+    "button-secondary-text": ["#443c4b", "#3d3644"]
   };
   const darken = (hex) => "#" + [1,3,5].map(i => Math.round(parseInt(hex.slice(i,i+2),16)*0.9).toString(16).padStart(2,"0")).join("");
   for (const [name, [light, dark]] of Object.entries(expected)) {
