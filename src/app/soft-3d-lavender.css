@@ -12,7 +12,7 @@ html:not([data-theme="dark"]) .app-layout {
   --tz-surface-raised: #fcfafd;
   --tz-border: #ded6e7;
   --tz-text: #302d35;
-  --tz-muted: #68636d;
+  --tz-muted: #b7a5c6;
   --tz-focus: #b7a5c6;
   background: var(--tz-page);
   color: var(--tz-text);
