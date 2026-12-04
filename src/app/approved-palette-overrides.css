@@ -260,3 +260,30 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Reference topbar, side rail and search are outside .app-content but remain part of the same glass theme. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .reference-topbar :is(h1,h2,h3,p,span,a,button),
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .reference-right-rail :is(h1,h2,h3,h4,p,span,a,strong,small,time) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF;
+  text-shadow: none !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .reference-right-rail :is(small,p,.muted) {
+  color: #E8E8FF !important;
+  -webkit-text-fill-color: #E8E8FF;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .reference-search {
+  background: rgba(255,255,255,0.13) !important;
+  border-color: rgba(255,255,255,0.20) !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .reference-search input {
+  background: transparent !important;
+  border: 0 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .reference-search input::placeholder {
+  color: rgba(255,255,255,0.82) !important;
+}
