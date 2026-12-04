@@ -47,12 +47,12 @@ test("light and dark text and primary controls meet WCAG AA contrast", () => {
   assert.ok(contrast("#302c35", "#f2f1f4") >= 4.5);
   assert.ok(contrast("#6c6671", "#ffffff") >= 4.5);
   assert.ok(contrast("#ffffff", "#756782") >= 4.5);
-  assert.ok(contrast("#f7f5f8", "#19191f") >= 4.5);
-  assert.ok(contrast("#c5c0ca", "#26262e") >= 4.5);
+  assert.ok(contrast("#302c35", "#deddd7") >= 4.5);
+  assert.ok(contrast("#625b66", "#deddd7") >= 4.5);
   assert.ok(contrast("#93869c", "#f7f6f0") >= 3);
-  assert.ok(contrast("#6f6875", "#1d1d24") >= 3);
+  assert.ok(contrast("#8a7d95", "#deddd7") >= 3);
   assert.ok(contrast("#8a7d95", "#dbd4e9") >= 3);
-  assert.ok(contrast("#817889", "#302e36") >= 3);
+  assert.ok(contrast("#c5bfd2", "#e6d5db") >= 3);
 });
 
 
@@ -70,7 +70,7 @@ test("actual light and dark theme tokens meet WCAG contrast thresholds", () => {
 
   for (const [name, block, fieldBackground] of [
     ["light", lightBlock, token(lightBlock, "surface")],
-    ["dark", darkBlock, "#1d1d24"],
+    ["dark", darkBlock, "#deddd7"],
   ]) {
     const text = token(block, "text");
     const muted = token(block, "muted");
@@ -88,8 +88,8 @@ test("actual light and dark theme tokens meet WCAG contrast thresholds", () => {
   }
   assert.ok(contrast("#6c6671", "#f7f6f0") >= 4.5, "light inactive navigation text");
   assert.ok(contrast("#443c4b", "#dbd4e9") >= 4.5, "light active navigation text");
-  assert.ok(contrast("#d5d0d9", "#2a2931") >= 4.5, "dark inactive navigation text");
-  assert.ok(contrast("#ffffff", "#3a3741") >= 4.5, "dark active navigation text");
+  assert.ok(contrast("#625b66", "#deddd7") >= 4.5, "dark inactive navigation text");
+  assert.ok(contrast("#302c35", "#c5bfd2") >= 4.5, "dark active navigation text");
 });
 
 test("navigation refinements change colours only, not layout or destinations", () => {
@@ -112,14 +112,20 @@ test("cards, controls and fields use the softer rounded design", () => {
   assert.doesNotMatch(css, /background:\s*var\(--tz-page\)/);
   assert.doesNotMatch(css, /\.app-layout\s*>\s*\.app-main/);
   assert.match(css, /--tz-accent: #756782/);
-  assert.match(css, /--tz-accent: #b8acbf/);
+  assert.match(css, /--tz-accent: #756782/);
   assert.match(css, /--tz-field-border: #93869c/);
-  assert.match(css, /--tz-field-border: #6f6875/);
+  assert.match(css, /--tz-field-border: #8a7d95/);
   assert.match(css, /--tz-accent-soft: #f1e0e6/);
   assert.match(css, /--tz-surface: #f7f6f0/);
   assert.match(css, /--tz-border: #dbd4e9/);
   assert.match(css, /--tz-button-secondary-bg: #f1e0e6/);
   assert.match(css, /background: #dbd4e9 !important/);
+  assert.match(css, /--tz-surface: #deddd7/);
+  assert.match(css, /--tz-surface-raised: #e6e5df/);
+  assert.match(css, /--tz-text: #302c35/);
+  assert.match(css, /--tz-muted: #625b66/);
+  assert.match(css, /--tz-button-secondary-bg: #e6d5db/);
+  assert.match(css, /color-scheme: light/);
 });
 
 test("text-field styling excludes native choice and action inputs", () => {
