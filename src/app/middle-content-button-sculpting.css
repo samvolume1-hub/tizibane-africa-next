@@ -752,7 +752,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
   --tz-button-secondary-border: #695d75;
   --tz-button-secondary-text: #3d3644;
   --tz-button-focus: #6a6076;
-  --tz-status: #6a4b1c;
+  --tz-status: #6a4c1c;
   --tz-button-shadow:
     0 3px 0 rgba(55, 47, 63, .12),
     0 5px 11px rgba(55, 47, 63, .10),
@@ -784,7 +784,7 @@ body:not(.tizibane-call-active) .app-layout {
   --tz-button-primary-text: #302c35;
   --tz-button-secondary-top: #ffffff;
   --tz-button-secondary-bg: #f1e0e6;
-  --tz-button-secondary-border: #8a7d95;
+  --tz-button-secondary-border: #756782;
   --tz-button-secondary-text: #443c4b;
   --tz-button-focus: #766b83;
   --tz-status: #76541f;
