@@ -50,7 +50,7 @@ test("light and softly dimmed dark text and controls meet WCAG AA contrast", () 
   assert.ok(contrast("#5c5760", "#d2d1cc") >= 4.5);
   assert.ok(contrast("#93869c", "#f7f6f0") >= 3);
   assert.ok(contrast("#7d7285", "#d2d1cc") >= 2.9);
-  assert.ok(contrast("#63586e", "#cdbec4") >= 3);
+  assert.ok(contrast("#63586f", "#cdbec4") >= 3);
 });
 
 test("dark mode is the same light palette, exactly 15 percent darker", () => {
@@ -62,11 +62,11 @@ test("dark mode is the same light palette, exactly 15 percent darker", () => {
   const expected =   {
       "accent": [
           "#756782",
-          "#63586e"
+          "#63586f"
       ],
       "accent-strong": [
           "#665a72",
-          "#574c61"
+          "#574d61"
       ],
       "accent-soft": [
           "#f1e0e6",
@@ -78,7 +78,7 @@ test("dark mode is the same light palette, exactly 15 percent darker", () => {
       ],
       "surface-raised": [
           "#fffefa",
-          "#d9d8d4"
+          "#d9d8d5"
       ],
       "border": [
           "#dbd4e9",
@@ -106,7 +106,7 @@ test("dark mode is the same light palette, exactly 15 percent darker", () => {
       ],
       "button-primary-top": [
           "#c5bfd2",
-          "#a7a2b2"
+          "#a7a2b3"
       ],
       "button-primary-bottom": [
           "#b8acc7",
@@ -114,7 +114,7 @@ test("dark mode is the same light palette, exactly 15 percent darker", () => {
       ],
       "button-primary-border": [
           "#665a72",
-          "#574c61"
+          "#574d61"
       ],
       "button-primary-text": [
           "#302c35",
@@ -134,7 +134,7 @@ test("dark mode is the same light palette, exactly 15 percent darker", () => {
       ],
       "button-secondary-border": [
           "#756782",
-          "#63586e"
+          "#63586f"
       ]
   };
   const darken = (hex) => "#" + [1,3,5].map(i => Math.round(parseInt(hex.slice(i,i+2),16)*0.85).toString(16).padStart(2,"0")).join("");
