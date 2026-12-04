@@ -46,41 +46,98 @@ test("every refinement selector is scoped to authenticated app content", () => {
 test("light and softly dimmed dark text and controls meet WCAG AA contrast", () => {
   assert.ok(contrast("#302c35", "#f7f6f0") >= 4.5);
   assert.ok(contrast("#6c6671", "#f7f6f0") >= 4.5);
-  assert.ok(contrast("#302c35", "#deddd8") >= 4.5);
-  assert.ok(contrast("#615c66", "#deddd8") >= 4.5);
+  assert.ok(contrast("#29252d", "#d2d1cc") >= 4.5);
+  assert.ok(contrast("#5c5760", "#d2d1cc") >= 4.5);
   assert.ok(contrast("#93869c", "#f7f6f0") >= 3);
-  assert.ok(contrast("#84798c", "#deddd8") >= 3);
-  assert.ok(contrast("#695d75", "#d9cacf") >= 3);
+  assert.ok(contrast("#7c7184", "#d2d1cc") >= 3);
+  assert.ok(contrast("#63586e", "#cdbec4") >= 3);
 });
 
-test("dark mode is the same light palette, exactly 10 percent darker", () => {
+test("dark mode is the same light palette, exactly 15 percent darker", () => {
   const lightBlock = css.match(/^body:not\(\.tizibane-call-active\) \.app-layout \{([\s\S]*?)\n\}/m)?.[1];
   const darkBlock = css.match(/html\[data-theme="dark"\] body:not\(\.tizibane-call-active\) \.app-layout \{([\s\S]*?)\n\}/)?.[1];
   assert.ok(lightBlock, "Light theme token block must exist");
   assert.ok(darkBlock, "Dark theme token block must exist");
   const token = (block, name) => block.match(new RegExp("--tz-" + name + ":\\s*(#[0-9a-f]{6})", "i"))?.[1].toLowerCase();
   const expected = {
-    accent: ["#756782", "#695d75"],
-    "accent-strong": ["#665a72", "#5c5167"],
-    "accent-soft": ["#f1e0e6", "#d9cacf"],
-    surface: ["#f7f6f0", "#deddd8"],
-    "surface-raised": ["#fffefa", "#e6e5e1"],
-    border: ["#dbd4e9", "#c5bfd2"],
-    "field-border": ["#93869c", "#84798c"],
-    text: ["#302c35", "#2b2830"],
-    muted: ["#6c6671", "#615c66"],
-    focus: ["#766b83", "#6a6076"],
-    "button-focus": ["#766b83", "#6a6076"],
-    "button-primary-top": ["#c5bfd2", "#b1acbd"],
-    "button-primary-bottom": ["#b8acc7", "#a69bb3"],
-    "button-primary-border": ["#665a72", "#5c5167"],
-    "button-primary-text": ["#302c35", "#2b2830"],
-    "button-secondary-top": ["#ffffff", "#e6e6e6"],
-    "button-secondary-bg": ["#f1e0e6", "#d9cacf"],
-    "button-secondary-text": ["#443c4b", "#3d3644"],
-    "button-secondary-border": ["#756782", "#695d75"]
-  };
-  const darken = (hex) => "#" + [1,3,5].map(i => Math.round(parseInt(hex.slice(i,i+2),16)*0.9).toString(16).padStart(2,"0")).join("");
+    accent: [
+        "#756782",
+        "#63586e"
+    ],
+    accent-strong: [
+        "#665a72",
+        "#574c61"
+    ],
+    accent-soft: [
+        "#f1e0e6",
+        "#cdbec4"
+    ],
+    surface: [
+        "#f7f6f0",
+        "#d2d1cc"
+    ],
+    surface-raised: [
+        "#fffefa",
+        "#d9d8d4"
+    ],
+    border: [
+        "#dbd4e9",
+        "#bab4c6"
+    ],
+    field-border: [
+        "#93869c",
+        "#7c7184"
+    ],
+    text: [
+        "#302c35",
+        "#29252d"
+    ],
+    muted: [
+        "#6c6671",
+        "#5c5760"
+    ],
+    focus: [
+        "#766b83",
+        "#645b6f"
+    ],
+    button-focus: [
+        "#766b83",
+        "#645b6f"
+    ],
+    button-primary-top: [
+        "#c5bfd2",
+        "#a7a2b2"
+    ],
+    button-primary-bottom: [
+        "#b8acc7",
+        "#9c92a9"
+    ],
+    button-primary-border: [
+        "#665a72",
+        "#574c61"
+    ],
+    button-primary-text: [
+        "#302c35",
+        "#29252d"
+    ],
+    button-secondary-top: [
+        "#ffffff",
+        "#d9d9d9"
+    ],
+    button-secondary-bg: [
+        "#f1e0e6",
+        "#cdbec4"
+    ],
+    button-secondary-text: [
+        "#443c4b",
+        "#3a3340"
+    ],
+    button-secondary-border: [
+        "#756782",
+        "#63586e"
+    ]
+};
+  const darken = (hex) => "#" + [1,3,5].map(i => Math.round(parseInt(hex.slice(i,i+2),16)*0.85).toString(16).padStart(2,"0")).join("");
   for (const [name, [light, dark]] of Object.entries(expected)) {
     assert.equal(token(lightBlock,name), light, "Light " + name + " changed");
     assert.equal(token(darkBlock,name), dark, "Dark " + name + " must be 10% darker");
@@ -116,17 +173,17 @@ test("cards, controls and fields use the softer rounded design", () => {
   assert.match(css, /--tz-accent: #756782/);
   assert.match(css, /--tz-accent: #756782/);
   assert.match(css, /--tz-field-border: #93869c/);
-  assert.match(css, /--tz-field-border: #84798c/);
+  assert.match(css, /--tz-field-border: #7c7184/);
   assert.match(css, /--tz-accent-soft: #f1e0e6/);
   assert.match(css, /--tz-surface: #f7f6f0/);
   assert.match(css, /--tz-border: #dbd4e9/);
   assert.match(css, /--tz-button-secondary-bg: #f1e0e6/);
   assert.match(css, /background: #dbd4e9 !important/);
-  assert.match(css, /--tz-surface: #deddd8/);
-  assert.match(css, /--tz-surface-raised: #e6e5e1/);
-  assert.match(css, /--tz-text: #2b2830/);
-  assert.match(css, /--tz-muted: #615c66/);
-  assert.match(css, /--tz-button-secondary-bg: #d9cacf/);
+  assert.match(css, /--tz-surface: #d2d1cc/);
+  assert.match(css, /--tz-surface-raised: #d9d8d4/);
+  assert.match(css, /--tz-text: #29252d/);
+  assert.match(css, /--tz-muted: #5c5760/);
+  assert.match(css, /--tz-button-secondary-bg: #cdbec4/);
 });
 
 test("text-field styling excludes native choice and action inputs", () => {
