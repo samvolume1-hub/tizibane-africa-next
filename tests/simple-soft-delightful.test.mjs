@@ -347,3 +347,15 @@ test("Groups CSS-module surfaces no longer switch to a separate plum Dark Mode",
   assert.ok(contrast("#56515b", "#cfccc8") >= 4.5);
   assert.ok(contrast("#29252d", "#d9d7d5") >= 4.5);
 });
+
+
+test("Premium advertising no longer introduces an independent plum Dark Mode", () => {
+  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* PREMIUM ADVERTISING — remove the legacy"));
+  assert.match(audit, /premium-audience-card,.premium-package,.premium-process,.premium-bottom-cta/);
+  assert.match(audit, /background: linear-gradient\(145deg,var\(--tz-surface-raised\),var\(--tz-surface\)\)/);
+  assert.match(audit, /\.premium-steps,.premium-intro,.premium-pricing-note[\s\S]*?background: transparent/);
+  assert.match(audit, /color: var\(--tz-text\) !important/);
+  assert.match(audit, /color: var\(--tz-muted\) !important/);
+  assert.ok(contrast("#29252d", "#d9d8d5") >= 4.5);
+  assert.ok(contrast("#5c5760", "#d9d8d5") >= 4.5);
+});
