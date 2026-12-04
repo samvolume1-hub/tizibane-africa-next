@@ -733,30 +733,30 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 /* Dark mode is the exact light palette, darkened by 10% (each RGB channel multiplied by 0.90).
    Keep the same hues, contrast relationships and component language. */
 /* Dark Mode is the same Light Mode design, with every theme colour
-   derived from its Light Mode value at 90% RGB (10% darker). */
+   derived from its Light Mode value at 85% RGB (15% darker). */
 /* Dark Mode is the same Light Mode design, with every theme colour
-   derived from the Light Mode value at 90% RGB (10% darker). */
+   derived from the Light Mode value at 85% RGB (15% darker). */
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
-  --tz-accent: #695d75;
-  --tz-accent-strong: #5c5167;
-  --tz-accent-soft: #d9cacf;
-  --tz-surface: #deddd8;
-  --tz-surface-raised: #e6e5e1;
-  --tz-border: #c5bfd2;
-  --tz-field-border: #84798c;
-  --tz-text: #2b2830;
-  --tz-muted: #615c66;
-  --tz-focus: #6a6076;
-  --tz-button-primary-top: #b1acbd;
-  --tz-button-primary-bottom: #a69bb3;
-  --tz-button-primary-border: #5c5167;
-  --tz-button-primary-text: #2b2830;
-  --tz-button-secondary-top: #e6e6e6;
-  --tz-button-secondary-bg: #d9cacf;
-  --tz-button-secondary-border: #695d75;
-  --tz-button-secondary-text: #3d3644;
-  --tz-button-focus: #6a6076;
-  --tz-status: #6a4c1c;
+  --tz-accent: #64576f;
+  --tz-accent-strong: #574d61;
+  --tz-accent-soft: #cdbec3;
+  --tz-surface: #d2d1cc;
+  --tz-surface-raised: #d9d8d4;
+  --tz-border: #bbb5c6;
+  --tz-field-border: #7d7285;
+  --tz-text: #29262d;
+  --tz-muted: #5c575f;
+  --tz-focus: #655b70;
+  --tz-button-primary-top: #a8a2b2;
+  --tz-button-primary-bottom: #9c92a9;
+  --tz-button-primary-border: #574d61;
+  --tz-button-primary-text: #29262d;
+  --tz-button-secondary-top: #d9d9d9;
+  --tz-button-secondary-bg: #cdbec3;
+  --tz-button-secondary-border: #64576f;
+  --tz-button-secondary-text: #3a333f;
+  --tz-button-focus: #655b70;
+  --tz-status: #65471a;
   --tz-button-radius: 16px;
   --tz-button-shadow:
     0 3px 0 rgba(55, 47, 63, .12),
