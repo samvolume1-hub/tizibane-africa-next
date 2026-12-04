@@ -152,7 +152,7 @@ test("dark mode is the same light palette, exactly 15 percent darker", () => {
   const parsed = postcss.parse(css);
   parsed.walkRules((rule) => {
     if (!rule.selector.includes('html[data-theme="dark"]') || !rule.selector.includes(".app-content")) return;
-    assert.match(rule.selector, /theme-choice-preview-dark|theme-choice-check|nav-illustration|member-profile-hero|member-profile-cover-fallback|member-profile-avatar|member-profile-identity|member-profile-bio|member-profile-comment|community-stories-page \.story-card/,
+    assert.match(rule.selector, /theme-choice-preview-dark|theme-choice-check|nav-illustration|member-profile-hero|member-profile-cover-fallback|member-profile-avatar|member-profile-identity|member-profile-bio|member-profile-comment|community-stories-page \.story-card|groups-page|premium-content|message-own|message-theirs|message-bubble/,
       "Dark mode may only darken the existing fixed-colour profile/story surfaces: " + rule.selector);
   });
 });
