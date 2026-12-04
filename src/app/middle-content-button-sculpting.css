@@ -1449,13 +1449,17 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page 
   color: var(--tz-accent-strong) !important;
   -webkit-text-fill-color: var(--tz-accent-strong) !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] :is(
-  [class*="submit"],[class*="fileInput"]::file-selector-button
-) {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] [class*="submit"] {
   border-color: #711357 !important;
   background: linear-gradient(100deg,#711357,#8d2467) !important;
   color: #d9d9d9 !important;
   -webkit-text-fill-color: #d9d9d9 !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content .create-group-section [class*="shell"] [class*="fileInput"]::file-selector-button {
+  border-color: #c1b8b2 !important;
+  background: #cfc4ca !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content :is(
   [class*="createAction"],[class*="group-card-actions"] .btn,[class*="group-card-actions"] button
