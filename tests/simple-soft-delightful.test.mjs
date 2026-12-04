@@ -63,84 +63,65 @@ test("dark mode is the same light palette, exactly 10 percent darker", () => {
   const token = (block, name) => block.match(new RegExp("--tz-" + name + ":\\s*(#[0-9a-f]{6})", "i"))?.[1].toLowerCase();
   const expected =   {
       "accent": [
-          "#756782",
-          "#63586f"
+          "#756782"
       ],
       "accent-strong": [
-          "#665a72",
-          "#574d61"
+          "#665a72"
       ],
       "accent-soft": [
-          "#f1e0e6",
-          "#cdbec4"
+          "#f1e0e6"
       ],
       "surface": [
-          "#f7f6f0",
-          "#d2d1cc"
+          "#f7f6f0"
       ],
       "surface-raised": [
-          "#fffefa",
-          "#d9d8d5"
+          "#fffefa"
       ],
       "border": [
-          "#dbd4e9",
-          "#bab4c6"
+          "#dbd4e9"
       ],
       "field-border": [
-          "#93869c",
-          "#7c7184"
+          "#93869c"
       ],
       "text": [
-          "#302c35",
-          "#29252d"
+          "#302c35"
       ],
       "muted": [
-          "#6c6671",
-          "#5c5760"
+          "#6c6671"
       ],
       "focus": [
-          "#766b83",
-          "#645b6f"
+          "#766b83"
       ],
       "button-focus": [
-          "#766b83",
-          "#645b6f"
+          "#766b83"
       ],
       "button-primary-top": [
-          "#c5bfd2",
-          "#a7a2b3"
+          "#c5bfd2"
       ],
       "button-primary-bottom": [
-          "#b8acc7",
-          "#9c92a9"
+          "#b8acc7"
       ],
       "button-primary-border": [
-          "#665a72",
-          "#574d61"
+          "#665a72"
       ],
       "button-primary-text": [
-          "#302c35",
-          "#29252d"
+          "#302c35"
       ],
       "button-secondary-top": [
-          "#ffffff",
-          "#d9d9d9"
+          "#ffffff"
       ],
       "button-secondary-bg": [
-          "#f1e0e6",
-          "#cdbec4"
+          "#f1e0e6"
       ],
       "button-secondary-text": [
-          "#443c4b",
-          "#3a3340"
+          "#443c4b"
       ],
       "button-secondary-border": [
-          "#756782",
-          "#63586f"
+          "#756782"
       ]
   };
   const darken = (hex) => "#" + [1,3,5].map(i => Math.round(parseInt(hex.slice(i,i+2),16)*0.9).toString(16).padStart(2,"0")).join("");
-  for (const [name, [light, dark]] of Object.entries(expected)) {
+  for (const [name, [light]] of Object.entries(expected)) {\n    const dark = darken(light);
     assert.equal(token(lightBlock,name), light, "Light " + name + " changed");
     assert.equal(token(darkBlock,name), dark, "Dark " + name + " must be 10% darker");
     if (name === "field-border") {
@@ -298,7 +279,7 @@ test("notification empty state uses clear, non-repetitive wording", () => {
 });
 
 
-test("legacy member profile and story fixed colours are darkened by exactly 15%", () => {
+test("legacy member profile and story text remains contrast-safe in the current fixed-surface treatment", () => {
   const darkProfile = styleSheet.slice(styleSheet.lastIndexOf("/* Authenticated text/surface parity audit"));
   assert.match(darkProfile, /member-profile-hero[\s\S]*?background: linear-gradient\(145deg,#1c1326,#301e39 58%,#14101e\)/);
   assert.match(darkProfile, /member-profile-identity h1[\s\S]*?color: #d9d9d9/);
