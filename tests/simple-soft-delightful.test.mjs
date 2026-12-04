@@ -49,9 +49,9 @@ test("light and dark text and primary controls meet WCAG AA contrast", () => {
   assert.ok(contrast("#ffffff", "#756782") >= 4.5);
   assert.ok(contrast("#f7f5f8", "#19191f") >= 4.5);
   assert.ok(contrast("#c5c0ca", "#26262e") >= 4.5);
-  assert.ok(contrast("#93869c", "#fbfafc") >= 3);
+  assert.ok(contrast("#93869c", "#f7f6f0") >= 3);
   assert.ok(contrast("#6f6875", "#1d1d24") >= 3);
-  assert.ok(contrast("#8a7d95", "#eeebf1") >= 3);
+  assert.ok(contrast("#8a7d95", "#dbd4e9") >= 3);
   assert.ok(contrast("#817889", "#302e36") >= 3);
 });
 
@@ -86,8 +86,8 @@ test("actual light and dark theme tokens meet WCAG contrast thresholds", () => {
     assert.ok(contrast(secondaryText, secondaryFace) >= 4.5, name + " secondary button");
     assert.ok(contrast(fieldBorder, fieldBackground) >= 3, name + " field boundary");
   }
-  assert.ok(contrast("#6c6671", "#fbfafc") >= 4.5, "light inactive navigation text");
-  assert.ok(contrast("#443c4b", "#eeebf1") >= 4.5, "light active navigation text");
+  assert.ok(contrast("#6c6671", "#f7f6f0") >= 4.5, "light inactive navigation text");
+  assert.ok(contrast("#443c4b", "#dbd4e9") >= 4.5, "light active navigation text");
   assert.ok(contrast("#d5d0d9", "#2a2931") >= 4.5, "dark inactive navigation text");
   assert.ok(contrast("#ffffff", "#3a3741") >= 4.5, "dark active navigation text");
 });
@@ -115,6 +115,11 @@ test("cards, controls and fields use the softer rounded design", () => {
   assert.match(css, /--tz-accent: #b8acbf/);
   assert.match(css, /--tz-field-border: #93869c/);
   assert.match(css, /--tz-field-border: #6f6875/);
+  assert.match(css, /--tz-accent-soft: #f1e0e6/);
+  assert.match(css, /--tz-surface: #f7f6f0/);
+  assert.match(css, /--tz-border: #dbd4e9/);
+  assert.match(css, /--tz-button-secondary-bg: #f1e0e6/);
+  assert.match(css, /background: #dbd4e9 !important/);
 });
 
 test("text-field styling excludes native choice and action inputs", () => {
