@@ -1571,7 +1571,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page 
   color: #d9d9d9 !important;
   -webkit-text-fill-color: #d9d9d9 !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="groups-search-row"] :is(input,select) {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="groups-search-row"] :is(input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="color"]),select) {
   border-color: #c0b8b1 !important;
   background: #d0ccc8 !important;
   color: var(--tz-text) !important;
