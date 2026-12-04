@@ -1,503 +1,109 @@
-/* TIZIBANE — approved calm pastel palette and exact 15% Dark Mode
-   Source reference: TZ-LM-01 Lavender Atmosphere.
-   This final layer intentionally supersedes legacy plum/purple and white-surface
-   rules. It changes paint only: no geometry, routes, data, or interaction logic. */
+/* TIZIBANE — single-source authenticated content surfaces
+   Light Mode is the source design. Dark Mode derives each surface from it at 85%.
+   Text is intentionally kept dark: a 15% surface darkening is not enough to support
+   white text at WCAG AA. Public Welcome/Login, app canvas, navigation and controls
+   are deliberately outside this stylesheet. */
 
-.app-layout {
+.app-layout .app-content {
   --tz-page-light: #f8f1f5;
   --tz-surface-light: #f4edf3;
-  --tz-surface-raised-light: #f6eff5;
+  --tz-raised-light: #f6eff5;
   --tz-pink-light: #eedce8;
   --tz-lavender-light: #e5deef;
   --tz-blue-light: #e1ebf4;
-  --tz-border-light: #8b7899;
-  --tz-accent-light: #b7a5c6;
-  --tz-accent-strong-light: #9581a7;
-  --tz-text-light: #302d35;
-  --tz-muted-light: #68636d;
-  --tz-focus-light: #8b7899;
-  --tz-shadow: 0 4px 12px rgba(58, 52, 65, .09), 0 1px 0 rgba(255,255,255,.38) inset;
-  --tz-shadow-raised: 0 4px 0 rgba(72, 63, 80, .10), 0 7px 15px rgba(58, 52, 65, .11), 0 1px 0 rgba(255,255,255,.42) inset;
-  --tz-page: var(--tz-page-light);
+  --tz-border-light: #d9cfdf;
+  --tz-text: #302d35;
+  --tz-muted: #68636d;
+  --tz-focus: #8b7899;
+
   --tz-surface: var(--tz-surface-light);
-  --tz-surface-raised: var(--tz-surface-raised-light);
+  --tz-raised: var(--tz-raised-light);
+  --tz-pink: var(--tz-pink-light);
+  --tz-lavender: var(--tz-lavender-light);
+  --tz-blue: var(--tz-blue-light);
   --tz-border: var(--tz-border-light);
-  --tz-accent: var(--tz-accent-light);
-  --tz-accent-strong: var(--tz-accent-strong-light);
-  --tz-text: var(--tz-text-light);
-  --tz-muted: var(--tz-muted-light);
-  --tz-focus: var(--tz-focus-light);
-  color: var(--tz-text) !important;
-  background: linear-gradient(125deg, #fbf4f6 0%, #f6eaf1 43%, #f0edf6 72%, #edf3f8 100%) !important;
+  --tz-shadow: 0 4px 12px rgba(58, 52, 65, .09);
 }
 
-/* Dark Mode is derived from the exact Light Mode values: 85% original + 15% black.
-   Text is the sole exception and remains bright for readability. */
-html[data-theme="dark"] .app-layout {
-  color-scheme: dark;
-  --tz-page: color-mix(in srgb, var(--tz-page-light) 85%, #000 15%);
+html[data-theme="dark"] .app-layout .app-content {
   --tz-surface: color-mix(in srgb, var(--tz-surface-light) 85%, #000 15%);
-  --tz-surface-raised: color-mix(in srgb, var(--tz-surface-raised-light) 85%, #000 15%);
+  --tz-raised: color-mix(in srgb, var(--tz-raised-light) 85%, #000 15%);
+  --tz-pink: color-mix(in srgb, var(--tz-pink-light) 85%, #000 15%);
+  --tz-lavender: color-mix(in srgb, var(--tz-lavender-light) 85%, #000 15%);
+  --tz-blue: color-mix(in srgb, var(--tz-blue-light) 85%, #000 15%);
   --tz-border: color-mix(in srgb, var(--tz-border-light) 85%, #000 15%);
-  --tz-accent: color-mix(in srgb, var(--tz-accent-light) 85%, #000 15%);
-  --tz-accent-strong: color-mix(in srgb, var(--tz-accent-strong-light) 85%, #000 15%);
-  --tz-focus: color-mix(in srgb, var(--tz-focus-light) 85%, #000 15%);
-  --tz-text: #28262d;
-  --tz-muted: #58545d;
-  background: linear-gradient(125deg,
-    color-mix(in srgb, #fbf4f6 85%, #000 15%) 0%,
-    color-mix(in srgb, #f6eaf1 85%, #000 15%) 43%,
-    color-mix(in srgb, #f0edf6 85%, #000 15%) 72%,
-    color-mix(in srgb, #edf3f8 85%, #000 15%) 100%) !important;
 }
 
-/* Replace old page, header and rail fills. No saturated overlays or blur stacks. */
-html body .app-layout,
-html body .app-layout > .app-main,
-html body .app-layout > .app-main > .app-content {
-  background-color: var(--tz-page) !important;
-  color: var(--tz-text) !important;
-}
-html body .app-layout .topbar,
-html body .app-layout .reference-topbar {
-  background: var(--tz-surface) !important;
-  background-image: none !important;
-  border-color: var(--tz-border) !important;
-  color: var(--tz-text) !important;
-  box-shadow: 0 2px 8px rgba(58,52,65,.06) !important;
-  backdrop-filter: none !important;
-}
-html body .app-layout > aside[aria-label="TIZIBANE navigation"],
-html body .app-layout .sidebar,
-html body .app-layout .reference-right-rail {
-  background: var(--tz-surface) !important;
-  background-image: none !important;
-  border-color: var(--tz-border) !important;
-  color: var(--tz-text) !important;
-  box-shadow: 3px 0 12px rgba(58,52,65,.055) !important;
-}
-
-/* Remove legacy deep-colour panel fills from all authenticated content areas. */
+/* One shared surface rule replaces page-by-page colour overrides. */
 html body .app-layout .app-content :is(
-  .welcome,.composer,.home-composer,.post-card,.profile-editor,.person-card,
-  .notification-card,.conversation-card,.conversation-heading,.group-card,
-  .event-card,.empty-state,.premium-hero,.premium-audience-card,.premium-individual-card,
-  .premium-package,.premium-process,.premium-bottom-cta,.premium-product-card,
-  .premium-empty-market,.premium-admin-heading,.premium-admin-form,.premium-admin-list,
-  .premium-admin-item,.premium-admin-shortcut,.module-section,.module,
-  .theme-settings-card,.people-search-panel,.messages-titlebar,.messages-workspace,
-  .messages-sidebar,.messages-chat-pane,.messages-selected-heading,
-  .social-profile-editor,.social-profile-preview,.social-profile-about,
-  .social-profile-edit-details,.stories-create-panel,.feature-announcement-card,
-  .feature-admin-form-card,.feature-admin-list,.feature-admin-item,
-  .feature-activity-row,.messages-start-hero,.messages-chat-placeholder,
-  .messages-list-empty,.social-profile-post,.social-profile-story,
-  .member-profile-hero,.member-profile-bio,.story-card,.spotlight-audit-card,
-  [class*="editorialNote"],[class*="group-welcome"],[class*="group-composer"],
-  [class*="group-management-panel"],[class*="groups-discovery-toolbar"],
-  [class*="request-row"],[class*="create-group-section"]
+  .composer, .home-composer, .post-card, .profile-editor, .person-card,
+  .notification-card, .conversation-card, .conversation-heading, .group-card,
+  .event-card, .empty-state, .premium-hero, .premium-audience-card,
+  .premium-individual-card, .premium-package, .premium-process,
+  .premium-bottom-cta, .premium-product-card, .premium-empty-market,
+  .premium-admin-heading, .premium-admin-form, .premium-admin-list,
+  .premium-admin-item, .premium-admin-shortcut, .module-section, .module,
+  .theme-settings-card, .people-search-panel, .messages-titlebar,
+  .messages-workspace, .messages-sidebar, .messages-chat-pane,
+  .messages-selected-heading, .social-profile-editor, .social-profile-preview,
+  .social-profile-about, .social-profile-edit-details, .stories-create-panel,
+  .feature-announcement-card, .feature-admin-form-card, .feature-admin-list,
+  .feature-admin-item, .feature-activity-row, .messages-start-hero,
+  .messages-chat-placeholder, .messages-list-empty, .social-profile-post,
+  .social-profile-story, .member-profile-hero, .member-profile-bio,
+  .story-card, .spotlight-audit-card
 ) {
-  background: var(--tz-surface-raised) !important;
+  background: var(--tz-raised) !important;
   background-image: none !important;
   border-color: var(--tz-border) !important;
+  border-radius: 20px;
   color: var(--tz-text) !important;
   box-shadow: var(--tz-shadow) !important;
-  border-radius: 20px !important;
 }
 
-/* Nested controls and cards inherit the same quiet surfaces; preserve media. */
+/* Fields share the same theme tokens; native media and file controls are untouched. */
 html body .app-layout .app-content :is(
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
-  select,textarea,.reference-search
+  select, textarea, .reference-search
 ) {
   background: var(--tz-surface) !important;
-  background-image: none !important;
   border: 1px solid var(--tz-border) !important;
-  border-radius: 14px !important;
+  border-radius: 14px;
   color: var(--tz-text) !important;
-  box-shadow: inset 0 1px 2px rgba(58,52,65,.045) !important;
-  color-scheme: light;
+  box-shadow: inset 0 1px 2px rgba(58, 52, 65, .045);
 }
-html[data-theme="dark"] body .app-layout .app-content :is(
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
-  select,textarea,.reference-search
-) { color-scheme: dark; }
-html body .app-layout .app-content :is(input,textarea)::placeholder {
+
+html body .app-layout .app-content :is(input, textarea)::placeholder {
   color: var(--tz-muted) !important;
-  opacity: .78 !important;
+  opacity: .85;
 }
 
-/* Sweet rounded controls: muted pastel faces, soft bevel and a single shadow. */
-html body .app-layout .app-content :is(
-  button:not(.danger):not(.reject):not(.delete):not(.remove):not(.feature-danger-button),
-  .btn:not(.danger):not(.reject):not(.delete):not(.remove):not(.feature-danger-button),
-  a[role="button"],[role="tab"],[role="switch"],summary,
-  .social-profile-tabs a,.groups-category-chips a,
-  nav[aria-label] a,nav[aria-label] button
-) {
-  border: 1px solid var(--tz-border) !important;
-  border-radius: 16px !important;
-  background: linear-gradient(145deg, var(--tz-lavender-light), var(--tz-pink-light)) !important;
-  color: var(--tz-text) !important;
-  -webkit-text-fill-color: var(--tz-text) !important;
-  text-shadow: none !important;
-  box-shadow: var(--tz-shadow-raised) !important;
-  transition: transform .16s ease, box-shadow .16s ease !important;
-}
-html[data-theme="dark"] body .app-layout .app-content :is(
-  button:not(.danger):not(.reject):not(.delete):not(.remove):not(.feature-danger-button),
-  .btn:not(.danger):not(.reject):not(.delete):not(.remove):not(.feature-danger-button),
-  a[role="button"],[role="tab"],[role="switch"],summary,
-  .social-profile-tabs a,.groups-category-chips a,
-  nav[aria-label] a,nav[aria-label] button
-) {
-  background: linear-gradient(145deg,
-    color-mix(in srgb, var(--tz-lavender-light) 85%, #000 15%),
-    color-mix(in srgb, var(--tz-pink-light) 85%, #000 15%)) !important;
-}
-html body .app-layout .app-content :is(button,a[role="button"],summary):hover {
-  transform: translateY(-1px);
-  box-shadow: 0 5px 0 rgba(72,63,80,.11), 0 9px 17px rgba(58,52,65,.13), 0 1px 0 rgba(255,255,255,.4) inset !important;
-}
-html body .app-layout .app-content :is(button,a[role="button"],summary):active {
-  transform: translateY(1px);
-  box-shadow: inset 0 2px 4px rgba(58,52,65,.12) !important;
-}
-html body .app-layout .app-content :is(button,a,summary,input,select,textarea,[role="tab"]):focus-visible {
-  outline: 2px solid var(--tz-focus) !important;
-  outline-offset: 3px !important;
+html body .app-layout .app-content :is(h1, h2, h3, h4, p, li, label, strong, small, time) {
+  color: var(--tz-text);
+  text-shadow: none;
 }
 
-/* Navigation tabs and selected states use the palette, never plum fills. */
-html body .app-layout :is(
-  nav[aria-label="Main navigation"],nav[aria-label="Mobile navigation"],
-  nav[aria-label="More community destinations"],nav[aria-label="Additional destinations and page controls"],
-  .community-nav-section,.mobile-more-panel
-) {
-  background: var(--tz-surface) !important;
-  background-image: none !important;
-  border-color: var(--tz-border) !important;
-  color: var(--tz-text) !important;
-}
-html body .app-layout :is(
-  nav[aria-label="Main navigation"] a,nav[aria-label="Mobile navigation"] a,
-  nav[aria-label="Mobile navigation"] button,nav[aria-label="More community destinations"] a,
-  nav[aria-label="More community destinations"] button,
-  nav[aria-label="Additional destinations and page controls"] a,
-  nav[aria-label="Additional destinations and page controls"] button
-) {
-  background: var(--tz-surface) !important;
-  background-image: none !important;
-  border-color: var(--tz-border) !important;
-  color: var(--tz-text) !important;
-  -webkit-text-fill-color: var(--tz-text) !important;
-  box-shadow: 0 2px 7px rgba(58,52,65,.07) !important;
-}
-html body .app-layout :is(
-  nav[aria-label="Main navigation"] a[aria-current="page"],
-  nav[aria-label="Mobile navigation"] a[aria-current="page"],
-  nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
-  nav[aria-label="More community destinations"] a[aria-current="page"],
-  nav[aria-label="Additional destinations and page controls"] a[aria-current="page"]
-) {
-  background: var(--tz-lavender-light) !important;
-  background-image: none !important;
-  border-color: var(--tz-accent) !important;
-  color: var(--tz-text) !important;
-}
-html[data-theme="dark"] body .app-layout :is(
-  nav[aria-label="Main navigation"] a[aria-current="page"],
-  nav[aria-label="Mobile navigation"] a[aria-current="page"],
-  nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
-  nav[aria-label="More community destinations"] a[aria-current="page"],
-  nav[aria-label="Additional destinations and page controls"] a[aria-current="page"]
-) {
-  background: color-mix(in srgb, var(--tz-lavender-light) 85%, #000 15%) !important;
+html body .app-layout .app-content :is(.muted, .field-help, .form-hint, .helper-text, .post-meta, .post-date, .post-time, .conversation-time, .event-meta, .story-expiry) {
+  color: var(--tz-muted);
 }
 
-/* The approved light palette is intentionally soft, never pure white.
-   Dark Mode applies the same 0.85 multiplier to each non-text surface colour. */
-html body .app-layout .app-content :is(h1,h2,h3,h4,p,li,label,strong,small,time,span) {
-  text-shadow: none !important;
-}
-html body .app-layout .app-content :is(h1,h2,h3,h4,p,li,label,strong,small,time) {
-  color: var(--tz-text) !important;
-  -webkit-text-fill-color: var(--tz-text) !important;
-}
-html body .app-layout .app-content :is(.muted,.field-help,.form-hint,.helper-text,.post-meta,.post-date,.post-time,.conversation-time,.event-meta,.story-expiry) {
-  color: var(--tz-muted) !important;
-  -webkit-text-fill-color: var(--tz-muted) !important;
-}
-html[data-theme="dark"] body .app-layout .app-content :is(h1,h2,h3,h4,p,li,label,strong,small,time,span,.muted,.field-help) {
-  color: #28262d !important;
-  -webkit-text-fill-color: #28262d !important;
+html body .app-layout .app-content :is(input, select, textarea, button, a, [role="tab"]):focus-visible {
+  outline: 2px solid var(--tz-focus);
+  outline-offset: 3px;
 }
 
-/* Preserve photos, video, avatars, story artwork, status indicators and call UI. */
-html body .app-layout .app-content :is(img,video,canvas,iframe,svg,.avatar,.post-photo,.story-media,.premium-product-gallery) {
-  background-color: transparent !important;
-  background-image: none !important;
+/* Preserve all media, status colours, destructive actions and active call surfaces. */
+html body .app-layout .app-content :is(img, video, canvas, iframe, svg) {
+  background-color: transparent;
+  background-image: none;
 }
-body.tizibane-call-active .app-layout { background: initial !important; }
 
 @media (prefers-reduced-motion: reduce) {
-  html body .app-layout *,html body .app-layout *::before,html body .app-layout *::after {
+  html body .app-layout .app-content *,
+  html body .app-layout .app-content *::before,
+  html body .app-layout .app-content *::after {
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
   }
-}
-
-
-/* High-specificity final pass: defeat earlier legacy !important palette rules. */
-html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .welcome,.composer,.home-composer,.post-card,.profile-editor,.person-card,
-  .notification-card,.conversation-card,.conversation-heading,.group-card,.event-card,
-  .empty-state,.premium-hero,.premium-audience-card,.premium-individual-card,
-  .premium-package,.premium-process,.premium-bottom-cta,.premium-product-card,
-  .premium-empty-market,.premium-admin-heading,.premium-admin-form,.premium-admin-list,
-  .premium-admin-item,.premium-admin-shortcut,.module-section,.module,.theme-settings-card,
-  .people-search-panel,.messages-titlebar,.messages-workspace,.messages-sidebar,
-  .messages-chat-pane,.messages-selected-heading,.social-profile-editor,
-  .social-profile-preview,.social-profile-about,.social-profile-edit-details,
-  .stories-create-panel,.feature-announcement-card,.feature-admin-form-card,
-  .feature-admin-list,.feature-admin-item,.feature-activity-row,.messages-start-hero,
-  .messages-chat-placeholder,.messages-list-empty,.social-profile-post,.social-profile-story,
-  .member-profile-hero,.member-profile-bio,.story-card,.spotlight-audit-card
-) {
-  background: var(--tz-surface-raised) !important;
-  background-image: none !important;
-  border-color: var(--tz-border) !important;
-  color: var(--tz-text) !important;
-  box-shadow: var(--tz-shadow) !important;
-}
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .welcome,.composer,.home-composer,.post-card,.profile-editor,.person-card,
-  .notification-card,.conversation-card,.conversation-heading,.group-card,.event-card,
-  .empty-state,.premium-hero,.premium-audience-card,.premium-individual-card,
-  .premium-package,.premium-process,.premium-bottom-cta,.premium-product-card,
-  .premium-empty-market,.premium-admin-heading,.premium-admin-form,.premium-admin-list,
-  .premium-admin-item,.premium-admin-shortcut,.module-section,.module,.theme-settings-card,
-  .people-search-panel,.messages-titlebar,.messages-workspace,.messages-sidebar,
-  .messages-chat-pane,.messages-selected-heading,.social-profile-editor,
-  .social-profile-preview,.social-profile-about,.social-profile-edit-details,
-  .stories-create-panel,.feature-announcement-card,.feature-admin-form-card,
-  .feature-admin-list,.feature-admin-item,.feature-activity-row,.messages-start-hero,
-  .messages-chat-placeholder,.messages-list-empty,.social-profile-post,.social-profile-story,
-  .member-profile-hero,.member-profile-bio,.story-card,.spotlight-audit-card
-) {
-  background: var(--tz-surface-raised) !important;
-  background-image: none !important;
-  border-color: var(--tz-border) !important;
-  color: #28262d !important;
-  box-shadow: var(--tz-shadow) !important;
-}
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
-  nav[aria-label="Main navigation"],nav[aria-label="Mobile navigation"],
-  nav[aria-label="More community destinations"],nav[aria-label="Additional destinations and page controls"],
-  .community-nav-section,.mobile-more-panel
-) {
-  background: var(--tz-surface) !important;
-  background-image: none !important;
-  border-color: var(--tz-border) !important;
-  color: #28262d !important;
-}
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
-  nav[aria-label="Main navigation"] a,nav[aria-label="Mobile navigation"] a,
-  nav[aria-label="Mobile navigation"] button,nav[aria-label="More community destinations"] a,
-  nav[aria-label="More community destinations"] button,
-  nav[aria-label="Additional destinations and page controls"] a,
-  nav[aria-label="Additional destinations and page controls"] button
-) {
-  background: var(--tz-surface) !important;
-  background-image: none !important;
-  border-color: var(--tz-border) !important;
-  color: #28262d !important;
-  -webkit-text-fill-color: #28262d !important;
-}
-
-
-/* Match the established sculpting selector weight so old purple button faces cannot win. */
-html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-  button:not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button),
-  .btn:not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button),
-  a[role="button"],[role="tab"],[role="switch"],summary
-) {
-  border-color: var(--tz-border) !important;
-  border-radius: 16px !important;
-  background: linear-gradient(145deg, var(--tz-lavender-light), var(--tz-pink-light)) !important;
-  background-image: linear-gradient(145deg, var(--tz-lavender-light), var(--tz-pink-light)) !important;
-  color: var(--tz-text) !important;
-  -webkit-text-fill-color: var(--tz-text) !important;
-  text-shadow: none !important;
-  box-shadow: var(--tz-shadow-raised) !important;
-}
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-  button:not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button),
-  .btn:not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button),
-  a[role="button"],[role="tab"],[role="switch"],summary
-) {
-  border-color: var(--tz-border) !important;
-  border-radius: 16px !important;
-  background: linear-gradient(145deg,
-    color-mix(in srgb, var(--tz-lavender-light) 85%, #000 15%),
-    color-mix(in srgb, var(--tz-pink-light) 85%, #000 15%)) !important;
-  background-image: linear-gradient(145deg,
-    color-mix(in srgb, var(--tz-lavender-light) 85%, #000 15%),
-    color-mix(in srgb, var(--tz-pink-light) 85%, #000 15%)) !important;
-  color: #28262d !important;
-  -webkit-text-fill-color: #28262d !important;
-  text-shadow: none !important;
-  box-shadow: var(--tz-shadow-raised) !important;
-}
-
-
-/* The user confirmed this palette applies to the entire product, including Welcome and Sign-in.
-   Only colour/surface treatments change here; their locked layout and content remain intact. */
-html:not([data-theme="dark"]) body main.tizibane-landing {
-  color: #302d35 !important;
-  background: linear-gradient(125deg,#fbf4f6 0%,#f6eaf1 43%,#f0edf6 72%,#edf3f8 100%) !important;
-  background-image: linear-gradient(125deg,#fbf4f6 0%,#f6eaf1 43%,#f0edf6 72%,#edf3f8 100%) !important;
-}
-html:not([data-theme="dark"]) body main.tizibane-landing header.topbar,
-html:not([data-theme="dark"]) body main.tizibane-landing > .landing-contacts,
-html:not([data-theme="dark"]) body main.tizibane-landing .landing-contact-panel,
-html:not([data-theme="dark"]) body main.tizibane-landing a[class*="featureCard"] {
-  background: #f4edf3 !important;
-  background-image: none !important;
-  border-color: #d9cfdf !important;
-  color: #302d35 !important;
-  box-shadow: 0 4px 12px rgba(58,52,65,.09) !important;
-}
-html:not([data-theme="dark"]) body main.tizibane-landing :is(
-  a[class*="signInButton"],a[class*="spotlightButton"],
-  .welcome-top-actions .btn,.landing-contact > summary
-) {
-  background: linear-gradient(145deg,#e5deef,#eedce8) !important;
-  border: 1px solid #d9cfdf !important;
-  color: #302d35 !important;
-  -webkit-text-fill-color: #302d35 !important;
-  box-shadow: 0 4px 0 rgba(72,63,80,.10),0 7px 15px rgba(58,52,65,.11),0 1px 0 rgba(255,255,255,.38) inset !important;
-}
-html:not([data-theme="dark"]) body main.tizibane-landing :is(
-  .featureCopy,.landing-contact-panel
-) {
-  background: #f4edf3 !important;
-  color: #302d35 !important;
-}
-html:not([data-theme="dark"]) body main.tizibane-landing :is(
-  .featureCopy h3,.featureCopy p,.featureLink,.brand,.brand small
-) {
-  color: #302d35 !important;
-  -webkit-text-fill-color: #302d35 !important;
-}
-html:not([data-theme="dark"]) body main.tizibane-landing .hero-art-photo {
-  border-color: #e5deef !important;
-  background-color: #e1ebf4 !important;
-  box-shadow: 0 12px 30px rgba(58,52,65,.12) !important;
-}
-
-/* Sign-in page: replace the legacy dark-green/white card treatment with the same palette. */
-html:not([data-theme="dark"]) body .auth-wrap.login-page {
-  background: linear-gradient(125deg,#fbf4f6 0%,#f6eaf1 43%,#f0edf6 72%,#edf3f8 100%) !important;
-  color: #302d35 !important;
-}
-html:not([data-theme="dark"]) body .auth-wrap.login-page .auth-card {
-  background: #f4edf3 !important;
-  background-image: none !important;
-  border: 1px solid #d9cfdf !important;
-  color: #302d35 !important;
-  box-shadow: 0 8px 24px rgba(58,52,65,.10) !important;
-}
-html:not([data-theme="dark"]) body .auth-wrap.login-page .auth-card :is(h1,h2,h3,p,label,strong,a,.muted) {
-  color: #302d35 !important;
-  -webkit-text-fill-color: #302d35 !important;
-}
-html:not([data-theme="dark"]) body .auth-wrap.login-page .auth-card :is(input,select,textarea) {
-  background: #f6eff5 !important;
-  border-color: #d9cfdf !important;
-  color: #302d35 !important;
-  -webkit-text-fill-color: #302d35 !important;
-  caret-color: #302d35 !important;
-  box-shadow: inset 0 1px 2px rgba(58,52,65,.045) !important;
-}
-html:not([data-theme="dark"]) body .auth-wrap.login-page .auth-card .btn {
-  background: linear-gradient(145deg,#e5deef,#eedce8) !important;
-  border: 1px solid #d9cfdf !important;
-  color: #302d35 !important;
-  -webkit-text-fill-color: #302d35 !important;
-  box-shadow: 0 4px 0 rgba(72,63,80,.10),0 7px 15px rgba(58,52,65,.11) !important;
-}
-
-/* Dark Welcome and Sign-in are the same approved surfaces at 85% brightness;
-   only text stays bright white. */
-html[data-theme="dark"] body main.tizibane-landing {
-  color: #28262d !important;
-  background: linear-gradient(125deg,
-    color-mix(in srgb,#fbf4f6 85%,#000 15%) 0%,
-    color-mix(in srgb,#f6eaf1 85%,#000 15%) 43%,
-    color-mix(in srgb,#f0edf6 85%,#000 15%) 72%,
-    color-mix(in srgb,#edf3f8 85%,#000 15%) 100%) !important;
-}
-html[data-theme="dark"] body main.tizibane-landing :is(
-  header.topbar,>.landing-contacts,.landing-contact-panel,a[class*="featureCard"],.featureCopy
-) {
-  background: color-mix(in srgb,#f4edf3 85%,#000 15%) !important;
-  background-image: none !important;
-  border-color: color-mix(in srgb,#d9cfdf 85%,#000 15%) !important;
-  color: #28262d !important;
-  -webkit-text-fill-color: #28262d !important;
-  box-shadow: 0 4px 12px rgba(0,0,0,.10) !important;
-}
-html[data-theme="dark"] body main.tizibane-landing :is(
-  a[class*="signInButton"],a[class*="spotlightButton"],
-  .welcome-top-actions .btn,.landing-contact > summary
-) {
-  background: linear-gradient(145deg,
-    color-mix(in srgb,#e5deef 85%,#000 15%),
-    color-mix(in srgb,#eedce8 85%,#000 15%)) !important;
-  border-color: color-mix(in srgb,#d9cfdf 85%,#000 15%) !important;
-  color: #28262d !important;
-  -webkit-text-fill-color: #28262d !important;
-}
-html[data-theme="dark"] body main.tizibane-landing :is(
-  .featureCopy h3,.featureCopy p,.featureLink,.brand,.brand small
-) {
-  color: #28262d !important;
-  -webkit-text-fill-color: #28262d !important;
-}
-html[data-theme="dark"] body .auth-wrap.login-page {
-  background: linear-gradient(125deg,
-    color-mix(in srgb,#fbf4f6 85%,#000 15%) 0%,
-    color-mix(in srgb,#f6eaf1 85%,#000 15%) 43%,
-    color-mix(in srgb,#f0edf6 85%,#000 15%) 72%,
-    color-mix(in srgb,#edf3f8 85%,#000 15%) 100%) !important;
-  color: #28262d !important;
-}
-html[data-theme="dark"] body .auth-wrap.login-page .auth-card {
-  background: color-mix(in srgb,#f4edf3 85%,#000 15%) !important;
-  background-image: none !important;
-  border-color: color-mix(in srgb,#d9cfdf 85%,#000 15%) !important;
-  color: #28262d !important;
-  box-shadow: 0 8px 24px rgba(0,0,0,.12) !important;
-}
-html[data-theme="dark"] body .auth-wrap.login-page .auth-card :is(h1,h2,h3,p,label,strong,a,.muted) {
-  color: #28262d !important;
-  -webkit-text-fill-color: #28262d !important;
-}
-html[data-theme="dark"] body .auth-wrap.login-page .auth-card :is(input,select,textarea) {
-  background: color-mix(in srgb,#f6eff5 85%,#000 15%) !important;
-  border-color: color-mix(in srgb,#d9cfdf 85%,#000 15%) !important;
-  color: #28262d !important;
-  -webkit-text-fill-color: #28262d !important;
-  caret-color: #28262d !important;
-  color-scheme: dark !important;
-}
-html[data-theme="dark"] body .auth-wrap.login-page .auth-card .btn {
-  background: linear-gradient(145deg,
-    color-mix(in srgb,#e5deef 85%,#000 15%),
-    color-mix(in srgb,#eedce8 85%,#000 15%)) !important;
-  border-color: color-mix(in srgb,#d9cfdf 85%,#000 15%) !important;
-  color: #28262d !important;
-  -webkit-text-fill-color: #28262d !important;
 }
