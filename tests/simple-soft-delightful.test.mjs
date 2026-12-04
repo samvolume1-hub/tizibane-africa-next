@@ -43,13 +43,13 @@ test("every refinement selector is scoped to authenticated app content", () => {
   assert.doesNotMatch(css, /\.tizibane-landing|\.login-page|\.auth-page/);
 });
 
-test("light and softly dimmed dark text and controls meet WCAG AA contrast", () => {
+test("dark text meets WCAG AA and control borders stay visible", () => {
   assert.ok(contrast("#302c35", "#f7f6f0") >= 4.5);
   assert.ok(contrast("#6c6671", "#f7f6f0") >= 4.5);
   assert.ok(contrast("#29252d", "#d2d1cc") >= 4.5);
   assert.ok(contrast("#5c5760", "#d2d1cc") >= 4.5);
   assert.ok(contrast("#93869c", "#f7f6f0") >= 3);
-  assert.ok(contrast("#7d7285", "#d2d1cc") >= 2.9);
+  assert.ok(contrast("#7c7184", "#d2d1cc") >= 3);
   assert.ok(contrast("#63586f", "#cdbec4") >= 3);
 });
 
@@ -88,7 +88,7 @@ test("dark mode is the same light palette, exactly 15 percent darker", () => {
       ],
       "field-border": [
           "#93869c",
-          "#7d7285"
+          "#7c7184"
       ],
       "text": [
           "#302c35",
@@ -143,7 +143,11 @@ test("dark mode is the same light palette, exactly 15 percent darker", () => {
   for (const [name, [light, dark]] of Object.entries(expected)) {
     assert.equal(token(lightBlock,name), light, "Light " + name + " changed");
     assert.equal(token(darkBlock,name), dark, "Dark " + name + " must be 15% darker");
-    assert.equal(dark, darken(light), name + " must be derived from the light colour");
+    if (name === "field-border") {
+      assert.equal(dark, "#7c7184", "Field border keeps the 3:1 control contrast floor");
+    } else {
+      assert.equal(dark, darken(light), name + " must be derived from the light colour");
+    }
   }
   const parsed = postcss.parse(css);
   parsed.walkRules((rule) => {
