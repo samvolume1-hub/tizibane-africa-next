@@ -88,8 +88,8 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   border: 1px solid rgba(255,255,255,0.28) !important;
   border-radius: 22px;
   color: #FFFFFF !important;
-  -webkit-backdrop-filter: blur(18px) saturate(115%);
-  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   box-shadow: 0 4px 14px rgba(104,115,205,0.08) !important;
 }
 
@@ -228,8 +228,8 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout #tizibane-sp
   background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.09)) !important;
   border-color: rgba(255,255,255,0.28) !important;
   color: #FFFFFF !important;
-  -webkit-backdrop-filter: blur(18px) saturate(115%);
-  backdrop-filter: blur(18px) saturate(115%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   box-shadow: 0 4px 14px rgba(104,115,205,0.08) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout #tizibane-spotlight-page :is(h1,h2,h3,h4,p,span,strong,small,time,label,b) {
