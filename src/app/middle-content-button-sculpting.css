@@ -724,6 +724,40 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 }
 
 
+
+/* Dark mode is the exact light palette, gently reduced by 10%.
+   Keep the same hues, contrast relationships and component language. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
+  --tz-accent: #6a5e74;
+  --tz-accent-strong: #5c5167;
+  --tz-accent-soft: #d9cacf;
+  --tz-surface: #deddd8;
+  --tz-surface-raised: #e6e5e5;
+  --tz-border: #c4bfd2;
+  --tz-field-border: #857987;
+  --tz-text: #2b2830;
+  --tz-muted: #615c66;
+  --tz-focus: #6b6176;
+  --tz-button-primary-top: #b1abbf;
+  --tz-button-primary-bottom: #a69bb3;
+  --tz-button-primary-border: #5c5167;
+  --tz-button-primary-text: #2b2830;
+  --tz-button-secondary-top: #e6e5e5;
+  --tz-button-secondary-bg: #d9cacf;
+  --tz-button-secondary-border: #7c7186;
+  --tz-button-secondary-text: #3d3644;
+  --tz-button-focus: #6b6176;
+  --tz-button-shadow:
+    0 3px 0 rgba(55, 47, 63, .12),
+    0 5px 11px rgba(55, 47, 63, .10),
+    0 1px 0 rgba(255,255,255,.65) inset;
+  --tz-button-shadow-hover:
+    0 4px 0 rgba(55, 47, 63, .13),
+    0 7px 13px rgba(55, 47, 63, .13),
+    0 1px 0 rgba(255,255,255,.70) inset;
+  color: var(--tz-text);
+}
+
 /* TIZIBANE — Simple, Soft & Delightful refinement
    Authenticated application only. Public Welcome and Sign-in/Login are outside
    .app-layout and are intentionally untouched. Presentation and microcopy only:
@@ -761,37 +795,7 @@ body:not(.tizibane-call-active) .app-layout {
   color: var(--tz-text);
 }
 
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
-  --tz-accent: #756782;
-  --tz-accent-strong: #665a72;
-  --tz-accent-soft: #d9cacf;
-  --tz-surface: #deddd8;
-  --tz-surface-raised: #e6e5e5;
-  --tz-border: #c5bfd2;
-  --tz-field-border: #857987;
-  --tz-text: #302c35;
-  --tz-muted: #625b66;
-  --tz-focus: #756782;
-  --tz-button-radius: 16px;
-  --tz-button-primary-top: #b1abbf;
-  --tz-button-primary-bottom: #a69bb3;
-  --tz-button-primary-border: #857987;
-  --tz-button-primary-text: #302c35;
-  --tz-button-secondary-top: #d9cacf;
-  --tz-button-secondary-bg: #d9cacf;
-  --tz-button-secondary-border: #c5bfd2;
-  --tz-button-secondary-text: #443c4b;
-  --tz-button-focus: #c5bfd2;
-  --tz-button-shadow:
-    0 3px 0 rgba(0,0,0,.22),
-    0 5px 11px rgba(0,0,0,.20),
-    0 1px 0 rgba(255,255,255,.10) inset;
-  --tz-button-shadow-hover:
-    0 4px 0 rgba(0,0,0,.24),
-    0 7px 13px rgba(0,0,0,.24),
-    0 1px 0 rgba(255,255,255,.13) inset;
-  color: var(--tz-text);
-}
+
 
 /* Main content surfaces: softer corners, quiet edges, one restrained shadow. */
 body:not(.tizibane-call-active) .app-layout .app-content :is(
@@ -807,18 +811,7 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
   color: var(--tz-text) !important;
   box-shadow: 0 3px 10px rgba(45, 39, 52, .065) !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .profile-editor, .post-card, .person-card, .notification-card,
-  .conversation-card, .conversation-heading, .group-card, .event-card,
-  .empty-state, .premium-admin-form, .premium-admin-list, .message-composer,
-  .module-section, .module, .theme-settings-card, .people-search-panel,
-  .composer, .home-composer
-) {
-  border-color: #c5bfd2 !important;
-  background: #e6e5e5 !important;
-  color: #302c35 !important;
-  box-shadow: 0 3px 10px rgba(45, 39, 52, .08) !important;
-}
+
 
 /* Gentle form fields with clear focus and readable placeholder text. */
 body:not(.tizibane-call-active) .app-layout .app-content :is(
@@ -838,14 +831,7 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(input:not([type="fi
   outline: 2px solid var(--tz-focus) !important;
   outline-offset: 2px !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
-  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="color"]), select, textarea
-) {
-  border-color: var(--tz-field-border) !important;
-  background: #deddd8 !important;
-  color: #302c35 !important;
-  color-scheme: light;
-}
+
 
 /* Soften navigation colours only. Preserve its existing positions, sizes,
    destinations, labels, spacing, responsive rules and touch targets. */
@@ -873,29 +859,8 @@ body:not(.tizibane-call-active) .app-layout :is(
   color: #443c4b !important;
   -webkit-text-fill-color: #443c4b !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
-  nav[aria-label="Main navigation"] a,
-  nav[aria-label="Mobile navigation"] a,
-  nav[aria-label="Mobile navigation"] button,
-  nav[aria-label="More community destinations"] a,
-  nav[aria-label="More community destinations"] button
-) {
-  border-color: #c5bfd2 !important;
-  background: #deddd8 !important;
-  color: #625b66 !important;
-  -webkit-text-fill-color: #625b66 !important;
-}
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
-  nav[aria-label="Main navigation"] a[aria-current="page"],
-  nav[aria-label="Mobile navigation"] a[aria-current="page"],
-  nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
-  nav[aria-label="More community destinations"] a[aria-current="page"]
-) {
-  border-color: #8a7d95 !important;
-  background: #c5bfd2 !important;
-  color: #302c35 !important;
-  -webkit-text-fill-color: #302c35 !important;
-}
+
+
 
 /* Keep content calm and legible in both themes without dimming important copy. */
 body:not(.tizibane-call-active) .app-layout .app-content :is(h1,h2,h3,h4) {
@@ -904,10 +869,7 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(h1,h2,h3,h4) {
 body:not(.tizibane-call-active) .app-layout .app-content :is(.muted,.field-help,.empty-state p,.module p) {
   color: var(--tz-muted) !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(.muted,.field-help,.empty-state p,.module p) {
-  color: #625b66 !important;
-  -webkit-text-fill-color: #625b66 !important;
-}
+
 
 /* Keep images natural; round the frame without cropping or stretching media. */
 body:not(.tizibane-call-active) .app-layout .app-content .post-photo {
@@ -939,17 +901,7 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
   color: var(--tz-text) !important;
   box-shadow: 0 3px 10px rgba(45, 39, 52, .06) !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .welcome, .stories-intro, .group-welcome, .feature-announcement-card,
-  .premium-package, .premium-product-card, .premium-empty-market,
-  .feature-activity-row, .messages-start-hero, .messages-chat-placeholder,
-  .messages-list-empty, .social-profile-post, .social-profile-story
-) {
-  border-color: #c5bfd2 !important;
-  background: linear-gradient(145deg, #e6e5df, #deddd7) !important;
-  color: #302c35 !important;
-  box-shadow: 0 3px 10px rgba(45, 39, 52, .08) !important;
-}
+
 body:not(.tizibane-call-active) .app-layout .app-content :is(
   .welcome, .stories-intro, .group-welcome, .feature-announcement-card,
   .premium-package, .premium-product-card, .premium-empty-market,
@@ -958,15 +910,7 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
 ) :is(h1,h2,h3,h4) {
   color: var(--tz-text) !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .welcome, .stories-intro, .group-welcome, .feature-announcement-card,
-  .premium-package, .premium-product-card, .premium-empty-market,
-  .feature-activity-row, .messages-start-hero, .messages-chat-placeholder,
-  .messages-list-empty, .social-profile-post, .social-profile-story
-) :is(h1,h2,h3,h4,p,small,span,strong) {
-  color: #302c35 !important;
-  -webkit-text-fill-color: #302c35 !important;
-}
+
 
 
 /* Inline-styled notification panels also follow the softer theme. These
@@ -1009,24 +953,10 @@ body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboardi
   color: #76541f !important;
   -webkit-text-fill-color: #76541f !important;
 }
-html[data-theme="dark"] body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] {
-  border-color: #c5bfd2 !important;
-  background: linear-gradient(145deg, #e6e5df, #deddd7) !important;
-  color: #302c35 !important;
-  box-shadow: 0 8px 24px rgba(45, 39, 52, .10) !important;
-}
-html[data-theme="dark"] body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] :is(h2,p,span):not(button *) {
-  color: #302c35 !important;
-  -webkit-text-fill-color: #302c35 !important;
-}
-html[data-theme="dark"] body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] button[aria-label] {
-  color: #625b66 !important;
-  -webkit-text-fill-color: #625b66 !important;
-}
-html[data-theme="dark"] body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] p[role="status"] {
-  color: #e5c68f !important;
-  -webkit-text-fill-color: #e5c68f !important;
-}
+
+
+
+
 
 /* Notification and sound settings cards retain their controls and copy,
    but replace the saturated plum inline surfaces with calm theme surfaces. */
@@ -1068,28 +998,10 @@ body:not(.tizibane-call-active) .app-layout [aria-labelledby="push-notifications
 body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] input {
   accent-color: #756782 !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="push-notifications-title"],
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] {
-  border-color: #c5bfd2 !important;
-  background: linear-gradient(145deg, #e6e5df, #deddd7) !important;
-  color: #302c35 !important;
-  box-shadow: 0 3px 10px rgba(45, 39, 52, .08) !important;
-}
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="push-notifications-title"] :is(h2,p,span,strong,small,label):not(button *),
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] :is(h2,p,span,strong,small,label):not(button *) {
-  color: #302c35 !important;
-  -webkit-text-fill-color: #302c35 !important;
-}
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="push-notifications-title"] :is(p,small):not([role="status"]),
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] :is(p,small):not([role="status"]) {
-  color: #625b66 !important;
-  -webkit-text-fill-color: #625b66 !important;
-}
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] label,
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound-title"] div:has(> input[type="range"]) {
-  border-color: #c5bfd2 !important;
-  background: #e6d5db !important;
-}
+
+
+
+
 
 
 /* Bring the remaining message workspace surfaces into the same calm palette. */
@@ -1103,15 +1015,7 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
   color: var(--tz-text) !important;
   box-shadow: 0 3px 10px rgba(45, 39, 52, .06) !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .messages-titlebar, .messages-workspace, .messages-sidebar,
-  .messages-chat-pane, .messages-selected-heading
-) {
-  border-color: #c5bfd2 !important;
-  background: #e6e5e5 !important;
-  color: #302c35 !important;
-  box-shadow: 0 3px 10px rgba(45, 39, 52, .08) !important;
-}
+
 
 /* Profile editing and profile information use soft panels, not saturated blocks. */
 body:not(.tizibane-call-active) .app-layout .app-content :is(
@@ -1125,26 +1029,13 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
   color: var(--tz-text) !important;
   box-shadow: 0 3px 10px rgba(45, 39, 52, .06) !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .social-profile-editor, .social-profile-preview, .social-profile-about,
-  .social-profile-edit-details, .stories-create-panel, .premium-admin-item,
-  .premium-admin-heading
-) {
-  border-color: #c5bfd2 !important;
-  background: #e6e5e5 !important;
-  color: #302c35 !important;
-  box-shadow: 0 3px 10px rgba(45, 39, 52, .08) !important;
-}
+
 body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats {
   border-color: var(--tz-field-border) !important;
   border-radius: 16px !important;
   background: var(--tz-surface) !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats,
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats div {
-  border-color: #c5bfd2 !important;
-  background: #deddd8 !important;
-}
+
 
 /* Theme previews now show the softer palette instead of the older pink-purple. */
 body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button {
@@ -1171,15 +1062,8 @@ body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-check,
 body:not(.tizibane-call-active) .app-layout .nav-illustration[data-icon="settings"]::before {
   color: #756782 !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button {
-  border-color: #8a7d95 !important;
-  background: #deddd8 !important;
-  color: #302c35 !important;
-}
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button.is-selected {
-  border-color: #8a7d95 !important;
-  background: #c5bfd2 !important;
-}
+
+
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-preview-dark {
   border-color: #3b3942 !important;
   background: #19191f !important;
@@ -1208,16 +1092,7 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
   color: var(--tz-text) !important;
   box-shadow: 0 3px 10px rgba(45, 39, 52, .065) !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .premium-audience-card, .premium-process, .premium-bottom-cta,
-  .feature-admin-form-card, .feature-admin-list, .feature-admin-item,
-  .premium-admin-shortcut
-) {
-  border-color: #c5bfd2 !important;
-  background: #e6e5e5 !important;
-  color: #302c35 !important;
-  box-shadow: 0 3px 10px rgba(45, 39, 52, .08) !important;
-}
+
 body:not(.tizibane-call-active) .app-layout .app-content :is(
   .premium-audience-card, .premium-process, .premium-bottom-cta,
   .feature-admin-form-card, .feature-admin-list, .feature-admin-item,
