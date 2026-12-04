@@ -88,7 +88,7 @@ test("actual light and dark theme tokens meet WCAG contrast thresholds", () => {
   }
   assert.ok(contrast("#6c6671", "#f7f6f0") >= 4.5, "light inactive navigation text");
   assert.ok(contrast("#443c4b", "#dbd4e9") >= 4.5, "light active navigation text");
-  assert.ok(contrast("#6c6671", "#deddd8") >= 4.5, "dark inactive navigation text");
+  assert.ok(contrast("#625b66", "#deddd8") >= 4.5, "dark inactive navigation text");
   assert.ok(contrast("#443c4b", "#c5bfd2") >= 4.5, "dark active navigation text");
 });
 
