@@ -369,3 +369,13 @@ test("message workspace text and bubble colours stay consistent with the shared 
   assert.match(audit, /message-bubble :is\(p,span,strong\)[\s\S]*?color: #d9d9d9/);
   assert.ok(contrast("#d9d9d9", "#0f1612") >= 4.5);
 });
+
+
+test("Groups category filters and search controls retain selected and readable states", () => {
+  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* Groups filters and search controls"));
+  assert.match(audit, /groups-category-chips\] a\[aria-current="page"\][\s\S]*?background: #76145c/);
+  assert.match(audit, /groups-search-row[\s\S]*?background: #d0ccc8/);
+  assert.match(audit, /color: #d9d9d9 !important/);
+  assert.ok(contrast("#d9d9d9", "#76145c") >= 4.5);
+  assert.ok(contrast("#29252d", "#d0ccc8") >= 4.5);
+});
