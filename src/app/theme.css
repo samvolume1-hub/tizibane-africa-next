@@ -44,7 +44,7 @@ html[data-theme="dark"] .app-layout .community-nav-section .side-nav a.active,
 html[data-theme="dark"] .app-layout .community-nav-section .side-nav a:hover,
 html[data-theme="dark"] .app-layout .mobile-bottom-nav > a.active,
 html[data-theme="dark"] .app-layout .mobile-more-panel > a.active {
-  background: linear-gradient(145deg, #68408b, #48265f) !important;
+  background: linear-gradient(145deg, #e5deef, #f4edf3) !important;
   border-color: #bd91d8 !important;
   color: #fff !important;
 }
@@ -71,8 +71,8 @@ html[data-theme="dark"] .app-layout .app-content :is(input:not([type="file"]),se
 html[data-theme="dark"] .app-layout .app-content .composer textarea,
 html[data-theme="dark"] .app-layout .app-content .message-composer textarea,
 html[data-theme="dark"] .app-layout .app-content .comment-form input {
-  background: #160f20 !important;
-  border-color: #634a72 !important;
+  background: #f4edf3 !important;
+  border-color: #d9cfdf !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   caret-color: #fff !important;
@@ -84,8 +84,8 @@ html[data-theme="dark"] .app-layout .app-content :is(input,textarea,select)::pla
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .app-content .welcome {
-  background: linear-gradient(120deg, #48263f, #3b2148 58%, #302044) !important;
-  border-color: #765078 !important;
+  background: linear-gradient(120deg, #48263f, #f4edf3 58%, #f4edf3) !important;
+  border-color: #d9cfdf !important;
 }
 html[data-theme="dark"] .app-layout .app-content .welcome :is(h1,h2,h3,p,.eyebrow) {
   color: #fff !important;
@@ -93,7 +93,7 @@ html[data-theme="dark"] .app-layout .app-content .welcome :is(h1,h2,h3,p,.eyebro
 }
 html[data-theme="dark"] .app-layout .app-content .composer,
 html[data-theme="dark"] .app-layout .app-content .home-composer {
-  background: linear-gradient(145deg, #4b2944, #38203f) !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
   border-color: #805273 !important;
 }
 html[data-theme="dark"] .app-layout .app-content .composer :is(h1,h2,h3,p,span,label,.eyebrow,.field-help) {
@@ -102,7 +102,7 @@ html[data-theme="dark"] .app-layout .app-content .composer :is(h1,h2,h3,p,span,l
 }
 html[data-theme="dark"] .app-layout .app-content .composer textarea,
 html[data-theme="dark"] .app-layout .app-content .composer select {
-  background: #28172d !important;
+  background: #f4edf3 !important;
 }
 html[data-theme="dark"] .app-layout .app-content .btn,
 html[data-theme="dark"] .app-layout .app-content button:not(.text-action),
@@ -122,28 +122,28 @@ html[data-theme="dark"] .app-layout .app-content .message-bubble :is(p,span,stro
   -webkit-text-fill-color: #fff !important;
 }
 html[data-theme="dark"] .app-layout .app-content .message-theirs {
-  background: #30213a !important;
-  border-color: #624975 !important;
+  background: #f4edf3 !important;
+  border-color: #d9cfdf !important;
 }
 html[data-theme="dark"] .app-layout .app-content .message-own {
-  background: #52336c !important;
+  background: #f4edf3 !important;
   border-color: #8c67a5 !important;
 }
 html[data-theme="dark"] .app-layout .app-content .conversation-card {
-  background: linear-gradient(145deg, #2b1b36, #24172e) !important;
-  border-color: #5a4168 !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
+  border-color: #d9cfdf !important;
 }
 html[data-theme="dark"] .app-layout .app-content .conversation-card :is(strong,span,p) {
   color: #f5eff9 !important;
   -webkit-text-fill-color: #f5eff9 !important;
 }
 html[data-theme="dark"] .app-layout .app-content .notice {
-  background: #30223a !important;
+  background: #f4edf3 !important;
   border-color: #72548a !important;
   color: #f5eff9 !important;
 }
 html[data-theme="dark"] .app-layout .app-content .feature-announcement-card {
-  background: #29264f !important;
+  background: #f4edf3 !important;
 }
 html[data-theme="dark"] .app-layout .app-content .feature-announcement-card * {
   color: #fff !important;
@@ -159,15 +159,15 @@ html[data-theme="dark"] .app-layout .app-content .premium-product-card * {
 }
 html[data-theme="dark"] .theme-settings-card {
   background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
-  border-color: #624771 !important;
+  border-color: #d9cfdf !important;
 }
 html[data-theme="dark"] .theme-choice-button {
-  background: #1b1224 !important;
-  border-color: #61456f !important;
+  background: #f4edf3 !important;
+  border-color: #d9cfdf !important;
   color: #f8f0fc !important;
 }
 html[data-theme="dark"] .theme-choice-button.is-selected {
-  background: #3d2850 !important;
+  background: #f4edf3 !important;
   border-color: #c09bd8 !important;
 }
 
@@ -181,7 +181,7 @@ html[data-theme="dark"] .theme-choice-button.is-selected {
 .app-layout .nav-illustration[data-icon="settings"]::before {
   content: "⚙";
   display: block;
-  color: #563078;
+  color: #302d35;
   font-size: 20px;
   line-height: 1;
 }
@@ -197,29 +197,29 @@ html[data-theme="dark"] .app-layout .nav-illustration[data-icon="settings"]::bef
   border: 1px solid #e8dfd8;
   border-radius: 18px;
   background: #faf8f6;
-  color: #211a22;
+  color: #302d35;
   box-shadow: 0 8px 22px rgba(48,33,24,.055);
 }
-.theme-settings-copy h2 { margin: 7px 0; font: 800 22px/1.2 Manrope,sans-serif; color: #382438; }
-.theme-settings-copy p { max-width: 650px; margin: 0; color: #665c68; font-size: 13px; line-height: 1.7; }
+.theme-settings-copy h2 { margin: 7px 0; font: 800 22px/1.2 Manrope,sans-serif; color: #302d35; }
+.theme-settings-copy p { max-width: 650px; margin: 0; color: #302d35; font-size: 13px; line-height: 1.7; }
 .theme-choice-group { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .theme-choice-button {
   display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 78px; padding: 12px 14px;
-  border: 1px solid #d9c9df; border-radius: 14px; background: #fff; color: #302632; text-align: left; cursor: pointer;
+  border: 1px solid #d9c9df; border-radius: 14px; background: #fff; color: #302d35; text-align: left; cursor: pointer;
 }
-.theme-choice-button.is-selected { border: 2px solid #70458d; padding: 11px 13px; background: #f5eff9; }
+.theme-choice-button.is-selected { border: 2px solid #d9cfdf; padding: 11px 13px; background: #f5eff9; }
 .theme-choice-button > span:nth-child(2) { display: grid; gap: 4px; min-width: 0; }
 .theme-choice-button strong { font-size: 13px; }
 .theme-choice-button small { color: #756b75; font-size: 11px; }
 .theme-choice-preview { display: grid; flex: 0 0 48px; gap: 4px; width: 48px; height: 48px; padding: 8px; border: 1px solid #d7cbdc; border-radius: 9px; }
 .theme-choice-preview i { display: block; height: 5px; border-radius: 4px; }
-.theme-choice-preview-light { background: #fff8fc; }
-.theme-choice-preview-light i { background: #e6b6cf; }
-.theme-choice-preview-light i:first-child { width: 100%; background: #70458d; }
-.theme-choice-preview-dark { background: #191020; border-color: #614675; }
+.theme-choice-preview-light { background: #eedce8; }
+.theme-choice-preview-light i { background: #eedce8; }
+.theme-choice-preview-light i:first-child { width: 100%; background: #e5deef; }
+.theme-choice-preview-dark { background: #f4edf3; border-color: #d9cfdf; }
 .theme-choice-preview-dark i { background: #6f5681; }
 .theme-choice-preview-dark i:first-child { width: 100%; background: #bd8fd8; }
-.theme-choice-check { margin-left: auto; color: #68408b; font-size: 18px; font-weight: 900; }
+.theme-choice-check { margin-left: auto; color: #302d35; font-size: 18px; font-weight: 900; }
 .theme-settings-note { margin: 0; color: #756b75; font-size: 12px; }
 @media (max-width: 600px) { .theme-settings-card { padding: 17px; } .theme-choice-group { grid-template-columns: 1fr; } }
 
@@ -227,23 +227,23 @@ html[data-theme="dark"] .app-layout .nav-illustration[data-icon="settings"]::bef
 .app-layout .app-content .theme-choice-button {
   border: 1px solid #d9c9df !important;
   background: #ffffff !important;
-  color: #302632 !important;
+  color: #302d35 !important;
   text-shadow: none !important;
   box-shadow: none !important;
   transform: none !important;
 }
 .app-layout .app-content .theme-choice-button.is-selected {
-  border: 2px solid #70458d !important;
+  border: 2px solid #d9cfdf !important;
   background: #f5eff9 !important;
 }
 html[data-theme="dark"] .app-layout .app-content .theme-choice-button {
-  border-color: #61456f !important;
-  background: #1b1224 !important;
+  border-color: #d9cfdf !important;
+  background: #f4edf3 !important;
   color: #f8f0fc !important;
 }
 html[data-theme="dark"] .app-layout .app-content .theme-choice-button.is-selected {
   border-color: #c09bd8 !important;
-  background: #3d2850 !important;
+  background: #f4edf3 !important;
 }
 
 
@@ -284,16 +284,16 @@ html[data-theme="dark"] .app-layout .messages-sidebar .conversation-card .conver
   -webkit-text-fill-color: #f1e8f6 !important;
 }
 html[data-theme="dark"] .app-layout .messages-sidebar .conversation-card {
-  border-bottom-color: #493451 !important;
+  border-bottom-color: #d9cfdf !important;
   background: transparent !important;
 }
 html[data-theme="dark"] .app-layout .messages-sidebar .conversation-card:hover,
 html[data-theme="dark"] .app-layout .messages-sidebar .conversation-card:focus-visible,
 html[data-theme="dark"] .app-layout .messages-sidebar .conversation-card.is-active {
-  background: #392448 !important;
+  background: #f4edf3 !important;
 }
 html[data-theme="dark"] .app-layout .messages-sidebar-heading > span {
-  background: #493451 !important;
+  background: #f4edf3 !important;
   color: #f5eff9 !important;
 }
 html[data-theme="dark"] .app-layout .messages-open-full,
@@ -303,7 +303,7 @@ html[data-theme="dark"] .app-layout .messages-back-to-chats {
   -webkit-text-fill-color: #e8d4f5 !important;
 }
 html[data-theme="dark"] .app-layout .messages-open-full:hover {
-  background: #392448 !important;
+  background: #f4edf3 !important;
 }
 html[data-theme="dark"] .app-layout .conversation-card-copy p,
 html[data-theme="dark"] .app-layout .messages-titlebar p,
@@ -322,10 +322,10 @@ html[data-theme="dark"] .app-layout .community-activity-page .feature-activity-f
   border-color: #d9cfdf !important;
 }
 html[data-theme="dark"] .app-layout .community-activity-page .feature-activity-row {
-  border-bottom-color: #493451 !important;
+  border-bottom-color: #d9cfdf !important;
 }
 html[data-theme="dark"] .app-layout .community-activity-page .feature-activity-icon {
-  background: #493451 !important;
+  background: #f4edf3 !important;
   color: #ead8f5 !important;
 }
 html[data-theme="dark"] .app-layout .community-activity-page .feature-activity-row p,
@@ -354,8 +354,8 @@ html[data-theme="dark"] #tizibane-spotlight-page [class*="reader"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="storyChoice"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="submissionRow"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="submissionPreview"] {
-  background: linear-gradient(145deg, #2b1c36, #f4edf3) !important;
-  border-color: #594267 !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
+  border-color: #d9cfdf !important;
   color: #f5eff9 !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page :is(h1,h2,h3,h4,p,span,strong,small,time,label,b) {
@@ -376,8 +376,8 @@ html[data-theme="dark"] #tizibane-spotlight-page [class*="cardCopy"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="expanded"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="readerTopline"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="topicActions"] {
-  background: #24172e !important;
-  border-color: #594267 !important;
+  background: #f4edf3 !important;
+  border-color: #d9cfdf !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page [class*="headline"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="storyChoiceCopy"],
@@ -385,11 +385,11 @@ html[data-theme="dark"] #tizibane-spotlight-page [class*="readerBody"] {
   color: #f5eff9 !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page [class*="storyChoice"] {
-  background: #30213a !important;
+  background: #f4edf3 !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page [class*="pill"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="storyCount"] {
-  background: #493451 !important;
+  background: #f4edf3 !important;
   border-color: #72558a !important;
 }
 
@@ -399,7 +399,7 @@ html[data-theme="dark"] #tizibane-spotlight-page [class*="reader"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="expanded"],
 html[data-theme="dark"] #tizibane-spotlight-page [class*="reviewSection"] {
   background: #f4edf3 !important;
-  border-color: #594267 !important;
+  border-color: #d9cfdf !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page [class*="cardTrigger"] {
   background: #f4edf3 !important;
@@ -425,8 +425,8 @@ html[data-theme="dark"] .app-layout .app-content :is(.field label,.field small,.
 /* Home and Stories composers: headings, upload guidance and empty states. */
 html[data-theme="dark"] .app-layout .community-home-page .composer,
 html[data-theme="dark"] .app-layout .community-stories-page .story-composer {
-  background: linear-gradient(145deg, #38243f, #291a34) !important;
-  border-color: #765482 !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
+  border-color: #d9cfdf !important;
   color: #f8f2fc !important;
 }
 html[data-theme="dark"] .app-layout .community-home-page .composer :is(h1,h2,h3,h4,p,span,strong,label,small,.eyebrow,.field-help,.home-section-kicker),
@@ -443,8 +443,8 @@ html[data-theme="dark"] .app-layout .community-home-page .empty-state,
 html[data-theme="dark"] .app-layout .community-stories-page .empty-state,
 html[data-theme="dark"] .app-layout.events-page .empty-state,
 html[data-theme="dark"] .app-layout.groups-page .empty-state {
-  background: #24182e !important;
-  border-color: #654b75 !important;
+  background: #f4edf3 !important;
+  border-color: #d9cfdf !important;
   color: #f5eff9 !important;
 }
 html[data-theme="dark"] .app-layout .community-home-page .empty-state :is(h1,h2,h3,p,span,strong),
@@ -458,7 +458,7 @@ html[data-theme="dark"] .app-layout.groups-page .empty-state :is(h1,h2,h3,p,span
 /* My Profile: restore contrast for the member identity, labels and photo controls. */
 html[data-theme="dark"] .app-layout .profile-editor {
   background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
-  border-color: #594267 !important;
+  border-color: #d9cfdf !important;
   color: #f5eff9 !important;
 }
 html[data-theme="dark"] .app-layout .profile-editor :is(strong,span,label,small,p,.field-help,.muted) {
@@ -477,8 +477,8 @@ html[data-theme="dark"] .app-layout .profile-editor :is(.profile-remove-confirm,
 
 /* Official announcements: admin editor and published announcement cards. */
 html[data-theme="dark"] .app-layout .community-feature-page :is(.feature-announcement-card,.feature-admin-form-card,.feature-admin-list) {
-  background: linear-gradient(145deg, #2b1c36, #f4edf3 70%, #f4edf3) !important;
-  border-color: #60496f !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3 70%, #f4edf3) !important;
+  border-color: #d9cfdf !important;
   color: #f5eff9 !important;
   box-shadow: 0 8px 22px rgba(0,0,0,.22) !important;
 }
@@ -493,10 +493,10 @@ html[data-theme="dark"] .app-layout .community-feature-page :is(.feature-admin-f
 html[data-theme="dark"] .app-layout .community-feature-page .feature-announcement-reactions,
 html[data-theme="dark"] .app-layout .community-feature-page .feature-announcement-comments,
 html[data-theme="dark"] .app-layout .community-feature-page .feature-admin-item {
-  border-color: #594267 !important;
+  border-color: #d9cfdf !important;
 }
 html[data-theme="dark"] .app-layout .community-feature-page .feature-reaction {
-  background: #382545 !important;
+  background: #f4edf3 !important;
   border-color: #72558a !important;
   color: #f5eff9 !important;
   -webkit-text-fill-color: #f5eff9 !important;
@@ -509,8 +509,8 @@ html[data-theme="dark"] .app-layout.groups-page .app-content {
   color: #f5eff9 !important;
 }
 html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="shell"] {
-  background: linear-gradient(145deg, #2b1c36, #f4edf3) !important;
-  border-color: #60496f !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
+  border-color: #d9cfdf !important;
   color: #f5eff9 !important;
 }
 html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="shell"] :is(h1,h2,h3,p,span,strong,small,label,summary) {
@@ -522,16 +522,16 @@ html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="s
   -webkit-text-fill-color: #d1c2dc !important;
 }
 html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="choice"] {
-  background: #30213a !important;
-  border-color: #654b75 !important;
+  background: #f4edf3 !important;
+  border-color: #d9cfdf !important;
 }
 html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="coverBox"] {
-  background: #24182e !important;
+  background: #f4edf3 !important;
   border-color: #72558a !important;
 }
 html[data-theme="dark"] .app-layout.groups-page :is(.group-card,.module-section,.module,.groups-discovery-toolbar,.request-row) {
-  background: #24182e !important;
-  border-color: #594267 !important;
+  background: #f4edf3 !important;
+  border-color: #d9cfdf !important;
   color: #f5eff9 !important;
   box-shadow: 0 6px 18px rgba(0,0,0,.18) !important;
 }
@@ -548,7 +548,7 @@ html[data-theme="dark"] .app-layout.groups-page :is(.group-card,.module-section,
 html[data-theme="dark"] .app-layout.events-page .event-card,
 html[data-theme="dark"] .app-layout.notifications-page .notification-card {
   background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
-  border-color: #594267 !important;
+  border-color: #d9cfdf !important;
   color: #f5eff9 !important;
 }
 html[data-theme="dark"] .app-layout.notifications-page .notification-copy :is(p,span,time) {
@@ -562,16 +562,16 @@ html[data-theme="dark"] .app-layout .messages-page .message-composer :is(p,span,
   -webkit-text-fill-color: #d7c8e1 !important;
 }
 html[data-theme="dark"] .app-layout .messages-page .message-composer {
-  background: #24182e !important;
-  border-color: #594267 !important;
+  background: #f4edf3 !important;
+  border-color: #d9cfdf !important;
 }
 
 /* Premium Advertising: replace pale marketing canvases that were carrying
    near-white text in dark mode; retain the existing purple premium accents. */
 html[data-theme="dark"] .app-layout .premium-content :is(.premium-audience-card,.premium-package,.premium-steps,.premium-process,
 .premium-bottom-cta,.premium-intro,.premium-pricing-note,.premium-empty-market,.premium-admin-shortcut) {
-  background: linear-gradient(145deg, #2b1c36, #f4edf3) !important;
-  border-color: #60496f !important;
+  background: linear-gradient(145deg, #f4edf3, #f4edf3) !important;
+  border-color: #d9cfdf !important;
   color: #f5eff9 !important;
 }
 html[data-theme="dark"] .app-layout .premium-content :is(.premium-audience-card,.premium-package,.premium-steps,.premium-process,
@@ -592,8 +592,8 @@ html[data-theme="dark"] .app-layout .premium-content :is(.premium-pricing-note,.
 /* Spotlight: ensure all independently styled CSS-module cards and forms use
    readable dark surfaces and preserve white action labels. */
 html[data-theme="dark"] #tizibane-spotlight-page {
-  background-color: #24182e !important;
-  border-color: #594267 !important;
+  background-color: #f4edf3 !important;
+  border-color: #d9cfdf !important;
   color: #f5eff9 !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page :is(h1,h2,h3,h4,p,span,strong,small,time,label,b,li) {
@@ -605,13 +605,13 @@ html[data-theme="dark"] #tizibane-spotlight-page :is([class*="kicker"],[class*="
   -webkit-text-fill-color: #e0c9f0 !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page :is(input,select,textarea) {
-  background: #160f20 !important;
+  background: #f4edf3 !important;
   border-color: #72558a !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
 html[data-theme="dark"] #tizibane-spotlight-page :is([class*="submitButton"],[class*="submitLink"],[class*="readStory"],[class*="readerClose"],[class*="backToStories"],[class*="navButton"],[class*="notificationsLink"],[class*="premiumButton"]) {
-  background: #59316f !important;
+  background: #f4edf3 !important;
   border-color: #956bb0 !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
@@ -911,8 +911,8 @@ html[data-theme="dark"] #tizibane-spotlight-page :is(input,select,textarea)::pla
 html[data-theme="dark"] body :is(#tz-contrast-priority#tz-contrast-priority, *) .app-layout .community-feature-page :is(
   .feature-admin-link,.feature-admin-form-card,.feature-admin-item-actions
 ) :is(button,.btn) {
-  background: linear-gradient(110deg,#76265f,#9b397e) !important;
-  border: 1px solid #d28abd !important;
+  background: linear-gradient(110deg,#f4edf3,#eedce8) !important;
+  border: 1px solid #d9cfdf !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   font-weight: 800 !important;
@@ -986,7 +986,7 @@ html[data-theme="dark"] .app-layout.blocked-members-page .app-content > .empty-s
 
 /* LIGHT MODE: crisp white labels/icons on the existing purple actions. */
 html[data-theme="light"] body .app-layout .community-home-page .home-composer :is(.photo-picker, .btn.btn-primary) {
-  background: linear-gradient(145deg, #75458f 0%, #59316f 100%) !important;
+  background: linear-gradient(145deg, #e5deef 0%, #f4edf3 100%) !important;
   border: 1px solid #8d69a2 !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
@@ -1000,13 +1000,13 @@ html[data-theme="light"] body .app-layout .community-home-page .home-composer :i
   font-weight: 800 !important;
 }
 html[data-theme="light"] body .app-layout .community-home-page .home-feed-heading > div > .eyebrow {
-  color: #5b3b70 !important;
-  -webkit-text-fill-color: #5b3b70 !important;
+  color: #302d35 !important;
+  -webkit-text-fill-color: #302d35 !important;
   font-weight: 900 !important;
   opacity: 1 !important;
 }
 html[data-theme="light"] body .app-layout .community-home-page .comment-form .comment-submit-icon {
-  background: linear-gradient(145deg, #75458f 0%, #59316f 100%) !important;
+  background: linear-gradient(145deg, #e5deef 0%, #f4edf3 100%) !important;
   border: 1px solid #8d69a2 !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
@@ -1017,7 +1017,7 @@ html[data-theme="light"] body .app-layout .community-home-page .comment-form .co
 
 /* DARK MODE: bright white labels/icons with a distinct plum action surface. */
 html[data-theme="dark"] body .app-layout .community-home-page .home-composer :is(.photo-picker, .btn.btn-primary) {
-  background: linear-gradient(145deg, #75458f 0%, #59316f 100%) !important;
+  background: linear-gradient(145deg, #e5deef 0%, #f4edf3 100%) !important;
   border: 1px solid #bd9bd0 !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
@@ -1039,7 +1039,7 @@ html[data-theme="dark"] body .app-layout .community-home-page .home-feed-heading
   text-shadow: none !important;
 }
 html[data-theme="dark"] body .app-layout .community-home-page .comment-form .comment-submit-icon {
-  background: linear-gradient(145deg, #75458f 0%, #59316f 100%) !important;
+  background: linear-gradient(145deg, #e5deef 0%, #f4edf3 100%) !important;
   border: 1px solid #bd9bd0 !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
@@ -1072,7 +1072,7 @@ html[data-theme="dark"] body .app-layout .community-home-page .report-control .r
   min-height: 38px !important;
   border: 1px solid #bd9bd0 !important;
   border-radius: 50% !important;
-  background: linear-gradient(145deg, #75458f 0%, #59316f 100%) !important;
+  background: linear-gradient(145deg, #e5deef 0%, #f4edf3 100%) !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   font-weight: 900 !important;
