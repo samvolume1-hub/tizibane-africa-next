@@ -86,6 +86,10 @@ test("actual light and dark theme tokens meet WCAG contrast thresholds", () => {
     assert.ok(contrast(secondaryText, secondaryFace) >= 4.5, name + " secondary button");
     assert.ok(contrast(fieldBorder, fieldBackground) >= 3, name + " field boundary");
   }
+  assert.ok(contrast("#6c6671", "#fbfafc") >= 4.5, "light inactive navigation text");
+  assert.ok(contrast("#443c4b", "#eeebf1") >= 4.5, "light active navigation text");
+  assert.ok(contrast("#d5d0d9", "#2a2931") >= 4.5, "dark inactive navigation text");
+  assert.ok(contrast("#ffffff", "#3a3741") >= 4.5, "dark active navigation text");
 });
 
 test("navigation refinements change colours only, not layout or destinations", () => {
