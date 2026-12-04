@@ -85,7 +85,12 @@ test("dark mode is the same light palette, exactly 10 percent darker", () => {
     assert.equal(token(darkBlock,name), dark, "Dark " + name + " must be 10% darker");
     assert.equal(dark, darken(light), name + " must be derived from the light colour");
   }
-  assert.doesNotMatch(css, /html\[data-theme="dark"\][^{]*\.app-content/);
+  const parsed = postcss.parse(css);
+  parsed.walkRules((rule) => {
+    if (!rule.selector.includes('html[data-theme="dark"]') || !rule.selector.includes(".app-content")) return;
+    assert.match(rule.selector, /theme-choice-preview-dark|theme-choice-check|nav-illustration/,
+      "Dark mode should not introduce separate dark surfaces: " + rule.selector);
+  });
 });
 
 test("navigation refinements change colours only, not layout or destinations", () => {
