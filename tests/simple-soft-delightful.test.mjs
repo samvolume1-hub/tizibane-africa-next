@@ -70,10 +70,12 @@ test("dark mode is the same light palette, exactly 10 percent darker", () => {
     text: ["#302c35", "#2b2830"],
     muted: ["#6c6671", "#615c66"],
     focus: ["#766b83", "#6a6076"],
+    button-focus: ["#766b83", "#6a6076"],
     button-primary-top: ["#c5bfd2", "#b1acbd"],
     button-primary-bottom: ["#b8acc7", "#a69bb3"],
     button-primary-border: ["#665a72", "#5c5167"],
     button-primary-text: ["#302c35", "#2b2830"],
+    button-secondary-top: ["#ffffff", "#e6e6e6"],
     button-secondary-bg: ["#f1e0e6", "#d9cacf"],
     button-secondary-text: ["#443c4b", "#3d3644"]
   };
