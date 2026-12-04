@@ -40,6 +40,8 @@ test("Dark Mode derives each shared non-text surface and border at exactly 85 pe
   assert.match(css, /color-mix\(in srgb, var\(--tz-surface-light\) 85%, #000 15%\)/);
   assert.match(css, /color-mix\(in srgb, var\(--tz-raised-light\) 85%, #000 15%\)/);
   assert.match(css, /color-mix\(in srgb, var\(--tz-border-light\) 85%, #000 15%\)/);
+  assert.ok(css.includes("--tz-border-light: #887b92"));
+  assert.ok(css.includes("--tz-muted: #58545d"));
   assert.doesNotMatch(css, /--tz-text\s*:\s*#fff/i);
   assert.doesNotMatch(css, /--tz-muted\s*:\s*#fff/i);
 });
@@ -74,7 +76,8 @@ test("text and muted labels remain readable on both 15-percent surface treatment
     assert.ok(contrast("#302d35", surface) >= 4.5);
     assert.ok(contrast("#68636d", surface) >= 4.5);
     assert.ok(contrast("#302d35", darken15(surface)) >= 4.5);
-    assert.ok(contrast("#58545d", darken15(surface)) >= 4.5);\n    assert.ok(contrast(darken15("#887b92"), darken15(surface)) >= 3);
+    assert.ok(contrast("#58545d", darken15(surface)) >= 4.5);
+    assert.ok(contrast(darken15("#887b92"), darken15(surface)) >= 3);\n    assert.ok(contrast(darken15("#887b92"), darken15(surface)) >= 3);
   }
 });
 
