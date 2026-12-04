@@ -78,7 +78,6 @@ test("text and muted labels remain readable on both 15-percent surface treatment
     assert.ok(contrast("#302d35", darken15(surface)) >= 4.5);
     assert.ok(contrast("#58545d", darken15(surface)) >= 4.5);
     assert.ok(contrast(darken15("#887b92"), darken15(surface)) >= 3);
-    assert.ok(contrast(darken15("#887b92"), darken15(surface)) >= 3);
   }
 });
 
