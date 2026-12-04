@@ -739,7 +739,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
   --tz-surface: #d2d1cc;
   --tz-surface-raised: #d9d8d4;
   --tz-border: #bab4c6;
-  --tz-field-border: #7c7184;
+  --tz-field-border: #7d7285;
   --tz-text: #29252d;
   --tz-muted: #5c5760;
   --tz-focus: #645b6f;
@@ -872,7 +872,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
   nav[aria-label="More community destinations"] a[aria-current="page"]
 ) {
-  border-color: #7c7184 !important;
+  border-color: #7d7285 !important;
   background: #bab4c6 !important;
   color: #3a3340 !important;
   -webkit-text-fill-color: #3a3340 !important;
