@@ -55,6 +55,39 @@ test("light and dark text and primary controls meet WCAG AA contrast", () => {
   assert.ok(contrast("#817889", "#302e36") >= 3);
 });
 
+
+test("actual light and dark theme tokens meet WCAG contrast thresholds", () => {
+  const lightBlock = css.match(/body:not\\(\\.tizibane-call-active\\) \\.app-layout \\{([\\s\\S]*?)\\n\\}/)?.[1];
+  const darkBlock = css.match(/html\\[data-theme="dark"\\] body:not\\(\\.tizibane-call-active\\) \\.app-layout \\{([\\s\\S]*?)\\n\\}/)?.[1];
+  assert.ok(lightBlock, "Light theme token block must exist");
+  assert.ok(darkBlock, "Dark theme token block must exist");
+
+  const token = (block, name) => {
+    const value = block.match(new RegExp("--" + name + ":\\\\s*(#[0-9a-f]{6})", "i"))?.[1];
+    assert.ok(value, "Missing theme token: " + name);
+    return value;
+  };
+
+  for (const [name, block, fieldBackground] of [
+    ["light", lightBlock, token(lightBlock, "surface")],
+    ["dark", darkBlock, "#1d1d24"],
+  ]) {
+    const text = token(block, "text");
+    const muted = token(block, "muted");
+    const primaryText = token(block, "button-primary-text");
+    const primaryFace = token(block, "button-primary-bottom");
+    const secondaryText = token(block, "button-secondary-text");
+    const secondaryFace = token(block, "button-secondary-bg");
+    const fieldBorder = token(block, "field-border");
+
+    assert.ok(contrast(text, token(block, "surface")) >= 4.5, name + " body text");
+    assert.ok(contrast(muted, token(block, "surface")) >= 4.5, name + " muted text");
+    assert.ok(contrast(primaryText, primaryFace) >= 4.5, name + " primary button");
+    assert.ok(contrast(secondaryText, secondaryFace) >= 4.5, name + " secondary button");
+    assert.ok(contrast(fieldBorder, fieldBackground) >= 3, name + " field boundary");
+  }
+});
+
 test("navigation refinements change colours only, not layout or destinations", () => {
   const parsed = postcss.parse(css);
   const allowed = new Set(["border-color", "background-color", "background-image", "background", "color", "-webkit-text-fill-color"]);
