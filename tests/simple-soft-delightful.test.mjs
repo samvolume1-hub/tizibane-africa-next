@@ -180,7 +180,7 @@ test("cards, controls and fields use the softer rounded design", () => {
   assert.match(css, /--tz-button-secondary-bg: #f1e0e6/);
   assert.match(css, /background: #dbd4e9 !important/);
   assert.match(css, /--tz-surface: #d2d1cc/);
-  assert.match(css, /--tz-surface-raised: #d9d8d4/);
+  assert.match(css, /--tz-surface-raised: #d9d8d5/);
   assert.match(css, /--tz-text: #29252d/);
   assert.match(css, /--tz-muted: #5c5760/);
   assert.match(css, /--tz-button-secondary-bg: #cdbec4/);
