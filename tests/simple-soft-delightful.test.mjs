@@ -282,7 +282,7 @@ test("notification empty state uses clear, non-repetitive wording", () => {
 
 test("legacy member profile and story text remains contrast-safe in the current fixed-surface treatment", () => {
   const darkProfile = styleSheet.slice(styleSheet.lastIndexOf("/* Authenticated text/surface parity audit"));
-  assert.match(darkProfile, /member-profile-hero[\s\S]*?background: linear-gradient\(145deg,#1c1326,#301e39 58%,#14101e\)/);
+  assert.match(darkProfile, /member-profile-hero[\s\S]*?background: linear-gradient\(145deg,var\(--tz-surface-raised\),var\(--tz-surface\)\)/);
   assert.match(darkProfile, /member-profile-identity h1[\s\S]*?color: var\(--tz-text\)/);
   assert.match(darkProfile, /member-profile-identity span[\s\S]*?color: var\(--tz-muted\)/);
   assert.match(darkProfile, /member-profile-bio p[\s\S]*?color: var\(--tz-text\)/);
