@@ -315,3 +315,38 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+
+/* Match the established sculpting selector weight so old purple button faces cannot win. */
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  button:not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button),
+  .btn:not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button),
+  a[role="button"],[role="tab"],[role="switch"],summary
+) {
+  border-color: var(--tz-border) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg, var(--tz-lavender-light), var(--tz-pink-light)) !important;
+  background-image: linear-gradient(145deg, var(--tz-lavender-light), var(--tz-pink-light)) !important;
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+  text-shadow: none !important;
+  box-shadow: var(--tz-shadow-raised) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  button:not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button),
+  .btn:not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button),
+  a[role="button"],[role="tab"],[role="switch"],summary
+) {
+  border-color: var(--tz-border) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(145deg,
+    color-mix(in srgb, var(--tz-lavender-light) 85%, #000 15%),
+    color-mix(in srgb, var(--tz-pink-light) 85%, #000 15%)) !important;
+  background-image: linear-gradient(145deg,
+    color-mix(in srgb, var(--tz-lavender-light) 85%, #000 15%),
+    color-mix(in srgb, var(--tz-pink-light) 85%, #000 15%)) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: none !important;
+  box-shadow: var(--tz-shadow-raised) !important;
+}
