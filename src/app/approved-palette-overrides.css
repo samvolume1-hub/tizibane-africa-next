@@ -44,7 +44,7 @@ html[data-theme="dark"] .app-layout {
 
 /* The authenticated workspace receives the reference's original luminous gradient.
    This changes colour only; app grid, columns, dimensions and navigation geometry are untouched. */
-html[data-theme="dark"] body .app-layout > .app-main {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout > .app-main {
   background:
     radial-gradient(ellipse at 18% 15%, rgba(225,190,255,0.36), transparent 40%),
     radial-gradient(ellipse at 85% 25%, rgba(144,174,255,0.30), transparent 43%),
@@ -53,14 +53,14 @@ html[data-theme="dark"] body .app-layout > .app-main {
   color: #FFFFFF !important;
 }
 
-html[data-theme="dark"] body .app-layout > .app-main > .app-content,
-html[data-theme="dark"] body .app-layout .app-content {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout > .app-main > .app-content,
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content {
   background: transparent !important;
   color: #FFFFFF !important;
 }
 
 /* Translucent glass cards. Preserve component-specific sizing, spacing and overflow. */
-html[data-theme="dark"] body .app-layout .app-content :is(
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
   .composer, .home-composer, .post-card, .profile-editor, .person-card,
   .notification-card, .conversation-card, .conversation-heading, .group-card,
   .event-card, .empty-state, .premium-hero, .premium-audience-card,
@@ -89,9 +89,9 @@ html[data-theme="dark"] body .app-layout .app-content :is(
 }
 
 /* Keep existing topbar/side-rail/mobile navigation structure; only recolour its surfaces. */
-html[data-theme="dark"] body .app-layout > aside[aria-label="TIZIBANE navigation"],
-html[data-theme="dark"] body .app-layout .reference-topbar,
-html[data-theme="dark"] body .app-layout .reference-right-rail {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout > aside[aria-label="TIZIBANE navigation"],
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .reference-topbar,
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .reference-right-rail {
   background: rgba(255,255,255,0.17) !important;
   border-color: rgba(255,255,255,0.30) !important;
   color: #FFFFFF !important;
@@ -100,7 +100,7 @@ html[data-theme="dark"] body .app-layout .reference-right-rail {
   box-shadow: 0 4px 14px rgba(104,115,205,0.08) !important;
 }
 
-html[data-theme="dark"] body .app-layout :is(
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   nav[aria-label="Main navigation"],
   nav[aria-label="Mobile navigation"],
   nav[aria-label="Additional destinations and page controls"]
@@ -110,7 +110,7 @@ html[data-theme="dark"] body .app-layout :is(
   border-radius: 999px;
 }
 
-html[data-theme="dark"] body .app-layout :is(
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   nav[aria-label="Main navigation"] a,
   nav[aria-label="Mobile navigation"] a,
   nav[aria-label="Mobile navigation"] button,
@@ -123,7 +123,7 @@ html[data-theme="dark"] body .app-layout :is(
   box-shadow: none !important;
 }
 
-html[data-theme="dark"] body .app-layout :is(
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   nav[aria-label="Main navigation"] a[aria-current="page"],
   nav[aria-label="Mobile navigation"] a[aria-current="page"],
   nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
@@ -136,15 +136,15 @@ html[data-theme="dark"] body .app-layout :is(
 }
 
 /* Tabs and existing navigation items retain their current dimensions and placement. */
-html[data-theme="dark"] body .app-layout .app-content [role="tab"],
-html[data-theme="dark"] body .app-layout .app-content .theme-choice-button {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content [role="tab"],
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button {
   background: rgba(255,255,255,0.09) !important;
   border: 1px solid rgba(255,255,255,0.16) !important;
   color: #F4F2FF !important;
   box-shadow: none !important;
 }
-html[data-theme="dark"] body .app-layout .app-content [role="tab"][aria-selected="true"],
-html[data-theme="dark"] body .app-layout .app-content .theme-choice-button.is-selected {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content [role="tab"][aria-selected="true"],
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button.is-selected {
   background: linear-gradient(135deg, #AE96F5, #9277EB) !important;
   border-color: rgba(255,255,255,0.28) !important;
   color: #FFFFFF !important;
@@ -152,7 +152,7 @@ html[data-theme="dark"] body .app-layout .app-content .theme-choice-button.is-se
 }
 
 /* Glass buttons and icon controls. Keep destructive/status actions and call controls functional. */
-html[data-theme="dark"] body .app-layout .app-content :is(
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
   .btn, button.btn, button[type="submit"], .photo-picker, .text-action,
   .messages-open-full, .messages-back-to-chats
 ):not(.feature-danger-button):not(.danger-button):not(.delete-button):not([data-variant="danger"]) {
@@ -163,14 +163,14 @@ html[data-theme="dark"] body .app-layout .app-content :is(
   backdrop-filter: blur(12px);
   box-shadow: 0 3px 9px rgba(104,115,205,0.08);
 }
-html[data-theme="dark"] body .app-layout .app-content :is(
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
   .btn, button.btn, button[type="submit"], .photo-picker, .text-action
 ):not(.feature-danger-button):not(.danger-button):not(.delete-button):not([data-variant="danger"]):hover {
   background: rgba(255,255,255,0.25) !important;
 }
 
 /* Inputs use the same light translucent glass treatment. */
-html[data-theme="dark"] body .app-layout .app-content :is(
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
   select, textarea, .reference-search
 ) {
@@ -180,18 +180,18 @@ html[data-theme="dark"] body .app-layout .app-content :is(
   color: #FFFFFF !important;
   box-shadow: none !important;
 }
-html[data-theme="dark"] body .app-layout .app-content :is(input, textarea)::placeholder {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(input, textarea)::placeholder {
   color: rgba(255,255,255,0.82) !important;
   opacity: 1;
 }
-html[data-theme="dark"] body .app-layout .app-content :is(input, select, textarea):focus {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(input, select, textarea):focus {
   background: rgba(255,255,255,0.18) !important;
   border-color: rgba(255,255,255,0.38) !important;
   box-shadow: 0 0 8px rgba(208,190,255,0.12) !important;
 }
 
 /* Typography and icons follow the supplied white/lavender reference. */
-html[data-theme="dark"] body .app-layout .app-content :is(
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
   h1, h2, h3, h4, p, li, label, strong, small, time, span, a, .muted,
   .field-help, .form-hint, .helper-text, .post-meta, .post-date, .post-time,
   .conversation-time, .event-meta, .story-expiry, .eyebrow
@@ -200,23 +200,23 @@ html[data-theme="dark"] body .app-layout .app-content :is(
   -webkit-text-fill-color: #FFFFFF;
   text-shadow: none !important;
 }
-html[data-theme="dark"] body .app-layout .app-content :is(
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
   .muted, .field-help, .form-hint, .helper-text, .post-meta, .post-date,
   .post-time, .conversation-time, .event-meta, .story-expiry
 ) {
   color: #E8E8FF !important;
   -webkit-text-fill-color: #E8E8FF;
 }
-html[data-theme="dark"] body .app-layout .app-content :is(svg, [class*="icon"], [data-icon]) {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(svg, [class*="icon"], [data-icon]) {
   color: #FFFFFF;
 }
-html[data-theme="dark"] body .app-layout .app-content :is(button, a, [role="tab"], input, select, textarea):focus-visible {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(button, a, [role="tab"], input, select, textarea):focus-visible {
   outline: 2px solid rgba(255,255,255,0.72);
   outline-offset: 3px;
 }
 
 /* The Spotlight CSS-module subtree is explicitly included without changing its six-topic layout. */
-html[data-theme="dark"] body .app-layout #tizibane-spotlight-page :is(
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout #tizibane-spotlight-page :is(
   [class*="card"], [class*="reader"], [class*="expanded"], [class*="reviewSection"],
   [class*="companySpotlight"], [class*="communitySpotlight"], [class*="submissionRow"]
 ) {
@@ -227,49 +227,38 @@ html[data-theme="dark"] body .app-layout #tizibane-spotlight-page :is(
   backdrop-filter: blur(18px) saturate(115%);
   box-shadow: 0 4px 14px rgba(104,115,205,0.08) !important;
 }
-html[data-theme="dark"] body .app-layout #tizibane-spotlight-page :is(h1,h2,h3,h4,p,span,strong,small,time,label,b) {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout #tizibane-spotlight-page :is(h1,h2,h3,h4,p,span,strong,small,time,label,b) {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
   text-shadow: none !important;
 }
 
 /* Do not dim story artwork or add the old dark story shade. Images themselves remain untouched. */
-html[data-theme="dark"] body .app-layout .app-content .reference-story-shade {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content .reference-story-shade {
   background: transparent !important;
 }
-html[data-theme="dark"] body .app-layout .app-content :is(img, video, canvas, iframe) {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(img, video, canvas, iframe) {
   filter: none !important;
 }
 
-/* Preserve functional danger/status colours, native controls, and the locked Jitsi call UI. */
-html[data-theme="dark"] body .app-layout .app-content :is(
-  .feature-danger-button, .danger-button, .delete-button, [data-variant="danger"],
-  .feature-status, [class*="status-success"], [class*="status-error"], [class*="status-warning"]
-) {
-  -webkit-text-fill-color: currentColor;
-}
-body.tizibane-call-active .app-layout,
-body.tizibane-call-active .app-layout *,
-body .app-layout .calling-page,
-body .app-layout .call-screen {
-  --tz-glass: initial;
-}
+/* Preserve functional danger/status colours and native controls. Jitsi is excluded by the body scope above. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(.feature-danger-button,.danger-button,.delete-button,[data-variant="danger"],.feature-status,[class*="status-success"],[class*="status-error"],[class*="status-warning"]) { -webkit-text-fill-color: currentColor; }
 
 /* Responsive behaviour is intentionally colour-only; no dimensions or layout are changed. */
 @media (max-width: 768px) {
-  html[data-theme="dark"] body .app-layout .app-content :is(
+  html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
     .tz-card, .tz-panel, .tz-glass
   ) { border-radius: 18px; }
 }
 @media (max-width: 420px) {
-  html[data-theme="dark"] body .app-layout .app-content :is(
+  html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
     .tz-card, .tz-panel, .tz-glass
   ) { border-radius: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html[data-theme="dark"] body .app-layout .app-content *,
-  html[data-theme="dark"] body .app-layout .app-content *::before,
-  html[data-theme="dark"] body .app-layout .app-content *::after {
+  html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content *,
+  html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content *::before,
+  html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content *::after {
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
