@@ -33,8 +33,12 @@ test("every navigation destination resolves to an existing Next.js page", () => 
 });
 
 test("primary navigation prioritises core features and nests secondary destinations", () => {
-  assert.deepEqual(primaryNavigationItems.map((item) => item.key), [\n    "home", "profile", "people", "messages", "groups", "stories", "notifications",\n  ]);
-  assert.deepEqual(secondaryNavigationItems.map((item) => item.key), [\n    "connect", "announcements", "activity", "events", "premium", "blocked", "settings",\n  ]);
+  assert.deepEqual(primaryNavigationItems.map((item) => item.key), [
+    "home", "profile", "people", "messages", "groups", "stories", "notifications",
+  ]);
+  assert.deepEqual(secondaryNavigationItems.map((item) => item.key), [
+    "connect", "announcements", "activity", "events", "premium", "blocked", "settings",
+  ]);
 });
 
 test("mobile navigation contains the original five primary destinations", () => {
@@ -105,7 +109,7 @@ test("Messages and Notifications have one clear destination control each", () =>
   const homeLayout = readFileSync(resolve(root, "src/app/home/layout.tsx"), "utf8");
 
   assert.match(navigationSource, /const primaryItems = primaryNavigationItems;/);
-  assert.match(navigationSource, /const mobileOverflowItems = primaryItems\\.slice\\(mobileItems\\.length\\)/);
+  assert.ok(navigationSource.includes("const mobileOverflowItems = primaryItems.slice(mobileItems.length);"));
   assert.ok(primaryNavigationItems.some((item) => item.key === "notifications"));
   assert.doesNotMatch(homeSource, /href="\/home\/(messages|notifications|profile)"/);
   assert.match(homeLayout, /<NotificationBell userId=\{user\?\.id \?\? ""\} \/>/);
