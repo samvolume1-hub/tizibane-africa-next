@@ -49,7 +49,7 @@ test("light and softly dimmed dark text and controls meet WCAG AA contrast", () 
   assert.ok(contrast("#302c35", "#deddd8") >= 4.5);
   assert.ok(contrast("#615c66", "#deddd8") >= 4.5);
   assert.ok(contrast("#93869c", "#f7f6f0") >= 3);
-  assert.ok(contrast("#857987", "#deddd8") >= 3);
+  assert.ok(contrast("#84798c", "#deddd8") >= 3);
   assert.ok(contrast("#7c7186", "#d9cacf") >= 3);
 });
 
@@ -60,17 +60,17 @@ test("dark mode is the same light palette, exactly 10 percent darker", () => {
   assert.ok(darkBlock, "Dark theme token block must exist");
   const token = (block, name) => block.match(new RegExp("--tz-" + name + ":\\s*(#[0-9a-f]{6})", "i"))?.[1].toLowerCase();
   const expected = {
-    accent: ["#756782", "#6a5e74"],
+    accent: ["#756782", "#695d75"],
     accent-strong: ["#665a72", "#5c5167"],
     accent-soft: ["#f1e0e6", "#d9cacf"],
     surface: ["#f7f6f0", "#deddd8"],
-    surface-raised: ["#fffefa", "#e6e5e5"],
-    border: ["#dbd4e9", "#c4bfd2"],
-    field-border: ["#93869c", "#857987"],
+    surface-raised: ["#fffefa", "#e6e5e1"],
+    border: ["#dbd4e9", "#c5bfd2"],
+    field-border: ["#93869c", "#84798c"],
     text: ["#302c35", "#2b2830"],
     muted: ["#6c6671", "#615c66"],
-    focus: ["#766b83", "#6b6176"],
-    button-primary-top: ["#c5bfd2", "#b1abbf"],
+    focus: ["#766b83", "#6a6076"],
+    button-primary-top: ["#c5bfd2", "#b1acbd"],
     button-primary-bottom: ["#b8acc7", "#a69bb3"],
     button-primary-border: ["#665a72", "#5c5167"],
     button-primary-text: ["#302c35", "#2b2830"],
@@ -108,14 +108,14 @@ test("cards, controls and fields use the softer rounded design", () => {
   assert.match(css, /--tz-accent: #756782/);
   assert.match(css, /--tz-accent: #756782/);
   assert.match(css, /--tz-field-border: #93869c/);
-  assert.match(css, /--tz-field-border: #857987/);
+  assert.match(css, /--tz-field-border: #84798c/);
   assert.match(css, /--tz-accent-soft: #f1e0e6/);
   assert.match(css, /--tz-surface: #f7f6f0/);
   assert.match(css, /--tz-border: #dbd4e9/);
   assert.match(css, /--tz-button-secondary-bg: #f1e0e6/);
   assert.match(css, /background: #dbd4e9 !important/);
   assert.match(css, /--tz-surface: #deddd8/);
-  assert.match(css, /--tz-surface-raised: #e6e5e5/);
+  assert.match(css, /--tz-surface-raised: #e6e5e1/);
   assert.match(css, /--tz-text: #2b2830/);
   assert.match(css, /--tz-muted: #615c66/);
   assert.match(css, /--tz-button-secondary-bg: #d9cacf/);
