@@ -295,3 +295,29 @@ test("notification empty state uses clear, non-repetitive wording", () => {
   assert.match(notifications, /unread alerts/);
   assert.match(notifications, /New activity will appear here/);
 });
+
+
+test("legacy member profile and story fixed colours are darkened by exactly 15%", () => {
+  const darkProfile = styleSheet.slice(styleSheet.lastIndexOf("/* Authenticated text/surface parity audit"));
+  assert.match(darkProfile, /member-profile-hero[\s\S]*?background: linear-gradient\(145deg,#1c1326,#301e39 58%,#14101e\)/);
+  assert.match(darkProfile, /member-profile-identity h1[\s\S]*?color: #d9d9d9/);
+  assert.match(darkProfile, /member-profile-identity span[\s\S]*?color: #b1a7b7/);
+  assert.match(darkProfile, /member-profile-bio p[\s\S]*?color: #c2bbc6/);
+  assert.match(darkProfile, /community-stories-page \.story-card[\s\S]*?background: linear-gradient\(145deg,#111814,#0b0f0d\)/);
+  assert.match(darkProfile, /story-caption,.story-author small,.story-expiry/);
+  assert.ok(contrast("#b1a7b7", "#14101e") >= 4.5);
+  assert.ok(contrast("#c2bbc6", "#18111f") >= 4.5);
+  assert.ok(contrast("#bfc6c0", "#0b0f0d") >= 4.5);
+});
+
+test("notification and announcement copy use shared theme text tokens in both modes", () => {
+  const audit = styleSheet.slice(styleSheet.lastIndexOf("/* Authenticated text/surface parity audit"));
+  assert.match(audit, /notification-copy p[\s\S]*?color: var\(--tz-text\)/);
+  assert.match(audit, /notification-copy > span[\s\S]*?color: var\(--tz-muted\)/);
+  assert.match(audit, /feature-announcement-card,.feature-admin-form-card,.feature-admin-list,.feature-admin-item/);
+  assert.match(audit, /:not\(\.home-pinned-label\)/);
+  assert.ok(contrast("#302c35", "#f7f6f0") >= 4.5);
+  assert.ok(contrast("#6c6671", "#f7f6f0") >= 4.5);
+  assert.ok(contrast("#29252d", "#d2d1cc") >= 4.5);
+  assert.ok(contrast("#5c5760", "#d2d1cc") >= 4.5);
+});
