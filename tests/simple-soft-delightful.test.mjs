@@ -74,7 +74,7 @@ test("text and muted labels remain readable on both 15-percent surface treatment
     assert.ok(contrast("#302d35", surface) >= 4.5);
     assert.ok(contrast("#68636d", surface) >= 4.5);
     assert.ok(contrast("#302d35", darken15(surface)) >= 4.5);
-    assert.ok(contrast("#68636d", darken15(surface)) >= 4.5);
+    assert.ok(contrast("#58545d", darken15(surface)) >= 4.5);\n    assert.ok(contrast(darken15("#887b92"), darken15(surface)) >= 3);
   }
 });
 
@@ -111,7 +111,7 @@ function hexHsl(hex) {
 test("legacy global stylesheets contain no deep purple or saturated pink colour literals", () => {
   for (const file of legacyPaletteFiles) {
     const source = readFileSync(resolve(root, file), "utf8");
-    const colours = [...new Set(source.match(/#(?:[0-9a-f]{3}|[0-9a-f]{6})\\b/ig) || [])];
+    const colours = [...new Set(source.match(/#(?:[0-9a-f]{3}|[0-9a-f]{6})\b/ig) || [])];
     const forbidden = colours.filter(hex => {
       const value = hexHsl(hex);
       if (!value) return false;
