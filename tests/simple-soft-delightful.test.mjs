@@ -128,7 +128,7 @@ test("legacy global stylesheets contain no deep purple or saturated pink colour 
       return deepPurple || strongPink;
     });
     assert.deepEqual(forbidden, [], file + " still contains rejected palette colours");
-    const rgbValues = [...source.matchAll(/rgba?\\(\\s*(\\d+)\\s*,\\s*(\\d+)\\s*,\\s*(\\d+)/ig)];
+    const rgbValues = [...source.matchAll(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/ig)];
     const forbiddenRgb = rgbValues.filter(match => {
       const value = hexHsl("#" + [+match[1], +match[2], +match[3]].map(channel => channel.toString(16).padStart(2, "0")).join(""));
       if (!value || value.saturation <= 0.25) return false;
