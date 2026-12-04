@@ -877,10 +877,10 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   nav[aria-label="Mobile navigation"] button[aria-expanded="true"],
   nav[aria-label="More community destinations"] a[aria-current="page"]
 ) {
-  border-color: #7c7184 !important;
-  background: #bab4c6 !important;
-  color: #3a3340 !important;
-  -webkit-text-fill-color: #3a3340 !important;
+  border-color: var(--tz-button-primary-border) !important;
+  background: var(--tz-button-primary-bottom) !important;
+  color: var(--tz-button-primary-text) !important;
+  -webkit-text-fill-color: var(--tz-button-primary-text) !important;
 }
 
 /* Keep content calm and legible in both themes without dimming important copy. */
