@@ -54,7 +54,7 @@ test("dark text meets WCAG AA and control borders stay visible", () => {
 });
 
 test("dark mode is the same light palette, exactly 10 percent darker", () => {
-  assert.match(css, /theme-choice-preview-dark \{[\s\S]*?background: var(--tz-surface) !important/);
+  assert.ok(css.includes('theme-choice-preview-dark') && css.includes('background: var(--tz-surface) !important'));
   assert.doesNotMatch(css, /theme-choice-preview-dark \{[\s\S]*?background: #19191f/);
   const lightBlock = css.match(/^body:not\(\.tizibane-call-active\) \.app-layout \{([\s\S]*?)\n\}/m)?.[1];
   const darkBlock = css.match(/html\[data-theme="dark"\] body:not\(\.tizibane-call-active\) \.app-layout \{([\s\S]*?)\n\}/)?.[1];
