@@ -3,7 +3,7 @@
    Scoped to authenticated app UI. Public Welcome/Login and active Jitsi call screens are excluded.
    Existing component geometry, responsive layout, routes and behaviour remain unchanged. */
 
-html[data-theme="dark"] .app-layout {
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
   --tz-bg-base: #AEB9F4;
   --tz-bg-blue: #8FA7EF;
   --tz-bg-lavender: #B9B3F3;
