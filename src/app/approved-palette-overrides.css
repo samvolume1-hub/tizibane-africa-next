@@ -39,6 +39,11 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
   --tz-radius-xl: 27px;
   --tz-radius-pill: 999px;
 
+  background:
+    radial-gradient(ellipse at 18% 15%, rgba(225,190,255,0.36), transparent 40%),
+    radial-gradient(ellipse at 85% 25%, rgba(144,174,255,0.30), transparent 43%),
+    radial-gradient(ellipse at 50% 90%, rgba(222,186,249,0.30), transparent 46%),
+    linear-gradient(135deg, #AAB9F4 0%, #A6B0F1 45%, #C0B2F1 100%);
   color: var(--tz-text-primary);
 }
 
