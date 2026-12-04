@@ -1243,3 +1243,81 @@ body:not(.tizibane-call-active) .app-layout .app-content .community-feature-page
   -webkit-text-fill-color: var(--tz-muted) !important;
   opacity: 1 !important;
 }
+
+
+/* Shared text hierarchy for the existing soft surfaces.
+   This closes legacy child-colour leaks without adding a palette: all values
+   come from the same Light/Dark tokens defined above. Statuses, badges,
+   avatars, photo overlays and button/link treatments keep their own semantics. */
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .profile-editor,.post-card,.person-card,.notification-card,.conversation-card,
+  .conversation-heading,.group-card,.event-card,.empty-state,.premium-admin-form,
+  .premium-admin-list,.message-composer,.module-section,.module,.theme-settings-card,
+  .people-search-panel,.composer,.home-composer,.welcome,.stories-intro,.group-welcome,
+  .feature-announcement-card,.premium-package,.premium-product-card,.premium-empty-market,
+  .feature-activity-row,.messages-start-hero,.messages-chat-placeholder,.messages-list-empty,
+  .social-profile-post,.social-profile-story,.social-profile-editor,.social-profile-preview,
+  .social-profile-about,.social-profile-edit-details,.stories-create-panel,.premium-admin-item,
+  .premium-admin-heading,.premium-audience-card,.premium-process,.premium-bottom-cta,
+  .feature-admin-form-card,.feature-admin-list,.feature-admin-item,.premium-admin-shortcut
+) :is(h1,h2,h3,h4,p,span,strong,small,label,time,li,summary,legend,dt,dd):not(
+  [class*="status"]
+):not([class*="Status"]):not([class*="pill"]):not([class*="Pill"]):not(
+  [class*="badge"]
+):not([class*="Badge"]):not([class*="tag"]):not([class*="Tag"]):not(
+  .home-pinned-label
+):not(.muted):not(.field-help):not(.form-hint):not(.helper-text):not(
+  .post-meta
+):not(.post-date):not(.post-time):not(.conversation-time):not(.event-meta):not(
+  .event-kicker
+):not(.story-expiry):not(.comment-count):not(.eyebrow):not(.avatar):not(
+  .person-avatar
+):not(.empty-symbol):not(.premium-card-symbol):not(.nav-icon):not(button *):not(a[role="button"] *) {
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+  opacity: 1 !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .profile-editor,.post-card,.person-card,.notification-card,.conversation-card,
+  .conversation-heading,.group-card,.event-card,.empty-state,.premium-admin-form,
+  .premium-admin-list,.message-composer,.module-section,.module,.theme-settings-card,
+  .people-search-panel,.composer,.home-composer,.welcome,.stories-intro,.group-welcome,
+  .feature-announcement-card,.premium-package,.premium-product-card,.premium-empty-market,
+  .feature-activity-row,.messages-start-hero,.messages-chat-placeholder,.messages-list-empty,
+  .social-profile-post,.social-profile-story,.social-profile-editor,.social-profile-preview,
+  .social-profile-about,.social-profile-edit-details,.stories-create-panel,.premium-admin-item,
+  .premium-admin-heading,.premium-audience-card,.premium-process,.premium-bottom-cta,
+  .feature-admin-form-card,.feature-admin-list,.feature-admin-item,.premium-admin-shortcut
+) :is(.muted,.field-help,.form-hint,.helper-text,.post-meta,.post-date,.post-time,
+  .conversation-time,.event-meta,.event-kicker,.story-expiry,.comment-count,
+  .notification-copy > span) {
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+  opacity: 1 !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  button,input,select,textarea,[role="button"],a[aria-disabled="true"]
+):is(:disabled,[aria-disabled="true"]) {
+  opacity: 1 !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  button,input,select,textarea,[role="button"],a
+):focus-visible {
+  outline: 2px solid var(--tz-focus) !important;
+  outline-offset: 2px !important;
+}
+body:not(.tizibane-call-active) .app-layout .app-content :is(
+  .profile-editor,.post-card,.person-card,.notification-card,.conversation-card,
+  .conversation-heading,.group-card,.event-card,.empty-state,.premium-admin-form,
+  .premium-admin-list,.message-composer,.module-section,.module,.theme-settings-card,
+  .people-search-panel,.composer,.home-composer,.welcome,.stories-intro,.group-welcome,
+  .feature-announcement-card,.premium-package,.premium-product-card,.premium-empty-market,
+  .feature-activity-row,.messages-start-hero,.messages-chat-placeholder,.messages-list-empty,
+  .social-profile-post,.social-profile-story,.social-profile-editor,.social-profile-preview,
+  .social-profile-about,.social-profile-edit-details,.stories-create-panel,.premium-admin-item,
+  .premium-admin-heading,.premium-audience-card,.premium-process,.premium-bottom-cta,
+  .feature-admin-form-card,.feature-admin-list,.feature-admin-item,.premium-admin-shortcut
+) .eyebrow {
+  color: var(--tz-accent-strong) !important;
+  -webkit-text-fill-color: var(--tz-accent-strong) !important;
+}
