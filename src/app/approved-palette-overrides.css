@@ -10,12 +10,12 @@
   --tz-pink-light: #eedce8;
   --tz-lavender-light: #e5deef;
   --tz-blue-light: #e1ebf4;
-  --tz-border-light: #d9cfdf;
+  --tz-border-light: #8b7899;
   --tz-accent-light: #b7a5c6;
   --tz-accent-strong-light: #9581a7;
   --tz-text-light: #302d35;
   --tz-muted-light: #68636d;
-  --tz-focus-light: #9d8aad;
+  --tz-focus-light: #8b7899;
   --tz-shadow: 0 4px 12px rgba(58, 52, 65, .09), 0 1px 0 rgba(255,255,255,.38) inset;
   --tz-shadow-raised: 0 4px 0 rgba(72, 63, 80, .10), 0 7px 15px rgba(58, 52, 65, .11), 0 1px 0 rgba(255,255,255,.42) inset;
   --tz-page: var(--tz-page-light);
@@ -42,8 +42,8 @@ html[data-theme="dark"] .app-layout {
   --tz-accent: color-mix(in srgb, var(--tz-accent-light) 85%, #000 15%);
   --tz-accent-strong: color-mix(in srgb, var(--tz-accent-strong-light) 85%, #000 15%);
   --tz-focus: color-mix(in srgb, var(--tz-focus-light) 85%, #000 15%);
-  --tz-text: #ffffff;
-  --tz-muted: #ffffff;
+  --tz-text: #28262d;
+  --tz-muted: #58545d;
   background: linear-gradient(125deg,
     color-mix(in srgb, #fbf4f6 85%, #000 15%) 0%,
     color-mix(in srgb, #f6eaf1 85%, #000 15%) 43%,
@@ -229,8 +229,8 @@ html body .app-layout .app-content :is(.muted,.field-help,.form-hint,.helper-tex
   -webkit-text-fill-color: var(--tz-muted) !important;
 }
 html[data-theme="dark"] body .app-layout .app-content :is(h1,h2,h3,h4,p,li,label,strong,small,time,span,.muted,.field-help) {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: #28262d !important;
+  -webkit-text-fill-color: #28262d !important;
 }
 
 /* Preserve photos, video, avatars, story artwork, status indicators and call UI. */
@@ -289,7 +289,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   background: var(--tz-surface-raised) !important;
   background-image: none !important;
   border-color: var(--tz-border) !important;
-  color: #ffffff !important;
+  color: #28262d !important;
   box-shadow: var(--tz-shadow) !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
@@ -300,7 +300,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   background: var(--tz-surface) !important;
   background-image: none !important;
   border-color: var(--tz-border) !important;
-  color: #ffffff !important;
+  color: #28262d !important;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   nav[aria-label="Main navigation"] a,nav[aria-label="Mobile navigation"] a,
@@ -312,8 +312,8 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   background: var(--tz-surface) !important;
   background-image: none !important;
   border-color: var(--tz-border) !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: #28262d !important;
+  -webkit-text-fill-color: #28262d !important;
 }
 
 
@@ -345,8 +345,8 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.app-layout >
   background-image: linear-gradient(145deg,
     color-mix(in srgb, var(--tz-lavender-light) 85%, #000 15%),
     color-mix(in srgb, var(--tz-pink-light) 85%, #000 15%)) !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: #28262d !important;
+  -webkit-text-fill-color: #28262d !important;
   text-shadow: none !important;
   box-shadow: var(--tz-shadow-raised) !important;
 }
@@ -432,7 +432,7 @@ html:not([data-theme="dark"]) body .auth-wrap.login-page .auth-card .btn {
 /* Dark Welcome and Sign-in are the same approved surfaces at 85% brightness;
    only text stays bright white. */
 html[data-theme="dark"] body main.tizibane-landing {
-  color: #ffffff !important;
+  color: #28262d !important;
   background: linear-gradient(125deg,
     color-mix(in srgb,#fbf4f6 85%,#000 15%) 0%,
     color-mix(in srgb,#f6eaf1 85%,#000 15%) 43%,
@@ -445,8 +445,8 @@ html[data-theme="dark"] body main.tizibane-landing :is(
   background: color-mix(in srgb,#f4edf3 85%,#000 15%) !important;
   background-image: none !important;
   border-color: color-mix(in srgb,#d9cfdf 85%,#000 15%) !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: #28262d !important;
+  -webkit-text-fill-color: #28262d !important;
   box-shadow: 0 4px 12px rgba(0,0,0,.10) !important;
 }
 html[data-theme="dark"] body main.tizibane-landing :is(
@@ -457,14 +457,14 @@ html[data-theme="dark"] body main.tizibane-landing :is(
     color-mix(in srgb,#e5deef 85%,#000 15%),
     color-mix(in srgb,#eedce8 85%,#000 15%)) !important;
   border-color: color-mix(in srgb,#d9cfdf 85%,#000 15%) !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: #28262d !important;
+  -webkit-text-fill-color: #28262d !important;
 }
 html[data-theme="dark"] body main.tizibane-landing :is(
   .featureCopy h3,.featureCopy p,.featureLink,.brand,.brand small
 ) {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: #28262d !important;
+  -webkit-text-fill-color: #28262d !important;
 }
 html[data-theme="dark"] body .auth-wrap.login-page {
   background: linear-gradient(125deg,
@@ -472,25 +472,25 @@ html[data-theme="dark"] body .auth-wrap.login-page {
     color-mix(in srgb,#f6eaf1 85%,#000 15%) 43%,
     color-mix(in srgb,#f0edf6 85%,#000 15%) 72%,
     color-mix(in srgb,#edf3f8 85%,#000 15%) 100%) !important;
-  color: #ffffff !important;
+  color: #28262d !important;
 }
 html[data-theme="dark"] body .auth-wrap.login-page .auth-card {
   background: color-mix(in srgb,#f4edf3 85%,#000 15%) !important;
   background-image: none !important;
   border-color: color-mix(in srgb,#d9cfdf 85%,#000 15%) !important;
-  color: #ffffff !important;
+  color: #28262d !important;
   box-shadow: 0 8px 24px rgba(0,0,0,.12) !important;
 }
 html[data-theme="dark"] body .auth-wrap.login-page .auth-card :is(h1,h2,h3,p,label,strong,a,.muted) {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: #28262d !important;
+  -webkit-text-fill-color: #28262d !important;
 }
 html[data-theme="dark"] body .auth-wrap.login-page .auth-card :is(input,select,textarea) {
   background: color-mix(in srgb,#f6eff5 85%,#000 15%) !important;
   border-color: color-mix(in srgb,#d9cfdf 85%,#000 15%) !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  caret-color: #ffffff !important;
+  color: #28262d !important;
+  -webkit-text-fill-color: #28262d !important;
+  caret-color: #28262d !important;
   color-scheme: dark !important;
 }
 html[data-theme="dark"] body .auth-wrap.login-page .auth-card .btn {
@@ -498,6 +498,6 @@ html[data-theme="dark"] body .auth-wrap.login-page .auth-card .btn {
     color-mix(in srgb,#e5deef 85%,#000 15%),
     color-mix(in srgb,#eedce8 85%,#000 15%)) !important;
   border-color: color-mix(in srgb,#d9cfdf 85%,#000 15%) !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: #28262d !important;
+  -webkit-text-fill-color: #28262d !important;
 }
