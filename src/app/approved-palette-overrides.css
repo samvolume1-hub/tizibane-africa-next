@@ -70,7 +70,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   .premium-admin-item, .premium-admin-shortcut, .module-section, .module,
   .theme-settings-card, .people-search-panel, .messages-titlebar,
   .messages-workspace, .messages-sidebar, .messages-chat-pane,
-  .messages-selected-heading, .social-profile-editor, .social-profile-preview,
+  .messages-selected-heading, .message-bubble, .message-own, .message-theirs, .message-composer, .reference-story-spotlight, .social-profile-editor, .social-profile-preview,
   .social-profile-about, .social-profile-edit-details, .stories-create-panel,
   .feature-announcement-card, .feature-admin-form-card, .feature-admin-list,
   .feature-admin-item, .feature-activity-row, .messages-start-hero,
@@ -286,4 +286,16 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .reference-s
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .reference-search input::placeholder {
   color: rgba(255,255,255,0.82) !important;
+}
+
+
+/* Navigation labels and brand marks use the same reference whites without changing their layout. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout > aside[aria-label="TIZIBANE navigation"] :is(h1,h2,h3,p,span,strong,small,a) {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF;
+  text-shadow: none !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout > aside[aria-label="TIZIBANE navigation"] :is(.muted,small,.sidebar-note) {
+  color: #E8E8FF !important;
+  -webkit-text-fill-color: #E8E8FF;
 }
