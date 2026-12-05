@@ -37,26 +37,28 @@ test("theme selectors remain scoped to the authenticated app and outside public 
 
 test("Light Mode retains the approved soft lavender-blue-pink palette and readable dark text", () => {
   for (const token of [
-    "--tz-page: #f0eef6",
-    "--tz-page-blue: #e8effb",
-    "--tz-page-pink: #f4eaf4",
-    "--tz-text: #302b3a",
-    "--tz-accent: #79649b"
+    "--tz-page: #f5e4e9",
+    "--tz-page-blue: #eee8f5",
+    "--tz-page-pink: #f6dce4",
+    "--tz-text: #30252b",
+    "--tz-accent: #d98da8"
   ]) assert.ok(theme.includes(token), "Missing Light Mode token: " + token);
   assert.match(theme, /backdrop-filter:\s*blur\(18px\)/);
-  assert.match(theme, /0 8px 22px rgba\(76,63,105,\.10\)/);
+  assert.match(theme, /0 8px 22px rgba\(153,91,116,\.12\)/);
 });
 
-test("Dark Mode derives the same Light Mode surfaces by darkening them exactly 15 percent", () => {
-  assert.match(theme, /html\[data-theme="dark"\] \.app-layout/);
+test("Dark Mode independently reproduces the luminous blue-violet-pink glass reference", () => {
+  assert.match(theme, /html\[data-theme="dark"\] body:not\(\.tizibane-call-active\) \.app-layout/);
   for (const token of [
-    "color-mix(in srgb,#f0eef6 85%,#000 15%)",
-    "color-mix(in srgb,#e8effb 85%,#000 15%)",
-    "color-mix(in srgb,#f4eaf4 85%,#000 15%)",
-    "color-mix(in srgb,rgba(255,255,255,.72) 85%,#000 15%)",
-    "--tz-text: #fff"
-  ]) assert.ok(theme.includes(token), "Missing Dark Mode derivation: " + token);
-  assert.doesNotMatch(theme, /saturate\(115%\)/);
+    "--tz-page: #8492dc",
+    "--tz-page-blue: #6683d5",
+    "--tz-page-pink: #bd8cdd",
+    "--tz-surface: rgba(173,185,255,.25)",
+    "--tz-border: rgba(235,230,255,.48)",
+    "--tz-text: #fff",
+    "linear-gradient(135deg,#a4a9ef 0%,#788bd9 46%,#c39be5 100%)"
+  ]) assert.ok(theme.includes(token), "Missing Dark Mode reference treatment: " + token);
+  assert.doesNotMatch(theme, /color-mix\(in srgb,[^)]*#000 15%/);
 });
 
 test("both themes preserve tactile buttons, glass cards, keyboard focus and reduced-motion support", () => {
