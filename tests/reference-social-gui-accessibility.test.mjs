@@ -37,19 +37,23 @@ test("Unified Liquid Glass theme is the active app theme and leaves Welcome/Logi
 
 test("Light Mode uses the soft lavender-blue-pink glass surfaces and readable dark text", () => {
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
-  assert.match(theme, /--tz-page:\s*#f0eef6/);
-  assert.match(theme, /--tz-page-blue:\s*#e8effb/);
-  assert.match(theme, /--tz-page-pink:\s*#f4eaf4/);
-  assert.match(theme, /--tz-text:\s*#302b3a/);
+  assert.match(theme, /--tz-page:\s*#f5e4e9/);
+  assert.match(theme, /--tz-page-blue:\s*#eee8f5/);
+  assert.match(theme, /--tz-page-pink:\s*#f6dce4/);
+  assert.match(theme, /--tz-text:\s*#30252b/);
   assert.match(theme, /backdrop-filter:\s*blur\(18px\)/);
 });
 
-test("Dark Mode is the same Light Mode palette darkened by exactly 15 percent", () => {
+test("Dark Mode follows the independent luminous blue-violet-pink glass reference", () => {
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
-  assert.match(theme, /html\[data-theme="dark"\] \.app-layout/);
-  assert.match(theme, /color-mix\(in srgb,#f0eef6 85%,#000 15%\)/);
+  assert.match(theme, /html\[data-theme="dark"\] body:not\(\.tizibane-call-active\) \.app-layout/);
+  assert.match(theme, /--tz-page:\s*#8492dc/);
+  assert.match(theme, /--tz-page-blue:\s*#6683d5/);
+  assert.match(theme, /--tz-page-pink:\s*#bd8cdd/);
+  assert.match(theme, /backdrop-filter:\s*blur\(22px\)/);
+  assert.match(theme, /rgba\(248,238,255,\.66\)/);
   assert.match(theme, /--tz-text:\s*#fff/);
-  assert.doesNotMatch(theme, /saturate\(115%\)/);
+  assert.doesNotMatch(theme, /color-mix\(in srgb,[^)]*#000 15%/);
 });
 
 test("821–900px tablet retains navigation, feed/story workspace, and overview rail", () => {
