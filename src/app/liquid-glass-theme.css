@@ -3,29 +3,29 @@
    One source of truth for Light/Dark surface, text, glass, controls and navigation. */
 
 body:not(.tizibane-call-active) .app-layout {
-  --tz-page: #f0eef6;
-  --tz-page-blue: #e8effb;
-  --tz-page-pink: #f4eaf4;
-  --tz-surface: rgba(255,255,255,.72);
-  --tz-surface-solid: #fbfaff;
-  --tz-surface-raised: rgba(255,255,255,.86);
-  --tz-glass: rgba(255,255,255,.54);
-  --tz-glass-edge: rgba(255,255,255,.88);
-  --tz-border: rgba(119,103,151,.20);
-  --tz-text: #302b3a;
-  --tz-muted: #665f73;
-  --tz-accent: #79649b;
-  --tz-accent-strong: #604a82;
-  --tz-accent-soft: #e5dcf2;
-  --tz-shadow: 0 8px 22px rgba(76,63,105,.10), 0 1px 0 rgba(255,255,255,.92) inset;
-  --tz-shadow-raised: 0 12px 26px rgba(76,63,105,.14), 0 1px 0 rgba(255,255,255,.95) inset;
+  --tz-page: #f5e4e9;
+  --tz-page-blue: #eee8f5;
+  --tz-page-pink: #f6dce4;
+  --tz-surface: rgba(255,250,252,.76);
+  --tz-surface-solid: #fff9fb;
+  --tz-surface-raised: rgba(255,255,255,.88);
+  --tz-glass: rgba(255,255,255,.58);
+  --tz-glass-edge: rgba(255,255,255,.94);
+  --tz-border: rgba(255,255,255,.76);
+  --tz-text: #30252b;
+  --tz-muted: #715f68;
+  --tz-accent: #d98da8;
+  --tz-accent-strong: #98566f;
+  --tz-accent-soft: #f4dce5;
+  --tz-shadow: 0 8px 22px rgba(153,91,116,.12), 0 1px 0 rgba(255,255,255,.96) inset;
+  --tz-shadow-raised: 0 12px 26px rgba(153,91,116,.16), 0 1px 0 rgba(255,255,255,.98) inset;
   min-height: 100vh;
   color: var(--tz-text);
   background:
-    radial-gradient(ellipse at 12% 8%, rgba(196,181,232,.48), transparent 37%),
-    radial-gradient(ellipse at 88% 12%, rgba(173,198,239,.42), transparent 39%),
-    radial-gradient(ellipse at 58% 92%, rgba(236,190,224,.34), transparent 42%),
-    var(--tz-page);
+    radial-gradient(ellipse at 12% 8%, rgba(255,196,211,.52), transparent 37%),
+    radial-gradient(ellipse at 88% 12%, rgba(222,196,237,.44), transparent 39%),
+    radial-gradient(ellipse at 58% 92%, rgba(255,218,226,.48), transparent 42%),
+    linear-gradient(135deg,#f8e8ed 0%,#f4e9f3 52%,#f7e1e8 100%);
 }
 body:not(.tizibane-call-active) .app-layout > .app-main,
 body:not(.tizibane-call-active) .app-layout > .app-main > .app-content,
@@ -65,8 +65,8 @@ body:not(.tizibane-call-active) .app-layout :is(.btn,button.btn,button[type="sub
   min-height:42px;
   border:1px solid rgba(112,91,148,.24);
   border-radius:999px;
-  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(224,216,241,.92));
-  color:#49385f;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(247,218,229,.94));
+  color:#704b5b;
   box-shadow:0 4px 9px rgba(72,58,101,.12),0 1px 0 rgba(255,255,255,.95) inset;
   text-shadow:none;
   transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
@@ -76,19 +76,19 @@ body:not(.tizibane-call-active) .app-layout :is(.btn,button.btn,button[type="sub
   box-shadow:var(--tz-shadow-raised);
 }
 body:not(.tizibane-call-active) .app-layout :is(.btn-primary,.btn.primary,.home-composer button[type="submit"]) {
-  background:linear-gradient(135deg,#9b87bd,#78659e);
+  background:linear-gradient(135deg,#efb8c9,#d889a6);
   border-color:rgba(255,255,255,.55);
   color:#fff;
 }
 body:not(.tizibane-call-active) .app-layout :is(.btn-danger,.danger-button,.feature-danger-button) {
-  background:linear-gradient(135deg,#f0dce8,#e8cbdc);
-  border-color:#d9b9ce;
-  color:#633b55;
+  background:linear-gradient(135deg,#f7e3e9,#edcbd8);
+  border-color:#e8c1cf;
+  color:#704455;
 }
 body:not(.tizibane-call-active) .app-layout :is(input:not([type="file"]),select,textarea,.comment-form input,
 .message-composer textarea,.reference-search) {
   color:var(--tz-text);
-  background:rgba(255,255,255,.78);
+  background:rgba(255,252,253,.84);
   border:1px solid var(--tz-border);
   border-radius:14px;
   box-shadow:inset 0 1px 2px rgba(67,53,93,.05);
@@ -101,7 +101,7 @@ body:not(.tizibane-call-active) .app-layout :is(button,a,summary,input,select,te
 body:not(.tizibane-call-active) .app-layout aside[aria-label="TIZIBANE navigation"],
 body:not(.tizibane-call-active) .app-layout .sidebar {
   color:var(--tz-text);
-  background:rgba(250,248,255,.76);
+  background:rgba(255,249,252,.78);
   border-color:var(--tz-border);
   box-shadow:5px 0 24px rgba(76,63,105,.07);
   backdrop-filter:blur(20px);
@@ -122,7 +122,7 @@ body:not(.tizibane-call-active) .app-layout .mobile-bottom-nav a[aria-current="p
   box-shadow:0 3px 8px rgba(76,63,105,.10),0 1px 0 rgba(255,255,255,.9) inset;
 }
 body:not(.tizibane-call-active) .app-layout .reference-topbar {
-  background:rgba(250,248,255,.78);
+  background:rgba(255,249,252,.82);
   border-color:var(--tz-border);
   box-shadow:0 3px 14px rgba(76,63,105,.06);
   backdrop-filter:blur(20px);
@@ -143,61 +143,85 @@ body:not(.tizibane-call-active) .app-layout :is(.feature-admin-item,.spotlight-a
 body:not(.tizibane-call-active) .app-layout :is(.feature-admin-item h3,.feature-admin-item p,.spotlight-audit-card h3,
 .spotlight-audit-card p,.spotlight-audit-technical dd) { color:var(--tz-text); }
 
-/* Dark is the same composition and palette, with surfaces darkened by 15%.
-   Foreground text becomes white for legibility; no separate dark palette. */
+/* Dark Mode follows Reference 2 independently: luminous blue-violet-pink glass.
+   Keep the same component geometry while changing only the theme surfaces and lighting. */
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
-  --tz-page: color-mix(in srgb,#f0eef6 85%,#000 15%);
-  --tz-page-blue: color-mix(in srgb,#e8effb 85%,#000 15%);
-  --tz-page-pink: color-mix(in srgb,#f4eaf4 85%,#000 15%);
-  --tz-surface: color-mix(in srgb,rgba(255,255,255,.72) 85%,#000 15%);
-  --tz-surface-solid: color-mix(in srgb,#fbfaff 85%,#000 15%);
-  --tz-surface-raised: color-mix(in srgb,rgba(255,255,255,.86) 85%,#000 15%);
-  --tz-glass: rgba(0,0,0,.12);
-  --tz-glass-edge: rgba(255,255,255,.30);
-  --tz-border: rgba(255,255,255,.25);
+  --tz-page: #8492dc;
+  --tz-page-blue: #6683d5;
+  --tz-page-pink: #bd8cdd;
+  --tz-surface: rgba(173,185,255,.25);
+  --tz-surface-solid: #687cc6;
+  --tz-surface-raised: rgba(194,198,255,.32);
+  --tz-glass: rgba(183,197,255,.25);
+  --tz-glass-edge: rgba(248,238,255,.66);
+  --tz-border: rgba(235,230,255,.48);
   --tz-text: #fff;
-  --tz-muted: #f0edf7;
-  --tz-accent: #c6b5df;
+  --tz-muted: #f2efff;
+  --tz-accent: #efb5ff;
   --tz-accent-strong: #fff;
-  --tz-accent-soft: color-mix(in srgb,#e5dcf2 85%,#000 15%);
-  --tz-shadow: 0 8px 22px rgba(28,20,43,.16),0 1px 0 rgba(255,255,255,.18) inset;
-  --tz-shadow-raised: 0 12px 26px rgba(28,20,43,.20),0 1px 0 rgba(255,255,255,.22) inset;
+  --tz-accent-soft: rgba(231,202,255,.24);
+  --tz-shadow: 0 9px 25px rgba(45,52,133,.24),0 1px 0 rgba(255,255,255,.34) inset;
+  --tz-shadow-raised: 0 13px 30px rgba(42,49,128,.30),0 1px 0 rgba(255,255,255,.42) inset;
   background:
-    radial-gradient(ellipse at 12% 8%, color-mix(in srgb,rgba(196,181,232,.48) 85%,#000 15%), transparent 37%),
-    radial-gradient(ellipse at 88% 12%, color-mix(in srgb,rgba(173,198,239,.42) 85%,#000 15%), transparent 39%),
-    radial-gradient(ellipse at 58% 92%, color-mix(in srgb,rgba(236,190,224,.34) 85%,#000 15%), transparent 42%),
-    var(--tz-page);
+    radial-gradient(ellipse at 12% 8%,rgba(224,183,255,.66),transparent 37%),
+    radial-gradient(ellipse at 88% 12%,rgba(126,174,255,.68),transparent 39%),
+    radial-gradient(ellipse at 58% 92%,rgba(244,157,222,.54),transparent 42%),
+    linear-gradient(135deg,#a4a9ef 0%,#788bd9 46%,#c39be5 100%);
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(.welcome,.composer,.home-composer,.post-card,.profile-editor,.person-card,
+.notification-card,.conversation-card,.conversation-heading,.group-card,.event-card,
+.empty-state,.module-section,.module,.theme-settings-card,.people-search-panel,
+.messages-titlebar,.messages-workspace,.messages-sidebar,.messages-chat-pane,
+.messages-selected-heading,.premium-hero,.premium-audience-card,.premium-individual-card,
+.premium-package,.premium-process,.premium-bottom-cta,.premium-product-card,
+.premium-empty-market,.premium-admin-heading,.premium-admin-form,.premium-admin-list,
+.premium-admin-item,.premium-admin-shortcut,.request-row,.spotlight-audit-card,
+.reference-stories-strip,.reference-right-rail,.reference-rail-card) {
+  background:var(--tz-surface);
+  border-color:var(--tz-border);
+  box-shadow:var(--tz-shadow);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(.post-card,.person-card,.group-card,.event-card,.module,.module-section,
+.profile-editor,.notification-card,.conversation-card,.messages-chat-pane) {
+  background:var(--tz-surface-raised);
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(.btn,button.btn,button[type="submit"],.photo-picker,.theme-choice-button,
 .text-action,.comment-submit-icon,.report-menu-trigger,.profile-image-picker,
 .messages-open-full,.messages-back-to-chats,.feature-secondary-button,.mobile-more-menu>summary) {
   color:#fff;
-  background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.08));
-  border-color:rgba(255,255,255,.28);
-  box-shadow:0 4px 9px rgba(28,20,43,.16),0 1px 0 rgba(255,255,255,.22) inset;
+  background:linear-gradient(145deg,rgba(238,229,255,.34),rgba(124,146,237,.22));
+  border-color:rgba(250,242,255,.56);
+  box-shadow:0 5px 14px rgba(47,57,145,.20),0 1px 0 rgba(255,255,255,.44) inset;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(.btn-primary,.btn.primary,.home-composer button[type="submit"]) {
   color:#fff;
-  background:linear-gradient(135deg,rgba(155,135,189,.85),rgba(120,101,158,.85));
+  background:linear-gradient(135deg,#c59af8,#8799f2);
+  border-color:rgba(255,255,255,.62);
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(.btn-danger,.danger-button,.feature-danger-button) {
   color:#fff;
-  background:linear-gradient(135deg,rgba(170,112,147,.48),rgba(145,86,123,.42));
+  background:linear-gradient(135deg,rgba(244,167,219,.68),rgba(184,119,204,.60));
+  border-color:rgba(255,232,250,.54);
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(input:not([type="file"]),select,textarea,.comment-form input,
 .message-composer textarea,.reference-search) {
   color:#fff;
-  background:rgba(0,0,0,.13);
-  border-color:rgba(255,255,255,.26);
+  background:rgba(229,235,255,.16);
+  border-color:rgba(248,240,255,.42);
+  box-shadow:inset 0 1px 3px rgba(255,255,255,.08);
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(input,textarea,select)::placeholder { color:#f0edf7; }
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(input,textarea,select)::placeholder { color:#f2efff; }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout aside[aria-label="TIZIBANE navigation"],
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .sidebar,
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .reference-topbar {
   color:#fff;
-  background:rgba(0,0,0,.12);
-  border-color:rgba(255,255,255,.24);
-  box-shadow:5px 0 24px rgba(28,20,43,.12);
+  background:rgba(102,119,207,.28);
+  border-color:rgba(245,239,255,.48);
+  box-shadow:5px 0 26px rgba(49,57,143,.18),0 1px 0 rgba(255,255,255,.28) inset;
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(.side-nav a,.reference-topbar a,.reference-topbar h1,
 .mobile-bottom-nav a,.mobile-more-panel>a) { color:#fff; }
@@ -205,12 +229,19 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(.side-na
 aside[aria-label="TIZIBANE navigation"] nav a[aria-current="page"],
 .mobile-bottom-nav a[aria-current="page"]) {
   color:#fff;
-  background:rgba(255,255,255,.16);
+  background:rgba(244,235,255,.24);
+  box-shadow:0 3px 12px rgba(54,62,151,.18),0 1px 0 rgba(255,255,255,.40) inset;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .reference-search { background:rgba(0,0,0,.12); }
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .reference-search { background:rgba(229,235,255,.16); }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(.post-body,.person-copy p,.group-card p,.event-details p,
 .comment p,.member-profile-bio p,.message-bubble,.premium-description) { color:#fff; }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .empty-state { background:rgba(0,0,0,.08); }
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .empty-state { background:rgba(228,232,255,.12); }
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .theme-choice-button,
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .theme-choice-button.is-selected {
+  color:#fff;
+  background:rgba(235,224,255,.22);
+  border-color:rgba(250,242,255,.56);
+}
 @media (prefers-reduced-motion:reduce) {
   body:not(.tizibane-call-active) .app-layout *, body:not(.tizibane-call-active) .app-layout *::before, body:not(.tizibane-call-active) .app-layout *::after {
     transition-duration:.01ms !important;
