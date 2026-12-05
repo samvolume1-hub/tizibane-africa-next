@@ -30,7 +30,7 @@ test("theme selectors remain scoped to the authenticated app and outside public 
     for (const selector of rule.selectors) {
       assert.match(selector, /\.app-layout/, "Theme selector escapes authenticated app: " + selector);
       assert.doesNotMatch(selector, /tizibane-landing|login-page|auth-page|auth-wrap/);
-      assert.match(selector, /body:not\\(\\.tizibane-call-active\\)/, "Theme selector must exclude active Jitsi call UI: " + selector);
+      assert.match(selector, /body:not\(\.tizibane-call-active\)/, "Theme selector must exclude active Jitsi call UI: " + selector);
     }
   });
 });
