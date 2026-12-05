@@ -3,6 +3,7 @@
    One source of truth for Light/Dark surface, text, glass, controls and navigation. */
 
 body:not(.tizibane-call-active) .app-layout {
+  font-family: 'Inter', sans-serif;
   --tz-page: #f5e4e9;
   --tz-page-blue: #eee8f5;
   --tz-page-pink: #f6dce4;
@@ -35,6 +36,7 @@ body:not(.tizibane-call-active) .app-layout .app-content {
 }
 body:not(.tizibane-call-active) .app-layout .app-content { min-width:0; }
 body:not(.tizibane-call-active) .app-layout :is(h1,h2,h3,h4,strong,label,legend) { color:var(--tz-text); }
+body:not(.tizibane-call-active) .app-layout :is(h1,h2,h3,h4) { font-family:'Lora',serif; font-weight:700; }
 body:not(.tizibane-call-active) .app-layout :is(p,small,.muted,.field-help,.post-author span,.group-meta,.event-meta) { color:var(--tz-muted); }
 body:not(.tizibane-call-active) .app-layout :is(.welcome,.composer,.home-composer,.post-card,.profile-editor,.person-card,
 .notification-card,.conversation-card,.conversation-heading,.group-card,.event-card,
