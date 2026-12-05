@@ -74,3 +74,10 @@ test("the theme does not replace responsive layout or navigation geometry", () =
   assert.doesNotMatch(theme, /display\s*:\s*(?:grid|flex)\s*[;}]/);
   assert.doesNotMatch(theme, /position\s*:\s*(?:fixed|absolute)\s*[;}]/);
 });
+
+test("the authenticated GUI uses the verified Lora Bold and Inter typography pairing", () => {
+  assert.match(layout, /family=Inter:wght@400;500;600;700;800/);
+  assert.match(layout, /family=Lora:wght@700/);
+  assert.match(theme, /\.app-layout \{\s*font-family: 'Inter', sans-serif;/);
+  assert.match(theme, /\.app-layout :is\(h1,h2,h3,h4\) \{ font-family:'Lora',serif; font-weight:700; \}/);
+});
