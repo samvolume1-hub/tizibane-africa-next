@@ -253,5 +253,4 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .theme-choic
 
 body:not(.tizibane-call-active) .app-layout .theme-choice-button { color:var(--tz-text); }
 body:not(.tizibane-call-active) .app-layout .theme-choice-button.is-selected { background:var(--tz-accent-soft); }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .theme-choice-button,
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .theme-choice-button.is-selected { color:#fff; background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.28); }
+
