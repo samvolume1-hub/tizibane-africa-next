@@ -65,6 +65,13 @@ test("821–900px tablet retains navigation, feed/story workspace, and overview 
   assert.match(tablet, /\.reference-right-rail\s*\{[^}]*display:\s*grid/s);
 });
 
+test("primary button foregrounds meet WCAG AA contrast in both themes", () => {
+  assert.ok(contrast("#ffffff", "#7a6696") >= 4.5);
+  assert.ok(contrast("#ffffff", "#675184") >= 4.5);
+  assert.ok(contrast("#ffffff", "#4e64b1") >= 4.5);
+  assert.ok(contrast("#ffffff", "#6756a0") >= 4.5);
+});
+
 test("right-rail links and primary reference controls retain visible keyboard focus", () => {
   assert.match(css, /\.reference-right-rail a:focus-visible/);
   assert.match(css, /\.reference-top-actions > a:focus-visible/);
