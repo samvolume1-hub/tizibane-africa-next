@@ -75,9 +75,17 @@ test("the theme does not replace responsive layout or navigation geometry", () =
   assert.doesNotMatch(theme, /position\s*:\s*(?:fixed|absolute)\s*[;}]/);
 });
 
-test("the authenticated GUI uses the verified Lora Bold and Inter typography pairing", () => {
-  assert.match(layout, /family=Inter:wght@400;500;600;700;800/);
-  assert.match(layout, /family=Lora:wght@700/);
-  assert.match(theme, /\.app-layout \{\s*font-family: 'Inter', sans-serif;/);
-  assert.match(theme, /\.app-layout :is\(h1,h2,h3,h4\) \{ font-family:'Lora',serif; font-weight:700; \}/);
+test("the authenticated GUI uses the consistent DM Sans and Manrope interface typography", () => {
+  assert.match(layout, /family=DM\+Sans:wght@400;500;600;700/);
+  assert.match(layout, /family=Manrope:wght@400;500;600;700;800/);
+  assert.doesNotMatch(layout, /family=Inter:|family=Lora:/);
+  assert.match(theme, /font-family: 'DM Sans', sans-serif/);
+  assert.match(theme, /font-family:'Manrope',sans-serif/);
+});
+
+test("the final reference layer uses sampled blush and periwinkle palette anchors", () => {
+  assert.match(theme, /--tz-page: #f0bdc2/);
+  assert.match(theme, /--tz-page-blue: #fcedf4/);
+  assert.match(theme, /--tz-page: #b3bdf9/);
+  assert.match(theme, /--tz-page-blue: #7899eb/);
 });
