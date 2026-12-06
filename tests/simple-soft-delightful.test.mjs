@@ -82,14 +82,17 @@ test("the authenticated GUI uses Lora Bold and Inter with decorative display fon
   assert.match(theme, /font-family: "Lora", Georgia, serif !important/);
 });
 
-test("the consolidated reference layer has one blush Light palette and one midnight Dark palette", () => {
-  const finish = theme.slice(theme.indexOf("Consolidated reference-fidelity finish"));
-  assert.match(finish, /--tz-page: #f0bdc2/);
-  assert.match(finish, /--tz-page-blue: #fcedf4/);
-  assert.match(finish, /--tz-page: #080d24/);
-  assert.match(finish, /--tz-page-blue: #101d49/);
-  assert.doesNotMatch(theme, /--tz-page: #8492dc|--tz-page: #b3bdf9/);
-  assert.equal((theme.match(/--tz-page: #080d24/g) || []).length, 1);
+test("the approved final Light and Dark palettes are authoritative", () => {
+  const light = theme.slice(theme.indexOf("Approved Light reference final"));
+  const dark = theme.slice(theme.indexOf("Approved Dark reference final"));
+  assert.match(light, /--tz-page: #fbf9fd/);
+  assert.match(light, /--tz-page-blue: #edf0fb/);
+  assert.match(light, /--tz-page-pink: #f7edf4/);
+  assert.match(dark, /--tz-page: #080d24/);
+  assert.match(dark, /--tz-page-blue: #101d49/);
+  assert.match(dark, /--tz-page-pink: #281744/);
+  assert.doesNotMatch(light, /--tz-page: #f0bdc2/);
+  assert.doesNotMatch(light, /--tz-page: #fcedf4/);
 });
 
 test("realistic glass finish keeps reflective layered surfaces, bevels and legible text at reduced blur", () => {
