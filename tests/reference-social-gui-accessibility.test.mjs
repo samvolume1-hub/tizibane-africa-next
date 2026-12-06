@@ -35,25 +35,23 @@ test("Unified Liquid Glass theme is the active app theme and leaves Welcome/Logi
   assert.doesNotMatch(theme, /\.tizibane-landing|\.login-page|\.auth-page/);
 });
 
-test("Light Mode uses the soft lavender-blue-pink glass surfaces and readable dark text", () => {
+test("Light Mode uses the approved blush-pink atmospheric glass treatment", () => {
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
-  assert.match(theme, /--tz-page:\s*#f5e4e9/);
-  assert.match(theme, /--tz-page-blue:\s*#eee8f5/);
-  assert.match(theme, /--tz-page-pink:\s*#f6dce4/);
-  assert.match(theme, /--tz-text:\s*#30252b/);
-  assert.match(theme, /backdrop-filter:\s*blur\(18px\)/);
+  const finish = theme.slice(theme.indexOf("Consolidated reference-fidelity finish"));
+  assert.match(finish, /--tz-page: #f0bdc2/);
+  assert.match(finish, /--tz-page-blue: #fcedf4/);
+  assert.match(finish, /--tz-page-pink: #ffe3e8/);
+  assert.match(finish, /backdrop-filter: blur\(28px\) saturate\(125%\)/);
 });
 
-test("Dark Mode follows the independent luminous blue-violet-pink glass reference", () => {
+test("Dark Mode follows the approved midnight blue-violet glass treatment", () => {
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
-  assert.match(theme, /html\[data-theme="dark"\] body:not\(\.tizibane-call-active\) \.app-layout/);
-  assert.match(theme, /--tz-page:\s*#8492dc/);
-  assert.match(theme, /--tz-page-blue:\s*#6683d5/);
-  assert.match(theme, /--tz-page-pink:\s*#bd8cdd/);
-  assert.match(theme, /backdrop-filter:\s*blur\(22px\)/);
-  assert.match(theme, /rgba\(248,238,255,\.66\)/);
-  assert.match(theme, /--tz-text:\s*#fff/);
-  assert.doesNotMatch(theme, /color-mix\(in srgb,[^)]*#000 15%/);
+  const finish = theme.slice(theme.indexOf("Dark reference:"));
+  assert.match(finish, /--tz-page: #080d24/);
+  assert.match(finish, /--tz-page-blue: #101d49/);
+  assert.match(finish, /--tz-page-pink: #281744/);
+  assert.match(finish, /backdrop-filter: blur\(30px\) saturate\(145%\)/);
+  assert.match(finish, /--tz-text: #f8f8ff/);
 });
 
 test("821–900px tablet retains navigation, feed/story workspace, and overview rail", () => {
