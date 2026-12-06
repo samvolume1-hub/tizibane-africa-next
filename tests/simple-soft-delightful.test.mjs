@@ -83,16 +83,17 @@ test("the authenticated GUI uses the consistent DM Sans and Manrope interface ty
   assert.match(theme, /font-family:'Manrope',sans-serif/);
 });
 
-test("the final reference layer uses sampled blush and periwinkle palette anchors", () => {
+test("the consolidated reference layer uses blush Light Mode and midnight Dark Mode anchors", () => {
   assert.match(theme, /--tz-page: #f0bdc2/);
   assert.match(theme, /--tz-page-blue: #fcedf4/);
-  assert.match(theme, /--tz-page: #b3bdf9/);
-  assert.match(theme, /--tz-page-blue: #7899eb/);
+  assert.match(theme, /--tz-page: #080d24/);
+  assert.match(theme, /--tz-page-blue: #101d49/);
+  assert.doesNotMatch(theme.slice(theme.indexOf("Consolidated reference-fidelity finish")), /--tz-page: #b3bdf9|--tz-page: #8492dc/);
 });
 
 
 test("final Dark Mode override uses a midnight foundation with illuminated blue-violet glass", () => {
-  const darkStart = theme.lastIndexOf("/* Final reference correction — Dark Mode");
+  const darkStart = theme.lastIndexOf("/* Dark reference: midnight foundation");
   assert.notEqual(darkStart, -1);
   const finalDark = theme.slice(darkStart);
   assert.match(finalDark, /--tz-page: #080d24/);
