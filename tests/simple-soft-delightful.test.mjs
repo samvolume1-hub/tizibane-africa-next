@@ -35,17 +35,18 @@ test("theme selectors remain scoped to the authenticated app and outside public 
   });
 });
 
-test("Light Mode uses the consolidated blush-pink atmospheric glass palette", () => {
-  const finish = theme.slice(theme.indexOf("Consolidated reference-fidelity finish"));
+test("Light Mode uses the approved white-lavender-pale-blue glass palette", () => {
+  const finish = theme.slice(theme.indexOf("Approved Light reference final"));
   for (const token of [
-    "--tz-page: #f0bdc2",
-    "--tz-page-blue: #fcedf4",
-    "--tz-page-pink: #ffe3e8",
-    "--tz-text: #241b2a",
-    "--tz-surface: rgba(255, 255, 255, .66)"
+    "--tz-page: #fbf9fd",
+    "--tz-page-blue: #edf0fb",
+    "--tz-page-pink: #f7edf4",
+    "--tz-text: #292436",
+    "--tz-accent: #a88bc8",
+    "--tz-surface: rgba(255,255,255,.76)"
   ]) assert.ok(finish.includes(token), "Missing Light Mode token: " + token);
-  assert.match(finish, /radial-gradient\(ellipse at 8% 8%/);
-  assert.match(theme, /blur\(14px\) saturate\(118%\)/);
+  assert.match(finish, /radial-gradient\(ellipse at 12% 10%/);
+  assert.match(finish, /backdrop-filter: blur\(18px\) saturate\(122%\)/);
 });
 
 test("Dark Mode uses a midnight foundation with luminous blue-violet glass", () => {
@@ -71,14 +72,14 @@ test("the theme does not replace responsive layout or navigation geometry", () =
   assert.doesNotMatch(theme, /position\s*:\s*(?:fixed|absolute)\s*[;}]/);
 });
 
-test("the authenticated GUI uses the consistent DM Sans and Manrope interface typography", () => {
-  assert.match(layout, /family=DM\+Sans:wght@400;500;600;700/);
-  assert.match(layout, /family=Manrope:wght@400;500;600;700;800/);
-  assert.match(layout, /family=Cormorant\+Garamond:wght@400;500;600/);
-  assert.doesNotMatch(layout, /family=Inter:|family=Lora:/);
-  assert.match(theme, /font-family: 'DM Sans', sans-serif/);
-  assert.match(theme, /font-family:'Manrope',sans-serif/);
-  assert.match(theme, /--tz-display-font: 'Cormorant Garamond', Georgia, serif/);
+test("the authenticated GUI uses Lora Bold and Inter with decorative display fonts loaded", () => {
+  assert.match(layout, /family=Inter:wght@400;500;600;700;800/);
+  assert.match(layout, /family=Lora:wght@400;500;600;700/);
+  assert.match(layout, /family=Cormorant\+Garamond:wght@400;500;600;700/);
+  assert.match(layout, /family=Great\+Vibes/);
+  assert.doesNotMatch(layout, /family=DM\+Sans:|family=Manrope:/);
+  assert.match(theme, /font-family: "Inter", sans-serif/);
+  assert.match(theme, /font-family: "Lora", Georgia, serif !important/);
 });
 
 test("the consolidated reference layer has one blush Light palette and one midnight Dark palette", () => {
@@ -95,10 +96,9 @@ test("realistic glass finish keeps reflective layered surfaces, bevels and legib
   assert.match(theme, /border-radius: 24px/);
   assert.match(theme, /border-radius: 14px/);
   assert.match(theme, /blur\(16px\) saturate\(130%\)/);
-  assert.match(theme, /--tz-gold: #c98045/);
-  assert.match(theme, /--tz-gold: #d9a06b/);
-  assert.match(theme, /--tz-gold: #b88a59/);
-  assert.match(theme, /--tz-gold: #cba16f/);
+  assert.match(theme, /--tz-gold: #a694c7/);
+  assert.match(theme, /--tz-gold: #b9a8d8/);
+  assert.doesNotMatch(theme, /#b88a59|#cba16f|#c98045|#d9a06b/);
   assert.match(theme, /0 1px 0 rgba\(239, 245, 255, \.52\) inset/);
   assert.match(theme, /0 0 24px rgba\(91, 151, 255, \.18\)/);
   assert.match(theme, /color: #edf0ff/);
