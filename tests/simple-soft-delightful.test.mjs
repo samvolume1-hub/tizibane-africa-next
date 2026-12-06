@@ -89,3 +89,16 @@ test("the final reference layer uses sampled blush and periwinkle palette anchor
   assert.match(theme, /--tz-page: #b3bdf9/);
   assert.match(theme, /--tz-page-blue: #7899eb/);
 });
+
+
+test("final Dark Mode override uses a midnight foundation with illuminated blue-violet glass", () => {
+  const darkStart = theme.lastIndexOf("/* Final reference correction — Dark Mode");
+  assert.notEqual(darkStart, -1);
+  const finalDark = theme.slice(darkStart);
+  assert.match(finalDark, /--tz-page: #080d24/);
+  assert.match(finalDark, /--tz-page-blue: #101d49/);
+  assert.match(finalDark, /--tz-page-pink: #281744/);
+  assert.match(finalDark, /rgba\(91, 119, 255, \.12\)/);
+  assert.match(finalDark, /backdrop-filter: blur\(26px\) saturate\(145%\)/);
+  assert.match(finalDark, /border: 1px solid rgba\(177, 198, 255, \.38\)/);
+});
