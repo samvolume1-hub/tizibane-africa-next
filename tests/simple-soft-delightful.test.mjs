@@ -102,3 +102,15 @@ test("final Dark Mode override uses a midnight foundation with illuminated blue-
   assert.match(finalDark, /backdrop-filter: blur\(26px\) saturate\(145%\)/);
   assert.match(finalDark, /border: 1px solid rgba\(177, 198, 255, \.38\)/);
 });
+
+
+test("realistic glass finish adds polished bevels, rounded controls and reflective translucent surfaces", () => {
+  assert.match(theme, /Realistic glass finish pass/);
+  assert.match(theme, /border-radius: 24px/);
+  assert.match(theme, /border-radius: 14px/);
+  assert.match(theme, /blur\(28px\) saturate\(110%\)/);
+  assert.match(theme, /0 1px 0 rgba\(255,255,255,\.78\) inset/);
+  assert.match(theme, /0 0 22px rgba\(91, 151, 255, \.16\)/);
+  assert.match(theme, /color: #edf0ff/);
+  assert.match(theme, /--tz-page: #080d24/);
+});
