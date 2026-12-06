@@ -488,3 +488,145 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   .post-body,.person-copy p,.group-card p,.event-details p,.comment p,.member-profile-bio p,
   .message-bubble,.premium-description,.field-help,.muted,.post-author span,.group-meta,.event-meta
 ) { color: #e3e7ff; }
+
+
+/* Realistic glass finish pass — tactile depth and polished edges.
+   Authenticated GUI only. Geometry, dimensions, routes and application behavior stay unchanged. */
+body:not(.tizibane-call-active) .app-layout :is(
+  .post-card,.composer,.home-composer,.profile-editor,.person-card,.notification-card,
+  .conversation-card,.conversation-heading,.group-card,.event-card,.empty-state,.module-section,
+  .module,.theme-settings-card,.people-search-panel,.reference-stories-strip,.reference-right-rail,
+  .reference-rail-card,.social-profile-editor,.stories-intro,.stories-create-panel,
+  .immersive-story-card,.social-profile-stats,.messages-titlebar,.messages-workspace,
+  .messages-sidebar,.messages-chat-pane,.messages-selected-heading,.premium-hero,
+  .premium-audience-card,.premium-individual-card,.premium-package,.premium-process,
+  .premium-bottom-cta,.premium-product-card,.premium-empty-market,.premium-admin-heading,
+  .premium-admin-form,.premium-admin-list,.premium-admin-item,.premium-admin-shortcut
+) {
+  border-radius: 24px;
+  background-image:
+    linear-gradient(145deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.10) 24%, transparent 58%),
+    linear-gradient(320deg, rgba(255,255,255,.08), transparent 42%);
+  box-shadow:
+    0 18px 36px rgba(43, 34, 72, .16),
+    0 6px 14px rgba(43, 34, 72, .09),
+    0 1px 0 rgba(255,255,255,.78) inset,
+    0 -1px 0 rgba(104, 92, 138, .10) inset;
+  backdrop-filter: blur(28px) saturate(110%);
+  -webkit-backdrop-filter: blur(28px) saturate(110%);
+}
+body:not(.tizibane-call-active) .app-layout :is(
+  .btn,button.btn,button[type="submit"],.photo-picker,.theme-choice-button,.text-action,
+  .comment-submit-icon,.report-menu-trigger,.profile-image-picker,.messages-open-full,
+  .messages-back-to-chats,.feature-secondary-button,.mobile-more-menu>summary,
+  .side-nav a,.mobile-bottom-nav a,.mobile-more-panel>a
+) {
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.72);
+  box-shadow:
+    0 8px 16px rgba(54, 42, 78, .16),
+    0 3px 6px rgba(54, 42, 78, .10),
+    0 1px 0 rgba(255,255,255,.82) inset,
+    0 -1px 0 rgba(77, 65, 105, .10) inset;
+  transition: box-shadow .18s ease, filter .18s ease, transform .18s ease;
+}
+body:not(.tizibane-call-active) .app-layout :is(
+  .btn,button.btn,button[type="submit"],.photo-picker,.theme-choice-button,.text-action,
+  .side-nav a,.mobile-bottom-nav a
+):hover {
+  filter: saturate(110%) brightness(1.035);
+  box-shadow:
+    0 11px 20px rgba(54, 42, 78, .19),
+    0 1px 0 rgba(255,255,255,.9) inset,
+    0 -1px 0 rgba(77, 65, 105, .10) inset;
+}
+body:not(.tizibane-call-active) .app-layout :is(
+  input:not([type="file"]),select,textarea,.comment-form input,.message-composer textarea
+) {
+  border-radius: 14px;
+  box-shadow: 0 3px 9px rgba(45, 38, 68, .08) inset, 0 1px 0 rgba(255,255,255,.72);
+}
+body:not(.tizibane-call-active) .app-layout :is(h1,h2,h3,h4,strong,label,legend,p,small,a,button) {
+  text-shadow: 0 1px 0 rgba(255,255,255,.10);
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
+  --tz-text: #ffffff;
+  --tz-muted: #e7ebff;
+  --tz-border: rgba(173, 198, 255, .48);
+  --tz-glass-edge: rgba(202, 218, 255, .76);
+  filter: saturate(110%);
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  .post-card,.composer,.home-composer,.profile-editor,.person-card,.notification-card,
+  .conversation-card,.conversation-heading,.group-card,.event-card,.empty-state,.module-section,
+  .module,.theme-settings-card,.people-search-panel,.reference-stories-strip,.reference-right-rail,
+  .reference-rail-card,.social-profile-editor,.stories-intro,.stories-create-panel,
+  .immersive-story-card,.social-profile-stats,.messages-titlebar,.messages-workspace,
+  .messages-sidebar,.messages-chat-pane,.messages-selected-heading,.premium-hero,
+  .premium-audience-card,.premium-individual-card,.premium-package,.premium-process,
+  .premium-bottom-cta,.premium-product-card,.premium-empty-market,.premium-admin-heading,
+  .premium-admin-form,.premium-admin-list,.premium-admin-item,.premium-admin-shortcut
+) {
+  color: #fff;
+  border: 1px solid rgba(164, 193, 255, .52);
+  background:
+    linear-gradient(145deg, rgba(185, 207, 255, .25) 0%, rgba(106, 137, 231, .15) 26%, rgba(57, 67, 132, .20) 100%),
+    linear-gradient(315deg, rgba(159, 125, 255, .13), transparent 48%);
+  box-shadow:
+    0 20px 42px rgba(0, 0, 0, .34),
+    0 7px 16px rgba(0, 0, 0, .22),
+    0 0 22px rgba(91, 151, 255, .16),
+    0 0 18px rgba(153, 111, 255, .12),
+    0 1px 0 rgba(239, 245, 255, .48) inset,
+    0 -1px 0 rgba(126, 145, 230, .22) inset;
+  backdrop-filter: blur(30px) saturate(110%);
+  -webkit-backdrop-filter: blur(30px) saturate(110%);
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  .btn,button.btn,button[type="submit"],.photo-picker,.theme-choice-button,.text-action,
+  .comment-submit-icon,.report-menu-trigger,.profile-image-picker,.messages-open-full,
+  .messages-back-to-chats,.feature-secondary-button,.mobile-more-menu>summary,
+  .side-nav a,.mobile-bottom-nav a,.mobile-more-panel>a
+) {
+  color: #fff;
+  border-radius: 14px;
+  border: 1px solid rgba(194, 211, 255, .68);
+  background:
+    linear-gradient(145deg, rgba(145, 180, 255, .34), rgba(105, 105, 209, .22) 58%, rgba(151, 104, 220, .24));
+  box-shadow:
+    0 9px 18px rgba(0, 0, 0, .28),
+    0 3px 7px rgba(0, 0, 0, .18),
+    0 0 16px rgba(91, 151, 255, .18),
+    0 1px 0 rgba(255,255,255,.54) inset,
+    0 -1px 0 rgba(117, 131, 208, .28) inset;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  .side-nav a.active,aside[aria-label="TIZIBANE navigation"] nav a[aria-current="page"],
+  .mobile-bottom-nav a[aria-current="page"]
+) {
+  background: linear-gradient(135deg, rgba(126, 174, 255, .48), rgba(164, 117, 255, .40));
+  border-color: rgba(218, 228, 255, .76);
+  box-shadow: 0 0 22px rgba(91, 151, 255, .28), 0 1px 0 rgba(255,255,255,.60) inset;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  p,small,.muted,.field-help,.post-author span,.group-meta,.event-meta,
+  .post-body,.person-copy p,.group-card p,.event-details p,.comment p,.member-profile-bio p,
+  .message-bubble,.premium-description
+) { color: #edf0ff; }
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  input:not([type="file"]),select,textarea,.comment-form input,.message-composer textarea
+) {
+  color: #fff;
+  background: rgba(8, 17, 44, .62);
+  border: 1px solid rgba(174, 198, 255, .56);
+  box-shadow: 0 4px 12px rgba(0,0,0,.18) inset, 0 1px 0 rgba(255,255,255,.16);
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(input,textarea,select)::placeholder {
+  color: #e2e8ff;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  body:not(.tizibane-call-active) .app-layout :is(.btn,button.btn,button[type="submit"],.side-nav a,.mobile-bottom-nav a) {
+    transition: none;
+  }
+}
