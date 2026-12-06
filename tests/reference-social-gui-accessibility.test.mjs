@@ -171,15 +171,15 @@ test("Reference theme uses the shared DM Sans and Manrope interface typography",
 test("exact references inform the editorial Light finish and layered midnight Dark finish", () => {
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
   const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
-  assert.match(layout, /family=Cormorant\\+Garamond:wght@400;500;600/);
+  assert.match(layout, /family=Cormorant\+Garamond:wght@400;500;600/);
   assert.match(theme, /--tz-display-font: 'Cormorant Garamond', Georgia, serif/);
-  assert.match(theme, /linear-gradient\\(135deg,#f3cbd3 0%,#f9edf4 42%,#e9e4f5 72%,#f7dfe7 100%\\)/);
-  assert.match(theme, /linear-gradient\\(135deg,#070c22 0%,#101b40 48%,#1b1239 100%\\)/);
+  assert.match(theme, /linear-gradient\(135deg,#f3cbd3 0%,#f9edf4 42%,#e9e4f5 72%,#f7dfe7 100%\)/);
+  assert.match(theme, /linear-gradient\(135deg,#070c22 0%,#101b40 48%,#1b1239 100%\)/);
   assert.match(theme, /--tz-gold: #b88a59/);
   assert.match(theme, /--tz-gold: #cba16f/);
-  assert.match(theme, /backdrop-filter: blur\\(10px\\) saturate\\(116%\\)/);
-  assert.match(theme, /backdrop-filter: blur\\(12px\\) saturate\\(124%\\)/);
-  assert.match(theme, /@media \\(prefers-reduced-motion: reduce\\)/);
+  assert.match(theme, /backdrop-filter: blur\(10px\) saturate\(116%\)/);
+  assert.match(theme, /backdrop-filter: blur\(12px\) saturate\(124%\)/);
+  assert.match(theme, /@media \(prefers-reduced-motion: reduce\)/);
 });
 
 test("reference theme remains scoped to authenticated app and excludes active Jitsi calls", () => {
