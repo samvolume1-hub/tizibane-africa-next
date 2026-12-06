@@ -178,7 +178,7 @@ test("exact references inform the editorial Light finish and layered midnight Da
   const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
   assert.match(layout, /family=Cormorant\+Garamond:wght@400;500;600/);
   assert.match(theme, /--tz-display-font: 'Cormorant Garamond', Georgia, serif/);
-  assert.match(theme, /linear-gradient\\(135deg, #fbf9fd 0%, #f2eef9 48%, #edf0fb 100%\\)/);
+  assert.match(theme, /linear-gradient\(135deg, #fbf9fd 0%, #f2eef9 48%, #edf0fb 100%\)/);
   assert.match(theme, /linear-gradient\(135deg,#070c22 0%,#101b40 48%,#1b1239 100%\)/);
   assert.match(theme, /--tz-gold: #a694c7/);
   assert.doesNotMatch(theme, /#b88a59|#cba16f|#c98045|#d9a06b/);
