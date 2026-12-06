@@ -26,30 +26,34 @@ function contrast(foreground, background) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
-test("Light Mode remains the existing approved source design", () => {
-  const light = readFileSync(resolve(root, "src/app/soft-3d-lavender.css"), "utf8");
-  assert.match(light, /html:not\(\[data-theme="dark"\]\) \.app-layout/);
-  assert.match(light, /--tz-page:\s*#efedf2/);
-  assert.match(light, /--tz-surface:\s*#e5deef/);
-  assert.doesNotMatch(light, /html\[data-theme="dark"\]/);
+test("Unified Liquid Glass theme is the active app theme and leaves Welcome/Login outside scope", () => {
+  const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+  const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
+  assert.match(layout, /liquid-glass-theme\.css/);
+  assert.doesNotMatch(layout, /soft-3d-lavender\.css|approved-palette-overrides\.css/);
+  assert.match(theme, /\.app-layout/);
+  assert.doesNotMatch(theme, /\.tizibane-landing|\.login-page|\.auth-page/);
 });
 
-test("Dark Mode reproduces the supplied bright reference palette instead of darkening Light Mode", () => {
-  for (const colour of ["#AEB9F4", "#8FA7EF", "#B9B3F3", "#C7A9F2", "#E4B5F0", "#7899EB", "#A5B9F7", "#A18BEF", "#C0A7F5", "#D0C2FA", "#E7B4EF"]) {
-    assert.ok(palette.includes(colour), "Missing reference colour " + colour);
-  }
-  assert.match(palette, /linear-gradient\(135deg, #AAB9F4 0%, #A6B0F1 45%, #C0B2F1 100%\)/);
-  assert.doesNotMatch(palette, /color-mix\(in srgb,[^)]*#000\s*15%/);
+test("Light Mode uses the soft lavender-blue-pink glass surfaces and readable dark text", () => {
+  const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
+  assert.match(theme, /--tz-page:\s*#f5e4e9/);
+  assert.match(theme, /--tz-page-blue:\s*#eee8f5/);
+  assert.match(theme, /--tz-page-pink:\s*#f6dce4/);
+  assert.match(theme, /--tz-text:\s*#30252b/);
+  assert.match(theme, /backdrop-filter:\s*blur\(18px\)/);
 });
 
-test("Dark Mode uses the supplied luminous white typography and glass boundaries", () => {
-  assert.match(palette, /--tz-text-primary:\s*#FFFFFF/);
-  assert.match(palette, /--tz-text-secondary:\s*#F4F2FF/);
-  assert.match(palette, /--tz-text-muted:\s*#E8E8FF/);
-  assert.match(palette, /rgba\(255,255,255,0\.28\)/);
-  assert.match(palette, /rgba\(255,255,255,0\.38\)/);
-  assert.match(palette, /rgba\(255,255,255,0\.16\)/);
-  assert.doesNotMatch(palette, /#(?:101010|171717|202020)\b|rgba\(0,\s*0,\s*0/i);
+test("Dark Mode follows the independent luminous blue-violet-pink glass reference", () => {
+  const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
+  assert.match(theme, /html\[data-theme="dark"\] body:not\(\.tizibane-call-active\) \.app-layout/);
+  assert.match(theme, /--tz-page:\s*#8492dc/);
+  assert.match(theme, /--tz-page-blue:\s*#6683d5/);
+  assert.match(theme, /--tz-page-pink:\s*#bd8cdd/);
+  assert.match(theme, /backdrop-filter:\s*blur\(22px\)/);
+  assert.match(theme, /rgba\(248,238,255,\.66\)/);
+  assert.match(theme, /--tz-text:\s*#fff/);
+  assert.doesNotMatch(theme, /color-mix\(in srgb,[^)]*#000 15%/);
 });
 
 test("821–900px tablet retains navigation, feed/story workspace, and overview rail", () => {
