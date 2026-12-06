@@ -855,3 +855,35 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .reference-s
   border-color: rgba(183,205,255,.62);
   box-shadow: 0 20px 38px rgba(0,0,0,.34),0 0 20px rgba(89,142,255,.18);
 }
+
+/* Approved TIZIBANE typography restoration.
+   Lora Bold: expressive headings; Inter: clean, readable interface.
+   Preserve existing Cormorant Garamond and Great Vibes wordmark flourishes. */
+body:not(.tizibane-call-active) .app-layout {
+  font-family: "Inter", sans-serif;
+}
+body:not(.tizibane-call-active) .app-layout :is(h1, h2, h3, h4) {
+  font-family: "Lora", Georgia, serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em;
+}
+body:not(.tizibane-call-active) .app-layout :is(
+  p, span, small, label, input, select, textarea, button, a,
+  .muted, .field-help, .post-author, .group-meta, .event-meta
+) {
+  font-family: "Inter", sans-serif;
+}
+/* Keep the established expressive TIZIBANE display lettering intact. */
+body:not(.tizibane-call-active) .app-layout :is(
+  .tizibane-welcome-title, .tizibane-welcome-name,
+  .tizibane-welcome-script, .tizibane-flourish-letter,
+  .profile-page-hero-title, .profile-title-initial, .profile-title-rest
+) {
+  font-family: "Cormorant Garamond", "Great Vibes", Georgia, serif;
+}
+body:not(.tizibane-call-active) .app-layout :is(
+  .tizibane-welcome-title .tizibane-welcome-script,
+  .tizibane-welcome-title .tizibane-flourish-letter
+) {
+  font-family: "Great Vibes", cursive !important;
+}
