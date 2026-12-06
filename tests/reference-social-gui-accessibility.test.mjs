@@ -35,23 +35,26 @@ test("Unified Liquid Glass theme is the active app theme and leaves Welcome/Logi
   assert.doesNotMatch(theme, /\.tizibane-landing|\.login-page|\.auth-page/);
 });
 
-test("Light Mode uses the approved blush-pink atmospheric glass treatment", () => {
+test("Light Mode uses the approved white, lavender and pale-blue glass treatment", () => {
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
-  const finish = theme.slice(theme.indexOf("Consolidated reference-fidelity finish"));
-  assert.match(finish, /--tz-page: #f0bdc2/);
-  assert.match(finish, /--tz-page-blue: #fcedf4/);
-  assert.match(finish, /--tz-page-pink: #ffe3e8/);
-  assert.match(theme, /backdrop-filter: blur\(14px\) saturate\(118%\)/);
+  const finish = theme.slice(theme.indexOf("Approved Light reference final"));
+  assert.match(finish, /--tz-page: #fbf9fd/);
+  assert.match(finish, /--tz-page-blue: #edf0fb/);
+  assert.match(finish, /--tz-page-pink: #f7edf4/);
+  assert.match(finish, /--tz-accent: #a88bc8/);
+  assert.match(finish, /linear-gradient\(135deg, #fbf9fd 0%, #f2eef9 48%, #edf0fb 100%\)/);
+  assert.match(finish, /backdrop-filter: blur\(18px\) saturate\(122%\)/);
 });
 
 test("Dark Mode follows the approved midnight blue-violet glass treatment", () => {
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
-  const finish = theme.slice(theme.indexOf("Dark reference:"));
+  const finish = theme.slice(theme.indexOf("Approved Dark reference final"));
   assert.match(finish, /--tz-page: #080d24/);
   assert.match(finish, /--tz-page-blue: #101d49/);
   assert.match(finish, /--tz-page-pink: #281744/);
-  assert.match(theme, /backdrop-filter: blur\(16px\) saturate\(130%\)/);
   assert.match(finish, /--tz-text: #f8f8ff/);
+  assert.match(finish, /linear-gradient\(135deg,#080d24 0%,#101b40 48%,#17102f 100%\)/);
+  assert.match(finish, /backdrop-filter: blur\(24px\) saturate\(138%\)/);
 });
 
 test("821–900px tablet retains navigation, feed/story workspace, and overview rail", () => {
@@ -158,14 +161,16 @@ test("Stories destination provides an immersive, navigable story stage", () => {
 });
 
 
-test("Reference theme uses the shared DM Sans and Manrope interface typography", () => {
+test("Reference theme restores Lora Bold and Inter with Cormorant Garamond and Great Vibes", () => {
   const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
-  assert.match(layout, /family=DM\+Sans:wght@400;500;600;700/);
-  assert.match(layout, /family=Manrope:wght@400;500;600;700;800/);
-  assert.doesNotMatch(layout, /family=Inter:|family=Lora:/);
-  assert.match(theme, /font-family: 'DM Sans', sans-serif/);
-  assert.match(theme, /font-family:'Manrope',sans-serif/);
+  assert.match(layout, /family=Inter:wght@400;500;600;700;800/);
+  assert.match(layout, /family=Lora:wght@400;500;600;700/);
+  assert.match(layout, /family=Cormorant\+Garamond:wght@400;500;600;700/);
+  assert.match(layout, /family=Great\+Vibes/);
+  assert.doesNotMatch(layout, /family=DM\+Sans:|family=Manrope:/);
+  assert.match(theme, /font-family: "Inter", sans-serif/);
+  assert.match(theme, /font-family: "Lora", Georgia, serif !important/);
 });
 
 test("exact references inform the editorial Light finish and layered midnight Dark finish", () => {
@@ -173,10 +178,10 @@ test("exact references inform the editorial Light finish and layered midnight Da
   const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
   assert.match(layout, /family=Cormorant\+Garamond:wght@400;500;600/);
   assert.match(theme, /--tz-display-font: 'Cormorant Garamond', Georgia, serif/);
-  assert.match(theme, /linear-gradient\(135deg,#f3cbd3 0%,#f9edf4 42%,#e9e4f5 72%,#f7dfe7 100%\)/);
+  assert.match(theme, /linear-gradient\\(135deg, #fbf9fd 0%, #f2eef9 48%, #edf0fb 100%\\)/);
   assert.match(theme, /linear-gradient\(135deg,#070c22 0%,#101b40 48%,#1b1239 100%\)/);
-  assert.match(theme, /--tz-gold: #b88a59/);
-  assert.match(theme, /--tz-gold: #cba16f/);
+  assert.match(theme, /--tz-gold: #a694c7/);
+  assert.doesNotMatch(theme, /#b88a59|#cba16f|#c98045|#d9a06b/);
   assert.match(theme, /\.reference-profile-card/);
   assert.match(theme, /\.reference-community-cta/);
   assert.match(theme, /\.reference-story-spotlight/);
