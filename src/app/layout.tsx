@@ -9,6 +9,7 @@ import "./wcag-contrast.css";
 import "./reference-social-gui.css";
 import "./global-button-system.css";
 import "./middle-content-button-sculpting.css";
+import "./dark-liquid-glass.css";
 import "./liquid-glass-theme.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
 
