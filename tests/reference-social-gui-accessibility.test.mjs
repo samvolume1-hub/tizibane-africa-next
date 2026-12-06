@@ -177,6 +177,10 @@ test("exact references inform the editorial Light finish and layered midnight Da
   assert.match(theme, /linear-gradient\(135deg,#070c22 0%,#101b40 48%,#1b1239 100%\)/);
   assert.match(theme, /--tz-gold: #b88a59/);
   assert.match(theme, /--tz-gold: #cba16f/);
+  assert.match(theme, /\.reference-profile-card/);
+  assert.match(theme, /\.reference-community-cta/);
+  assert.match(theme, /\.reference-story-spotlight/);
+  assert.match(theme, /\.reference-trend-row/);
   assert.match(theme, /backdrop-filter: blur\(10px\) saturate\(116%\)/);
   assert.match(theme, /backdrop-filter: blur\(12px\) saturate\(124%\)/);
   assert.match(theme, /@media \(prefers-reduced-motion: reduce\)/);
