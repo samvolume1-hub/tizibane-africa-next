@@ -73,10 +73,10 @@ test("the theme does not replace responsive layout or navigation geometry", () =
 
 test("the authenticated GUI uses the consistent DM Sans and Manrope interface typography", () => {
   assert.match(layout, /family=DM\+Sans:wght@400;500;600;700/);
-  assert.match(layout, /family=Manrope:wght@400;500;600;700;800/);
+  assert.match(layout, /family=Manrope:wght@400;500;600;700;800/);\n  assert.match(layout, /family=Cormorant\\+Garamond:wght@400;500;600/);
   assert.doesNotMatch(layout, /family=Inter:|family=Lora:/);
   assert.match(theme, /font-family: 'DM Sans', sans-serif/);
-  assert.match(theme, /font-family:'Manrope',sans-serif/);
+  assert.match(theme, /font-family:'Manrope',sans-serif/);\n  assert.match(theme, /--tz-display-font: 'Cormorant Garamond', Georgia, serif/);
 });
 
 test("the consolidated reference layer has one blush Light palette and one midnight Dark palette", () => {
