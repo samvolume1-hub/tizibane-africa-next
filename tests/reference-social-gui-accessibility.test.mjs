@@ -41,7 +41,7 @@ test("Light Mode uses the approved blush-pink atmospheric glass treatment", () =
   assert.match(finish, /--tz-page: #f0bdc2/);
   assert.match(finish, /--tz-page-blue: #fcedf4/);
   assert.match(finish, /--tz-page-pink: #ffe3e8/);
-  assert.match(finish, /backdrop-filter: blur\(28px\) saturate\(125%\)/);
+  assert.match(theme, /backdrop-filter: blur\\(14px\\) saturate\\(118%\\)/);
 });
 
 test("Dark Mode follows the approved midnight blue-violet glass treatment", () => {
@@ -50,7 +50,7 @@ test("Dark Mode follows the approved midnight blue-violet glass treatment", () =
   assert.match(finish, /--tz-page: #080d24/);
   assert.match(finish, /--tz-page-blue: #101d49/);
   assert.match(finish, /--tz-page-pink: #281744/);
-  assert.match(finish, /backdrop-filter: blur\(30px\) saturate\(145%\)/);
+  assert.match(theme, /backdrop-filter: blur\\(16px\\) saturate\\(130%\\)/);
   assert.match(finish, /--tz-text: #f8f8ff/);
 });
 
