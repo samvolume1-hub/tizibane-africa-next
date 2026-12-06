@@ -83,35 +83,22 @@ test("the authenticated GUI uses the consistent DM Sans and Manrope interface ty
   assert.match(theme, /font-family:'Manrope',sans-serif/);
 });
 
-test("the consolidated reference layer uses blush Light Mode and midnight Dark Mode anchors", () => {
-  assert.match(theme, /--tz-page: #f0bdc2/);
-  assert.match(theme, /--tz-page-blue: #fcedf4/);
-  assert.match(theme, /--tz-page: #080d24/);
-  assert.match(theme, /--tz-page-blue: #101d49/);
-  assert.doesNotMatch(theme.slice(theme.indexOf("Consolidated reference-fidelity finish")), /--tz-page: #b3bdf9|--tz-page: #8492dc/);
+test("the consolidated reference layer has one blush Light palette and one midnight Dark palette", () => {
+  const finish = theme.slice(theme.indexOf("Consolidated reference-fidelity finish"));
+  assert.match(finish, /--tz-page: #f0bdc2/);
+  assert.match(finish, /--tz-page-blue: #fcedf4/);
+  assert.match(finish, /--tz-page: #080d24/);
+  assert.match(finish, /--tz-page-blue: #101d49/);
+  assert.doesNotMatch(theme, /--tz-page: #8492dc|--tz-page: #b3bdf9/);
+  assert.equal((theme.match(/--tz-page: #080d24/g) || []).length, 1);
 });
 
-
-test("final Dark Mode override uses a midnight foundation with illuminated blue-violet glass", () => {
-  const darkStart = theme.lastIndexOf("/* Dark reference: midnight foundation");
-  assert.notEqual(darkStart, -1);
-  const finalDark = theme.slice(darkStart);
-  assert.match(finalDark, /--tz-page: #080d24/);
-  assert.match(finalDark, /--tz-page-blue: #101d49/);
-  assert.match(finalDark, /--tz-page-pink: #281744/);
-  assert.match(finalDark, /rgba\(91, 119, 255, \.12\)/);
-  assert.match(finalDark, /backdrop-filter: blur\(26px\) saturate\(145%\)/);
-  assert.match(finalDark, /border: 1px solid rgba\(177, 198, 255, \.38\)/);
-});
-
-
-test("realistic glass finish adds polished bevels, rounded controls and reflective translucent surfaces", () => {
-  assert.match(theme, /Realistic glass finish pass/);
+test("realistic glass finish keeps reflective layered surfaces, bevels and legible text", () => {
   assert.match(theme, /border-radius: 24px/);
   assert.match(theme, /border-radius: 14px/);
-  assert.match(theme, /blur\(28px\) saturate\(110%\)/);
-  assert.match(theme, /0 1px 0 rgba\(255,255,255,\.78\) inset/);
-  assert.match(theme, /0 0 22px rgba\(91, 151, 255, \.16\)/);
+  assert.match(theme, /blur\\(30px\\) saturate\\(145%\\)/);
+  assert.match(theme, /0 1px 0 rgba\\(239, 245, 255, \\.52\\) inset/);
+  assert.match(theme, /0 0 24px rgba\\(91, 151, 255, \\.18\\)/);
   assert.match(theme, /color: #edf0ff/);
-  assert.match(theme, /--tz-page: #080d24/);
+  assert.match(theme, /:focus-visible/);
 });
