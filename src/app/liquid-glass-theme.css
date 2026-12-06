@@ -347,3 +347,143 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
     transition: none;
   }
 }
+
+
+/* Canva AI refinement — component-level finish, restrained gold and lighter rendering cost.
+   The Canva concept informs surfaces and visual hierarchy; existing React components,
+   routes, handlers and responsive geometry remain the source of application behavior. */
+body:not(.tizibane-call-active) .app-layout {
+  --tz-gold: #c98045;
+  --tz-gold-soft: rgba(201, 128, 69, .16);
+  --tz-gold-line: rgba(201, 128, 69, .30);
+  --tz-glass-blur: 14px;
+}
+body:not(.tizibane-call-active) .app-layout :is(
+  .post-card,.composer,.home-composer,.profile-editor,.person-card,.notification-card,
+  .conversation-card,.conversation-heading,.group-card,.event-card,.empty-state,.module-section,
+  .module,.theme-settings-card,.people-search-panel,.request-row,.spotlight-audit-card,
+  .feature-admin-item,.reference-stories-strip,.reference-right-rail,.reference-rail-card,
+  .social-profile-editor,.stories-intro,.stories-create-panel,.immersive-story-card,
+  .social-profile-stats,.messages-titlebar,.messages-workspace,.messages-sidebar,
+  .messages-chat-pane,.messages-selected-heading,.messages-chat-placeholder,.messages-start-hero,
+  .messages-list-empty,.premium-hero,.premium-audience-card,.premium-individual-card,
+  .premium-package,.premium-process,.premium-bottom-cta,.premium-product-card,
+  .premium-empty-market,.premium-admin-heading,.premium-admin-form,.premium-admin-list,
+  .premium-admin-item,.premium-admin-shortcut
+) {
+  backdrop-filter: blur(14px) saturate(118%);
+  -webkit-backdrop-filter: blur(14px) saturate(118%);
+  box-shadow:
+    0 14px 30px rgba(57, 43, 78, .13),
+    0 5px 12px rgba(57, 43, 78, .07),
+    0 1px 0 rgba(255,255,255,.84) inset,
+    0 -1px 0 rgba(201,128,69,.10) inset;
+}
+body:not(.tizibane-call-active) .app-layout :is(
+  .post-card,.composer,.home-composer,.profile-editor,.person-card,.notification-card,
+  .conversation-card,.conversation-heading,.group-card,.event-card,.module-section,
+  .module,.theme-settings-card,.people-search-panel,.request-row,.spotlight-audit-card,
+  .reference-stories-strip,.reference-right-rail,.reference-rail-card,
+  .social-profile-editor,.stories-intro,.stories-create-panel,.immersive-story-card,
+  .social-profile-stats,.messages-titlebar,.messages-workspace,.messages-sidebar,
+  .messages-chat-pane,.premium-hero,.premium-package,.premium-product-card
+) {
+  border-top-color: rgba(255,255,255,.88);
+  border-bottom-color: rgba(201,128,69,.20);
+}
+body:not(.tizibane-call-active) .app-layout :is(
+  .btn-primary,.btn.primary,.home-composer button[type="submit"],
+  .reference-top-actions > a,.reference-top-actions > button
+) {
+  border-color: rgba(201,128,69,.42);
+  box-shadow:
+    0 8px 16px rgba(91,57,81,.14),
+    0 1px 0 rgba(255,255,255,.76) inset,
+    0 -1px 0 rgba(201,128,69,.18) inset;
+}
+body:not(.tizibane-call-active) .app-layout :is(
+  .side-nav a.active,aside[aria-label="TIZIBANE navigation"] nav a[aria-current="page"],
+  .mobile-bottom-nav a[aria-current="page"]
+) {
+  box-shadow:
+    0 5px 12px rgba(91,57,81,.10),
+    0 0 0 1px rgba(201,128,69,.16),
+    0 1px 0 rgba(255,255,255,.78) inset;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
+  --tz-gold: #d9a06b;
+  --tz-gold-soft: rgba(217,160,107,.14);
+  --tz-gold-line: rgba(217,160,107,.28);
+  --tz-glass-blur: 16px;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  .post-card,.composer,.home-composer,.profile-editor,.person-card,.notification-card,
+  .conversation-card,.conversation-heading,.group-card,.event-card,.empty-state,.module-section,
+  .module,.theme-settings-card,.people-search-panel,.request-row,.spotlight-audit-card,
+  .feature-admin-item,.reference-stories-strip,.reference-right-rail,.reference-rail-card,
+  .social-profile-editor,.stories-intro,.stories-create-panel,.immersive-story-card,
+  .social-profile-stats,.messages-titlebar,.messages-workspace,.messages-sidebar,
+  .messages-chat-pane,.messages-selected-heading,.messages-chat-placeholder,.messages-start-hero,
+  .messages-list-empty,.premium-hero,.premium-audience-card,.premium-individual-card,
+  .premium-package,.premium-process,.premium-bottom-cta,.premium-product-card,
+  .premium-empty-market,.premium-admin-heading,.premium-admin-form,.premium-admin-list,
+  .premium-admin-item,.premium-admin-shortcut
+) {
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border-bottom-color: rgba(217,160,107,.22);
+  box-shadow:
+    0 18px 34px rgba(0,0,0,.30),
+    0 0 18px rgba(91,151,255,.13),
+    0 1px 0 rgba(239,245,255,.42) inset,
+    0 -1px 0 rgba(217,160,107,.12) inset;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  .btn-primary,.btn.primary,.home-composer button[type="submit"],
+  .reference-top-actions > a,.reference-top-actions > button
+) {
+  border-color: rgba(217,160,107,.42);
+  box-shadow:
+    0 9px 18px rgba(0,0,0,.28),
+    0 0 14px rgba(115,145,255,.16),
+    0 1px 0 rgba(255,255,255,.48) inset,
+    0 -1px 0 rgba(217,160,107,.18) inset;
+}
+@media (max-width: 820px) {
+  body:not(.tizibane-call-active) .app-layout :is(
+    .post-card,.composer,.home-composer,.profile-editor,.person-card,.notification-card,
+    .conversation-card,.group-card,.event-card,.module,.theme-settings-card,
+    .social-profile-editor,.stories-intro,.stories-create-panel,.immersive-story-card,
+    .messages-workspace,.messages-sidebar,.messages-chat-pane,.premium-hero,.premium-package
+  ) {
+    backdrop-filter: blur(10px) saturate(112%);
+    -webkit-backdrop-filter: blur(10px) saturate(112%);
+  }
+  html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+    .post-card,.composer,.home-composer,.profile-editor,.person-card,.notification-card,
+    .conversation-card,.group-card,.event-card,.module,.theme-settings-card,
+    .social-profile-editor,.stories-intro,.stories-create-panel,.immersive-story-card,
+    .messages-workspace,.messages-sidebar,.messages-chat-pane,.premium-hero,.premium-package
+  ) {
+    backdrop-filter: blur(12px) saturate(122%);
+    -webkit-backdrop-filter: blur(12px) saturate(122%);
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body:not(.tizibane-call-active) .app-layout :is(
+    .post-card,.composer,.home-composer,.profile-editor,.person-card,.notification-card,
+    .conversation-card,.group-card,.event-card,.module,.theme-settings-card,
+    .social-profile-editor,.stories-intro,.stories-create-panel,.immersive-story-card,
+    .messages-workspace,.messages-sidebar,.messages-chat-pane,.premium-hero,.premium-package
+  ) {
+    background-color: rgba(255,249,252,.96);
+  }
+  html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+    .post-card,.composer,.home-composer,.profile-editor,.person-card,.notification-card,
+    .conversation-card,.group-card,.event-card,.module,.theme-settings-card,
+    .social-profile-editor,.stories-intro,.stories-create-panel,.immersive-story-card,
+    .messages-workspace,.messages-sidebar,.messages-chat-pane,.premium-hero,.premium-package
+  ) {
+    background-color: #172044;
+  }
+}
