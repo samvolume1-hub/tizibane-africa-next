@@ -887,3 +887,16 @@ body:not(.tizibane-call-active) .app-layout :is(
 ) {
   font-family: "Great Vibes", cursive !important;
 }
+
+/* High-specificity exceptions preserve the existing ornamental wordmarks. */
+body:not(.tizibane-call-active) .app-layout .tizibane-welcome-title,
+body:not(.tizibane-call-active) .app-layout .tizibane-welcome-name,
+body:not(.tizibane-call-active) .app-layout .profile-page-hero-title,
+body:not(.tizibane-call-active) .app-layout .profile-title-initial,
+body:not(.tizibane-call-active) .app-layout .profile-title-rest {
+  font-family: "Cormorant Garamond", "Palatino Linotype", Georgia, serif !important;
+}
+body:not(.tizibane-call-active) .app-layout .tizibane-welcome-title .tizibane-welcome-script,
+body:not(.tizibane-call-active) .app-layout .tizibane-welcome-title .tizibane-flourish-letter {
+  font-family: "Great Vibes", "Apple Chancery", "Brush Script MT", cursive !important;
+}
