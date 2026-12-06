@@ -322,7 +322,7 @@ body:not(.tizibane-call-active) .app-layout :is(.notice,[role="status"].notice) 
 
 /* Dark surfaces are translucent, not opaque white or near-black. */
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
-  --tz-page: #a6b0f1;
+  --tz-page: #b3bdf9;
   --tz-page-blue: #7899eb;
   --tz-page-pink: #e7b4ef;
   --tz-surface: rgba(229, 226, 255, .20);
