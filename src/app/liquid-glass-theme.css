@@ -487,3 +487,33 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
     background-color: #172044;
   }
 }
+
+
+/* Keep persistent chrome equally efficient: the sidebar and topbar stay glassy
+   without carrying the heavier legacy blur values. */
+body:not(.tizibane-call-active) .app-layout :is(
+  .reference-topbar,.reference-search,aside[aria-label="TIZIBANE navigation"],.sidebar
+) {
+  backdrop-filter: blur(12px) saturate(116%);
+  -webkit-backdrop-filter: blur(12px) saturate(116%);
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  .reference-topbar,.reference-search,aside[aria-label="TIZIBANE navigation"],.sidebar
+) {
+  backdrop-filter: blur(14px) saturate(126%);
+  -webkit-backdrop-filter: blur(14px) saturate(126%);
+}
+@media (max-width: 820px) {
+  body:not(.tizibane-call-active) .app-layout :is(
+    .reference-topbar,.reference-search,aside[aria-label="TIZIBANE navigation"],.sidebar
+  ) {
+    backdrop-filter: blur(8px) saturate(108%);
+    -webkit-backdrop-filter: blur(8px) saturate(108%);
+  }
+  html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+    .reference-topbar,.reference-search,aside[aria-label="TIZIBANE navigation"],.sidebar
+  ) {
+    backdrop-filter: blur(10px) saturate(116%);
+    -webkit-backdrop-filter: blur(10px) saturate(116%);
+  }
+}
