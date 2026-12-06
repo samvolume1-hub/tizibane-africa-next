@@ -527,7 +527,7 @@ body:not(.tizibane-call-active) .app-layout {
   --tz-gold-soft: rgba(164,148,197,.12);
   --tz-gold-line: rgba(164,148,197,.24);
   --tz-display-font: 'Cormorant Garamond', Georgia, serif;
-  --tz-body-font: 'DM Sans', sans-serif;
+  --tz-body-font: 'Inter', sans-serif;
   background:
     radial-gradient(ellipse at 7% 4%, rgba(255,255,255,.78), transparent 31%),
     radial-gradient(ellipse at 92% 12%, rgba(242,220,250,.62), transparent 36%),
@@ -555,7 +555,7 @@ body:not(.tizibane-call-active) .app-layout :is(
   .group-category,.event-kicker,.eyebrow,.premium-kicker,
   .feed-heading .eyebrow,.section-title-row .eyebrow
 ) {
-  color: #9b754e;
+  color: #6f5c83;
   letter-spacing: .16em;
   text-transform: uppercase;
 }
