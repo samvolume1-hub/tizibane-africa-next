@@ -985,7 +985,7 @@ body:not(.tizibane-call-active) .app-layout :is(
 ) {
   color: #fff;
   border-color: rgba(255,255,255,.82);
-  background: linear-gradient(135deg,#8d76ad 0%,#776293 100%);
+  background: linear-gradient(135deg,#7a6696 0%,#675184 100%);
   box-shadow: 0 8px 18px rgba(83,65,111,.20),0 1px 0 rgba(255,255,255,.42) inset;
 }
 body:not(.tizibane-call-active) .app-layout :is(
@@ -1086,7 +1086,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
 ) {
   color: #fff;
   border-color: rgba(194,204,255,.62);
-  background: linear-gradient(135deg,#647fce 0%,#765eaa 100%);
+  background: linear-gradient(135deg,#4e64b1 0%,#6756a0 100%);
   box-shadow: 0 10px 20px rgba(0,0,0,.30),0 0 18px rgba(103,143,255,.18),0 1px 0 rgba(255,255,255,.48) inset;
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
