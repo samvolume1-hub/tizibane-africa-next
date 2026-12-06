@@ -172,8 +172,8 @@ test("Reference theme uses the shared DM Sans and Manrope interface typography",
 
 test("Light Mode uses blush-pink glass and Dark Mode uses luminous periwinkle glass", () => {
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
-  assert.match(theme, /linear-gradient\(135deg, #f4d4dd 0%, #f2ddeb 48%, #efc5d2 100%\)/);
-  assert.match(theme, /linear-gradient\(135deg, #aab9f4 0%, #8fa7ef 46%, #c0b2f1 100%\)/);
+  assert.match(theme, /linear-gradient\(135deg, #f0bdc2 0%, #fcedf4 48%, #f0bdc2 100%\)/);
+  assert.match(theme, /linear-gradient\(135deg, #b3bdf9 0%, #aeb9f4 46%, #c0aff5 100%\)/);
   assert.match(theme, /background: rgba\(222, 225, 255, \.20\)/);
   assert.match(theme, /backdrop-filter: blur\(24px\)/);
 });
