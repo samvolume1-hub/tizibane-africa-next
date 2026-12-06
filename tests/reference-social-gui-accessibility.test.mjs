@@ -158,3 +158,29 @@ test("Stories destination provides an immersive, navigable story stage", () => {
   assert.match(css, /\.immersive-story-card\s*\{[^}]*aspect-ratio:\s*9\s*\/\s*16/s);
   assert.match(css, /scroll-snap-type:\s*y mandatory/);
 });
+
+
+test("Reference theme uses the shared DM Sans and Manrope interface typography", () => {
+  const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+  const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
+  assert.match(layout, /family=DM\+Sans:wght@400;500;600;700/);
+  assert.match(layout, /family=Manrope:wght@400;500;600;700;800/);
+  assert.doesNotMatch(layout, /family=Inter:|family=Lora:/);
+  assert.match(theme, /font-family: 'DM Sans', sans-serif/);
+  assert.match(theme, /font-family:'Manrope',sans-serif/);
+});
+
+test("Light Mode uses blush-pink glass and Dark Mode uses luminous periwinkle glass", () => {
+  const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
+  assert.match(theme, /linear-gradient\(135deg, #f4d4dd 0%, #f2ddeb 48%, #efc5d2 100%\)/);
+  assert.match(theme, /linear-gradient\(135deg, #aab9f4 0%, #8fa7ef 46%, #c0b2f1 100%\)/);
+  assert.match(theme, /background: rgba\(222, 225, 255, \.20\)/);
+  assert.match(theme, /backdrop-filter: blur\(24px\)/);
+});
+
+test("reference theme remains scoped to authenticated app and excludes active Jitsi calls", () => {
+  const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
+  assert.doesNotMatch(theme, /\.tizibane-landing|\.login-page|\.auth-page/);
+  assert.match(theme, /body:not\(\.tizibane-call-active\)/);
+  assert.match(theme, /\.app-layout/);
+});
