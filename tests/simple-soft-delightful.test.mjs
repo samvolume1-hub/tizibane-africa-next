@@ -93,6 +93,8 @@ test("realistic glass finish keeps reflective layered surfaces, bevels and legib
   assert.match(theme, /border-radius: 24px/);
   assert.match(theme, /border-radius: 14px/);
   assert.match(theme, /blur\(16px\) saturate\(130%\)/);
+  assert.match(theme, /--tz-gold: #c98045/);
+  assert.match(theme, /--tz-gold: #d9a06b/);
   assert.match(theme, /0 1px 0 rgba\\(239, 245, 255, \\.52\\) inset/);
   assert.match(theme, /0 0 24px rgba\\(91, 151, 255, \\.18\\)/);
   assert.match(theme, /color: #edf0ff/);
