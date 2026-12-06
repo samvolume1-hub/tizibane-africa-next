@@ -35,36 +35,32 @@ test("theme selectors remain scoped to the authenticated app and outside public 
   });
 });
 
-test("Light Mode retains the approved soft lavender-blue-pink palette and readable dark text", () => {
+test("Light Mode uses the consolidated blush-pink atmospheric glass palette", () => {
+  const finish = theme.slice(theme.indexOf("Consolidated reference-fidelity finish"));
   for (const token of [
-    "--tz-page: #f5e4e9",
-    "--tz-page-blue: #eee8f5",
-    "--tz-page-pink: #f6dce4",
-    "--tz-text: #30252b",
-    "--tz-accent: #d98da8"
-  ]) assert.ok(theme.includes(token), "Missing Light Mode token: " + token);
-  assert.match(theme, /backdrop-filter:\s*blur\(18px\)/);
-  assert.match(theme, /0 8px 22px rgba\(153,91,116,\.12\)/);
+    "--tz-page: #f0bdc2",
+    "--tz-page-blue: #fcedf4",
+    "--tz-page-pink: #ffe3e8",
+    "--tz-text: #241b2a",
+    "--tz-surface: rgba(255, 255, 255, .66)"
+  ]) assert.ok(finish.includes(token), "Missing Light Mode token: " + token);
+  assert.match(finish, /radial-gradient\(ellipse at 8% 8%/);
+  assert.match(theme, /blur\(14px\) saturate\(118%\)/);
 });
 
-test("Dark Mode independently reproduces the luminous blue-violet-pink glass reference", () => {
-  assert.match(theme, /html\[data-theme="dark"\] body:not\(\.tizibane-call-active\) \.app-layout/);
-  for (const token of [
-    "--tz-page: #8492dc",
-    "--tz-page-blue: #6683d5",
-    "--tz-page-pink: #bd8cdd",
-    "--tz-surface: rgba(173,185,255,.25)",
-    "--tz-border: rgba(235,230,255,.48)",
-    "--tz-text: #fff",
-    "linear-gradient(135deg,#a4a9ef 0%,#788bd9 46%,#c39be5 100%)"
-  ]) assert.ok(theme.includes(token), "Missing Dark Mode reference treatment: " + token);
-  assert.doesNotMatch(theme, /color-mix\(in srgb,[^)]*#000 15%/);
+test("Dark Mode uses a midnight foundation with luminous blue-violet glass", () => {
+  const finish = theme.slice(theme.indexOf("Dark reference:"));
+  assert.match(finish, /--tz-page: #080d24/);
+  assert.match(finish, /--tz-page-blue: #101d49/);
+  assert.match(finish, /--tz-page-pink: #281744/);
+  assert.match(finish, /--tz-surface: rgba\(91, 116, 205, \.18\)/);
+  assert.match(finish, /linear-gradient\(135deg, #080d24 0%, #101b40 48%, #17102f 100%\)/);
+  assert.match(theme, /blur\(16px\) saturate\(130%\)/);
 });
 
 test("both themes preserve tactile buttons, glass cards, keyboard focus and reduced-motion support", () => {
-  assert.match(theme, /\.app-layout :is\(\.btn,button\.btn/);
-  assert.match(theme, /box-shadow:0 4px 9px rgba\(72,58,101,\.12\)/);
-  assert.match(theme, /border-radius:20px/);
+  assert.match(theme, /border-radius: 24px/);
+  assert.match(theme, /border-radius: 14px/);
   assert.match(theme, /:focus-visible/);
   assert.match(theme, /@media \(prefers-reduced-motion:reduce\)/);
 });
@@ -75,9 +71,32 @@ test("the theme does not replace responsive layout or navigation geometry", () =
   assert.doesNotMatch(theme, /position\s*:\s*(?:fixed|absolute)\s*[;}]/);
 });
 
-test("the authenticated GUI uses the verified Lora Bold and Inter typography pairing", () => {
-  assert.match(layout, /family=Inter:wght@400;500;600;700;800/);
-  assert.match(layout, /family=Lora:wght@700/);
-  assert.match(theme, /\.app-layout \{\s*font-family: 'Inter', sans-serif;/);
-  assert.match(theme, /\.app-layout :is\(h1,h2,h3,h4\) \{ font-family:'Lora',serif; font-weight:700; \}/);
+test("the authenticated GUI uses the consistent DM Sans and Manrope interface typography", () => {
+  assert.match(layout, /family=DM\+Sans:wght@400;500;600;700/);
+  assert.match(layout, /family=Manrope:wght@400;500;600;700;800/);
+  assert.doesNotMatch(layout, /family=Inter:|family=Lora:/);
+  assert.match(theme, /font-family: 'DM Sans', sans-serif/);
+  assert.match(theme, /font-family:'Manrope',sans-serif/);
+});
+
+test("the consolidated reference layer has one blush Light palette and one midnight Dark palette", () => {
+  const finish = theme.slice(theme.indexOf("Consolidated reference-fidelity finish"));
+  assert.match(finish, /--tz-page: #f0bdc2/);
+  assert.match(finish, /--tz-page-blue: #fcedf4/);
+  assert.match(finish, /--tz-page: #080d24/);
+  assert.match(finish, /--tz-page-blue: #101d49/);
+  assert.doesNotMatch(theme, /--tz-page: #8492dc|--tz-page: #b3bdf9/);
+  assert.equal((theme.match(/--tz-page: #080d24/g) || []).length, 1);
+});
+
+test("realistic glass finish keeps reflective layered surfaces, bevels and legible text at reduced blur", () => {
+  assert.match(theme, /border-radius: 24px/);
+  assert.match(theme, /border-radius: 14px/);
+  assert.match(theme, /blur\(16px\) saturate\(130%\)/);
+  assert.match(theme, /--tz-gold: #c98045/);
+  assert.match(theme, /--tz-gold: #d9a06b/);
+  assert.match(theme, /0 1px 0 rgba\\(239, 245, 255, \\.52\\) inset/);
+  assert.match(theme, /0 0 24px rgba\\(91, 151, 255, \\.18\\)/);
+  assert.match(theme, /color: #edf0ff/);
+  assert.match(theme, /:focus-visible/);
 });
