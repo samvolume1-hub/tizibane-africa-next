@@ -45,7 +45,7 @@ test("Light Mode uses the consolidated blush-pink atmospheric glass palette", ()
     "--tz-surface: rgba(255, 255, 255, .66)"
   ]) assert.ok(finish.includes(token), "Missing Light Mode token: " + token);
   assert.match(finish, /radial-gradient\(ellipse at 8% 8%/);
-  assert.match(theme, /blur\(30px\) saturate\(145%\)/);
+  assert.match(theme, /blur\(14px\) saturate\(118%\)/);
 });
 
 test("Dark Mode uses a midnight foundation with luminous blue-violet glass", () => {
@@ -55,7 +55,7 @@ test("Dark Mode uses a midnight foundation with luminous blue-violet glass", () 
   assert.match(finish, /--tz-page-pink: #281744/);
   assert.match(finish, /--tz-surface: rgba\(91, 116, 205, \.18\)/);
   assert.match(finish, /linear-gradient\(135deg, #080d24 0%, #101b40 48%, #17102f 100%\)/);
-  assert.match(theme, /blur\(30px\) saturate\(145%\)/);
+  assert.match(theme, /blur\(16px\) saturate\(130%\)/);
 });
 
 test("both themes preserve tactile buttons, glass cards, keyboard focus and reduced-motion support", () => {
@@ -89,10 +89,10 @@ test("the consolidated reference layer has one blush Light palette and one midni
   assert.equal((theme.match(/--tz-page: #080d24/g) || []).length, 1);
 });
 
-test("realistic glass finish keeps reflective layered surfaces, bevels and legible text", () => {
+test("realistic glass finish keeps reflective layered surfaces, bevels and legible text at reduced blur", () => {
   assert.match(theme, /border-radius: 24px/);
   assert.match(theme, /border-radius: 14px/);
-  assert.match(theme, /blur\(30px\) saturate\(145%\)/);
+  assert.match(theme, /blur\(16px\) saturate\(130%\)/);
   assert.match(theme, /0 1px 0 rgba\\(239, 245, 255, \\.52\\) inset/);
   assert.match(theme, /0 0 24px rgba\\(91, 151, 255, \\.18\\)/);
   assert.match(theme, /color: #edf0ff/);
