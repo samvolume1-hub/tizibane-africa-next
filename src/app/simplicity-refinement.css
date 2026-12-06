@@ -376,7 +376,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
 
 /* Selected navigation gets a restrained violet-to-pink glass wash, not a glow halo. */
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
-  .primaryLink[aria-current="page],
+  .primaryLink[aria-current="page"],
   .side-nav a[aria-current="page"],
   .mobileLink[aria-current="page"],
   .moreLink[aria-current="page"],
