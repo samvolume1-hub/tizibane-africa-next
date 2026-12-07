@@ -1466,12 +1466,14 @@ body .app-layout.notifications-page .feed-heading .eyebrow {
 }
 html[data-theme="dark"] body .app-layout.notifications-page .notification-card {
   color: #f5edf9;
-  background: rgba(43, 34, 57, .96);
-  border-color: rgba(207, 184, 230, .25);
+  /* globals.css applies a later-in-cascade !important pastel card surface.
+     Override it here so pale cards never sit behind light Dark Mode text. */
+  background: linear-gradient(145deg, rgba(43, 34, 57, .98), rgba(32, 27, 49, .98)) !important;
+  border-color: rgba(207, 184, 230, .38) !important;
 }
 html[data-theme="dark"] body .app-layout.notifications-page .notification-card.notification-unread {
-  background: rgba(57, 43, 76, .98);
-  border-color: rgba(207, 173, 232, .42);
+  background: linear-gradient(145deg, rgba(57, 43, 76, .99), rgba(43, 34, 64, .99)) !important;
+  border-color: rgba(207, 173, 232, .52) !important;
 }
 html[data-theme="dark"] body .app-layout.notifications-page .notification-copy,
 html[data-theme="dark"] body .app-layout.notifications-page .notification-copy p,
