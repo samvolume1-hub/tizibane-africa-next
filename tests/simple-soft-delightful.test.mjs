@@ -150,3 +150,13 @@ test("Dark Mode gives authenticated interface text a thin realistic shadow witho
   assert.match(referenceLayout, /input, textarea, select[\\s\\S]*?text-shadow: 0 1px 1\\.5px rgba\\(0, 0, 0, \\.44\\) !important/);
   assert.match(referenceLayout, /::placeholder[\\s\\S]*?text-shadow: 0 1px 1\\.25px rgba\\(0, 0, 0, \\.40\\) !important/);
 });
+
+
+test("authenticated buttons use compact reference sizing while mobile touch targets remain comfortable", () => {
+  const buttons = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
+  const referenceLayout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(buttons, /min-height: 38px;[\s\S]*?padding-block: 8px;[\s\S]*?font-size: 13px;/);
+  assert.match(buttons, /@media \(max-width: 600px\)[\s\S]*?min-height: 44px;[\s\S]*?font-size: 12px;/);
+  assert.match(referenceLayout, /\.tizibane-create-post \{[\s\S]*?min-height: 42px;[\s\S]*?font-size: 12px;/);
+  assert.match(referenceLayout, /\.tizibane-nav-link \{[\s\S]*?min-height: 32px;[\s\S]*?font-size: 12px;/);
+});
