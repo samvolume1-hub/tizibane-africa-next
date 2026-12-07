@@ -2024,3 +2024,28 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) {
     linear-gradient(135deg,#080d24 0%,#101b40 48%,#17102f 100%);
   color: var(--tz-text);
 }
+
+
+/* Compact sidebar actions: controls hug their labels instead of spanning
+   the full sidebar. My Profile now belongs to the left-panel action stack. */
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-create-post,
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link {
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+}
+
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-create-post {
+  justify-content: flex-start;
+  gap: 8px;
+  padding-inline: 12px;
+}
+
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link {
+  gap: 8px;
+  padding-inline: 9px 12px;
+}
+
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination {
+  margin: 0 0 8px 2px;
+}
