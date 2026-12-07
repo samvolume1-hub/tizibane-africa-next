@@ -123,12 +123,16 @@ export default async function Home({
     .map((row) => row.requester_id === user.id ? row.recipient_id : row.requester_id);
   const groupJoinedCount = (groupMembershipResult.data ?? []).length;
   const conversationIds = [...new Set((conversationMembershipResult.data ?? []).map((row) => row.conversation_id as string))];
-  const [messageCountResult, unreadMessageResult] = await Promise.all([
-    supabase.from("messages").select("id", { count: "exact", head: true }).in("conversation_id", conversationIds),
-    supabase.from("conversation_unread_counts").select("unread_count").in("conversation_id", conversationIds),
-  ]);
-  const messageCount = messageCountResult.count ?? 0;
-  const unreadMessageCount = (unreadMessageResult.data ?? []).reduce((total, row) => total + Number(row.unread_count ?? 0), 0);
+  let messageCount = 0;
+  let unreadMessageCount = 0;
+  if (conversationIds.length) {
+    const [messageCountResult, unreadMessageResult] = await Promise.all([
+      supabase.from("messages").select("id", { count: "exact", head: true }).in("conversation_id", conversationIds),
+      supabase.from("conversation_unread_counts").select("unread_count").in("conversation_id", conversationIds),
+    ]);
+    messageCount = messageCountResult.count ?? 0;
+    unreadMessageCount = (unreadMessageResult.data ?? []).reduce((total, row) => total + Number(row.unread_count ?? 0), 0);
+  }
   const pendingConnectionIds = friendshipRows.filter((row) => row.status === "pending")
     .map((row) => row.requester_id === user.id ? row.recipient_id : row.requester_id);
   const followedIds = (followResult.data ?? []).map((row) => row.followed_id as string);
