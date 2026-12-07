@@ -409,3 +409,78 @@
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
+
+/* LOGIN LEGIBILITY HOTFIX — high-contrast text must remain readable even
+   while React marks submit controls disabled/pending. */
+.login-page .auth-card {
+  color: #fff !important;
+}
+.login-page .auth-card h1,
+.login-page .auth-card > p,
+.login-page .auth-card .login-confirmation p,
+.login-page .auth-card .field label,
+.login-page .auth-card .login-signup-link,
+.login-page .auth-card .login-home-link {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.55);
+}
+.login-page .auth-card .muted,
+.login-page .auth-card .login-confirmation .muted {
+  color: #f3edf7 !important;
+  -webkit-text-fill-color: #f3edf7 !important;
+  opacity: 1 !important;
+}
+.login-page .auth-card a {
+  color: #f4d9ff !important;
+  -webkit-text-fill-color: #f4d9ff !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.55);
+}
+.login-page .auth-card .login-signin-form > button.btn-primary,
+.login-page .auth-card .login-signin-form > button.btn-primary:disabled,
+.login-page .auth-card .login-signin-form > button.btn-primary[aria-busy="true"] {
+  background: #583477 !important;
+  background-image: linear-gradient(180deg, #765096 0%, #583477 100%) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  opacity: 1 !important;
+  filter: none !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.65) !important;
+  border: 1px solid #d9c1ed !important;
+  box-shadow: 0 3px 0 #382148, 0 7px 16px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+.login-page .auth-card .login-signin-form > button.btn-primary *,
+.login-page .auth-card .login-signin-form > button.btn-primary:disabled * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+.login-page .auth-card .login-resend-form > button.btn-secondary,
+.login-page .auth-card .login-resend-form > button.btn-secondary:disabled,
+.login-page .auth-card .login-resend-form > button.btn-secondary[aria-busy="true"] {
+  background: #eee5f4 !important;
+  background-image: linear-gradient(180deg, #f8f3fb 0%, #e5d8ee 100%) !important;
+  color: #402653 !important;
+  -webkit-text-fill-color: #402653 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  text-shadow: none !important;
+  border: 1px solid #c8afd9 !important;
+  box-shadow: 0 2px 0 #b39bc4, 0 5px 12px rgba(0,0,0,.18), inset 0 1px 0 #fff !important;
+}
+.login-page .auth-card .login-resend-form > button.btn-secondary * {
+  color: #402653 !important;
+  -webkit-text-fill-color: #402653 !important;
+}
+.login-page .auth-card .password-toggle,
+.login-page .auth-card .password-toggle:disabled {
+  background: #583477 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  opacity: 1 !important;
+}
+.login-page .auth-card .field input {
+  color: #302632 !important;
+  -webkit-text-fill-color: #302632 !important;
+  background: #fff !important;
+}
