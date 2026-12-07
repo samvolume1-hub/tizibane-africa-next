@@ -19,8 +19,8 @@ test("the unified Liquid Glass theme parses and loads after the existing app sty
   const parsedReferenceLayout = postcss.parse(referenceLayout, { from: "src/app/reference-layout.css" });
   assert.ok(parsedReferenceLayout.nodes.length > 0);
   const imports = [...layout.matchAll(/import ["']\.\/([^"']+\.css)["'];/g)].map(match => match[1]);
-  assert.equal(imports.at(-1), "reference-layout.css");
   assert.ok(imports.indexOf("liquid-glass-theme.css") < imports.indexOf("reference-layout.css"));
+  assert.ok(imports.indexOf("reference-layout.css") < imports.indexOf("login-refinement.css"));
   assert.ok(imports.includes("globals.css"));
   assert.ok(imports.includes("reference-social-gui.css"));
   assert.ok(imports.includes("global-button-system.css"));
