@@ -2050,3 +2050,27 @@ body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav
 body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination {
   margin: 0 0 8px 2px;
 }
+
+/* Dark Mode text definition: a restrained, realistic shadow behind lettering.
+   Scoped to the authenticated app only; public Welcome/Login and active Jitsi
+   call UI remain untouched. No glow, outline, font, or layout changes. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout:has(> .tizibane-shell-topbar) :is(
+  h1, h2, h3, h4, h5, h6,
+  p, a, button, label, span, strong, em, b, small,
+  li, dt, dd, legend, summary, figcaption, blockquote,
+  th, td, time, output, caption
+) {
+  text-shadow: 0 1px 1.25px rgba(0, 0, 0, .42) !important;
+}
+
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout:has(> .tizibane-shell-topbar) :is(
+  input, textarea, select
+) {
+  text-shadow: 0 1px 1.25px rgba(0, 0, 0, .34) !important;
+}
+
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout:has(> .tizibane-shell-topbar) :is(
+  input, textarea
+)::placeholder {
+  text-shadow: 0 1px 1px rgba(0, 0, 0, .32) !important;
+}
