@@ -122,14 +122,14 @@ export function CommunityNavigation({ active }: { active: string }) {
           </span>
         </Link>
         <form action="/home/people" method="get" role="search" className="tizibane-shell-search">
-          <NavigationIcon name="people" />
+          <NavigationIcon name="search" />
           <input name="q" type="search" placeholder="Search people, groups and communities..." aria-label="Search people, groups and communities" />
           <span className="tizibane-search-shortcut" aria-hidden="true">⌘ K</span>
         </form>
         <div className="tizibane-shell-actions">
           <NotificationBell />
           <Link href="/home/messages" className="tizibane-shell-icon" aria-label="Messages" title="Messages">
-            <NavigationIcon name="messages" />
+            <NavigationIcon name="mail" />
           </Link>
           <button type="button" className="tizibane-shell-theme" onClick={toggleTheme} aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"}>
             <span aria-hidden="true">{theme === "dark" ? "☼" : "☾"}</span>
