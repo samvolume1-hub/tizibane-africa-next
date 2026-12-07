@@ -10,6 +10,7 @@ import { PendingIconButton } from "@/components/pending-icon-button";
 import { PostReactionPicker } from "@/components/post-reaction-picker";
 import { CompressedImageForm } from "@/components/compressed-image-form";
 import styles from "./post-more-menu.module.css";
+import dashboardStyles from "./bolt-dashboard.module.css";
 import { filterDiscoveryPeople, rankDiscoveryPeople, rankDiscoveryPosts } from "@/lib/member-discovery";
 
 type Post = {
@@ -385,6 +386,60 @@ export default async function Home({
               {storyPreviewResult.error ? <p className="reference-stories-empty" role="status">Stories are temporarily unavailable.</p> : !activeStories.length && <p className="reference-stories-empty">Stories will appear here.</p>}
             </div>
           </section>
+          <section className={dashboardStyles.hero} aria-labelledby="community-hero-title">
+            <div className={dashboardStyles.heroCopy}>
+              <span className={dashboardStyles.kicker}>WELCOME TO TIZIBANE</span>
+              <h2 className={dashboardStyles.heroTitle} id="community-hero-title">Together, we build<br /><em>something greater.</em></h2>
+              <p className={dashboardStyles.heroDescription}>Welcome back, {displayName}. A place for meaningful connections, shared experiences and opportunities across Africa.</p>
+              <Link href="/home/people" className={dashboardStyles.heroAction}>Discover your community <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className={dashboardStyles.heroArt} aria-hidden="true">
+              <span className={dashboardStyles.orbit} />
+              <span className={`${dashboardStyles.orbit} ${dashboardStyles.orbitSecond}`} />
+              <span className={dashboardStyles.brandMark}>T</span>
+              <span className={`${dashboardStyles.sparkle} ${dashboardStyles.sparkleOne}`}>✦</span>
+              <span className={`${dashboardStyles.sparkle} ${dashboardStyles.sparkleTwo}`}>✧</span>
+              <span className={`${dashboardStyles.sparkle} ${dashboardStyles.sparkleThree}`}>✦</span>
+            </div>
+          </section>
+          <section className={dashboardStyles.metrics} aria-label="Your community overview">
+            <Link href="/home/people" className={dashboardStyles.metric}>
+              <span className={dashboardStyles.metricTop}>
+                <span className={dashboardStyles.metricIcon} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg></span>
+                <span className={dashboardStyles.metricArrow} aria-hidden="true">↗</span>
+              </span>
+              <span className={dashboardStyles.metricValue}>{acceptedConnectionIds.length.toLocaleString("en-ZM")}</span>
+              <strong>Connections</strong>
+              <small>Accepted connections</small>
+            </Link>
+            <Link href="#community-feed" className={dashboardStyles.metric}>
+              <span className={dashboardStyles.metricTop}>
+                <span className={dashboardStyles.metricIcon} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 13h6M10 17h6" /></svg></span>
+                <span className={dashboardStyles.metricArrow} aria-hidden="true">↗</span>
+              </span>
+              <span className={dashboardStyles.metricValue}>{posts.length.toLocaleString("en-ZM")}</span>
+              <strong>Recent posts</strong>
+              <small>Currently loaded in your feed</small>
+            </Link>
+            <Link href="/home/stories" className={dashboardStyles.metric}>
+              <span className={dashboardStyles.metricTop}>
+                <span className={dashboardStyles.metricIcon} aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></svg></span>
+                <span className={dashboardStyles.metricArrow} aria-hidden="true">↗</span>
+              </span>
+              <span className={dashboardStyles.metricValue}>{activeStories.length.toLocaleString("en-ZM")}</span>
+              <strong>Active stories</strong>
+              <small>Shared by the community</small>
+            </Link>
+            <Link href="/home/events" className={dashboardStyles.metric}>
+              <span className={dashboardStyles.metricTop}>
+                <span className={dashboardStyles.metricIcon} aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18M8 14h3" /></svg></span>
+                <span className={dashboardStyles.metricArrow} aria-hidden="true">↗</span>
+              </span>
+              <span className={dashboardStyles.metricValue}>{upcomingEvents.length.toLocaleString("en-ZM")}</span>
+              <strong>Coming up</strong>
+              <small>Featured upcoming events</small>
+            </Link>
+          </section>
           <div className="reference-home-columns">
             <div className="reference-feed-column">
           {params.welcome && <div className="notice" role="status">You're signed in. Welcome!</div>}
@@ -428,7 +483,7 @@ export default async function Home({
           {params.posted && <div className="notice" role="status">{params.posted === "photo" ? "Your photo and post have been uploaded, saved and shared with your selected audience." : "Your post has been saved and shared with your selected audience."}</div>}
           {params.error && <div className="notice" role="alert">{params.error}</div>}
 
-          <div className="feed-heading home-feed-heading">
+          <div id="community-feed" className="feed-heading home-feed-heading">
             <div><span className="eyebrow">FOR YOU</span><h2>What's happening</h2></div>
           </div>
 
