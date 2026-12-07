@@ -2060,17 +2060,17 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout:has(> .tizib
   li, dt, dd, legend, summary, figcaption, blockquote,
   th, td, time, output, caption
 ) {
-  text-shadow: 0 1px 1.25px rgba(0, 0, 0, .42) !important;
+  text-shadow: 0 1px 1.5px rgba(0, 0, 0, .52) !important;
 }
 
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout:has(> .tizibane-shell-topbar) :is(
   input, textarea, select
 ) {
-  text-shadow: 0 1px 1.25px rgba(0, 0, 0, .34) !important;
+  text-shadow: 0 1px 1.5px rgba(0, 0, 0, .44) !important;
 }
 
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout:has(> .tizibane-shell-topbar) :is(
   input, textarea
 )::placeholder {
-  text-shadow: 0 1px 1px rgba(0, 0, 0, .32) !important;
+  text-shadow: 0 1px 1.25px rgba(0, 0, 0, .40) !important;
 }
