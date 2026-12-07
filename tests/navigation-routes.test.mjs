@@ -135,6 +135,15 @@ test("profile and mobile menus dismiss accessibly and restore focus", () => {
   assert.match(source, /moreTriggerRef\.current\?\.focus\(\)/);
 });
 
+test("administration destinations are only rendered after the platform-admin check", () => {
+  const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  assert.match(source, /supabase\.rpc\("is_current_platform_admin"\)/);
+  assert.match(source, /group\.label !== "ADMINISTRATION" \|\| isPlatformAdmin/);
+  assert.match(source, /href="\/home\/announcements\/manage"/);
+  assert.match(source, /href="\/home\/premium\/admin"/);
+  assert.match(source, /href="\/home\/premium\/admin\/accounts"/);
+});
+
 test("mobile shell uses the reference bottom navigation and a scrollable More tray", () => {
   const css = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
