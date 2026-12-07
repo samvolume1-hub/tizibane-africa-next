@@ -137,12 +137,14 @@ test("profile and mobile menus dismiss accessibly and restore focus", () => {
 
 test("administration destinations are only rendered after the platform-admin check", () => {
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  const navigationItems = readFileSync(resolve(root, "src/components/navigation-items.ts"), "utf8");
+  const adminItems = navigationGroups.find((group) => group.label === "ADMINISTRATION")?.items ?? [];
   assert.match(source, /supabase\.rpc\("is_current_platform_admin"\)/);
   assert.match(source, /group\.label !== "ADMINISTRATION" \|\| isPlatformAdmin/);
-  assert.match(navigationItems, /href: "\/home\/announcements\/manage"/);
-  assert.match(navigationItems, /href: "\/home\/premium\/admin"/);
-  assert.match(navigationItems, /href: "\/home\/premium\/admin\/accounts"/);
+  assert.deepEqual(adminItems.map((item) => item.href), [
+    "/home/announcements/manage",
+    "/home/premium/admin",
+    "/home/premium/admin/accounts",
+  ]);
 });
 
 test("mobile shell uses the reference bottom navigation and a scrollable More tray", () => {
