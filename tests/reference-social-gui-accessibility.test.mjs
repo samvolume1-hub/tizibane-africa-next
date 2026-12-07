@@ -103,9 +103,9 @@ test("light-mode search and composer placeholders use an AA-safe foreground", ()
 });
 
 
-test("Home story tiles and spotlight navigate to the matching story card", () => {
-  assert.match(home, /href={`\/home\/stories#story-\$\{story\.id\}`}/);
+test("Stories remain a first-class destination while the Activity dashboard follows the supplied reference", () => {
   assert.match(stories, /id={`story-\$\{story\.id\}`}/);
+  assert.match(stories, /story-viewer-track/);
   assert.match(css, /\.immersive-story-card\s*\{[^}]*scroll-margin-top:\s*92px/s);
 });
 
@@ -136,16 +136,13 @@ test("landscape navigation changes are scoped to the reference Home layout", () 
 });
 
 
-test("Home recommendations are member discovery, not group promotion", () => {
-  assert.match(home, /People you may know/);
-  assert.match(home, /href="\/home\/people"/);
-  assert.match(home, /reference-person-suggestion/);
-  assert.match(home, /const excludedSuggestionIds = new Set/);
-  assert.match(home, /acceptedConnectionIds/);
-  assert.match(home, /pendingConnectionIds/);
-  assert.match(home, /followedIds/);
-  assert.match(home, /\.\.\.mutedMemberIds, \.\.\.blockedIds/);
-  assert.doesNotMatch(home, /reference-rail-heading"><h2>Suggested for you<\/h2><Link href="\/home\/groups"/);
+test("Activity discovery rail follows the supplied Suggested groups and Upcoming opportunities design", () => {
+  assert.match(home, /Suggested groups/);
+  assert.match(home, /featuredGroups\.slice\(0, 3\)/);
+  assert.match(home, /href="\/home\/groups"/);
+  assert.match(home, /Upcoming opportunities/);
+  assert.match(home, /THE TIZIBANE SPIRIT/);
+  assert.doesNotMatch(home, /People you may know/);
 });
 
 test("Profile is a social destination with posts, stories, identity, and secondary editing", () => {
@@ -206,19 +203,21 @@ test("reference theme remains scoped to authenticated app and excludes active Ji
 });
 
 
-test("Bolt dashboard hero is integrated into the authenticated Home page using live application data", () => {
+test("Reference Activity dashboard uses live connections, group, message and event counts", () => {
   const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
   const dashboard = readFileSync(resolve(root, "src/app/home/bolt-dashboard.module.css"), "utf8");
   assert.ok(home.includes("dashboardStyles.hero"));
   assert.ok(home.includes("Together, we build"));
   assert.ok(home.includes("acceptedConnectionIds.length"));
-  assert.ok(home.includes("posts.length"));
-  assert.ok(home.includes("activeStories.length"));
+  assert.ok(home.includes("groupJoinedCount"));
+  assert.ok(home.includes("messageCount"));
+  assert.ok(home.includes("unreadMessageCount"));
   assert.ok(home.includes("upcomingEvents.length"));
   assert.ok(home.includes('id="community-feed"'));
   assert.doesNotMatch(home, /value="248"|value="16"|value="08"|value="04"/);
   assert.ok(home.includes('href="/home/people"'));
-  assert.ok(home.includes('href="/home/stories"'));
+  assert.ok(home.includes('href="/home/groups"'));
+  assert.ok(home.includes('href="/home/messages"'));
   assert.ok(home.includes('href="/home/events"'));
   assert.ok(dashboard.includes(':global(html[data-theme="dark"])'));
   assert.ok(dashboard.includes("@media (max-width: 680px)"));
