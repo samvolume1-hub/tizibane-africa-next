@@ -15,18 +15,22 @@ function collectPageFiles(directory) {
   });
 }
 
-test("the sidebar reproduces all eight reference navigation categories", () => {
+test("navigation prioritizes core social actions, then social features, then secondary and admin tools", () => {
   assert.deepEqual(navigationGroups.map((group) => group.label), [
-    "COMMUNITY",
-    "DISCOVERY",
-    "SOCIAL",
-    "COMMUNICATION",
-    "EVENTS",
-    "ACCOUNT",
-    "BUSINESS",
+    "START HERE",
+    "SOCIAL EXPERIENCE",
+    "MORE & ACCOUNT",
     "ADMINISTRATION",
   ]);
-  assert.equal(allItems.length, 21);
+  assert.deepEqual(navigationGroups[0].items.map((item) => item.key), [
+    "home", "people", "messages", "notifications",
+  ]);
+  assert.deepEqual(navigationGroups[1].items.map((item) => item.key), [
+    "stories", "groups", "events", "connect",
+  ]);
+  assert.equal(navigationGroups.at(-1)?.label, "ADMINISTRATION");
+  assert.equal(allItems.length, 16);
+  assert.ok(!allItems.some((item) => item.label === "Group Details" || item.label === "Conversations"));
 });
 
 test("every reference navigation destination resolves to an existing Next.js page", () => {
@@ -37,10 +41,11 @@ test("every reference navigation destination resolves to an existing Next.js pag
   }
 });
 
-test("mobile navigation retains five primary destinations", () => {
-  assert.deepEqual(mobileNavigationItems.map((item) => item.key), [
-    "home", "people", "groups", "messages", "profile",
+test("mobile navigation follows the five familiar social destinations", () => {
+  assert.deepEqual(mobileNavigationItems.map((item) => item.label), [
+    "Home", "Discover", "Create", "Messages", "Profile",
   ]);
+  assert.equal(mobileNavigationItems[2].href, "/home#post-body");
 });
 
 test("every page active key is represented by the shared navigation or an explicit alias", () => {
@@ -135,10 +140,13 @@ test("mobile shell uses the reference bottom navigation and a scrollable More tr
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
 
   assert.match(css, /@media \(max-width: 820px\)/);
-  assert.match(css, /\.tizibane-mobile-bar\s*\{[\s\S]*?grid-template-columns:\s*repeat\(6, minmax\(0, 1fr\)\)/);
+  assert.match(css, /\.tizibane-mobile-bar\s*\{[\s\S]*?grid-template-columns:\s*repeat\(5, minmax\(0, 1fr\)\)/);
   assert.match(css, /\.tizibane-mobile-more-panel\s*\{[\s\S]*?overflow-y:\s*auto/);
   assert.ok(source.includes("mobileNavigationItems.map("));
+  assert.ok(source.includes('className="tizibane-shell-more"'));
   assert.ok(source.includes('id="tizibane-more-destinations"'));
+  assert.ok(source.includes('href="/home/messages"'));
+  assert.ok(source.includes("<NotificationBell />"));
 });
 
 test("Welcome and Login pages remain outside the authenticated shell selectors", () => {
