@@ -114,6 +114,7 @@ test("dropdowns are layered above cards and parent content does not clip them", 
   assert.match(css, /overflow:\s*visible/);
   assert.match(css, /\.tizibane-profile-menu\s*\{[\s\S]*?z-index:\s*6000;/);
   assert.match(css, /\.tizibane-mobile-more-panel\s*\{[\s\S]*?z-index:\s*6000;/);
+  assert.match(css, /\.app-content :is\(\.post-card, \.event-card, \.module, \.composer, \.feature-activity-row\):has\(\.content-more-menu\[open\]\)[\s\S]*?z-index:\s*6500 !important/);
 });
 
 test("profile and mobile menus dismiss accessibly and restore focus", () => {
