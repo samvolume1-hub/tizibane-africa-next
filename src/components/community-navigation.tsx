@@ -206,7 +206,7 @@ export function CommunityNavigation({ active }: { active: string }) {
         <div className="tizibane-sidebar-foot">A home for Zambian communities.</div>
 
         <nav className="tizibane-mobile-bar" aria-label="Mobile navigation">
-          {mobileNavigationItems.map(item) => (
+          {mobileNavigationItems.map((item) => (
             <Link key={item.key} href={item.href} className="tizibane-mobile-link" aria-current={isCurrent(item.key) ? "page" : undefined} aria-label={item.label}>
               <NavigationIcon name={item.icon} />
               <span>{item.label}</span>
