@@ -1545,3 +1545,187 @@ body .app-layout:has(> .tizibane-shell-topbar) .app-content :is(
   padding-inline: .9em !important;
   white-space: nowrap;
 }
+
+
+/* 2026-12-07 visual audit corrections from AREAS THAT NEED FIXING.
+   Keep all changes inside the authenticated application shell. */
+
+/* Make the profile destination unmistakable instead of relying on a tiny initials-only avatar. */
+body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-avatar {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  width: auto !important;
+  min-width: 112px !important;
+  height: 42px !important;
+  padding: 0 13px !important;
+  border: 1px solid rgba(194, 164, 205, .55) !important;
+  border-radius: 999px !important;
+  color: #49355e !important;
+  background: linear-gradient(145deg, #f7eafa, #e8d9f1) !important;
+  box-shadow: 0 5px 14px rgba(76, 48, 87, .14), 0 1px 0 rgba(255,255,255,.78) inset !important;
+  font-size: 12px !important;
+  font-weight: 850 !important;
+}
+.tizibane-shell-avatar-initials {
+  display: grid;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, #8c66a5, #604276);
+  font: 850 9px/1 Inter, sans-serif;
+}
+.tizibane-shell-avatar-label {
+  color: inherit;
+  font: 800 11px/1 Inter, sans-serif;
+  white-space: nowrap;
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-avatar {
+  border-color: rgba(208, 183, 232, .42) !important;
+  color: #f7effb !important;
+  background: linear-gradient(145deg, #514064, #342943) !important;
+  box-shadow: 0 5px 16px rgba(0,0,0,.25), 0 1px 0 rgba(255,255,255,.12) inset !important;
+}
+html[data-theme="dark"] .tizibane-shell-avatar-initials {
+  color: #fff;
+  background: linear-gradient(145deg, #a77bc5, #76549b);
+}
+body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-avatar:focus-visible {
+  outline: 3px solid #b98acb !important;
+  outline-offset: 3px !important;
+}
+
+/* The compact composer must reserve the actual width of its Share update action.
+   It was allocating only 42px, causing the text label to collide with the textarea. */
+body .app-layout:has(> .tizibane-shell-topbar) .reference-activity-composer-form {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+}
+body .app-layout:has(> .tizibane-shell-topbar) .reference-activity-composer-form .composer-bottom > button[type="submit"] {
+  display: inline-flex !important;
+  width: auto !important;
+  min-width: 112px !important;
+  max-width: 100% !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 14px !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font: 800 11px/1 Inter, sans-serif !important;
+  white-space: nowrap !important;
+}
+body .app-layout:has(> .tizibane-shell-topbar) .reference-activity-composer-form .composer-bottom > button[type="submit"]::before {
+  content: none !important;
+}
+
+/* Keep the page-level Create Post action visibly enabled and legible. */
+body .app-layout:has(> .tizibane-shell-topbar) .tizibane-page-create:not(:disabled):not([aria-disabled="true"]) {
+  opacity: 1 !important;
+  filter: none !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+/* Member-card More controls had white lettering on a pale lavender surface.
+   Raise the open card's stacking context so its menu is not buried by adjacent cards. */
+.app-layout .people-directory .person-more-actions {
+  position: relative !important;
+  z-index: 2;
+}
+.app-layout .people-directory .person-more-actions[open] {
+  z-index: 6000 !important;
+}
+.app-layout .people-directory .person-more-actions > summary {
+  color: #302d35 !important;
+  -webkit-text-fill-color: #302d35 !important;
+  background: linear-gradient(145deg, #f4edf7, #e5deef) !important;
+  border: 1px solid #c9b8d2 !important;
+  box-shadow: 0 3px 9px rgba(58,52,65,.12), 0 1px 0 rgba(255,255,255,.8) inset !important;
+  font-weight: 850 !important;
+}
+.app-layout .people-directory .person-more-actions > summary:hover,
+.app-layout .people-directory .person-more-actions > summary:focus-visible {
+  color: #241b2b !important;
+  -webkit-text-fill-color: #241b2b !important;
+  background: #e5deef !important;
+}
+.app-layout .people-directory .person-more-menu {
+  z-index: 7000 !important;
+  color: #302d35 !important;
+  background: #fffafd !important;
+  border-color: #c9b8d2 !important;
+}
+html[data-theme="dark"] .app-layout .people-directory .person-more-actions > summary {
+  color: #f8f1fb !important;
+  -webkit-text-fill-color: #f8f1fb !important;
+  background: linear-gradient(145deg, #57466a, #392d4a) !important;
+  border-color: rgba(209,190,233,.35) !important;
+}
+html[data-theme="dark"] .app-layout .people-directory .person-more-menu {
+  color: #f8f1fb !important;
+  background: #2b2238 !important;
+  border-color: rgba(209,190,233,.35) !important;
+}
+html[data-theme="dark"] .app-layout .people-directory .person-more-menu :is(button,a) {
+  color: #f8f1fb !important;
+  -webkit-text-fill-color: #f8f1fb !important;
+}
+html[data-theme="dark"] .app-layout .people-directory .person-more-menu :is(button,a):hover,
+html[data-theme="dark"] .app-layout .people-directory .person-more-menu :is(button,a):focus-visible {
+  background: rgba(167,128,193,.2) !important;
+}
+
+/* Find People headings and empty states: dark foreground on the pale Light Mode panels. */
+.app-layout .people-directory .people-title-panel .people-hero-copy :is(.people-hero-kicker, h1, p),
+.app-layout .people-directory .people-title-panel .people-search-label,
+.app-layout .people-directory .people-section-heading :is(.eyebrow, h2, .people-count),
+.app-layout .people-directory .people-empty,
+.app-layout .people-directory .people-empty p {
+  color: #302d35 !important;
+  -webkit-text-fill-color: #302d35 !important;
+  text-shadow: none !important;
+}
+html[data-theme="dark"] .app-layout .people-directory .people-title-panel .people-hero-copy :is(.people-hero-kicker, h1, p),
+html[data-theme="dark"] .app-layout .people-directory .people-title-panel .people-search-label,
+html[data-theme="dark"] .app-layout .people-directory .people-section-heading :is(.eyebrow, h2, .people-count),
+html[data-theme="dark"] .app-layout .people-directory .people-empty,
+html[data-theme="dark"] .app-layout .people-directory .people-empty p {
+  color: #f6effa !important;
+  -webkit-text-fill-color: #f6effa !important;
+}
+
+/* Notification copy on the pale card surface must remain dark in Light Mode. */
+.app-layout.notifications-page .notification-card :is(.notification-copy, .notification-copy p, .notification-copy span, .notification-copy strong, .notification-copy small, .notification-copy a) {
+  color: #30243a !important;
+  -webkit-text-fill-color: #30243a !important;
+  text-shadow: none !important;
+}
+html[data-theme="dark"] .app-layout.notifications-page .notification-card :is(.notification-copy, .notification-copy p, .notification-copy span, .notification-copy strong, .notification-copy small, .notification-copy a) {
+  color: #f7f0fb !important;
+  -webkit-text-fill-color: #f7f0fb !important;
+}
+@media (max-width: 820px) {
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-avatar {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+  }
+  .tizibane-shell-avatar-label { display: none !important; }
+  .tizibane-shell-avatar-initials {
+    flex-basis: 25px;
+    width: 25px;
+    height: 25px;
+  }
+  body .app-layout:has(> .tizibane-shell-topbar) .reference-activity-composer-form {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+}
