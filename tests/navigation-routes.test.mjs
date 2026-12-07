@@ -101,6 +101,8 @@ test("the dashboard follows the supplied Activity, metrics and discovery-rail co
   assert.ok(home.includes("Suggested groups"));
   assert.ok(home.includes("Upcoming opportunities"));
   assert.ok(home.includes("THE TIZIBANE SPIRIT"));
+  assert.match(home, /reference-home-columns[\s\S]*reference-feed-column[\s\S]*reference-right-rail/);
+  assert.doesNotMatch(home, /<\/section>\s*<aside className="reference-right-rail"/);
   assert.ok(!home.includes("reference-story-viewer"));
   assert.ok(!home.includes("reference-stories-strip"));
   assert.ok(!homeLayout.includes("NotificationBell"));
