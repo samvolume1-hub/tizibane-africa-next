@@ -1,0 +1,271 @@
+/* TIZIBANE login refinement — scoped to the Login page only.
+   Keeps the supplied atmospheric background and card treatment intact.
+   Establishes a clear primary / secondary / utility action hierarchy. */
+
+.login-page {
+  padding: clamp(18px, 4vh, 34px) 18px;
+}
+
+.login-page .auth-card {
+  width: min(100%, 460px);
+  padding: clamp(24px, 5vw, 34px);
+  border-radius: 24px;
+}
+
+.login-page .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  margin-bottom: 2px;
+  letter-spacing: .12em;
+  line-height: 1.05;
+}
+
+.login-page .brand-mark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(226, 198, 151, .72);
+  border-radius: 13px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.04)),
+    linear-gradient(145deg, #755c83, #382d43);
+  box-shadow:
+    0 5px 13px rgba(0,0,0,.22),
+    0 1px 0 rgba(255,255,255,.42) inset,
+    0 0 0 3px rgba(232,214,240,.08);
+}
+
+.login-page .brand-letter {
+  color: #fffaf2;
+  font-size: 27px;
+  line-height: 1;
+  text-shadow: 0 2px 7px rgba(0,0,0,.28);
+}
+
+.login-page .brand small {
+  margin-top: 4px;
+  font-size: 9px;
+  letter-spacing: .25em;
+}
+
+.login-page .auth-card h1 {
+  margin: 22px 0 7px;
+  font-size: clamp(29px, 5vw, 34px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+
+.login-page .auth-card > p {
+  margin: 0 0 17px;
+}
+
+.login-page .field {
+  gap: 8px;
+  margin: 17px 0;
+}
+
+.login-page .field label {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255,255,255,.94);
+}
+
+.login-page .field input {
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid rgba(115, 91, 128, .28);
+  border-radius: 13px;
+  font-size: 15px;
+  font-weight: 550;
+  box-shadow: 0 2px 7px rgba(18, 10, 24, .10), 0 1px 0 rgba(255,255,255,.75) inset;
+}
+
+.login-page .password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.login-page .password-input-wrap input {
+  width: 100%;
+  min-height: 46px;
+  padding-right: 58px;
+}
+
+.login-page .auth-card .password-toggle {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
+  min-height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.34);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(255,255,255,.32), rgba(221,207,232,.16));
+  color: #fff;
+  box-shadow: 0 2px 7px rgba(0,0,0,.12), 0 1px 0 rgba(255,255,255,.30) inset;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.login-page .password-toggle svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.login-page .password-toggle:focus-visible {
+  outline: 3px solid #f0d8ff;
+  outline-offset: 2px;
+}
+
+.login-page .login-forgot {
+  margin: -5px 0 14px;
+  text-align: right;
+  font-size: 13px;
+}
+
+.login-page .login-forgot a {
+  color: #f0d8ff;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: rgba(240,216,255,.45);
+  text-underline-offset: 3px;
+}
+
+.login-page .auth-card form .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin: 7px 0 0;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: .005em;
+  cursor: pointer;
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+
+.login-page .auth-card form .btn-primary {
+  border: 1px solid rgba(221, 197, 239, .72);
+  background: linear-gradient(145deg, #a184ba, #71528e);
+  color: #fff;
+  box-shadow: 0 4px 0 rgba(40, 24, 52, .25), 0 9px 18px rgba(24, 13, 32, .20), 0 1px 0 rgba(255,255,255,.30) inset;
+}
+
+.login-page .auth-card form .btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 rgba(40, 24, 52, .24), 0 12px 21px rgba(24, 13, 32, .24), 0 1px 0 rgba(255,255,255,.34) inset;
+}
+
+.login-page .login-confirmation {
+  margin: 27px 0 15px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,.22);
+}
+
+.login-page .login-confirmation p {
+  margin: 0 0 7px;
+}
+
+.login-page .login-confirmation p:first-child {
+  font-size: 14px;
+  color: #fff;
+}
+
+.login-page .login-confirmation .muted {
+  font-size: 12px;
+  opacity: .9;
+}
+
+.login-page .login-resend-form .field {
+  margin: 15px 0 13px;
+}
+
+.login-page .login-resend-form .btn {
+  min-height: 44px;
+  border: 1px solid rgba(235,222,245,.58);
+  background: linear-gradient(145deg, rgba(255,255,255,.20), rgba(224,208,237,.10));
+  color: #fff;
+  box-shadow: 0 3px 0 rgba(32,20,42,.18), 0 6px 13px rgba(0,0,0,.13), 0 1px 0 rgba(255,255,255,.24) inset;
+  font-size: 13px;
+}
+
+.login-page .login-resend-form .btn:hover:not(:disabled) {
+  background: linear-gradient(145deg, rgba(255,255,255,.30), rgba(224,208,237,.16));
+  transform: translateY(-1px);
+}
+
+.login-page .auth-card > p:has(a[href="/signup"]) {
+  margin: 22px 0 10px;
+  font-size: 13px;
+}
+
+.login-page .auth-card > p:has(a[href="/"]) {
+  margin: 0;
+  font-size: 12px;
+}
+
+.login-page .auth-card a {
+  text-underline-offset: 3px;
+}
+
+.login-page .auth-card button:disabled {
+  cursor: wait;
+  opacity: .72;
+  transform: none;
+}
+
+.login-page .auth-card :is(button, a, input):focus-visible {
+  outline: 3px solid #f0d8ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 540px) {
+  .login-page {
+    min-height: 100svh;
+    align-items: start;
+    padding: 16px 14px;
+  }
+
+  .login-page .auth-card {
+    padding: 24px 21px;
+    border-radius: 21px;
+  }
+
+  .login-page .auth-card h1 {
+    margin-top: 20px;
+  }
+
+  .login-page .auth-card form .btn {
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-page .auth-card form .btn,
+  .login-page .password-toggle {
+    transition: none;
+  }
+}
