@@ -247,7 +247,10 @@ test("My Profile is a labelled destination at the top of the left sidebar action
   const sidebarEnd = navigation.indexOf("</aside>", sidebarStart);
   const sidebar = navigation.slice(sidebarStart, sidebarEnd);
   assert.match(sidebar, /className="tizibane-nav-link tizibane-profile-destination"/);
-  assert.ok(sidebar.indexOf("tizibane-profile-destination") < sidebar.indexOf("tizibane-create-post"));
+  const createPosition = sidebar.indexOf("tizibane-create-post");
+  const profilePosition = sidebar.indexOf("tizibane-profile-destination");
+  const navigationGroupsPosition = sidebar.indexOf('className="tizibane-nav-groups"');
+  assert.ok(createPosition >= 0 && createPosition < profilePosition && profilePosition < navigationGroupsPosition);
   const header = navigation.slice(navigation.indexOf("<header"), navigation.indexOf("</header>"));
   assert.doesNotMatch(header, /tizibane-shell-avatar/);
 });
