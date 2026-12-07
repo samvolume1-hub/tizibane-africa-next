@@ -359,3 +359,53 @@
     width: 100%;
   }
 }
+
+/* Cascade guard: keep the public login controls independent of app-wide button rules. */
+.login-page .login-signin-form button[type="submit"] {
+  width: 100% !important;
+  min-height: 50px !important;
+  height: auto !important;
+  margin: 10px 0 0 !important;
+  padding: 14px 20px !important;
+  border: 1px solid rgba(226,207,241,.82) !important;
+  border-radius: 13px !important;
+  background: linear-gradient(145deg, #9b7bb7 0%, #76558f 55%, #634477 100%) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  text-shadow: 0 1px 1px rgba(28,14,39,.24) !important;
+  box-shadow: 0 4px 0 rgba(37,22,49,.28), 0 9px 17px rgba(20,10,29,.22), 0 1px 0 rgba(255,255,255,.28) inset !important;
+}
+
+.login-page .login-resend-form button[type="submit"] {
+  display: inline-flex !important;
+  width: min(100%, 250px) !important;
+  min-height: 42px !important;
+  height: auto !important;
+  margin: 2px 0 0 !important;
+  padding: 10px 16px !important;
+  border: 1px solid rgba(235,222,245,.68) !important;
+  border-radius: 11px !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.24), rgba(224,208,237,.12)) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  box-shadow: 0 2px 0 rgba(32,20,42,.16), 0 5px 11px rgba(0,0,0,.12), 0 1px 0 rgba(255,255,255,.22) inset !important;
+}
+
+.login-page .password-input-wrap > button.password-toggle {
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  background: linear-gradient(145deg, #9273aa, #65477f) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
