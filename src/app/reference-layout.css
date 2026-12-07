@@ -1392,3 +1392,114 @@ body .app-layout:has(> .tizibane-shell-topbar) .reference-home-columns > .refere
     display: none !important;
   }
 }
+
+
+/* Notification readability refinement — preserve the approved lavender glass surface,
+   while giving every content tier a strong, predictable foreground. */
+body .app-layout.notifications-page .notification-card {
+  align-items: flex-start;
+  gap: 20px;
+  padding: 22px 24px;
+  color: #30243a;
+  background: rgba(255, 252, 255, .94);
+  border: 1px solid rgba(119, 91, 145, .22);
+}
+body .app-layout.notifications-page .notification-card.notification-unread {
+  background: rgba(242, 236, 251, .98);
+  border-color: rgba(111, 78, 145, .34);
+  box-shadow: 0 9px 24px rgba(73, 49, 99, .10);
+}
+body .app-layout.notifications-page .notification-copy {
+  min-width: 0;
+  color: #30243a;
+}
+body .app-layout.notifications-page .notification-copy p,
+body .app-layout.notifications-page .notification-copy li,
+body .app-layout.notifications-page .notification-copy li a {
+  color: #30243a !important;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.65;
+}
+body .app-layout.notifications-page .notification-copy li a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+body .app-layout.notifications-page .notification-copy span {
+  color: #62536d;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.5;
+}
+body .app-layout.notifications-page .notification-copy .text-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 9px;
+  padding: 7px 13px;
+  border: 1px solid rgba(93, 62, 122, .30);
+  border-radius: 10px;
+  color: #fff !important;
+  background: #604078;
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+}
+body .app-layout.notifications-page .notification-copy .text-action:hover {
+  background: #4d3264;
+}
+body .app-layout.notifications-page .notification-action-button {
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid rgba(76, 53, 93, .38);
+  border-radius: 11px;
+  color: #34243f !important;
+  background: #fff !important;
+  font-size: 12px;
+  font-weight: 750;
+}
+body .app-layout.notifications-page .feed-heading h2 {
+  color: #30243a;
+}
+body .app-layout.notifications-page .feed-heading .eyebrow {
+  color: #604078;
+}
+html[data-theme="dark"] body .app-layout.notifications-page .notification-card {
+  color: #f5edf9;
+  background: rgba(43, 34, 57, .96);
+  border-color: rgba(207, 184, 230, .25);
+}
+html[data-theme="dark"] body .app-layout.notifications-page .notification-card.notification-unread {
+  background: rgba(57, 43, 76, .98);
+  border-color: rgba(207, 173, 232, .42);
+}
+html[data-theme="dark"] body .app-layout.notifications-page .notification-copy,
+html[data-theme="dark"] body .app-layout.notifications-page .notification-copy p,
+html[data-theme="dark"] body .app-layout.notifications-page .notification-copy li,
+html[data-theme="dark"] body .app-layout.notifications-page .notification-copy li a,
+html[data-theme="dark"] body .app-layout.notifications-page .feed-heading h2 {
+  color: #f7f0fb !important;
+}
+html[data-theme="dark"] body .app-layout.notifications-page .notification-copy span,
+html[data-theme="dark"] body .app-layout.notifications-page .feed-heading .eyebrow {
+  color: #d5c5e2;
+}
+html[data-theme="dark"] body .app-layout.notifications-page .notification-copy .text-action {
+  color: #24182f !important;
+  background: #e5d4f1;
+  border-color: rgba(229, 212, 241, .65);
+}
+html[data-theme="dark"] body .app-layout.notifications-page .notification-action-button {
+  color: #f7f0fb !important;
+  background: #40304f !important;
+  border-color: rgba(222, 201, 239, .38);
+}
+@media (max-width: 640px) {
+  body .app-layout.notifications-page .notification-card {
+    flex-direction: column;
+    padding: 17px;
+  }
+  body .app-layout.notifications-page .notification-card > form {
+    align-self: flex-end;
+  }
+}
