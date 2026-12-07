@@ -31,7 +31,8 @@ test("the sidebar reproduces all eight reference navigation categories", () => {
 
 test("every reference navigation destination resolves to an existing Next.js page", () => {
   for (const item of allItems) {
-    const pagePath = resolve(root, "src/app", item.href.slice(1), "page.tsx");
+    const routePath = item.href.slice(1).split(/[?#]/)[0];
+    const pagePath = resolve(root, "src/app", routePath, "page.tsx");
     assert.ok(existsSync(pagePath), "Missing page for " + item.label + ": " + pagePath);
   }
 });
