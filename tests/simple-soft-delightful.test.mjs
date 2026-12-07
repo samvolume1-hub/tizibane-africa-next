@@ -127,3 +127,17 @@ test("the locked Login markup is restored and no Login-only refinement styleshee
   assert.doesNotMatch(login, /aria-labelledby="login-title"|login-signin-form|login-resend-form/);
   assert.doesNotMatch(layout, /login-refinement\.css/);
 });
+
+
+test("sidebar actions are content-sized and My Profile sits at the top of the left panel actions", () => {
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const sidebarStart = navigation.indexOf('<aside ref={navigationRef}');
+  const sidebarEnd = navigation.indexOf('</aside>', sidebarStart);
+  const sidebar = navigation.slice(sidebarStart, sidebarEnd);
+  const profilePosition = sidebar.indexOf('className="tizibane-profile-destination"');
+  const createPosition = sidebar.indexOf('className="tizibane-create-post"');
+  assert.ok(profilePosition >= 0 && createPosition > profilePosition);
+  assert.doesNotMatch(navigation.slice(navigation.indexOf('<header'), navigation.indexOf('</header>')), /tizibane-shell-avatar/);
+  const referenceLayout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(referenceLayout, /\.tizibane-create-post,[\s\S]*?\.tizibane-nav-link[\s\S]*?width: fit-content/);
+});
