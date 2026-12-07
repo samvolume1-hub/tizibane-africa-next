@@ -223,3 +223,12 @@ test("Reference Activity dashboard uses live connections, group, message and eve
   assert.ok(dashboard.includes("@media (max-width: 680px)"));
   assert.ok(dashboard.includes("prefers-reduced-motion: reduce"));
 });
+
+test("notifications use readable high-contrast text and actions in both themes", () => {
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(layout, /\.app-layout\.notifications-page \.notification-copy p[\s\S]*?color:\s*#30243a !important/);
+  assert.match(layout, /\.app-layout\.notifications-page \.notification-copy span[\s\S]*?color:\s*#62536d/);
+  assert.match(layout, /\.app-layout\.notifications-page \.notification-copy \.text-action[\s\S]*?background:\s*#604078/);
+  assert.match(layout, /html\[data-theme="dark"\][\s\S]*\.app-layout\.notifications-page \.notification-copy p[\s\S]*?color:\s*#f7f0fb !important/);
+  assert.match(layout, /html\[data-theme="dark"\][\s\S]*\.app-layout\.notifications-page \.notification-copy \.text-action[\s\S]*?background:\s*#e5d4f1/);
+});
