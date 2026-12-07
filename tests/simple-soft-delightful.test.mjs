@@ -113,3 +113,17 @@ test("realistic glass finish keeps reflective layered surfaces, bevels and legib
   assert.match(theme, /color: #edf0ff/);
   assert.match(theme, /:focus-visible/);
 });
+
+
+test("authenticated canvas background and palette tokens are authoritative in both themes", () => {
+  const referenceLayout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(referenceLayout, /body \.app-layout:has\(> \.tizibane-shell-topbar\)[\s\S]*?--tz-page: #fbf9fd;[\s\S]*?--tz-page-blue: #edf0fb;[\s\S]*?--tz-page-pink: #f7edf4;/);
+  assert.match(referenceLayout, /html\[data-theme="dark"\] body \.app-layout:has\(> \.tizibane-shell-topbar\)[\s\S]*?--tz-page: #080d24;[\s\S]*?--tz-page-blue: #101d49;[\s\S]*?--tz-page-pink: #281744;/);
+});
+
+test("the locked Login markup is restored and no Login-only refinement stylesheet is loaded", () => {
+  const login = readFileSync(resolve(root, "src/app/login/page.tsx"), "utf8");
+  assert.match(login, /<section className="auth-card">/);
+  assert.doesNotMatch(login, /aria-labelledby="login-title"|login-signin-form|login-resend-form/);
+  assert.doesNotMatch(layout, /login-refinement\.css/);
+});
