@@ -28,23 +28,23 @@ export const navigationGroups: NavigationGroup[] = [
     { href: "/home/blocked", label: "Blocked Members", key: "blocked", icon: "blocked" },
   ]},
   { label: "DISCOVERY", items: [
-    { href: "/home/people", label: "Connections", key: "people", icon: "connect" },
+    { href: "/home/people", label: "Connections", key: "people", icon: "link" },
     { href: "/home/people", label: "Find People", key: "people", icon: "people" },
   ]},
   { label: "SOCIAL", items: [
     { href: "/home/groups", label: "Groups", key: "groups", icon: "groups" },
-    { href: "/home/groups", label: "Group Details", key: "groups", icon: "groups" },
+    { href: "/home/groups", label: "Group Details", key: "groups", icon: "shield" },
     { href: "/home/people", label: "Member Profiles", key: "people", icon: "profile" },
     { href: "/home/stories", label: "Stories", key: "stories", icon: "stories" },
   ]},
   { label: "COMMUNICATION", items: [
-    { href: "/home/messages", label: "Messages", key: "messages", icon: "messages" },
+    { href: "/home/messages", label: "Messages", key: "messages", icon: "mail" },
     { href: "/home/messages", label: "Conversations", key: "messages", icon: "messages" },
     { href: "/home/notifications", label: "Notifications", key: "notifications", icon: "notifications" },
   ]},
   { label: "EVENTS", items: [
     { href: "/home/events", label: "Events", key: "events", icon: "events" },
-    { href: "/home/events", label: "Create Event", key: "events", icon: "events" },
+    { href: "/home/events", label: "Create Event", key: "events", icon: "plus" },
   ]},
   { label: "ACCOUNT", items: [
     { href: "/home/profile", label: "My Profile", key: "profile", icon: "profile" },
@@ -65,6 +65,6 @@ export const mobileNavigationItems: NavigationItem[] = [
   { href: "/home", label: "Activity", key: "home", icon: "activity" },
   { href: "/home/people", label: "People", key: "people", icon: "people" },
   { href: "/home/groups", label: "Groups", key: "groups", icon: "groups" },
-  { href: "/home/messages", label: "Messages", key: "messages", icon: "messages" },
+  { href: "/home/messages", label: "Messages", key: "messages", icon: "mail" },
   { href: "/home/profile", label: "Profile", key: "profile", icon: "profile" },
 ];
