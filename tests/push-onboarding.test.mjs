@@ -34,15 +34,17 @@ test("notification invitation layers above navigation and clears the mobile bott
   assert.match(positioning, /max-height:\s*calc\(100dvh - 112px/);
 });
 
-test("desktop Settings and Sign out controls live in the left sidebar", () => {
+test("Settings and Sign out remain accessible from the reference profile menu", () => {
   const navigation = readFileSync("src/components/community-navigation.tsx", "utf8");
+  const navigationItems = readFileSync("src/components/navigation-items.ts", "utf8");
+  const referenceStyles = readFileSync("src/app/reference-layout.css", "utf8");
   const appControls = readFileSync("src/components/app-page-controls.tsx", "utf8");
-  const styles = readFileSync("src/components/community-navigation.module.css", "utf8");
-  assert.match(navigation, /className=\{styles\.sidebarActions\}/);
+  assert.match(navigationItems, /label: "ACCOUNT"/);
+  assert.match(navigationItems, /label: "Settings", key: "settings"/);
+  assert.match(navigation, /className="tizibane-profile-menu"/);
   assert.match(navigation, /href="\/home\/settings"/);
-  assert.match(navigation, /className=\{styles\.sidebarAction\} onClick=\{\(\) => setConfirmSidebarLogout\(true\)\}/);
-  assert.doesNotMatch(appControls, /secondaryNavigationItems|railItems|Settings/);
-  assert.doesNotMatch(appControls, /Sign out/);
-  assert.match(styles, /\.sidebarActions/);
-  assert.match(styles, /@media \(max-width: 820px\) \{[\s\S]*?\.sidebarActions\s*\{\s*display:\s*none;/);
+  assert.match(navigation, /form action=\{signOut\}/);
+  assert.match(navigation, /className="tizibane-signout-confirm"/);
+  assert.match(referenceStyles, /\.tizibane-profile-menu\s*\{/);
+  assert.doesNotMatch(appControls, /Settings|Sign out/);
 });
