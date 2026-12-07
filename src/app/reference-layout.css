@@ -2074,3 +2074,32 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout:has(> .tizib
 )::placeholder {
   text-shadow: 0 1px 1.25px rgba(0, 0, 0, .40) !important;
 }
+
+
+/* Sidebar proportions follow the compact menu in the supplied Light/Dark
+   references: small label, tight icon gap, and a modest Create Post action. */
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-create-post {
+  min-height: 42px;
+  margin: 12px 0 14px;
+  padding: 0 12px;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.2;
+  border-radius: 11px;
+}
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-create-post > span {
+  font-size: 16px;
+}
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link {
+  min-height: 32px;
+  padding-block: 4px;
+  padding-inline: 8px 10px;
+  gap: 7px;
+  font-size: 12px;
+  line-height: 1.2;
+}
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-icon {
+  width: 16px;
+  height: 16px;
+  flex-basis: 16px;
+}
