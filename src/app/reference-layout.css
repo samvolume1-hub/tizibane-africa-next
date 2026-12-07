@@ -751,6 +751,8 @@ body .app-layout:has(> .tizibane-shell-topbar) :is(.content-more-menu, .dropdown
   .tizibane-shell-brand-copy small { font-size: 6.5px; letter-spacing: .12em; }
   .tizibane-shell-search { display: none; }
   .tizibane-shell-actions { gap: 4px; }
+  /* Messages has a dedicated destination in the five-item bottom bar. */
+  .tizibane-shell-actions > .tizibane-shell-icon { display: none; }
   .tizibane-shell-icon { min-width: 32px; width: 32px; height: 36px; padding: 0 4px; }
   .tizibane-shell-icon svg { width: 18px; height: 18px; }
   .tizibane-shell-theme { min-width: 32px; height: 36px; padding: 0 5px; font-size: 0; }
