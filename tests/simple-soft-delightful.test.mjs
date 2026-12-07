@@ -15,8 +15,12 @@ const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 test("the unified Liquid Glass theme parses and loads after the existing app styles", () => {
   const parsed = postcss.parse(theme, { from: themePath });
   assert.ok(parsed.nodes.length > 0);
+  const referenceLayout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const parsedReferenceLayout = postcss.parse(referenceLayout, { from: "src/app/reference-layout.css" });
+  assert.ok(parsedReferenceLayout.nodes.length > 0);
   const imports = [...layout.matchAll(/import ["']\.\/([^"']+\.css)["'];/g)].map(match => match[1]);
-  assert.equal(imports.at(-1), "liquid-glass-theme.css");
+  assert.equal(imports.at(-1), "reference-layout.css");
+  assert.ok(imports.indexOf("liquid-glass-theme.css") < imports.indexOf("reference-layout.css"));
   assert.ok(imports.includes("globals.css"));
   assert.ok(imports.includes("reference-social-gui.css"));
   assert.ok(imports.includes("global-button-system.css"));
