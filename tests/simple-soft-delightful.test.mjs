@@ -79,7 +79,7 @@ test("the theme does not replace responsive layout or navigation geometry", () =
 
 test("the authenticated GUI uses Lora Bold and Inter with decorative display fonts loaded", () => {
   assert.match(layout, /family=Inter:wght@400;500;600;700;800/);
-  assert.match(layout, /family=Lora:wght@400;500;600;700/);
+  assert.match(layout, /family=Lora:wght@700/);
   assert.match(layout, /family=Cormorant\+Garamond:wght@400;500;600;700/);
   assert.match(layout, /family=Great\+Vibes/);
   assert.match(layout, /family=DM\+Sans:wght@400;500;600;700/);
