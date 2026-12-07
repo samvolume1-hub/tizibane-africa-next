@@ -3,12 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import type { User } from "@supabase/supabase-js";
 import { signOut } from "@/app/auth-actions";
 import { NavigationIcon } from "@/components/navigation-icon";
 import { NotificationBell } from "@/components/notification-bell";
 import { createClient } from "@/lib/supabase/client";
 
-const navigationGroups = [
+type NavigationItem = { href: string; label: string; key: string; icon: string };
+type NavigationGroup = { label: string; items: NavigationItem[] };
+
+const navigationGroups: NavigationGroup[] = [
   {
     label: "COMMUNITY",
     items: [
@@ -70,7 +74,7 @@ const navigationGroups = [
       { href: "/home/settings", label: "Account Management", key: "settings", icon: "settings" },
     ],
   },
-] as const;
+];
 
 const mobileItems = [
   { href: "/home", label: "Activity", key: "home", icon: "activity" },
@@ -108,18 +112,19 @@ export function CommunityNavigation({ active }: { active: string }) {
     let alive = true;
     try {
       const supabase = createClient();
-      void supabase.auth.getUser().then(async ({ data }) => {
-        if (!alive || !data.user) return;
+      void supabase.auth.getUser().then(async (result: { data: { user: User | null } }) => {
+        const user = result.data.user;
+        if (!alive || !user) return;
         let resolvedName =
-          (typeof data.user.user_metadata?.display_name === "string" && data.user.user_metadata.display_name) ||
-          data.user.email?.split("@")[0] ||
+          (typeof user.user_metadata?.display_name === "string" && user.user_metadata.display_name) ||
+          user.email?.split("@")[0] ||
           "Community Member";
         let resolvedInitials = initialsFromName(resolvedName);
         try {
           const { data: profile } = await supabase
             .from("profiles")
             .select("display_name,initials")
-            .eq("id", data.user.id)
+            .eq("id", user.id)
             .maybeSingle();
           if (profile?.display_name) resolvedName = profile.display_name;
           if (profile?.initials) resolvedInitials = profile.initials;
