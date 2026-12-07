@@ -22,49 +22,48 @@ export type NavigationItem = { href: string; label: string; key: string; icon: s
 export type NavigationGroup = { label: string; items: NavigationItem[] };
 
 export const navigationGroups: NavigationGroup[] = [
-  { label: "COMMUNITY", items: [
-    { href: "/home", label: "Activity", key: "home", icon: "activity" },
-    { href: "/home/announcements", label: "Announcements", key: "announcements", icon: "announcements" },
-    { href: "/home/blocked", label: "Blocked Members", key: "blocked", icon: "blocked" },
-  ]},
-  { label: "DISCOVERY", items: [
-    { href: "/home/connect", label: "Connections", key: "connect", icon: "link" },
-    { href: "/home/people", label: "Find People", key: "people", icon: "people" },
-  ]},
-  { label: "SOCIAL", items: [
-    { href: "/home/groups", label: "Groups", key: "groups", icon: "groups" },
-    { href: "/home/groups", label: "Group Details", key: "groups", icon: "shield" },
-    { href: "/home/people", label: "Member Profiles", key: "people", icon: "profile" },
-    { href: "/home/stories", label: "Stories", key: "stories", icon: "stories" },
-  ]},
-  { label: "COMMUNICATION", items: [
-    { href: "/home/messages", label: "Messages", key: "messages", icon: "mail" },
-    { href: "/home/messages", label: "Conversations", key: "messages", icon: "messages" },
-    { href: "/home/notifications", label: "Notifications", key: "notifications", icon: "notifications" },
-  ]},
-  { label: "EVENTS", items: [
-    { href: "/home/events", label: "Events", key: "events", icon: "events" },
-    { href: "/home/events#event-create", label: "Create Event", key: "events", icon: "plus" },
-  ]},
-  { label: "ACCOUNT", items: [
-    { href: "/home/profile", label: "My Profile", key: "profile", icon: "profile" },
-    { href: "/home/settings", label: "Settings", key: "settings", icon: "settings" },
-  ]},
-  { label: "BUSINESS", items: [
-    { href: "/home/premium", label: "Advertising", key: "premium", icon: "premium" },
-    { href: "/home/premium", label: "Premium Advertising", key: "premium", icon: "premium" },
-  ]},
-  { label: "ADMINISTRATION", items: [
-    { href: "/home/announcements", label: "Announcement Management", key: "announcements", icon: "announcements" },
-    { href: "/home/premium", label: "Premium Admin", key: "premium", icon: "premium" },
-    { href: "/home/settings", label: "Account Management", key: "settings", icon: "settings" },
-  ]},
+  {
+    label: "START HERE",
+    items: [
+      { href: "/home", label: "Activity", key: "home", icon: "activity" },
+      { href: "/home/people", label: "Find People", key: "people", icon: "people" },
+      { href: "/home/messages", label: "Messages", key: "messages", icon: "mail" },
+      { href: "/home/notifications", label: "Notifications", key: "notifications", icon: "notifications" },
+    ],
+  },
+  {
+    label: "SOCIAL EXPERIENCE",
+    items: [
+      { href: "/home/stories", label: "Stories", key: "stories", icon: "stories" },
+      { href: "/home/groups", label: "Groups", key: "groups", icon: "groups" },
+      { href: "/home/events", label: "Events", key: "events", icon: "events" },
+      { href: "/home/connect", label: "Connections", key: "connect", icon: "link" },
+    ],
+  },
+  {
+    label: "MORE & ACCOUNT",
+    items: [
+      { href: "/home/announcements", label: "Announcements", key: "announcements", icon: "announcements" },
+      { href: "/home/people", label: "Member Profiles", key: "people", icon: "profile" },
+      { href: "/home/premium", label: "Business & Advertising", key: "premium", icon: "premium" },
+      { href: "/home/settings", label: "Settings & Privacy", key: "settings", icon: "settings" },
+      { href: "/home/blocked", label: "Blocked Members", key: "blocked", icon: "blocked" },
+    ],
+  },
+  {
+    label: "ADMINISTRATION",
+    items: [
+      { href: "/home/announcements", label: "Announcement Management", key: "announcements", icon: "announcements" },
+      { href: "/home/premium", label: "Premium Admin", key: "premium", icon: "premium" },
+      { href: "/home/settings", label: "Account Management", key: "settings", icon: "settings" },
+    ],
+  },
 ];
 
 export const mobileNavigationItems: NavigationItem[] = [
-  { href: "/home", label: "Activity", key: "home", icon: "activity" },
-  { href: "/home/people", label: "People", key: "people", icon: "people" },
-  { href: "/home/groups", label: "Groups", key: "groups", icon: "groups" },
+  { href: "/home", label: "Home", key: "home", icon: "home" },
+  { href: "/home/people", label: "Discover", key: "people", icon: "compass" },
+  { href: "/home#post-body", label: "Create", key: "create", icon: "plus" },
   { href: "/home/messages", label: "Messages", key: "messages", icon: "mail" },
   { href: "/home/profile", label: "Profile", key: "profile", icon: "profile" },
 ];
