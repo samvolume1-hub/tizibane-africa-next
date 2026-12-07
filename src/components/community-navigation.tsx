@@ -22,6 +22,7 @@ export function CommunityNavigation({ active }: { active: string }) {
   const [confirmSignOut, setConfirmSignOut] = useState(false);
   const [memberName, setMemberName] = useState("Community Member");
   const [memberInitials, setMemberInitials] = useState("TM");
+  const [isPlatformAdmin, setIsPlatformAdmin] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const navigationRef = useRef<HTMLElement>(null);
   const moreTriggerRef = useRef<HTMLButtonElement>(null);
@@ -41,6 +42,8 @@ export function CommunityNavigation({ active }: { active: string }) {
       void supabase.auth.getUser().then(async (result: { data: { user: User | null } }) => {
         const user = result.data.user;
         if (!alive || !user) return;
+        const { data: adminFlag } = await supabase.rpc("is_current_platform_admin");
+        if (alive) setIsPlatformAdmin(adminFlag === true);
         let resolvedName =
           (typeof user.user_metadata?.display_name === "string" && user.user_metadata.display_name) ||
           user.email?.split("@")[0] ||
@@ -196,7 +199,7 @@ export function CommunityNavigation({ active }: { active: string }) {
         </Link>
 
         <nav className="tizibane-nav-groups" aria-label="Main navigation">
-          {navigationGroups.map((group) => (
+          {navigationGroups.filter((group) => group.label !== "ADMINISTRATION" || isPlatformAdmin).map((group) => (
             <section className="tizibane-nav-group" key={group.label} aria-label={group.label}>
               <h2 className="tizibane-nav-group-title">{group.label}</h2>
               <div className="tizibane-nav-group-links">
@@ -229,7 +232,7 @@ export function CommunityNavigation({ active }: { active: string }) {
         </nav>
 
         <nav id="tizibane-more-destinations" className="tizibane-mobile-more-panel" aria-label="More destinations" hidden={!moreOpen}>
-          {navigationGroups.filter((group) => group.label !== "START HERE").map((group) => (
+          {navigationGroups.filter((group) => group.label !== "START HERE" && (group.label !== "ADMINISTRATION" || isPlatformAdmin)).map((group) => (
             <section className="tizibane-mobile-more-group" key={group.label}>
               <h2>{group.label}</h2>
               {group.items.map((item) => (
