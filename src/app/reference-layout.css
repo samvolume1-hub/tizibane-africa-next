@@ -1735,3 +1735,152 @@ html[data-theme="dark"] .app-layout.notifications-page .notification-card :is(.n
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* Responsive navigation and nested-action accessibility refinement.
+   Scoped to the authenticated shell; no page surfaces or visual theme tokens are changed. */
+body .app-layout:has(> .tizibane-shell-topbar) :is(
+  .tizibane-profile-menu,
+  .tizibane-mobile-more-panel,
+  .content-more-panel,
+  .person-more-menu,
+  [role="menu"],
+  .dropdown-menu,
+  .popover-menu
+) {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+body .app-layout:has(> .tizibane-shell-topbar) :is(
+  .content-more-menu[open],
+  .person-more-actions[open],
+  .tizibane-profile-menu,
+  .tizibane-mobile-more-panel
+) {
+  isolation: isolate;
+}
+
+body .app-layout:has(> .tizibane-shell-topbar) :is(
+  .content-more-panel,
+  .person-more-menu,
+  .tizibane-profile-menu,
+  .tizibane-mobile-more-panel,
+  [role="menu"],
+  .dropdown-menu,
+  .popover-menu
+) :is(a, button, summary, [role="menuitem"]) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+body .app-layout:has(> .tizibane-shell-topbar) :is(
+  .content-more-panel,
+  .person-more-menu,
+  .tizibane-profile-menu,
+  .tizibane-mobile-more-panel,
+  [role="menu"],
+  .dropdown-menu,
+  .popover-menu
+) :is(a, button, summary, [role="menuitem"]):focus-visible,
+body .app-layout:has(> .tizibane-shell-topbar) :is(
+  .tizibane-shell-avatar,
+  .tizibane-shell-more,
+  .tizibane-profile-trigger,
+  .tizibane-mobile-link
+):focus-visible {
+  outline: 3px solid #a875bb !important;
+  outline-offset: 3px !important;
+}
+
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) :is(
+  .content-more-panel,
+  .person-more-menu,
+  .tizibane-profile-menu,
+  .tizibane-mobile-more-panel,
+  [role="menu"],
+  .dropdown-menu,
+  .popover-menu
+) :is(a, button, summary, [role="menuitem"]):focus-visible,
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) :is(
+  .tizibane-shell-avatar,
+  .tizibane-shell-more,
+  .tizibane-profile-trigger,
+  .tizibane-mobile-link
+):focus-visible {
+  outline-color: #d7a8ed !important;
+}
+
+body .app-layout:has(> .tizibane-shell-topbar) .content-more-submenu[open] {
+  position: relative;
+  z-index: 2;
+}
+
+body .app-layout:has(> .tizibane-shell-topbar) .content-more-submenu > summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+@media (max-width: 820px) {
+  /* The bottom Profile tab is the persistent, visibly labelled mobile destination. */
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-link {
+    min-height: 48px;
+    padding-inline: 2px;
+    font-size: 10px;
+    font-weight: 750;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-more-group a {
+    min-height: 44px;
+    padding: 8px 9px;
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-more-group h2 {
+    font-size: 10px;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) :is(
+    .content-more-panel,
+    .person-more-menu,
+    .tizibane-profile-menu,
+    [role="menu"],
+    .dropdown-menu,
+    .popover-menu
+  ) {
+    box-sizing: border-box;
+    width: min(300px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    max-height: min(68dvh, 520px);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) :is(
+    .content-more-panel,
+    .person-more-menu,
+    .tizibane-profile-menu,
+    [role="menu"],
+    .dropdown-menu,
+    .popover-menu
+  ) :is(a, button, summary, [role="menuitem"]) {
+    min-height: 44px;
+    white-space: normal;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .content-more-submenu {
+    max-width: 100%;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .content-more-submenu[open] {
+    z-index: 3;
+  }
+}
+
+@media (max-width: 380px) {
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-link {
+    font-size: 9px;
+  }
+}
