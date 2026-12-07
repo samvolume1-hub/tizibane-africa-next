@@ -130,6 +130,7 @@ export function CommunityNavigation({ active }: { active: string }) {
           <span className="tizibane-search-shortcut" aria-hidden="true">⌘ K</span>
         </form>
         <div className="tizibane-shell-actions">
+          <Link href="/home/profile" className="tizibane-shell-avatar" aria-label="Open my profile"><span className="tizibane-shell-avatar-initials">{memberInitials}</span><span className="tizibane-shell-avatar-label">My Profile</span></Link>
           <NotificationBell />
           <Link href="/home/messages" className="tizibane-shell-icon" aria-label="Messages" title="Messages">
             <NavigationIcon name="mail" />
@@ -153,7 +154,7 @@ export function CommunityNavigation({ active }: { active: string }) {
           >
             <NavigationIcon name="more" />
           </button>
-          <Link href="/home/profile" className="tizibane-shell-avatar" aria-label="Open my profile"><span className="tizibane-shell-avatar-initials">{memberInitials}</span><span className="tizibane-shell-avatar-label">My Profile</span></Link>
+          
         </div>
       </header>
 
