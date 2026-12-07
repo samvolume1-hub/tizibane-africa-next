@@ -49,7 +49,7 @@ test("mobile navigation follows the five familiar social destinations", () => {
 });
 
 test("every page active key is represented by the shared navigation or an explicit alias", () => {
-  const configuredKeys = new Set(allItems.map((item) => item.key));
+  const configuredKeys = new Set([...allItems, ...mobileNavigationItems].map((item) => item.key));
   const pageFiles = collectPageFiles(resolve(root, "src/app/home"));
   const activeKeys = new Set();
 
