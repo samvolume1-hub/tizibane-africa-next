@@ -170,7 +170,7 @@ test("Reference theme restores Lora Bold and Inter with Cormorant Garamond and G
   const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
   assert.match(layout, /family=Inter:wght@400;500;600;700;800/);
-  assert.match(layout, /family=Lora:wght@400;500;600;700/);
+  assert.match(layout, /family=Lora:wght@700/);
   assert.match(layout, /family=Cormorant\+Garamond:wght@400;500;600;700/);
   assert.match(layout, /family=Great\+Vibes/);
   assert.match(layout, /family=DM\+Sans:wght@400;500;600;700/);
@@ -241,12 +241,15 @@ test("notifications use readable high-contrast text and actions in both themes",
 });
 
 
-test("authenticated header exposes a clearly labelled My Profile destination", () => {
+test("My Profile is a labelled destination at the top of the left sidebar actions", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
-  assert.match(navigation, /tizibane-shell-avatar-label">My Profile/);
-  assert.match(layout, /\.tizibane-shell-avatar-label/);
-  assert.match(layout, /min-width:\s*112px !important/);
+  const sidebarStart = navigation.indexOf('<aside ref={navigationRef}');
+  const sidebarEnd = navigation.indexOf("</aside>", sidebarStart);
+  const sidebar = navigation.slice(sidebarStart, sidebarEnd);
+  assert.match(sidebar, /className="tizibane-nav-link tizibane-profile-destination"/);
+  assert.ok(sidebar.indexOf("tizibane-profile-destination") < sidebar.indexOf("tizibane-create-post"));
+  const header = navigation.slice(navigation.indexOf("<header"), navigation.indexOf("</header>"));
+  assert.doesNotMatch(header, /tizibane-shell-avatar/);
 });
 
 test("activity composer reserves enough width for its visible Share update action", () => {
@@ -269,12 +272,15 @@ test("notification copy remains readable on Light and Dark Mode card surfaces", 
 });
 
 
-test("Profile destination leads the topbar action row on desktop and mobile", () => {
+test("My Profile remains available in the left sidebar and mobile navigation", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  const actions = navigation.slice(navigation.indexOf('<div className="tizibane-shell-actions">'), navigation.indexOf("</div>", navigation.indexOf('<div className="tizibane-shell-actions">')));
-  assert.ok(actions.indexOf('className="tizibane-shell-avatar"') < actions.indexOf("<NotificationBell />"));
-  assert.match(layoutCss, /\.app-layout \.tizibane-shell-actions > \.tizibane-shell-avatar[\s\S]*?width:\s*fit-content\s*!important/);
-  assert.match(layoutCss, /@media \(max-width:\s*820px\)[\s\S]*?\.app-layout \.tizibane-shell-actions > \.tizibane-shell-avatar[\s\S]*?width:\s*34px\s*!important/);
+  const sidebarStart = navigation.indexOf('<aside ref={navigationRef}');
+  const sidebarEnd = navigation.indexOf("</aside>", sidebarStart);
+  const sidebar = navigation.slice(sidebarStart, sidebarEnd);
+  assert.match(sidebar, /tizibane-profile-destination/);
+  assert.match(navigation, /mobileNavigationItems\.map/);
+  assert.match(navigation, /item\.key === "profile" \? "My Profile"/);
+  assert.match(layoutCss, /\.tizibane-nav-link[\s\S]*?width:\s*fit-content/);
 });
 
 test("dark Settings mode uses readable dark ink on pale Appearance and Account panels", () => {
