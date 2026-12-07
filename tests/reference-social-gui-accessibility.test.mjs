@@ -233,11 +233,10 @@ test("notifications use readable high-contrast text and actions in both themes",
   assert.match(layout, /html\[data-theme="dark"\"][\s\S]*\.app-layout\.notifications-page \.notification-copy \.text-action[\s\S]*?background:\s*#e5d4f1/);
   assert.match(layout, /html\[data-theme="dark"\] body \.app-layout\.notifications-page \.notification-card[\s\S]*?background:\s*linear-gradient\(145deg,[^;]+\) !important/);
   assert.match(layout, /html\[data-theme="dark"\] body \.app-layout\.notifications-page \.notification-card\.notification-unread[\s\S]*?background:\s*linear-gradient\(145deg,[^;]+\) !important/);
-}
   assert.match(layout, /\.app-layout:has\(> \.tizibane-shell-topbar\) \.app-content \.notification-card[\s\S]*?background:[^;]+!important/);
   assert.match(layout, /width:\s*fit-content !important/);
   assert.match(layout, /padding-inline:\s*\.9em !important/);
-);
+});
 
 
 test("authenticated header exposes a clearly labelled My Profile destination", () => {
