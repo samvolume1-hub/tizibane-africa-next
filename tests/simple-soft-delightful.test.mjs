@@ -142,3 +142,11 @@ test("sidebar actions are content-sized and My Profile sits at the top of the le
   const referenceLayout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.match(referenceLayout, /\.tizibane-create-post,[\s\S]*?\.tizibane-nav-link[\s\S]*?width: fit-content/);
 });
+
+test("Dark Mode gives authenticated interface text a thin realistic shadow without touching public or call screens", () => {
+  const referenceLayout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(referenceLayout, /html\\[data-theme="dark"\\] body:not\\(\\.tizibane-call-active\\) \\.app-layout:has\\(> \\.tizibane-shell-topbar\\)/);
+  assert.match(referenceLayout, /text-shadow: 0 1px 1\\.25px rgba\\(0, 0, 0, \\.42\\) !important/);
+  assert.match(referenceLayout, /input, textarea, select[\\s\\S]*?text-shadow: 0 1px 1\\.25px rgba\\(0, 0, 0, \\.34\\) !important/);
+  assert.match(referenceLayout, /::placeholder[\\s\\S]*?text-shadow: 0 1px 1px rgba\\(0, 0, 0, \\.32\\) !important/);
+});
