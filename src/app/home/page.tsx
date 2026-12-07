@@ -73,6 +73,8 @@ export default async function Home({
     friendshipResult,
     followResult,
     blockedPeopleResult,
+    groupMembershipResult,
+    conversationMembershipResult,
   ] = await Promise.all([
     supabase.from("profiles").select("id,display_name,handle,avatar_path,avatar_color,initials,location,bio").eq("id", user.id).maybeSingle(),
     supabase.from("member_preferences").select("member_id").eq("owner_id", user.id).eq("muted", true),
@@ -85,6 +87,8 @@ export default async function Home({
     supabase.from("friendships").select("requester_id,recipient_id,status").or("requester_id.eq." + user.id + ",recipient_id.eq." + user.id),
     supabase.from("follows").select("followed_id").eq("follower_id", user.id),
     supabase.from("blocked_users").select("blocked_id").eq("blocker_id", user.id),
+    supabase.from("group_members").select("group_id").eq("user_id", user.id).eq("status", "active"),
+    supabase.from("conversation_members").select("conversation_id").eq("user_id", user.id),
   ]);
   const discoveryPreferences = discoveryPreferencesResult.data as { interests?: string[]; country?: string } | null;
   const displayName = String(
@@ -117,6 +121,14 @@ export default async function Home({
   const friendshipRows = (friendshipResult.data ?? []) as { requester_id: string; recipient_id: string; status: string }[];
   const acceptedConnectionIds = friendshipRows.filter((row) => row.status === "accepted")
     .map((row) => row.requester_id === user.id ? row.recipient_id : row.requester_id);
+  const groupJoinedCount = (groupMembershipResult.data ?? []).length;
+  const conversationIds = [...new Set((conversationMembershipResult.data ?? []).map((row) => row.conversation_id as string))];
+  const [messageCountResult, unreadMessageResult] = await Promise.all([
+    supabase.from("messages").select("id", { count: "exact", head: true }).in("conversation_id", conversationIds),
+    supabase.from("conversation_unread_counts").select("unread_count").in("conversation_id", conversationIds),
+  ]);
+  const messageCount = messageCountResult.count ?? 0;
+  const unreadMessageCount = (unreadMessageResult.data ?? []).reduce((total, row) => total + Number(row.unread_count ?? 0), 0);
   const pendingConnectionIds = friendshipRows.filter((row) => row.status === "pending")
     .map((row) => row.requester_id === user.id ? row.recipient_id : row.requester_id);
   const followedIds = (followResult.data ?? []).map((row) => row.followed_id as string);
@@ -372,19 +384,13 @@ export default async function Home({
 
         </header>
         <div className="app-content community-home-page">
-          <section className="reference-stories-strip" aria-label="Community stories">
-            <div className="reference-strip-heading"><div><span className="eyebrow">COMMUNITY MOMENTS</span><h2>Stories</h2></div><Link href="/home/stories">View all <span aria-hidden="true">↗</span></Link></div>
-            <div className="reference-story-list">
-              <Link className="reference-story-tile reference-add-story" href="/home/stories" aria-label="Add story"><span className="reference-story-add" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d="M3.25 8.25a1.75 1.75 0 0 1 1.75-1.75h3.1l1.55-2h4.7l1.55 2H19a1.75 1.75 0 0 1 1.75 1.75v9.5A1.75 1.75 0 0 1 19 19.5H5a1.75 1.75 0 0 1-1.75-1.75z" /><circle cx="12" cy="13" r="3.25" /></svg></span></Link>
-              {activeStories.slice(0, 6).map((story) => {
-                const author = profileById.get(story.author_id);
-                return <Link className="reference-story-tile" href={`/home/stories#story-${story.id}`} key={story.id} aria-label={`Open story by ${author?.display_name || "TIZIBANE member"}`}>
-                  <span className="reference-story-ring">{avatarUrls[story.author_id] ? <img src={avatarUrls[story.author_id]} alt="" loading="lazy" /> : <span>{initialsFromName(author?.display_name || "Member")}</span>}</span>
-                  <strong>{author?.display_name || "Member"}</strong>
-                </Link>;
-              })}
-              {storyPreviewResult.error ? <p className="reference-stories-empty" role="status">Stories are temporarily unavailable.</p> : !activeStories.length && <p className="reference-stories-empty">Stories will appear here.</p>}
+          <section className="tizibane-page-intro" aria-labelledby="tizibane-page-title">
+            <div>
+              <span className="tizibane-page-kicker">YOUR COMMUNITY SPACE</span>
+              <h1 id="tizibane-page-title">Activity</h1>
+              <p>Connect with people, discover opportunities and grow together.</p>
             </div>
+            <Link href="/home#post-body" className="tizibane-page-create">＋ <span>Create Post</span></Link>
           </section>
           <section className={dashboardStyles.hero} aria-labelledby="community-hero-title">
             <div className={dashboardStyles.heroCopy}>
@@ -410,25 +416,25 @@ export default async function Home({
               </span>
               <span className={dashboardStyles.metricValue}>{acceptedConnectionIds.length.toLocaleString("en-ZM")}</span>
               <strong>Connections</strong>
-              <small>Accepted connections</small>
+              <small>Your accepted connections</small>
             </Link>
-            <Link href="#community-feed" className={dashboardStyles.metric}>
+            <Link href="/home/groups" className={dashboardStyles.metric}>
               <span className={dashboardStyles.metricTop}>
-                <span className={dashboardStyles.metricIcon} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5M10 13h6M10 17h6" /></svg></span>
+                <span className={dashboardStyles.metricIcon} aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="8.5" r="2" /><circle cx="12" cy="6.5" r="2.5" /><circle cx="18" cy="8.5" r="2" /><path d="M2 19a4.2 4.2 0 0 1 7.2-2.9M7.5 20a4.5 4.5 0 0 1 9 0M14.8 16.1A4.2 4.2 0 0 1 22 19" /></svg></span>
                 <span className={dashboardStyles.metricArrow} aria-hidden="true">↗</span>
               </span>
-              <span className={dashboardStyles.metricValue}>{posts.length.toLocaleString("en-ZM")}</span>
-              <strong>Recent posts</strong>
-              <small>Currently loaded in your feed</small>
+              <span className={dashboardStyles.metricValue}>{groupJoinedCount.toLocaleString("en-ZM")}</span>
+              <strong>Groups joined</strong>
+              <small>Discover more groups</small>
             </Link>
-            <Link href="/home/stories" className={dashboardStyles.metric}>
+            <Link href="/home/messages" className={dashboardStyles.metric}>
               <span className={dashboardStyles.metricTop}>
-                <span className={dashboardStyles.metricIcon} aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></svg></span>
+                <span className={dashboardStyles.metricIcon} aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="15" rx="3" /><path d="m7 9 5 4 5-4M8 21h8" /></svg></span>
                 <span className={dashboardStyles.metricArrow} aria-hidden="true">↗</span>
               </span>
-              <span className={dashboardStyles.metricValue}>{activeStories.length.toLocaleString("en-ZM")}</span>
-              <strong>Active stories</strong>
-              <small>Shared by the community</small>
+              <span className={dashboardStyles.metricValue}>{messageCount.toLocaleString("en-ZM")}</span>
+              <strong>Messages</strong>
+              <small>{unreadMessageCount.toLocaleString("en-ZM")} unread messages</small>
             </Link>
             <Link href="/home/events" className={dashboardStyles.metric}>
               <span className={dashboardStyles.metricTop}>
@@ -436,8 +442,8 @@ export default async function Home({
                 <span className={dashboardStyles.metricArrow} aria-hidden="true">↗</span>
               </span>
               <span className={dashboardStyles.metricValue}>{upcomingEvents.length.toLocaleString("en-ZM")}</span>
-              <strong>Coming up</strong>
-              <small>Featured upcoming events</small>
+              <strong>Upcoming events</strong>
+              <small>Your next event is soon</small>
             </Link>
           </section>
           <div className="reference-home-columns">
@@ -556,45 +562,44 @@ export default async function Home({
           )}
 
             </div>
-            <aside className="reference-story-viewer" aria-label="Story spotlight">
-              {storyPreviewResult.error ? <div className="reference-story-empty" role="status"><span className="reference-story-empty-icon" aria-hidden="true">✦</span><strong>Stories are temporarily unavailable.</strong><p>Please try again in a moment.</p></div> : activeStories.length ? (() => {
-                const story = activeStories[0];
-                const author = profileById.get(story.author_id);
-                return <Link href={`/home/stories#story-${story.id}`} className="reference-story-spotlight" aria-label={`Open story by ${author?.display_name || "TIZIBANE member"}`}>
-                  {storyPhotoUrls[story.id] ? <img className="reference-story-background" src={storyPhotoUrls[story.id]} alt="" loading="lazy" /> : <span className="reference-story-background reference-story-no-photo" />}
-                  <span className="reference-story-shade" />
-                  <span className="reference-story-progress" aria-hidden="true"><i /></span>
-                  <span className="reference-story-author">{avatarUrls[story.author_id] ? <img src={avatarUrls[story.author_id]} alt="" /> : <span className="reference-story-author-fallback">{initialsFromName(author?.display_name || "Member")}</span>}<span><strong>{author?.display_name || "TIZIBANE member"}</strong><small>Community story</small></span></span>
-                  <span className="reference-story-caption">{story.caption || "A moment shared with the community"}</span>
-                  <span className="reference-story-open">View stories <span aria-hidden="true">↗</span></span>
-                </Link>;
-              })() : <div className="reference-story-empty"><span className="reference-story-empty-icon">✦</span><strong>Community moments.</strong><p>Member stories will appear here.</p></div>}
-            </aside>
+
           </div>
         </div>
       </section>
-      <aside className="reference-right-rail" aria-label="Your community overview">
-        <section className="reference-profile-card">
-          <div className="reference-profile-heading">
-            {avatarUrls[user.id] ? <img src={avatarUrls[user.id]} alt="" /> : <span>{initialsFromName(displayName)}</span>}
-            <div><strong>{displayName}</strong><small>{ownProfile?.handle ? `@${ownProfile.handle}` : "TIZIBANE member"}</small></div>
+      <aside className="reference-right-rail" aria-label="Discover community opportunities">
+        <section className="reference-rail-card">
+          <div className="reference-rail-heading">
+            <div><span className="eyebrow">DISCOVER</span><h2>Suggested groups</h2></div>
+            <span aria-hidden="true" className="reference-rail-sparkle">✧</span>
           </div>
-          <p>{ownProfile?.location || "Your community profile"}</p>
+          {featuredGroups.length ? featuredGroups.slice(0, 3).map((group) => (
+            <Link className="reference-suggestion-row" href={"/home/groups/" + group.id} key={group.id}>
+              <span className="reference-suggestion-icon">{initialsFromName(group.name)}</span>
+              <span><strong>{group.name}</strong><small>{group.category || "Community group"}</small></span>
+              <span className="reference-suggestion-arrow" aria-hidden="true">＋</span>
+            </Link>
+          )) : <p className="reference-rail-empty">New groups will appear here as the community grows.</p>}
+          <Link href="/home/groups" className="reference-rail-action">Explore all groups <span aria-hidden="true">→</span></Link>
         </section>
         <section className="reference-rail-card">
-          <div className="reference-rail-heading"><h2>Trending</h2><Link href="/home/activity">See all</Link></div>
-          {recentActivity.length ? recentActivity.slice(0, 3).map((item) => <div className="reference-trend-row" key={item.id}><span className="reference-trend-icon">✦</span><span><strong>{item.event_type === "public_post" ? "New community post" : item.event_type === "public_comment" ? "Community conversation" : item.event_type === "public_reaction" ? "Member reaction" : item.event_type === "public_group_created" ? "New community group" : item.event_type === "public_event_created" ? "New community event" : "Community update"}</strong><small>{new Date(item.created_at).toLocaleDateString("en-ZM", { day: "numeric", month: "short" })}</small></span></div>) : <p className="reference-rail-empty">Activity will appear here.</p>}
+          <div className="reference-rail-heading">
+            <div><span className="eyebrow">WHAT'S HAPPENING</span><h2>Upcoming opportunities</h2></div>
+          </div>
+          {upcomingEvents.length ? upcomingEvents.slice(0, 2).map((event) => (
+            <Link className="reference-event-row" href={"/home/events#event-" + event.id} key={event.id}>
+              <span className="reference-event-date">
+                <strong>{new Date(event.starts_at).toLocaleDateString("en-ZM", { day: "2-digit" })}</strong>
+                <small>{new Date(event.starts_at).toLocaleDateString("en-ZM", { month: "short" })}</small>
+              </span>
+              <span><strong>{event.name}</strong><small>{event.category || event.location || "Community opportunity"}</small></span>
+            </Link>
+          )) : <p className="reference-rail-empty">Upcoming opportunities will appear here.</p>}
+          <Link href="/home/events" className="reference-rail-action">Explore events <span aria-hidden="true">→</span></Link>
         </section>
-        <section className="reference-rail-card">
-          <div className="reference-rail-heading"><h2>People you may know</h2><Link href="/home/people">See all</Link></div>
-          {!suggestionsAvailable ? <p className="reference-rail-empty" role="status">People suggestions are temporarily unavailable.</p> : suggestedPeople.length ? suggestedPeople.map((person) => <Link className="reference-suggestion-row reference-person-suggestion" href={`/home/member/${person.id}`} key={person.id}>
-            {person.avatar_path && signedUrlByPath.get(person.avatar_path) ? <img className="reference-suggestion-avatar" src={signedUrlByPath.get(person.avatar_path)!} alt="" loading="lazy" /> : <span className="reference-suggestion-icon">{person.initials || initialsFromName(person.display_name)}</span>}
-            <span><strong>{person.display_name || "TIZIBANE member"}</strong><small>{person.handle ? `@${person.handle}` : person.location || "Community member"}</small></span><span className="reference-suggestion-arrow">↗</span>
-          </Link>) : <p className="reference-rail-empty">New people will appear here as they join.</p>}
-        </section>
-        <section className="reference-rail-card">
-          <div className="reference-rail-heading"><h2>Coming up</h2><Link href="/home/events">See all</Link></div>
-          {upcomingEvents.length ? upcomingEvents.slice(0, 2).map((event) => <Link className="reference-event-row" href={"/home/events#event-" + event.id} key={event.id}><span className="reference-event-date"><strong>{new Date(event.starts_at).toLocaleDateString("en-ZM", { day: "2-digit" })}</strong><small>{new Date(event.starts_at).toLocaleDateString("en-ZM", { month: "short" })}</small></span><span><strong>{event.name}</strong><small>{event.location || event.category || "Community event"}</small></span></Link>) : <p className="reference-rail-empty">Events will appear here.</p>}
+        <section className="reference-community-cta">
+          <span aria-hidden="true">✧</span>
+          <blockquote>“Great communities are built by people who choose to grow together.”</blockquote>
+          <small>THE TIZIBANE SPIRIT</small>
         </section>
       </aside>
     </main>
