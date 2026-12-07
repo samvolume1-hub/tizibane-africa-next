@@ -1964,3 +1964,63 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .app-cont
     border-radius: 50%;
   }
 }
+
+
+/* Final authenticated canvas authority.
+   Keep the existing grid geometry and component rules; only settle the
+   competing page-level palette/background declarations from this file. */
+body .app-layout:has(> .tizibane-shell-topbar) {
+  --tz-page: #fbf9fd;
+  --tz-page-blue: #edf0fb;
+  --tz-page-pink: #f7edf4;
+  --tz-surface: rgba(255,255,255,.76);
+  --tz-surface-solid: #ffffff;
+  --tz-surface-raised: rgba(255,255,255,.90);
+  --tz-glass: rgba(255,255,255,.62);
+  --tz-glass-edge: rgba(255,255,255,.96);
+  --tz-border: rgba(255,255,255,.88);
+  --tz-text: #292436;
+  --tz-muted: #625a70;
+  --tz-accent: #a88bc8;
+  --tz-accent-strong: #675184;
+  --tz-accent-soft: rgba(168,139,200,.18);
+  --tz-gold: #a694c7;
+  --tz-gold-soft: rgba(166,148,199,.14);
+  --tz-gold-line: rgba(166,148,199,.22);
+  --tz-shadow: 0 12px 30px rgba(79,66,111,.10), 0 1px 0 rgba(255,255,255,.96) inset;
+  --tz-shadow-raised: 0 16px 34px rgba(79,66,111,.15), 0 1px 0 rgba(255,255,255,.98) inset;
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(244,225,240,.62), transparent 38%),
+    radial-gradient(ellipse at 88% 18%, rgba(222,226,249,.72), transparent 42%),
+    radial-gradient(ellipse at 48% 92%, rgba(249,232,240,.48), transparent 42%),
+    linear-gradient(135deg, #fbf9fd 0%, #f2eef9 48%, #edf0fb 100%);
+  color: var(--tz-text);
+}
+
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) {
+  --tz-page: #080d24;
+  --tz-page-blue: #101d49;
+  --tz-page-pink: #281744;
+  --tz-surface: rgba(91,116,205,.18);
+  --tz-surface-solid: #111b3d;
+  --tz-surface-raised: rgba(119,132,224,.22);
+  --tz-glass: rgba(93,126,220,.16);
+  --tz-glass-edge: rgba(183,207,255,.78);
+  --tz-border: rgba(164,184,255,.42);
+  --tz-text: #f8f8ff;
+  --tz-muted: #d5dcff;
+  --tz-accent: #bca4ff;
+  --tz-accent-strong: #f4eaff;
+  --tz-accent-soft: rgba(133,119,255,.22);
+  --tz-gold: #a694c7;
+  --tz-gold-soft: rgba(166,148,199,.14);
+  --tz-gold-line: rgba(166,148,199,.22);
+  --tz-shadow: 0 16px 38px rgba(0,0,0,.30),0 0 24px rgba(91,119,255,.15),0 1px 0 rgba(231,238,255,.28) inset;
+  --tz-shadow-raised: 0 20px 44px rgba(0,0,0,.36),0 0 30px rgba(112,105,255,.24),0 1px 0 rgba(238,241,255,.38) inset;
+  background:
+    radial-gradient(ellipse at 9% 9%,rgba(50,119,255,.44),transparent 35%),
+    radial-gradient(ellipse at 88% 14%,rgba(132,83,255,.38),transparent 39%),
+    radial-gradient(ellipse at 54% 96%,rgba(205,89,255,.24),transparent 41%),
+    linear-gradient(135deg,#080d24 0%,#101b40 48%,#17102f 100%);
+  color: var(--tz-text);
+}
