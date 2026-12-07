@@ -6,6 +6,7 @@ import { dirname, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
+const layoutCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
 const palette = readFileSync(resolve(root, "src/app/approved-palette-overrides.css"), "utf8");
 const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
 const stories = readFileSync(resolve(root, "src/app/home/stories/page.tsx"), "utf8");
@@ -271,8 +272,8 @@ test("Profile destination leads the topbar action row on desktop and mobile", ()
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const actions = navigation.slice(navigation.indexOf('<div className="tizibane-shell-actions">'), navigation.indexOf("</div>", navigation.indexOf('<div className="tizibane-shell-actions">')));
   assert.ok(actions.indexOf('className="tizibane-shell-avatar"') < actions.indexOf("<NotificationBell />"));
-  assert.match(css, /\.app-layout \.tizibane-shell-actions > \.tizibane-shell-avatar[\s\S]*?width:\s*fit-content\s*!important/);
-  assert.match(css, /@media \(max-width:\s*820px\)[\s\S]*?\.app-layout \.tizibane-shell-actions > \.tizibane-shell-avatar[\s\S]*?width:\s*34px\s*!important/);
+  assert.match(layoutCss, /\.app-layout \.tizibane-shell-actions > \.tizibane-shell-avatar[\s\S]*?width:\s*fit-content\s*!important/);
+  assert.match(layoutCss, /@media \(max-width:\s*820px\)[\s\S]*?\.app-layout \.tizibane-shell-actions > \.tizibane-shell-avatar[\s\S]*?width:\s*34px\s*!important/);
 });
 
 test("dark Settings mode uses readable dark ink on pale Appearance and Account panels", () => {
