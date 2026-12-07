@@ -28,7 +28,7 @@ export const navigationGroups: NavigationGroup[] = [
     { href: "/home/blocked", label: "Blocked Members", key: "blocked", icon: "blocked" },
   ]},
   { label: "DISCOVERY", items: [
-    { href: "/home/people", label: "Connections", key: "people", icon: "link" },
+    { href: "/home/connect", label: "Connections", key: "connect", icon: "link" },
     { href: "/home/people", label: "Find People", key: "people", icon: "people" },
   ]},
   { label: "SOCIAL", items: [
