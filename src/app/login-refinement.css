@@ -269,3 +269,93 @@
     transition: none;
   }
 }
+
+/* Final login control hierarchy — explicit auth-page scope only.
+   Primary sign-in remains the dominant action; confirmation resend is secondary. */
+.auth-wrap.login-page .auth-card .brand {
+  gap: 11px;
+  min-height: 44px;
+}
+
+.auth-wrap.login-page .auth-card .brand-mark {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+}
+
+.auth-wrap.login-page .auth-card .brand-letter {
+  font-size: 26px;
+}
+
+.auth-wrap.login-page .auth-card .password-input-wrap > .password-toggle {
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #9273aa, #65477f);
+  border-color: rgba(255,255,255,.48);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(25,12,34,.24), 0 1px 0 rgba(255,255,255,.28) inset;
+}
+
+.auth-wrap.login-page .auth-card form.login-signin-form > button.btn.btn-primary {
+  display: flex;
+  width: 100%;
+  min-height: 50px;
+  margin: 10px 0 0;
+  padding: 14px 20px;
+  border: 1px solid rgba(226,207,241,.72);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #9b7bb7 0%, #76558f 55%, #634477 100%);
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .01em;
+  line-height: 1.2;
+  text-shadow: 0 1px 1px rgba(28,14,39,.24);
+  box-shadow: 0 4px 0 rgba(37,22,49,.28), 0 9px 17px rgba(20,10,29,.22), 0 1px 0 rgba(255,255,255,.28) inset;
+}
+
+.auth-wrap.login-page .auth-card form.login-signin-form > button.btn.btn-primary:disabled {
+  opacity: .72;
+  filter: saturate(.82);
+}
+
+.auth-wrap.login-page .auth-card form.login-resend-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.auth-wrap.login-page .auth-card form.login-resend-form > button.btn.btn-secondary {
+  display: inline-flex;
+  width: min(100%, 250px);
+  min-height: 42px;
+  margin: 2px 0 0;
+  padding: 10px 16px;
+  border: 1px solid rgba(235,222,245,.62);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(255,255,255,.20), rgba(224,208,237,.09));
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 2px 0 rgba(32,20,42,.16), 0 5px 11px rgba(0,0,0,.12), 0 1px 0 rgba(255,255,255,.22) inset;
+}
+
+.auth-wrap.login-page .auth-card :is(.login-signin-form, .login-resend-form) > button:focus-visible,
+.auth-wrap.login-page .auth-card .password-toggle:focus-visible {
+  outline: 3px solid #f0d8ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 540px) {
+  .auth-wrap.login-page .auth-card form.login-resend-form > button.btn.btn-secondary {
+    width: 100%;
+  }
+}
