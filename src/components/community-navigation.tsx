@@ -152,7 +152,7 @@ export function CommunityNavigation({ active }: { active: string }) {
           >
             <NavigationIcon name="more" />
           </button>
-          <Link href="/home/profile" className="tizibane-shell-avatar" aria-label="Open my profile">{memberInitials}</Link>
+          <Link href="/home/profile" className="tizibane-shell-avatar" aria-label="Open my profile"><span className="tizibane-shell-avatar-initials">{memberInitials}</span><span className="tizibane-shell-avatar-label">My Profile</span></Link>
         </div>
       </header>
 
