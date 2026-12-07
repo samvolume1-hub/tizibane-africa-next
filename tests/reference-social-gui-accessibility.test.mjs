@@ -204,3 +204,23 @@ test("reference theme remains scoped to authenticated app and excludes active Ji
   assert.match(theme, /body:not\(\.tizibane-call-active\)/);
   assert.match(theme, /\.app-layout/);
 });
+
+
+test("Bolt dashboard hero is integrated into the authenticated Home page using live application data", () => {
+  const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
+  const dashboard = readFileSync(resolve(root, "src/app/home/bolt-dashboard.module.css"), "utf8");
+  assert.match(home, /dashboardStyles\\.hero/);
+  assert.match(home, /Together, we build/);
+  assert.match(home, /acceptedConnectionIds\\.length/);
+  assert.match(home, /posts\\.length/);
+  assert.match(home, /activeStories\\.length/);
+  assert.match(home, /upcomingEvents\\.length/);
+  assert.match(home, /id="community-feed"/);
+  assert.doesNotMatch(home, /value="248"|value="16"|value="08"|value="04"/);
+  assert.match(home, /href="\\/home\\/people"/);
+  assert.match(home, /href="\\/home\\/stories"/);
+  assert.match(home, /href="\\/home\\/events"/);
+  assert.match(dashboard, /:global\\(html\\[data-theme="dark"\\]\\)/);
+  assert.match(dashboard, /@media \\(max-width: 680px\\)/);
+  assert.match(dashboard, /prefers-reduced-motion: reduce/);
+});
