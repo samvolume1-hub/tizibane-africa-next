@@ -1259,3 +1259,41 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .content-
 html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .content-more-submenu > summary {
   color: #e3c8ee;
 }
+
+
+.tizibane-section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 25px 0 13px;
+}
+
+.tizibane-section-heading > div { display: grid; gap: 4px; }
+.tizibane-section-heading .tizibane-page-kicker { margin: 0; }
+.tizibane-section-heading h2 {
+  margin: 0;
+  color: #392a40;
+  font: 600 27px/1.05 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: -.015em;
+}
+
+.tizibane-view-insights {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  color: #8c6591;
+  font: 750 10px/1.2 Inter, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tizibane-view-insights:hover { color: #65406f; }
+html[data-theme="dark"] .tizibane-section-heading h2 { color: #f3eafa; }
+html[data-theme="dark"] .tizibane-view-insights { color: #d0a5dc; }
+html[data-theme="dark"] .tizibane-view-insights:hover { color: #f4e8fa; }
+
+@media (max-width: 520px) {
+  .tizibane-section-heading { align-items: center; }
+  .tizibane-section-heading h2 { font-size: 24px; }
+}
