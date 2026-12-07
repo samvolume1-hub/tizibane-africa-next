@@ -12,7 +12,7 @@ export const secondaryNavigationItems = [
   { href: "/home/connect", label: "Spotlight", key: "connect" },
   { href: "/home/announcements", label: "Announcements", key: "announcements" },
   { href: "/home/activity", label: "Community activity", key: "activity" },
-  { href: "/home/events", label: "Events", key: "events" },
+  { href: "/home/events", label: "FUNZONE", key: "events" },
   { href: "/home/premium", label: "Premium advertising", key: "premium" },
   { href: "/home/blocked", label: "Blocked", key: "blocked" },
   { href: "/home/settings", label: "Settings", key: "settings" },
