@@ -288,7 +288,8 @@ body .app-layout :is(
   nav[aria-label="Main navigation"] a,
   nav[aria-label="Mobile navigation"] a,
   nav[aria-label="More community destinations"] a
-):is([aria-pressed="true"], [aria-current="page"], [aria-selected="true"]):not([aria-busy="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(:disabled):not([aria-disabled="true"]) {
+):not([class*="remove"])
+:is([aria-pressed="true"], [aria-current="page"], [aria-selected="true"]):not([aria-busy="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(:disabled):not([aria-disabled="true"]) {
   border-color: var(--tz-button-primary-border);
   background-color: var(--tz-button-primary-bottom);
   background-image:
@@ -600,4 +601,34 @@ html:not([data-theme="dark"]) .app-layout nav[aria-label="More community destina
   box-shadow: none !important;
   transform: none !important;
   filter: saturate(.4) !important;
+}
+
+
+/* Compact content-hugging actions across the authenticated workspace.
+   Preserve minimum touch height and opt-in full-width controls. */
+body .app-layout :is(
+  button:not([role="switch"]):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]),
+  .btn:not(.btn-block):not(.button-block),
+  a[role="button"]:not(.btn-block):not(.button-block),
+  [role="button"]:not(.btn-block):not(.button-block),
+  [role="menuitem"],
+  .photo-picker,
+  .messages-open-full,
+  .messages-back-to-chats
+):not([data-full-width="true"]) {
+  width: fit-content !important;
+  max-width: 100%;
+  min-width: 0;
+  padding-inline: .82em !important;
+  white-space: normal;
+}
+body .app-layout :is(
+  button:not([role="switch"]),
+  .btn,
+  a[role="button"],
+  [role="button"],
+  [role="menuitem"],
+  .photo-picker
+):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]) {
+  min-height: 40px;
 }

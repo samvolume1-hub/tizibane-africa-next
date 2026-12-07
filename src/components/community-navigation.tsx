@@ -3,236 +3,251 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import type { User } from "@supabase/supabase-js";
 import { signOut } from "@/app/auth-actions";
 import { NavigationIcon } from "@/components/navigation-icon";
-import { mobileNavigationItems, primaryNavigationItems, secondaryNavigationItems } from "@/components/navigation-items";
-import { AppPageControls } from "@/components/app-page-controls";
-import styles from "@/components/community-navigation.module.css";
+import { NotificationBell } from "@/components/notification-bell";
+import { createClient } from "@/lib/supabase/client";
+import { navigationGroups, mobileNavigationItems } from "@/components/navigation-items";
 
-const primaryItems = primaryNavigationItems;
-const secondaryItems = secondaryNavigationItems;
-const mobileItems = mobileNavigationItems;
-const mobileOverflowItems = primaryItems.slice(mobileItems.length);
+function initialsFromName(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return parts.slice(0, 2).map((part) => part[0] ?? "").join("").toUpperCase() || "TM";
+}
 
 export function CommunityNavigation({ active }: { active: string }) {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
-  const [confirmMobileLogout, setConfirmMobileLogout] = useState(false);
-  const [confirmSidebarLogout, setConfirmSidebarLogout] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [confirmSignOut, setConfirmSignOut] = useState(false);
+  const [memberName, setMemberName] = useState("Community Member");
+  const [memberInitials, setMemberInitials] = useState("TM");
+  const [isPlatformAdmin, setIsPlatformAdmin] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const navigationRef = useRef<HTMLElement>(null);
   const moreTriggerRef = useRef<HTMLButtonElement>(null);
-  const desktopMoreTriggerRef = useRef<HTMLButtonElement>(null);
-  const mobileMoreTriggerRef = useRef<HTMLButtonElement>(null);
+  const profileTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMoreOpen(false);
-    setConfirmMobileLogout(false);
-    setConfirmSidebarLogout(false);
+    setProfileOpen(false);
+    setConfirmSignOut(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!moreOpen) return;
+    setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    let alive = true;
+    try {
+      const supabase = createClient();
+      void supabase.auth.getUser().then(async (result: { data: { user: User | null } }) => {
+        const user = result.data.user;
+        if (!alive || !user) return;
+        const { data: adminFlag } = await supabase.rpc("is_current_platform_admin");
+        if (alive) setIsPlatformAdmin(adminFlag === true);
+        let resolvedName =
+          (typeof user.user_metadata?.display_name === "string" && user.user_metadata.display_name) ||
+          user.email?.split("@")[0] ||
+          "Community Member";
+        let resolvedInitials = initialsFromName(resolvedName);
+        try {
+          const { data: profile } = await supabase
+            .from("profiles")
+            .select("display_name,initials")
+            .eq("id", user.id)
+            .maybeSingle();
+          if (profile?.display_name) resolvedName = profile.display_name;
+          if (profile?.initials) resolvedInitials = profile.initials;
+          else resolvedInitials = initialsFromName(resolvedName);
+        } catch {
+          // The navigation remains usable if profile details are temporarily unavailable.
+        }
+        if (alive) {
+          setMemberName(resolvedName);
+          setMemberInitials(resolvedInitials);
+        }
+      }).catch(() => undefined);
+    } catch {
+      // The visual shell can render without optional profile hydration.
+    }
+    return () => { alive = false; };
+  }, []);
 
+  useEffect(() => {
+    if (!moreOpen && !profileOpen) return;
     const handlePointerDown = (event: PointerEvent) => {
-      if (event.target instanceof Node && !navigationRef.current?.contains(event.target)) {
+      if (event.target instanceof Node && !navigationRef.current?.contains(event.target) && !moreTriggerRef.current?.contains(event.target)) {
         setMoreOpen(false);
-        setConfirmMobileLogout(false);
+        setProfileOpen(false);
+        setConfirmSignOut(false);
       }
     };
-
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       event.preventDefault();
+      const restoreProfileFocus = profileOpen;
       setMoreOpen(false);
-      setConfirmMobileLogout(false);
-      setConfirmSidebarLogout(false);
-
-      // A responsive breakpoint can hide the original opener while the tray
-      // remains open. Never restore keyboard focus to a hidden control.
-      const opener = moreTriggerRef.current;
-      if (opener?.getClientRects().length) {
-        opener.focus();
-      } else {
-        const visibleFallback = [
-          mobileMoreTriggerRef.current,
-          desktopMoreTriggerRef.current,
-        ].find((trigger) => trigger?.getClientRects().length);
-        visibleFallback?.focus();
-      }
+      setProfileOpen(false);
+      setConfirmSignOut(false);
+      if (restoreProfileFocus) profileTriggerRef.current?.focus();
+      else moreTriggerRef.current?.focus();
     };
-
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [moreOpen]);
+  }, [moreOpen, profileOpen]);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    window.localStorage.setItem("tizibane-theme", nextTheme);
+    setTheme(nextTheme);
+  };
+
+  const isCurrent = (key: string) => {
+    if (active === key) return true;
+    if (key === "home" && active === "activity") return true;
+    if (key === "people" && active === "connect") return true;
+    return false;
+  };
+  const activeLinkLabel = navigationGroups.flatMap((group) => group.items).find((item) => isCurrent(item.key))?.label;
 
   return (
     <>
-      <aside
-        ref={navigationRef}
-        className={styles.sidebar}
-        aria-label="TIZIBANE navigation"
-      >
-        <div className={styles.brand}>
-          <span className={styles.brandMark} aria-hidden="true">T</span>
-          <span className={styles.brandCopy}>
-            <span className={styles.brandName}>TIZIBANE</span>
-            <span className={styles.brandTagline}>Connect. Belong. Grow.</span>
+      <header className="tizibane-shell-topbar" aria-label="TIZIBANE toolbar">
+        <Link href="/home" className="tizibane-shell-brand" aria-label="TIZIBANE home">
+          <span className="tizibane-shell-brand-mark" aria-hidden="true">T</span>
+          <span className="tizibane-shell-brand-copy">
+            <strong>TIZIBANE</strong>
+            <small>AFRICA <i>•</i> CONNECT <i>•</i> GROW</small>
           </span>
-        </div>
-
-        <div className={styles.sectionLabel}>Your community</div>
-        <nav className={styles.primaryNav} aria-label="Main navigation">
-          {primaryItems.map((item) => (
-            <Link
-              key={item.key}
-              href={item.href}
-              className={styles.primaryLink}
-              aria-current={active === item.key ? "page" : undefined}
-              title={item.label}
-            >
-              <span className={styles.iconContainer}><NavigationIcon name={item.key} /></span>
-              <span className={styles.primaryLabel}>{item.label}</span>
-            </Link>
-          ))}
-        </nav>
-
-        <button
-          type="button"
-          ref={desktopMoreTriggerRef}
-          className={styles.desktopMoreTrigger}
-          aria-label="More"
-          aria-expanded={moreOpen}
-          aria-controls="tizibane-more-destinations"
-          onClick={(event) => {
-            moreTriggerRef.current = event.currentTarget;
-            setMoreOpen((value) => !value);
-          }}
-        >
-          <span className={styles.iconContainer}><NavigationIcon name="more" /></span>
-        </button>
-
-        <div className={styles.sidebarActions} aria-label="Account controls">
-          <Link
-            href="/home/settings"
-            className={styles.sidebarAction}
-            aria-current={active === "settings" ? "page" : undefined}
-            title="Settings"
-          >
-            <NavigationIcon name="settings" />
-            <span>Settings</span>
+        </Link>
+        <form action="/home/people" method="get" role="search" className="tizibane-shell-search">
+          <NavigationIcon name="search" />
+          <input name="q" type="search" placeholder="Search people, groups and communities..." aria-label="Search people, groups and communities" />
+          <span className="tizibane-search-shortcut" aria-hidden="true">⌘ K</span>
+        </form>
+        <div className="tizibane-shell-actions">
+          <Link href="/home/profile" className="tizibane-shell-avatar" aria-label="Open my profile"><span className="tizibane-shell-avatar-initials">{memberInitials}</span><span className="tizibane-shell-avatar-label">My Profile</span></Link>
+          <NotificationBell />
+          <Link href="/home/messages" className="tizibane-shell-icon" aria-label="Messages" title="Messages">
+            <NavigationIcon name="mail" />
           </Link>
-          {confirmSidebarLogout ? (
-            <div className={styles.sidebarLogoutConfirm} role="group" aria-label="Confirm sign out">
-              <span>Are you sure you want to sign out?</span>
-              <form action={signOut}><button type="submit">Yes, sign out</button></form>
-              <button type="button" onClick={() => setConfirmSidebarLogout(false)}>Cancel</button>
+          <button type="button" className="tizibane-shell-theme" onClick={toggleTheme} aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"}>
+            <span aria-hidden="true">{theme === "dark" ? "☼" : "☾"}</span>
+            {theme === "dark" ? "Light" : "Dark"}
+          </button>
+          <button
+            type="button"
+            ref={moreTriggerRef}
+            className="tizibane-shell-more"
+            aria-label="More destinations"
+            aria-haspopup="true"
+            aria-expanded={moreOpen}
+            aria-controls="tizibane-more-destinations"
+            onClick={() => {
+              setMoreOpen((value) => !value);
+              setProfileOpen(false);
+            }}
+          >
+            <NavigationIcon name="more" />
+          </button>
+          
+        </div>
+      </header>
+
+      <aside ref={navigationRef} className="tizibane-sidebar" aria-label="TIZIBANE navigation">
+        <div className="tizibane-sidebar-profile">
+          <button
+            ref={profileTriggerRef}
+            type="button"
+            className="tizibane-profile-trigger"
+            aria-haspopup="true"
+            aria-expanded={profileOpen}
+            aria-controls="tizibane-profile-menu"
+            onClick={() => {
+              setProfileOpen((value) => !value);
+              setMoreOpen(false);
+            }}
+          >
+            <span className="tizibane-profile-avatar">{memberInitials}</span>
+            <span className="tizibane-profile-copy">
+              <strong>Welcome back</strong>
+              <small>{memberName}</small>
+            </span>
+            <span className="tizibane-profile-chevron" aria-hidden="true">⌄</span>
+          </button>
+          {profileOpen && (
+            <div className="tizibane-profile-menu" id="tizibane-profile-menu">
+              <Link href="/home/profile" onClick={() => setProfileOpen(false)}>My Profile</Link>
+              <Link href="/home/settings" onClick={() => setProfileOpen(false)}>Settings</Link>
+              {confirmSignOut ? (
+                <div className="tizibane-signout-confirm" role="group" aria-label="Confirm sign out">
+                  <span>Are you sure you want to sign out?</span>
+                  <form action={signOut}><button type="submit">Yes, sign out</button></form>
+                  <button type="button" onClick={() => setConfirmSignOut(false)}>Cancel</button>
+                </div>
+              ) : (
+                <button type="button" onClick={() => setConfirmSignOut(true)}>Sign out</button>
+              )}
             </div>
-          ) : (
-            <button type="button" className={styles.sidebarAction} onClick={() => setConfirmSidebarLogout(true)} title="Sign out">
-              <NavigationIcon name="logout" />
-              <span>Sign out</span>
-            </button>
           )}
         </div>
 
-        <div className={styles.sidebarFoot}>A home for Zambian communities.</div>
+        <Link href="/home#post-body" className="tizibane-create-post">
+          <span aria-hidden="true">＋</span>
+          Create a Post
+        </Link>
 
-        <nav className={styles.mobileBar} aria-label="Mobile navigation">
-          {mobileItems.map((item) => (
-            <Link
-              key={item.key}
-              href={item.href}
-              className={styles.mobileLink}
-              aria-current={active === item.key ? "page" : undefined}
-              aria-label={item.label}
-            >
-              <NavigationIcon name={item.key} className={styles.mobileIcon} />
-              <span className={styles.mobileLabel}>{item.key === "profile" ? "Profile" : item.label}</span>
-            </Link>
+        <nav className="tizibane-nav-groups" aria-label="Main navigation">
+          {navigationGroups.filter((group) => group.label !== "ADMINISTRATION" || isPlatformAdmin).map((group) => (
+            <section className="tizibane-nav-group" key={group.label} aria-label={group.label}>
+              <h2 className="tizibane-nav-group-title">{group.label}</h2>
+              <div className="tizibane-nav-group-links">
+                {group.items.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="tizibane-nav-link"
+                    aria-current={isCurrent(item.key) && item.label === activeLinkLabel ? "page" : undefined}
+                    title={item.label}
+                  >
+                    <NavigationIcon name={item.icon} className="tizibane-nav-icon" />
+                    <span>{item.label}</span>
+                  </Link>
+                ))}
+              </div>
+            </section>
           ))}
-
-          <button
-            type="button"
-            ref={mobileMoreTriggerRef}
-            className={styles.moreTrigger}
-            aria-label="More destinations"
-            aria-expanded={moreOpen}
-            aria-controls="tizibane-more-destinations"
-            onClick={(event) => {
-              moreTriggerRef.current = event.currentTarget;
-              setMoreOpen((value) => !value);
-            }}
-          >
-            <NavigationIcon name="more" className={styles.mobileIcon} />
-            <span className={styles.mobileLabel}>More</span>
-          </button>
         </nav>
 
-        <nav
-          id="tizibane-more-destinations"
-          className={styles.mobileMorePanel}
-          aria-label="More destinations"
-          hidden={!moreOpen}
-        >
-          {mobileOverflowItems.map((item) => (
-            <Link
-              key={item.key}
-              href={item.href}
-              className={`${styles.moreLink} ${styles.mobileOnlyMoreLink}`}
-              aria-current={active === item.key ? "page" : undefined}
-              onClick={() => setMoreOpen(false)}
-            >
-              <NavigationIcon name={item.key} className={styles.moreIcon} />
+        <div className="tizibane-sidebar-foot">A home for Zambian communities.</div>
+
+        <nav className="tizibane-mobile-bar" aria-label="Mobile navigation">
+          {mobileNavigationItems.map((item) => (
+            <Link key={item.key} href={item.href} className="tizibane-mobile-link" aria-current={isCurrent(item.key) ? "page" : undefined} aria-label={item.key === "profile" ? "My Profile" : item.label} title={item.key === "profile" ? "My Profile" : item.label}>
+              <NavigationIcon name={item.icon} />
               <span>{item.label}</span>
             </Link>
           ))}
-          {secondaryItems.map((item) => (
-            <Link
-              key={item.key}
-              href={item.href}
-              className={styles.moreLink}
-              aria-current={active === item.key ? "page" : undefined}
-              onClick={() => setMoreOpen(false)}
-            >
-              <NavigationIcon name={item.key} className={styles.moreIcon} />
-              <span>{item.label}</span>
-            </Link>
+        </nav>
+
+        <nav id="tizibane-more-destinations" className="tizibane-mobile-more-panel" aria-label="More destinations" hidden={!moreOpen}>
+          {navigationGroups.filter((group) => group.label !== "START HERE" && (group.label !== "ADMINISTRATION" || isPlatformAdmin)).map((group) => (
+            <section className="tizibane-mobile-more-group" key={group.label}>
+              <h2>{group.label}</h2>
+              {group.items.map((item) => (
+                <Link key={group.label + item.label} href={item.href} onClick={() => setMoreOpen(false)}>
+                  <NavigationIcon name={item.icon} />
+                  <span>{item.label}</span>
+                </Link>
+              ))}
+            </section>
           ))}
-          <div className={styles.mobileMoreFooter}>
-            {confirmMobileLogout ? (
-              <div className={styles.logoutConfirm} role="group" aria-label="Confirm sign out">
-                <span>Are you sure you want to sign out?</span>
-                <form action={signOut}><button type="submit">Yes, sign out</button></form>
-                <button type="button" onClick={() => setConfirmMobileLogout(false)}>Cancel</button>
-              </div>
-            ) : (
-              <button type="button" onClick={() => setConfirmMobileLogout(true)}>Sign out</button>
-            )}
-          </div>
         </nav>
       </aside>
-
-      <nav className={styles.secondaryRail} aria-label="More community destinations">
-        <div className={styles.primaryNav}>
-          {secondaryItems.filter((item) => item.key !== "settings").map((item) => (
-            <Link
-              key={item.key}
-              href={item.href}
-              className={styles.primaryLink}
-              aria-current={active === item.key ? "page" : undefined}
-              title={item.label}
-            >
-              <span className={styles.iconContainer}><NavigationIcon name={item.key} /></span>
-              <span className={styles.primaryLabel}>{item.label}</span>
-            </Link>
-          ))}
-        </div>
-        <AppPageControls />
-      </nav>
     </>
   );
 }

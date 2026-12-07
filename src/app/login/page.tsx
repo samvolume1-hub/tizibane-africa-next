@@ -14,14 +14,14 @@ export default async function Login({
 
   return (
     <main className="auth-wrap login-page">
-      <section className="auth-card">
+      <section className="auth-card" aria-labelledby="login-title">
         <Brand />
-        <h1>Welcome back.</h1>
+        <h1 id="login-title">Welcome back.</h1>
         <p>Sign in to reconnect with your community.</p>
         {p.error && <div className="notice" role="alert">{p.error}</div>}
         {p.message && <div className="notice" role="status">{p.message}</div>}
 
-        <form action={signIn}>
+        <form action={signIn} className="login-signin-form">
           <div className="field">
             <label htmlFor="signin-email">Email address</label>
             <LoginEmailField id="signin-email" name="email" />
@@ -32,24 +32,32 @@ export default async function Login({
             label="Password"
             autoComplete="current-password"
           />
-          <p style={{ margin: "-0.35rem 0 1rem", textAlign: "right", fontSize: "0.9rem" }}><Link href="/auth/forgot-password" style={{ color: "var(--gold2)" }}>Forgot password?</Link></p>
-          <PendingIconButton className="btn btn-primary" label="Sign in securely" pendingLabel="Signing in…">Sign in securely</PendingIconButton>
+          <p className="login-forgot">
+            <Link href="/auth/forgot-password">Forgot password?</Link>
+          </p>
+          <PendingIconButton className="btn btn-primary" label="Sign in securely" pendingLabel="Signing in…">
+            Sign in securely
+          </PendingIconButton>
         </form>
 
-        <div className="field" style={{ marginTop: "1.25rem" }}>
-          <p><strong>Need a new confirmation email?</strong></p>
+        <section className="login-confirmation" aria-labelledby="confirmation-title">
+          <p id="confirmation-title"><strong>Need a new confirmation email?</strong></p>
           <p className="muted">Enter your email below. No password is needed.</p>
-        </div>
-        <form action={resendConfirmation}>
+        </section>
+        <form action={resendConfirmation} className="login-resend-form">
           <div className="field">
             <label htmlFor="resend-email">Email address</label>
             <LoginEmailField id="resend-email" name="email" />
           </div>
-          <PendingIconButton className="btn" label="Resend confirmation email" pendingLabel="Sending…">Resend confirmation email</PendingIconButton>
+          <PendingIconButton className="btn btn-secondary" label="Resend confirmation email" pendingLabel="Sending…">
+            Resend confirmation email
+          </PendingIconButton>
         </form>
 
-        <p>New to TIZIBANE? <Link href="/signup" style={{ color: "var(--gold2)" }}>Create an account</Link></p>
-        <p><Link href="/" className="muted">← Back to home</Link></p>
+        <p className="login-signup-link">
+          New to TIZIBANE? <Link href="/signup" style={{ color: "var(--gold2)" }}>Create an account</Link>
+        </p>
+        <p className="login-home-link"><Link href="/" className="muted">← Back to home</Link></p>
       </section>
     </main>
   );

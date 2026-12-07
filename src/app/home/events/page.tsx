@@ -141,7 +141,7 @@ export default async function EventsPage({
           {params.updated && <div className="notice" role="status">Your event has been updated.</div>}
           {params.deleted && <div className="notice" role="status">The event has been cancelled.</div>}
 
-          <section className="module-section events-create-section">
+          <section id="event-create" className="module-section events-create-section">
             <div className="section-title-row">
               <div><span className="eyebrow">HOST AN EVENT</span><h2>Create an event</h2></div>
             </div>

@@ -6,6 +6,7 @@ import { dirname, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
+const layoutCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
 const palette = readFileSync(resolve(root, "src/app/approved-palette-overrides.css"), "utf8");
 const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
 const stories = readFileSync(resolve(root, "src/app/home/stories/page.tsx"), "utf8");
@@ -35,25 +36,26 @@ test("Unified Liquid Glass theme is the active app theme and leaves Welcome/Logi
   assert.doesNotMatch(theme, /\.tizibane-landing|\.login-page|\.auth-page/);
 });
 
-test("Light Mode uses the soft lavender-blue-pink glass surfaces and readable dark text", () => {
+test("Light Mode uses the approved white, lavender and pale-blue glass treatment", () => {
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
-  assert.match(theme, /--tz-page:\s*#f5e4e9/);
-  assert.match(theme, /--tz-page-blue:\s*#eee8f5/);
-  assert.match(theme, /--tz-page-pink:\s*#f6dce4/);
-  assert.match(theme, /--tz-text:\s*#30252b/);
-  assert.match(theme, /backdrop-filter:\s*blur\(18px\)/);
+  const finish = theme.slice(theme.indexOf("Approved Light reference final"));
+  assert.match(finish, /--tz-page: #fbf9fd/);
+  assert.match(finish, /--tz-page-blue: #edf0fb/);
+  assert.match(finish, /--tz-page-pink: #f7edf4/);
+  assert.match(finish, /--tz-accent: #a88bc8/);
+  assert.match(finish, /linear-gradient\(135deg, #fbf9fd 0%, #f2eef9 48%, #edf0fb 100%\)/);
+  assert.match(finish, /backdrop-filter: blur\(18px\) saturate\(122%\)/);
 });
 
-test("Dark Mode follows the independent luminous blue-violet-pink glass reference", () => {
+test("Dark Mode follows the approved midnight blue-violet glass treatment", () => {
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
-  assert.match(theme, /html\[data-theme="dark"\] body:not\(\.tizibane-call-active\) \.app-layout/);
-  assert.match(theme, /--tz-page:\s*#8492dc/);
-  assert.match(theme, /--tz-page-blue:\s*#6683d5/);
-  assert.match(theme, /--tz-page-pink:\s*#bd8cdd/);
-  assert.match(theme, /backdrop-filter:\s*blur\(22px\)/);
-  assert.match(theme, /rgba\(248,238,255,\.66\)/);
-  assert.match(theme, /--tz-text:\s*#fff/);
-  assert.doesNotMatch(theme, /color-mix\(in srgb,[^)]*#000 15%/);
+  const finish = theme.slice(theme.indexOf("Approved Dark reference final"));
+  assert.match(finish, /--tz-page: #080d24/);
+  assert.match(finish, /--tz-page-blue: #101d49/);
+  assert.match(finish, /--tz-page-pink: #281744/);
+  assert.match(finish, /--tz-text: #f8f8ff/);
+  assert.match(finish, /linear-gradient\(135deg,#080d24 0%,#101b40 48%,#17102f 100%\)/);
+  assert.match(finish, /backdrop-filter: blur\(24px\) saturate\(138%\)/);
 });
 
 test("821–900px tablet retains navigation, feed/story workspace, and overview rail", () => {
@@ -62,6 +64,13 @@ test("821–900px tablet retains navigation, feed/story workspace, and overview 
   const tablet = css.slice(tabletStart);
   assert.match(tablet, /grid-template-columns:\s*140px minmax\(0,\s*1fr\) 180px/);
   assert.match(tablet, /\.reference-right-rail\s*\{[^}]*display:\s*grid/s);
+});
+
+test("primary button foregrounds meet WCAG AA contrast in both themes", () => {
+  assert.ok(contrast("#ffffff", "#7a6696") >= 4.5);
+  assert.ok(contrast("#ffffff", "#675184") >= 4.5);
+  assert.ok(contrast("#ffffff", "#4e64b1") >= 4.5);
+  assert.ok(contrast("#ffffff", "#6756a0") >= 4.5);
 });
 
 test("right-rail links and primary reference controls retain visible keyboard focus", () => {
@@ -95,9 +104,9 @@ test("light-mode search and composer placeholders use an AA-safe foreground", ()
 });
 
 
-test("Home story tiles and spotlight navigate to the matching story card", () => {
-  assert.match(home, /href={`\/home\/stories#story-\$\{story\.id\}`}/);
+test("Stories remain a first-class destination while the Activity dashboard follows the supplied reference", () => {
   assert.match(stories, /id={`story-\$\{story\.id\}`}/);
+  assert.match(stories, /story-viewer-track/);
   assert.match(css, /\.immersive-story-card\s*\{[^}]*scroll-margin-top:\s*92px/s);
 });
 
@@ -128,16 +137,13 @@ test("landscape navigation changes are scoped to the reference Home layout", () 
 });
 
 
-test("Home recommendations are member discovery, not group promotion", () => {
-  assert.match(home, /People you may know/);
-  assert.match(home, /href="\/home\/people"/);
-  assert.match(home, /reference-person-suggestion/);
-  assert.match(home, /const excludedSuggestionIds = new Set/);
-  assert.match(home, /acceptedConnectionIds/);
-  assert.match(home, /pendingConnectionIds/);
-  assert.match(home, /followedIds/);
-  assert.match(home, /\.\.\.mutedMemberIds, \.\.\.blockedIds/);
-  assert.doesNotMatch(home, /reference-rail-heading"><h2>Suggested for you<\/h2><Link href="\/home\/groups"/);
+test("Activity discovery rail follows the supplied Suggested groups and Upcoming opportunities design", () => {
+  assert.match(home, /Suggested groups/);
+  assert.match(home, /featuredGroups\.slice\(0, 3\)/);
+  assert.match(home, /href="\/home\/groups"/);
+  assert.match(home, /Upcoming opportunities/);
+  assert.match(home, /THE TIZIBANE SPIRIT/);
+  assert.doesNotMatch(home, /People you may know/);
 });
 
 test("Profile is a social destination with posts, stories, identity, and secondary editing", () => {
@@ -157,4 +163,130 @@ test("Stories destination provides an immersive, navigable story stage", () => {
   assert.match(stories, /Next story/);
   assert.match(css, /\.immersive-story-card\s*\{[^}]*aspect-ratio:\s*9\s*\/\s*16/s);
   assert.match(css, /scroll-snap-type:\s*y mandatory/);
+});
+
+
+test("Reference theme restores Lora Bold and Inter with Cormorant Garamond and Great Vibes", () => {
+  const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+  const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
+  assert.match(layout, /family=Inter:wght@400;500;600;700;800/);
+  assert.match(layout, /family=Lora:wght@400;500;600;700/);
+  assert.match(layout, /family=Cormorant\+Garamond:wght@400;500;600;700/);
+  assert.match(layout, /family=Great\+Vibes/);
+  assert.doesNotMatch(layout, /family=DM\+Sans:|family=Manrope:/);
+  assert.match(theme, /font-family: "Inter", sans-serif/);
+  assert.match(theme, /font-family: "Lora", Georgia, serif !important/);
+});
+
+test("exact references inform the editorial Light finish and layered midnight Dark finish", () => {
+  const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
+  const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+  assert.match(layout, /family=Cormorant\+Garamond:wght@400;500;600/);
+  assert.match(theme, /--tz-display-font: 'Cormorant Garamond', Georgia, serif/);
+  assert.match(theme, /linear-gradient\(135deg, #fbf9fd 0%, #f2eef9 48%, #edf0fb 100%\)/);
+  assert.match(theme, /linear-gradient\(135deg,#070c22 0%,#101b40 48%,#1b1239 100%\)/);
+  assert.match(theme, /--tz-gold: #a694c7/);
+  assert.doesNotMatch(theme, /#b88a59|#cba16f|#c98045|#d9a06b/);
+  assert.match(theme, /\.reference-profile-card/);
+  assert.match(theme, /\.reference-community-cta/);
+  assert.match(theme, /\.reference-story-spotlight/);
+  assert.match(theme, /\.reference-trend-row/);
+  assert.match(theme, /backdrop-filter: blur\(10px\) saturate\(116%\)/);
+  assert.match(theme, /backdrop-filter: blur\(12px\) saturate\(124%\)/);
+  assert.match(theme, /@media \(prefers-reduced-motion: reduce\)/);
+});
+
+test("reference theme remains scoped to authenticated app and excludes active Jitsi calls", () => {
+  const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
+  assert.doesNotMatch(theme, /\.tizibane-landing|\.login-page|\.auth-page/);
+  assert.match(theme, /body:not\(\.tizibane-call-active\)/);
+  assert.match(theme, /\.app-layout/);
+});
+
+
+test("Reference Activity dashboard uses live connections, group, message and event counts", () => {
+  const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
+  const dashboard = readFileSync(resolve(root, "src/app/home/bolt-dashboard.module.css"), "utf8");
+  assert.ok(home.includes("dashboardStyles.hero"));
+  assert.ok(home.includes("Together, we build"));
+  assert.ok(home.includes("acceptedConnectionIds.length"));
+  assert.ok(home.includes("groupJoinedCount"));
+  assert.ok(home.includes("messageCount"));
+  assert.ok(home.includes("unreadMessageCount"));
+  assert.ok(home.includes("upcomingEvents.length"));
+  assert.ok(home.includes('id="community-feed"'));
+  assert.doesNotMatch(home, /value="248"|value="16"|value="08"|value="04"/);
+  assert.ok(home.includes('href="/home/people"'));
+  assert.ok(home.includes('href="/home/groups"'));
+  assert.ok(home.includes('href="/home/messages"'));
+  assert.ok(home.includes('href="/home/events"'));
+  assert.ok(dashboard.includes(':global(html[data-theme="dark"])'));
+  assert.ok(dashboard.includes("@media (max-width: 680px)"));
+  assert.ok(dashboard.includes("prefers-reduced-motion: reduce"));
+});
+
+test("notifications use readable high-contrast text and actions in both themes", () => {
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(layout, /\.app-layout\.notifications-page \.notification-copy p[\s\S]*?color:\s*#30243a !important/);
+  assert.match(layout, /\.app-layout\.notifications-page \.notification-copy span[\s\S]*?color:\s*#62536d/);
+  assert.match(layout, /\.app-layout\.notifications-page \.notification-copy \.text-action[\s\S]*?background:\s*#604078/);
+  assert.match(layout, /html\[data-theme="dark"\][\s\S]*\.app-layout\.notifications-page \.notification-copy p[\s\S]*?color:\s*#f7f0fb !important/);
+  assert.match(layout, /html\[data-theme="dark"\][\s\S]*\.app-layout\.notifications-page \.notification-copy \.text-action[\s\S]*?background:\s*#e5d4f1/);
+  assert.match(layout, /html\[data-theme="dark"\] body \.app-layout\.notifications-page \.notification-card[\s\S]*?background:\s*linear-gradient\(145deg,[^;]+\) !important/);
+  assert.match(layout, /html\[data-theme="dark"\] body \.app-layout\.notifications-page \.notification-card\.notification-unread[\s\S]*?background:\s*linear-gradient\(145deg,[^;]+\) !important/);
+  assert.match(layout, /\.app-layout:has\(> \.tizibane-shell-topbar\) \.app-content \.notification-card[\s\S]*?background:[^;]+!important/);
+  assert.match(layout, /width:\s*fit-content !important/);
+  assert.match(layout, /padding-inline:\s*\.9em !important/);
+});
+
+
+test("authenticated header exposes a clearly labelled My Profile destination", () => {
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(navigation, /tizibane-shell-avatar-label">My Profile/);
+  assert.match(layout, /\.tizibane-shell-avatar-label/);
+  assert.match(layout, /min-width:\s*112px !important/);
+});
+
+test("activity composer reserves enough width for its visible Share update action", () => {
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(layout, /reference-activity-composer-form\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\) auto !important/);
+  assert.match(layout, /composer-bottom > button\[type="submit"\][\s\S]*?min-width:\s*112px !important/);
+});
+
+test("Find People and member-card More controls have explicit readable theme-aware contrast", () => {
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(layout, /person-more-actions > summary[\s\S]*?color:\s*#302d35 !important/);
+  assert.match(layout, /html\[data-theme="dark"\] \.app-layout \.people-directory \.person-more-actions > summary[\s\S]*?color:\s*#f8f1fb !important/);
+  assert.match(layout, /people-title-panel \.people-hero-copy :is\([\s\S]*?color:\s*#302d35 !important/);
+});
+
+test("notification copy remains readable on Light and Dark Mode card surfaces", () => {
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(layout, /notifications-page \.notification-card :is\([\s\S]*?color:\s*#30243a !important/);
+  assert.match(layout, /html\[data-theme="dark"\] \.app-layout\.notifications-page \.notification-card :is\([\s\S]*?color:\s*#f7f0fb !important/);
+});
+
+
+test("Profile destination leads the topbar action row on desktop and mobile", () => {
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const actions = navigation.slice(navigation.indexOf('<div className="tizibane-shell-actions">'), navigation.indexOf("</div>", navigation.indexOf('<div className="tizibane-shell-actions">')));
+  assert.ok(actions.indexOf('className="tizibane-shell-avatar"') < actions.indexOf("<NotificationBell />"));
+  assert.match(layoutCss, /\.app-layout \.tizibane-shell-actions > \.tizibane-shell-avatar[\s\S]*?width:\s*fit-content\s*!important/);
+  assert.match(layoutCss, /@media \(max-width:\s*820px\)[\s\S]*?\.app-layout \.tizibane-shell-actions > \.tizibane-shell-avatar[\s\S]*?width:\s*34px\s*!important/);
+});
+
+test("dark Settings mode uses readable dark ink on pale Appearance and Account panels", () => {
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(layout, /html\[data-theme="dark"\][\s\S]*?\.app-content\.settings-page > \.theme-settings-card[\s\S]*?background:[^;]*#e9e2f5[^;]*!important/);
+  assert.match(layout, /\.theme-settings-card :is\(\.eyebrow, h2, h3, p, strong, small, label, span, time\)[\s\S]*?color:\s*#30243a\s*!important/);
+  assert.match(layout, /\.settings-page > \.settings-welcome :is\(\.eyebrow, h1, p\)[\s\S]*?color:\s*#f7f0fb\s*!important/);
+});
+
+test("authenticated action buttons hug their labels while retaining accessible touch height", () => {
+  const buttons = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
+  assert.match(buttons, /width:\s*fit-content\s*!important/);
+  assert.match(buttons, /padding-inline:\s*\.82em\s*!important/);
+  assert.match(buttons, /min-height:\s*40px/);
+  assert.match(buttons, /data-full-width="true"/);
 });
