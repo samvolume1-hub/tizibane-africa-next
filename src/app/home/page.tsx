@@ -96,17 +96,6 @@ export default async function Home({
   );
   const mutedMemberIds = new Set((preferenceResult.data ?? []).map((row) => row.member_id as string));
   const featuredGroups = (groupPreviewResult.data ?? []) as HomeGroup[];
-  const featuredGroupMemberCounts = new Map<string, number>();
-  if (featuredGroups.length) {
-    const { data: featuredGroupMemberships } = await supabase
-      .from("group_members")
-      .select("group_id")
-      .in("group_id", featuredGroups.map((group) => group.id))
-      .eq("status", "active");
-    for (const membership of featuredGroupMemberships ?? []) {
-      featuredGroupMemberCounts.set(membership.group_id, (featuredGroupMemberCounts.get(membership.group_id) ?? 0) + 1);
-    }
-  }
   const blockedIds = new Set((blockedPeopleResult.data ?? []).map((row) => row.blocked_id as string));
   const discoverySignals = (discoverySignalsResult.data ?? []) as { member_id: string; mutual_connections: number; discoverable_interests: string[] }[];
   const mutualConnectionCounts = new Map(discoverySignals.map((row) => [row.member_id, row.mutual_connections]));
@@ -598,7 +587,7 @@ export default async function Home({
           {featuredGroups.length ? featuredGroups.slice(0, 3).map((group) => (
             <Link className="reference-suggestion-row" href={"/home/groups/" + group.id} key={group.id}>
               <span className="reference-suggestion-icon">{initialsFromName(group.name)}</span>
-              <span><strong>{group.name}</strong><small>{new Intl.NumberFormat("en-ZM", { notation: "compact", maximumFractionDigits: 1 }).format(featuredGroupMemberCounts.get(group.id) ?? 0)} members</small></span>
+              <span><strong>{group.name}</strong><small>{group.category || "Community group"}</small></span>
               <span className="reference-suggestion-arrow" aria-hidden="true">＋</span>
             </Link>
           )) : <p className="reference-rail-empty">New groups will appear here as the community grows.</p>}
