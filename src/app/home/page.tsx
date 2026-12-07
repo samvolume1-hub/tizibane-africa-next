@@ -412,6 +412,13 @@ export default async function Home({
               <span className={`${dashboardStyles.sparkle} ${dashboardStyles.sparkleThree}`}>✦</span>
             </div>
           </section>
+          <div className="tizibane-section-heading">
+            <div>
+              <span className="tizibane-page-kicker">YOUR NETWORK</span>
+              <h2>Community overview</h2>
+            </div>
+            <Link href="/home/people" className="tizibane-view-insights">View insights <span aria-hidden="true">→</span></Link>
+          </div>
           <section className={dashboardStyles.metrics} aria-label="Your community overview">
             <Link href="/home/people" className={dashboardStyles.metric}>
               <span className={dashboardStyles.metricTop}>
