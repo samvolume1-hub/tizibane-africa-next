@@ -20,7 +20,8 @@ test("the unified Liquid Glass theme parses and loads after the existing app sty
   assert.ok(parsedReferenceLayout.nodes.length > 0);
   const imports = [...layout.matchAll(/import ["']\.\/([^"']+\.css)["'];/g)].map(match => match[1]);
   assert.ok(imports.indexOf("liquid-glass-theme.css") < imports.indexOf("reference-layout.css"));
-  assert.ok(imports.includes("reference-layout.css"));\n  assert.ok(!imports.includes("login-refinement.css"));
+  assert.ok(imports.includes("reference-layout.css"));
+  assert.ok(!imports.includes("login-refinement.css"));
   assert.ok(imports.includes("globals.css"));
   assert.ok(imports.includes("reference-social-gui.css"));
   assert.ok(imports.includes("global-button-system.css"));
@@ -81,7 +82,8 @@ test("the authenticated GUI uses Lora Bold and Inter with decorative display fon
   assert.match(layout, /family=Lora:wght@400;500;600;700/);
   assert.match(layout, /family=Cormorant\+Garamond:wght@400;500;600;700/);
   assert.match(layout, /family=Great\+Vibes/);
-  assert.match(layout, /family=DM\+Sans:wght@400;500;600;700/);\n  assert.match(layout, /family=Manrope:wght@400;500;600;700;800/);
+  assert.match(layout, /family=DM\+Sans:wght@400;500;600;700/);
+  assert.match(layout, /family=Manrope:wght@400;500;600;700;800/);
   assert.match(theme, /font-family: "Inter", sans-serif/);
   assert.match(theme, /font-family: "Lora", Georgia, serif !important/);
 });
