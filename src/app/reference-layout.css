@@ -1505,3 +1505,43 @@ html[data-theme="dark"] body .app-layout.notifications-page .notification-action
     align-self: flex-end;
   }
 }
+
+/* Final authenticated-app readability and content-hugging control pass.
+   This is intentionally placed last to defeat legacy global !important surfaces. */
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .app-content .notification-card,
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .notification-card {
+  color: #f7f2ff !important;
+  background: linear-gradient(145deg, #302640 0%, #241d34 100%) !important;
+  border-color: rgba(211, 190, 239, .42) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .10) !important;
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .app-content .notification-card.notification-unread,
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .notification-card.notification-unread {
+  background: linear-gradient(145deg, #3b2d50 0%, #2d2340 100%) !important;
+  border-color: rgba(224, 196, 248, .58) !important;
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .notification-card :is(p, li, span, strong, time, a:not(.text-action)) {
+  color: #f2eafa !important;
+  -webkit-text-fill-color: #f2eafa !important;
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .notification-card :is(.notification-copy > span, .muted, time) {
+  color: #d7c9e5 !important;
+  -webkit-text-fill-color: #d7c9e5 !important;
+}
+
+/* Standard text-bearing controls should size to their label, not stretch
+   across the card or toolbar. Full-width form controls remain untouched. */
+body .app-layout:has(> .tizibane-shell-topbar) .app-content :is(
+  a.btn, button.btn, .text-action, .notification-action-button,
+  .photo-picker, .theme-choice-button, .feature-secondary-button
+) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: fit-content !important;
+  min-width: 0 !important;
+  max-width: 100%;
+  flex: 0 0 auto;
+  padding-inline: .9em !important;
+  white-space: nowrap;
+}
