@@ -143,6 +143,7 @@ export function CommunityNavigation({ active }: { active: string }) {
             ref={moreTriggerRef}
             className="tizibane-shell-more"
             aria-label="More destinations"
+            aria-haspopup="true"
             aria-expanded={moreOpen}
             aria-controls="tizibane-more-destinations"
             onClick={() => {
@@ -162,6 +163,7 @@ export function CommunityNavigation({ active }: { active: string }) {
             ref={profileTriggerRef}
             type="button"
             className="tizibane-profile-trigger"
+            aria-haspopup="true"
             aria-expanded={profileOpen}
             aria-controls="tizibane-profile-menu"
             onClick={() => {
@@ -224,7 +226,7 @@ export function CommunityNavigation({ active }: { active: string }) {
 
         <nav className="tizibane-mobile-bar" aria-label="Mobile navigation">
           {mobileNavigationItems.map((item) => (
-            <Link key={item.key} href={item.href} className="tizibane-mobile-link" aria-current={isCurrent(item.key) ? "page" : undefined} aria-label={item.label}>
+            <Link key={item.key} href={item.href} className="tizibane-mobile-link" aria-current={isCurrent(item.key) ? "page" : undefined} aria-label={item.key === "profile" ? "My Profile" : item.label} title={item.key === "profile" ? "My Profile" : item.label}>
               <NavigationIcon name={item.icon} />
               <span>{item.label}</span>
             </Link>
