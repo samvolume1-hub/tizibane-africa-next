@@ -186,7 +186,7 @@ export function CommunityNavigation({ active }: { active: string }) {
             <section className="tizibane-nav-group" key={group.label} aria-label={group.label}>
               <h2 className="tizibane-nav-group-title">{group.label}</h2>
               <div className="tizibane-nav-group-links">
-                {group.items.map((item, index) => (
+                {group.items.map((item) => (
                   <Link
                     key={item.label}
                     href={item.href}
