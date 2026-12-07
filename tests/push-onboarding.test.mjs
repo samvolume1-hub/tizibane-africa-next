@@ -39,7 +39,7 @@ test("Settings and Sign out remain accessible from the reference profile menu", 
   const navigationItems = readFileSync("src/components/navigation-items.ts", "utf8");
   const referenceStyles = readFileSync("src/app/reference-layout.css", "utf8");
   const appControls = readFileSync("src/components/app-page-controls.tsx", "utf8");
-  assert.match(navigationItems, /label: "ACCOUNT"/);
+  assert.match(navigationItems, /label: "MORE & ACCOUNT"/);
   assert.match(navigationItems, /label: "Settings", key: "settings"/);
   assert.match(navigation, /className="tizibane-profile-menu"/);
   assert.match(navigation, /href="\/home\/settings"/);
