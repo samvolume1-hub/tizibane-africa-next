@@ -265,3 +265,27 @@ test("notification copy remains readable on Light and Dark Mode card surfaces", 
   assert.match(layout, /notifications-page \.notification-card :is\([\s\S]*?color:\s*#30243a !important/);
   assert.match(layout, /html\[data-theme="dark"\] \.app-layout\.notifications-page \.notification-card :is\([\s\S]*?color:\s*#f7f0fb !important/);
 });
+
+
+test("Profile destination leads the topbar action row on desktop and mobile", () => {
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const actions = navigation.slice(navigation.indexOf('<div className="tizibane-shell-actions">'), navigation.indexOf("</div>", navigation.indexOf('<div className="tizibane-shell-actions">')));
+  assert.ok(actions.indexOf('className="tizibane-shell-avatar"') < actions.indexOf("<NotificationBell />"));
+  assert.match(css, /\.app-layout \.tizibane-shell-actions > \.tizibane-shell-avatar[\s\S]*?width:\s*fit-content\s*!important/);
+  assert.match(css, /@media \(max-width:\s*820px\)[\s\S]*?\.app-layout \.tizibane-shell-actions > \.tizibane-shell-avatar[\s\S]*?width:\s*34px\s*!important/);
+});
+
+test("dark Settings mode uses readable dark ink on pale Appearance and Account panels", () => {
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(layout, /html\[data-theme="dark"\][\s\S]*?\.app-content\.settings-page > \.theme-settings-card[\s\S]*?background:[^;]*#e9e2f5[^;]*!important/);
+  assert.match(layout, /\.theme-settings-card :is\(\.eyebrow, h2, h3, p, strong, small, label, span, time\)[\s\S]*?color:\s*#30243a\s*!important/);
+  assert.match(layout, /\.settings-page > \.settings-welcome :is\(\.eyebrow, h1, p\)[\s\S]*?color:\s*#f7f0fb\s*!important/);
+});
+
+test("authenticated action buttons hug their labels while retaining accessible touch height", () => {
+  const buttons = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
+  assert.match(buttons, /width:\s*fit-content\s*!important/);
+  assert.match(buttons, /padding-inline:\s*\.82em\s*!important/);
+  assert.match(buttons, /min-height:\s*40px/);
+  assert.match(buttons, /data-full-width="true"/);
+});
