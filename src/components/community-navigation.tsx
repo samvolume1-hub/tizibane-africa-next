@@ -174,8 +174,11 @@ export function CommunityNavigation({ active }: { active: string }) {
 
   const isCurrent = (key: string) => {
     if (active === key) return true;
-    return key === "home" && active === "activity";
+    if (key === "home" && active === "activity") return true;
+    if (key === "people" && active === "connect") return true;
+    return false;
   };
+  const activeLinkLabel = navigationGroups.flatMap((group) => group.items).find((item) => isCurrent(item.key))?.label;
 
   return (
     <>
@@ -257,7 +260,7 @@ export function CommunityNavigation({ active }: { active: string }) {
                     key={item.label}
                     href={item.href}
                     className="tizibane-nav-link"
-                    aria-current={isCurrent(item.key) && index === 0 ? "page" : undefined}
+                    aria-current={isCurrent(item.key) && item.label === activeLinkLabel ? "page" : undefined}
                     title={item.label}
                   >
                     <NavigationIcon name={item.icon} className="tizibane-nav-icon" />
