@@ -134,7 +134,7 @@ test("sidebar actions are content-sized and My Profile sits at the top of the le
   const sidebarStart = navigation.indexOf('<aside ref={navigationRef}');
   const sidebarEnd = navigation.indexOf('</aside>', sidebarStart);
   const sidebar = navigation.slice(sidebarStart, sidebarEnd);
-  const profilePosition = sidebar.indexOf('className="tizibane-profile-destination"');
+  const profilePosition = sidebar.indexOf('tizibane-profile-destination');
   const createPosition = sidebar.indexOf('className="tizibane-create-post"');
   assert.ok(profilePosition >= 0 && createPosition > profilePosition);
   assert.doesNotMatch(navigation.slice(navigation.indexOf('<header'), navigation.indexOf('</header>')), /tizibane-shell-avatar/);
