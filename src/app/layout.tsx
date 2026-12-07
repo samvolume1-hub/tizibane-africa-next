@@ -1,7 +1,6 @@
 import type {Metadata, Viewport} from "next";
 import "./globals.css";
 import "./auth-readability.css";
-import "./login-refinement.css";
 import "./theme.css";
 import "./app-polish.css";
 import "./calling.css";
@@ -12,6 +11,7 @@ import "./global-button-system.css";
 import "./middle-content-button-sculpting.css";
 import "./liquid-glass-theme.css";
 import "./reference-layout.css";
+import "./login-refinement.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
 
 const siteUrl = "https://tizibane-africa-next.onrender.com";
