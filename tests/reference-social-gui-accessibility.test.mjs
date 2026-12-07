@@ -221,6 +221,6 @@ test("Bolt dashboard hero is integrated into the authenticated Home page using l
   assert.ok(home.includes('href="/home/stories"'));
   assert.ok(home.includes('href="/home/events"'));
   assert.ok(dashboard.includes(':global(html[data-theme="dark"])'));
-  assert.match(dashboard, /@media \\(max-width: 680px\\)/);
-  assert.match(dashboard, /prefers-reduced-motion: reduce/);
+  assert.ok(dashboard.includes("@media (max-width: 680px)"));
+  assert.ok(dashboard.includes("prefers-reduced-motion: reduce"));
 });
