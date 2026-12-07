@@ -1297,3 +1297,9 @@ html[data-theme="dark"] .tizibane-view-insights:hover { color: #f4e8fa; }
   .tizibane-section-heading { align-items: center; }
   .tizibane-section-heading h2 { font-size: 24px; }
 }
+
+
+body .app-layout:has(> .tizibane-shell-topbar) .app-content :is(.post-card, .event-card, .module, .composer, .feature-activity-row):has(.content-more-menu[open]) {
+  position: relative;
+  z-index: 6500 !important;
+}
