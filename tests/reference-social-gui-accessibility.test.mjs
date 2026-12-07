@@ -173,7 +173,8 @@ test("Reference theme restores Lora Bold and Inter with Cormorant Garamond and G
   assert.match(layout, /family=Lora:wght@400;500;600;700/);
   assert.match(layout, /family=Cormorant\+Garamond:wght@400;500;600;700/);
   assert.match(layout, /family=Great\+Vibes/);
-  assert.match(layout, /family=DM\+Sans:wght@400;500;600;700/);\n  assert.match(layout, /family=Manrope:wght@400;500;600;700;800/);
+  assert.match(layout, /family=DM\+Sans:wght@400;500;600;700/);
+  assert.match(layout, /family=Manrope:wght@400;500;600;700;800/);
   assert.match(theme, /font-family: "Inter", sans-serif/);
   assert.match(theme, /font-family: "Lora", Georgia, serif !important/);
 });
