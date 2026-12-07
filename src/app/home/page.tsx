@@ -396,7 +396,7 @@ export default async function Home({
             <div className={dashboardStyles.heroCopy}>
               <span className={dashboardStyles.kicker}>WELCOME TO TIZIBANE</span>
               <h2 className={dashboardStyles.heroTitle} id="community-hero-title">Together, we build<br /><em>something greater.</em></h2>
-              <p className={dashboardStyles.heroDescription}>Welcome back, {displayName}. A place for meaningful connections, shared experiences and opportunities across Africa.</p>
+              <p className={dashboardStyles.heroDescription}>A place for meaningful connections, shared experiences and opportunities across Africa.</p>
               <Link href="/home/people" className={dashboardStyles.heroAction}>Discover your community <span aria-hidden="true">↗</span></Link>
             </div>
             <div className={dashboardStyles.heroArt} aria-hidden="true">
@@ -467,9 +467,9 @@ export default async function Home({
                 <div className="eyebrow">Share a moment</div>
               </div>
             </div>
-            <CompressedImageForm action={createPost}>
+            <CompressedImageForm action={createPost} className="reference-activity-composer-form">
               <label className="eyebrow post-caption-label" htmlFor="post-body">Caption</label>
-              <textarea id="post-body" name="body" placeholder="Share a moment or update…" maxLength={3000} aria-describedby="post-caption-help" />
+              <textarea id="post-body" name="body" placeholder="Share something with your community..." maxLength={3000} aria-describedby="post-caption-help" />
               <p className="field-help" id="post-caption-help">Add a caption or share text only.</p>
               <div className="composer-bottom">
                 <div className="composer-options">
@@ -490,7 +490,8 @@ export default async function Home({
           {params.error && <div className="notice" role="alert">{params.error}</div>}
 
           <div id="community-feed" className="feed-heading home-feed-heading">
-            <div><span className="eyebrow">FOR YOU</span><h2>What's happening</h2></div>
+            <div><span className="eyebrow">STAY CONNECTED</span><h2>Community activity</h2></div>
+            <Link href="/home/activity" className="home-view-all">View all <span aria-hidden="true">→</span></Link>
           </div>
 
           {postCandidateLoadError ? (
