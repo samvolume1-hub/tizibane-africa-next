@@ -18,10 +18,53 @@ export const secondaryNavigationItems = [
   { href: "/home/settings", label: "Settings", key: "settings" },
 ] as const;
 
-export const mobileNavigationItems = [
-  primaryNavigationItems[0],
-  primaryNavigationItems[1],
-  primaryNavigationItems[2],
-  primaryNavigationItems[3],
-  primaryNavigationItems[4],
-] as const;
+export type NavigationItem = { href: string; label: string; key: string; icon: string };
+export type NavigationGroup = { label: string; items: NavigationItem[] };
+
+export const navigationGroups: NavigationGroup[] = [
+  { label: "COMMUNITY", items: [
+    { href: "/home", label: "Activity", key: "home", icon: "activity" },
+    { href: "/home/announcements", label: "Announcements", key: "announcements", icon: "announcements" },
+    { href: "/home/blocked", label: "Blocked Members", key: "blocked", icon: "blocked" },
+  ]},
+  { label: "DISCOVERY", items: [
+    { href: "/home/people", label: "Connections", key: "people", icon: "connect" },
+    { href: "/home/people", label: "Find People", key: "people", icon: "people" },
+  ]},
+  { label: "SOCIAL", items: [
+    { href: "/home/groups", label: "Groups", key: "groups", icon: "groups" },
+    { href: "/home/groups", label: "Group Details", key: "groups", icon: "groups" },
+    { href: "/home/people", label: "Member Profiles", key: "people", icon: "profile" },
+    { href: "/home/stories", label: "Stories", key: "stories", icon: "stories" },
+  ]},
+  { label: "COMMUNICATION", items: [
+    { href: "/home/messages", label: "Messages", key: "messages", icon: "messages" },
+    { href: "/home/messages", label: "Conversations", key: "messages", icon: "messages" },
+    { href: "/home/notifications", label: "Notifications", key: "notifications", icon: "notifications" },
+  ]},
+  { label: "EVENTS", items: [
+    { href: "/home/events", label: "Events", key: "events", icon: "events" },
+    { href: "/home/events", label: "Create Event", key: "events", icon: "events" },
+  ]},
+  { label: "ACCOUNT", items: [
+    { href: "/home/profile", label: "My Profile", key: "profile", icon: "profile" },
+    { href: "/home/settings", label: "Settings", key: "settings", icon: "settings" },
+  ]},
+  { label: "BUSINESS", items: [
+    { href: "/home/premium", label: "Advertising", key: "premium", icon: "premium" },
+    { href: "/home/premium", label: "Premium Advertising", key: "premium", icon: "premium" },
+  ]},
+  { label: "ADMINISTRATION", items: [
+    { href: "/home/announcements", label: "Announcement Management", key: "announcements", icon: "announcements" },
+    { href: "/home/premium", label: "Premium Admin", key: "premium", icon: "premium" },
+    { href: "/home/settings", label: "Account Management", key: "settings", icon: "settings" },
+  ]},
+];
+
+export const mobileNavigationItems: NavigationItem[] = [
+  { href: "/home", label: "Activity", key: "home", icon: "activity" },
+  { href: "/home/people", label: "People", key: "people", icon: "people" },
+  { href: "/home/groups", label: "Groups", key: "groups", icon: "groups" },
+  { href: "/home/messages", label: "Messages", key: "messages", icon: "messages" },
+  { href: "/home/profile", label: "Profile", key: "profile", icon: "profile" },
+];
