@@ -91,6 +91,9 @@ test("the dashboard follows the supplied Activity, metrics and discovery-rail co
 
   assert.ok(home.includes("YOUR COMMUNITY SPACE"));
   assert.ok(home.includes(">Activity</h1>"));
+  assert.ok(home.includes("YOUR NETWORK"));
+  assert.ok(home.includes("Community overview"));
+  assert.ok(home.includes("View insights"));
   assert.ok(home.includes("Together, we build"));
   assert.ok(home.includes("Groups joined"));
   assert.ok(home.includes("Messages</strong>"));
