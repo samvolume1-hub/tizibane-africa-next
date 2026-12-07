@@ -1211,3 +1211,51 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .referenc
     height: 36px;
   }
 }
+
+
+/* Layered action menus: raise the open trigger and its complete panel above neighbouring cards. */
+body .app-layout:has(> .tizibane-shell-topbar) .content-more-menu {
+  position: relative;
+  z-index: 5000 !important;
+}
+
+body .app-layout:has(> .tizibane-shell-topbar) .content-more-menu[open] {
+  z-index: 6000 !important;
+}
+
+body .app-layout:has(> .tizibane-shell-topbar) .content-more-panel {
+  position: absolute;
+  z-index: 7000 !important;
+  border-color: var(--tz-border);
+  border-radius: 13px;
+  color: var(--tz-text);
+  background: rgba(255,250,253,.98);
+  box-shadow: 0 18px 42px rgba(54,35,62,.22);
+  backdrop-filter: blur(20px);
+}
+
+body .app-layout:has(> .tizibane-shell-topbar) .content-more-submenu {
+  border-color: rgba(161,128,171,.20);
+  border-radius: 9px;
+  background: rgba(239,227,242,.38);
+}
+
+body .app-layout:has(> .tizibane-shell-topbar) .content-more-submenu > summary {
+  color: #674573;
+}
+
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .content-more-panel {
+  border-color: rgba(207,187,232,.25);
+  color: #f1eafa;
+  background: rgba(40,31,54,.98);
+  box-shadow: 0 20px 48px rgba(0,0,0,.48);
+}
+
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .content-more-submenu {
+  border-color: rgba(207,187,232,.18);
+  background: rgba(255,255,255,.045);
+}
+
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .content-more-submenu > summary {
+  color: #e3c8ee;
+}
