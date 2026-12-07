@@ -1937,17 +1937,17 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .app-cont
 }
 
 /* The Profile control now leads the action row and sizes to its own contents. */
-.tizibane-shell-actions > .tizibane-shell-avatar {
+.app-layout .tizibane-shell-actions > .tizibane-shell-avatar {
   order: -1;
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  width: fit-content;
-  min-width: 0;
-  height: 40px;
-  padding: 0 10px;
+  width: fit-content !important;
+  min-width: 0 !important;
+  height: 40px !important;
+  padding: 0 9px !important;
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -1956,10 +1956,11 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .app-cont
   .tizibane-shell-actions { gap: 6px; }
 }
 @media (max-width: 820px) {
-  .tizibane-shell-actions > .tizibane-shell-avatar {
-    width: fit-content;
-    min-width: 0;
-    height: 34px;
-    padding-inline: 7px;
+  .app-layout .tizibane-shell-actions > .tizibane-shell-avatar {
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    border-radius: 50%;
   }
 }
