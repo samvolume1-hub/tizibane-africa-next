@@ -72,7 +72,7 @@ export function CommunityNavigation({ active }: { active: string }) {
   useEffect(() => {
     if (!moreOpen && !profileOpen) return;
     const handlePointerDown = (event: PointerEvent) => {
-      if (event.target instanceof Node && !navigationRef.current?.contains(event.target)) {
+      if (event.target instanceof Node && !navigationRef.current?.contains(event.target) && !moreTriggerRef.current?.contains(event.target)) {
         setMoreOpen(false);
         setProfileOpen(false);
         setConfirmSignOut(false);
@@ -134,6 +134,20 @@ export function CommunityNavigation({ active }: { active: string }) {
           <button type="button" className="tizibane-shell-theme" onClick={toggleTheme} aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"}>
             <span aria-hidden="true">{theme === "dark" ? "☼" : "☾"}</span>
             {theme === "dark" ? "Light" : "Dark"}
+          </button>
+          <button
+            type="button"
+            ref={moreTriggerRef}
+            className="tizibane-shell-more"
+            aria-label="More destinations"
+            aria-expanded={moreOpen}
+            aria-controls="tizibane-more-destinations"
+            onClick={() => {
+              setMoreOpen((value) => !value);
+              setProfileOpen(false);
+            }}
+          >
+            <NavigationIcon name="more" />
           </button>
           <Link href="/home/profile" className="tizibane-shell-avatar" aria-label="Open my profile">{memberInitials}</Link>
         </div>
@@ -212,25 +226,10 @@ export function CommunityNavigation({ active }: { active: string }) {
               <span>{item.label}</span>
             </Link>
           ))}
-          <button
-            type="button"
-            ref={moreTriggerRef}
-            className="tizibane-mobile-more-trigger"
-            aria-label="More destinations"
-            aria-expanded={moreOpen}
-            aria-controls="tizibane-more-destinations"
-            onClick={() => {
-              setMoreOpen((value) => !value);
-              setProfileOpen(false);
-            }}
-          >
-            <NavigationIcon name="more" />
-            <span>More</span>
-          </button>
         </nav>
 
         <nav id="tizibane-more-destinations" className="tizibane-mobile-more-panel" aria-label="More destinations" hidden={!moreOpen}>
-          {navigationGroups.map((group) => (
+          {navigationGroups.filter((group) => group.label !== "START HERE").map((group) => (
             <section className="tizibane-mobile-more-group" key={group.label}>
               <h2>{group.label}</h2>
               {group.items.map((item) => (
