@@ -2030,6 +2030,7 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) {
    the full sidebar. My Profile now belongs to the left-panel action stack. */
 body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-create-post,
 body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link {
+  align-self: flex-start;
   justify-self: start;
   width: fit-content;
   max-width: 100%;
