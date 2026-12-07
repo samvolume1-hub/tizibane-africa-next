@@ -152,6 +152,8 @@ async function verifyNoRemainingData(
 }
 
 Deno.serve(async (req: Request) => {
+  let activeDeletionJobId: string | null = null;
+  let activeAdminClient: AdminClient | null = null;
   const origin = req.headers.get("Origin") ?? "";
   const allowedOrigins = ["https://tizibane-africa-next.onrender.com", "http://localhost:3000"];
   if (req.method === "OPTIONS") {
@@ -172,23 +174,34 @@ Deno.serve(async (req: Request) => {
     const { data: authData, error: authError } = await userClient.auth.getUser();
     if (authError || !authData.user) return json({ error: "Your session could not be verified. Please sign in again." }, 401, origin);
     const actor = authData.user;
+    activeAdminClient = admin;
     const { data: isAdmin, error: adminCheckError } = await userClient.rpc("is_current_platform_admin");
     if (adminCheckError) throw new Error("Could not verify administrator permissions.");
 
     const body = await req.json().catch(() => ({}));
     const action = body?.action;
 
+    if (action === "audit") {
+      if (!isAdmin) return json({ error: "Administrator access only." }, 403, origin);
+      const { data: audit, error: auditError } = await admin.rpc("get_account_deletion_audit", { p_limit: 100 });
+      if (auditError) throw new Error("Could not load the protected deletion audit history.");
+      return json({ audit: Array.isArray(audit) ? audit : [] }, 200, origin);
+    }
+
     if (action === "list") {
       if (!isAdmin) return json({ error: "Administrator access only." }, 403, origin);
+      const { error: reconcileError } = await admin.rpc("reconcile_deleted_account_jobs");
+      if (reconcileError) throw new Error("Could not reconcile completed deletion jobs before loading accounts.");
       const accounts: Array<Record<string, unknown>> = [];
-      for (let page = 1; page <= 20; page++) {
-        const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 100 });
+      for (let page = 1; page <= 100; page++) {
+        const { data, error } = await admin.auth.admin.listUsers({ page, perPage: 1000 });
         if (error) throw new Error("Could not load account list: " + error.message);
         accounts.push(...data.users.map((entry: { id: string; email?: string; created_at: string; last_sign_in_at?: string | null }) => ({
           id: entry.id, email: entry.email ?? "", created_at: entry.created_at,
           last_sign_in_at: entry.last_sign_in_at ?? null,
         })));
-        if (data.users.length < 100) break;
+        if (data.users.length < 1000) break;
+        if (page === 100) throw new Error("Account list exceeds the safe pagination limit. Narrow the account search before continuing.");
       }
       const ids = accounts.map((entry) => String(entry.id));
       const { data: profiles, error: profileError } = ids.length
@@ -219,6 +232,15 @@ Deno.serve(async (req: Request) => {
     const confirmedEmail = String(body?.confirmedEmail ?? "").trim().toLowerCase();
     if (!isUuid(targetId)) return json({ error: "Choose a valid account." }, 400, origin);
     if (targetId !== actor.id && !isAdmin) return json({ error: "You are not authorized to delete another member's account." }, 403, origin);
+    if (targetId === actor.id) {
+      const { data: sessionData, error: sessionError } = await userClient.auth.getSession();
+      if (sessionError || !sessionData.session) return json({ error: "Your session could not be verified. Sign in again before deleting your account." }, 401, origin);
+      try {
+        const payload = JSON.parse(atob(sessionData.session.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+        const authTime = Number(payload.auth_time);
+        if (!Number.isFinite(authTime) || Date.now() / 1000 - authTime > 600) return json({ error: "For your protection, sign out and sign in again before permanently deleting your account." }, 403, origin);
+      } catch { return json({ error: "Your sign-in could not be verified. Sign in again before deleting your account." }, 401, origin); }
+    }
     if (confirmation !== "DELETE") return json({ error: "Type DELETE to confirm this permanent action." }, 400, origin);
 
     const { data: targetResult, error: targetError } = await admin.auth.admin.getUserById(targetId);
@@ -230,30 +252,71 @@ Deno.serve(async (req: Request) => {
     if (protectedError) throw new Error("Could not verify whether the target account is protected.");
     if (protectedAccount) return json({ error: "Platform administrator accounts are protected and cannot be deleted here." }, 403, origin);
 
+    const requestType = targetId === actor.id ? "self_service" : "administrator";
+    const reason = typeof body?.reason === "string" ? body.reason.trim().slice(0, 1000) : "";
+    const { data: jobId, error: jobError } = await admin.rpc("begin_account_deletion_job", {
+      p_target_user_id: targetId, p_requested_by: actor.id, p_request_type: requestType, p_reason: reason,
+    });
+    if (jobError || typeof jobId !== "string") throw new Error("Could not safely start the deletion job.");
+    activeDeletionJobId = jobId;
+
+    const { error: revokeError } = await admin.rpc("revoke_account_sessions", { p_user_id: targetId });
+    if (revokeError) throw new Error("Could not revoke the member's active sessions; deletion was stopped.");
+    const { error: revokedStageError } = await admin.rpc("update_account_deletion_job", {
+      p_job_id: jobId, p_stage: "revoked", p_status: "running",
+    });
+    if (revokedStageError) throw new Error("Sessions were revoked but deletion progress could not be recorded.");
+
     const relatedRecordsBeforeDeletion = await countAccountDataRecords(admin, targetId);
     const files = await removeOwnedFiles(admin, targetId);
+    const { error: storageStageError } = await admin.rpc("update_account_deletion_job", {
+      p_job_id: jobId, p_stage: "storage_cleaned", p_status: "running",
+      p_storage_removed: files.removed, p_storage_objects: files.objects,
+    });
+    if (storageStageError) throw new Error("Storage was cleaned but job progress could not be recorded.");
+
     const { data: cleanupReport, error: cleanupError } = await admin.rpc("delete_account_profile_data", { p_user_id: targetId });
     if (cleanupError) throw new Error("Storage files were cleaned, but database cleanup did not complete: " + cleanupError.message);
+    const { error: databaseStageError } = await admin.rpc("update_account_deletion_job", {
+      p_job_id: jobId, p_stage: "database_cleaned", p_status: "running", p_database_report: cleanupReport,
+    });
+    if (databaseStageError) throw new Error("Database cleanup completed but job progress could not be recorded.");
 
     // Verify every data table and user-owned Storage object before removing Auth.
     // This keeps the Auth account available for a safe retry if verification fails.
     const verification = await verifyNoRemainingData(admin, targetId, files.objects);
+    const { error: verificationStageError } = await admin.rpc("update_account_deletion_job", {
+      p_job_id: jobId, p_stage: "verified", p_status: "running", p_verification_report: verification,
+    });
+    if (verificationStageError) throw new Error("Cleanup verified but verification could not be durably recorded.");
+
     const { error: deleteError } = await admin.auth.admin.deleteUser(targetId);
-    if (deleteError) {
-      return json({ error: "The profile and member data were cleaned, but Auth deletion failed. Retry this same deletion to finish safely.", partial: true, files: { removed: files.removed, buckets: files.buckets }, database: cleanupReport }, 500, origin);
-    }
+    if (deleteError) throw new Error("Profile and member data were cleaned, but Auth deletion failed. Retry this same deletion safely: " + deleteError.message);
 
     const { data: authStillExists, error: authVerifyError } = await admin.auth.admin.getUserById(targetId);
     if (!authVerifyError && authStillExists?.user) throw new Error("Auth verification found the account still exists.");
     if (authVerifyError && (authVerifyError as { status?: number }).status !== 404) {
       throw new Error("Could not verify Auth deletion: " + authVerifyError.message);
     }
+    const { error: completedError } = await admin.rpc("update_account_deletion_job", {
+      p_job_id: jobId, p_stage: "completed", p_status: "completed",
+    });
+    if (completedError) throw new Error("Auth deletion was confirmed, but final job completion could not be recorded.");
+    activeDeletionJobId = null;
     return json({
       success: true,
       message: "Account permanently deleted and cleanup verified.",
       report: { auth_user_deleted: true, files_removed: files.removed, storage_buckets: files.buckets, database: cleanupReport, related_records_removed: relatedRecordsBeforeDeletion, verification },
     }, 200, origin);
   } catch (error) {
-    return json({ error: error instanceof Error ? error.message : "Account deletion failed. No success was reported." }, 500, origin);
+    const message = error instanceof Error ? error.message : "Account deletion failed. No success was reported.";
+    if (activeDeletionJobId && activeAdminClient) {
+      try {
+        await activeAdminClient.rpc("update_account_deletion_job", {
+          p_job_id: activeDeletionJobId, p_stage: null, p_status: "retryable_error", p_error: message,
+        });
+      } catch { /* Keep the original error; retry remains safe because cleanup is idempotent. */ }
+    }
+    return json({ error: message, retryable: Boolean(activeDeletionJobId), jobId: activeDeletionJobId }, 500, origin);
   }
 });

@@ -5,8 +5,9 @@
 .warning{font-weight:750;color:#7a3343}
 .protected{display:inline-flex;width:fit-content;padding:8px 12px;border-radius:10px;background:#e7f2e9;color:#245b32;font-weight:800}
 .zone label,.manager label{display:grid;gap:6px;font-size:13px;font-weight:800}
-.zone input,.manager input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #b9aec4;border-radius:10px;background:#fff;color:#201827;font:inherit}
-.zone input:focus,.manager input:focus{outline:3px solid #a88bc8;outline-offset:2px}
+.zone input,.manager input,.manager textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid #b9aec4;border-radius:10px;background:#fff;color:#201827;font:inherit}
+.zone input:focus,.manager input:focus,.manager textarea:focus{outline:3px solid #a88bc8;outline-offset:2px}
+.manager textarea{width:100%;padding:10px 12px;border:1px solid #b9aec4;border-radius:10px;background:#fff;color:#201827;font:inherit;resize:vertical}
 .dangerButton,.dangerSmall,.secondaryButton{min-height:42px;padding:10px 16px;border-radius:999px;font-weight:850;cursor:pointer}
 .dangerButton,.dangerSmall{border:1px solid #9b3d4b;background:#8c2638;color:#fff}
 .dangerButton:disabled,.dangerSmall:disabled{opacity:.45;cursor:not-allowed}
@@ -20,6 +21,13 @@
 .report details{border-top:1px solid #c4ddc9;padding-top:8px}
 .managerHeader{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
 .managerHeader>div{display:grid;gap:7px}
+.managerActions{display:flex;gap:8px;flex-wrap:wrap}
+.audit{display:grid;gap:10px;padding:14px;border:1px solid rgba(120,95,140,.3);border-radius:14px;background:rgba(130,105,155,.06)}
+.audit h3{margin:0;font-size:16px}
+.auditEntry{display:grid;gap:5px;padding:10px;border-top:1px solid rgba(120,95,140,.2)}
+.auditEntry>div{display:grid;gap:3px}
+.auditEntry small{font-size:11px;overflow-wrap:anywhere}
+.auditEntry p{font-size:13px;overflow-wrap:anywhere}
 .search{max-width:520px}
 .accountList{display:grid;gap:9px}
 .account{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px;border:1px solid rgba(120,95,140,.2);border-radius:13px;background:rgba(130,105,155,.06)}
@@ -30,4 +38,4 @@
 .confirmPanel{display:grid;gap:13px;padding:18px;border:2px solid #a33a4a;border-radius:16px;background:#fff8f8;color:#29191d}
 .confirmPanel h3{margin:0;font-size:18px}
 .confirmActions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-@media(max-width:600px){.zone,.manager{padding:15px}.managerHeader{display:grid}.account{align-items:flex-start;flex-direction:column}.dangerSmall{align-self:flex-start}.confirmActions>*{flex:1}.dangerButton{justify-self:stretch}}
+@media(max-width:600px){.zone,.manager{padding:15px}.managerHeader{display:grid}.managerActions{width:100%}.managerActions>*{flex:1}.account{align-items:flex-start;flex-direction:column}.dangerSmall{align-self:flex-start}.confirmActions>*{flex:1}.dangerButton{justify-self:stretch}}
