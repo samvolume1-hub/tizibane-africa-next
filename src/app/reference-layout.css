@@ -1729,3 +1729,9 @@ html[data-theme="dark"] .app-layout.notifications-page .notification-card :is(.n
     grid-template-columns: minmax(0, 1fr) auto !important;
   }
 }
+
+@media (min-width: 821px) {
+  body .app-layout:has(> .tizibane-shell-topbar) .reference-activity-composer-form:focus-within {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
