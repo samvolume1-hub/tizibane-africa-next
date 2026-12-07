@@ -238,3 +238,31 @@ test("notifications use readable high-contrast text and actions in both themes",
   assert.match(layout, /width:\s*fit-content !important/);
   assert.match(layout, /padding-inline:\s*\.9em !important/);
 );
+
+
+test("authenticated header exposes a clearly labelled My Profile destination", () => {
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(navigation, /tizibane-shell-avatar-label">My Profile/);
+  assert.match(layout, /\.tizibane-shell-avatar-label/);
+  assert.match(layout, /min-width:\s*112px !important/);
+});
+
+test("activity composer reserves enough width for its visible Share update action", () => {
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(layout, /reference-activity-composer-form\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\) auto !important/);
+  assert.match(layout, /composer-bottom > button\[type="submit"\][\s\S]*?min-width:\s*112px !important/);
+});
+
+test("Find People and member-card More controls have explicit readable theme-aware contrast", () => {
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(layout, /person-more-actions > summary[\s\S]*?color:\s*#302d35 !important/);
+  assert.match(layout, /html\[data-theme="dark"\] \.app-layout \.people-directory \.person-more-actions > summary[\s\S]*?color:\s*#f8f1fb !important/);
+  assert.match(layout, /people-title-panel \.people-hero-copy :is\([\s\S]*?color:\s*#302d35 !important/);
+});
+
+test("notification copy remains readable on Light and Dark Mode card surfaces", () => {
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(layout, /notifications-page \.notification-card :is\([\s\S]*?color:\s*#30243a !important/);
+  assert.match(layout, /html\[data-theme="dark"\] \.app-layout\.notifications-page \.notification-card :is\([\s\S]*?color:\s*#f7f0fb !important/);
+});
