@@ -44,7 +44,7 @@ export const navigationGroups: NavigationGroup[] = [
   ]},
   { label: "EVENTS", items: [
     { href: "/home/events", label: "Events", key: "events", icon: "events" },
-    { href: "/home/events", label: "Create Event", key: "events", icon: "plus" },
+    { href: "/home/events#event-create", label: "Create Event", key: "events", icon: "plus" },
   ]},
   { label: "ACCOUNT", items: [
     { href: "/home/profile", label: "My Profile", key: "profile", icon: "profile" },
