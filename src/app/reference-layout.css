@@ -194,7 +194,8 @@ html[data-theme="dark"] .tizibane-search-shortcut {
 }
 
 .tizibane-shell-icon,
-.tizibane-shell-theme {
+.tizibane-shell-theme,
+.tizibane-shell-more {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -212,9 +213,11 @@ html[data-theme="dark"] .tizibane-search-shortcut {
   cursor: pointer;
 }
 
-.tizibane-shell-icon svg { width: 20px; height: 20px; }
+.tizibane-shell-icon svg,
+.tizibane-shell-more svg { width: 20px; height: 20px; }
 .tizibane-shell-icon:hover,
-.tizibane-shell-theme:hover {
+.tizibane-shell-theme:hover,
+.tizibane-shell-more:hover {
   border-color: rgba(145, 104, 151, .15);
   background: rgba(228, 211, 231, .36);
 }
@@ -237,9 +240,11 @@ html[data-theme="dark"] .tizibane-search-shortcut {
 }
 
 html[data-theme="dark"] .tizibane-shell-icon,
-html[data-theme="dark"] .tizibane-shell-theme { color: #e7dced; }
+html[data-theme="dark"] .tizibane-shell-theme,
+html[data-theme="dark"] .tizibane-shell-more { color: #e7dced; }
 html[data-theme="dark"] .tizibane-shell-icon:hover,
-html[data-theme="dark"] .tizibane-shell-theme:hover {
+html[data-theme="dark"] .tizibane-shell-theme:hover,
+html[data-theme="dark"] .tizibane-shell-more:hover {
   border-color: rgba(204,184,231,.22);
   background: rgba(151,119,181,.16);
 }
@@ -687,7 +692,8 @@ body .app-layout:has(> .tizibane-shell-topbar) :is(.content-more-menu, .dropdown
 }
 
 .tizibane-mobile-bar,
-.tizibane-mobile-more-panel { display: none; }
+.tizibane-mobile-more-panel,
+.tizibane-shell-more { display: none; }
 
 @media (max-width: 1180px) and (min-width: 821px) {
   body .app-layout:has(> .tizibane-shell-topbar):has(> .reference-right-rail) {
@@ -750,6 +756,24 @@ body .app-layout:has(> .tizibane-shell-topbar) :is(.content-more-menu, .dropdown
   .tizibane-shell-theme { min-width: 32px; height: 36px; padding: 0 5px; font-size: 0; }
   .tizibane-shell-theme span { font-size: 17px; }
   .tizibane-shell-avatar { width: 34px; height: 34px; font-size: 9px; }
+  .tizibane-shell-more {
+    display: inline-flex;
+    flex: 0 0 32px;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    min-width: 32px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #685575;
+    background: transparent;
+    cursor: pointer;
+  }
+  .tizibane-shell-more svg { width: 19px; height: 19px; }
+  html[data-theme="dark"] .tizibane-shell-more { color: #e7dced; }
+
   .tizibane-shell-topbar .tizibane-notification-bell { flex-basis: 32px; width: 32px; height: 36px; }
 
   body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar {
@@ -783,7 +807,7 @@ body .app-layout:has(> .tizibane-shell-topbar) :is(.content-more-menu, .dropdown
 
   .tizibane-mobile-bar {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: center;
     gap: 3px;
     width: 100%;
