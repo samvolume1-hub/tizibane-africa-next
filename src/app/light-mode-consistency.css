@@ -187,3 +187,161 @@ html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(a,
   outline-offset: 3px;
 }
 }
+
+
+/* 2026-12 Light-mode signature finish — richer colour and clearer separation.
+   Applies to every authenticated viewport, including phones <= 540px.
+   Dark mode, public Welcome/Login and active call UI are explicitly excluded. */
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout {
+  --tz-page: #f7edf8;
+  --tz-page-blue: #e8edff;
+  --tz-page-pink: #fbe4ef;
+  --tz-surface: rgba(255,255,255,.91);
+  --tz-surface-solid: #fffaff;
+  --tz-surface-raised: rgba(255,255,255,.97);
+  --tz-glass: rgba(255,255,255,.82);
+  --tz-glass-edge: rgba(255,255,255,1);
+  --tz-border: rgba(164,139,194,.52);
+  --tz-text: #241b35;
+  --tz-muted: #51465f;
+  --tz-accent: #9864c2;
+  --tz-accent-strong: #68418f;
+  --tz-accent-soft: rgba(170,126,211,.23);
+  --tz-shadow: 0 12px 28px rgba(89,57,125,.13), 0 1px 0 rgba(255,255,255,.98) inset;
+  --tz-shadow-raised: 0 17px 36px rgba(89,57,125,.19), 0 1px 0 #fff inset;
+  color: #241b35 !important;
+  background:
+    radial-gradient(ellipse at 8% 8%, rgba(255,211,232,.82), transparent 38%),
+    radial-gradient(ellipse at 92% 12%, rgba(204,207,255,.82), transparent 40%),
+    radial-gradient(ellipse at 54% 96%, rgba(255,229,239,.76), transparent 42%),
+    linear-gradient(135deg,#fff7fb 0%,#f4efff 48%,#eaf0ff 100%) !important;
+}
+
+/* Stronger definition on the glass frame, toolbar and navigation. */
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .tizibane-shell-topbar,.topbar,.reference-topbar
+) {
+  border-color: rgba(166,139,196,.48) !important;
+  background: linear-gradient(120deg,rgba(255,255,255,.98),rgba(246,237,255,.94) 55%,rgba(237,240,255,.94)) !important;
+  box-shadow: 0 8px 24px rgba(82,58,119,.12),0 1px 0 #fff inset !important;
+  backdrop-filter: blur(24px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(185%) !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .tizibane-sidebar,.sidebar,aside[aria-label="TIZIBANE navigation"]
+) {
+  border-color: rgba(166,139,196,.48) !important;
+  background: linear-gradient(155deg,rgba(255,255,255,.97),rgba(242,235,255,.94) 58%,rgba(235,240,255,.92)) !important;
+  box-shadow: 6px 0 26px rgba(82,58,119,.11),0 1px 0 #fff inset !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .tizibane-nav-group-title,.tizibane-nav-link,.tizibane-nav-icon,
+  .tizibane-sidebar-foot,.tizibane-profile-copy strong,.tizibane-profile-copy small
+) {
+  color: #493657 !important;
+  -webkit-text-fill-color: #493657 !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .tizibane-nav-link[aria-current="page"],.mobile-bottom-nav a[aria-current="page"],
+  .side-nav a.active
+) {
+  color: #4f2875 !important;
+  -webkit-text-fill-color: #4f2875 !important;
+  background: linear-gradient(135deg,#fff 0%,#eadcf8 58%,#e2e8ff 100%) !important;
+  border-color: rgba(145,99,190,.58) !important;
+  box-shadow: 0 5px 15px rgba(94,57,137,.16),0 1px 0 #fff inset !important;
+}
+
+/* More luminous, distinctly separated Liquid Glass content panels at every size. */
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .module,.composer,.home-composer,.post-card,.feature-activity-row,
+  .feature-announcement-card,.profile-editor,.theme-settings-card,.person-card,
+  .notification-card,.conversation-card,.conversation-heading,.group-card,.event-card,
+  .empty-state,.module-section,.reference-stories-strip,.reference-rail-card,
+  .stories-intro,.stories-create-panel,.social-profile-editor,.social-profile-stats,
+  .messages-titlebar,.messages-workspace,.messages-sidebar,.messages-chat-pane,
+  .messages-selected-heading,.messages-chat-placeholder,.messages-start-hero,
+  .messages-list-empty,.premium-hero,.premium-audience-card,.premium-individual-card,
+  .premium-package,.premium-process,.premium-bottom-cta,.premium-product-card,
+  .premium-empty-market,.premium-admin-heading,.premium-admin-form,.premium-admin-list,
+  .premium-admin-item,.premium-admin-shortcut,.reference-profile-card,
+  .reference-community-cta,.reference-story-empty,.profile-card,.profile-information-card
+) {
+  color: #241b35 !important;
+  border-color: rgba(164,139,194,.52) !important;
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.98),rgba(255,255,255,.90) 48%,rgba(239,237,255,.86)) !important;
+  box-shadow:
+    0 14px 32px rgba(82,58,119,.13),
+    0 4px 10px rgba(82,58,119,.07),
+    0 1px 0 #fff inset,
+    0 -1px 0 rgba(142,112,177,.10) inset !important;
+  backdrop-filter: blur(25px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(180%) !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  h1,h2,h3,h4,strong,label,legend,.post-body,.person-copy p,.group-card p,
+  .event-details p,.comment p,.social-profile-post-text,.premium-description,
+  .social-profile-about p,.message-bubble p
+) {
+  color: #241b35;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  p,small,.muted,.field-help,.post-author span,.group-meta,.event-meta,
+  .social-profile-about small,.social-profile-identity-copy span
+) {
+  color: #51465f;
+}
+
+/* Controls gain colour clarity and tactile separation without changing geometry. */
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  input:not([type="file"]),select,textarea,.comment-form input,.message-composer textarea
+) {
+  color: #241b35 !important;
+  background: rgba(255,255,255,.98) !important;
+  border-color: rgba(139,101,180,.54) !important;
+  box-shadow: 0 3px 10px rgba(82,58,119,.08) inset,0 1px 0 #fff !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .btn-primary,.btn.primary,.home-composer button[type="submit"],
+  .reference-top-actions>a,.reference-top-actions>button,.tizibane-create-post
+) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: linear-gradient(135deg,#9560bd 0%,#75449f 52%,#603887 100%) !important;
+  border-color: rgba(255,255,255,.86) !important;
+  box-shadow: 0 8px 18px rgba(88,49,128,.25),0 1px 0 rgba(255,255,255,.42) inset !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .btn,.photo-picker,.theme-choice-button,.text-action,.comment-submit-icon,
+  .report-menu-trigger,.profile-image-picker,.messages-open-full,
+  .messages-back-to-chats,.feature-secondary-button
+) {
+  border-color: rgba(139,101,180,.42) !important;
+  box-shadow: 0 6px 14px rgba(82,58,119,.13),0 1px 0 #fff inset !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  a,button,input,select,textarea,summary,[role="button"]
+):focus-visible {
+  outline: 2px solid #68418f !important;
+  outline-offset: 3px;
+}
+
+/* Small-screen override: the earlier consistency pass intentionally skipped <=540px.
+   This block restores the same light palette on phones without changing their layout. */
+@media (max-width: 540px) {
+  html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout {
+    color: #241b35 !important;
+    background:
+      radial-gradient(ellipse at 5% 5%,rgba(255,211,232,.78),transparent 42%),
+      radial-gradient(ellipse at 95% 18%,rgba(204,207,255,.76),transparent 44%),
+      linear-gradient(150deg,#fff7fb 0%,#f4efff 54%,#eaf0ff 100%) !important;
+  }
+  html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+    .tizibane-shell-topbar,.tizibane-sidebar,.mobile-bottom-nav,.mobile-more-panel
+  ) {
+    border-color: rgba(166,139,196,.48) !important;
+    background: linear-gradient(135deg,rgba(255,255,255,.98),rgba(240,235,255,.96)) !important;
+    box-shadow: 0 7px 22px rgba(82,58,119,.13),0 1px 0 #fff inset !important;
+  }
+}
