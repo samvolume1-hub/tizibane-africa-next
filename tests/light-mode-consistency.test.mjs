@@ -12,12 +12,15 @@ const cssPath = "src/app/light-mode-consistency.css";
 const css = readFileSync(resolve(root, cssPath), "utf8");
 const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 
-test("final Light Mode layer loads after all shared and route-level styles", () => {
+test("Light Mode loads after shared and route-level styles, followed only by scoped dropdown refinement", () => {
   const imports = [...layout.matchAll(/import ["']\.\/([^"']+\.css)["'];/g)].map((match) => match[1]);
-  assert.equal(imports.at(-1), "light-mode-consistency.css");
-  assert.ok(imports.indexOf("light-mode-consistency.css") > imports.indexOf("admin-accounts-page.css"));
-  assert.ok(imports.includes("liquid-glass-theme.css"));
-  assert.ok(imports.includes("reference-layout.css"));
+  const lightModeIndex = imports.indexOf("light-mode-consistency.css");
+  const dropdownIndex = imports.indexOf("dropdown-menu-refinement.css");
+  assert.ok(lightModeIndex > imports.indexOf("admin-accounts-page.css"));
+  assert.ok(lightModeIndex > imports.indexOf("liquid-glass-theme.css"));
+  assert.ok(lightModeIndex > imports.indexOf("reference-layout.css"));
+  assert.equal(dropdownIndex, lightModeIndex + 1, "Only the dedicated dropdown refinement may load after the final Light Mode layer");
+  assert.equal(imports.at(-1), "dropdown-menu-refinement.css");
 });
 
 test("Light Mode uses the approved pale white, lavender, pale-blue and restrained blush palette", () => {
