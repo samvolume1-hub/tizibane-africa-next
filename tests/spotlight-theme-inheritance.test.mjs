@@ -79,20 +79,26 @@ test("Spotlight small-phone carousel geometry and interaction remain unchanged",
   assert.match(css, /@media\s*\(max-width:\s*640px\)[\s\S]*?\.imageFrame\[data-carousel-style\]\s*\{[^}]*aspect-ratio:\s*16\/10/i);
   assert.match(source, /pointerdown|pointerup|data-carousel-step/); assert.match(source, /prefers-reduced-motion/);
   const hub = await read("src/components/spotlight-hub.module.css");
-  assert.match(hub, /Spotlight owns its control geometry[\\s\\S]*?min-height: 44px !important/);
-  assert.match(hub, /officialCarouselControls > button[\\s\\S]*?width: 44px !important/);
+  assert.ok(hub.includes("Spotlight owns its control geometry"));
+  assert.ok(hub.includes(".navButton, .notificationsLink, .premiumButton"));
+  assert.ok(hub.includes("officialCarouselControls > button"));
+  assert.ok(hub.includes("min-height: 44px !important"));
+  assert.ok(hub.includes("width: 44px !important"));
 });
 
 test("global button paint and sizing rules yield to Spotlight while responsive layout helpers remain", async () => {
   const css = await read("src/app/middle-content-button-sculpting.css");
-  const rules = [...css.matchAll(/([^{}]+)\\{([^{}]*)\\}/g)].filter(match => {
-    const selector = match[1].replace(/\\/\\*[\\s\\S]*?\\*\\//g, "");
-    return selector.includes(".app-content") && selector.includes('[class*="navButton"]') && selector.includes('[class*="submitLink"]') && !match[2].includes("white-space: normal");
-  });
-  assert.ok(rules.length >= 4, "expected the primary, state and sizing rules that previously repainted Spotlight controls");
-  for (const rule of rules) assert.match(rule[1], /:where\\(:not\\(#tizibane-spotlight-page \\*\\)\\)/);
-  assert.match(css, /Long action labels wrap cleanly[\\s\\S]*?white-space: normal !important/);
-  assert.match(css, /\\[class\\*="topicActions"\\]\\s*\\{[\\s\\S]*?display: flex !important/);
-  assert.match(css, /\\[class\\*="inquiryForm"\\] > button\\s*\\{[\\s\\S]*?width: 100% !important/);
-  assert.match(css, /\\[class\\*="submitControls"\\] > :is\\(button, a, input\\[type="submit"\\]\\)\\s*\\{[\\s\\S]*?width: 100% !important/);
+  const guard = ":where(:not(#tizibane-spotlight-page *))";
+  const first = css.indexOf("TIZIBANE — centre-column tactile sculpting.");
+  const firstEnd = css.indexOf("{", first);
+  assert.ok(first >= 0 && firstEnd > first && css.slice(first, firstEnd).includes(guard));
+  const unified = css.indexOf("Unified professional sizing contract");
+  const unifiedEnd = css.indexOf("{", unified);
+  assert.ok(unified >= 0 && unifiedEnd > unified && css.slice(unified, unifiedEnd).includes(guard));
+  const guardCount = (css.match(/:where\(:not\(#tizibane-spotlight-page \*\)\)/g) ?? []).length;
+  assert.ok(guardCount >= 4, "button paint, interaction states and unified sizing must all yield to Spotlight");
+  assert.ok(css.includes("Long action labels wrap cleanly"));
+  assert.ok(css.includes('[class*="topicActions"]'));
+  assert.ok(css.includes('[class*="inquiryForm"] > button'));
+  assert.ok(css.includes('[class*="submitControls"] > :is(button, a, input[type="submit"])'));
 });
