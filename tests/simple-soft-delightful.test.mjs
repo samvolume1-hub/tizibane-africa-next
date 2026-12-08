@@ -51,7 +51,7 @@ test("Light Mode uses the approved white-lavender-pale-blue glass palette", () =
     "--tz-surface: rgba(255,255,255,.76)"
   ]) assert.ok(finish.includes(token), "Missing Light Mode token: " + token);
   assert.match(finish, /radial-gradient\(ellipse at 12% 10%/);
-  assert.match(finish, /backdrop-filter: blur\(18px\) saturate\(122%\)/);
+  assert.match(finish, /backdrop-filter: blur\(18px\) saturate\(159%\)/);
 });
 
 test("Dark Mode uses a midnight foundation with luminous blue-violet glass", () => {
@@ -61,7 +61,7 @@ test("Dark Mode uses a midnight foundation with luminous blue-violet glass", () 
   assert.match(finish, /--tz-page-pink: #281744/);
   assert.match(finish, /--tz-surface: rgba\(91, 116, 205, \.18\)/);
   assert.match(finish, /linear-gradient\(135deg, #080d24 0%, #101b40 48%, #17102f 100%\)/);
-  assert.match(theme, /blur\(16px\) saturate\(130%\)/);
+  assert.match(theme, /blur\(24px\) saturate\(179%\)/);
 });
 
 test("both themes preserve tactile buttons, glass cards, keyboard focus and reduced-motion support", () => {
@@ -69,6 +69,10 @@ test("both themes preserve tactile buttons, glass cards, keyboard focus and redu
   assert.match(theme, /border-radius: 14px/);
   assert.match(theme, /:focus-visible/);
   assert.match(theme, /@media \(prefers-reduced-motion:reduce\)/);
+});
+
+test("the mobile bottom navigation remains outside the saturation hover refinement", () => {
+  assert.doesNotMatch(theme, /\.side-nav a,\.mobile-bottom-nav a\s*\):hover/);
 });
 
 test("the theme does not replace responsive layout or navigation geometry", () => {
@@ -104,7 +108,7 @@ test("the approved final Light and Dark palettes are authoritative", () => {
 test("realistic glass finish keeps reflective layered surfaces, bevels and legible text at reduced blur", () => {
   assert.match(theme, /border-radius: 24px/);
   assert.match(theme, /border-radius: 14px/);
-  assert.match(theme, /blur\(16px\) saturate\(130%\)/);
+  assert.match(theme, /blur\(24px\) saturate\(179%\)/);
   assert.match(theme, /--tz-gold: #a694c7/);
   assert.match(theme, /--tz-gold: #b9a8d8/);
   assert.doesNotMatch(theme, /#b88a59|#cba16f|#c98045|#d9a06b/);

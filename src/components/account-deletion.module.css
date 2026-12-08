@@ -1,33 +1,209 @@
-.zone,.manager{display:grid;gap:14px;padding:20px;border:1px solid rgba(130,75,85,.28);border-radius:18px;background:var(--surface,rgba(255,255,255,.94));color:var(--text,#241c2b);box-shadow:0 8px 24px rgba(30,18,38,.07)}
-.zone h2,.manager h2{margin:0;font-size:21px;font-weight:850}
-.zone p,.manager p{margin:0;line-height:1.6}
-.eyebrow{font-size:11px;letter-spacing:.12em;font-weight:900;color:#76558f}
-.warning{font-weight:750;color:#7a3343}
-.protected{display:inline-flex;width:fit-content;padding:8px 12px;border-radius:10px;background:#e7f2e9;color:#245b32;font-weight:800}
-.zone label,.manager label{display:grid;gap:6px;font-size:13px;font-weight:800}
-.zone input,.manager input{width:100%;min-height:44px;padding:10px 12px;border:1px solid #b9aec4;border-radius:10px;background:#fff;color:#201827;font:inherit}
-.zone input:focus,.manager input:focus{outline:3px solid #a88bc8;outline-offset:2px}
-.dangerButton,.dangerSmall,.secondaryButton{min-height:42px;padding:10px 16px;border-radius:999px;font-weight:850;cursor:pointer}
-.dangerButton,.dangerSmall{border:1px solid #9b3d4b;background:#8c2638;color:#fff}
-.dangerButton:disabled,.dangerSmall:disabled{opacity:.45;cursor:not-allowed}
-.dangerButton{justify-self:start}
-.dangerSmall{min-height:36px;padding:8px 13px;font-size:12px}
-.secondaryButton{border:1px solid #a99ab8;background:#f2edf7;color:#382748}
-.error{padding:10px 12px;border-radius:10px;background:#fff0f1;color:#8a1d2c;font-weight:700}
-.report{display:grid;gap:10px;padding:15px;border:1px solid #a6c9ae;border-radius:14px;background:#eff8f0;color:#173d22}
-.report h3{margin:0;font-size:17px}
-.report ul{margin:0;padding-left:20px}
-.report details{border-top:1px solid #c4ddc9;padding-top:8px}
-.managerHeader{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-.managerHeader>div{display:grid;gap:7px}
-.search{max-width:520px}
-.accountList{display:grid;gap:9px}
-.account{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px;border:1px solid rgba(120,95,140,.2);border-radius:13px;background:rgba(130,105,155,.06)}
-.accountCopy{display:grid;gap:4px;min-width:0}
-.accountCopy strong,.accountCopy span,.accountCopy small{overflow-wrap:anywhere}
-.accountCopy span{font-size:13px}
-.accountCopy small{opacity:.72;font-size:11px}
-.confirmPanel{display:grid;gap:13px;padding:18px;border:2px solid #a33a4a;border-radius:16px;background:#fff8f8;color:#29191d}
-.confirmPanel h3{margin:0;font-size:18px}
-.confirmActions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
-@media(max-width:600px){.zone,.manager{padding:15px}.managerHeader{display:grid}.account{align-items:flex-start;flex-direction:column}.dangerSmall{align-self:flex-start}.confirmActions>*{flex:1}.dangerButton{justify-self:stretch}}
+.zone,
+.manager {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid rgba(130, 75, 85, .28);
+  border-radius: 18px;
+  background: var(--surface, rgba(255, 255, 255, .94));
+  color: var(--text, #241c2b);
+  box-shadow: 0 8px 24px rgba(30, 18, 38, .07);
+}
+
+.zone h2,
+.manager h2 { margin: 0; font-size: 21px; font-weight: 850; }
+.zone p,
+.manager p { margin: 0; line-height: 1.6; }
+.eyebrow { color: #76558f; font-size: 11px; font-weight: 900; letter-spacing: .12em; }
+.warning { color: #7a3343; font-weight: 750; }
+.protected {
+  display: inline-flex;
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #e7f2e9;
+  color: #245b32;
+  font-weight: 800;
+}
+.zone label,
+.manager label { display: grid; gap: 6px; font-size: 13px; font-weight: 800; }
+.zone input,
+.manager input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #b9aec4;
+  border-radius: 10px;
+  background: #fff;
+  color: #201827;
+  font: inherit;
+}
+.zone input:focus,
+.manager input:focus { outline: 3px solid #a88bc8; outline-offset: 2px; }
+
+.dangerButton,
+.dangerSmall,
+.secondaryButton {
+  min-height: 42px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 850;
+  cursor: pointer;
+}
+.dangerButton,
+.dangerSmall { border: 1px solid #9b3d4b; background: #8c2638; color: #fff; }
+.dangerButton:disabled,
+.dangerSmall:disabled { opacity: .45; cursor: not-allowed; }
+.dangerButton { justify-self: start; }
+.dangerSmall { min-height: 36px; padding: 8px 13px; font-size: 12px; }
+.secondaryButton { border: 1px solid #a99ab8; background: #f2edf7; color: #382748; }
+
+.error { padding: 10px 12px; border-radius: 10px; background: #fff0f1; color: #8a1d2c; font-weight: 700; }
+.report {
+  display: grid;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid #a6c9ae;
+  border-radius: 14px;
+  background: #eff8f0;
+  color: #173d22;
+}
+.report h3 { margin: 0; font-size: 17px; }
+.report ul { margin: 0; padding-left: 20px; }
+.report details { padding-top: 8px; border-top: 1px solid #c4ddc9; }
+.managerHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+.managerHeader > div { display: grid; gap: 7px; }
+.search { max-width: 520px; }
+.accountList { display: grid; gap: 9px; }
+.account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px;
+  border: 1px solid rgba(120, 95, 140, .2);
+  border-radius: 13px;
+  background: rgba(130, 105, 155, .06);
+}
+.accountCopy { display: grid; gap: 4px; min-width: 0; }
+.accountCopy strong,
+.accountCopy span,
+.accountCopy small { overflow-wrap: anywhere; }
+.accountCopy span { font-size: 13px; }
+.accountCopy small { opacity: .72; font-size: 11px; }
+.confirmPanel {
+  display: grid;
+  gap: 13px;
+  padding: 18px;
+  border: 2px solid #a33a4a;
+  border-radius: 16px;
+  background: #fff8f8;
+  color: #29191d;
+}
+.confirmPanel h3 { margin: 0; font-size: 18px; }
+.confirmActions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; }
+
+/* Account manager: readable text on the deliberately pale control-centre panels. */
+.manager {
+  border-color: rgba(130, 105, 155, .28);
+  background: #fff;
+  color: #302638;
+}
+.manager :is(h2, h3, p, label, strong, span, small, li, summary, details) {
+  color: #302638 !important;
+  -webkit-text-fill-color: #302638 !important;
+  text-shadow: none !important;
+}
+.manager .eyebrow { color: #69447f !important; -webkit-text-fill-color: #69447f !important; }
+.managerHeader p { color: #51465d !important; -webkit-text-fill-color: #51465d !important; }
+.manager .account {
+  border-color: rgba(111, 78, 137, .26);
+  background: #f7f3fa;
+}
+.manager .accountCopy strong {
+  color: #302638 !important;
+  -webkit-text-fill-color: #302638 !important;
+  font-size: 13px;
+}
+.manager .accountCopy span {
+  color: #51465d !important;
+  -webkit-text-fill-color: #51465d !important;
+  font-size: 12px;
+}
+.manager .accountCopy small {
+  color: #65596e !important;
+  -webkit-text-fill-color: #65596e !important;
+  opacity: 1;
+  font-size: 11px;
+}
+.manager .protected { color: #245b32 !important; -webkit-text-fill-color: #245b32 !important; }
+.manager .error { color: #8a1d2c !important; -webkit-text-fill-color: #8a1d2c !important; }
+.manager .report,
+.manager .report :is(h3, p, li, summary, h4) {
+  color: #173d22 !important;
+  -webkit-text-fill-color: #173d22 !important;
+}
+.manager .confirmPanel,
+.manager .confirmPanel :is(h3, p, label, strong) {
+  color: #29191d !important;
+  -webkit-text-fill-color: #29191d !important;
+}
+
+/* Refresh and per-account Delete hug their labels; confirmation stays 42px. */
+:global(body .app-layout) .manager :is(.dangerButton, .dangerSmall, .secondaryButton) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  padding: 0 10px !important;
+  border-radius: 10px !important;
+  font: 650 11px/1.2 Inter, sans-serif !important;
+  text-align: center !important;
+  white-space: normal !important;
+  box-shadow: 0 2px 0 rgba(55, 35, 70, .13), 0 4px 9px rgba(45, 30, 58, .10), 0 1px 0 rgba(255, 255, 255, .34) inset !important;
+}
+:global(body .app-layout) .manager .secondaryButton {
+  min-height: 36px !important;
+  border: 1px solid #b8a8c5 !important;
+  background: linear-gradient(145deg, #faf7fc, #e9e1f0) !important;
+  color: #493858 !important;
+  -webkit-text-fill-color: #493858 !important;
+}
+:global(body .app-layout) .manager .dangerSmall {
+  min-height: 34px !important;
+  border: 1px solid #a93648 !important;
+  background: linear-gradient(145deg, #cf6675, #963244) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+:global(body .app-layout) .manager .dangerButton {
+  min-height: 42px !important;
+  padding-inline: 12px !important;
+  border: 1px solid #a93648 !important;
+  background: linear-gradient(145deg, #cf6675, #963244) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-size: 12px !important;
+}
+:global(body .app-layout) .manager :is(.dangerButton, .dangerSmall, .secondaryButton):disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .zone,
+  .manager { padding: 15px; }
+  .managerHeader { display: grid; }
+  .account { align-items: flex-start; flex-direction: column; }
+  .dangerSmall { align-self: flex-start; }
+  .confirmActions > * { flex: 1; }
+  .dangerButton { justify-self: stretch; }
+  :global(body .app-layout) .manager .confirmActions > :is(.dangerButton, .secondaryButton) {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+}

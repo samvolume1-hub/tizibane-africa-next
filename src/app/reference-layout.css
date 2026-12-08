@@ -58,8 +58,8 @@ body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-shell-topbar {
   border-bottom: 1px solid rgba(255, 255, 255, .88);
   background: rgba(255, 250, 253, .84);
   box-shadow: 0 4px 18px rgba(83, 55, 83, .045);
-  backdrop-filter: blur(22px) saturate(125%);
-  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  backdrop-filter: blur(22px) saturate(163%);
+  -webkit-backdrop-filter: blur(22px) saturate(163%);
 }
 
 html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-shell-topbar {
@@ -642,8 +642,8 @@ body .app-layout:has(> .tizibane-shell-topbar) .app-content :is(.module, .compos
   color: var(--tz-text);
   background: var(--tz-surface);
   box-shadow: 0 10px 26px rgba(93, 64, 99, .075), 0 1px 0 rgba(255,255,255,.66) inset;
-  backdrop-filter: blur(17px) saturate(120%);
-  -webkit-backdrop-filter: blur(17px) saturate(120%);
+  backdrop-filter: blur(17px) saturate(156%);
+  -webkit-backdrop-filter: blur(17px) saturate(156%);
 }
 
 html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .app-content :is(.module, .composer, .post-card, .feature-activity-row, .feature-announcement-card, .profile-editor, .theme-settings-card) {
@@ -663,7 +663,7 @@ body .app-layout:has(> .tizibane-shell-topbar) .reference-right-rail :is(.refere
   color: var(--tz-text);
   background: var(--tz-surface);
   box-shadow: 0 10px 26px rgba(93,64,99,.075), 0 1px 0 rgba(255,255,255,.66) inset;
-  backdrop-filter: blur(17px) saturate(120%);
+  backdrop-filter: blur(17px) saturate(156%);
 }
 html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .reference-right-rail :is(.reference-profile-card, .reference-rail-card) {
   border-color: rgba(207,187,232,.22);
@@ -1023,7 +1023,7 @@ body .app-layout:has(> .tizibane-shell-topbar) .reference-feed-column {
   color: var(--tz-text);
   background: var(--tz-surface);
   box-shadow: 0 10px 26px rgba(93,64,99,.075), 0 1px 0 rgba(255,255,255,.66) inset;
-  backdrop-filter: blur(17px) saturate(120%);
+  backdrop-filter: blur(17px) saturate(156%);
 }
 
 .reference-community-cta > span {
@@ -2102,4 +2102,104 @@ body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav
   width: 16px;
   height: 16px;
   flex-basis: 16px;
+}
+
+
+/* Compact, quiet sidebar navigation follows the supplied vertical references.
+   Create a Post remains the one prominent sidebar action and is untouched. */
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link,
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination {
+  display: inline-flex !important;
+  align-self: flex-start !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 32px !important;
+  height: auto !important;
+  padding: 4px 9px !important;
+  gap: 7px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: #5d5067 !important;
+  -webkit-text-fill-color: #5d5067 !important;
+  box-shadow: none !important;
+  font: 500 12px/1.25 Inter, sans-serif !important;
+  text-shadow: none !important;
+  transform: none !important;
+}
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link .tizibane-nav-icon,
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination .tizibane-nav-icon {
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
+  color: #796a83 !important;
+}
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link:hover,
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination:hover {
+  background: rgba(225, 214, 232, .34) !important;
+  color: #493858 !important;
+  -webkit-text-fill-color: #493858 !important;
+}
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link[aria-current="page"],
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination[aria-current="page"] {
+  border-color: rgba(190, 156, 201, .18) !important;
+  background: rgba(227, 207, 234, .58) !important;
+  color: #493858 !important;
+  -webkit-text-fill-color: #493858 !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link,
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination {
+  color: #e2d7eb !important;
+  -webkit-text-fill-color: #e2d7eb !important;
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link .tizibane-nav-icon,
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination .tizibane-nav-icon {
+  color: #cbb8dc !important;
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link:hover,
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination:hover,
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link[aria-current="page"],
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination[aria-current="page"] {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: rgba(160, 126, 190, .20) !important;
+  border-color: rgba(209, 181, 231, .14) !important;
+}
+
+/* The account-management hero is a pale panel in both themes: use dark ink
+   rather than white-on-lavender text so its heading and supporting copy read. */
+body .app-layout:has(> .tizibane-shell-topbar) .app-content.admin-accounts-page > .settings-welcome,
+body .app-layout:has(> .tizibane-shell-topbar) .app-content.admin-accounts-page > .settings-welcome :is(.eyebrow, h1, p) {
+  color: #302638 !important;
+  -webkit-text-fill-color: #302638 !important;
+  text-shadow: none !important;
+}
+
+
+/* Sidebar contrast and color lift — authenticated desktop/tablet navigation only.
+   Keep the global canvas, Welcome/Login and mobile bottom navigation unchanged. */
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar {
+  background: rgba(255, 242, 250, .86);
+  border-right-color: rgba(191, 157, 203, .30);
+}
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-group-title {
+  color: #6f6078;
+}
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-copy small,
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-chevron {
+  color: #71627a;
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar {
+  background: rgba(35, 24, 50, .94);
+  border-right-color: rgba(198, 166, 224, .24);
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-group-title {
+  color: #d0bddf;
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-copy small,
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-chevron {
+  color: #d9c9e6;
 }

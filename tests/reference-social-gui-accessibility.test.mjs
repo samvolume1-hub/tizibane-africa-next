@@ -44,7 +44,7 @@ test("Light Mode uses the approved white, lavender and pale-blue glass treatment
   assert.match(finish, /--tz-page-pink: #f7edf4/);
   assert.match(finish, /--tz-accent: #a88bc8/);
   assert.match(finish, /linear-gradient\(135deg, #fbf9fd 0%, #f2eef9 48%, #edf0fb 100%\)/);
-  assert.match(finish, /backdrop-filter: blur\(18px\) saturate\(122%\)/);
+  assert.match(finish, /backdrop-filter: blur\(18px\) saturate\(159%\)/);
 });
 
 test("Dark Mode follows the approved midnight blue-violet glass treatment", () => {
@@ -55,7 +55,7 @@ test("Dark Mode follows the approved midnight blue-violet glass treatment", () =
   assert.match(finish, /--tz-page-pink: #281744/);
   assert.match(finish, /--tz-text: #f8f8ff/);
   assert.match(finish, /linear-gradient\(135deg,#080d24 0%,#101b40 48%,#17102f 100%\)/);
-  assert.match(finish, /backdrop-filter: blur\(24px\) saturate\(138%\)/);
+  assert.match(finish, /backdrop-filter: blur\(24px\) saturate\(179%\)/);
 });
 
 test("821–900px tablet retains navigation, feed/story workspace, and overview rail", () => {
@@ -192,8 +192,8 @@ test("exact references inform the editorial Light finish and layered midnight Da
   assert.match(theme, /\.reference-community-cta/);
   assert.match(theme, /\.reference-story-spotlight/);
   assert.match(theme, /\.reference-trend-row/);
-  assert.match(theme, /backdrop-filter: blur\(10px\) saturate\(116%\)/);
-  assert.match(theme, /backdrop-filter: blur\(12px\) saturate\(124%\)/);
+  assert.match(theme, /backdrop-filter: blur\(10px\) saturate\(151%\)/);
+  assert.match(theme, /backdrop-filter: blur\(12px\) saturate\(161%\)/);
   assert.match(theme, /@media \(prefers-reduced-motion: reduce\)/);
 });
 

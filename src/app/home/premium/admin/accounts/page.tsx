@@ -15,7 +15,7 @@ export default async function AdminAccountsPage() {
     <CommunityNavigation active="premium" />
     <section className="app-main">
       <header className="topbar"><Link href="/home/settings" className="back-link">← Settings</Link><span className="muted">PLATFORM ADMINISTRATOR</span></header>
-      <div className="app-content settings-page">
+      <div className="app-content settings-page admin-accounts-page">
         <section className="welcome settings-welcome">
           <span className="eyebrow">ROYALTY CONTROL CENTRE</span>
           <h1>Member account management</h1>

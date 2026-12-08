@@ -66,3 +66,27 @@ test("account Storage inventory is restricted to member buckets and service-role
   assert.match(migration, /revoke all on function public\.list_account_storage_objects\(uuid, jsonb\) from public, anon, authenticated/);
   assert.match(migration, /grant execute on function public\.list_account_storage_objects\(uuid, jsonb\) to service_role/);
 });
+
+
+test("admin account controls stay compact, readable and aligned with the Light/Dark references", async () => {
+  const styles = await readFile("src/components/account-deletion.module.css", "utf8");
+  const reference = await readFile("src/app/reference-layout.css", "utf8");
+  const theme = await readFile("src/app/liquid-glass-theme.css", "utf8");
+  const page = await readFile("src/app/home/premium/admin/accounts/page.tsx", "utf8");
+  assert.match(styles, /\.managerHeader p[\s\S]*color: #51465d/);
+  assert.match(styles, /\.accountCopy strong[\s\S]*color: #302638/);
+  assert.match(styles, /\.accountCopy span[\s\S]*color: #51465d/);
+  assert.match(styles, /\.secondaryButton[\s\S]*min-height: 36px/);
+  assert.match(styles, /\.dangerSmall[\s\S]*min-height: 34px/);
+  assert.match(styles, /\.dangerButton[\s\S]*min-height: 42px/);
+  assert.equal((styles.match(/@media\s*\(max-width:\s*600px\)/g) ?? []).length, 1, "account manager mobile overrides must be consolidated");
+  assert.match(styles, /:global\(body \.app-layout\) \.manager :is\(\.dangerButton, \.dangerSmall, \.secondaryButton\)/);
+  assert.match(reference, /Compact, quiet sidebar navigation follows the supplied vertical references/);
+  assert.match(reference, /color: #5d5067 !important/);
+  assert.match(reference, /color: #e2d7eb !important/);
+  assert.match(reference, /min-height: 42px;[\s\S]*margin: 12px 0 14px/);
+  assert.match(theme, /saturate\(163%\)/);
+  assert.match(theme, /saturate\(189%\)/);
+  assert.match(theme, /30% saturation lift/);
+  assert.match(page, /admin-accounts-page/);
+});
