@@ -50,15 +50,15 @@ test("global button sizing stylesheet parses and stays inside the authenticated 
   assert.doesNotMatch(controlSizingCss, /\.login-page|\.auth-page|\.tizibane-landing/);
 });
 
-test("global button sizing uses 32px secondary, 40px standard and 44px prominent controls", () => {
+test("global button sizing uses a compact 32px / 36px / 40px control hierarchy", () => {
   assert.match(controlSizingCss, /--tz-control-compact-height:\s*32px/);
-  assert.match(controlSizingCss, /--tz-control-standard-height:\s*40px/);
-  assert.match(controlSizingCss, /--tz-control-prominent-height:\s*44px/);
+  assert.match(controlSizingCss, /--tz-control-standard-height:\s*36px/);
+  assert.match(controlSizingCss, /--tz-control-prominent-height:\s*40px/);
   assert.match(controlSizingCss, /\.btn-secondary[\s\S]*?min-height: var\(--tz-control-compact-height\) !important/);
   assert.match(controlSizingCss, /--tz-control-standard-height\) !important/);
   assert.match(controlSizingCss, /--tz-control-prominent-height\) !important/);
   assert.match(controlSizingCss, /font-size: 13px !important/);
-  assert.match(controlSizingCss, /font-size: 14px !important/);
+  assert.match(controlSizingCss, /font-size: 13px !important/);
 });
 
 test("global button sizing preserves full-width opt-in and compact icon geometry", () => {
@@ -400,9 +400,9 @@ test("mobile native file picker and submission actions retain full tap targets",
 test("centre-column legacy sculpting keeps its touch-safe fallback beneath the global sizing contract", () => {
   assert.match(middleCss, /Unified professional sizing contract/);
   assert.match(middleCss, /min-height: 44px !important/);
-  assert.match(controlSizingCss, /--tz-control-standard-height:\s*40px/);
+  assert.match(controlSizingCss, /--tz-control-standard-height:\s*36px/);
   assert.match(controlSizingCss, /--tz-control-compact-height:\s*32px/);
-  assert.match(controlSizingCss, /--tz-control-prominent-height:\s*44px/);
+  assert.match(controlSizingCss, /--tz-control-prominent-height:\s*40px/);
   assert.ok(layout.indexOf("./global-control-sizing.css") > layout.indexOf("./middle-content-button-sculpting.css"));
 });
 
@@ -446,4 +446,17 @@ test("Spotlight submission CTA stays high-contrast in enabled, disabled and focu
   assert.match(spotlightCss, /\.reviewForm button\.submitButton:disabled[\s\S]*background: #e8e0ed !important[\s\S]*color: #493454 !important/);
   assert.match(spotlightCss, /\.reviewForm button\.submitButton:focus-visible[\s\S]*outline: 3px solid #9b72b5 !important/);
   assert.match(spotlightCss, /opacity: 1 !important/);
+});
+
+
+test("middle content uses compact standard, primary, tab and nested control sizing", () => {
+  assert.match(controlSizingCss, /min-height: 36px !important/);
+  assert.match(controlSizingCss, /min-height: 40px !important/);
+  assert.match(controlSizingCss, /min-height: 34px !important/);
+  assert.match(controlSizingCss, /min-height: 32px !important/);
+  assert.match(controlSizingCss, /\[role="tab"\][\s\S]*font-size: 12px !important/);
+  assert.match(controlSizingCss, /\[role="menu"\][\s\S]*min-height: 32px !important/);
+  assert.match(controlSizingCss, /@media \(pointer: coarse\), \(max-width: 600px\)[\s\S]*min-height: 44px !important/);
+  assert.match(controlSizingCss, /--tz-control-standard-height:\s*36px/);
+  assert.match(controlSizingCss, /--tz-control-prominent-height:\s*40px/);
 });
