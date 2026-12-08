@@ -30,31 +30,19 @@ test("navigation gives Activity, Discovery, Groups and Spotlight clear priority"
   assert.equal(navigationGroups[0].items.length, 4);
 });
 
-test("My Profile menu groups account destinations and places Log out last", () => {
+test("account destinations remain in the mobile More panel without the stray sidebar profile panels", () => {
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  const menu = source.slice(source.indexOf("const profileMenu"), source.indexOf("const renderNavigationItem"));
+  const menu = source.slice(source.indexOf('id="tizibane-more-destinations"'), source.indexOf("</nav>", source.indexOf('id="tizibane-more-destinations"')));
   const header = source.slice(source.indexOf("<header"), source.indexOf("</header>"));
-  assert.ok(menu.includes('href="/home/profile" onClick={() => setProfileOpen(false)}>Open My Profile</Link>'));
-  assert.ok(menu.includes('href="/home/messages" onClick={() => setProfileOpen(false)}>Messages</Link>'));
-  assert.ok(menu.includes('href="/home/notifications" onClick={() => setProfileOpen(false)}>Notifications</Link>'));
-  assert.ok(menu.includes('href="/home/blocked" onClick={() => setProfileOpen(false)}>Blocked Members</Link>'));
-  assert.ok(menu.includes('href="/home/settings" onClick={() => setProfileOpen(false)}>Settings &amp; Privacy</Link>'));
-  for (const match of menu.matchAll(/href="(\/home\/[^"]+)"/g)) {
-    const routePath = match[1].slice(1).split(/[?#]/)[0];
-    const pagePath = resolve(root, "src/app", routePath, "page.tsx");
-    assert.ok(existsSync(pagePath), "Missing account destination page: " + pagePath);
-  }
-  assert.doesNotMatch(header, /signOut|Log out|tizibane-topbar-signout/);
-  assert.match(menu, /className="tizibane-account-menu-section"/);
+  assert.match(menu, /href="\\/home\\/profile"/);
+  assert.match(menu, /href="\\/home\\/messages"/);
+  assert.match(menu, /href="\\/home\\/notifications"/);
+  assert.match(menu, /href="\\/home\\/blocked"/);
+  assert.match(menu, /href="\\/home\\/settings"/);
   assert.match(menu, /className="tizibane-account-menu-signout"/);
-  assert.match(menu, /className="tizibane-signout-button danger"/);
-  assert.ok(menu.indexOf("Settings &amp; Privacy") < menu.indexOf("Log out"));
-  assert.match(source, /className="tizibane-nav-link tizibane-profile-destination"/);
-  assert.match(source, /className="tizibane-mobile-account-group"/);
-  assert.match(source, /aria-label="Account"/);
-  assert.doesNotMatch(source, /tizibane-sidebar-signout|tizibane-mobile-signout/);
+  assert.doesNotMatch(header, /signOut|Log out/);
+  assert.doesNotMatch(source, /tizibane-sidebar-profile|tizibane-profile-destination|tizibane-profile-menu|profileOpen/);
 });
-
 test("every desktop and nested destination resolves to an existing Next.js page", () => {
   for (const item of allItems) {
     const routePath = item.href.slice(1).split(/[?#]/)[0];
