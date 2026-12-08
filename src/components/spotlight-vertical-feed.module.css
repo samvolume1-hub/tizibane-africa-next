@@ -145,7 +145,7 @@
 @media(max-width:640px){
   .imageFrame[data-carousel-style]{aspect-ratio:16/10}
   .carouselHint{max-width:calc(100% - 112px);font-size:9px}
-  .carouselControls button{width:32px;height:32px}
+  .carouselControls button{width:40px;height:40px}
 }
 @media(prefers-reduced-motion:reduce){
   .imageSlide{transition:none!important;will-change:auto}
