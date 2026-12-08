@@ -22,7 +22,7 @@ test("Spotlight theme inheritance applies at every viewport, outside responsive 
 
   for (const path of ["src/components/spotlight-hub.module.css", "src/components/spotlight-vertical-feed.module.css"]) {
     const css = await read(path);
-    const themeRules = [...css.matchAll(/:global\\(html\\[data-theme="dark"\\]\\)/g)];
+    const themeRules = [...css.matchAll(/:global\(html\[data-theme="dark"\]\)/g)];
     assert.ok(themeRules.length > 0, path + " must define dark theme rules");
     for (const rule of themeRules) {
       assert.equal(
