@@ -241,20 +241,15 @@ test("notifications use readable high-contrast text and actions in both themes",
 });
 
 
-test("My Profile is a labelled destination at the top of the left sidebar actions", () => {
+test("My Profile is a prominent button with Messages, Notifications and Blocked Members nested inside", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  const sidebarStart = navigation.indexOf('<aside ref={navigationRef}');
-  const sidebarEnd = navigation.indexOf("</aside>", sidebarStart);
-  const sidebar = navigation.slice(sidebarStart, sidebarEnd);
-  assert.match(sidebar, /className="tizibane-nav-link tizibane-profile-destination"/);
-  const createPosition = sidebar.indexOf("tizibane-create-post");
-  const profilePosition = sidebar.indexOf("tizibane-profile-destination");
-  const navigationGroupsPosition = sidebar.indexOf('className="tizibane-nav-groups"');
-  assert.ok(createPosition >= 0 && profilePosition < createPosition && createPosition < navigationGroupsPosition);
-  const header = navigation.slice(navigation.indexOf("<header"), navigation.indexOf("</header>"));
-  assert.doesNotMatch(header, /tizibane-shell-avatar/);
+  assert.match(navigation, /type="button"[\s\S]*?className="tizibane-nav-link tizibane-profile-destination"/);
+  assert.match(navigation, /Open My Profile/);
+  assert.match(navigation, /href="\/home\/messages"/);
+  assert.match(navigation, /href="\/home\/notifications"/);
+  assert.match(navigation, /href="\/home\/blocked"/);
+  assert.match(navigation, /aria-expanded={profileOpen}/);
 });
-
 test("activity composer reserves enough width for its visible Share update action", () => {
   const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.match(layout, /reference-activity-composer-form\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\) auto !important/);
@@ -275,17 +270,13 @@ test("notification copy remains readable on Light and Dark Mode card surfaces", 
 });
 
 
-test("My Profile remains available in the left sidebar and mobile navigation", () => {
+test("My Profile is available as a button in desktop and mobile navigation", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  const sidebarStart = navigation.indexOf('<aside ref={navigationRef}');
-  const sidebarEnd = navigation.indexOf("</aside>", sidebarStart);
-  const sidebar = navigation.slice(sidebarStart, sidebarEnd);
-  assert.match(sidebar, /tizibane-profile-destination/);
-  assert.match(navigation, /mobileNavigationItems\.map/);
-  assert.match(navigation, /item\.key === "profile" \? "My Profile"/);
-  assert.match(layoutCss, /\.tizibane-nav-link[\s\S]*?width:\s*fit-content/);
+  assert.match(navigation, /className="tizibane-nav-link tizibane-profile-destination"/);
+  assert.match(navigation, /className="tizibane-mobile-link tizibane-mobile-profile-trigger"/);
+  assert.match(navigation, /aria-label="My Profile"/);
+  assert.match(layoutCss, /tizibane-profile-destination[\s\S]*?min-height:\s*46px/);
 });
-
 test("dark Settings mode uses readable dark ink on pale Appearance and Account panels", () => {
   const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.match(layout, /html\[data-theme="dark"\][\s\S]*?\.app-content\.settings-page > \.theme-settings-card[\s\S]*?background:[^;]*#e9e2f5[^;]*!important/);
@@ -301,31 +292,22 @@ test("authenticated action buttons hug their labels while retaining accessible t
   assert.match(buttons, /data-full-width="true"/);
 });
 
-test("My Profile standalone styling is restricted to the desktop/tablet sidebar", () => {
-  const marker = "/* My Profile follows the supplied reference as a quiet standalone row.";
-  const markerIndex = layoutCss.lastIndexOf(marker);
-  assert.notEqual(markerIndex, -1, "My Profile scoped styling block must exist");
-  const scopedEnd = layoutCss.indexOf("\n}\n", markerIndex) + 3;
-  const scoped = layoutCss.slice(markerIndex, scopedEnd);
-  assert.match(scoped, /^\/\* My Profile[\s\S]*?\*\/\s*@media \(min-width: 821px\)\s*\{/);
-  assert.match(scoped, /\.tizibane-sidebar-profile\s*\{[\s\S]*?padding-bottom:\s*10px[\s\S]*?border-bottom:\s*1px solid/);
-  assert.match(scoped, /\.tizibane-profile-destination\s*\{[\s\S]*?min-height:\s*30px !important[\s\S]*?background:\s*transparent !important[\s\S]*?box-shadow:\s*none !important/);
-  assert.match(scoped, /html\[data-theme="dark"\][\s\S]*?\.tizibane-profile-destination:hover[\s\S]*?background:\s*rgba\(190, 164, 218, \.18\) !important/);
-  assert.doesNotMatch(scoped, /\.tizibane-nav-group-links\s+\.tizibane-profile-destination/);
-  assert.doesNotMatch(scoped, /\.tizibane-mobile-link/);
-  assert.match(scoped, /\n}\s*$/);
+test("My Profile is styled as a prominent, obvious button rather than a quiet text link", () => {
+  const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const pass = styles.slice(styles.lastIndexOf("Navigation priority pass"));
+  assert.match(pass, /\.tizibane-profile-destination[\s\S]*?min-height:\s*46px !important/);
+  assert.match(pass, /\.tizibane-profile-destination[\s\S]*?background:\s*linear-gradient/);
+  assert.match(pass, /\.tizibane-profile-menu > a[\s\S]*?color:\s*#24172f !important/);
+  assert.match(pass, /\.tizibane-nav-submenu/);
+  assert.match(pass, /\.tizibane-signout-button[\s\S]*?background:\s*linear-gradient/);
 });
-
-test("My Profile route and dedicated mobile bottom navigation remain intact", () => {
+test("My Profile menu preserves the profile route and mobile bottom navigation", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  assert.match(navigation, /href="\/home\/profile" className="tizibane-nav-link tizibane-profile-destination"/);
+  assert.match(navigation, /href="\/home\/profile" onClick={\(\) => setProfileOpen\(false\)}>Open My Profile/);
   assert.match(navigation, /<nav className="tizibane-mobile-bar" aria-label="Mobile navigation">/);
   assert.match(navigation, /mobileNavigationItems\.map/);
-  assert.match(navigation, /item\.key === "profile" \? "My Profile"/);
-  assert.match(navigation, /aria-label={item\.key === "profile" \? "My Profile"/);
+  assert.match(navigation, /tizibane-mobile-profile-trigger/);
 });
-
-
 test("profile repair pass 1 centres desktop search and gives theme switching a high-contrast glass control", () => {
   const toolbar = layoutCss.slice(layoutCss.lastIndexOf("Profile repair — pass 1"));
   assert.match(toolbar, /grid-template-columns: minmax\(190px, 1fr\) minmax\(0, 600px\) minmax\(190px, 1fr\)/);
@@ -418,4 +400,27 @@ test("profile cards, photo controls and Posts/Stories/About tabs share a respons
   assert.match(pass, /\.profile-direct-upload \.btn-primary/);
   assert.match(pass, /@media \(max-width: 820px\)/);
   assert.match(pass, /@media \(max-width: 540px\)/);
+});
+
+
+test("Activity groups Stories and FUNZONE; Spotlight groups business, announcements and member profiles", () => {
+  const items = readFileSync(resolve(root, "src/components/navigation-items.ts"), "utf8");
+  assert.match(items, /label: "Activity"[\s\S]*?label: "Stories"[\s\S]*?label: "FUNZONE"/);
+  assert.match(items, /label: "SPOTLIGHT"[\s\S]*?label: "Business & Advertising"[\s\S]*?label: "Announcements"[\s\S]*?label: "Member Profiles"/);
+  assert.match(items, /label: "Spotlight"/);
+});
+
+test("Sign out is a standalone topbar form, never inside the profile menu", () => {
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const header = navigation.slice(navigation.indexOf("<header"), navigation.indexOf("</header>"));
+  const profileMenu = navigation.slice(navigation.indexOf("const profileMenu"), navigation.indexOf("const renderNavigationItem"));
+  assert.match(header, /<form action={signOut} className="tizibane-topbar-signout">/);
+  assert.match(header, /<span>Sign out<\/span>/);
+  assert.doesNotMatch(profileMenu, /signOut|Sign out/);
+});
+
+test("Profile header and section tabs use pure-black readable text on pale surfaces", () => {
+  const styles = readFileSync(resolve(root, "src/app/globals.css"), "utf8");
+  assert.match(styles, /social-profile-tabs a,[\s\S]*?color: #000000 !important/);
+  assert.match(styles, /social-profile-tabs a:hover,[\s\S]*?color: #000000 !important/);
 });
