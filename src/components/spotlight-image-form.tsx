@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type ChangeEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ChangeEvent, type ReactNode } from "react";
 import styles from "./spotlight-hub.module.css";
 
 const MAX_IMAGE_BYTES = 1024 * 1024;
@@ -58,6 +58,7 @@ export function SpotlightImageForm({ children }: Props) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("Choose exactly 4 images. Each will be optimized to 1 MB or less.");
   const [previews, setPreviews] = useState<Preview[]>([]);
+  const formRef = useRef<HTMLFormElement | null>(null);
 
   useEffect(() => () => previews.forEach(preview => URL.revokeObjectURL(preview.url)), [previews]);
 
@@ -113,8 +114,16 @@ export function SpotlightImageForm({ children }: Props) {
     }
   }
 
-  return <form className="premium-listing-form" onSubmit={onSubmit} onChange={onChange}>
+  return <form ref={formRef} className="premium-listing-form" onSubmit={onSubmit} onChange={onChange}>
     {children}
+    <div className="premium-admin-actions premium-form-full" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+      <button type="button" className="btn" onClick={() => formRef.current?.querySelector<HTMLInputElement>('input[type="file"][name="images"]')?.click()}>
+        Reupload four images
+      </button>
+      <button type="submit" className="btn btn-primary" disabled={busy}>
+        {busy ? "Uploading and submitting…" : "Submit official feature"}
+      </button>
+    </div>
     {previews.length > 0 && <div className={styles.spotlightUploadPreviews} aria-label="Selected Spotlight image previews">
       {previews.map((preview, index) => <div className={styles.spotlightUploadPreview} key={preview.url}>
         <img src={preview.url} alt={`Spotlight image ${index + 1} preview`}/>
