@@ -134,9 +134,14 @@ export function CommunityNavigation({ active }: { active: string }) {
           <Link href="/home/messages" className="tizibane-shell-icon" aria-label="Messages" title="Messages">
             <NavigationIcon name="mail" />
           </Link>
-          <button type="button" className="tizibane-shell-theme" onClick={toggleTheme} aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"}>
-            <span aria-hidden="true">{theme === "dark" ? "☼" : "☾"}</span>
-            {theme === "dark" ? "Light" : "Dark"}
+          <button
+            type="button"
+            className="tizibane-shell-theme"
+            onClick={toggleTheme}
+            aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"}
+            title={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"}
+          >
+            <NavigationIcon name={theme === "dark" ? "sun" : "moon"} />
           </button>
           <button
             type="button"
