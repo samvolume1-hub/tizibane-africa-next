@@ -1,0 +1,37 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const layout = readFileSync(new URL("../src/app/reference-layout.css", import.meta.url), "utf8");
+const navigation = readFileSync(new URL("../src/components/community-navigation.tsx", import.meta.url), "utf8");
+const imageForm = readFileSync(new URL("../src/components/compressed-image-form.tsx", import.meta.url), "utf8");
+
+test("mobile bottom navigation does not duplicate the desktop My Profile shortcut", () => {
+  assert.match(navigation, /className="tizibane-nav-link tizibane-profile-destination"/);
+  assert.match(layout, /@media \(max-width: 820px\)[\s\S]*?\.tizibane-sidebar \.tizibane-profile-destination\s*\{\s*display: none !important/);
+  assert.match(layout, /\.tizibane-mobile-bar\s*\{\s*display: grid/);
+});
+
+test("mobile Report popover opens above its trigger and above adjacent feed cards", () => {
+  assert.match(layout, /\.post-card:has\(\.report-control:has\(\.report-menu-popover\)\)[\s\S]*?z-index: 8400 !important/);
+  assert.match(layout, /\.report-control:has\(\.report-menu-popover\)[\s\S]*?z-index: 8500 !important/);
+  assert.match(layout, /\.report-menu-popover\s*\{\s*top: auto !important;\s*bottom: calc\(100% \+ 8px\) !important/);
+});
+
+test("report dialog overlays sticky header and fixed mobile navigation with a viewport-safe height", () => {
+  assert.match(layout, /\.report-dialog-backdrop\s*\{[\s\S]*?z-index: 10000 !important/);
+  assert.match(layout, /\.report-dialog\s*\{[\s\S]*?max-height: min\(84dvh, 720px\) !important/);
+  assert.match(layout, /env\(safe-area-inset-bottom, 0px\)/);
+});
+
+test("image compression status occupies the full composer width and wraps normally on mobile", () => {
+  assert.match(imageForm, /className="image-compression-status"/);
+  assert.match(layout, /\.reference-activity-composer-form > \.image-compression-status\s*\{[\s\S]*?grid-column: 1 \/ -1 !important/);
+  assert.match(layout, /\.reference-activity-composer-form > \.image-compression-status\s*\{[\s\S]*?word-break: normal !important/);
+});
+
+test("narrow composer controls can wrap without forcing horizontal overflow", () => {
+  assert.match(layout, /\.reference-activity-composer-form:focus-within \.composer-bottom,[\s\S]*?flex-wrap: wrap !important/);
+  assert.match(layout, /\.reference-activity-composer-form:focus-within \.composer-options\s*\{[\s\S]*?flex-wrap: wrap !important/);
+  assert.match(layout, /\.community-home-page \.reference-activity-composer-form > \*\s*\{\s*min-width: 0 !important/);
+});
