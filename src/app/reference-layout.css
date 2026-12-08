@@ -2479,3 +2479,139 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tiziba
     border-color: transparent !important;
   }
 }
+
+
+/* 2026-12-08 mobile stability pass — authenticated app only.
+   Prevent the desktop profile shortcut from duplicating the five-tab mobile
+   navigation, keep report actions above neighbouring feed cards, and ensure
+   image-optimizer feedback occupies the full composer width. */
+@media (max-width: 820px) {
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination {
+    display: none !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .reference-activity-composer-form {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    width: 100%;
+    min-width: 0;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .reference-activity-composer-form > .image-compression-status {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 2px 0 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    color: var(--tz-muted, #a99bb4);
+    font: 500 11px/1.5 Inter, sans-serif !important;
+    text-align: left !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+    word-break: normal !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .reference-activity-composer-form:focus-within {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto auto !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .reference-activity-composer-form:focus-within > .image-compression-status {
+    grid-column: 1 / -1 !important;
+    grid-row: auto !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .reference-activity-composer-form:focus-within .composer-bottom,
+  body .app-layout:has(> .tizibane-shell-topbar) .reference-activity-composer-form:focus-within .composer-options {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .reference-activity-composer-form:focus-within .composer-bottom {
+    gap: 10px !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .reference-activity-composer-form:focus-within .composer-options {
+    gap: 7px !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .community-home-page .home-composer,
+  body .app-layout:has(> .tizibane-shell-topbar) .community-home-page .reference-activity-composer-form,
+  body .app-layout:has(> .tizibane-shell-topbar) .community-home-page .reference-activity-composer-form > * {
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .community-home-page .reference-activity-composer-form textarea {
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .community-home-page .reference-activity-composer-form .composer-bottom > button[type="submit"] {
+    flex: 0 0 auto !important;
+    max-width: 100% !important;
+  }
+
+  /* The report control sits at the foot of each post. Open its menu upward
+     and promote only the active post, so the next post cannot paint over it. */
+  body .app-layout:has(> .tizibane-shell-topbar) .post-card:has(.report-control:has(.report-menu-popover)) {
+    position: relative !important;
+    z-index: 8400 !important;
+    isolation: isolate;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .report-control:has(.report-menu-popover) {
+    position: relative !important;
+    z-index: 8500 !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .report-menu-popover {
+    top: auto !important;
+    bottom: calc(100% + 8px) !important;
+    right: 0 !important;
+    z-index: 8600 !important;
+    width: min(190px, calc(100vw - 32px)) !important;
+    min-width: 0 !important;
+    max-width: calc(100vw - 32px) !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .report-menu-popover button {
+    min-height: 44px;
+    white-space: normal;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .report-dialog-backdrop {
+    position: fixed !important;
+    z-index: 10000 !important;
+    inset: 0 !important;
+    display: grid !important;
+    place-items: center !important;
+    padding: max(14px, env(safe-area-inset-top, 0px)) 14px max(14px, env(safe-area-inset-bottom, 0px)) !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .report-dialog {
+    z-index: 10001 !important;
+    width: min(100%, 480px) !important;
+    max-width: 100% !important;
+    max-height: min(84dvh, 720px) !important;
+    padding: 22px 18px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* Report dialogs must sit above the sticky header and fixed mobile navigation. */
+body .app-layout:has(> .tizibane-shell-topbar) .report-dialog-backdrop {
+  z-index: 10000 !important;
+}
+body .app-layout:has(> .tizibane-shell-topbar) .report-dialog {
+  position: relative;
+  z-index: 10001 !important;
+  min-width: 0;
+}
