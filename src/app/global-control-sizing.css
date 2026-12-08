@@ -630,3 +630,75 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     flex-basis: 44px !important;
   }
 }
+
+
+/* Navigation is not a stack of CTAs. Keep destinations as consistent,
+   full-width navigation rows; reserve filled button treatments for actions. */
+body .app-layout .tizibane-sidebar .tizibane-nav-link:not(.tizibane-profile-destination) {
+  box-sizing: border-box !important;
+  display: flex !important;
+  width: 100% !important;
+  min-height: 40px !important;
+  padding: 8px 11px !important;
+  border: 1px solid transparent !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: #6f6279 !important;
+  -webkit-text-fill-color: #6f6279 !important;
+  box-shadow: none !important;
+  font: 600 12px/1.25 Inter, sans-serif !important;
+  text-align: left !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  justify-content: flex-start !important;
+}
+body .app-layout .tizibane-sidebar .tizibane-nav-link:not(.tizibane-profile-destination):hover,
+body .app-layout .tizibane-sidebar .tizibane-nav-link:not(.tizibane-profile-destination):focus-visible {
+  border-color: rgba(124, 91, 148, .16) !important;
+  background: rgba(226, 211, 237, .42) !important;
+  outline: 2px solid rgba(106, 76, 150, .16) !important;
+  outline-offset: 1px !important;
+}
+body .app-layout .tizibane-sidebar .tizibane-nav-link[aria-current="page"]:not(.tizibane-profile-destination) {
+  border-color: rgba(160, 125, 183, .25) !important;
+  background: linear-gradient(100deg, rgba(229, 211, 240, .82), rgba(242, 232, 247, .72)) !important;
+  color: #422c52 !important;
+  -webkit-text-fill-color: #422c52 !important;
+  box-shadow: inset 3px 0 0 #8b64a4 !important;
+  font-weight: 800 !important;
+}
+body .app-layout .tizibane-sidebar .tizibane-nav-link:not(.tizibane-profile-destination) .tizibane-nav-icon {
+  color: #8b7599 !important;
+}
+html[data-theme="dark"] body .app-layout .tizibane-sidebar .tizibane-nav-link:not(.tizibane-profile-destination) {
+  color: #d4c8df !important;
+  -webkit-text-fill-color: #d4c8df !important;
+}
+html[data-theme="dark"] body .app-layout .tizibane-sidebar .tizibane-nav-link:not(.tizibane-profile-destination):hover,
+html[data-theme="dark"] body .app-layout .tizibane-sidebar .tizibane-nav-link:not(.tizibane-profile-destination):focus-visible {
+  border-color: rgba(199, 170, 220, .22) !important;
+  background: rgba(170, 135, 196, .16) !important;
+}
+html[data-theme="dark"] body .app-layout .tizibane-sidebar .tizibane-nav-link[aria-current="page"]:not(.tizibane-profile-destination) {
+  border-color: rgba(207, 179, 228, .26) !important;
+  background: linear-gradient(100deg, rgba(132, 94, 157, .42), rgba(87, 65, 110, .32)) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: inset 3px 0 0 #c49bdd !important;
+}
+html[data-theme="dark"] body .app-layout .tizibane-sidebar .tizibane-nav-link:not(.tizibane-profile-destination) .tizibane-nav-icon {
+  color: #c0a9d1 !important;
+}
+
+/* Profile and Create Post remain deliberate actions, not destination rows. */
+body .app-layout .tizibane-sidebar .tizibane-profile-destination {
+  width: 100% !important;
+  min-height: 44px !important;
+  border-radius: 12px !important;
+}
+body .app-layout .tizibane-sidebar .tizibane-create-post {
+  min-height: 44px !important;
+  border-radius: 12px !important;
+  font: 750 13px/1.2 Inter, sans-serif !important;
+}
