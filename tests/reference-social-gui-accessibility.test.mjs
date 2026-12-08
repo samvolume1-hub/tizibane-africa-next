@@ -290,3 +290,17 @@ test("authenticated action buttons hug their labels while retaining accessible t
   assert.match(buttons, /min-height:\s*40px/);
   assert.match(buttons, /data-full-width="true"/);
 });
+
+
+test("unwanted sidebar member and My Profile OPEN panels are removed without losing profile destinations", () => {
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const items = readFileSync(resolve(root, "src/components/navigation-items.ts"), "utf8");
+
+  assert.doesNotMatch(navigation, /tizibane-sidebar-profile|tizibane-profile-trigger|tizibane-profile-menu|confirmSignOut/);
+  assert.doesNotMatch(layout, /tizibane-sidebar-profile|tizibane-profile-trigger|tizibane-profile-avatar|tizibane-profile-copy|tizibane-profile-menu|tizibane-signout-confirm/);
+  assert.match(navigation, /href="\\/home\\/profile"/);
+  assert.match(navigation, /mobileNavigationItems\\.map/);
+  assert.match(items, /label:\\s*"Profile"/);
+  assert.match(items, /href:\\s*"\\/home\\/profile"/);
+});
