@@ -432,3 +432,11 @@ test("Profile page top header tab uses pure-black text in both themes", () => {
   assert.match(pass, /profile-page-header[\s\S]*?color: #000000 !important/);
   assert.match(pass, /profile-page-breadcrumb,.profile-page-kicker[\s\S]*?color: #000000 !important/);
 });
+
+
+test("Activity and Spotlight remain dropdown destinations on mobile, not orphaned links", () => {
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  assert.match(navigation, /tizibane-mobile-nav-trigger/);
+  assert.match(navigation, /tizibane-mobile-nav-menu/);
+  assert.match(navigation, /aria-label={item\.key === "home" \? "Activity menu" : "Spotlight menu"}/);
+});
