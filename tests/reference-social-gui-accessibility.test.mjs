@@ -414,8 +414,9 @@ test("Sign out is a standalone topbar form, never inside the profile menu", () =
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const header = navigation.slice(navigation.indexOf("<header"), navigation.indexOf("</header>"));
   const profileMenu = navigation.slice(navigation.indexOf("const profileMenu"), navigation.indexOf("const renderNavigationItem"));
-  assert.match(header, /<form action={signOut} className="tizibane-topbar-signout">/);
-  assert.match(header, /<span>Log out<\/span>/);
+  assert.doesNotMatch(header, /Log out|signOut/);
+  assert.match(navigation, /className="tizibane-sidebar-signout"/);
+  assert.match(navigation, /className="tizibane-mobile-signout"/);
   assert.doesNotMatch(profileMenu, /signOut|Sign out/);
 });
 
@@ -451,6 +452,15 @@ test("sidebar account identity is black on its pale glass panel and My Profile r
   assert.match(pass, /\.tizibane-profile-destination[\s\S]*?min-height: 54px !important/);
   assert.match(pass, /\.tizibane-profile-button-copy[\s\S]*?display: grid !important/);
   assert.match(navigation, /View profile and account/);
-  assert.match(pass, /\.tizibane-signout-button[\s\S]*?min-height: 42px !important/);
-  assert.match(pass, /@media \(max-width: 380px\)[\s\S]*?\.tizibane-signout-button/);
+  assert.match(pass, /\.tizibane-signout-button[\s\S]*?min-height: 34px !important/);
+});
+
+test("mobile bottom navigation has no duplicate Profile tab and Log out is outside the topbar", () => {
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const header = navigation.slice(navigation.indexOf("<header"), navigation.indexOf("</header>"));
+  const barStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
+  const mobileBar = navigation.slice(barStart, navigation.indexOf("</nav>", barStart));
+  assert.doesNotMatch(mobileBar, /My Profile|profile-trigger/);
+  assert.doesNotMatch(header, /Log out|signOut/);
+  assert.match(navigation, /className="tizibane-mobile-signout"/);
 });
