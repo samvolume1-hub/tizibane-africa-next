@@ -99,6 +99,23 @@ test("placeholder copy uses readable grey, 14px regular Inter in both themes", (
   assert.match(controlSizingCss, /opacity: 1 !important/);
 });
 
+test("tertiary text actions remain flat and distinct from filled secondary buttons", () => {
+  assert.match(controlSizingCss, /button\.text-action/);
+  assert.match(controlSizingCss, /background: transparent !important/);
+  assert.match(controlSizingCss, /box-shadow: none !important/);
+  assert.match(controlSizingCss, /text-decoration: underline !important/);
+  assert.match(controlSizingCss, /min-height: var\(--tz-control-compact-height\) !important/);
+});
+
+test("icon-only actions use 40px controls, 18px glyphs and 44px touch targets", () => {
+  assert.match(controlSizingCss, /aria-label\]:has\(svg\)/);
+  assert.match(controlSizingCss, /width: 40px !important/);
+  assert.match(controlSizingCss, /height: 40px !important/);
+  assert.match(controlSizingCss, /width: 18px !important/);
+  assert.match(controlSizingCss, /width: 44px !important/);
+  assert.match(controlSizingCss, /flex-basis: 44px !important/);
+});
+
 test("multiline textareas retain natural height and readable entry spacing", () => {
   assert.match(controlSizingCss, /textarea\s*\{[\s\S]*?padding: 12px 14px !important/);
   assert.doesNotMatch(controlSizingCss, /textarea\s*\{[^}]*height: 46px !important/);
