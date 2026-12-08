@@ -105,3 +105,13 @@ test("global button paint and sizing rules yield to Spotlight while responsive l
   assert.ok(css.includes('[class*="inquiryForm"] > button'));
   assert.ok(css.includes('[class*="submitControls"] > :is(button, a, input[type="submit"])'));
 });
+
+test("global button system preserves shared button colours but yields compact width to Spotlight", async () => {
+  const css = await read("src/app/global-button-system.css");
+  const start = css.indexOf("Compact content-hugging actions across the authenticated workspace.");
+  const end = css.indexOf("{", start);
+  assert.ok(start >= 0 && end > start);
+  assert.ok(css.slice(start, end).includes(":where(:not(#tizibane-spotlight-page *))"));
+  assert.ok(css.slice(end, css.indexOf("}", end)).includes("width: fit-content !important"));
+  assert.ok(css.includes("var(--tz-button-primary-top)"), "shared app button palette remains active outside Spotlight");
+});
