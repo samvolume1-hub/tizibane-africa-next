@@ -2781,3 +2781,24 @@ body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-more svg {
     max-height: 42px !important;
   }
 }
+
+
+/* Match the earlier, higher-specificity More-button rule so its compact size
+   wins over the legacy 42px shell control dimensions. */
+body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-topbar .tizibane-shell-more {
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  min-width: 38px !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  border-radius: 50% !important;
+}
+@media (max-width: 820px) {
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-topbar .tizibane-shell-more {
+    flex-basis: 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+  }
+}
