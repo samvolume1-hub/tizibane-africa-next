@@ -453,8 +453,8 @@ export default async function Home({
                 <span className={dashboardStyles.metricArrow} aria-hidden="true">↗</span>
               </span>
               <span className={dashboardStyles.metricValue}>{upcomingEvents.length.toLocaleString("en-ZM")}</span>
-              <strong>Upcoming events</strong>
-              <small>Your next event is soon</small>
+              <strong>Upcoming in Funzone</strong>
+              <small>Your next Funzone activity is soon</small>
             </Link>
           </section>
           <div className="reference-home-columns">
@@ -603,7 +603,7 @@ export default async function Home({
                     <span><strong>{event.name}</strong><small>{[event.category, event.location].filter(Boolean).join(" · ") || "Community opportunity"}</small></span>
                   </Link>
                 )) : <p className="reference-rail-empty">Upcoming opportunities will appear here.</p>}
-                <Link href="/home/events" className="reference-rail-action">Explore events <span aria-hidden="true">→</span></Link>
+                <Link href="/home/events" className="reference-rail-action">Explore Funzone <span aria-hidden="true">→</span></Link>
               </section>
               <section className="reference-community-cta">
                 <span aria-hidden="true">✧</span>
