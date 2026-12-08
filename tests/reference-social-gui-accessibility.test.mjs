@@ -395,3 +395,27 @@ test("authenticated sidebar uses one continuous purple glass rail in both themes
   assert.match(pass, /@media \(max-width: 820px\)[\s\S]*?background: transparent !important/);
   assert.match(pass, /\.tizibane-nav-group-links \.tizibane-nav-link/);
 });
+
+
+test("profile cards, photo controls and Posts/Stories/About tabs share a responsive Liquid Glass system", () => {
+  const profile = readFileSync(resolve(root, "src/app/home/profile/page.tsx"), "utf8");
+  const styles = readFileSync(resolve(root, "src/app/globals.css"), "utf8");
+  assert.match(profile, /className="profile-editor social-profile-editor"/);
+  assert.match(profile, /className="profile-image-controls profile-avatar-controls"/);
+  assert.match(profile, /className="profile-direct-upload"/);
+  assert.match(profile, /className="social-profile-tabs"/);
+  assert.match(profile, /href="#profile-posts">Posts/);
+  assert.match(profile, /href="#profile-stories">Stories/);
+  assert.match(profile, /href="#profile-about">About/);
+  assert.match(profile, /action={replaceProfileImage}/);
+  assert.match(profile, /action={removeProfileImage}/);
+  const pass = styles.slice(styles.lastIndexOf("Profile repair — pass 5"));
+  assert.match(pass, /\.social-profile-editor[\s\S]*?backdrop-filter: blur\(18px\) saturate\(155%\)/);
+  assert.match(pass, /html\[data-theme="dark"\][\s\S]*?\.social-profile-editor[\s\S]*?linear-gradient\(145deg,rgba\(43,57,112/);
+  assert.match(pass, /\.social-profile-tabs a:hover/);
+  assert.match(pass, /\.social-profile-stats > div/);
+  assert.match(pass, /\.social-profile-post-grid[\s\S]*?grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(pass, /\.profile-direct-upload \.btn-primary/);
+  assert.match(pass, /@media \(max-width: 820px\)/);
+  assert.match(pass, /@media \(max-width: 540px\)/);
+});
