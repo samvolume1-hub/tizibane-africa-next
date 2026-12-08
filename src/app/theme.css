@@ -47,11 +47,14 @@ html[data-theme="dark"] .app-layout .nav-illustration[data-icon="settings"]::bef
 .theme-choice-preview-dark i:first-child { width: 100%; background: #e5deef; }
 .theme-choice-check { margin-left: auto; color: #302d35; font-size: 18px; font-weight: 900; }
 .theme-settings-note { margin: 0; color: #756b75; font-size: 12px; }
-@media (max-width: 600px) { .theme-settings-card { padding: 17px; } .theme-choice-group { grid-template-columns: 1fr; } }/* Keep the Light/Dark choices as selectable cards rather than inheriting the app's global action-button treatment. */
+@media (max-width: 600px) { .theme-settings-card { padding: 17px; } .theme-choice-group { grid-template-columns: 1fr; } }
+
+
+/* Keep the Light/Dark choices as selectable cards rather than inheriting the app's global action-button treatment. */
 
 
 
-.app-layout .app-content .theme-choice-button :where(:not(#tizibane-spotlight-page *)){
+.app-layout .app-content .theme-choice-button:where(:not(#tizibane-spotlight-page *)) {
   border: 1px solid #d9cfdf !important;
   background: #ffffff !important;
   color: #302d35 !important;
@@ -59,24 +62,31 @@ html[data-theme="dark"] .app-layout .nav-illustration[data-icon="settings"]::bef
   box-shadow: none !important;
   transform: none !important;
 }
-.app-layout .app-content .theme-choice-button.is-selected :where(:not(#tizibane-spotlight-page *)){
+
+.app-layout .app-content .theme-choice-button.is-selected:where(:not(#tizibane-spotlight-page *)) {
   border: 2px solid #d9cfdf !important;
   background: #e5deef !important;
 }
-html[data-theme="dark"] .app-layout .app-content .theme-choice-button :where(:not(#tizibane-spotlight-page *)){
+
+html[data-theme="dark"] .app-layout .app-content .theme-choice-button:where(:not(#tizibane-spotlight-page *)) {
   border-color: #d9cfdf !important;
   background: #f4edf3 !important;
   color: #9581a7 !important;
 }
-html[data-theme="dark"] .app-layout .app-content .theme-choice-button.is-selected :where(:not(#tizibane-spotlight-page *)){
+
+html[data-theme="dark"] .app-layout .app-content .theme-choice-button.is-selected:where(:not(#tizibane-spotlight-page *)) {
   border-color: #d9cfdf !important;
   background: #f4edf3 !important;
-}/* Dark-mode contrast repair: inbox and community activity surfaces. */
+}
+
+
+
+/* Dark-mode contrast repair: inbox and community activity surfaces. */
 
 
 
 
-html[data-theme="dark"] .app-layout .app-content.messages-page :where(:not(#tizibane-spotlight-page *)){
+html[data-theme="dark"] .app-layout .app-content.messages-page:where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .messages-titlebar,
@@ -174,9 +184,10 @@ html[data-theme="dark"] .app-layout .topbar :is(.muted,.back-link) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
 }
+
 html[data-theme="dark"] .app-layout .app-content :is(.field label,.field small,.field-help,
 .image-compression-status,.composer-bottom small,.composer-options small,.post-meta,
-.post-date,.post-time,.notification-copy span,.message-composer small,.message-composer p) :where(:not(#tizibane-spotlight-page *)){
+.post-date,.post-time,.notification-copy span,.message-composer small,.message-composer p):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
 }
@@ -259,12 +270,15 @@ html[data-theme="dark"] .app-layout .community-feature-page .feature-reaction {
   border-color: #72558a !important;
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
-}/* Groups: CSS-module forms and editorial panels intentionally use light palettes
+}
+
+
+/* Groups: CSS-module forms and editorial panels intentionally use light palettes
    in the default theme; switch those surfaces only when dark mode is active. */
 
 
 
-html[data-theme="dark"] .app-layout.groups-page .app-content :where(:not(#tizibane-spotlight-page *)){
+html[data-theme="dark"] .app-layout.groups-page .app-content:where(:not(#tizibane-spotlight-page *)) {
   background: #f4edf3 !important;
   color: #9581a7 !important;
 }
@@ -347,7 +361,12 @@ html[data-theme="dark"] .app-layout .premium-content :is(.premium-audience-card,
 html[data-theme="dark"] .app-layout .premium-content :is(.premium-pricing-note,.premium-process p) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
-}/* OPTIONAL DARK MODE — TEXT ACCESSIBILITY AUDIT
+}
+
+
+
+
+/* OPTIONAL DARK MODE — TEXT ACCESSIBILITY AUDIT
    Text-only corrections based on the member's marked screenshots.
    Existing page canvases, imagery, layout, spacing and control geometry are untouched.
    Light Mode remains the default. */
@@ -358,45 +377,54 @@ html[data-theme="dark"] .app-layout .premium-content :is(.premium-pricing-note,.
 
 
 html[data-theme="dark"] .app-layout .app-content :is(h1,h2,h3,h4):where(:not(#tizibane-spotlight-page *)),
-html[data-theme="dark"] .app-layout .app-content :is(.post-author strong,.person-identity strong,.section-title-row strong) :where(:not(#tizibane-spotlight-page *)){
+html[data-theme="dark"] .app-layout .app-content :is(.post-author strong,.person-identity strong,.section-title-row strong):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
-html[data-theme="dark"] .app-layout .app-content :is(p,li,label,small,time,dt,dd,legend,.muted,.field-help,.eyebrow,.back-link,.form-hint,.helper-text,.empty-state p) :where(:not(#tizibane-spotlight-page *)){
+
+html[data-theme="dark"] .app-layout .app-content :is(p,li,label,small,time,dt,dd,legend,.muted,.field-help,.eyebrow,.back-link,.form-hint,.helper-text,.empty-state p):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
-html[data-theme="dark"] .app-layout .app-content :is(.muted,.field-help,.form-hint,.helper-text,.post-meta,.post-date,.post-time,.eyebrow,.event-meta,.event-kicker,.story-expiry,.conversation-time,.notification-copy span) :where(:not(#tizibane-spotlight-page *)){
+
+html[data-theme="dark"] .app-layout .app-content :is(.muted,.field-help,.form-hint,.helper-text,.post-meta,.post-date,.post-time,.eyebrow,.event-meta,.event-kicker,.story-expiry,.conversation-time,.notification-copy span):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
-html[data-theme="dark"] .app-layout .app-content a:not(.btn):not([class*="button"]) :where(:not(#tizibane-spotlight-page *)){
+
+html[data-theme="dark"] .app-layout .app-content a:not(.btn):not([class*="button"]):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-html[data-theme="dark"] .app-layout .app-content :is(input,select,textarea) :where(:not(#tizibane-spotlight-page *)){
+
+html[data-theme="dark"] .app-layout .app-content :is(input,select,textarea):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   caret-color: #9581a7 !important;
   opacity: 1 !important;
 }
+
 html[data-theme="dark"] .app-layout .app-content :is(input,select,textarea):where(:not(#tizibane-spotlight-page *))::placeholder {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
-html[data-theme="dark"] .app-layout .app-content :is(input,select,textarea):disabled :where(:not(#tizibane-spotlight-page *)){
+
+html[data-theme="dark"] .app-layout .app-content :is(input,select,textarea):disabled:where(:not(#tizibane-spotlight-page *)) {
   color: #d0c4da !important;
   -webkit-text-fill-color: #d0c4da !important;
   opacity: 1 !important;
-}/* HOME — composer guidance, audience labels, announcement and feed metadata. */
+}
+
+
+/* HOME — composer guidance, audience labels, announcement and feed metadata. */
 
 
 
@@ -404,95 +432,115 @@ html[data-theme="dark"] .app-layout .app-content.community-home-page :is(
   .home-composer-heading,.home-section-kicker,.post-caption-label,.composer-options,
   .composer-bottom,.photo-picker,.home-announcement-copy,.home-announcement-preview,
   .home-pinned-label,.post-author,.post-body,.post-interactions,.feed-heading
-) :is(h1,h2,h3,p,span,strong,small,label,time) :where(:not(#tizibane-spotlight-page *)){
+) :is(h1,h2,h3,p,span,strong,small,label,time):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
+
 html[data-theme="dark"] .app-layout .app-content.community-home-page .composer :is(
   .field-help,.composer-options small,.composer-bottom small,.image-compression-status
-) :where(:not(#tizibane-spotlight-page *)){
+):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
+
 html[data-theme="dark"] .app-layout .app-content.community-home-page .composer :is(input,textarea,select):where(:not(#tizibane-spotlight-page *))::placeholder {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
-}/* MY PROFILE — identity copy, field labels, helper text and photo actions. */
+}
+
+
+/* MY PROFILE — identity copy, field labels, helper text and photo actions. */
 
 
 
 html[data-theme="dark"] .app-layout .app-content .profile-editor :is(
   h1,h2,h3,p,span,strong,label,small,.field-help,.muted,
   .profile-preview,.profile-form,.profile-image-controls
-) :where(:not(#tizibane-spotlight-page *)){
+):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
+
 html[data-theme="dark"] .app-layout .app-content .profile-editor :is(
   .profile-preview span,.field-help,.profile-form .field small
-) :where(:not(#tizibane-spotlight-page *)){
+):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
 }
+
 html[data-theme="dark"] .app-layout .app-content .profile-editor :is(
   .profile-remove-confirm,.profile-remove-confirm summary,.profile-remove-form button
-) :where(:not(#tizibane-spotlight-page *)){
+):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
-}/* EVENTS — descriptions, dates, RSVP state and empty-state explanations. */
+}
+
+
+/* EVENTS — descriptions, dates, RSVP state and empty-state explanations. */
 
 
 
 html[data-theme="dark"] .app-layout.events-page .app-content :is(
   .event-card,.event-details,.event-meta,.event-rsvp-list,.event-actions,.member-state,.empty-state
-) :is(h1,h2,h3,h4,p,span,strong,small,time,label,li) :where(:not(#tizibane-spotlight-page *)){
+) :is(h1,h2,h3,h4,p,span,strong,small,time,label,li):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
+
 html[data-theme="dark"] .app-layout.events-page .app-content :is(
   .event-details p,.event-meta,.event-kicker,.member-state,.empty-state p
-) :where(:not(#tizibane-spotlight-page *)){
+):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
-}/* STORIES — composer instructions, audience controls, captions and expiry details. */
+}
+
+
+/* STORIES — composer instructions, audience controls, captions and expiry details. */
 
 
 
 html[data-theme="dark"] .app-layout .app-content.community-stories-page :is(
   .welcome,.story-composer,.story-create-form,.story-card,.story-card-heading,
   .story-author,.story-caption,.story-expiry,.feed-heading,.empty-state
-) :is(h1,h2,h3,p,span,strong,small,label,time) :where(:not(#tizibane-spotlight-page *)){
+) :is(h1,h2,h3,p,span,strong,small,label,time):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
+
 html[data-theme="dark"] .app-layout .app-content.community-stories-page :is(
   .field-help,.story-expiry,.composer-options small,.composer-bottom small
-) :where(:not(#tizibane-spotlight-page *)){
+):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
-}/* NOTIFICATIONS — notification descriptions, timestamps and action labels. */
+}
+
+
+/* NOTIFICATIONS — notification descriptions, timestamps and action labels. */
 
 
 
 html[data-theme="dark"] .app-layout.notifications-page .app-content .notification-copy :is(
   p,span,time,strong,a
-) :where(:not(#tizibane-spotlight-page *)){
+):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
-html[data-theme="dark"] .app-layout.notifications-page .app-content .notification-copy span :where(:not(#tizibane-spotlight-page *)){
+
+html[data-theme="dark"] .app-layout.notifications-page .app-content .notification-copy span:where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
 }
-html[data-theme="dark"] .app-layout.notifications-page .app-content .notification-action-button :where(:not(#tizibane-spotlight-page *)){
+
+html[data-theme="dark"] .app-layout.notifications-page .app-content .notification-action-button:where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
 }
@@ -519,22 +567,26 @@ html[data-theme="dark"] .app-layout .messages-page .message-composer :is(input,t
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
-}/* GROUPS — category labels, group summaries, member states and create-form copy. */
+}
+
+
+/* GROUPS — category labels, group summaries, member states and create-form copy. */
 
 
 
 html[data-theme="dark"] .app-layout .app-content :is(
   .group-card,.request-row,.groups-discovery-toolbar,.groups-search-label,
   .groups-category-chips,.group-welcome,.group-composer,.empty-state,.feed-heading
-) :is(h1,h2,h3,p,span,strong,small,label,time,li,a) :where(:not(#tizibane-spotlight-page *)){
+) :is(h1,h2,h3,p,span,strong,small,label,time,li,a):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
+
 html[data-theme="dark"] .app-layout .app-content :is(
   .group-meta,.group-category,.group-privacy,.member-state,.request-row span,
   .groups-search-label,.group-composer .field-help
-) :where(:not(#tizibane-spotlight-page *)){
+):where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
 }
@@ -626,24 +678,30 @@ html[data-theme="dark"] body :is(#tz-contrast-priority#tz-contrast-priority, *) 
   fill: #fff !important;
   stroke: #fff !important;
   -webkit-text-fill-color: #fff !important;
-}/* EVENTS ONLY — restore contrast in the single empty-state card at the end of Upcoming events.
+}
+
+
+
+/* EVENTS ONLY — restore contrast in the single empty-state card at the end of Upcoming events.
    Keep this scoped to the Events page; do not alter shared empty states or other pages. */
 
 
 
 
 html[data-theme="dark"] .app-layout.events-page .app-content .event-list + .empty-state:where(:not(#tizibane-spotlight-page *)),
-html[data-theme="dark"] .app-layout.events-page .app-content > .empty-state :where(:not(#tizibane-spotlight-page *)){
+html[data-theme="dark"] .app-layout.events-page .app-content > .empty-state:where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
 }
+
 html[data-theme="dark"] .app-layout.events-page .app-content .empty-state > h3:where(:not(#tizibane-spotlight-page *)),
-html[data-theme="dark"] .app-layout.events-page .app-content .empty-state > p :where(:not(#tizibane-spotlight-page *)){
+html[data-theme="dark"] .app-layout.events-page .app-content .empty-state > p:where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
-html[data-theme="dark"] .app-layout.events-page .app-content .empty-state > p :where(:not(#tizibane-spotlight-page *)){
+
+html[data-theme="dark"] .app-layout.events-page .app-content .empty-state > p:where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
 }
@@ -655,28 +713,37 @@ html[data-theme="dark"] .app-layout.events-page > .app-main > .topbar > .muted {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
-}/* BLOCKED PAGE ONLY — keep the empty-state message readable on its dark card. */
+}
+
+
+
+/* BLOCKED PAGE ONLY — keep the empty-state message readable on its dark card. */
 
 
 
 
-html[data-theme="dark"] .app-layout.blocked-members-page .app-content > .empty-state > h3 :where(:not(#tizibane-spotlight-page *)){
+html[data-theme="dark"] .app-layout.blocked-members-page .app-content > .empty-state > h3:where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
-html[data-theme="dark"] .app-layout.blocked-members-page .app-content > .empty-state > p :where(:not(#tizibane-spotlight-page *)){
+
+html[data-theme="dark"] .app-layout.blocked-members-page .app-content > .empty-state > p:where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
   text-shadow: none !important;
-}/* BLOCKED PAGE ONLY — improve visibility of the empty-state symbol in dark mode. */
+}
+
+
+
+/* BLOCKED PAGE ONLY — improve visibility of the empty-state symbol in dark mode. */
 
 
 
 
-html[data-theme="dark"] .app-layout.blocked-members-page .app-content > .empty-state > .empty-symbol :where(:not(#tizibane-spotlight-page *)){
+html[data-theme="dark"] .app-layout.blocked-members-page .app-content > .empty-state > .empty-symbol:where(:not(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
