@@ -28,6 +28,7 @@ test("navigation prioritizes core social actions, then social features, then sec
   assert.deepEqual(navigationGroups[1].items.map((item) => item.key), [
     "stories", "groups", "events", "connect",
   ]);
+  assert.equal(navigationGroups[1].items.find((item) => item.key === "connect")?.label, "SPOTLIGHT");
   assert.equal(navigationGroups.at(-1)?.label, "ADMINISTRATION");
   assert.equal(allItems.length, 16);
   assert.ok(!allItems.some((item) => item.label === "Group Details" || item.label === "Conversations"));
