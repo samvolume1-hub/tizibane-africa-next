@@ -76,3 +76,20 @@ test("legacy More-button dimensions cannot override the compact 34px mobile cont
   assert.match(layout, /\.tizibane-shell-topbar \.tizibane-shell-more[\s\S]*?flex: 0 0 38px !important/);
   assert.match(layout, /@media \(max-width: 820px\)[\s\S]*?\.tizibane-shell-topbar \.tizibane-shell-more[\s\S]*?flex-basis: 34px !important/);
 });
+
+
+test("Activity Create Post and toolbar More controls use the approved tactile lavender glass finish", () => {
+  assert.match(layout, /\.tizibane-page-create[\s\S]*?linear-gradient\(145deg, #e0d1f0, #b7a0d3 58%, #9c82bf\)/);
+  assert.match(layout, /\.tizibane-page-create[\s\S]*?color: #30243f !important/);
+  assert.match(layout, /html\[data-theme="dark"\][\s\S]*?\.tizibane-shell-topbar \.tizibane-shell-more[\s\S]*?border-radius: 50% !important/);
+  assert.match(layout, /\.tizibane-shell-topbar \.tizibane-shell-more[\s\S]*?linear-gradient\(145deg, #a68bcf, #755b9f 58%, #594579\)/);
+});
+
+test("Dark Mode uses the Activity master reference palette throughout authenticated pages only", () => {
+  assert.match(layout, /--tz-page: #080e26/);
+  assert.match(layout, /linear-gradient\(135deg, #080d24 0%, #0a102c 52%, #080d24 100%\)/);
+  assert.match(layout, /linear-gradient\(160deg, rgba\(75, 60, 119, \.98\) 0%, rgba\(61, 48, 99, \.98\) 48%, rgba\(47, 39, 79, \.99\) 100%\)/);
+  assert.match(layout, /linear-gradient\(145deg, rgba\(52, 68, 125, \.90\) 0%, rgba\(31, 44, 94, \.94\) 56%, rgba\(27, 38, 82, \.96\) 100%\)/);
+  assert.match(layout, /body \.app-layout:has\(> \.tizibane-shell-topbar\) \.app-content/);
+  assert.doesNotMatch(layout.slice(layout.lastIndexOf("TIZIBANE Dark Mode master reference")), /body \.welcome-page|body \.login-page/);
+});
