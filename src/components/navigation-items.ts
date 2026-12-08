@@ -36,8 +36,8 @@ export const navigationGroups: NavigationGroup[] = [
           { href: "/home/events", label: "FUNZONE", key: "events", icon: "events" },
         ],
       },
-      { href: "/home/groups", label: "Groups", key: "groups", icon: "groups" },
       { href: "/home/people", label: "Find People", key: "people", icon: "people" },
+      { href: "/home/groups", label: "Groups", key: "groups", icon: "groups" },
       {
         href: "/home/connect",
         label: "SPOTLIGHT",
