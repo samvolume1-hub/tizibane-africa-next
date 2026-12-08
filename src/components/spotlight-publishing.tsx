@@ -397,8 +397,8 @@ export function SpotlightSubmissionCentre() {
         <input required minLength={2} maxLength={140} value={title} onChange={event => setTitle(event.target.value)} placeholder="Give your work a memorable title"/>
       </label>
       <label className={styles.fullField}>Upload artwork or photographs <span className={styles.optional}>Optional · up to 4 images</span>
-        <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={chooseFiles}/>
-        <small>JPG, PNG or WebP · maximum 1 MB per image · no video or music uploads.</small>
+        <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={chooseFiles} aria-label="Choose or reupload artwork images"/>
+        <small>JPG, PNG or WebP · maximum 1 MB per image · no video or music uploads. Select this control again any time to reupload or replace your images.</small>
       </label>
       {editingSubmissionId && existingImageUrls.length > 0 && files.length === 0 && <div className={styles.spotlightUploadPreviews} aria-label="Current submission artwork">
         <strong>Current artwork</strong>{existingImageUrls.map((url, index) => <div className={styles.spotlightUploadPreview} key={url}><img src={url} alt={`Current artwork ${index + 1}`}/></div>)}
@@ -422,7 +422,7 @@ export function SpotlightSubmissionCentre() {
       </div>}
       <div className={styles.submitControls}>
         <span className={styles.channelHint}>{authenticated === false ? "Sign in is required to submit." : authenticated ? "Signed-in members can submit for review." : "Checking your sign-in…"}</span>
-        <button type="submit" className={styles.submitButton} disabled={busy || (!files.length && !publicUrl.trim() && !editingSubmissionId)}>{busy ? "Sending for review…" : editingSubmissionId ? "Resubmit for review" : "Send for review"}</button>
+        <button type="submit" className={styles.submitButton} disabled={busy || (!files.length && !publicUrl.trim() && !editingSubmissionId)}>{busy ? "Submitting for review…" : editingSubmissionId ? "Resubmit for review" : "Submit for review"}</button>
       </div>
       {error && <p className={styles.formError} role="alert">{error} {error.includes("sign in") && <a href="/login">Sign in ↗</a>}</p>}
       {message && <p className={styles.formSuccess} role="status">{message}</p>}
