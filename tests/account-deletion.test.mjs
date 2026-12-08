@@ -68,16 +68,23 @@ test("account Storage inventory is restricted to member buckets and service-role
 });
 
 
-test("admin account management uses compact Create a Post-sized actions and readable panel text", async () => {
+test("admin account controls stay compact, readable and aligned with the Light/Dark references", async () => {
   const styles = await readFile("src/components/account-deletion.module.css", "utf8");
   const reference = await readFile("src/app/reference-layout.css", "utf8");
+  const theme = await readFile("src/app/liquid-glass-theme.css", "utf8");
   const page = await readFile("src/app/home/premium/admin/accounts/page.tsx", "utf8");
-  assert.ok(styles.includes("Match Create a Post: 42px control height, 12px type"));
-  assert.ok(styles.includes("font: 700 12px/1.2 Inter, sans-serif"));
-  assert.ok(styles.includes(".manager {") && styles.includes("background: #fff;") && styles.includes("color: #302638;"));
-  assert.ok(styles.includes(".accountCopy strong") && styles.includes("color: #34283b"));
-  assert.ok(reference.includes("Compact, quiet sidebar navigation follows the supplied vertical references"));
-  assert.ok(reference.includes("font: 500 12px/1.25 Inter, sans-serif !important"));
-  assert.ok(reference.includes("admin-accounts-page > .settings-welcome") && reference.includes("color: #302638"));
+  assert.match(styles, /\.managerHeader p[\\s\\S]*color: #51465d/);
+  assert.match(styles, /\.accountCopy strong[\\s\\S]*color: #302638/);
+  assert.match(styles, /\.accountCopy span[\\s\\S]*color: #51465d/);
+  assert.match(styles, /\.secondaryButton[\\s\\S]*min-height: 36px/);
+  assert.match(styles, /\.dangerSmall[\\s\\S]*min-height: 34px/);
+  assert.match(styles, /\.dangerButton[\\s\\S]*min-height: 42px/);
+  assert.match(reference, /Compact, quiet sidebar navigation follows the supplied vertical references/);
+  assert.match(reference, /color: #5d5067 !important/);
+  assert.match(reference, /color: #e2d7eb !important/);
+  assert.match(reference, /min-height: 42px;[\\s\\S]*margin: 12px 0 14px/);
+  assert.match(theme, /saturate\\(163%\\)/);
+  assert.match(theme, /saturate\\(189%\\)/);
+  assert.match(theme, /30% saturation lift/);
   assert.match(page, /admin-accounts-page/);
 });
