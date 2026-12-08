@@ -237,6 +237,7 @@ export function CommunityNavigation({ active }: { active: string }) {
             }}
           >
             <NavigationIcon name="more" />
+            <span className="tizibane-shell-more-label">More</span>
           </button>
         </div>
       </header>
