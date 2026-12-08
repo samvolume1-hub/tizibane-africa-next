@@ -80,5 +80,5 @@ test("Spotlight phone carousels do not auto-advance or animate, while manual con
   assert.match(css, /@media\(max-width:640px\)\s*\{\s*\.imageSlide\{transition:none!important;will-change:auto\}\s*\}/);
   assert.match(css, /@media\(max-width:640px\)[\s\S]*?\.carouselControls button\{width:40px;height:40px\}/);
   const hubCss = await read("src/components/spotlight-hub.module.css");
-  assert.match(hubCss, /\\.spotlightSharePanel :is\\(a,\\s*button\\)\\s*\\{\\s*min-height:40px !important;/);
+  assert.match(hubCss, /\.spotlightSharePanel :is\(a,\s*button\)\s*\{\s*min-height:40px !important;/);
 });
