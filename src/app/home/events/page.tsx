@@ -126,29 +126,29 @@ export default async function EventsPage({
       <section className="app-main">
         <header className="topbar">
           <Link href="/home" className="back-link">← Community home</Link>
-          <span className="muted">COMMUNITY EVENTS</span>
+          <span className="muted">COMMUNITY FUNZONE</span>
         </header>
         <div className="app-content">
           <section className="welcome groups-welcome">
             <img className="photo-backdrop" src="/images/TJGQqBIoB8TE7nFx0yNv5FKE0KywI8NCXQPo9sPxTRz7GL3wDoS9X3Yr_oCbox8P1v8wsw95DLhOhb2y-lW2WxJs1DA_L2cAAF-nZee_Hn-9J0828avLeqAN2f8qhb8KqFGS3GL2-OSa4d93-JHwulzMfWmcdsoVmNITjKM0vOxcmD1BfCRX_o5Z5CcNJ8TW.jpg" alt="" aria-hidden="true" loading="eager" />
-            <h1 style={{ fontWeight: 800 }}>Events</h1>
+            <h1 style={{ fontWeight: 800 }}>FUNZONE</h1>
           </section>
 
           {params.error && <div className="notice" role="alert">{params.error}</div>}
-          {params.created && <div className="notice" role="status">Your event has been published.</div>}
-          {params.responded && <div className="notice" role="status">Your event response has been saved.</div>}
-          {params.cancelled && <div className="notice" role="status">Your event response has been removed.</div>}
-          {params.updated && <div className="notice" role="status">Your event has been updated.</div>}
-          {params.deleted && <div className="notice" role="status">The event has been cancelled.</div>}
+          {params.created && <div className="notice" role="status">Your Funzone activity has been published.</div>}
+          {params.responded && <div className="notice" role="status">Your Funzone response has been saved.</div>}
+          {params.cancelled && <div className="notice" role="status">Your Funzone response has been removed.</div>}
+          {params.updated && <div className="notice" role="status">Your Funzone activity has been updated.</div>}
+          {params.deleted && <div className="notice" role="status">The Funzone activity has been cancelled.</div>}
 
           <section id="event-create" className="module-section events-create-section">
             <div className="section-title-row">
-              <div><span className="eyebrow">HOST AN EVENT</span><h2>Create an event</h2></div>
+              <div><span className="eyebrow">MAKE IT HAPPEN</span><h2>Create a Funzone activity</h2></div>
             </div>
             <form action={createEvent} className="module-form">
               <TimezoneOffsetField />
               <div className="field">
-                <label htmlFor="event-name">Event name</label>
+                <label htmlFor="event-name">Funzone activity name</label>
                 <input id="event-name" name="name" minLength={2} maxLength={100} required placeholder="e.g. Lusaka Community Meetup" />
               </div>
               <div className="field">
@@ -167,7 +167,7 @@ export default async function EventsPage({
                 <div className="field">
                   <label htmlFor="event-group">Group (optional)</label>
                   <select id="event-group" name="group_id" defaultValue="">
-                    <option value="">Personal or community event</option>
+                    <option value="">Personal or community activity</option>
                     {(manageableGroups ?? []).map((group) => <option key={group.id} value={group.id}>{group.name}</option>)}
                   </select>
                   <small>Only groups you own or moderate are available.</small>
@@ -183,25 +183,25 @@ export default async function EventsPage({
                 <div className="field">
                   <label htmlFor="event-public">Visibility</label>
                   <select id="event-public" name="is_public">
-                    <option value="true">Public event</option>
+                    <option value="true">Public activity</option>
                     <option value="false">Private · group members only</option>
                   </select>
                 </div>
               </div>
-              <p className="field-help">Event times are saved using your device's local timezone.</p>
-              <PendingIconButton className="btn btn-primary" label="Publish event" pendingLabel="Publishing…">Publish event</PendingIconButton>
+              <p className="field-help">Activity times are saved using your device's local timezone.</p>
+              <PendingIconButton className="btn btn-primary" label="Publish Funzone activity" pendingLabel="Publishing…">Publish activity</PendingIconButton>
             </form>
           </section>
 
           <div className="feed-heading">
-            <div><span className="eyebrow">Coming up</span><h2>Upcoming events</h2></div>
-            <span className="muted">{events.length} events</span>
+            <div><span className="eyebrow">Coming up</span><h2>Upcoming in Funzone</h2></div>
+            <span className="muted">{events.length} activities</span>
           </div>
 
           {error ? (
-            <div className="module"><h3>Events are temporarily unavailable</h3><p>Please refresh in a moment.</p></div>
+            <div className="module"><h3>FUNZONE is temporarily unavailable</h3><p>Please refresh in a moment.</p></div>
           ) : events.length === 0 ? (
-            <div className="empty-state"><div className="empty-symbol">◇</div><h3>No events yet.</h3><p>Create an event and invite people.</p></div>
+            <div className="empty-state"><div className="empty-symbol">◇</div><h3>Nothing in Funzone yet.</h3><p>Create a Funzone activity and invite people.</p></div>
           ) : (
             <div className="event-list">
               {events.map((event) => {
@@ -226,7 +226,7 @@ export default async function EventsPage({
                       <div className="event-meta">
                         {dateLabel(event.starts_at)} – {dateLabel(event.ends_at)}{event.location ? ` · ${event.location}` : ""}
                       </div>
-                      <div className="event-rsvp-list" aria-label="Event responses">
+                      <div className="event-rsvp-list" aria-label="Funzone responses">
                         <strong>RSVPs{attendanceError ? "" : ` (${eventResponses.length})`}</strong>
                         {attendanceError ? (
                           <p>Responses are temporarily unavailable.</p>
@@ -256,7 +256,7 @@ export default async function EventsPage({
                         isPublic: event.is_public,
                       }} />}
                       {own ? (
-                        <span className="member-state">Your event</span>
+                        <span className="member-state">Your activity</span>
                       ) : response ? (
                         <>
                           <span className="member-state">{response === "going" ? "You are going" : "Interested"}</span>
