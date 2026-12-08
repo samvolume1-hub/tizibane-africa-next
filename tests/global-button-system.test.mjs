@@ -74,6 +74,36 @@ test("global sizing has a high-specificity bridge over centre-column legacy dime
   assert.match(controlSizingCss, /min-height: var\(--tz-control-prominent-height\) !important/);
 });
 
+test("global form fields use 46px sizing and consistent 14px Inter entry typography", () => {
+  assert.match(controlSizingCss, /height: 46px !important/);
+  assert.match(controlSizingCss, /min-height: 46px !important/);
+  assert.match(controlSizingCss, /font: 400 14px\/1\.2 Inter, sans-serif !important/);
+  assert.match(controlSizingCss, /padding-inline: 14px !important/);
+  assert.match(controlSizingCss, /text-align: left !important/);
+});
+
+test("all search inputs and shell search bars use 42px height with a shared baseline", () => {
+  assert.match(controlSizingCss, /input\[type="search"\]/);
+  assert.match(controlSizingCss, /input\[placeholder\*="Search" i\]/);
+  assert.match(controlSizingCss, /height: 42px !important/);
+  assert.match(controlSizingCss, /\.tizibane-shell-search input/);
+  assert.match(controlSizingCss, /height: 100% !important/);
+  assert.match(controlSizingCss, /align-items: center !important/);
+});
+
+test("placeholder copy uses readable grey, 14px regular Inter in both themes", () => {
+  assert.match(controlSizingCss, /--tz-control-placeholder: #6e6682/);
+  assert.match(controlSizingCss, /--tz-control-placeholder: #b7bfdf/);
+  assert.match(controlSizingCss, /font-size: 14px !important/);
+  assert.match(controlSizingCss, /font-weight: 400 !important/);
+  assert.match(controlSizingCss, /opacity: 1 !important/);
+});
+
+test("multiline textareas retain natural height and readable entry spacing", () => {
+  assert.match(controlSizingCss, /textarea\s*\{[\s\S]*?padding: 12px 14px !important/);
+  assert.doesNotMatch(controlSizingCss, /textarea\s*\{[^}]*height: 46px !important/);
+});
+
 test("global button sizing preserves 44px touch targets and reduced-motion support", () => {
   assert.match(controlSizingCss, /@media \(pointer: coarse\), \(max-width: 600px\)/);
   assert.match(controlSizingCss, /min-height: 44px !important/);
