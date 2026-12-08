@@ -38,7 +38,6 @@ export function ContentMoreMenu({
   deleteAction,
   deleteLabel = "Delete",
   children,
-  iconOnly = false,
 }: Props) {
   if (!edit && !replacePhoto && !removePhoto && !deleteAction && !children) return null;
 
