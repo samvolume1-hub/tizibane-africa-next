@@ -249,3 +249,10 @@
     width: 100%;
   }
 }
+
+
+/* Phone stability: no unsolicited carousel changes or transition flashes.
+   Swipe and arrow controls remain available and update the active image immediately. */
+@media(max-width:640px){
+  .imageSlide{transition:none!important;will-change:auto}
+}
