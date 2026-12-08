@@ -53,7 +53,7 @@ test("every desktop and nested destination resolves to an existing Next.js page"
 
 test("mobile navigation retains five compact primary destinations", () => {
   assert.deepEqual(mobileNavigationItems.map((item) => item.label), [
-    "Activity", "Discover", "Create", "Spotlight",
+    "Activity", "Discover", "Create", "Spotlight", "Profile",
   ]);
   assert.equal(mobileNavigationItems[2].href, "/home#post-body");
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
