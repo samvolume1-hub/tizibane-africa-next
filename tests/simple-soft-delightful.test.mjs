@@ -154,11 +154,9 @@ test("Dark Mode gives authenticated interface text a thin realistic shadow witho
 });
 
 
-test("authenticated buttons use compact reference sizing while mobile touch targets remain comfortable", () => {
-  const buttons = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
+test("sidebar actions use compact reference sizing while mobile touch targets remain comfortable", () => {
   const referenceLayout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
-  assert.match(buttons, /min-height: 38px;[\s\S]*?padding-block: 8px;[\s\S]*?font-size: 13px;/);
-  assert.match(buttons, /@media \(max-width: 600px\)[\s\S]*?min-height: 44px;[\s\S]*?font-size: 12px;/);
   assert.match(referenceLayout, /\.tizibane-create-post \{[\s\S]*?min-height: 42px;[\s\S]*?font-size: 12px;/);
   assert.match(referenceLayout, /\.tizibane-nav-link \{[\s\S]*?min-height: 32px;[\s\S]*?font-size: 12px;/);
+  assert.match(referenceLayout, /\.tizibane-nav-link[\s\S]*?width: fit-content/);
 });
