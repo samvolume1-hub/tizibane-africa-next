@@ -48,9 +48,9 @@ test("Settings remain in the profile menu and Log out stays a separate topbar ac
   assert.ok(navigation.includes("tizibane-profile-menu"));
   assert.ok(profileMenu.includes('href="/home/settings"'));
   assert.match(header, /<form action={signOut} className="tizibane-topbar-signout">/);
-  assert.match(header, /<span>Log out<\\/span>/);
+  assert.ok(header.includes("<span>Log out</span>"));
   assert.doesNotMatch(profileMenu, /Log out|signOut/);
   assert.match(navigation, /className="tizibane-signout-button"/);
-  assert.match(referenceStyles, /\\.tizibane-profile-menu\\s*\\{/);
+  assert.ok(referenceStyles.includes(".tizibane-profile-menu {"));
   assert.doesNotMatch(appControls, /Settings|Log out/);
 });
