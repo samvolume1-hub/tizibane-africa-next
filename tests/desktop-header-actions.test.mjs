@@ -11,9 +11,9 @@ test("desktop header removes only the redundant topbar More control", () => {
   assert.match(layout, /\.tizibane-mobile-more-trigger/);
 });
 
-test("mobile More navigation remains available in the five-item bottom bar", () => {
-  assert.match(navigation, /className="tizibane-mobile-more-trigger"/);
-  assert.match(layout, /grid-template-columns: repeat\(5, minmax\(0, 1fr\)\)/);
+test("the existing mobile header More control remains visible and functional", () => {
+  assert.match(navigation, /aria-label="More destinations"/);
+  assert.match(layout, /@media \(max-width: 820px\)[\s\S]*?\.tizibane-shell-more\s*\{\s*display: inline-flex/);
 });
 
 test("theme toggle has a real accessible label for the active mode on desktop only", () => {
