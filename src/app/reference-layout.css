@@ -3527,3 +3527,17 @@ body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-profile-menu {
     overflow-y: auto !important;
   }
 }
+
+
+/* Profile page's top header tab: dark ink on a light glass surface in both themes. */
+body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header {
+  border: 1px solid rgba(117, 92, 151, .30) !important;
+  color: #000000 !important;
+  background: linear-gradient(125deg, rgba(255,255,255,.98), rgba(239,232,248,.96) 58%, rgba(232,238,250,.96)) !important;
+  box-shadow: 0 8px 22px rgba(49,35,76,.10), 0 1px 0 rgba(255,255,255,.95) inset !important;
+}
+body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header :is(.profile-page-breadcrumb,.profile-page-kicker) {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  text-shadow: none !important;
+}
