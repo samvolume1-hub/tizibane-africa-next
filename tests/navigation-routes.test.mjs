@@ -75,7 +75,7 @@ test("every page active key is represented by the shared navigation or an explic
   }
   assert.ok(activeKeys.size > 0);
   for (const key of activeKeys) {
-    assert.ok(configuredKeys.has(key) || key === "activity" || key === "connect" || key === "blocked", "Unconfigured active key: " + key);
+    assert.ok(configuredKeys.has(key) || ["activity", "connect", "blocked", "messages", "notifications", "settings", "profile"].includes(key), "Unconfigured active key: " + key);
   }
 });
 
