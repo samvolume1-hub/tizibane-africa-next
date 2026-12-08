@@ -11,11 +11,26 @@ test("Spotlight no longer forces a light browser color scheme", async () => {
 });
 
 test("Spotlight theme inheritance applies at every viewport, outside responsive layout overrides", async () => {
+  const braceDepthAt = (source, end) => {
+    let depth = 0;
+    for (let index = 0; index < end; index += 1) {
+      if (source[index] === "{") depth += 1;
+      else if (source[index] === "}") depth -= 1;
+    }
+    return depth;
+  };
+
   for (const path of ["src/components/spotlight-hub.module.css", "src/components/spotlight-vertical-feed.module.css"]) {
     const css = await read(path);
-    const lastMediaRule = css.lastIndexOf("@media");
-    const themeRules = css.lastIndexOf(':global(html[data-theme="dark"])');
-    assert.ok(themeRules > lastMediaRule, path + " dark theme rules must apply independently of viewport breakpoints");
+    const themeRules = [...css.matchAll(/:global\\(html\\[data-theme="dark"\\]\\)/g)];
+    assert.ok(themeRules.length > 0, path + " must define dark theme rules");
+    for (const rule of themeRules) {
+      assert.equal(
+        braceDepthAt(css, rule.index),
+        0,
+        path + " dark theme rules must be top-level, not nested inside responsive media queries",
+      );
+    }
   }
 });
 
