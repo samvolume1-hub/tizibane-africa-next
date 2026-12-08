@@ -277,3 +277,159 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     min-height: 44px !important;
   }
 }
+
+
+/* Pass 2 — form fields and search inputs.
+   Keep multiline editors naturally tall; centre single-line entry text and
+   placeholders through a fixed control height and zero vertical padding. */
+body .app-layout:has(> .tizibane-shell-topbar) {
+  --tz-control-placeholder: #6e6682;
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) {
+  --tz-control-placeholder: #b7bfdf;
+}
+
+body:not(.tizibane-call-active) .app-layout :is(
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="color"]),
+  select,
+  textarea
+) {
+  box-sizing: border-box !important;
+  font-family: Inter, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  text-align: left !important;
+  text-indent: 0 !important;
+}
+
+body:not(.tizibane-call-active) .app-layout :is(
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="color"]),
+  select
+) {
+  height: 46px !important;
+  min-height: 46px !important;
+  padding-block: 0 !important;
+  padding-inline: 14px !important;
+  line-height: 1.2 !important;
+  vertical-align: middle;
+}
+
+body:not(.tizibane-call-active) .app-layout textarea {
+  min-height: 46px;
+  padding: 12px 14px !important;
+  line-height: 1.4 !important;
+  resize: vertical;
+}
+
+/* Search controls are deliberately shorter than standard form fields. */
+body:not(.tizibane-call-active) .app-layout :is(
+  input[type="search"],
+  input[placeholder*="Search" i],
+  .tizibane-shell-search input,
+  .reference-search input,
+  .people-search input,
+  .people-search-bottom input,
+  [class*="groups-search-row"] input,
+  [class*="search"] input
+) {
+  height: 42px !important;
+  min-height: 42px !important;
+  padding-block: 0 !important;
+  padding-inline: 14px !important;
+  line-height: 1.2 !important;
+}
+
+/* Search wrappers and their text controls share the exact same centre line. */
+body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-search {
+  box-sizing: border-box;
+  height: 42px !important;
+  min-height: 42px !important;
+  align-items: center !important;
+}
+body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-search input {
+  box-sizing: border-box !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  font: 400 14px/1.2 Inter, sans-serif !important;
+}
+body .app-layout:has(.reference-right-rail) .reference-search {
+  box-sizing: border-box;
+  height: 42px !important;
+  min-height: 42px !important;
+  align-items: center !important;
+}
+body .app-layout:has(.reference-right-rail) .reference-search input {
+  box-sizing: border-box !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  font: 400 14px/1.2 Inter, sans-serif !important;
+}
+
+/* The high-specificity bridge defeats older per-page 52px/16px form rules. */
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="color"]),
+  select
+) {
+  height: 46px !important;
+  min-height: 46px !important;
+  padding-block: 0 !important;
+  padding-inline: 14px !important;
+  font: 400 14px/1.2 Inter, sans-serif !important;
+  text-align: left !important;
+  text-indent: 0 !important;
+}
+
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  input[type="search"],
+  input[placeholder*="Search" i],
+  .tizibane-shell-search input,
+  .reference-search input,
+  .people-search input,
+  .people-search-bottom input,
+  [class*="groups-search-row"] input,
+  [class*="search"] input
+) {
+  height: 42px !important;
+  min-height: 42px !important;
+  padding-block: 0 !important;
+  padding-inline: 14px !important;
+  font: 400 14px/1.2 Inter, sans-serif !important;
+}
+
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content textarea {
+  min-height: 46px;
+  padding: 12px 14px !important;
+  font: 400 14px/1.4 Inter, sans-serif !important;
+  text-align: left !important;
+}
+
+body:not(.tizibane-call-active) .app-layout :is(
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="color"]),
+  textarea
+)::placeholder {
+  color: var(--tz-control-placeholder, #6e6682) !important;
+  opacity: 1 !important;
+  font-family: Inter, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: inherit !important;
+}
+
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="color"]),
+  textarea
+)::placeholder {
+  color: var(--tz-control-placeholder, #6e6682) !important;
+  opacity: 1 !important;
+  font: 400 14px/1.2 Inter, sans-serif !important;
+}
+
+/* Search placeholders in the shell inherit the same readable grey and baseline. */
+body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-search input::placeholder,
+body .app-layout:has(.reference-right-rail) .reference-search input::placeholder {
+  color: var(--tz-control-placeholder, #6e6682) !important;
+  opacity: 1 !important;
+  font: 400 14px/1.2 Inter, sans-serif !important;
+}
