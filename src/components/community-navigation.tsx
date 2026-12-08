@@ -26,7 +26,6 @@ export function CommunityNavigation({ active }: { active: string }) {
   const navigationRef = useRef<HTMLElement>(null);
   const moreTriggerRef = useRef<HTMLButtonElement>(null);
   const profileTriggerRef = useRef<HTMLButtonElement>(null);
-  const mobileProfileTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMoreOpen(false);
@@ -90,8 +89,7 @@ export function CommunityNavigation({ active }: { active: string }) {
       setProfileOpen(false);
       setExpandedNavigation(null);
       if (restoreProfileFocus) {
-        if (window.matchMedia("(max-width: 820px)").matches) mobileProfileTriggerRef.current?.focus();
-        else profileTriggerRef.current?.focus();
+        profileTriggerRef.current?.focus();
       } else if (restoreMoreFocus) moreTriggerRef.current?.focus();
     };
     document.addEventListener("pointerdown", handlePointerDown);
@@ -229,12 +227,6 @@ export function CommunityNavigation({ active }: { active: string }) {
           >
             <NavigationIcon name="more" />
           </button>
-          <form action={signOut} className="tizibane-topbar-signout">
-            <button type="submit" className="tizibane-signout-button">
-              <span aria-hidden="true">↪</span>
-              <span>Log out</span>
-            </button>
-          </form>
         </div>
       </header>
 
@@ -289,31 +281,12 @@ export function CommunityNavigation({ active }: { active: string }) {
         </nav>
 
         <div className="tizibane-sidebar-foot">A home for Zambian communities.</div>
+        <form action={signOut} className="tizibane-sidebar-signout">
+          <button type="submit" className="tizibane-signout-button"><span aria-hidden="true">↪</span><span>Log out</span></button>
+        </form>
 
         <nav className="tizibane-mobile-bar" aria-label="Mobile navigation">
-          {mobileNavigationItems.map((item) => item.key === "profile" ? (
-            <div className="tizibane-mobile-profile-wrap" key={item.key}>
-              <button
-                type="button"
-                ref={mobileProfileTriggerRef}
-                className="tizibane-mobile-link tizibane-mobile-profile-trigger"
-                aria-haspopup="true"
-                aria-expanded={profileOpen}
-                aria-controls="tizibane-profile-menu-mobile"
-                aria-label="My Profile"
-                title="My Profile"
-                onClick={() => {
-                  setProfileOpen((value) => !value);
-                  setMoreOpen(false);
-                  setExpandedNavigation(null);
-                }}
-              >
-                <NavigationIcon name={item.icon} />
-                <span>My Profile</span>
-              </button>
-              {profileOpen && profileMenu("tizibane-profile-menu-mobile", "tizibane-mobile-profile-menu")}
-            </div>
-          ) : (item.key === "home" || item.key === "connect") ? (
+          {mobileNavigationItems.map((item) => (item.key === "home" || item.key === "connect") ? (
             <div className="tizibane-mobile-nav-wrap" key={item.key}>
               <button
                 type="button"
@@ -370,6 +343,9 @@ export function CommunityNavigation({ active }: { active: string }) {
               ))}
             </section>
           ))}
+          <form action={signOut} className="tizibane-mobile-signout">
+            <button type="submit" className="tizibane-signout-button"><span aria-hidden="true">↪</span><span>Log out</span></button>
+          </form>
         </nav>
       </aside>
     </>
