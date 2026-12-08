@@ -423,3 +423,33 @@
 :global(html[data-theme="dark"] #tizibane-spotlight-page) :is(a,button,input,select,textarea):focus-visible {
   outline-color: #e4c7ff !important;
 }
+
+/* Spotlight owns its control geometry; coarse-pointer users still receive 44px targets. */
+@media (pointer: coarse), (max-width: 600px) {
+  :global(#tizibane-spotlight-page) :is(
+    button:not([role="switch"]), .btn, a[role="button"],
+    [role="button"]:not([role="switch"]), [role="menuitem"], details > summary,
+    .photo-picker, .profile-image-picker, .content-menu-file,
+    input:is([type="button"], [type="submit"], [type="reset"])
+  ) {
+    min-height: 44px !important;
+  }
+  :global(#tizibane-spotlight-page) :is(button, .btn, a[role="button"], [role="button"]):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+  }
+  :global(#tizibane-spotlight-page) :is(.spotlightSharePanel a, .spotlightSharePanel button, .officialCarouselControls > button) {
+    min-height: 44px !important;
+  }
+  :global(#tizibane-spotlight-page) .officialCarouselControls > button {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+  }
+  :global(#tizibane-spotlight-page) input[type="file"]::file-selector-button {
+    min-height: 44px !important;
+  }
+}
