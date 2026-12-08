@@ -60,7 +60,6 @@ html[data-theme="light"] body .auth-wrap .auth-card :is(#tz-contrast-priority#tz
   font-weight: 700 !important;
 }
 
-
 /* ANNOUNCEMENTS — Platform Administration.
    Correctly scoped beneath the app layout; the prior selector accidentally
    required a second nested .app-layout and therefore matched nothing. */
@@ -93,7 +92,6 @@ html[data-theme="dark"] body .app-layout .community-feature-page :is(
   -webkit-text-fill-color: #fff !important;
 }
 
-
 /* MESSAGING — phone UI only: keep Open chat visible and match the approved desktop action.
    The page's later mobile layout hides this link; restore it here without changing layout. */
 @media (max-width: 760px) {
@@ -119,7 +117,6 @@ html[data-theme="dark"] body .app-layout .community-feature-page :is(
   }
 }
 
-
 /* MESSAGING — the two pale header actions must use strong black labels.
    Their white/pale button surfaces are intentional; only the label colour changes. */
 html[data-theme="dark"] body .app-layout .messages-page .messages-selected-heading :is(
@@ -130,7 +127,6 @@ html[data-theme="dark"] body .app-layout .messages-page .messages-selected-headi
   font-weight: 900 !important;
   opacity: 1 !important;
 }
-
 
 /* NOTIFICATIONS — dark purple notification cards need light readable copy.
    Keep the existing Open link and action buttons untouched. */
@@ -153,7 +149,6 @@ html[data-theme="dark"] body .app-layout.notifications-page .app-content
   color: #e7d9ef !important;
   -webkit-text-fill-color: #e7d9ef !important;
 }
-
 
 /* STORIES — correct only the composer and empty-state card copy.
    The image-backed hero, story photos, More menu and primary action are unchanged. */
@@ -178,7 +173,6 @@ html[data-theme="dark"] body .app-layout .app-content.community-stories-page
   text-shadow: none !important;
 }
 
-
 /* MY PROFILE — member identity, field labels and guidance on the dark editor card.
    Form inputs are deliberately excluded so their existing entry-text treatment remains. */
 
@@ -201,7 +195,6 @@ html[data-theme="dark"] body .app-layout.profile-page .app-content .profile-edit
   -webkit-text-fill-color: #e7d9ef !important;
 }
 
-
 /* BLOCKED — only the empty-state copy on this page; other empty states are unaffected. */
 
 
@@ -215,8 +208,6 @@ html[data-theme="dark"] body .app-layout.blocked-members-page .app-content .empt
   opacity: 1 !important;
   text-shadow: none !important;
 }
-
-
 
 /* SETTINGS PAGE ONLY — soften the oversized pink welcome panel and keep the
    dark-mode choice legible when it is shown inside the light appearance. */
@@ -250,8 +241,6 @@ html[data-theme="light"] body .app-layout .app-content.settings-page .theme-choi
   background: linear-gradient(135deg, #4a2a5b, #2e1a3d) !important;
 }
 
-
-
 /* STORIES PAGE ONLY — white labels on the two purple photo/share actions in light mode. */
 
 
@@ -269,8 +258,6 @@ html[data-theme="light"] body .app-layout .app-content.community-stories-page .s
   -webkit-text-fill-color: #fff !important;
   font-weight: 800 !important;
 }
-
-
 
 /* BLOCKED PAGE ONLY — soften the light-mode hero and empty-state surfaces. */
 
@@ -297,8 +284,6 @@ html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .e
   -webkit-text-fill-color: #34263d !important;
 }
 
-
-
 /* MY PROFILE PAGE ONLY — soften the light editor canvas and keep purple photo/save
    actions legible. Inputs stay white for clear form-entry contrast. */
 
@@ -320,8 +305,6 @@ html[data-theme="light"] body .app-layout.profile-page .app-content .profile-edi
   font-weight: 800 !important;
 }
 
-
-
 /* PEOPLE DIRECTORY ONLY — restore contrast for member type, location and bio copy. */
 
 
@@ -334,8 +317,6 @@ html[data-theme="dark"] body .app-layout .app-content.people-directory .person-c
   opacity: 1 !important;
   text-shadow: none !important;
 }
-
-
 
 /* PREMIUM ADVERTISING ONLY — replace stark white light-mode canvases with
    a soft lavender family and keep supporting copy dark and readable. */
@@ -377,8 +358,6 @@ html[data-theme="light"] body .app-layout .app-content.premium-content :is(
   -webkit-text-fill-color: #5c4b63 !important;
 }
 
-
-
 /* COMMUNITY ACTIVITY ONLY — soften the white feed and separate each activity row. */
 
 
@@ -403,8 +382,6 @@ html[data-theme="light"] body .app-layout .app-content.community-activity-page .
   color: #6c5b73 !important;
   -webkit-text-fill-color: #6c5b73 !important;
 }
-
-
 
 /* MESSAGING PAGE ONLY — reduce pink/white glare while preserving two clearly
    separate rails: the conversation list and the selected-chat workspace. */
@@ -468,8 +445,6 @@ html[data-theme="light"] body .app-layout .app-content.messages-page :is(
   color: #34263d !important;
   -webkit-text-fill-color: #34263d !important;
 }
-
-
 
 /* HOME PAGE ONLY — dark-theme discovery panels (Featured groups, Coming up,
    Recent activity). Preserve panel geometry and responsive layout; replace
@@ -589,7 +564,6 @@ html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-
   outline-color: #e6a5d4 !important;
 }
 
-
 /* TIZIBANE Premium page — restrained, page-scoped colour system.
    Keep marketplace structure, cards, galleries, links and interactions unchanged. */
 html:not([data-theme="dark"]) .app-layout .premium-content {
@@ -705,7 +679,6 @@ html[data-theme="dark"] .app-layout .premium-content .premium-steps b {
   -webkit-text-fill-color: #d5b8ed !important;
 }
 
-
 /* BLOCKED MEMBERS ONLY — final page-scoped two-theme contrast correction. */
 html[data-theme="light"] body .app-layout.blocked-members-page > .app-main > .topbar :is(.back-link,.muted) {
   color: #514064 !important;
@@ -764,8 +737,6 @@ html[data-theme="dark"] body .app-layout.blocked-members-page > .app-main > .top
   opacity: 1 !important;
 }
 
-
-
 /* BLOCKED MEMBERS ONLY — dark theme finishing pass; light theme remains untouched. */
 
 
@@ -804,8 +775,6 @@ html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .em
   text-shadow: 0 0 14px rgba(216,175,255,.24) !important;
 }
 
-
-
 /* BLOCKED MEMBERS — text-only dark-mode readability fix.
    Keep the existing purple surfaces and all light-mode styling unchanged. */
 
@@ -830,7 +799,6 @@ html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .em
   color: #eadcf4 !important;
   -webkit-text-fill-color: #eadcf4 !important;
 }
-
 
 /* COMMUNITY HOME — targeted readability correction for Light and Dark modes.
    Only composer actions, feed section kicker, and comment send control are affected.
@@ -921,8 +889,6 @@ html[data-theme="dark"] body .app-layout .community-home-page .home-composer :is
   outline: 3px solid #c6a5dd !important;
   outline-offset: 3px !important;
 }
-
-
 
 /* DARK MODE — primary content copy is crisp white. Keep secondary metadata,
    links, status chips and text inside controls on their established treatments. */
