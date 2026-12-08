@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import styles from "./spotlight-hub.module.css";
 
 type CompanyReview = {
@@ -159,6 +159,7 @@ export function SpotlightCompanyReviews() {
   const [reviews, setReviews] = useState<CompanyReview[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const submissionFormRef = useRef<HTMLFormElement | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -387,7 +388,7 @@ export function SpotlightSubmissionCentre() {
       <span className={styles.pill}>Private until approved</span>
     </div>
     <p className={styles.sectionIntro}>Upload your best artwork, photography or creative work, or share a public link. Your submission goes to the TIZIBANE review team. It will not appear in the official Spotlight showcase until an authorised administrator approves it. Ordinary Community posts remain available separately from the Community home page.</p>
-    <form className={styles.reviewForm} onSubmit={submit}>
+    <form ref={submissionFormRef} className={styles.reviewForm} onSubmit={submit}>
       <label>Creative category
         <select value={category} onChange={event => setCategory(event.target.value)}>
           {["Photography", "Digital Art & Design", "Visual Art & Illustration", "Music Talent", "Music talent", "Music Video (link only)", "Music video", "Other Creative Work"].map(item => <option key={item}>{item}</option>)}
@@ -398,7 +399,8 @@ export function SpotlightSubmissionCentre() {
       </label>
       <label className={styles.fullField}>Upload artwork or photographs <span className={styles.optional}>Optional · up to 4 images</span>
         <input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={chooseFiles} aria-label="Choose or reupload artwork images"/>
-        <small>JPG, PNG or WebP · maximum 1 MB per image · no video or music uploads. Select this control again any time to reupload or replace your images.</small>
+        <small>JPG, PNG or WebP · maximum 1 MB per image · no video or music uploads.</small>
+        <button type="button" className={styles.refreshStatus} onClick={() => submissionFormRef.current?.querySelector<HTMLInputElement>('input[type="file"]')?.click()}>Reupload / choose images</button>
       </label>
       {editingSubmissionId && existingImageUrls.length > 0 && files.length === 0 && <div className={styles.spotlightUploadPreviews} aria-label="Current submission artwork">
         <strong>Current artwork</strong>{existingImageUrls.map((url, index) => <div className={styles.spotlightUploadPreview} key={url}><img src={url} alt={`Current artwork ${index + 1}`}/></div>)}
