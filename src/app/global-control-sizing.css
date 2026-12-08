@@ -80,8 +80,8 @@ body:not(.tizibane-call-active) .app-layout :is(
   [data-variant="primary"],
   [data-prominent="true"],
   [data-size="large"],
-  button[type="submit"]:not(.btn-secondary):not(.button-secondary):not(.text-action),
-  input[type="submit"]:not(.btn-secondary):not(.button-secondary)
+  button[type="submit"]:not(.btn-secondary):not(.button-secondary):not(.text-action):not([data-variant="secondary"]):not([data-appearance="soft"]),
+  input[type="submit"]:not(.btn-secondary):not(.button-secondary):not([data-variant="secondary"]):not([data-appearance="soft"])
 ) {
   min-height: var(--tz-control-prominent-height) !important;
   padding-inline: 16px !important;
@@ -109,7 +109,7 @@ body:not(.tizibane-call-active) .app-layout :is(
   button,
   .btn,
   a[role="button"],
-  [role="button]
+  [role="button"]
 ):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) svg {
   width: 18px !important;
   height: 18px !important;
@@ -152,7 +152,7 @@ body:not(.tizibane-call-active) .app-layout :is(.btn-block, .button-block) {
     button,
     .btn,
     a[role="button"],
-    [role="button]
+    [role="button"]
   ):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
     width: 44px !important;
     min-width: 44px !important;
@@ -163,7 +163,7 @@ body:not(.tizibane-call-active) .app-layout :is(.btn-block, .button-block) {
 
 @media (prefers-reduced-motion: reduce) {
   body:not(.tizibane-call-active) .app-layout :is(
-    button, .btn, a[role="button"], [role="button"], [role="menuitem]
+    button, .btn, a[role="button"], [role="button"], [role="menuitem"]
   ) {
     transition-duration: 0.01ms !important;
   }
