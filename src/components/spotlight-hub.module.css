@@ -73,68 +73,80 @@
 @media(max-width:640px){.communitySpotlight{padding:15px;border-radius:17px}.communityPicks{grid-template-columns:1fr}}
 
 
+
 /* Optional Dark Mode for reusable Spotlight publication panels.
    These panels also appear on the public landing page, outside the SpotlightHub root. */
-:global(html[data-theme="dark"]) .reviewSection,
-:global(html[data-theme="dark"]) .companySpotlight,
-:global(html[data-theme="dark"]) .companyReview,
-:global(html[data-theme="dark"]) .communitySpotlight,
-:global(html[data-theme="dark"]) .communityPick,
-:global(html[data-theme="dark"]) .submissionPreview,
-:global(html[data-theme="dark"]) .submissionRow {
+
+
+
+
+:global(html[data-theme="dark"]) .reviewSection:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .companySpotlight:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .companyReview:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .communitySpotlight:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .communityPick:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .submissionPreview:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .submissionRow:where(:not(#tizibane-spotlight-page *)) {
   background: #241a2e !important;
   border-color: #60496f !important;
   color: #f7f1fb !important;
 }
-:global(html[data-theme="dark"]) .sectionHeading h2,
-:global(html[data-theme="dark"]) .companyHeading h2,
-:global(html[data-theme="dark"]) .companyReview h3,
-:global(html[data-theme="dark"]) .companyEmpty strong,
-:global(html[data-theme="dark"]) .communityPick h3,
-:global(html[data-theme="dark"]) .submissionRow strong,
-:global(html[data-theme="dark"]) .submissionPreview b {
+
+:global(html[data-theme="dark"]) .sectionHeading h2:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .companyHeading h2:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .companyReview h3:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .companyEmpty strong:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .communityPick h3:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .submissionRow strong:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .submissionPreview b:where(:not(#tizibane-spotlight-page *)) {
   color: #fffaff !important;
   -webkit-text-fill-color: #fffaff !important;
 }
-:global(html[data-theme="dark"]) .sectionIntro,
-:global(html[data-theme="dark"]) .privacyNote,
-:global(html[data-theme="dark"]) .companyIntro,
-:global(html[data-theme="dark"]) .companyMeta,
-:global(html[data-theme="dark"]) .companyMeta time,
-:global(html[data-theme="dark"]) .companyReview p,
-:global(html[data-theme="dark"]) .companyEmpty,
-:global(html[data-theme="dark"]) .communityPick p,
-:global(html[data-theme="dark"]) .submissionPreview p,
-:global(html[data-theme="dark"]) .submissionRow span,
-:global(html[data-theme="dark"]) .submissionRow small,
-:global(html[data-theme="dark"]) .channelHint,
-:global(html[data-theme="dark"]) .optional {
+
+:global(html[data-theme="dark"]) .sectionIntro:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .privacyNote:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .companyIntro:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .companyMeta:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .companyMeta time:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .companyReview p:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .companyEmpty:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .communityPick p:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .submissionPreview p:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .submissionRow span:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .submissionRow small:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .channelHint:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .optional:where(:not(#tizibane-spotlight-page *)) {
   color: #e0d3e9 !important;
   -webkit-text-fill-color: #e0d3e9 !important;
 }
-:global(html[data-theme="dark"]) .companyPill,
-:global(html[data-theme="dark"]) .featuredPill {
+
+:global(html[data-theme="dark"]) .companyPill:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .featuredPill:where(:not(#tizibane-spotlight-page *)) {
   background: #493451 !important;
   border-color: #806493 !important;
   color: #f7edff !important;
   -webkit-text-fill-color: #f7edff !important;
 }
-:global(html[data-theme="dark"]) .companySource,
-:global(html[data-theme="dark"]) .directContact a,
-:global(html[data-theme="dark"]) .communityPick a,
-:global(html[data-theme="dark"]) .submissionPreview a {
+
+:global(html[data-theme="dark"]) .companySource:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .directContact a:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .communityPick a:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .submissionPreview a:where(:not(#tizibane-spotlight-page *)) {
   color: #e4c7ff !important;
   -webkit-text-fill-color: #e4c7ff !important;
 }
-:global(html[data-theme="dark"]) .submissionStatus {
+
+:global(html[data-theme="dark"]) .submissionStatus:where(:not(#tizibane-spotlight-page *)) {
   border-color: #60496f !important;
 }
-:global(html[data-theme="dark"]) .formError {
+
+:global(html[data-theme="dark"]) .formError:where(:not(#tizibane-spotlight-page *)) {
   background: #49232d !important;
   border-color: #a95c70 !important;
   color: #ffe8ee !important;
 }
-:global(html[data-theme="dark"]) .formSuccess {
+
+:global(html[data-theme="dark"]) .formSuccess:where(:not(#tizibane-spotlight-page *)) {
   background: #1e3b2b !important;
   border-color: #548d69 !important;
   color: #e8ffef !important;
@@ -183,17 +195,24 @@
 @media(max-width:560px){.officialReviewGrid{grid-template-columns:1fr}.officialReviewArt{aspect-ratio:16/8}.officialEmpty{grid-template-columns:1fr}.officialEmptyArt{min-height:135px}.officialFeatureCopy>p{-webkit-line-clamp:7}}
 @media(prefers-reduced-motion:reduce){.officialFeatureLink{transition:none}.officialFeatureLink:hover{transform:none}}
 
+
 /* Keep the official showcase legible in dark mode while preserving its artwork. */
-:global(html[data-theme="dark"]) .officialFeature,
-:global(html[data-theme="dark"]) .officialReviewCard,
-:global(html[data-theme="dark"]) .officialEmpty{background:#fff!important;border-color:#806493!important}
-:global(html[data-theme="dark"]) .officialFeatureCopy{background:linear-gradient(145deg,#fff 0%,#f7f1fb 100%)!important;color:#21152c!important}
-:global(html[data-theme="dark"]) .officialFeatureCopy h3,
-:global(html[data-theme="dark"]) .officialReviewCopy h3,
-:global(html[data-theme="dark"]) .officialEmpty>div:last-child>strong{color:#21152c!important;-webkit-text-fill-color:#21152c!important}
-:global(html[data-theme="dark"]) .officialFeatureCopy>p,
-:global(html[data-theme="dark"]) .officialReviewCopy>p,
-:global(html[data-theme="dark"]) .officialEmpty p{color:#3d3147!important;-webkit-text-fill-color:#3d3147!important}
+
+
+
+:global(html[data-theme="dark"]) .officialFeature:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .officialReviewCard:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .officialEmpty:where(:not(#tizibane-spotlight-page *)){background:#fff!important;border-color:#806493!important}
+
+:global(html[data-theme="dark"]) .officialFeatureCopy:where(:not(#tizibane-spotlight-page *)){background:linear-gradient(145deg,#fff 0%,#f7f1fb 100%)!important;color:#21152c!important}
+
+:global(html[data-theme="dark"]) .officialFeatureCopy h3:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .officialReviewCopy h3:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .officialEmpty>div:last-child>strong:where(:not(#tizibane-spotlight-page *)){color:#21152c!important;-webkit-text-fill-color:#21152c!important}
+
+:global(html[data-theme="dark"]) .officialFeatureCopy>p:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .officialReviewCopy>p:where(:not(#tizibane-spotlight-page *)),
+:global(html[data-theme="dark"]) .officialEmpty p:where(:not(#tizibane-spotlight-page *)){color:#3d3147!important;-webkit-text-fill-color:#3d3147!important}
 
 
 /* Four-frame TIZIBANE Originals carousel — isolated from the partner-topic sliders. */
@@ -232,8 +251,10 @@
 .embedUnavailable strong{color:#21152c;font-weight:900}
 .embedUnavailable span{color:#55485f}
 .embedUnavailable button{justify-self:start;min-height:38px;padding:8px 13px;border:1px solid #59316f;border-radius:999px;background:#59316f;color:#fff;font-size:11px;font-weight:850;cursor:pointer}
-:global(html[data-theme="dark"]) .embedUnavailable{background:#30223b;border-color:#725a82;color:#f3eafa}
-:global(html[data-theme="dark"]) .embedUnavailable strong,:global(html[data-theme="dark"]) .embedUnavailable span{color:#f3eafa}
+
+:global(html[data-theme="dark"]) .embedUnavailable:where(:not(#tizibane-spotlight-page *)){background:#30223b;border-color:#725a82;color:#f3eafa}
+
+:global(html[data-theme="dark"]) .embedUnavailable strong:where(:not(#tizibane-spotlight-page *)),:global(html[data-theme="dark"]) .embedUnavailable span:where(:not(#tizibane-spotlight-page *)){color:#f3eafa}
 @media(max-width:560px){.embeddedMediaHeader{font-size:9px}.embeddedMediaFrame{border-radius:10px}}
 
 
@@ -255,10 +276,14 @@
 .publicSpotlightCard h1{margin:0;color:#21152c;font-size:clamp(25px,5vw,40px);font-weight:950;line-height:1.16;overflow-wrap:anywhere}
 .publicSpotlightNote{margin:0;color:#3d3147;font-size:15px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
 .publicSpotlightFooter{margin:4px 0 0;padding-top:12px;border-top:1px solid #eee5f3;color:#766b7d;font-size:11px;font-weight:750}
-:global(html[data-theme="dark"]) .publicSpotlightPage{background:#21182a;color:#f7f1fb}
-:global(html[data-theme="dark"]) .publicSpotlightCard{background:#2a2033;border-color:#60496f}
-:global(html[data-theme="dark"]) .publicSpotlightCard h1,:global(html[data-theme="dark"]) .publicSpotlightNote{color:#fffaff}
-:global(html[data-theme="dark"]) .publicSpotlightFooter{border-color:#60496f;color:#e0d3e9}
+
+:global(html[data-theme="dark"]) .publicSpotlightPage:where(:not(#tizibane-spotlight-page *)){background:#21182a;color:#f7f1fb}
+
+:global(html[data-theme="dark"]) .publicSpotlightCard:where(:not(#tizibane-spotlight-page *)){background:#2a2033;border-color:#60496f}
+
+:global(html[data-theme="dark"]) .publicSpotlightCard h1:where(:not(#tizibane-spotlight-page *)),:global(html[data-theme="dark"]) .publicSpotlightNote:where(:not(#tizibane-spotlight-page *)){color:#fffaff}
+
+:global(html[data-theme="dark"]) .publicSpotlightFooter:where(:not(#tizibane-spotlight-page *)){border-color:#60496f;color:#e0d3e9}
 :global(html[data-theme="dark"] #tizibane-spotlight-page)SharePanel{background:#30223b;border-color:#725a82}
 @media(max-width:560px){.publicSpotlightPage{padding:13px}.publicSpotlightCard{border-radius:16px}.publicSpotlightHeader{align-items:flex-start;flex-direction:column}}
 
@@ -267,9 +292,12 @@
 .providerActions a:hover{background:#eee5f5;border-color:#bda8ce}
 .providerActionDisabled{background:#eeeef0;border-color:#dedee2;color:#85838a;cursor:not-allowed}
 .providerActionNote{margin:8px 0 0;color:#756b7d;font-size:11px;line-height:1.55;font-weight:600}
-:global(html[data-theme="dark"]) .providerActions a{background:#382a45;border-color:#6b5579;color:#f5eaff}
-:global(html[data-theme="dark"]) .providerActionDisabled{background:#39363e;border-color:#514c56;color:#aaa5af}
-:global(html[data-theme="dark"]) .providerActionNote{color:#d2c5dc}
+
+:global(html[data-theme="dark"]) .providerActions a:where(:not(#tizibane-spotlight-page *)){background:#382a45;border-color:#6b5579;color:#f5eaff}
+
+:global(html[data-theme="dark"]) .providerActionDisabled:where(:not(#tizibane-spotlight-page *)){background:#39363e;border-color:#514c56;color:#aaa5af}
+
+:global(html[data-theme="dark"]) .providerActionNote:where(:not(#tizibane-spotlight-page *)){color:#d2c5dc}
 
 
 /* Spotlight submission CTA — keep the primary action readable even when the
