@@ -115,3 +115,32 @@
 .manager .eyebrow { color: #76558f !important; -webkit-text-fill-color: #76558f !important; }
 .manager .report :is(h3, p, li, summary, h4) { color: #173d22 !important; -webkit-text-fill-color: #173d22 !important; }
 .manager .confirmPanel :is(h3, p, label, strong) { color: #29191d !important; -webkit-text-fill-color: #29191d !important; }
+
+/* Final precedence guard against the high-specificity shared button selector. */
+:global(body .app-layout) .manager .dangerButton,
+:global(body .app-layout) .manager .dangerSmall,
+:global(body .app-layout) .manager .secondaryButton {
+  display: inline-flex !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  min-height: 42px !important;
+  height: auto !important;
+  padding: 0 12px !important;
+  border-radius: 11px !important;
+  font: 700 12px/1.2 Inter, sans-serif !important;
+  box-shadow: 0 3px 0 rgba(55, 35, 70, .14), 0 6px 12px rgba(45, 30, 58, .12), 0 1px 0 rgba(255,255,255,.34) inset !important;
+}
+:global(body .app-layout) .manager .dangerButton,
+:global(body .app-layout) .manager .dangerSmall {
+  border: 1px solid #a93648 !important;
+  background: linear-gradient(145deg, #cf6675, #963244) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+:global(body .app-layout) .manager .secondaryButton {
+  border: 1px solid #b8a8c5 !important;
+  background: linear-gradient(145deg, #f8f4fb, #e9e1f0) !important;
+  color: #493858 !important;
+  -webkit-text-fill-color: #493858 !important;
+}
