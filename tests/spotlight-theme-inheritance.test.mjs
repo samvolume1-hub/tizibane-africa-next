@@ -22,7 +22,7 @@ function selectorGroups(css) {
   return groups.filter(Boolean);
 }
 function assertExcluded(css, needle, path) {
-  const selectors = selectorGroups(css).filter(selector => selector.includes(needle));
+  const selectors = selectorGroups(css).filter(selector => selector.includes(needle) && !selector.includes(":has(#tizibane-spotlight-page)"));
   assert.ok(selectors.length > 0, path + " should retain its global rules");
   for (const selector of selectors) {
     assert.match(selector, exclusion, path + " must exclude Spotlight without changing specificity: " + selector.slice(0, 160));
@@ -39,7 +39,7 @@ test("legacy high-specificity Spotlight overrides are removed from global theme 
   const theme = await read("src/app/theme.css"), contrast = await read("src/app/text-contrast-overrides.css");
   assert.doesNotMatch(theme, /html\[data-theme="dark"\]\s+#tizibane-spotlight-page/);
   assert.doesNotMatch(contrast, /body\s+#tizibane-spotlight-page\s+\[class\*=/);
-  assert.match(globalTheme, /html\[data-theme="dark"\] \.app-layout \.app-content:has\(#tizibane-spotlight-page\)/);
+  assert.match(theme, /html\[data-theme="dark"\] \.app-layout \.app-content:has\(#tizibane-spotlight-page\)/);
 });
 test("authenticated Spotlight route renders the themed component inside app layout", async () => {
   const route = await read("src/app/home/connect/page.tsx"), hub = await read("src/components/spotlight-hub.tsx");
