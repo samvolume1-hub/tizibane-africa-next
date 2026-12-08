@@ -226,7 +226,7 @@ body:not(.tizibane-call-active) .app-layout :is(
 }
 body:not(.tizibane-call-active) .app-layout :is(
   .btn,button.btn,button[type="submit"],.photo-picker,.theme-choice-button,.text-action,
-  .side-nav a,.mobile-bottom-nav a
+  .side-nav a
 ):hover {
   filter: saturate(143%) brightness(1.035);
   transform: translateY(-1px);
