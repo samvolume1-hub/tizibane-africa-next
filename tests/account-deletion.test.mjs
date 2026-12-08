@@ -79,6 +79,8 @@ test("admin account controls stay compact, readable and aligned with the Light/D
   assert.match(styles, /\.secondaryButton[\s\S]*min-height: 36px/);
   assert.match(styles, /\.dangerSmall[\s\S]*min-height: 34px/);
   assert.match(styles, /\.dangerButton[\s\S]*min-height: 42px/);
+  assert.equal((styles.match(/@media\s*\(max-width:\s*600px\)/g) ?? []).length, 1, "account manager mobile overrides must be consolidated");
+  assert.match(styles, /:global\(body \.app-layout\) \.manager :is\(\.dangerButton, \.dangerSmall, \.secondaryButton\)/);
   assert.match(reference, /Compact, quiet sidebar navigation follows the supplied vertical references/);
   assert.match(reference, /color: #5d5067 !important/);
   assert.match(reference, /color: #e2d7eb !important/);
