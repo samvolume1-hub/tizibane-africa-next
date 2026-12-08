@@ -77,8 +77,9 @@ test("desktop shell matches the reference toolbar and grouped sidebar structure"
   assert.ok(navigationSource.includes('className="tizibane-sidebar"'));
   assert.ok(navigationSource.includes('className="tizibane-nav-groups"'));
   assert.ok(navigationSource.includes('className="tizibane-create-post"'));
-  assert.ok(navigationSource.includes('className="tizibane-profile-trigger"'));
-  assert.ok(navigationSource.includes('className="tizibane-profile-menu"'));
+  assert.ok(navigationSource.includes('href="/home/profile"'));
+  assert.ok(navigationSource.includes('className="tizibane-shell-avatar"'));
+  assert.doesNotMatch(navigationSource, /tizibane-sidebar-profile|tizibane-profile-trigger|tizibane-profile-menu/);
   assert.ok(navigationSource.includes("<NotificationBell />"));
   assert.ok(navigationSource.includes('href="/home/messages"'));
   assert.ok(navigationSource.includes("toggleTheme"));
@@ -124,17 +125,14 @@ test("dropdowns are layered above cards and parent content does not clip them", 
   assert.match(css, /\.app-content :is\(\.post-card, \.event-card, \.module, \.composer, \.feature-activity-row\):has\(\.content-more-menu\[open\]\)[\s\S]*?z-index:\s*6500 !important/);
 });
 
-test("profile and mobile menus dismiss accessibly and restore focus", () => {
+test("the mobile More menu dismisses accessibly and restores focus", () => {
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
 
-  assert.match(source, /aria-expanded=\{profileOpen\}/);
-  assert.match(source, /aria-expanded=\{moreOpen\}/);
-  assert.match(source, /document\.addEventListener\("keydown", handleKeyDown\)/);
-  assert.match(source, /document\.addEventListener\("pointerdown", handlePointerDown\)/);
-  assert.match(source, /profileTriggerRef\.current\?\.focus\(\)/);
-  assert.match(source, /moreTriggerRef\.current\?\.focus\(\)/);
+  assert.match(source, /aria-expanded=\\{moreOpen\\}/);
+  assert.match(source, /document\\.addEventListener\\("keydown", handleKeyDown\\)/);
+  assert.match(source, /document\\.addEventListener\\("pointerdown", handlePointerDown\\)/);
+  assert.match(source, /moreTriggerRef\\.current\\?\\.focus\\(\\)/);
 });
-
 test("administration destinations are only rendered after the platform-admin check", () => {
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const adminItems = navigationGroups.find((group) => group.label === "ADMINISTRATION")?.items ?? [];
