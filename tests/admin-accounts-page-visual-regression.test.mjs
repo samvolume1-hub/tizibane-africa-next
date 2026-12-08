@@ -15,7 +15,7 @@ test("Member Account Management route loads its own stylesheet and explicit rout
 test("the five Light Mode surfaces share one coordinated palette on tablet and desktop", () => {
   assert.match(pageStyles, /\.app-layout\.admin-accounts-layout[\s\S]*?linear-gradient\(135deg, #f4eff8/);
   assert.match(pageStyles, /\.app-content\.admin-accounts-page > \.settings-welcome[\s\S]*?background: linear-gradient\(125deg, #e9e1f1/);
-  assert.match(pageStyles, /\.app-content\.admin-accounts-page \.manager\s*\{[\s\S]*?background: rgba\(242, 237, 247, \.96\)/);
+  assert.match(pageStyles, /\.app-content\.admin-accounts-page\s*>\s*\.manager\s*\{[\s\S]*?background: rgba\(242, 237, 247, \.96\)/);
   assert.match(pageStyles, /\.manager \.managerHeader\s*\{[\s\S]*?background: #e8e0f0/);
   assert.match(pageStyles, /\.manager \.account\s*\{[\s\S]*?background: #f8f5fa/);
 });
