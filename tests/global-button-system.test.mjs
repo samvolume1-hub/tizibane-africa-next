@@ -67,6 +67,13 @@ test("global button sizing preserves full-width opt-in and compact icon geometry
   assert.match(controlSizingCss, /width: 18px !important/);
 });
 
+test("global sizing has a high-specificity bridge over centre-column legacy dimensions", () => {
+  assert.match(controlSizingCss, /\\.app-layout\\.app-layout > \\.app-main\\.app-main > \\.app-content\\.app-content/);
+  assert.match(controlSizingCss, /min-height: var\\(--tz-control-compact-height\\) !important/);
+  assert.match(controlSizingCss, /min-height: var\\(--tz-control-standard-height\\) !important/);
+  assert.match(controlSizingCss, /min-height: var\\(--tz-control-prominent-height\\) !important/);
+});
+
 test("global button sizing preserves 44px touch targets and reduced-motion support", () => {
   assert.match(controlSizingCss, /@media \(pointer: coarse\), \(max-width: 600px\)/);
   assert.match(controlSizingCss, /min-height: 44px !important/);
