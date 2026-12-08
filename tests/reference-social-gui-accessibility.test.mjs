@@ -424,3 +424,11 @@ test("Profile header and section tabs use pure-black readable text on pale surfa
   assert.match(styles, /social-profile-tabs a,[\s\S]*?color: #000000 !important/);
   assert.match(styles, /social-profile-tabs a:hover,[\s\S]*?color: #000000 !important/);
 });
+
+
+test("Profile page top header tab uses pure-black text in both themes", () => {
+  const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const pass = styles.slice(styles.lastIndexOf("Profile page's top header tab"));
+  assert.match(pass, /profile-page-header[\s\S]*?color: #000000 !important/);
+  assert.match(pass, /profile-page-breadcrumb,.profile-page-kicker[\s\S]*?color: #000000 !important/);
+});
