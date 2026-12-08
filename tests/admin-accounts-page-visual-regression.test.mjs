@@ -15,24 +15,33 @@ test("Member Account Management route loads its own stylesheet and explicit rout
 test("the five Light Mode surfaces share one coordinated palette on tablet and desktop", () => {
   assert.match(pageStyles, /\.app-layout\.admin-accounts-layout[\s\S]*?linear-gradient\(135deg, #f4eff8/);
   assert.match(pageStyles, /\.app-content\.admin-accounts-page > \.settings-welcome[\s\S]*?background: linear-gradient\(125deg, #e9e1f1/);
-  assert.match(pageStyles, /\.app-content\.admin-accounts-page\s*>\s*\.manager\s*\{[\s\S]*?background: rgba\(242, 237, 247, \.96\)/);
-  assert.match(pageStyles, /\.manager \.managerHeader\s*\{[\s\S]*?background: #e8e0f0/);
-  assert.match(pageStyles, /\.manager \.account\s*\{[\s\S]*?background: #f8f5fa/);
+  assert.match(pageStyles, /\.app-content\.admin-accounts-page\s*>\s*\[class\*="manager"\]\s*\{[\s\S]*?background: rgba\(242, 237, 247, \.96\)/);
+  assert.match(pageStyles, /\[class\*="manager"\]\s+\[class\*="managerHeader"\]\s*\{[\s\S]*?background: #e8e0f0/);
+  assert.match(pageStyles, /\[class\*="manager"\]\s+\[class\*="account"\]\s*\{[\s\S]*?background: #f8f5fa/);
+});
+
+test("global page styles correctly reach CSS Module-generated account manager classes", () => {
+  assert.match(pageStyles, /\[class\*="manager"\]/);
+  assert.match(pageStyles, /\[class\*="managerHeader"\]/);
+  assert.match(pageStyles, /\[class\*="accountCopy"\]/);
+  assert.match(pageStyles, /\[class\*="account"\]/);
+  assert.match(pageStyles, /\[class\*="protected"\]/);
+  assert.doesNotMatch(pageStyles, /(?<![\w-])\.manager(?:Header)?\b/);
 });
 
 test("Light Mode names, emails, dates and administrator-only labels have readable contrast", () => {
-  assert.match(pageStyles, /\.accountCopy strong\s*\{[\s\S]*?color: #302638 !important/);
-  assert.match(pageStyles, /\.accountCopy span\s*\{[\s\S]*?color: #51465d !important/);
-  assert.match(pageStyles, /\.accountCopy small\s*\{[\s\S]*?color: #62576b !important/);
-  assert.match(pageStyles, /\.managerHeader \.eyebrow\s*\{[\s\S]*?color: #674879 !important/);
+  assert.match(pageStyles, /\[class\*="accountCopy"\]\s+strong\s*\{[\s\S]*?color: #302638 !important/);
+  assert.match(pageStyles, /\[class\*="accountCopy"\]\s+span\s*\{[\s\S]*?color: #51465d !important/);
+  assert.match(pageStyles, /\[class\*="accountCopy"\]\s+small\s*\{[\s\S]*?color: #62576b !important/);
+  assert.match(pageStyles, /\[class\*="managerHeader"\] \.eyebrow\s*\{[\s\S]*?color: #674879 !important/);
 });
 
 test("Dark Mode keeps the same hierarchy with bright text on deep surfaces", () => {
   assert.match(pageStyles, /html\[data-theme="dark"\][\s\S]*?\.admin-accounts-layout[\s\S]*?#191522/);
-  assert.match(pageStyles, /html\[data-theme="dark"\][\s\S]*?\.manager\s*\{[\s\S]*?background: rgba\(42, 34, 54, \.96\)/);
-  assert.match(pageStyles, /html\[data-theme="dark"\][\s\S]*?\.managerHeader\s*\{[\s\S]*?background: #342a43/);
-  assert.match(pageStyles, /html\[data-theme="dark"\][\s\S]*?\.account\s*\{[\s\S]*?background: #393047/);
-  assert.match(pageStyles, /\.accountCopy strong[\s\S]*?color: #fff !important/);
+  assert.match(pageStyles, /html\[data-theme="dark"\][\s\S]*?\[class\*="manager"\]\s*\{[\s\S]*?background: rgba\(42, 34, 54, \.96\)/);
+  assert.match(pageStyles, /html\[data-theme="dark"\][\s\S]*?\[class\*="managerHeader"\]\s*\{[\s\S]*?background: #342a43/);
+  assert.match(pageStyles, /html\[data-theme="dark"\][\s\S]*?\[class\*="account"\]\s*\{[\s\S]*?background: #393047/);
+  assert.match(pageStyles, /\[class\*="accountCopy"\]\s+strong[\s\S]*?color: #fff !important/);
 });
 
 test("approved small-phone GUI at 600px and below is completely excluded from the overrides", () => {
