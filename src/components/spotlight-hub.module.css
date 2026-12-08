@@ -408,3 +408,31 @@
   background: #1e3b2b !important;
   border-color: #548d69 !important;
 }
+
+
+/* Compact Spotlight actions: keep the page controls visually secondary and tidy.
+   Mobile tap targets remain comfortably usable; only button chrome is reduced. */
+:global(body .app-layout) .spotlight :is(
+  .submitButton,.refreshStatus,.spotlightShareTrigger,.officialFeatureLink,
+  .providerActions a,.providerActionDisabled,.embedUnavailable button
+) {
+  min-height: 34px !important;
+  padding: 6px 11px !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  box-shadow: 0 2px 6px rgba(45, 23, 59, .12) !important;
+}
+:global(body .app-layout) .spotlight .spotlightSharePanel :is(a,button) {
+  min-height: 30px !important;
+  padding: 5px 9px !important;
+  font-size: 10px !important;
+}
+@media (max-width: 640px) {
+  :global(body .app-layout) .spotlight :is(
+    .submitButton,.refreshStatus,.spotlightShareTrigger,.officialFeatureLink,
+    .providerActions a,.providerActionDisabled,.embedUnavailable button
+  ) {
+    min-height: 40px !important;
+    padding: 7px 12px !important;
+  }
+}
