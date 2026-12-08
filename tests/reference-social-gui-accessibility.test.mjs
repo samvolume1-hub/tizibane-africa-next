@@ -408,18 +408,16 @@ test("Activity groups Stories and FUNZONE; Spotlight groups business, announceme
   assert.match(items, /label: "Spotlight"/);
 });
 
-test("Log out is the separated final action in desktop and mobile account menus", () => {
+test("Log out remains the separated final action in the mobile More account panel", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const header = navigation.slice(navigation.indexOf("<header"), navigation.indexOf("</header>"));
-  const profileMenu = navigation.slice(navigation.indexOf("const profileMenu"), navigation.indexOf("const renderNavigationItem"));
+  const accountPanel = navigation.slice(navigation.indexOf('className="tizibane-mobile-account-group"'));
   assert.doesNotMatch(header, /Log out|signOut/);
-  assert.match(profileMenu, /className="tizibane-account-menu-signout"/);
-  assert.match(profileMenu, /className="tizibane-signout-button danger"/);
-  assert.ok(profileMenu.indexOf("Settings &amp; Privacy") < profileMenu.indexOf("Log out"));
-  assert.match(navigation, /className="tizibane-mobile-account-group"/);
-  assert.doesNotMatch(navigation, /tizibane-sidebar-signout|tizibane-mobile-signout/);
+  assert.match(accountPanel, /className="tizibane-account-menu-signout"/);
+  assert.match(accountPanel, /className="tizibane-signout-button danger"/);
+  assert.ok(accountPanel.indexOf("Settings &amp; Privacy") < accountPanel.indexOf("Log out"));
+  assert.doesNotMatch(navigation, /tizibane-sidebar-profile|tizibane-profile-menu|profileOpen/);
 });
-
 test("Profile header and section tabs use pure-black readable text on pale surfaces", () => {
   const styles = readFileSync(resolve(root, "src/app/globals.css"), "utf8");
   assert.match(styles, /social-profile-tabs a,[\s\S]*?color: #000000 !important/);
