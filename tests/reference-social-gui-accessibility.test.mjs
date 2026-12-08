@@ -370,8 +370,7 @@ test("authenticated sidebar uses one continuous purple glass rail in both themes
   assert.match(pass, /linear-gradient\(155deg, rgba\(137, 111, 190, \.98\)[\s\S]*?rgba\(88, 69, 139, \.99\)/);
   assert.match(pass, /html\[data-theme="dark"\][\s\S]*?linear-gradient\(155deg, rgba\(76, 62, 125, \.99\)[\s\S]*?rgba\(39, 35, 77, 1\)/);
   assert.match(pass, /\.tizibane-nav-group-title[\s\S]*?color: #fbf8ff !important/);
-  assert.match(pass, /\.tizibane-profile-copy strong[\s\S]*?color: #30213f !important/);
-  assert.match(pass, /\.tizibane-profile-copy small[\s\S]*?color: #f3eaff !important/);
+  assert.doesNotMatch(styles, /tizibane-sidebar-profile|tizibane-profile-copy|tizibane-profile-destination|tizibane-profile-menu/);
   assert.match(pass, /\.tizibane-sidebar-foot[\s\S]*?border-color: rgba\(245, 235, 255, \.30\)/);
   assert.match(pass, /@media \(max-width: 820px\)[\s\S]*?background: transparent !important/);
   assert.match(pass, /\.tizibane-nav-group-links \.tizibane-nav-link/);
