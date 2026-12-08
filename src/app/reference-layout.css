@@ -2312,7 +2312,7 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
 /* Account-management records use pale glass panels in both themes. Pin their
    typography to dark ink and keep destructive actions compact and touchable. */
 body .app-layout:has(> .tizibane-shell-topbar) .app-content.admin-accounts-page
-:is(article, li, [data-account-row], [data-account-id], .account-row, .admin-account-row, .admin-user-row):has(> button) {
+:is(article, li, div, [data-account-row], [data-account-id], .account-row, .admin-account-row, .admin-user-row):has(> button) {
   border: 1px solid rgba(127, 102, 155, .25) !important;
   border-radius: 14px !important;
   color: #302638 !important;
@@ -2320,14 +2320,14 @@ body .app-layout:has(> .tizibane-shell-topbar) .app-content.admin-accounts-page
   box-shadow: 0 5px 16px rgba(72, 49, 91, .07), 0 1px 0 rgba(255,255,255,.92) inset !important;
 }
 body .app-layout:has(> .tizibane-shell-topbar) .app-content.admin-accounts-page
-:is(article, li, [data-account-row], [data-account-id], .account-row, .admin-account-row, .admin-user-row):has(> button)
+:is(article, li, div, [data-account-row], [data-account-id], .account-row, .admin-account-row, .admin-user-row):has(> button)
 :is(h1,h2,h3,h4,strong,b,p,small,span,time,label,div) {
   color: #302638 !important;
   -webkit-text-fill-color: #302638 !important;
   text-shadow: none !important;
 }
 body .app-layout:has(> .tizibane-shell-topbar) .app-content.admin-accounts-page
-:is(article, li, [data-account-row], [data-account-id], .account-row, .admin-account-row, .admin-user-row) > button {
+:is(article, li, div, [data-account-row], [data-account-id], .account-row, .admin-account-row, .admin-user-row) > button {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -2349,13 +2349,13 @@ body .app-layout:has(> .tizibane-shell-topbar) .app-content.admin-accounts-page
   white-space: nowrap !important;
 }
 html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .app-content.admin-accounts-page
-:is(article, li, [data-account-row], [data-account-id], .account-row, .admin-account-row, .admin-user-row):has(> button) {
+:is(article, li, div, [data-account-row], [data-account-id], .account-row, .admin-account-row, .admin-user-row):has(> button) {
   border-color: rgba(127, 102, 155, .30) !important;
   color: #302638 !important;
   background: rgba(246, 239, 251, .96) !important;
 }
 html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .app-content.admin-accounts-page
-:is(article, li, [data-account-row], [data-account-id], .account-row, .admin-account-row, .admin-user-row):has(> button)
+:is(article, li, div, [data-account-row], [data-account-id], .account-row, .admin-account-row, .admin-user-row):has(> button)
 :is(h1,h2,h3,h4,strong,b,p,small,span,time,label,div) {
   color: #302638 !important;
   -webkit-text-fill-color: #302638 !important;
