@@ -175,7 +175,7 @@ body:not(.tizibane-call-active) .app-layout :is(.btn-block, .button-block) {
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button:not([role="switch"]),
   .btn,
-  a[role="button],
+  a[role="button"],
   [role="button"]:not([role="switch"]),
   [role="menuitem"],
   details > summary,
@@ -235,7 +235,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   button,
   .btn,
   a[role="button"],
-  [role="button]
+  [role="button"]
 ):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
   width: var(--tz-control-standard-height) !important;
   min-width: var(--tz-control-standard-height) !important;
@@ -269,7 +269,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     button,
     .btn,
     a[role="button"],
-    [role="button]
+    [role="button"]
   ):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
     width: 44px !important;
     min-width: 44px !important;
