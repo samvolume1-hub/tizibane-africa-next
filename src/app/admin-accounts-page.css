@@ -1,0 +1,173 @@
+/* Desktop and tablet only. The approved small-phone GUI (<=600px) is
+   intentionally untouched; larger layouts inherit its visual language. */
+@media (min-width: 601px) {
+  /* Route-only canvas: no shared tokens or global page backgrounds. */
+  body .app-layout.admin-accounts-layout {
+    background:
+      radial-gradient(ellipse at 76% 8%, rgba(220, 205, 235, .34), transparent 42%),
+      linear-gradient(135deg, #f4eff8 0%, #eee8f4 54%, #f2edf7 100%);
+  }
+
+  /* Section 5 — title banner. */
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > .settings-welcome {
+    color: #302638 !important;
+    background: linear-gradient(125deg, #e9e1f1 0%, #e4daee 100%) !important;
+    border: 1px solid #d5c8e1 !important;
+    box-shadow: 0 6px 18px rgba(66, 47, 83, .07), 0 1px 0 rgba(255,255,255,.82) inset !important;
+  }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > .settings-welcome :is(.eyebrow, h1, p) {
+    color: #302638 !important;
+    -webkit-text-fill-color: #302638 !important;
+    text-shadow: none !important;
+  }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > .settings-welcome .eyebrow {
+    color: #694b7e !important;
+    -webkit-text-fill-color: #694b7e !important;
+  }
+
+  /* Sections 2–4 — CSS Module root, header and member rows.
+     Element + class-substring selectors intentionally match the generated
+     account-deletion.module.css class names without relying on build hashes. */
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > section[class*="manager"] {
+    color: #302638 !important;
+    background: rgba(242, 237, 247, .96) !important;
+    border: 1px solid #d8cce3 !important;
+    box-shadow: 0 8px 22px rgba(66, 47, 83, .08), 0 1px 0 rgba(255,255,255,.78) inset !important;
+  }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > section[class*="manager"] > div[class*="managerHeader"] {
+    color: #302638 !important;
+    background: #e8e0f0 !important;
+    border: 1px solid #d3c5df !important;
+    border-radius: 13px !important;
+    box-shadow: 0 2px 8px rgba(66, 47, 83, .045), 0 1px 0 rgba(255,255,255,.74) inset !important;
+  }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > section[class*="manager"] > div[class*="managerHeader"] :is(h2, p) {
+    color: #302638 !important;
+    -webkit-text-fill-color: #302638 !important;
+    text-shadow: none !important;
+  }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > section[class*="manager"] > div[class*="managerHeader"] span[class*="eyebrow"] {
+    color: #674879 !important;
+    -webkit-text-fill-color: #674879 !important;
+  }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > section[class*="manager"] > label {
+    color: #302638 !important;
+    -webkit-text-fill-color: #302638 !important;
+  }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page article[class*="account"] {
+    color: #302638 !important;
+    background: #f8f5fa !important;
+    border: 1px solid #d9cee3 !important;
+    box-shadow: 0 3px 10px rgba(66, 47, 83, .045), 0 1px 0 rgba(255,255,255,.88) inset !important;
+  }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page div[class*="accountCopy"] strong {
+    color: #302638 !important;
+    -webkit-text-fill-color: #302638 !important;
+  }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page div[class*="accountCopy"] span {
+    color: #51465d !important;
+    -webkit-text-fill-color: #51465d !important;
+  }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page div[class*="accountCopy"] small {
+    color: #62576b !important;
+    -webkit-text-fill-color: #62576b !important;
+    opacity: 1 !important;
+  }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page span[class*="protected"] {
+    color: #245b32 !important;
+    -webkit-text-fill-color: #245b32 !important;
+    background: #e7f2e9 !important;
+  }
+
+  /* Preserve existing compact action dimensions and semantic button colours. */
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page button[class*="secondaryButton"] { min-height: 36px !important; }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page button[class*="dangerSmall"] { min-height: 34px !important; }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page button[class*="dangerButton"] { min-height: 42px !important; }
+
+  /* Section 1 — desktop sidebar remains distinct but joins the lavender family. */
+  @media (min-width: 821px) {
+    body .app-layout.admin-accounts-layout > .tizibane-sidebar {
+      color: #fff !important;
+      background: linear-gradient(155deg, #9c89b5 0%, #89769f 52%, #79678f 100%) !important;
+      border-right: 1px solid rgba(226, 215, 239, .42) !important;
+      box-shadow: 7px 0 22px rgba(55, 39, 76, .12), 0 1px 0 rgba(255,255,255,.20) inset !important;
+    }
+    body .app-layout.admin-accounts-layout > .tizibane-sidebar .tizibane-nav-group-title,
+    body .app-layout.admin-accounts-layout > .tizibane-sidebar .tizibane-nav-link,
+    body .app-layout.admin-accounts-layout > .tizibane-sidebar .tizibane-nav-icon {
+      color: #fbf8ff !important;
+      -webkit-text-fill-color: #fbf8ff !important;
+    }
+    html[data-theme="dark"] body .app-layout.admin-accounts-layout > .tizibane-sidebar {
+      color: #f8f3ff !important;
+      background: linear-gradient(155deg, #493b59 0%, #3d314d 54%, #342a43 100%) !important;
+      border-right-color: rgba(208, 190, 229, .22) !important;
+      box-shadow: 8px 0 26px rgba(0,0,0,.24), 0 1px 0 rgba(255,255,255,.08) inset !important;
+    }
+  }
+
+  /* Dark Mode — same five-section hierarchy, deep plum-lavender surfaces. */
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout {
+    background:
+      radial-gradient(ellipse at 76% 8%, rgba(105, 78, 132, .16), transparent 44%),
+      linear-gradient(135deg, #191522 0%, #211a2c 55%, #1b1625 100%) !important;
+  }
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > .settings-welcome {
+    color: #f7f1fb !important;
+    background: linear-gradient(125deg, #352b43 0%, #3d304c 100%) !important;
+    border-color: #594768 !important;
+    box-shadow: 0 8px 22px rgba(0,0,0,.22), 0 1px 0 rgba(255,255,255,.08) inset !important;
+  }
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > .settings-welcome :is(.eyebrow, h1, p) {
+    color: #f7f1fb !important;
+    -webkit-text-fill-color: #f7f1fb !important;
+  }
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > .settings-welcome .eyebrow {
+    color: #e0c8f3 !important;
+    -webkit-text-fill-color: #e0c8f3 !important;
+  }
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > section[class*="manager"] {
+    color: #f7f1fb !important;
+    background: rgba(42, 34, 54, .96) !important;
+    border-color: #51415f !important;
+    box-shadow: 0 10px 26px rgba(0,0,0,.24), 0 1px 0 rgba(255,255,255,.06) inset !important;
+  }
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > section[class*="manager"] > div[class*="managerHeader"] {
+    color: #f7f1fb !important;
+    background: #342a43 !important;
+    border-color: #594768 !important;
+    box-shadow: 0 2px 9px rgba(0,0,0,.16), 0 1px 0 rgba(255,255,255,.06) inset !important;
+  }
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > section[class*="manager"] > div[class*="managerHeader"] :is(h2, p) {
+    color: #f7f1fb !important;
+    -webkit-text-fill-color: #f7f1fb !important;
+  }
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > section[class*="manager"] > div[class*="managerHeader"] span[class*="eyebrow"] {
+    color: #e0c8f3 !important;
+    -webkit-text-fill-color: #e0c8f3 !important;
+  }
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > section[class*="manager"] > label {
+    color: #f7f1fb !important;
+    -webkit-text-fill-color: #f7f1fb !important;
+  }
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page article[class*="account"] {
+    color: #f7f1fb !important;
+    background: #393047 !important;
+    border-color: #5a4a68 !important;
+    box-shadow: 0 3px 11px rgba(0,0,0,.18), 0 1px 0 rgba(255,255,255,.06) inset !important;
+  }
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page div[class*="accountCopy"] strong {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page div[class*="accountCopy"] span,
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page div[class*="accountCopy"] small {
+    color: #d4c7df !important;
+    -webkit-text-fill-color: #d4c7df !important;
+  }
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page span[class*="protected"] {
+    color: #c9f0d1 !important;
+    -webkit-text-fill-color: #c9f0d1 !important;
+    background: #254331 !important;
+  }
+}
