@@ -12,7 +12,7 @@ test("the authenticated Spotlight route mounts the intended hub component", asyn
 
 test("no globally imported stylesheet can override Spotlight through page-ID selectors", async () => {
   const layout = await read("src/app/layout.tsx");
-  const imports = [...layout.matchAll(/import\\s+["']\\.\\/([^"']+\\.css)["'];/g)].map((match) => match[1]);
+  const imports = [...layout.matchAll(/import\s+["']\.\/([^"']+\.css)["'];/g)].map((match) => match[1]);
   assert.ok(imports.includes("theme.css"));
   assert.ok(imports.includes("text-contrast-overrides.css"));
   for (const file of imports) {
