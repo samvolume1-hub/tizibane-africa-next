@@ -21,14 +21,16 @@
 }
 
 .homePostCard :global(.content-more-menu > summary) {
-  display: grid;
-  width: 44px;
+  display: inline-flex;
+  width: fit-content;
   min-width: 44px;
-  height: 44px;
-  min-height: 44px;
-  place-items: center;
-  padding: 0;
-  gap: 0;
+  max-width: 100%;
+  height: 36px;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 11px;
+  gap: 8px;
   list-style: none;
   cursor: pointer;
   border: 1px solid #b78be8 !important;
@@ -36,21 +38,28 @@
   background: linear-gradient(135deg, #713bb0 0%, #4b247b 100%) !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
-  font-size: 0;
-  font-weight: 800;
-  line-height: 1;
-  box-shadow: 0 3px 12px rgba(20, 7, 34, .38);
+  font: 750 11px/1 Inter, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(20, 7, 34, .24);
 }
 
 .homePostCard :global(.content-more-menu > summary::-webkit-details-marker) {
   display: none;
 }
 
-.homePostCard :global(.content-more-menu > summary span) {
+.homePostCard :global(.content-more-menu > summary .content-more-label) {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
-  font-size: 25px;
+  font-size: 11px;
+  font-weight: 750;
   line-height: 1;
+}
+
+.homePostCard :global(.content-more-menu > summary .content-more-icon) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: 19px;
+  line-height: .8;
 }
 
 .homePostCard :global(.content-more-menu > summary:hover),
@@ -184,6 +193,13 @@
 .homePostCard :global(.content-menu-form .danger-action) {
   color: #ffd1d1 !important;
   -webkit-text-fill-color: #ffd1d1 !important;
+}
+
+@media (pointer: coarse), (max-width: 600px) {
+  .homePostCard :global(.content-more-menu > summary) {
+    min-height: 44px;
+    padding-inline: 12px;
+  }
 }
 
 @media (max-width: 540px) {
