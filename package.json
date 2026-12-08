@@ -23,7 +23,8 @@
     "test:refinement": "node --test tests/simple-soft-delightful.test.mjs",
     "test:admin-accounts": "node --test tests/admin-accounts-page-visual-regression.test.mjs",
     "test:light-mode": "node --test tests/light-mode-consistency.test.mjs",
-    "test:desktop-header": "node --test tests/desktop-header-actions.test.mjs"
+    "test:desktop-header": "node --test tests/desktop-header-actions.test.mjs",
+    "test:spotlight-theme": "node --test tests/spotlight-theme-inheritance.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
