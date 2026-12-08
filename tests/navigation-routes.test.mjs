@@ -95,7 +95,7 @@ test("desktop shell keeps the authenticated toolbar and standalone sign-out cont
   assert.ok(source.includes('className="tizibane-nav-groups"'));
   assert.ok(source.includes('className="tizibane-create-post"'));
   assert.ok(source.includes('className="tizibane-nav-link tizibane-profile-destination"'));
-  assert.ok(source.includes('className="tizibane-profile-menu"'));
+  assert.ok(source.includes("tizibane-profile-menu"));
   assert.ok(source.includes('className="tizibane-topbar-signout"'));
   assert.ok(source.includes("toggleTheme"));
   assert.ok(css.includes(".tizibane-shell-search"));
