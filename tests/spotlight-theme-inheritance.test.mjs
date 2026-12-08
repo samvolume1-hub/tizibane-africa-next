@@ -10,6 +10,15 @@ test("Spotlight no longer forces a light browser color scheme", async () => {
   assert.match(css, /:global\(html\[data-theme="dark"\]\) \.spotlight\s*\{/);
 });
 
+test("Spotlight theme inheritance applies at every viewport, outside responsive layout overrides", async () => {
+  for (const path of ["src/components/spotlight-hub.module.css", "src/components/spotlight-vertical-feed.module.css"]) {
+    const css = await read(path);
+    const lastMediaRule = css.lastIndexOf("@media");
+    const themeRules = css.lastIndexOf(':global(html[data-theme="dark"])');
+    assert.ok(themeRules > lastMediaRule, path + " dark theme rules must apply independently of viewport breakpoints");
+  }
+});
+
 test("Spotlight hub surfaces and controls consume shared application theme tokens in dark mode", async () => {
   const css = await read("src/components/spotlight-hub.module.css");
   for (const token of ["--tz-surface", "--tz-surface-raised", "--tz-surface-solid", "--tz-border", "--tz-text", "--tz-muted", "--tz-accent-soft", "--tz-shadow"]) {
