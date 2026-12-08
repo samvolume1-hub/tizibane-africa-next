@@ -227,7 +227,7 @@ export function CommunityNavigation({ active }: { active: string }) {
           <form action={signOut} className="tizibane-topbar-signout">
             <button type="submit" className="tizibane-signout-button">
               <span aria-hidden="true">↪</span>
-              <span>Sign out</span>
+              <span>Log out</span>
             </button>
           </form>
         </div>
@@ -256,8 +256,14 @@ export function CommunityNavigation({ active }: { active: string }) {
           }}
         >
           <NavigationIcon name="profile" className="tizibane-nav-icon" />
-          <span>My Profile</span>
-          <span className="tizibane-profile-chevron" aria-hidden="true">{profileOpen ? "⌃" : "⌄"}</span>
+          <span className="tizibane-profile-button-copy">
+            <strong>My Profile</strong>
+            <small>View profile and account</small>
+          </span>
+          <span className="tizibane-profile-chevron" aria-hidden="true">
+            <span className="tizibane-profile-action-label">OPEN</span>
+            <span>{profileOpen ? "⌃" : "⌄"}</span>
+          </span>
         </button>
         {profileOpen && profileMenu("tizibane-profile-menu-desktop")}
 
