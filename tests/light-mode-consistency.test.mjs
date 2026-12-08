@@ -45,7 +45,18 @@ test("existing responsive geometry, component sizing and navigation placement ar
     "grid-template-rows", "flex", "order", "inset", "top", "right", "bottom", "left"
   ]);
   parsed.walkDecls((decl) => assert.ok(!forbidden.has(decl.prop), "Unexpected geometry declaration: " + decl.prop));
-  assert.doesNotMatch(css, /@media/);
+  assert.match(css, /@media\\s*\\(min-width:\\s*541px\\)/);
+  const rootRules = parsed.nodes.filter((node) => node.type === "rule");
+  assert.equal(rootRules.length, 0, "All Light Mode overrides must remain inside the 541px+ guard");
+  assert.doesNotMatch(css, /\\.mobile-bottom-nav\\s+a\\[aria-current/);
+});
+
+test("small-phone screens are completely excluded and mobile navigation is never targeted", () => {
+  const parsed = postcss.parse(css, { from: cssPath });
+  const guards = parsed.nodes.filter((node) => node.type === "atrule" && node.name === "media");
+  assert.equal(guards.length, 1);
+  assert.equal(guards[0].params, "(min-width: 541px)");
+  assert.doesNotMatch(css, /mobile-bottom-nav|tizibane-mobile-link|mobile-bar/);
 });
 
 test("TIZIBANE typography is Lora Bold for headings and Inter for interface copy", () => {
