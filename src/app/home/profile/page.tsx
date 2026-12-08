@@ -76,7 +76,7 @@ export default async function ProfilePage({
     <main className="app-layout profile-page">
       <CommunityNavigation active="profile" />
       <section className="app-main">
-        <header className="topbar"><Link href="/home" className="back-link">← Community home</Link><span className="muted">ACCOUNT PROFILE</span></header>
+        <header className="topbar profile-page-header" aria-label="Profile page navigation"><Link href="/home" className="back-link profile-page-breadcrumb">← Community home</Link><span className="profile-page-kicker">ACCOUNT PROFILE</span></header>
         <div className="app-content">
           <section className="profile-cover-preview profile-cover-shared profile-page-hero social-profile-cover-shell" aria-label="My Profile">
             {avatarUrl ? <img src={avatarUrl} alt="Profile hero" className="profile-cover-image" /> : <div className="profile-cover-placeholder" />}
