@@ -51,7 +51,7 @@ test("Spotlight root and containing page canvas use the dark palette", async () 
   assert.match(css, /:global\(html\[data-theme="dark"\]\) \.spotlight\s*\{[\s\S]*?background:\s*#21182a\s*!important/i);
   const theme = await read("src/app/theme.css");
   assert.match(theme, /html\[data-theme="dark"\] \.app-layout \.app-content:has\(#tizibane-spotlight-page\)\s*\{[\s\S]*?background:\s*#21182a\s*!important/i);
-  assert.match(css, /\) :is\([\s\S]*?background:\s*#2a2033\s*!important/i);
+  assert.match(css, /\.spotlight :is\([\s\S]*?background:\s*#2a2033\s*!important/i);
 });
 test("Spotlight hub uses one explicit dark palette for publication surfaces and controls", async () => {
   const css = await read("src/components/spotlight-hub.module.css");
