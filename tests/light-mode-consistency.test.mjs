@@ -12,10 +12,11 @@ const cssPath = "src/app/light-mode-consistency.css";
 const css = readFileSync(resolve(root, cssPath), "utf8");
 const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 
-test("final Light Mode layer loads after all shared and route-level styles", () => {
+test("Light Mode layer loads after shared styles and before responsive navigation overrides", () => {
   const imports = [...layout.matchAll(/import ["']\.\/([^"']+\.css)["'];/g)].map((match) => match[1]);
-  assert.equal(imports.at(-1), "light-mode-consistency.css");
+  assert.equal(imports.at(-1), "responsive-navigation-actions.css");
   assert.ok(imports.indexOf("light-mode-consistency.css") > imports.indexOf("admin-accounts-page.css"));
+  assert.ok(imports.indexOf("responsive-navigation-actions.css") > imports.indexOf("light-mode-consistency.css"));
   assert.ok(imports.includes("liquid-glass-theme.css"));
   assert.ok(imports.includes("reference-layout.css"));
 });
