@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
-import { signOut } from "@/app/auth-actions";
 import { NavigationIcon } from "@/components/navigation-icon";
 import { NotificationBell } from "@/components/notification-bell";
 import { createClient } from "@/lib/supabase/client";
@@ -18,20 +17,15 @@ function initialsFromName(name: string) {
 export function CommunityNavigation({ active }: { active: string }) {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
-  const [confirmSignOut, setConfirmSignOut] = useState(false);
   const [memberName, setMemberName] = useState("Community Member");
   const [memberInitials, setMemberInitials] = useState("TM");
   const [isPlatformAdmin, setIsPlatformAdmin] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const navigationRef = useRef<HTMLElement>(null);
   const moreTriggerRef = useRef<HTMLButtonElement>(null);
-  const profileTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMoreOpen(false);
-    setProfileOpen(false);
-    setConfirmSignOut(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -73,23 +67,17 @@ export function CommunityNavigation({ active }: { active: string }) {
   }, []);
 
   useEffect(() => {
-    if (!moreOpen && !profileOpen) return;
+    if (!moreOpen) return;
     const handlePointerDown = (event: PointerEvent) => {
       if (event.target instanceof Node && !navigationRef.current?.contains(event.target) && !moreTriggerRef.current?.contains(event.target)) {
         setMoreOpen(false);
-        setProfileOpen(false);
-        setConfirmSignOut(false);
       }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       event.preventDefault();
-      const restoreProfileFocus = profileOpen;
       setMoreOpen(false);
-      setProfileOpen(false);
-      setConfirmSignOut(false);
-      if (restoreProfileFocus) profileTriggerRef.current?.focus();
-      else moreTriggerRef.current?.focus();
+      moreTriggerRef.current?.focus();
     };
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
@@ -97,7 +85,7 @@ export function CommunityNavigation({ active }: { active: string }) {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [moreOpen, profileOpen]);
+  }, [moreOpen]);
 
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
@@ -149,7 +137,6 @@ export function CommunityNavigation({ active }: { active: string }) {
             aria-controls="tizibane-more-destinations"
             onClick={() => {
               setMoreOpen((value) => !value);
-              setProfileOpen(false);
             }}
           >
             <NavigationIcon name="more" />
@@ -159,43 +146,6 @@ export function CommunityNavigation({ active }: { active: string }) {
       </header>
 
       <aside ref={navigationRef} className="tizibane-sidebar" aria-label="TIZIBANE navigation">
-        <div className="tizibane-sidebar-profile">
-          <button
-            ref={profileTriggerRef}
-            type="button"
-            className="tizibane-profile-trigger"
-            aria-haspopup="true"
-            aria-expanded={profileOpen}
-            aria-controls="tizibane-profile-menu"
-            onClick={() => {
-              setProfileOpen((value) => !value);
-              setMoreOpen(false);
-            }}
-          >
-            <span className="tizibane-profile-avatar">{memberInitials}</span>
-            <span className="tizibane-profile-copy">
-              <strong>Welcome back</strong>
-              <small>{memberName}</small>
-            </span>
-            <span className="tizibane-profile-chevron" aria-hidden="true">⌄</span>
-          </button>
-          {profileOpen && (
-            <div className="tizibane-profile-menu" id="tizibane-profile-menu">
-              <Link href="/home/profile" onClick={() => setProfileOpen(false)}>My Profile</Link>
-              <Link href="/home/settings" onClick={() => setProfileOpen(false)}>Settings</Link>
-              {confirmSignOut ? (
-                <div className="tizibane-signout-confirm" role="group" aria-label="Confirm sign out">
-                  <span>Are you sure you want to sign out?</span>
-                  <form action={signOut}><button type="submit">Yes, sign out</button></form>
-                  <button type="button" onClick={() => setConfirmSignOut(false)}>Cancel</button>
-                </div>
-              ) : (
-                <button type="button" onClick={() => setConfirmSignOut(true)}>Sign out</button>
-              )}
-            </div>
-          )}
-        </div>
-
         <Link href="/home#post-body" className="tizibane-create-post">
           <span aria-hidden="true">＋</span>
           Create a Post
