@@ -302,6 +302,35 @@ export function CommunityNavigation({ active }: { active: string }) {
               </button>
               {profileOpen && profileMenu("tizibane-profile-menu-mobile", "tizibane-mobile-profile-menu")}
             </div>
+          ) : (item.key === "home" || item.key === "connect") ? (
+            <div className="tizibane-mobile-nav-wrap" key={item.key}>
+              <button
+                type="button"
+                className="tizibane-mobile-link tizibane-mobile-nav-trigger"
+                aria-haspopup="true"
+                aria-expanded={expandedNavigation === item.key}
+                aria-controls={`tizibane-mobile-submenu-${item.key}`}
+                aria-label={item.key === "home" ? "Activity menu" : "Spotlight menu"}
+                onClick={() => {
+                  setExpandedNavigation((value) => value === item.key ? null : item.key);
+                  setProfileOpen(false);
+                  setMoreOpen(false);
+                }}
+              >
+                <NavigationIcon name={item.icon} />
+                <span>{item.label}</span>
+              </button>
+              {expandedNavigation === item.key && (
+                <div className="tizibane-mobile-nav-menu" id={`tizibane-mobile-submenu-${item.key}`}>
+                  {navigationGroups.flatMap((group) => group.items).find((entry) => entry.key === item.key)?.children?.map((child) => (
+                    <Link key={child.label} href={child.href} onClick={() => setExpandedNavigation(null)}>
+                      <NavigationIcon name={child.icon} />
+                      <span>{child.label}</span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           ) : (
             <Link key={item.key} href={item.href} className="tizibane-mobile-link" aria-current={isCurrent(item.key) ? "page" : undefined} aria-label={item.label} title={item.label}>
               <NavigationIcon name={item.icon} />
