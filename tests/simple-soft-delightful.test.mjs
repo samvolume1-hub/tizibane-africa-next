@@ -51,7 +51,7 @@ test("Light Mode uses the approved white-lavender-pale-blue glass palette", () =
     "--tz-surface: rgba(255,255,255,.76)"
   ]) assert.ok(finish.includes(token), "Missing Light Mode token: " + token);
   assert.match(finish, /radial-gradient\(ellipse at 12% 10%/);
-  assert.match(finish, /backdrop-filter: blur\(18px\) saturate\(122%\)/);
+  assert.match(finish, /backdrop-filter: blur\(18px\) saturate\(159%\)/);
 });
 
 test("Dark Mode uses a midnight foundation with luminous blue-violet glass", () => {
@@ -61,7 +61,7 @@ test("Dark Mode uses a midnight foundation with luminous blue-violet glass", () 
   assert.match(finish, /--tz-page-pink: #281744/);
   assert.match(finish, /--tz-surface: rgba\(91, 116, 205, \.18\)/);
   assert.match(finish, /linear-gradient\(135deg, #080d24 0%, #101b40 48%, #17102f 100%\)/);
-  assert.match(theme, /blur\(16px\) saturate\(130%\)/);
+  assert.match(theme, /blur\(24px\) saturate\(179%\)/);
 });
 
 test("both themes preserve tactile buttons, glass cards, keyboard focus and reduced-motion support", () => {
