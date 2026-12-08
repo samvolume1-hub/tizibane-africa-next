@@ -31,3 +31,78 @@
 .confirmPanel h3{margin:0;font-size:18px}
 .confirmActions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 @media(max-width:600px){.zone,.manager{padding:15px}.managerHeader{display:grid}.account{align-items:flex-start;flex-direction:column}.dangerSmall{align-self:flex-start}.confirmActions>*{flex:1}.dangerButton{justify-self:stretch}}
+
+
+/* Admin account manager — compact actions and high-contrast copy on its pale
+   control-centre surface. Keep this page independent of global CTA defaults. */
+.manager {
+  border-color: rgba(130, 105, 155, .24);
+  background: #fff;
+  color: #302638;
+}
+.manager :is(h2, h3, p, label, strong, span, small, li, summary, details) {
+  color: #302638;
+  -webkit-text-fill-color: #302638;
+  text-shadow: none;
+}
+.manager .eyebrow { color: #76558f; -webkit-text-fill-color: #76558f; }
+.managerHeader p { color: #62576a !important; -webkit-text-fill-color: #62576a !important; }
+.account {
+  border-color: rgba(120, 95, 140, .22);
+  background: #f8f6fa;
+}
+.accountCopy strong { color: #34283b !important; -webkit-text-fill-color: #34283b !important; font-size: 13px; }
+.accountCopy span { color: #5f5268 !important; -webkit-text-fill-color: #5f5268 !important; font-size: 12px; }
+.accountCopy small { color: #75697d !important; -webkit-text-fill-color: #75697d !important; opacity: 1; font-size: 11px; }
+.manager .protected { color: #245b32; -webkit-text-fill-color: #245b32; }
+.manager .error { color: #8a1d2c; -webkit-text-fill-color: #8a1d2c; }
+.manager .report,
+.manager .report :is(h3, p, li, summary, h4) { color: #173d22; -webkit-text-fill-color: #173d22; }
+.manager .confirmPanel,
+.manager .confirmPanel :is(h3, p, label, strong) { color: #29191d; -webkit-text-fill-color: #29191d; }
+
+/* Match Create a Post: 42px control height, 12px type, tight horizontal
+   padding and a compact 11px corner. All actions hug their own labels. */
+:global(body .app-layout) .manager .dangerButton,
+:global(body .app-layout) .manager .dangerSmall,
+:global(body .app-layout) .manager .secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  height: auto;
+  padding: 0 12px;
+  border-radius: 11px;
+  font: 700 12px/1.2 Inter, sans-serif;
+  white-space: normal;
+  text-align: center;
+  box-shadow: 0 3px 0 rgba(55, 35, 70, .14), 0 6px 12px rgba(45, 30, 58, .12), 0 1px 0 rgba(255,255,255,.34) inset;
+}
+:global(body .app-layout) .manager .dangerButton,
+:global(body .app-layout) .manager .dangerSmall {
+  border: 1px solid #a93648;
+  background: linear-gradient(145deg, #cf6675, #963244);
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+}
+:global(body .app-layout) .manager .secondaryButton {
+  border: 1px solid #b8a8c5;
+  background: linear-gradient(145deg, #f8f4fb, #e9e1f0);
+  color: #493858;
+  -webkit-text-fill-color: #493858;
+}
+:global(body .app-layout) .manager :is(.dangerButton, .dangerSmall, .secondaryButton):disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+@media(max-width:600px) {
+  :global(body .app-layout) .manager .dangerSmall { align-self: flex-start; }
+  :global(body .app-layout) .manager .confirmActions > :is(.dangerButton, .secondaryButton) {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+}
