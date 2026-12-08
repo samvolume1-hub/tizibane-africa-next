@@ -33,6 +33,7 @@ test("theme toggle keeps the active mode label visible on desktop, tablet and ph
 test("navigation overflow is visibly named More while post overflow is named Post actions", () => {
   assert.match(navigation, /className="tizibane-shell-more-label">More</);
   assert.match(responsive, /\.tizibane-shell-more-label/);
+  assert.match(responsive, /\.tizibane-shell-more\s*\{[\s\S]*?flex: 0 0 auto !important;[\s\S]*?width: auto !important/);
   assert.match(postMenu, /aria-label="Post actions" title="Post actions"/);
   assert.match(postMenu, /className="content-more-label">Post actions</);
   assert.match(postMenuCss, /\.content-more-label/);
