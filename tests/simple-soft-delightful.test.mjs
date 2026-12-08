@@ -71,6 +71,10 @@ test("both themes preserve tactile buttons, glass cards, keyboard focus and redu
   assert.match(theme, /@media \(prefers-reduced-motion:reduce\)/);
 });
 
+test("the mobile bottom navigation remains outside the saturation hover refinement", () => {
+  assert.doesNotMatch(theme, /\.side-nav a,\.mobile-bottom-nav a\s*\):hover/);
+});
+
 test("the theme does not replace responsive layout or navigation geometry", () => {
   assert.doesNotMatch(theme, /grid-template-columns\s*:/);
   assert.doesNotMatch(theme, /display\s*:\s*(?:grid|flex)\s*[;}]/);
