@@ -103,6 +103,8 @@ test("live notification bell is present in the authenticated toolbar at every br
   assert.match(bell, /tizibane:notifications-read/);
   assert.match(css, /\.tizibane-shell-topbar \.tizibane-notification-bell/);
   assert.match(css, /\.tizibane-notification-count/);
+  assert.match(css, /\.tizibane-shell-actions > :is\([\s\S]*?\.tizibane-notification-bell/);
+  assert.ok(css.includes(".tizibane-shell-topbar .tizibane-notification-bell { flex-basis: 32px; width: 32px; height: 36px; }"), "The bell must retain compact mobile toolbar sizing");
 });
 
 test("desktop shell keeps account actions inside the profile menu", () => {
