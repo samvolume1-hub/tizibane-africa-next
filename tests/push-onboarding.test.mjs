@@ -34,6 +34,7 @@ test("notification invitation layers above navigation and clears the mobile bott
   assert.match(positioning, /max-height:\s*calc\(100dvh - 112px/);
 });
 
+// Account settings stay in the profile menu; signing out remains a standalone toolbar action.
 test("Settings remain in the profile menu and Log out stays a separate topbar action", () => {
   const navigation = readFileSync("src/components/community-navigation.tsx", "utf8");
   const navigationItems = readFileSync("src/components/navigation-items.ts", "utf8");
