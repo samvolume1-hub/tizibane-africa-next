@@ -61,7 +61,7 @@ test("Spotlight hub uses one explicit dark palette for publication surfaces and 
     const index = selector.indexOf(marker);
     if (index < 0) return false;
     const rest = selector.slice(index + marker.length);
-    return rest.length === 0 || /^\\s|^:/.test(rest);
+    return rest.length === 0 || /^\s|^:/.test(rest);
   };
   const genericDarkRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(rule =>
     rule[1].includes(':global(html[data-theme="dark"])') && !isRootSpotlightSelector(rule[1])
