@@ -218,3 +218,81 @@
   background: var(--tz-surface-raised) !important;
   border-color: var(--tz-border) !important;
 }
+
+
+/* Dark-mode readability for every in-app Spotlight feed state. Artwork,
+   carousel behavior, page geometry and phone tap targets remain untouched. */
+:global(html[data-theme="dark"]) .feed {
+  color: #ffffff !important;
+}
+:global(html[data-theme="dark"]) .feed :is(
+  .card,.cardTrigger,.cardCopy,.expanded,.storyChoice,.reader,.readerTopline,
+  .readerBody,.readerNote,.premiumInvitation,.topicActions,.storyCount,
+  .storyChoiceNumber,.sourcePending,.unavailableStory
+) {
+  color: #ffffff !important;
+  background: #2a2033 !important;
+  border-color: #725a82 !important;
+}
+:global(html[data-theme="dark"]) .feed :is(
+  .feedIntro h2,.storyListHeading strong,.storyChoiceCopy strong,.readerBody h2,
+  .premiumInvitation strong,.unavailableStory strong,.headline
+) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+:global(html[data-theme="dark"]) .feed :is(
+  .eyebrow,.feedIntro p,.storyListHeading span,.storyChoiceCopy small,
+  .storyChoiceArrow,.storyMeta,.storyMeta time,.expanded>p,.readerEyebrow,
+  .readerTopic,.readerParagraph,.readerNote,.premiumInvitation p,
+  .unavailableStory span,.topicFallback
+) {
+  color: #e0d3e9 !important;
+  -webkit-text-fill-color: #e0d3e9 !important;
+}
+:global(html[data-theme="dark"]) .feed :is(
+  .cardCopy,.expanded,.topicActions,.readerTopline,.readerBody,.premiumInvitation
+) {
+  background: #241a2e !important;
+}
+:global(html[data-theme="dark"]) .feed :is(.topicLabel,.storyCount,.storyChoiceNumber) {
+  color: #f0dcff !important;
+  -webkit-text-fill-color: #f0dcff !important;
+  background: #493451 !important;
+  border-color: #806493 !important;
+}
+:global(html[data-theme="dark"]) .feed :is(
+  .submitLink,.readStory,.navButton,.notificationsLink,.readerClose,
+  .backToStories,.readMoreButton,.premiumButton
+) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: #493451 !important;
+  border-color: #806493 !important;
+  text-shadow: none !important;
+}
+:global(html[data-theme="dark"]) .feed :is(
+  .submitLink:hover,.readStory:hover,.navButton:hover,.notificationsLink:hover,
+  .readerClose:hover,.backToStories:hover,.readMoreButton:hover,.premiumButton:hover
+) {
+  color: #ffffff !important;
+  background: #60466e !important;
+}
+:global(html[data-theme="dark"]) .feed .sourcePending {
+  color: #e0d3e9 !important;
+  background: #30223b !important;
+  border-color: #806493 !important;
+}
+:global(html[data-theme="dark"]) .feed .unavailableStory {
+  color: #fff0c2 !important;
+  background: #493a25 !important;
+  border-color: #a78a53 !important;
+}
+:global(html[data-theme="dark"]) .feed .unavailableStory :is(strong,span,a) {
+  color: #fff0c2 !important;
+  -webkit-text-fill-color: #fff0c2 !important;
+}
+:global(html[data-theme="dark"]) .feed :is(a,button):focus-visible {
+  outline: 3px solid #e4c7ff !important;
+  outline-offset: 3px !important;
+}
