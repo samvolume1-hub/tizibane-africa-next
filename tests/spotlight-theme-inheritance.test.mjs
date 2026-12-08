@@ -39,6 +39,7 @@ test("legacy high-specificity Spotlight overrides are removed from global theme 
   const theme = await read("src/app/theme.css"), contrast = await read("src/app/text-contrast-overrides.css");
   assert.doesNotMatch(theme, /html\[data-theme="dark"\]\s+#tizibane-spotlight-page/);
   assert.doesNotMatch(contrast, /body\s+#tizibane-spotlight-page\s+\[class\*=/);
+  assert.match(globalTheme, /html\[data-theme="dark"\] \.app-layout \.app-content:has\(#tizibane-spotlight-page\)/);
 });
 test("authenticated Spotlight route renders the themed component inside app layout", async () => {
   const route = await read("src/app/home/connect/page.tsx"), hub = await read("src/components/spotlight-hub.tsx");
@@ -47,30 +48,36 @@ test("authenticated Spotlight route renders the themed component inside app layo
 });
 test("Spotlight root and containing page canvas use the dark palette", async () => {
   const css = await read("src/components/spotlight-hub.module.css");
-  assert.match(css, /:global\(html\[data-theme="dark"\] #tizibane-spotlight-page\)\s*\{[\s\S]*?background:\s*#21182a\s*!important/i);
-  assert.match(css, /\.app-content:has\(#tizibane-spotlight-page\)\)\s*\{[\s\S]*?background:\s*#21182a\s*!important/i);
+  assert.match(css, /:global\(html\[data-theme="dark"\]\) \.spotlight\s*\{[\s\S]*?background:\s*#21182a\s*!important/i);
+  const theme = await read("src/app/theme.css");
+  assert.match(theme, /html\[data-theme="dark"\] \.app-layout \.app-content:has\(#tizibane-spotlight-page\)\s*\{[\s\S]*?background:\s*#21182a\s*!important/i);
   assert.match(css, /\) :is\([\s\S]*?background:\s*#2a2033\s*!important/i);
 });
 test("Spotlight hub uses one explicit dark palette for publication surfaces and controls", async () => {
   const css = await read("src/components/spotlight-hub.module.css");
   for (const pattern of [/color:\s*#ffffff\s*!important/i,/color:\s*#e0d3e9\s*!important/i,/background:\s*#493451\s*!important/i,/border-color:\s*#806493\s*!important/i]) assert.match(css, pattern);
+  const isRootSpotlightSelector = selector => {
+    const marker = ':global(html[data-theme="dark"]) .spotlight';
+    const index = selector.indexOf(marker);
+    if (index < 0) return false;
+    const rest = selector.slice(index + marker.length).trimStart();
+    return rest === "" || rest.startsWith(" ") || rest.startsWith(":");
+  };
   const genericDarkRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(rule =>
-    rule[1].includes(':global(html[data-theme="dark"])') &&
-    !rule[1].includes(':global(html[data-theme="dark"] #tizibane-spotlight-page)') &&
-    !rule[1].includes('.spotlight input[type="file"]')
+    rule[1].includes(':global(html[data-theme="dark"])') && !isRootSpotlightSelector(rule[1])
   );
   assert.ok(genericDarkRules.length > 0);
   for (const rule of genericDarkRules) assert.ok(rule[1].includes(":where(:not(#tizibane-spotlight-page *))"));
   const ownedDarkRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(rule =>
-    rule[1].includes(':global(html[data-theme="dark"] #tizibane-spotlight-page)')
+    isRootSpotlightSelector(rule[1])
   );
   assert.ok(ownedDarkRules.length > 0);
   for (const rule of ownedDarkRules) assert.doesNotMatch(rule[2], /var\(--tz-(?:surface|surface-raised|surface-solid|border|text|muted|accent-soft|shadow)\)/);
 });
 test("Spotlight upload previews and form controls remain legible in dark mode", async () => {
   const css = await read("src/components/spotlight-hub.module.css");
-  assert.match(css, /#tizibane-spotlight-page\) \.spotlightUploadPreview\s*\{[^}]*background:\s*#2a2033/i);
-  assert.match(css, /#tizibane-spotlight-page\) \.spotlightUploadPreview span\s*\{[^}]*color:\s*#ffffff/i);
+  assert.match(css, /\.spotlight \.spotlightUploadPreview\s*\{[^}]*background:\s*#2a2033/i);
+  assert.match(css, /\.spotlight \.spotlightUploadPreview span\s*\{[^}]*color:\s*#ffffff/i);
   assert.match(css, /\.inquiryForm textarea/); assert.match(css, /\.spotlightShareUrl/);
 });
 test("Spotlight feed cards, story reader, and topic controls use the explicit dark palette", async () => {
