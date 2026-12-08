@@ -83,3 +83,19 @@ test("Spotlight phone carousels do not auto-advance or animate, while manual con
   const mobileHubCss = hubCss.slice(hubCss.lastIndexOf("@media (max-width: 640px)"));
   assert.match(mobileHubCss, /\.spotlightSharePanel :is\(a,\s*button\)\s*\{\s*min-height:\s*40px\s*!important;/);
 });
+
+
+test("Spotlight dark-mode text and action labels use explicit high-contrast colours", async () => {
+  const hub = await read("src/components/spotlight-hub.module.css");
+  const feed = await read("src/components/spotlight-vertical-feed.module.css");
+  for (const css of [hub, feed]) {
+    assert.match(css, /color:\s*#ffffff\s*!important/i, "primary text and controls must be bright white");
+    assert.match(css, /color:\s*#e0d3e9\s*!important/i, "secondary text must remain clearly readable");
+    assert.match(css, /background:\s*#493451\s*!important/i, "dark-mode action surfaces must not use pale accent fills");
+    assert.match(css, /border-color:\s*#806493\s*!important/i, "dark-mode controls need visible boundaries");
+  }
+  assert.match(hub, /\.spotlight :is\([\s\S]*\.reviewForm label/);
+  assert.match(hub, /\.spotlight :is\([\s\S]*\.spotlightSharePanel a/);
+  assert.match(feed, /\.feed :is\([\s\S]*\.headline/);
+  assert.match(feed, /\.feed :is\([\s\S]*\.readMoreButton/);
+});
