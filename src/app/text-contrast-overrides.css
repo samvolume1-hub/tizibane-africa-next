@@ -129,14 +129,15 @@ html[data-theme="dark"] body .app-layout .messages-page .messages-selected-headi
   -webkit-text-fill-color: #171019 !important;
   font-weight: 900 !important;
   opacity: 1 !important;
-}
-
-/* NOTIFICATIONS — dark purple notification cards need light readable copy.
+}/* NOTIFICATIONS — dark purple notification cards need light readable copy.
    Keep the existing Open link and action buttons untouched. */
+
+
+
 html[data-theme="dark"] body .app-layout.notifications-page .app-content
 .notification-list .notification-card .notification-copy :is(
   p,span,time,strong,li
-) {
+) :where(:not(#tizibane-spotlight-page *)){
   color: #fffaff !important;
   -webkit-text-fill-color: #fffaff !important;
   font-weight: 800 !important;
@@ -144,35 +145,37 @@ html[data-theme="dark"] body .app-layout.notifications-page .app-content
   text-shadow: none !important;
 }
 html[data-theme="dark"] body .app-layout.notifications-page .app-content
-.notification-list .notification-card .notification-copy :is(span,time) {
+.notification-list .notification-card .notification-copy :is(span,time) :where(:not(#tizibane-spotlight-page *)){
   color: #e7d9ef !important;
   -webkit-text-fill-color: #e7d9ef !important;
-}
-
-/* STORIES — correct only the composer and empty-state card copy.
+}/* STORIES — correct only the composer and empty-state card copy.
    The image-backed hero, story photos, More menu and primary action are unchanged. */
-html[data-theme="dark"] body .app-layout .app-content.community-stories-page
-.story-composer :is(h1,h2,h3,h4,p,span,strong,small,label,time,.eyebrow,.field-help) {
-  color: #fffaff !important;
-  -webkit-text-fill-color: #fffaff !important;
-  font-weight: 800 !important;
-  opacity: 1 !important;
-  text-shadow: none !important;
-}
-html[data-theme="dark"] body .app-layout .app-content.community-stories-page
-.empty-state :is(h1,h2,h3,h4,p,span,strong,small) {
-  color: #fffaff !important;
-  -webkit-text-fill-color: #fffaff !important;
-  font-weight: 800 !important;
-  opacity: 1 !important;
-  text-shadow: none !important;
-}
 
-/* MY PROFILE — member identity, field labels and guidance on the dark editor card.
+
+
+html[data-theme="dark"] body .app-layout .app-content.community-stories-page
+.story-composer :is(h1,h2,h3,h4,p,span,strong,small,label,time,.eyebrow,.field-help) :where(:not(#tizibane-spotlight-page *)){
+  color: #fffaff !important;
+  -webkit-text-fill-color: #fffaff !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html[data-theme="dark"] body .app-layout .app-content.community-stories-page
+.empty-state :is(h1,h2,h3,h4,p,span,strong,small) :where(:not(#tizibane-spotlight-page *)){
+  color: #fffaff !important;
+  -webkit-text-fill-color: #fffaff !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}/* MY PROFILE — member identity, field labels and guidance on the dark editor card.
    Form inputs are deliberately excluded so their existing entry-text treatment remains. */
+
+
+
 html[data-theme="dark"] body .app-layout.profile-page .app-content .profile-editor :is(
   h1,h2,h3,h4,p,span,strong,small,label,time,li,.field-help,.muted
-) {
+) :where(:not(#tizibane-spotlight-page *)){
   color: #fffaff !important;
   -webkit-text-fill-color: #fffaff !important;
   font-weight: 800 !important;
@@ -181,115 +184,122 @@ html[data-theme="dark"] body .app-layout.profile-page .app-content .profile-edit
 }
 html[data-theme="dark"] body .app-layout.profile-page .app-content .profile-editor :is(
   .profile-preview span,.field-help,.profile-form .field small
-) {
+) :where(:not(#tizibane-spotlight-page *)){
   color: #e7d9ef !important;
   -webkit-text-fill-color: #e7d9ef !important;
-}
+}/* BLOCKED — only the empty-state copy on this page; other empty states are unaffected. */
 
-/* BLOCKED — only the empty-state copy on this page; other empty states are unaffected. */
+
+
 html[data-theme="dark"] body .app-layout.blocked-members-page .app-content .empty-state :is(
   h1,h2,h3,h4,p,span,strong,small,li
-) {
+) :where(:not(#tizibane-spotlight-page *)){
   color: #fffaff !important;
   -webkit-text-fill-color: #fffaff !important;
   font-weight: 800 !important;
   opacity: 1 !important;
   text-shadow: none !important;
-}
-
-
-/* SETTINGS PAGE ONLY — soften the oversized pink welcome panel and keep the
+}/* SETTINGS PAGE ONLY — soften the oversized pink welcome panel and keep the
    dark-mode choice legible when it is shown inside the light appearance. */
-html[data-theme="light"] body .app-layout .app-content.settings-page .settings-welcome {
+
+
+
+
+html[data-theme="light"] body .app-layout .app-content.settings-page .settings-welcome :where(:not(#tizibane-spotlight-page *)){
   background: linear-gradient(120deg, #eee7f4, #e6dced) !important;
   border-color: #d0bfd9 !important;
 }
-html[data-theme="light"] body .app-layout .app-content.settings-page .settings-welcome :is(h1,p,.eyebrow) {
+html[data-theme="light"] body .app-layout .app-content.settings-page .settings-welcome :is(h1,p,.eyebrow) :where(:not(#tizibane-spotlight-page *)){
   color: #34263d !important;
   -webkit-text-fill-color: #34263d !important;
 }
-html[data-theme="light"] body .app-layout .app-content.settings-page .theme-choice-button:nth-child(2) {
+html[data-theme="light"] body .app-layout .app-content.settings-page .theme-choice-button:nth-child(2) :where(:not(#tizibane-spotlight-page *)){
   background: linear-gradient(135deg, #382044, #24142f) !important;
   border-color: #77518c !important;
   color: #fffaff !important;
 }
-html[data-theme="light"] body .app-layout .app-content.settings-page .theme-choice-button:nth-child(2) :is(strong,small) {
+html[data-theme="light"] body .app-layout .app-content.settings-page .theme-choice-button:nth-child(2) :is(strong,small) :where(:not(#tizibane-spotlight-page *)){
   color: #fffaff !important;
   -webkit-text-fill-color: #fffaff !important;
 }
-html[data-theme="light"] body .app-layout .app-content.settings-page .theme-choice-button:nth-child(2).is-selected {
+html[data-theme="light"] body .app-layout .app-content.settings-page .theme-choice-button:nth-child(2).is-selected :where(:not(#tizibane-spotlight-page *)){
   border: 2px solid #b78bd2 !important;
   background: linear-gradient(135deg, #4a2a5b, #2e1a3d) !important;
-}
+}/* STORIES PAGE ONLY — white labels on the two purple photo/share actions in light mode. */
 
 
-/* STORIES PAGE ONLY — white labels on the two purple photo/share actions in light mode. */
-html[data-theme="light"] body .app-layout .app-content.community-stories-page .story-create-form .photo-picker {
+
+
+html[data-theme="light"] body .app-layout .app-content.community-stories-page .story-create-form .photo-picker :where(:not(#tizibane-spotlight-page *)){
   background: linear-gradient(120deg, #70408a, #4a285f) !important;
   border-color: #8b64a2 !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
-html[data-theme="light"] body .app-layout .app-content.community-stories-page .story-create-form .btn.btn-primary {
+html[data-theme="light"] body .app-layout .app-content.community-stories-page .story-create-form .btn.btn-primary :where(:not(#tizibane-spotlight-page *)){
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   font-weight: 800 !important;
-}
+}/* BLOCKED PAGE ONLY — soften the light-mode hero and empty-state surfaces. */
 
 
-/* BLOCKED PAGE ONLY — soften the light-mode hero and empty-state surfaces. */
-html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .welcome {
+
+
+html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .welcome :where(:not(#tizibane-spotlight-page *)){
   background: linear-gradient(120deg, #eee7f4, #e6dced) !important;
   border-color: #d0bfd9 !important;
 }
-html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .welcome :is(h1,p,.eyebrow) {
+html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .welcome :is(h1,p,.eyebrow) :where(:not(#tizibane-spotlight-page *)){
   color: #34263d !important;
   -webkit-text-fill-color: #34263d !important;
 }
-html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .empty-state {
+html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .empty-state :where(:not(#tizibane-spotlight-page *)){
   background: #f1ebf5 !important;
   border-color: #d8c9e1 !important;
 }
-html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .empty-state :is(h3,p) {
+html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .empty-state :is(h3,p) :where(:not(#tizibane-spotlight-page *)){
   color: #34263d !important;
   -webkit-text-fill-color: #34263d !important;
-}
-
-
-/* MY PROFILE PAGE ONLY — soften the light editor canvas and keep purple photo/save
+}/* MY PROFILE PAGE ONLY — soften the light editor canvas and keep purple photo/save
    actions legible. Inputs stay white for clear form-entry contrast. */
-html[data-theme="light"] body .app-layout.profile-page .app-content .profile-editor {
+
+
+
+
+html[data-theme="light"] body .app-layout.profile-page .app-content .profile-editor :where(:not(#tizibane-spotlight-page *)){
   background: #f2edf6 !important;
   border-color: #d9cce2 !important;
 }
-html[data-theme="light"] body .app-layout.profile-page .app-content .profile-editor .profile-image-picker,
-html[data-theme="light"] body .app-layout.profile-page .app-content .profile-editor .profile-direct-upload .btn-primary,
-html[data-theme="light"] body .app-layout.profile-page .app-content .profile-editor .profile-form .btn {
+html[data-theme="light"] body .app-layout.profile-page .app-content .profile-editor .profile-image-picker:where(:not(#tizibane-spotlight-page *)),
+html[data-theme="light"] body .app-layout.profile-page .app-content .profile-editor .profile-direct-upload .btn-primary:where(:not(#tizibane-spotlight-page *)),
+html[data-theme="light"] body .app-layout.profile-page .app-content .profile-editor .profile-form .btn :where(:not(#tizibane-spotlight-page *)){
   background: linear-gradient(120deg, #70408a, #4a285f) !important;
   border-color: #8b64a2 !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   font-weight: 800 !important;
-}
+}/* PEOPLE DIRECTORY ONLY — restore contrast for member type, location and bio copy. */
 
 
-/* PEOPLE DIRECTORY ONLY — restore contrast for member type, location and bio copy. */
-html[data-theme="dark"] body .app-layout .app-content.people-directory .person-card .person-copy > span,
-html[data-theme="dark"] body .app-layout .app-content.people-directory .person-card .person-copy > p {
+
+
+html[data-theme="dark"] body .app-layout .app-content.people-directory .person-card .person-copy > span:where(:not(#tizibane-spotlight-page *)),
+html[data-theme="dark"] body .app-layout .app-content.people-directory .person-card .person-copy > p :where(:not(#tizibane-spotlight-page *)){
   color: #e7d9ef !important;
   -webkit-text-fill-color: #e7d9ef !important;
   opacity: 1 !important;
   text-shadow: none !important;
-}
-
-
-/* PREMIUM ADVERTISING ONLY — replace stark white light-mode canvases with
+}/* PREMIUM ADVERTISING ONLY — replace stark white light-mode canvases with
    a soft lavender family and keep supporting copy dark and readable. */
+
+
+
+
 html[data-theme="light"] body .app-layout .app-content.premium-content :is(
   .premium-empty-market,.premium-admin-shortcut,.premium-audience-card,
   .premium-package,.premium-process,.premium-steps,.premium-bottom-cta,
   .premium-pricing-note
-) {
+) :where(:not(#tizibane-spotlight-page *)){
   background: #f3edf6 !important;
   border-color: #d9cce2 !important;
   color: #34263d !important;
@@ -298,80 +308,82 @@ html[data-theme="light"] body .app-layout .app-content.premium-content :is(
   .premium-empty-market,.premium-admin-shortcut,.premium-audience-card,
   .premium-package,.premium-process,.premium-steps,.premium-bottom-cta,
   .premium-pricing-note
-) :is(h1,h2,h3,h4,p,span,strong,small,li,b) {
+) :is(h1,h2,h3,h4,p,span,strong,small,li,b) :where(:not(#tizibane-spotlight-page *)){
   color: #34263d !important;
   -webkit-text-fill-color: #34263d !important;
 }
 html[data-theme="light"] body .app-layout .app-content.premium-content .premium-intro :is(
   h1,h2,h3,p,.eyebrow
-) {
+) :where(:not(#tizibane-spotlight-page *)){
   color: #34263d !important;
   -webkit-text-fill-color: #34263d !important;
 }
 html[data-theme="light"] body .app-layout .app-content.premium-content :is(
   .premium-package-note,.premium-pricing-note,.premium-audience-card p,
   .premium-process p,.premium-admin-shortcut small
-) {
+) :where(:not(#tizibane-spotlight-page *)){
   color: #5c4b63 !important;
   -webkit-text-fill-color: #5c4b63 !important;
-}
+}/* COMMUNITY ACTIVITY ONLY — soften the white feed and separate each activity row. */
 
 
-/* COMMUNITY ACTIVITY ONLY — soften the white feed and separate each activity row. */
-html[data-theme="light"] body .app-layout .app-content.community-activity-page .feature-activity-feed {
+
+
+html[data-theme="light"] body .app-layout .app-content.community-activity-page .feature-activity-feed :where(:not(#tizibane-spotlight-page *)){
   background: #f1ebf5 !important;
   border-color: #d8c9e1 !important;
 }
-html[data-theme="light"] body .app-layout .app-content.community-activity-page .feature-activity-row {
+html[data-theme="light"] body .app-layout .app-content.community-activity-page .feature-activity-row :where(:not(#tizibane-spotlight-page *)){
   background: #faf7fb !important;
   border-bottom-color: #d8c9e1 !important;
 }
-html[data-theme="light"] body .app-layout .app-content.community-activity-page .feature-activity-row :is(p,strong,a) {
+html[data-theme="light"] body .app-layout .app-content.community-activity-page .feature-activity-row :is(p,strong,a) :where(:not(#tizibane-spotlight-page *)){
   color: #34263d !important;
   -webkit-text-fill-color: #34263d !important;
 }
-html[data-theme="light"] body .app-layout .app-content.community-activity-page .feature-activity-row time {
+html[data-theme="light"] body .app-layout .app-content.community-activity-page .feature-activity-row time :where(:not(#tizibane-spotlight-page *)){
   color: #6c5b73 !important;
   -webkit-text-fill-color: #6c5b73 !important;
-}
-
-
-/* MESSAGING PAGE ONLY — reduce pink/white glare while preserving two clearly
+}/* MESSAGING PAGE ONLY — reduce pink/white glare while preserving two clearly
    separate rails: the conversation list and the selected-chat workspace. */
-html[data-theme="light"] body .app-layout .app-content.messages-page .messages-titlebar {
+
+
+
+
+html[data-theme="light"] body .app-layout .app-content.messages-page .messages-titlebar :where(:not(#tizibane-spotlight-page *)){
   background: #f4eff7 !important;
   border-color: #ddd0e5 !important;
 }
-html[data-theme="light"] body .app-layout .app-content.messages-page .messages-workspace {
+html[data-theme="light"] body .app-layout .app-content.messages-page .messages-workspace :where(:not(#tizibane-spotlight-page *)){
   background: #eee7f3 !important;
   border-color: #d8c9e1 !important;
 }
-html[data-theme="light"] body .app-layout .app-content.messages-page .messages-sidebar {
+html[data-theme="light"] body .app-layout .app-content.messages-page .messages-sidebar :where(:not(#tizibane-spotlight-page *)){
   background: #f4eff7 !important;
   border-right-color: #d8c9e1 !important;
 }
-html[data-theme="light"] body .app-layout .app-content.messages-page .messages-sidebar .conversation-card {
+html[data-theme="light"] body .app-layout .app-content.messages-page .messages-sidebar .conversation-card :where(:not(#tizibane-spotlight-page *)){
   background: #f8f4fa !important;
   border-bottom-color: #e1d6e8 !important;
 }
-html[data-theme="light"] body .app-layout .app-content.messages-page .messages-sidebar .conversation-card:hover,
-html[data-theme="light"] body .app-layout .app-content.messages-page .messages-sidebar .conversation-card:focus-visible {
+html[data-theme="light"] body .app-layout .app-content.messages-page .messages-sidebar .conversation-card:hover:where(:not(#tizibane-spotlight-page *)),
+html[data-theme="light"] body .app-layout .app-content.messages-page .messages-sidebar .conversation-card:focus-visible :where(:not(#tizibane-spotlight-page *)){
   background: #f0e8f5 !important;
 }
-html[data-theme="light"] body .app-layout .app-content.messages-page .messages-sidebar .conversation-card.is-active {
+html[data-theme="light"] body .app-layout .app-content.messages-page .messages-sidebar .conversation-card.is-active :where(:not(#tizibane-spotlight-page *)){
   background: #e9dcef !important;
   border-left-color: #9565a9 !important;
 }
-html[data-theme="light"] body .app-layout .app-content.messages-page .messages-workspace-live .messages-chat-pane {
+html[data-theme="light"] body .app-layout .app-content.messages-page .messages-workspace-live .messages-chat-pane :where(:not(#tizibane-spotlight-page *)){
   background: #f8f5fa !important;
 }
-html[data-theme="light"] body .app-layout .app-content.messages-page .messages-selected-heading {
+html[data-theme="light"] body .app-layout .app-content.messages-page .messages-selected-heading :where(:not(#tizibane-spotlight-page *)){
   background: #f0e9f4 !important;
   border-bottom-color: #d8c9e1 !important;
 }
 html[data-theme="light"] body .app-layout .app-content.messages-page :is(
   .messages-chat-placeholder,.messages-start-hero,.messages-list-empty,.message-composer
-) {
+) :where(:not(#tizibane-spotlight-page *)){
   background: #f1ebf5 !important;
   border-color: #d8c9e1 !important;
 }
@@ -381,17 +393,18 @@ html[data-theme="light"] body .app-layout .app-content.messages-page :is(
   .messages-chat-placeholder h2,.messages-chat-placeholder p,
   .messages-list-empty strong,.messages-list-empty p,
   .message-composer label,.message-composer .field-help
-) {
+) :where(:not(#tizibane-spotlight-page *)){
   color: #34263d !important;
   -webkit-text-fill-color: #34263d !important;
-}
-
-
-/* HOME PAGE ONLY — dark-theme discovery panels (Featured groups, Coming up,
+}/* HOME PAGE ONLY — dark-theme discovery panels (Featured groups, Coming up,
    Recent activity). Preserve panel geometry and responsive layout; replace
    the light pastel surfaces with layered plum surfaces and readable copy. */
+
+
+
+
 html[data-theme="dark"] body .app-layout .app-content.community-home-page
-:is(.home-mini-section, .home-recent-activity) {
+:is(.home-mini-section, .home-recent-activity) :where(:not(#tizibane-spotlight-page *)){
   background: linear-gradient(145deg, #2b1c36, #211529 72%, #1e1528) !important;
   border-color: #60496f !important;
   color: #fffaff !important;
@@ -399,28 +412,28 @@ html[data-theme="dark"] body .app-layout .app-content.community-home-page
 }
 
 html[data-theme="dark"] body .app-layout .app-content.community-home-page
-:is(.home-mini-section, .home-recent-activity) .home-mini-heading :is(h2, .eyebrow) {
+:is(.home-mini-section, .home-recent-activity) .home-mini-heading :is(h2, .eyebrow) :where(:not(#tizibane-spotlight-page *)){
   color: #fffaff !important;
   -webkit-text-fill-color: #fffaff !important;
   opacity: 1 !important;
 }
 
 html[data-theme="dark"] body .app-layout .app-content.community-home-page
-:is(.home-group-preview, .home-event-preview) {
+:is(.home-group-preview, .home-event-preview) :where(:not(#tizibane-spotlight-page *)){
   background: #30223b !important;
   border-color: #594267 !important;
   color: #fffaff !important;
 }
 
 html[data-theme="dark"] body .app-layout .app-content.community-home-page
-:is(.home-group-preview, .home-event-preview) :is(strong, small, .home-preview-arrow) {
+:is(.home-group-preview, .home-event-preview) :is(strong, small, .home-preview-arrow) :where(:not(#tizibane-spotlight-page *)){
   color: #f5eff9 !important;
   -webkit-text-fill-color: #f5eff9 !important;
   opacity: 1 !important;
 }
 
 html[data-theme="dark"] body .app-layout .app-content.community-home-page
-:is(.home-preview-icon, .home-event-date) {
+:is(.home-preview-icon, .home-event-date) :where(:not(#tizibane-spotlight-page *)){
   background: #493451 !important;
   border-color: #72558a !important;
   color: #f5eff9 !important;
@@ -428,12 +441,12 @@ html[data-theme="dark"] body .app-layout .app-content.community-home-page
 }
 
 html[data-theme="dark"] body .app-layout .app-content.community-home-page
-:is(.home-event-date strong, .home-event-date small) {
+:is(.home-event-date strong, .home-event-date small) :where(:not(#tizibane-spotlight-page *)){
   color: #fffaff !important;
   -webkit-text-fill-color: #fffaff !important;
 }
 
-html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-empty-preview {
+html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-empty-preview :where(:not(#tizibane-spotlight-page *)){
   background: #30223b !important;
   border: 1px solid #594267 !important;
   color: #e0d4eb !important;
@@ -441,26 +454,26 @@ html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-
   opacity: 1 !important;
 }
 
-html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-activity-item {
+html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-activity-item :where(:not(#tizibane-spotlight-page *)){
   border-top-color: #594267 !important;
   color: #f1e8f6 !important;
   -webkit-text-fill-color: #f1e8f6 !important;
   opacity: 1 !important;
 }
 
-html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-activity-item time {
+html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-activity-item time :where(:not(#tizibane-spotlight-page *)){
   color: #d9c9e5 !important;
   -webkit-text-fill-color: #d9c9e5 !important;
   opacity: 1 !important;
 }
 
-html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-activity-dot {
+html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-activity-dot :where(:not(#tizibane-spotlight-page *)){
   color: #e6a5d4 !important;
   -webkit-text-fill-color: #e6a5d4 !important;
   opacity: 1 !important;
 }
 
-html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-view-all {
+html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-view-all :where(:not(#tizibane-spotlight-page *)){
   background: #4a2b5b !important;
   border-color: #b77ac4 !important;
   color: #fffaff !important;
@@ -468,12 +481,12 @@ html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-
   box-shadow: none !important;
 }
 
-html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-view-all:hover {
+html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-view-all:hover :where(:not(#tizibane-spotlight-page *)){
   background: #603873 !important;
   border-color: #d39be0 !important;
 }
 
-html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-view-all:focus-visible {
+html[data-theme="dark"] body .app-layout .app-content.community-home-page .home-view-all:focus-visible :where(:not(#tizibane-spotlight-page *)){
   outline-color: #e6a5d4 !important;
 }
 
@@ -600,41 +613,41 @@ html[data-theme="light"] body .app-layout.blocked-members-page > .app-main > .to
   -webkit-text-fill-color: #514064 !important;
   opacity: 1 !important;
 }
-html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .welcome :is(.eyebrow,h1,p) {
+html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .welcome :is(.eyebrow,h1,p) :where(:not(#tizibane-spotlight-page *)){
   color: #30243d !important;
   -webkit-text-fill-color: #30243d !important;
   text-shadow: none !important;
 }
-html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .empty-state {
+html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .empty-state :where(:not(#tizibane-spotlight-page *)){
   background: linear-gradient(145deg, #eee8f5, #e8e1f0) !important;
   border: 1px solid #d1c4df !important;
   color: #292033 !important;
   box-shadow: 0 10px 26px rgba(58,43,75,.08) !important;
 }
-html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .empty-state :is(h3,p) {
+html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .empty-state :is(h3,p) :where(:not(#tizibane-spotlight-page *)){
   color: #292033 !important;
   -webkit-text-fill-color: #292033 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
-html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .empty-state > .empty-symbol {
+html[data-theme="light"] body .app-layout.blocked-members-page .app-content > .empty-state > .empty-symbol :where(:not(#tizibane-spotlight-page *)){
   color: #665080 !important;
   -webkit-text-fill-color: #665080 !important;
   opacity: 1 !important;
 }
-html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .empty-state {
+html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .empty-state :where(:not(#tizibane-spotlight-page *)){
   background: linear-gradient(145deg, #24182e, #1d1427) !important;
   border: 1px solid #765b87 !important;
   color: #fff !important;
 }
-html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .empty-state :is(h3,p) {
+html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .empty-state :is(h3,p) :where(:not(#tizibane-spotlight-page *)){
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   font-weight: 700 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
-html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .empty-state > .empty-symbol {
+html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .empty-state > .empty-symbol :where(:not(#tizibane-spotlight-page *)){
   color: #e8c4ff !important;
   -webkit-text-fill-color: #e8c4ff !important;
   opacity: 1 !important;
@@ -643,55 +656,57 @@ html[data-theme="dark"] body .app-layout.blocked-members-page > .app-main > .top
   color: #eadcf4 !important;
   -webkit-text-fill-color: #eadcf4 !important;
   opacity: 1 !important;
-}
+}/* BLOCKED MEMBERS ONLY — dark theme finishing pass; light theme remains untouched. */
 
 
-/* BLOCKED MEMBERS ONLY — dark theme finishing pass; light theme remains untouched. */
-html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .welcome {
+
+
+html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .welcome :where(:not(#tizibane-spotlight-page *)){
   background: linear-gradient(125deg, #30213b 0%, #261a32 58%, #21172c 100%) !important;
   border: 1px solid #6c527f !important;
   box-shadow: 0 14px 34px rgba(0,0,0,.28) !important;
 }
-html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .welcome :is(.eyebrow,h1,p) {
+html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .welcome :is(.eyebrow,h1,p) :where(:not(#tizibane-spotlight-page *)){
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
-html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .welcome .eyebrow {
+html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .welcome .eyebrow :where(:not(#tizibane-spotlight-page *)){
   color: #e4c9f6 !important;
   -webkit-text-fill-color: #e4c9f6 !important;
 }
-html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .empty-state {
+html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .empty-state :where(:not(#tizibane-spotlight-page *)){
   background: linear-gradient(145deg, #30213b 0%, #261a32 100%) !important;
   border: 1px solid #765b89 !important;
   box-shadow: 0 12px 30px rgba(0,0,0,.26) !important;
 }
 
-html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .empty-state > .empty-symbol {
+html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .empty-state > .empty-symbol :where(:not(#tizibane-spotlight-page *)){
   color: #e8c4ff !important;
   -webkit-text-fill-color: #e8c4ff !important;
   opacity: 1 !important;
   text-shadow: 0 0 14px rgba(216,175,255,.24) !important;
-}
-
-
-/* BLOCKED MEMBERS — text-only dark-mode readability fix.
+}/* BLOCKED MEMBERS — text-only dark-mode readability fix.
    Keep the existing purple surfaces and all light-mode styling unchanged. */
+
+
+
+
 html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .welcome :is(
   h1,h2,h3,h4,p,span,strong,small,em,b,label,.eyebrow,.muted
-),
+):where(:not(#tizibane-spotlight-page *)),
 html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .empty-state :is(
   h1,h2,h3,h4,p,span,strong,small,em,b,label,.eyebrow,.muted
-) {
+) :where(:not(#tizibane-spotlight-page *)){
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   font-weight: 700 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
-html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .welcome .eyebrow,
-html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .empty-state .empty-symbol {
+html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .welcome .eyebrow:where(:not(#tizibane-spotlight-page *)),
+html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .empty-state .empty-symbol :where(:not(#tizibane-spotlight-page *)){
   color: #eadcf4 !important;
   -webkit-text-fill-color: #eadcf4 !important;
 }
@@ -785,12 +800,13 @@ html[data-theme="light"] body .app-layout .community-home-page .home-composer :i
 html[data-theme="dark"] body .app-layout .community-home-page .home-composer :is(.photo-picker,.btn.btn-primary):focus-visible {
   outline: 3px solid #c6a5dd !important;
   outline-offset: 3px !important;
-}
-
-
-/* DARK MODE — primary content copy is crisp white. Keep secondary metadata,
+}/* DARK MODE — primary content copy is crisp white. Keep secondary metadata,
    links, status chips and text inside controls on their established treatments. */
-html[data-theme="dark"] body .app-layout .app-content :is(h1,h2,h3,h4,h5,p,span,strong,b,small,label,time,li,summary,legend):not(:is(button,a) *):not([class*="status"]):not([class*="status"] *):not([class*="Status"]):not([class*="Status"] *):not([class*="pill"]):not([class*="pill"] *):not([class*="Pill"]):not([class*="Pill"] *):not([class*="meta"]):not([class*="meta"] *):not([class*="Meta"]):not([class*="Meta"] *):not(.badge):not(.badge *):not(.chip):not(.chip *):not(.tag):not(.tag *):not(:is(.muted,.field-help,.theme-settings-note,.conversation-time,.group-meta,.event-meta,.comment-count,.post-meta,.post-date,.post-time,.notification-copy > span,.notification-copy li span,.story-expiry,.field-description,.privacy-note)):not(:is(.muted,.field-help,.theme-settings-note,.conversation-time,.group-meta,.event-meta,.comment-count,.post-meta,.post-date,.post-time,.notification-copy > span,.notification-copy li span,.story-expiry,.field-description,.privacy-note) *):not(#tizibane-spotlight-page *) {
+
+
+
+
+html[data-theme="dark"] body .app-layout .app-content :is(h1,h2,h3,h4,h5,p,span,strong,b,small,label,time,li,summary,legend):not(:is(button,a) *):not([class*="status"]):not([class*="status"] *):not([class*="Status"]):not([class*="Status"] *):not([class*="pill"]):not([class*="pill"] *):not([class*="Pill"]):not([class*="Pill"] *):not([class*="meta"]):not([class*="meta"] *):not([class*="Meta"]):not([class*="Meta"] *):not(.badge):not(.badge *):not(.chip):not(.chip *):not(.tag):not(.tag *):not(:is(.muted,.field-help,.theme-settings-note,.conversation-time,.group-meta,.event-meta,.comment-count,.post-meta,.post-date,.post-time,.notification-copy > span,.notification-copy li span,.story-expiry,.field-description,.privacy-note)):not(:is(.muted,.field-help,.theme-settings-note,.conversation-time,.group-meta,.event-meta,.comment-count,.post-meta,.post-date,.post-time,.notification-copy > span,.notification-copy li span,.story-expiry,.field-description,.privacy-note) *):where(:not(#tizibane-spotlight-page *)) {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   opacity: 1 !important;
