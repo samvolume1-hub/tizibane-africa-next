@@ -135,7 +135,6 @@ export function CommunityNavigation({ active }: { active: string }) {
           aria-current={currentWithin ? "page" : undefined}
           onClick={() => {
             setExpandedNavigation((value) => value === item.key ? null : item.key);
-            setProfileOpen(false);
             setMoreOpen(false);
           }}
         >
