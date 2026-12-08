@@ -61,6 +61,8 @@ body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-more-label {
 
   body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-more {
     display: inline-flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
     min-width: 54px !important;
     min-height: 38px !important;
     padding-inline: 8px !important;
