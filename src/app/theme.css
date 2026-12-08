@@ -49,7 +49,6 @@ html[data-theme="dark"] .app-layout .nav-illustration[data-icon="settings"]::bef
 .theme-settings-note { margin: 0; color: #756b75; font-size: 12px; }
 @media (max-width: 600px) { .theme-settings-card { padding: 17px; } .theme-choice-group { grid-template-columns: 1fr; } }
 
-
 /* Keep the Light/Dark choices as selectable cards rather than inheriting the app's global action-button treatment. */
 
 
@@ -78,8 +77,6 @@ html[data-theme="dark"] .app-layout .app-content .theme-choice-button.is-selecte
   border-color: #d9cfdf !important;
   background: #f4edf3 !important;
 }
-
-
 
 /* Dark-mode contrast repair: inbox and community activity surfaces. */
 
@@ -272,7 +269,6 @@ html[data-theme="dark"] .app-layout .community-feature-page .feature-reaction {
   -webkit-text-fill-color: #9581a7 !important;
 }
 
-
 /* Groups: CSS-module forms and editorial panels intentionally use light palettes
    in the default theme; switch those surfaces only when dark mode is active. */
 
@@ -363,9 +359,6 @@ html[data-theme="dark"] .app-layout .premium-content :is(.premium-pricing-note,.
   -webkit-text-fill-color: #9581a7 !important;
 }
 
-
-
-
 /* OPTIONAL DARK MODE — TEXT ACCESSIBILITY AUDIT
    Text-only corrections based on the member's marked screenshots.
    Existing page canvases, imagery, layout, spacing and control geometry are untouched.
@@ -423,7 +416,6 @@ html[data-theme="dark"] .app-layout .app-content :is(input,select,textarea):disa
   opacity: 1 !important;
 }
 
-
 /* HOME — composer guidance, audience labels, announcement and feed metadata. */
 
 
@@ -451,7 +443,6 @@ html[data-theme="dark"] .app-layout .app-content.community-home-page .composer :
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
-
 
 /* MY PROFILE — identity copy, field labels, helper text and photo actions. */
 
@@ -481,7 +472,6 @@ html[data-theme="dark"] .app-layout .app-content .profile-editor :is(
   opacity: 1 !important;
 }
 
-
 /* EVENTS — descriptions, dates, RSVP state and empty-state explanations. */
 
 
@@ -500,7 +490,6 @@ html[data-theme="dark"] .app-layout.events-page .app-content :is(
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
 }
-
 
 /* STORIES — composer instructions, audience controls, captions and expiry details. */
 
@@ -521,7 +510,6 @@ html[data-theme="dark"] .app-layout .app-content.community-stories-page :is(
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
 }
-
 
 /* NOTIFICATIONS — notification descriptions, timestamps and action labels. */
 
@@ -568,7 +556,6 @@ html[data-theme="dark"] .app-layout .messages-page .message-composer :is(input,t
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
-
 
 /* GROUPS — category labels, group summaries, member states and create-form copy. */
 
@@ -680,8 +667,6 @@ html[data-theme="dark"] body :is(#tz-contrast-priority#tz-contrast-priority, *) 
   -webkit-text-fill-color: #fff !important;
 }
 
-
-
 /* EVENTS ONLY — restore contrast in the single empty-state card at the end of Upcoming events.
    Keep this scoped to the Events page; do not alter shared empty states or other pages. */
 
@@ -706,7 +691,6 @@ html[data-theme="dark"] .app-layout.events-page .app-content .empty-state > p:wh
   -webkit-text-fill-color: #9581a7 !important;
 }
 
-
 /* EVENTS ONLY — make the two top-bar labels readable in the annotated dark-mode view. */
 html[data-theme="dark"] .app-layout.events-page > .app-main > .topbar > .back-link,
 html[data-theme="dark"] .app-layout.events-page > .app-main > .topbar > .muted {
@@ -714,8 +698,6 @@ html[data-theme="dark"] .app-layout.events-page > .app-main > .topbar > .muted {
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
-
-
 
 /* BLOCKED PAGE ONLY — keep the empty-state message readable on its dark card. */
 
@@ -736,8 +718,6 @@ html[data-theme="dark"] .app-layout.blocked-members-page .app-content > .empty-s
   text-shadow: none !important;
 }
 
-
-
 /* BLOCKED PAGE ONLY — improve visibility of the empty-state symbol in dark mode. */
 
 
@@ -749,7 +729,6 @@ html[data-theme="dark"] .app-layout.blocked-members-page .app-content > .empty-s
   opacity: 1 !important;
   text-shadow: 0 0 12px rgba(58,52,65, .28) !important;
 }
-
 
 /* COMMUNITY HOME — targeted readability correction for Light and Dark modes.
    Only the composer actions, feed section kicker, and comment send control are
@@ -832,7 +811,6 @@ html[data-theme="dark"] body .app-layout .community-home-page .home-composer :is
   outline: 3px solid #d9cfdf !important;
   outline-offset: 3px !important;
 }
-
 
 /* The adjacent three-dot More options trigger beside each Community comment form. */
 html[data-theme="light"] body .app-layout .community-home-page .report-control .report-menu-trigger,
