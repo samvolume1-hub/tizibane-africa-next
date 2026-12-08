@@ -85,8 +85,8 @@ test("admin account controls stay compact, readable and aligned with the Light/D
   assert.match(reference, /color: #5d5067 !important/);
   assert.match(reference, /color: #e2d7eb !important/);
   assert.match(reference, /min-height: 42px;[\s\S]*margin: 12px 0 14px/);
-  assert.match(theme, /saturate\\(163%\\)/);
-  assert.match(theme, /saturate\\(189%\\)/);
+  assert.match(theme, /saturate\(163%\)/);
+  assert.match(theme, /saturate\(189%\)/);
   assert.match(theme, /30% saturation lift/);
   assert.match(page, /admin-accounts-page/);
 });
