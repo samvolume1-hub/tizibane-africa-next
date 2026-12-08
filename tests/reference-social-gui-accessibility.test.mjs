@@ -246,7 +246,7 @@ test("My Profile remains reachable without a sidebar profile card", () => {
   assert.doesNotMatch(navigation, /tizibane-sidebar-profile|tizibane-profile-destination|tizibane-profile-menu|profileOpen/);
   assert.match(navigation, /href="\/home\/profile"/);
   assert.match(navigation, /className="tizibane-mobile-account-group"/);
-  assert.match(navigation, /mobileNavigationItems\\.map/);
+  assert.ok(navigation.includes("mobileNavigationItems.map"));
 });
 test("activity composer reserves enough width for its visible Share update action", () => {
   const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
@@ -273,7 +273,7 @@ test("My Profile stays reachable from the header and mobile More panel", () => {
   assert.match(navigation, /href="\/home\/profile"/);
   assert.match(navigation, /className="tizibane-mobile-account-group"/);
   assert.match(navigation, /<nav className="tizibane-mobile-bar" aria-label="Mobile navigation">/);
-  assert.match(navigation, /mobileNavigationItems\\.map/);
+  assert.ok(navigation.includes("mobileNavigationItems.map"));
   assert.doesNotMatch(navigation, /tizibane-sidebar-profile|tizibane-profile-destination|tizibane-profile-menu|profileOpen/);
 });
 test("dark Settings mode uses readable dark ink on pale Appearance and Account panels", () => {
@@ -294,17 +294,17 @@ test("authenticated action buttons hug their labels while retaining accessible t
 test("obsolete sidebar profile card and dropdown styling are completely removed", () => {
   const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.doesNotMatch(styles, /tizibane-sidebar-profile|tizibane-profile-destination|tizibane-profile-menu|tizibane-profile-avatar|tizibane-profile-copy|tizibane-profile-chevron|tizibane-profile-action-label/);
-  assert.match(styles, /\\.tizibane-mobile-more-panel/);
-  assert.match(styles, /\\.tizibane-shell-avatar/);
+  assert.ok(styles.includes(".tizibane-mobile-more-panel"));
+  assert.ok(styles.includes(".tizibane-shell-avatar"));
 });
 test("My Profile route and all five mobile destinations remain available", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const navItems = readFileSync(resolve(root, "src/components/navigation-items.ts"), "utf8");
   assert.match(navigation, /href="\/home\/profile"/);
   assert.match(navigation, /<nav className="tizibane-mobile-bar" aria-label="Mobile navigation">/);
-  assert.match(navigation, /mobileNavigationItems\\.map/);
-  assert.match(navItems, /label:\\s*"Profile"/);
-  assert.match(navItems, /href:\\s*"\/home\/profile"/);
+  assert.ok(navigation.includes("mobileNavigationItems.map"));
+  assert.ok(navItems.includes('label: "Profile"'));
+  assert.ok(navItems.includes('href: "/home/profile"'));
   assert.doesNotMatch(navigation, /tizibane-profile-destination|tizibane-profile-menu|profileOpen/);
 });
 test("profile repair pass 1 centres desktop search and gives theme switching a high-contrast glass control", () => {
