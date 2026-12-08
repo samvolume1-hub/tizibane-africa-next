@@ -284,7 +284,7 @@
 :global(html[data-theme="dark"]) .publicSpotlightCard h1:where(:not(#tizibane-spotlight-page *)),:global(html[data-theme="dark"]) .publicSpotlightNote:where(:not(#tizibane-spotlight-page *)){color:#fffaff}
 
 :global(html[data-theme="dark"]) .publicSpotlightFooter:where(:not(#tizibane-spotlight-page *)){border-color:#60496f;color:#e0d3e9}
-:global(html[data-theme="dark"] #tizibane-spotlight-page)SharePanel{background:#30223b;border-color:#725a82}
+:global(html[data-theme="dark"]) .spotlightSharePanel:where(:not(#tizibane-spotlight-page *)){background:#30223b;border-color:#725a82}
 @media(max-width:560px){.publicSpotlightPage{padding:13px}.publicSpotlightCard{border-radius:16px}.publicSpotlightHeader{align-items:flex-start;flex-direction:column}}
 
 .providerActions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
