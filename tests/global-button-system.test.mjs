@@ -119,8 +119,8 @@ test("icon-only actions use 40px controls, 18px glyphs and 44px touch targets", 
 });
 
 test("multiline textareas retain natural height and readable entry spacing", () => {
-  assert.match(controlSizingCss, /textarea\s*\{[\s\S]*?padding: 12px 14px !important/);
-  assert.doesNotMatch(controlSizingCss, /textarea\s*\{[^}]*height: 46px !important/);
+  assert.match(controlSizingCss, /textarea(?::where\(:not\(#tizibane-spotlight-page \*\)\))?\s*\{[\s\S]*?padding: 12px 14px !important/);
+  assert.doesNotMatch(controlSizingCss, /textarea(?::where\(:not\(#tizibane-spotlight-page \*\)\))?\s*\{[^}]*height: 46px !important/);
 });
 
 test("centre-column icon buttons and full-width opt-ins override legacy width rules", () => {
@@ -364,9 +364,9 @@ test("centre-column mobile controls stay within their parent at tablet and phone
 });
 
 test("mobile composer and hero actions stack with full-width touch targets", () => {
-  assert.match(middleCss, /\.composer-bottom\s*\{[\s\S]*?flex-direction: column !important/);
-  assert.match(middleCss, /\.composer-options\s*\{[\s\S]*?flex-direction: column !important/);
-  assert.match(middleCss, /\[class\*="heroActions"\]\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\) !important/);
+  assert.match(middleCss, /\.composer-bottom(?::where\(:not\(#tizibane-spotlight-page \*\)\))?\s*\{[\s\S]*?flex-direction: column !important/);
+  assert.match(middleCss, /\.composer-options(?::where\(:not\(#tizibane-spotlight-page \*\)\))?\s*\{[\s\S]*?flex-direction: column !important/);
+  assert.match(middleCss, /\[class\*="heroActions"\](?::where\(:not\(#tizibane-spotlight-page \*\)\))?\s*\{[\s\S]*?grid-template-columns: minmax\(0, 1fr\) !important/);
   assert.match(middleCss, /\.group-card-actions > :is\(a, button, \.btn\)/);
   assert.match(middleCss, /min-height: 44px !important/);
 });
@@ -379,10 +379,10 @@ test("mobile category and profile tabs scroll horizontally instead of collapsing
 });
 
 test("mobile feed reactions and comment actions preserve usable alignment", () => {
-  assert.match(middleCss, /\.post-interactions\s*\{[\s\S]*?flex-wrap: wrap !important/);
-  assert.match(middleCss, /\.comment-form input\s*\{[\s\S]*?flex: 1 1 0 !important/);
+  assert.match(middleCss, /\.post-interactions(?::where\(:not\(#tizibane-spotlight-page \*\)\))?\s*\{[\s\S]*?flex-wrap: wrap !important/);
+  assert.match(middleCss, /\.comment-form input(?::where\(:not\(#tizibane-spotlight-page \*\)\))?\s*\{[\s\S]*?flex: 1 1 0 !important/);
   assert.match(middleCss, /\.comment-form \.text-action\s*\{[\s\S]*?width: 44px !important/);
-  assert.match(middleCss, /\.content-more-panel\s*\{[\s\S]*?calc\(100vw - 40px\)/);
+  assert.match(middleCss, /\.content-more-panel(?::where\(:not\(#tizibane-spotlight-page \*\)\))?\s*\{[\s\S]*?calc\(100vw - 40px\)/);
 });
 
 test("CSS-module action containers are targeted through their emitted class names", () => {
@@ -392,7 +392,7 @@ test("CSS-module action containers are targeted through their emitted class name
 });
 
 test("mobile native file picker and submission actions retain full tap targets", () => {
-  assert.match(middleCss, /input\[type="file"\]::file-selector-button\s*\{[\s\S]*?min-height: 44px !important/);
+  assert.match(middleCss, /input\[type="file"\](?::where\(:not\(#tizibane-spotlight-page \*\)\))?::file-selector-button\s*\{[\s\S]*?min-height: 44px !important/);
   assert.match(middleCss, /\[class\*="submitControls"\] > :is\(button, a, input\[type="submit"\]\)/);
   assert.match(middleCss, /\[class\*="inquiryForm"\] > button/);
 });
