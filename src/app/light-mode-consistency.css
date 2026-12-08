@@ -48,8 +48,8 @@ html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
 }
 
 /* The side rail is pale, not a large saturated-purple block. */
-html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
-  > .sidebar,> .tizibane-sidebar,aside[aria-label="TIZIBANE navigation"]
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout > :is(
+  .sidebar,.tizibane-sidebar,aside[aria-label="TIZIBANE navigation"]
 ) {
   color: #40364f !important;
   background: linear-gradient(155deg,rgba(255,255,255,.94),rgba(239,234,248,.90)) !important;
