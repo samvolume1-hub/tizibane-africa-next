@@ -30,7 +30,7 @@ test("navigation gives Activity, Discovery, Groups and Spotlight clear priority"
   assert.equal(navigationGroups[0].items.length, 4);
 });
 
-test("My Profile contains secondary account destinations while Log out stays separate", () => {
+test("My Profile menu groups account destinations and places Log out last", () => {
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const menu = source.slice(source.indexOf("const profileMenu"), source.indexOf("const renderNavigationItem"));
   const header = source.slice(source.indexOf("<header"), source.indexOf("</header>"));
@@ -45,10 +45,14 @@ test("My Profile contains secondary account destinations while Log out stays sep
     assert.ok(existsSync(pagePath), "Missing account destination page: " + pagePath);
   }
   assert.doesNotMatch(header, /signOut|Log out|tizibane-topbar-signout/);
-  assert.doesNotMatch(menu, /Log out|signOut/);
+  assert.match(menu, /className="tizibane-account-menu-section"/);
+  assert.match(menu, /className="tizibane-account-menu-signout"/);
+  assert.match(menu, /className="tizibane-signout-button danger"/);
+  assert.ok(menu.indexOf("Settings &amp; Privacy") < menu.indexOf("Log out"));
   assert.match(source, /className="tizibane-nav-link tizibane-profile-destination"/);
-  assert.match(source, /className="tizibane-sidebar-signout"/);
-  assert.match(source, /className="tizibane-mobile-signout"/);
+  assert.match(source, /className="tizibane-mobile-account-group"/);
+  assert.match(source, /aria-label="Account"/);
+  assert.doesNotMatch(source, /tizibane-sidebar-signout|tizibane-mobile-signout/);
 });
 
 test("every desktop and nested destination resolves to an existing Next.js page", () => {
@@ -87,7 +91,23 @@ test("every page active key is represented by the shared navigation or an explic
   }
 });
 
-test("desktop shell keeps the authenticated toolbar and standalone sign-out control", () => {
+test("live notification bell is present in the authenticated toolbar at every breakpoint", () => {
+  const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const bell = readFileSync(resolve(root, "src/components/notification-bell.tsx"), "utf8");
+  const css = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const header = source.slice(source.indexOf("<header"), source.indexOf("</header>"));
+  assert.match(source, /import \{ NotificationBell \} from "@\/components\/notification-bell"/);
+  assert.match(header, /<NotificationBell \/>/);
+  assert.match(bell, /href="\/home\/notifications"/);
+  assert.match(bell, /tizibane-notification-count/);
+  assert.match(bell, /tizibane:notifications-read/);
+  assert.match(css, /\.tizibane-shell-topbar \.tizibane-notification-bell/);
+  assert.match(css, /\.tizibane-notification-count/);
+  assert.match(css, /\.tizibane-shell-actions > :is\([\s\S]*?\.tizibane-notification-bell/);
+  assert.ok(css.includes(".tizibane-shell-topbar .tizibane-notification-bell { flex-basis: 32px; width: 32px; height: 36px; }"), "The bell must retain compact mobile toolbar sizing");
+});
+
+test("desktop shell keeps account actions inside the profile menu", () => {
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const css = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.ok(source.includes('className="tizibane-shell-topbar"'));
@@ -96,8 +116,8 @@ test("desktop shell keeps the authenticated toolbar and standalone sign-out cont
   assert.ok(source.includes('className="tizibane-create-post"'));
   assert.ok(source.includes('className="tizibane-nav-link tizibane-profile-destination"'));
   assert.ok(source.includes("tizibane-profile-menu"));
-  assert.ok(source.includes('className="tizibane-sidebar-signout"'));
-  assert.ok(source.includes('className="tizibane-mobile-signout"'));
+  assert.ok(source.includes('className="tizibane-account-menu-signout"'));
+  assert.ok(source.includes('className="tizibane-mobile-account-group"'));
   assert.ok(source.includes("toggleTheme"));
   assert.ok(css.includes(".tizibane-shell-search"));
   assert.match(css, /\.tizibane-topbar-signout\s*\{[\s\S]*?display: none !important/);

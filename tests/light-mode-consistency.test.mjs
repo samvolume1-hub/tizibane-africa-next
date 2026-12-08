@@ -45,18 +45,29 @@ test("existing responsive geometry, component sizing and navigation placement ar
     "grid-template-rows", "flex", "order", "inset", "top", "right", "bottom", "left"
   ]);
   parsed.walkDecls((decl) => assert.ok(!forbidden.has(decl.prop), "Unexpected geometry declaration: " + decl.prop));
-  assert.ok(css.includes("@media (min-width: 541px)"));
-  const rootRules = parsed.nodes.filter((node) => node.type === "rule");
-  assert.equal(rootRules.length, 0, "All Light Mode overrides must remain inside the 541px+ guard");
-  assert.ok(!css.includes(".mobile-bottom-nav"));
+  const guards = parsed.nodes.filter((node) => node.type === "atrule" && node.name === "media");
+  assert.deepEqual(
+    guards.map((guard) => guard.params).sort(),
+    ["(max-width: 540px)", "(min-width: 541px)"].sort(),
+    "Light Mode may add a small-phone surface treatment, but must keep responsive geometry unchanged"
+  );
+  assert.doesNotMatch(css, /\.tizibane-mobile-link|\.tizibane-mobile-bar|\.tizibane-mobile-more-panel/);
 });
 
-test("small-phone screens are completely excluded and mobile navigation is never targeted", () => {
+test("small phones keep their approved layout while receiving only the Light Mode surface treatment", () => {
   const parsed = postcss.parse(css, { from: cssPath });
-  const guards = parsed.nodes.filter((node) => node.type === "atrule" && node.name === "media");
-  assert.equal(guards.length, 1);
-  assert.equal(guards[0].params, "(min-width: 541px)");
-  assert.doesNotMatch(css, /mobile-bottom-nav|tizibane-mobile-link|mobile-bar/);
+  const phoneGuard = parsed.nodes.find((node) => node.type === "atrule" && node.name === "media" && node.params === "(max-width: 540px)");
+  assert.ok(phoneGuard, "Expected the explicit small-phone Light Mode surface layer");
+  const forbidden = new Set([
+    "display", "position", "width", "height", "min-width", "max-width",
+    "min-height", "max-height", "padding", "margin", "gap", "grid-template-columns",
+    "grid-template-rows", "flex", "order", "inset", "top", "right", "bottom", "left"
+  ]);
+  phoneGuard.walkDecls((decl) => assert.ok(!forbidden.has(decl.prop), "Small-phone styling must not change geometry: " + decl.prop));
+  const selectors = [];
+  phoneGuard.walkRules((rule) => selectors.push(...rule.selectors));
+  assert.ok(selectors.some((selector) => selector.includes(".mobile-bottom-nav")), "The approved phone navigation may receive surface styling");
+  assert.doesNotMatch(selectors.join(" "), /tizibane-mobile-link|tizibane-mobile-bar|tizibane-mobile-more-panel/);
 });
 
 test("TIZIBANE typography is Lora Bold for headings and Inter for interface copy", () => {
