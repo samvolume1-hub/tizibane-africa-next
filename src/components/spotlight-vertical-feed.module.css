@@ -155,6 +155,7 @@
 /* Dark-mode readability for every in-app Spotlight feed state. Artwork,
    carousel behavior, page geometry and phone tap targets remain untouched. */
 :global(html[data-theme="dark"]) .feed {
+  color-scheme: dark;
   color: #ffffff !important;
 }
 :global(html[data-theme="dark"]) .feed :is(
