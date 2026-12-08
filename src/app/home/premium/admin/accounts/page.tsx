@@ -11,7 +11,7 @@ export default async function AdminAccountsPage() {
   const { data: isAdmin, error } = await supabase.rpc("is_current_platform_admin");
   if (error || !isAdmin) redirect("/home/settings?error=Administrator%20access%20only");
 
-  return <main className="app-layout">
+  return <main className="app-layout admin-accounts-layout">
     <CommunityNavigation active="premium" />
     <section className="app-main">
       <header className="topbar"><Link href="/home/settings" className="back-link">← Settings</Link><span className="muted">PLATFORM ADMINISTRATOR</span></header>
