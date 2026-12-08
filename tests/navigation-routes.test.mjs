@@ -102,7 +102,7 @@ test("the dashboard follows the supplied Activity, metrics and discovery-rail co
   assert.ok(home.includes("Together, we build"));
   assert.ok(home.includes("Groups joined"));
   assert.ok(home.includes("Messages</strong>"));
-  assert.ok(home.includes("Upcoming events"));
+  assert.ok(home.includes("Upcoming in Funzone"));
   assert.ok(home.includes("Suggested groups"));
   assert.ok(home.includes("Upcoming opportunities"));
   assert.ok(home.includes("THE TIZIBANE SPIRIT"));
@@ -165,4 +165,23 @@ test("Welcome and Login pages remain outside the authenticated shell selectors",
   const css = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.ok(css.includes("Public Welcome and Login pages are intentionally outside .app-layout"));
   assert.doesNotMatch(css, /body\s+\.(welcome-page|login-page)/);
+});
+
+test("the Events feature is branded FUNZONE throughout its visible navigation and dashboard interface", () => {
+  const navigationSource = readFileSync(resolve(root, "src/components/navigation-items.ts"), "utf8");
+  const funzonePage = readFileSync(resolve(root, "src/app/home/events/page.tsx"), "utf8");
+  const managementMenu = readFileSync(resolve(root, "src/app/home/events/event-management-menu.tsx"), "utf8");
+  const dashboard = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
+
+  assert.equal(navigationGroups[1].items.find((item) => item.key === "events")?.label, "FUNZONE");
+  assert.match(navigationSource, /label: "FUNZONE", key: "events"/);
+  assert.match(funzonePage, /COMMUNITY FUNZONE/);
+  assert.match(funzonePage, /<h1[^>]*>FUNZONE<\/h1>/);
+  assert.match(funzonePage, /Create a Funzone activity/);
+  assert.match(funzonePage, /Upcoming in Funzone/);
+  assert.match(managementMenu, /Edit Funzone activity/);
+  assert.match(managementMenu, /Cancel Funzone activity/);
+  assert.match(dashboard, /Upcoming in Funzone/);
+  assert.match(dashboard, /Explore Funzone/);
+  assert.doesNotMatch(funzonePage, />Events<|Upcoming events|Create an event|Events are temporarily unavailable/);
 });
