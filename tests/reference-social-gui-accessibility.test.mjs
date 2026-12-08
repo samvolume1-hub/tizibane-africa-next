@@ -336,3 +336,23 @@ test("profile repair pass 1 centres desktop search and gives theme switching a h
   assert.match(toolbar, /@media \(max-width: 820px\)[\s\S]*\.tizibane-shell-theme/);
   assert.match(toolbar, /@media \(min-width: 821px\) and \(max-width: 980px\)/);
 });
+
+
+test("Profile secondary header uses isolated accessible glass styling in both themes", () => {
+  const profilePage = readFileSync(resolve(root, "src/app/home/profile/page.tsx"), "utf8");
+  const headerMarkup = profilePage.match(/<header className="topbar profile-page-header"[\s\S]*?<\/header>/)?.[0] ?? "";
+  assert.match(headerMarkup, /aria-label="Profile page navigation"/);
+  assert.match(headerMarkup, /href="\/home" className="back-link profile-page-breadcrumb"/);
+  assert.match(headerMarkup, /className="profile-page-kicker">ACCOUNT PROFILE/);
+  assert.doesNotMatch(headerMarkup, /className="muted"/);
+
+  const headerStyles = layoutCss.slice(layoutCss.lastIndexOf("Profile repair — pass 2"));
+  assert.match(headerStyles, /\.profile-page-header[\s\S]*?border-radius: 15px !important/);
+  assert.match(headerStyles, /linear-gradient\(125deg, rgba\(251,249,253,\.94\), rgba\(238,231,247,\.90\) 58%, rgba\(237,240,251,\.90\)\)/);
+  assert.match(headerStyles, /\.profile-page-breadcrumb[\s\S]*?color: #49345f !important/);
+  assert.match(headerStyles, /\.profile-page-kicker[\s\S]*?color: #655078 !important/);
+  assert.match(headerStyles, /html\[data-theme="dark"\][\s\S]*?linear-gradient\(120deg, rgba\(34,48,99,\.94\), rgba\(29,39,85,\.94\) 54%, rgba\(42,28,75,\.96\)\)/);
+  assert.match(headerStyles, /html\[data-theme="dark"\][\s\S]*?color: #f8f6ff !important/);
+  assert.match(headerStyles, /@media \(max-width: 820px\)[\s\S]*?profile-page-header/);
+  assert.match(headerStyles, /@media \(max-width: 420px\)[\s\S]*?profile-page-kicker/);
+});
