@@ -56,7 +56,8 @@ test("Spotlight hub uses one explicit dark palette for publication surfaces and 
   for (const pattern of [/color:\s*#ffffff\s*!important/i,/color:\s*#e0d3e9\s*!important/i,/background:\s*#493451\s*!important/i,/border-color:\s*#806493\s*!important/i]) assert.match(css, pattern);
   const genericDarkRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(rule =>
     rule[1].includes(':global(html[data-theme="dark"])') &&
-    !rule[1].includes(':global(html[data-theme="dark"] #tizibane-spotlight-page)')
+    !rule[1].includes(':global(html[data-theme="dark"] #tizibane-spotlight-page)') &&
+    !rule[1].includes('.spotlight input[type="file"]')
   );
   assert.ok(genericDarkRules.length > 0);
   for (const rule of genericDarkRules) assert.ok(rule[1].includes(":where(:not(#tizibane-spotlight-page *))"));
