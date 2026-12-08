@@ -81,3 +81,27 @@ test("registration and password recovery consistently accept the agreed 8-charac
     assert.doesNotMatch(source, /(?:password\.length < 10|minLength={10}|at least 10 characters)/);
   }
 });
+
+
+test("login actions retain rich, high-contrast finishes outside authenticated-app button styling", () => {
+  const loginPage = readFileSync(new URL("../src/app/login/page.tsx", import.meta.url), "utf8");
+  const globalStyles = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+  const buttonSystem = readFileSync(new URL("../src/app/global-button-system.css", import.meta.url), "utf8");
+  const controlSizing = readFileSync(new URL("../src/app/global-control-sizing.css", import.meta.url), "utf8");
+  const loginFinish = globalStyles.slice(globalStyles.lastIndexOf("/* Login-only action finish"));
+
+  assert.match(loginPage, /className="auth-wrap login-page"/);
+  assert.match(loginPage, /className="btn btn-primary"[^>]*label="Sign in securely"/);
+  assert.match(loginPage, /className="btn"[^>]*label="Resend confirmation email"/);
+  assert.match(loginFinish, /\.login-page \.auth-card form > button\.btn-primary/);
+  assert.match(loginFinish, /\.login-page \.auth-card form > button\.btn:not\(\.btn-primary\)/);
+  assert.match(loginFinish, /linear-gradient\(135deg, #95618d 0%, #70466f 52%, #563457 100%\)/);
+  assert.match(loginFinish, /linear-gradient\(135deg, #a87943 0%, #80552f 54%, #624022 100%\)/);
+  assert.match(loginFinish, /-webkit-text-fill-color: #ffffff !important/);
+  assert.match(loginFinish, /:focus-visible/);
+  assert.match(loginFinish, /:disabled/);
+  assert.doesNotMatch(loginFinish, /\.app-layout/);
+  assert.match(buttonSystem, /body \.app-layout/);
+  assert.match(controlSizing, /body:not\(\.tizibane-call-active\) \.app-layout/);
+  assert.match(globalStyles, /\.auth-card button\{width:100%;margin-top:10px\}/);
+});
