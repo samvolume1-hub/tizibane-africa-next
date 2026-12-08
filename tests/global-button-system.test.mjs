@@ -9,6 +9,8 @@ const require = createRequire(import.meta.url);
 const postcss = require("postcss");
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
+const controlSizingCss = readFileSync(resolve(root, "src/app/global-control-sizing.css"), "utf8");
+const controlSizingParsed = postcss.parse(controlSizingCss, { from: "src/app/global-control-sizing.css" });
 const guiCss = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
 const globalStyles = readFileSync(resolve(root, "src/app/globals.css"), "utf8");
 const landingStyles = readFileSync(resolve(root, "src/app/landing-page.module.css"), "utf8");
@@ -30,6 +32,44 @@ const parsed = postcss.parse(css, { from: "src/app/global-button-system.css" });
 
 test("stylesheet loads after existing theme and GUI styles", () => {
   assert.ok(layout.indexOf("./global-button-system.css") > layout.indexOf("./reference-social-gui.css"));
+  assert.ok(layout.indexOf("./global-control-sizing.css") > layout.indexOf("./light-mode-consistency.css"));
+});
+
+
+test("global button sizing stylesheet parses and stays inside the authenticated app", () => {
+  assert.ok(controlSizingParsed.nodes.length > 0);
+  controlSizingParsed.walkRules((rule) => {
+    for (const selector of rule.selectors) {
+      if (selector === ":root") continue;
+      assert.ok(selector.includes(".app-layout"), "Unscoped sizing selector: " + selector);
+    }
+  });
+  assert.match(controlSizingCss, /body:not\\(\\.tizibane-call-active\\)/);
+  assert.doesNotMatch(controlSizingCss, /\\.login-page|\\.auth-page|\\.tizibane-landing/);
+});
+
+test("global button sizing uses 32px secondary, 40px standard and 44px prominent controls", () => {
+  assert.match(controlSizingCss, /--tz-control-compact-height:\\s*32px/);
+  assert.match(controlSizingCss, /--tz-control-standard-height:\\s*40px/);
+  assert.match(controlSizingCss, /--tz-control-prominent-height:\\s*44px/);
+  assert.match(controlSizingCss, /\\.btn-secondary[\\s\\S]*?min-height: var\\(--tz-control-compact-height\\) !important/);
+  assert.match(controlSizingCss, /--tz-control-standard-height\\) !important/);
+  assert.match(controlSizingCss, /--tz-control-prominent-height\\) !important/);
+  assert.match(controlSizingCss, /font-size: 13px !important/);
+  assert.match(controlSizingCss, /font-size: 14px !important/);
+});
+
+test("global button sizing preserves full-width opt-in and compact icon geometry", () => {
+  assert.match(controlSizingCss, /data-full-width="true"/);
+  assert.match(controlSizingCss, /width: 100% !important/);
+  assert.match(controlSizingCss, /width: var\\(--tz-control-standard-height\\) !important/);
+  assert.match(controlSizingCss, /width: 18px !important/);
+});
+
+test("global button sizing preserves 44px touch targets and reduced-motion support", () => {
+  assert.match(controlSizingCss, /@media \\(pointer: coarse\\), \\(max-width: 600px\\)/);
+  assert.match(controlSizingCss, /min-height: 44px !important/);
+  assert.match(controlSizingCss, /@media \\(prefers-reduced-motion: reduce\\)/);
 });
 
 test("complete stylesheet parses and contains no trailing selector commas", () => {
@@ -288,13 +328,13 @@ test("mobile native file picker and submission actions retain full tap targets",
 });
 
 
-test("centre-column controls use one professional 44px sizing standard", () => {
+test("centre-column legacy sculpting keeps its touch-safe fallback beneath the global sizing contract", () => {
   assert.match(middleCss, /Unified professional sizing contract/);
   assert.match(middleCss, /min-height: 44px !important/);
-  assert.match(middleCss, /width: 44px !important/);
-  assert.match(middleCss, /height: 44px !important/);
-  assert.doesNotMatch(middleCss, /(?:min-)?height: (?:38|42|46)px/);
-  assert.doesNotMatch(middleCss, /(?:min-)?width: 42px/);
+  assert.match(controlSizingCss, /--tz-control-standard-height:\\s*40px/);
+  assert.match(controlSizingCss, /--tz-control-compact-height:\\s*32px/);
+  assert.match(controlSizingCss, /--tz-control-prominent-height:\\s*44px/);
+  assert.ok(layout.indexOf("./global-control-sizing.css") > layout.indexOf("./middle-content-button-sculpting.css"));
 });
 
 
