@@ -52,3 +52,15 @@ test("all six existing Spotlight topics and their carousel motion modes remain i
   }
   assert.equal((source.match(/id: "(?:music-reviews|sports-feed|chipata-activities|zambian-politics|learn-trading|business-hub)"/g) ?? []).length, 6);
 });
+
+
+test("Spotlight phone carousels do not auto-advance or animate, while manual controls remain", async () => {
+  const source = await read("src/components/spotlight-vertical-feed.tsx");
+  const css = await read("src/components/spotlight-vertical-feed.module.css");
+  assert.match(source, /const mobileViewport = window\.matchMedia\("\(max-width: 640px\)"\)/);
+  assert.match(source, /const canAutoAdvance = \(\) => !motionPreference\.matches && !mobileViewport\.matches && !document\.hidden/);
+  assert.match(source, /const step = \(frame: HTMLElement, direction: -1 \| 1\)/);
+  assert.match(source, /data-carousel-step/);
+  assert.match(source, /mobileViewport\.addEventListener\("change", handleViewportChange\)/);
+  assert.match(css, /@media\(max-width:640px\)\s*\{\s*\.imageSlide\{transition:none!important;will-change:auto\}\s*\}/);
+});
