@@ -4,37 +4,63 @@ import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(path, "utf8");
 
-test("Spotlight no longer forces a light browser color scheme", async () => {
-  const css = await read("src/components/spotlight-hub.module.css");
-  assert.doesNotMatch(css, /\.spotlight\s*\{[^}]*color-scheme\s*:\s*light/i);
-  assert.match(css, /:global\(html\[data-theme="dark"\]\) \.spotlight\s*\{/);
+test("the authenticated Spotlight route mounts the intended hub component", async () => {
+  const route = await read("src/app/home/connect/page.tsx");
+  assert.match(route, /import\s+\{\s*SpotlightHub\s*\}\s+from\s+["']@\/components\/spotlight-hub["']/);
+  assert.match(route, /<SpotlightHub\s*\/>/);
 });
 
-test("Spotlight theme inheritance applies at every viewport, outside responsive layout overrides", async () => {
-  for (const path of ["src/components/spotlight-hub.module.css", "src/components/spotlight-vertical-feed.module.css"]) {
-    const css = await read(path);
-    const lastMediaRule = css.lastIndexOf("@media");
-    const themeRules = css.lastIndexOf(':global(html[data-theme="dark"])');
-    assert.ok(themeRules > lastMediaRule, path + " dark theme rules must apply independently of viewport breakpoints");
+test("no globally imported stylesheet can override Spotlight through page-ID selectors", async () => {
+  const layout = await read("src/app/layout.tsx");
+  const imports = [...layout.matchAll(/import\s+["']\.\/([^"']+\.css)["'];/g)].map((match) => match[1]);
+  assert.ok(imports.includes("theme.css"));
+  assert.ok(imports.includes("text-contrast-overrides.css"));
+  for (const file of imports) {
+    const css = await read("src/app/" + file);
+    assert.doesNotMatch(css, /#tizibane-spotlight-page/i, file + " must not contain high-specificity Spotlight overrides");
   }
 });
 
-test("Spotlight hub surfaces and controls consume shared application theme tokens in dark mode", async () => {
-  const css = await read("src/components/spotlight-hub.module.css");
+test("Spotlight has one token-based dark-theme root layer and preserves Light Mode declarations", async () => {
+  const hub = await read("src/components/spotlight-hub.module.css");
+  const feed = await read("src/components/spotlight-vertical-feed.module.css");
+  assert.equal((hub.match(/:global\(html\[data-theme="dark"\]\)\s+\.spotlight\s*\{/g) ?? []).length, 1);
+  assert.equal((feed.match(/:global\(html\[data-theme="dark"\]\)\s+\.feed\s*\{/g) ?? []).length, 1);
+  assert.match(hub, /\.spotlight\s*\{[^}]*background:#fff/i);
+  assert.match(feed, /\.card\s*\{[^}]*background:#eadcf7/i);
   for (const token of ["--tz-surface", "--tz-surface-raised", "--tz-surface-solid", "--tz-border", "--tz-text", "--tz-muted", "--tz-accent-soft", "--tz-shadow"]) {
-    assert.ok(css.includes("var(" + token + ")"), "expected shared token " + token);
+    assert.ok(hub.includes("var(" + token + ")"), "Spotlight hub must consume " + token);
   }
-  assert.match(css, /\.spotlight :is\([\s\S]*\.officialFeatureCopy/);
-  assert.match(css, /\.spotlight :is\([\s\S]*\.reviewForm input/);
+  for (const token of ["--tz-surface", "--tz-surface-raised", "--tz-border", "--tz-text", "--tz-muted", "--tz-accent-soft", "--tz-shadow"]) {
+    assert.ok(feed.includes("var(" + token + ")"), "Spotlight feed must consume " + token);
+  }
+  assert.doesNotMatch(hub.slice(hub.indexOf(':global(html[data-theme="dark"]) .spotlight {')), /background:\s*#(?:21182a|2a2033|493451)/i);
+  assert.doesNotMatch(feed.slice(feed.indexOf(':global(html[data-theme="dark"]) .feed {')), /background:\s*#(?:21182a|2a2033|493451)/i);
 });
 
-test("Spotlight feed cards, nested reader and topic controls inherit dark theme tokens", async () => {
-  const css = await read("src/components/spotlight-vertical-feed.module.css");
-  assert.match(css, /:global\(html\[data-theme="dark"\]\) \.feed/);
-  for (const selector of [".card", ".cardCopy", ".expanded", ".topicActions", ".navButton", ".reader", ".storyChoice"]) {
-    assert.ok(css.includes(selector), "expected dark-mode coverage for " + selector);
+test("Spotlight dark mode covers the hub, publication panels, inputs, share controls and focus states", async () => {
+  const hub = await read("src/components/spotlight-hub.module.css");
+  for (const selector of [
+    ".reviewSection", ".companySpotlight", ".companyReview", ".communitySpotlight",
+    ".communityPick", ".officialFeature", ".officialReviewCard", ".spotlightSharePanel",
+    ".embedUnavailable", ".spotlightUploadPreview", ".officialFeatureCopy", ".officialFeatureLink", ".providerActions", ".providerActionDisabled", ".providerActionNote", ".reviewForm input",
+    ".inquiryForm textarea", ".spotlightShareUrl", ".submitButton", ".refreshStatus"
+  ]) {
+    assert.ok(hub.includes(selector), "missing Spotlight hub theme coverage for " + selector);
   }
-  assert.match(css, /background:\s*var\(--tz-surface-raised\)/);
+  assert.match(hub, /:focus-visible/);
+});
+
+test("Spotlight dark mode covers feed cards, expanded stories, nested reader, actions and metadata", async () => {
+  const feed = await read("src/components/spotlight-vertical-feed.module.css");
+  for (const selector of [
+    ".card", ".cardTrigger", ".cardCopy", ".expanded", ".storyChoice",
+    ".reader", ".readerTopline", ".readerBody", ".topicActions", ".storyMeta",
+    ".topicLabel", ".toggle", ".navButton", ".notificationsLink", ".readMoreButton"
+  ]) {
+    assert.ok(feed.includes(selector), "missing Spotlight feed theme coverage for " + selector);
+  }
+  assert.match(feed, /:focus-visible/);
 });
 
 test("all six existing Spotlight topics and their carousel motion modes remain intact", async () => {
@@ -53,18 +79,12 @@ test("all six existing Spotlight topics and their carousel motion modes remain i
   assert.equal((source.match(/id: "(?:music-reviews|sports-feed|chipata-activities|zambian-politics|learn-trading|business-hub)"/g) ?? []).length, 6);
 });
 
-
-test("Spotlight dark-mode text and action labels use explicit high-contrast colours", async () => {
-  const hub = await read("src/components/spotlight-hub.module.css");
-  const feed = await read("src/components/spotlight-vertical-feed.module.css");
-  for (const css of [hub, feed]) {
-    assert.match(css, /color:\s*#ffffff\s*!important/i, "primary text and controls must be bright white");
-    assert.match(css, /color:\s*#e0d3e9\s*!important/i, "secondary text must remain clearly readable");
-    assert.match(css, /background:\s*#493451\s*!important/i, "dark-mode action surfaces must not use pale accent fills");
-    assert.match(css, /border-color:\s*#806493\s*!important/i, "dark-mode controls need visible boundaries");
-  }
-  assert.match(hub, /\.spotlight :is\([\s\S]*\.reviewForm label/);
-  assert.match(hub, /\.spotlight :is\([\s\S]*\.spotlightSharePanel a/);
-  assert.match(feed, /\.feed :is\([\s\S]*\.headline/);
-  assert.match(feed, /\.feed :is\([\s\S]*\.readMoreButton/);
+test("Spotlight mobile carousel sizing and interaction code remain untouched", async () => {
+  const source = await read("src/components/spotlight-vertical-feed.tsx");
+  const css = await read("src/components/spotlight-vertical-feed.module.css");
+  assert.match(source, /data-carousel-step/);
+  assert.match(source, /setActive\(frame, \(indices\.get\(frame\) \|\| 0\) \+ direction\)/);
+  assert.match(css, /@media\(max-width:640px\)/);
+  assert.match(css, /\.imageFrame\{aspect-ratio:16\/10\}/);
+  assert.match(css, /\.navButton,\.notificationsLink\{min-height:42px/);
 });
