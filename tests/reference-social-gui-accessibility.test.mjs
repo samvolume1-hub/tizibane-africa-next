@@ -270,11 +270,11 @@ test("notification copy remains readable on Light and Dark Mode card surfaces", 
 });
 
 
-test("My Profile is available as a button in desktop and mobile navigation", () => {
+test("My Profile is available in desktop navigation and the mobile More account section", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   assert.match(navigation, /className="tizibane-nav-link tizibane-profile-destination"/);
-  assert.match(navigation, /className="tizibane-mobile-link tizibane-mobile-profile-trigger"/);
-  assert.match(navigation, /aria-label="My Profile"/);
+  assert.match(navigation, /className="tizibane-mobile-account-group"/);
+  assert.match(navigation, /href="\/home\/profile" onClick={\(\) => setMoreOpen\(false\)}>\s*<NavigationIcon name="profile"/);
   assert.match(layoutCss, /tizibane-profile-destination[\s\S]*?min-height:\s*46px/);
 });
 test("dark Settings mode uses readable dark ink on pale Appearance and Account panels", () => {
@@ -299,14 +299,16 @@ test("My Profile is styled as a prominent, obvious button rather than a quiet te
   assert.match(pass, /\.tizibane-profile-destination[\s\S]*?background:\s*linear-gradient/);
   assert.match(pass, /\.tizibane-profile-menu > a[\s\S]*?color:\s*#24172f !important/);
   assert.match(pass, /\.tizibane-nav-submenu/);
-  assert.match(pass, /\.tizibane-signout-button[\s\S]*?background:\s*linear-gradient/);
+  const accountActions = styles.slice(styles.lastIndexOf("Unified account-action hierarchy"));
+  assert.match(accountActions, /\.tizibane-account-menu-signout[\s\S]*?color:\s*#a12d43 !important/);
+  assert.match(accountActions, /min-height:\s*40px !important/);
 });
 test("My Profile menu preserves the profile route and mobile bottom navigation", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   assert.match(navigation, /href="\/home\/profile" onClick={\(\) => setProfileOpen\(false\)}>Open My Profile/);
   assert.match(navigation, /<nav className="tizibane-mobile-bar" aria-label="Mobile navigation">/);
   assert.match(navigation, /mobileNavigationItems\.map/);
-  assert.match(navigation, /tizibane-mobile-profile-trigger/);
+  assert.match(navigation, /className="tizibane-mobile-account-group"/);
 });
 test("profile repair pass 1 centres desktop search and gives theme switching a high-contrast glass control", () => {
   const toolbar = layoutCss.slice(layoutCss.lastIndexOf("Profile repair — pass 1"));
@@ -410,14 +412,16 @@ test("Activity groups Stories and FUNZONE; Spotlight groups business, announceme
   assert.match(items, /label: "Spotlight"/);
 });
 
-test("Sign out is a standalone topbar form, never inside the profile menu", () => {
+test("Log out is the separated final action in desktop and mobile account menus", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const header = navigation.slice(navigation.indexOf("<header"), navigation.indexOf("</header>"));
   const profileMenu = navigation.slice(navigation.indexOf("const profileMenu"), navigation.indexOf("const renderNavigationItem"));
   assert.doesNotMatch(header, /Log out|signOut/);
-  assert.match(navigation, /className="tizibane-sidebar-signout"/);
-  assert.match(navigation, /className="tizibane-mobile-signout"/);
-  assert.doesNotMatch(profileMenu, /signOut|Sign out/);
+  assert.match(profileMenu, /className="tizibane-account-menu-signout"/);
+  assert.match(profileMenu, /className="tizibane-signout-button danger"/);
+  assert.ok(profileMenu.indexOf("Settings &amp; Privacy") < profileMenu.indexOf("Log out"));
+  assert.match(navigation, /className="tizibane-mobile-account-group"/);
+  assert.doesNotMatch(navigation, /tizibane-sidebar-signout|tizibane-mobile-signout/);
 });
 
 test("Profile header and section tabs use pure-black readable text on pale surfaces", () => {
@@ -455,12 +459,15 @@ test("sidebar account identity is black on its pale glass panel and My Profile r
   assert.match(pass, /\.tizibane-signout-button[\s\S]*?min-height: 34px !important/);
 });
 
-test("mobile bottom navigation has no duplicate Profile tab and Log out is outside the topbar", () => {
+test("mobile bottom navigation stays compact and account actions live in the More panel", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const header = navigation.slice(navigation.indexOf("<header"), navigation.indexOf("</header>"));
   const barStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
   const mobileBar = navigation.slice(barStart, navigation.indexOf("</nav>", barStart));
+  const morePanel = navigation.slice(navigation.indexOf('id="tizibane-more-destinations"'));
   assert.doesNotMatch(mobileBar, /My Profile|profile-trigger/);
   assert.doesNotMatch(header, /Log out|signOut/);
-  assert.match(navigation, /className="tizibane-mobile-signout"/);
+  assert.match(morePanel, /className="tizibane-mobile-account-group"/);
+  assert.match(morePanel, /className="tizibane-account-menu-signout"/);
+  assert.ok(morePanel.indexOf("Blocked Members") < morePanel.indexOf("Log out"));
 });

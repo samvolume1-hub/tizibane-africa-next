@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { signOut } from "@/app/auth-actions";
 import { NavigationIcon } from "@/components/navigation-icon";
+import { NotificationBell } from "@/components/notification-bell";
 import { createClient } from "@/lib/supabase/client";
 import { navigationGroups, mobileNavigationItems, type NavigationItem } from "@/components/navigation-items";
 
@@ -116,11 +117,20 @@ export function CommunityNavigation({ active }: { active: string }) {
 
   const profileMenu = (id: string, extraClass = "") => (
     <div className={`tizibane-profile-menu ${extraClass}`} id={id} aria-label="My Profile menu">
-      <Link href="/home/profile" onClick={() => setProfileOpen(false)}>Open My Profile</Link>
-      <Link href="/home/messages" onClick={() => setProfileOpen(false)}>Messages</Link>
-      <Link href="/home/notifications" onClick={() => setProfileOpen(false)}>Notifications</Link>
-      <Link href="/home/blocked" onClick={() => setProfileOpen(false)}>Blocked Members</Link>
-      <Link href="/home/settings" onClick={() => setProfileOpen(false)}>Settings &amp; Privacy</Link>
+      <div className="tizibane-account-menu-section" aria-label="Account">
+        <Link href="/home/profile" onClick={() => setProfileOpen(false)}>Open My Profile</Link>
+        <Link href="/home/messages" onClick={() => setProfileOpen(false)}>Messages</Link>
+        <Link href="/home/notifications" onClick={() => setProfileOpen(false)}>Notifications</Link>
+      </div>
+      <div className="tizibane-account-menu-section" aria-label="Account settings">
+        <Link href="/home/settings" onClick={() => setProfileOpen(false)}>Settings &amp; Privacy</Link>
+        <Link href="/home/blocked" onClick={() => setProfileOpen(false)}>Blocked Members</Link>
+      </div>
+      <form action={signOut} className="tizibane-account-menu-signout">
+        <button type="submit" className="tizibane-signout-button danger">
+          <span aria-hidden="true">↪</span><span>Log out</span>
+        </button>
+      </form>
     </div>
   );
 
@@ -197,6 +207,7 @@ export function CommunityNavigation({ active }: { active: string }) {
           <span className="tizibane-search-shortcut" aria-hidden="true">⌘ K</span>
         </form>
         <div className="tizibane-shell-actions">
+          <NotificationBell />
           <div className="tizibane-shell-theme-control">
             <button
               type="button"
@@ -281,9 +292,6 @@ export function CommunityNavigation({ active }: { active: string }) {
         </nav>
 
         <div className="tizibane-sidebar-foot">A home for Zambian communities.</div>
-        <form action={signOut} className="tizibane-sidebar-signout">
-          <button type="submit" className="tizibane-signout-button"><span aria-hidden="true">↪</span><span>Log out</span></button>
-        </form>
 
         <nav className="tizibane-mobile-bar" aria-label="Mobile navigation">
           {mobileNavigationItems.map((item) => (item.key === "home" || item.key === "connect") ? (
@@ -343,9 +351,19 @@ export function CommunityNavigation({ active }: { active: string }) {
               ))}
             </section>
           ))}
-          <form action={signOut} className="tizibane-mobile-signout">
-            <button type="submit" className="tizibane-signout-button"><span aria-hidden="true">↪</span><span>Log out</span></button>
-          </form>
+          <section className="tizibane-mobile-account-group" aria-label="Account">
+            <h2>ACCOUNT</h2>
+            <Link href="/home/profile" onClick={() => setMoreOpen(false)}><NavigationIcon name="profile" /><span>My Profile</span></Link>
+            <Link href="/home/messages" onClick={() => setMoreOpen(false)}><NavigationIcon name="messages" /><span>Messages</span></Link>
+            <Link href="/home/notifications" onClick={() => setMoreOpen(false)}><NavigationIcon name="notifications" /><span>Notifications</span></Link>
+            <Link href="/home/settings" onClick={() => setMoreOpen(false)}><NavigationIcon name="settings" /><span>Settings &amp; Privacy</span></Link>
+            <Link href="/home/blocked" onClick={() => setMoreOpen(false)}><NavigationIcon name="blocked" /><span>Blocked Members</span></Link>
+            <form action={signOut} className="tizibane-account-menu-signout">
+              <button type="submit" className="tizibane-signout-button danger">
+                <span aria-hidden="true">↪</span><span>Log out</span>
+              </button>
+            </form>
+          </section>
         </nav>
       </aside>
     </>

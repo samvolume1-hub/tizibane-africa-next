@@ -34,8 +34,8 @@ test("notification invitation layers above navigation and clears the mobile bott
   assert.match(positioning, /max-height:\s*calc\(100dvh - 112px/);
 });
 
-// Account settings stay in the profile menu; signing out remains a standalone toolbar action.
-test("Settings remain in the profile menu and Log out stays a separate topbar action", () => {
+// Account settings and sign-out stay together in the profile/account menu.
+test("Settings remain in the profile menu and Log out is its separated final action", () => {
   const navigation = readFileSync("src/components/community-navigation.tsx", "utf8");
   const navigationItems = readFileSync("src/components/navigation-items.ts", "utf8");
   const referenceStyles = readFileSync("src/app/reference-layout.css", "utf8");
@@ -47,10 +47,12 @@ test("Settings remain in the profile menu and Log out stays a separate topbar ac
   assert.match(navigationItems, /label: "Settings", key: "settings"/);
   assert.ok(navigation.includes("tizibane-profile-menu"));
   assert.ok(profileMenu.includes('href="/home/settings"'));
-  assert.match(header, /<form action={signOut} className="tizibane-topbar-signout">/);
-  assert.ok(header.includes("<span>Log out</span>"));
-  assert.doesNotMatch(profileMenu, /Log out|signOut/);
-  assert.match(navigation, /className="tizibane-signout-button"/);
-  assert.ok(referenceStyles.includes(".tizibane-profile-menu {"));
+  assert.doesNotMatch(header, /signOut|Log out|tizibane-topbar-signout/);
+  assert.match(profileMenu, /className="tizibane-account-menu-signout"/);
+  assert.match(profileMenu, /className="tizibane-signout-button danger"/);
+  assert.ok(profileMenu.indexOf("Settings &amp; Privacy") < profileMenu.indexOf("Log out"));
+  assert.match(navigation, /className="tizibane-mobile-account-group"/);
+  assert.match(navigation, /className="tizibane-account-menu-signout"/);
+  assert.ok(referenceStyles.includes("Unified account-action hierarchy"));
   assert.doesNotMatch(appControls, /Settings|Log out/);
 });
