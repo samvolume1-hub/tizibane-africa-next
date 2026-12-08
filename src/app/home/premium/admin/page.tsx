@@ -162,7 +162,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
           <label><span>Featured placement</span><input type="checkbox" name="is_pinned"/> Pin this feature near the top</label>
           <label className="premium-form-full">Four carousel images <span className="muted">(exactly 4 · JPG, PNG or WebP · 1 MB maximum each)</span><input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required/></label>
           <p className="premium-form-full premium-form-hint">Images are optimized before upload. Each image is checked again by the server and Supabase Storage. Published features automatically leave public Spotlight after their expiry date.</p>
-          <button type="submit" className="btn btn-primary premium-form-full">Save official Spotlight feature</button>
+          <button type="submit" className="btn btn-primary premium-form-full">Submit official feature</button>
         </SpotlightImageForm>
       </section>
       {params.spotlight && <div className="notice" role="status">{params.spotlight === "company-created" ? "Official Spotlight feature saved." : params.spotlight === "company-updated" ? "Official feature status updated." : params.spotlight === "company-deleted" ? "Official Spotlight post and its connected artwork were permanently deleted." : params.spotlight === "submission-deleted" ? "Spotlight submission, its private artwork and linked review notifications were permanently deleted." : params.spotlight === "deletion-retried" ? "The previously incomplete Spotlight deletion has now been fully cleaned up." : "Community submission review saved."}</div>}
