@@ -311,7 +311,7 @@ export function CommunityNavigation({ active }: { active: string }) {
         </nav>
 
         <nav id="tizibane-more-destinations" className="tizibane-mobile-more-panel" aria-label="More destinations" hidden={!moreOpen}>
-          {navigationGroups.filter((group) => group.label !== "MAIN DESTINATIONS" && (group.label !== "ADMINISTRATION" || isPlatformAdmin)).map((group) => (
+          {navigationGroups.filter((group) => group.label !== "ADMINISTRATION" || isPlatformAdmin).map((group) => (
             <section className="tizibane-mobile-more-group" key={group.label}>
               <h2>{group.label}</h2>
               {group.items.map((item) => (
