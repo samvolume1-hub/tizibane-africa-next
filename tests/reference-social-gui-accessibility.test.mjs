@@ -324,3 +324,15 @@ test("My Profile route and dedicated mobile bottom navigation remain intact", ()
   assert.match(navigation, /item\.key === "profile" \? "My Profile"/);
   assert.match(navigation, /aria-label={item\.key === "profile" \? "My Profile"/);
 });
+
+
+test("profile repair pass 1 centres desktop search and gives theme switching a high-contrast glass control", () => {
+  const toolbar = layoutCss.slice(layoutCss.lastIndexOf("Profile repair — pass 1"));
+  assert.match(toolbar, /grid-template-columns: minmax\(190px, 1fr\) minmax\(0, 600px\) minmax\(190px, 1fr\)/);
+  assert.match(toolbar, /\.tizibane-shell-search[\s\S]*?justify-self: center/);
+  assert.match(toolbar, /\.tizibane-shell-theme[\s\S]*?border-radius: 50% !important/);
+  assert.match(toolbar, /\.tizibane-shell-theme svg[\s\S]*?stroke-width: 2\.15 !important/);
+  assert.match(toolbar, /html\[data-theme="dark"\][\s\S]*\.tizibane-shell-theme[\s\S]*?linear-gradient\(145deg, #a68bcf, #755b9f 58%, #594579\)/);
+  assert.match(toolbar, /@media \(max-width: 820px\)[\s\S]*\.tizibane-shell-theme/);
+  assert.match(toolbar, /@media \(min-width: 821px\) and \(max-width: 980px\)/);
+});
