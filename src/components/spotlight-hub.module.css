@@ -211,9 +211,9 @@
 .spotlightUploadPreview img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:7px;background:#eee}
 .spotlightUploadPreview span{font-size:10px;font-weight:800;overflow-wrap:anywhere}
 .spotlightUploadStatus{grid-column:1/-1;margin:0;color:#5a4668;font-size:12px;font-weight:750;line-height:1.5}
-:global(html[data-theme="dark"]) .spotlight .spotlightUploadPreview{background:#2a2033!important;color:#ffffff!important;border-color:#725a82!important}
-:global(html[data-theme="dark"]) .spotlight .spotlightUploadPreview span{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
-:global(html[data-theme="dark"]) .spotlight .spotlightUploadStatus{color:#e0d3e9!important;-webkit-text-fill-color:#e0d3e9!important}
+:global(html[data-theme="dark"] #tizibane-spotlight-page) .spotlightUploadPreview{background:#2a2033!important;color:#ffffff!important;border-color:#725a82!important}
+:global(html[data-theme="dark"] #tizibane-spotlight-page) .spotlightUploadPreview span{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+:global(html[data-theme="dark"] #tizibane-spotlight-page) .spotlightUploadStatus{color:#e0d3e9!important;-webkit-text-fill-color:#e0d3e9!important}
 @media(max-width:560px){.spotlightUploadPreviews{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.officialCarouselTrack,.officialCarouselDots button{transition:none!important}}
 
@@ -259,7 +259,7 @@
 :global(html[data-theme="dark"]) .publicSpotlightCard{background:#2a2033;border-color:#60496f}
 :global(html[data-theme="dark"]) .publicSpotlightCard h1,:global(html[data-theme="dark"]) .publicSpotlightNote{color:#fffaff}
 :global(html[data-theme="dark"]) .publicSpotlightFooter{border-color:#60496f;color:#e0d3e9}
-:global(html[data-theme="dark"]) .spotlightSharePanel{background:#30223b;border-color:#725a82}
+:global(html[data-theme="dark"] #tizibane-spotlight-page)SharePanel{background:#30223b;border-color:#725a82}
 @media(max-width:560px){.publicSpotlightPage{padding:13px}.publicSpotlightCard{border-radius:16px}.publicSpotlightHeader{align-items:flex-start;flex-direction:column}}
 
 .providerActions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
@@ -315,14 +315,22 @@
 }
 
 
+
+/* The authenticated page canvas belongs to Spotlight on this route too. */
+:global(html[data-theme="dark"] .app-layout .app-content:has(#tizibane-spotlight-page)) {
+  background: #21182a !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
 /* Dark-mode contrast correction: explicit Spotlight colours avoid weak or
    inconsistent text when shared app tokens differ between routes. */
-:global(html[data-theme="dark"]) .spotlight {
+:global(html[data-theme="dark"] #tizibane-spotlight-page) {
   color: #ffffff !important;
   background: #21182a !important;
   border-color: #60496f !important;
 }
-:global(html[data-theme="dark"]) .spotlight :is(
+:global(html[data-theme="dark"] #tizibane-spotlight-page) :is(
   .reviewSection,.companySpotlight,.companyReview,.companyEmpty,.submissionPreview,
   .submissionRow,.communitySpotlight,.communityPick,.officialFeature,
   .officialReviewCard,.officialEmpty,.spotlightSharePanel,.embedUnavailable
@@ -331,7 +339,7 @@
   background: #2a2033 !important;
   border-color: #725a82 !important;
 }
-:global(html[data-theme="dark"]) .spotlight :is(
+:global(html[data-theme="dark"] #tizibane-spotlight-page) :is(
   .sectionHeading h2,.companyHeading h2,.companyReview h3,.companyEmpty strong,
   .communitySpotlight h2,.communityPick h3,.submissionRow strong,.submissionPreview b,
   .submissionPreview strong,.officialFeatureCopy h3,.officialReviewCopy h3,
@@ -340,7 +348,7 @@
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
-:global(html[data-theme="dark"]) .spotlight :is(
+:global(html[data-theme="dark"] #tizibane-spotlight-page) :is(
   .sectionIntro,.privacyNote,.companyIntro,.companyMeta,.companyMeta time,
   .companyReview p,.companyEmpty,.communityPick p,.submissionPreview p,
   .submissionRow span,.submissionRow small,.channelHint,.optional,
@@ -351,7 +359,7 @@
   color: #e0d3e9 !important;
   -webkit-text-fill-color: #e0d3e9 !important;
 }
-:global(html[data-theme="dark"]) .spotlight :is(
+:global(html[data-theme="dark"] #tizibane-spotlight-page) :is(
   .kicker,.pill,.companyPill,.featuredPill,.companySpotlight .companyMeta,
   .communityPick>span,.submissionPreview span
 ) {
@@ -360,24 +368,24 @@
   background-color: #493451 !important;
   border-color: #806493 !important;
 }
-:global(html[data-theme="dark"]) .spotlight :is(
+:global(html[data-theme="dark"] #tizibane-spotlight-page) :is(
   .companySource,.directContact a,.communityPick a,.submissionPreview a,
   .embeddedMediaHeader a
 ) {
   color: #e4c7ff !important;
   -webkit-text-fill-color: #e4c7ff !important;
 }
-:global(html[data-theme="dark"]) .spotlight .officialFeatureCopy {
+:global(html[data-theme="dark"] #tizibane-spotlight-page) .officialFeatureCopy {
   color: #ffffff !important;
   background: #241a2e !important;
 }
-:global(html[data-theme="dark"]) .spotlight .officialFeatureMeta b {
+:global(html[data-theme="dark"] #tizibane-spotlight-page) .officialFeatureMeta b {
   color: #ffe8b5 !important;
   -webkit-text-fill-color: #ffe8b5 !important;
   background: #493a25 !important;
   border-color: #a78a53 !important;
 }
-:global(html[data-theme="dark"]) .spotlight :is(
+:global(html[data-theme="dark"] #tizibane-spotlight-page) :is(
   .reviewForm input,.reviewForm select,.reviewForm textarea,
   .inquiryForm textarea,.inquiryForm select,.spotlightShareUrl
 ) {
@@ -386,7 +394,7 @@
   background: #1f1728 !important;
   border-color: #806493 !important;
 }
-:global(html[data-theme="dark"]) .spotlight :is(
+:global(html[data-theme="dark"] #tizibane-spotlight-page) :is(
   .reviewForm input::placeholder,.reviewForm textarea::placeholder,
   .inquiryForm textarea::placeholder
 ) {
@@ -394,7 +402,7 @@
   -webkit-text-fill-color: #cbbbd7 !important;
   opacity: 1;
 }
-:global(html[data-theme="dark"]) .spotlight :is(
+:global(html[data-theme="dark"] #tizibane-spotlight-page) :is(
   .submitButton,.refreshStatus,.spotlightShareTrigger,
   .spotlightSharePanel a,.spotlightSharePanel button,.embedUnavailable button
 ) {
@@ -403,15 +411,15 @@
   background: #493451 !important;
   border-color: #806493 !important;
 }
-:global(html[data-theme="dark"]) .spotlight :is(
+:global(html[data-theme="dark"] #tizibane-spotlight-page) :is(
   .submitButton:hover,.refreshStatus:hover,.spotlightShareTrigger:hover,
   .spotlightSharePanel a:hover,.spotlightSharePanel button:hover
 ) {
   background: #60466e !important;
 }
-:global(html[data-theme="dark"]) .spotlight :is(.directContact,.submissionStatus) {
+:global(html[data-theme="dark"] #tizibane-spotlight-page) :is(.directContact,.submissionStatus) {
   border-color: #725a82 !important;
 }
-:global(html[data-theme="dark"]) .spotlight :is(a,button,input,select,textarea):focus-visible {
+:global(html[data-theme="dark"] #tizibane-spotlight-page) :is(a,button,input,select,textarea):focus-visible {
   outline-color: #e4c7ff !important;
 }
