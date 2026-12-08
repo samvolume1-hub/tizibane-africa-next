@@ -28,57 +28,57 @@
     -webkit-text-fill-color: #694b7e !important;
   }
   
-  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > .manager {
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page > [class*="manager"] {
     color: #302638 !important;
     background: rgba(242, 237, 247, .96) !important;
     border: 1px solid #d8cce3 !important;
     box-shadow: 0 8px 22px rgba(66, 47, 83, .08), 0 1px 0 rgba(255,255,255,.78) inset !important;
   }
-  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager :is(h2, h3, p, label, strong, span, small, li, summary, details, time) {
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] :is(h2, h3, p, label, strong, span, small, li, summary, details, time) {
     color: #302638 !important;
     -webkit-text-fill-color: #302638 !important;
     text-shadow: none !important;
   }
-  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .managerHeader {
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="managerHeader"] {
     background: #e8e0f0 !important;
     border: 1px solid #d3c5df !important;
     border-radius: 13px !important;
     box-shadow: 0 2px 8px rgba(66, 47, 83, .045), 0 1px 0 rgba(255,255,255,.74) inset !important;
   }
-  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .managerHeader .eyebrow {
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="managerHeader"] .eyebrow {
     color: #674879 !important;
     -webkit-text-fill-color: #674879 !important;
   }
-  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .managerHeader p,
-  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .accountCopy span {
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="managerHeader"] p,
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="accountCopy"] span {
     color: #51465d !important;
     -webkit-text-fill-color: #51465d !important;
   }
-  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .account {
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="account"] {
     color: #302638 !important;
     background: #f8f5fa !important;
     border: 1px solid #d9cee3 !important;
     box-shadow: 0 3px 10px rgba(66, 47, 83, .045), 0 1px 0 rgba(255,255,255,.88) inset !important;
   }
-  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .accountCopy strong {
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="accountCopy"] strong {
     color: #302638 !important;
     -webkit-text-fill-color: #302638 !important;
   }
-  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .accountCopy small {
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="accountCopy"] small {
     color: #62576b !important;
     -webkit-text-fill-color: #62576b !important;
     opacity: 1 !important;
   }
-  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .protected {
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="protected"] {
     color: #245b32 !important;
     -webkit-text-fill-color: #245b32 !important;
     background: #e7f2e9 !important;
   }
   
   /* Preserve the existing compact action dimensions and their semantic colours. */
-  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .secondaryButton { min-height: 36px !important; }
-  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .dangerSmall { min-height: 34px !important; }
-  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .dangerButton { min-height: 42px !important; }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] .secondaryButton { min-height: 36px !important; }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] .dangerSmall { min-height: 34px !important; }
+  body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] .dangerButton { min-height: 42px !important; }
   
   /* The sidebar remains distinct, but its purple is muted into the same lavender
      family as the account surfaces. This adjustment exists on this route only. */
@@ -123,42 +123,42 @@
     color: #e0c8f3 !important;
     -webkit-text-fill-color: #e0c8f3 !important;
   }
-  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager {
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] {
     color: #f7f1fb !important;
     background: rgba(42, 34, 54, .96) !important;
     border-color: #51415f !important;
     box-shadow: 0 10px 26px rgba(0,0,0,.24), 0 1px 0 rgba(255,255,255,.06) inset !important;
   }
-  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager :is(h2, h3, p, label, strong, span, small, li, summary, details, time) {
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] :is(h2, h3, p, label, strong, span, small, li, summary, details, time) {
     color: #f7f1fb !important;
     -webkit-text-fill-color: #f7f1fb !important;
   }
-  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .managerHeader {
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="managerHeader"] {
     background: #342a43 !important;
     border-color: #594768 !important;
     box-shadow: 0 2px 9px rgba(0,0,0,.16), 0 1px 0 rgba(255,255,255,.06) inset !important;
   }
-  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .managerHeader .eyebrow {
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="managerHeader"] .eyebrow {
     color: #e0c8f3 !important;
     -webkit-text-fill-color: #e0c8f3 !important;
   }
-  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .managerHeader p,
-  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .accountCopy span,
-  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .accountCopy small {
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="managerHeader"] p,
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="accountCopy"] span,
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="accountCopy"] small {
     color: #d4c7df !important;
     -webkit-text-fill-color: #d4c7df !important;
   }
-  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .account {
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="account"] {
     color: #f7f1fb !important;
     background: #393047 !important;
     border-color: #5a4a68 !important;
     box-shadow: 0 3px 11px rgba(0,0,0,.18), 0 1px 0 rgba(255,255,255,.06) inset !important;
   }
-  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .accountCopy strong {
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="accountCopy"] strong {
     color: #fff !important;
     -webkit-text-fill-color: #fff !important;
   }
-  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page .manager .protected {
+  html[data-theme="dark"] body .app-layout.admin-accounts-layout .app-content.admin-accounts-page [class*="manager"] [class*="protected"] {
     color: #c9f0d1 !important;
     -webkit-text-fill-color: #c9f0d1 !important;
     background: #254331 !important;
