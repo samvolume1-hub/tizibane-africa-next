@@ -305,7 +305,8 @@ test("My Profile standalone styling is restricted to the desktop/tablet sidebar"
   const marker = "/* My Profile follows the supplied reference as a quiet standalone row.";
   const markerIndex = layoutCss.lastIndexOf(marker);
   assert.notEqual(markerIndex, -1, "My Profile scoped styling block must exist");
-  const scoped = layoutCss.slice(markerIndex);
+  const scopedEnd = layoutCss.indexOf("\n}\n", markerIndex) + 3;
+  const scoped = layoutCss.slice(markerIndex, scopedEnd);
   assert.match(scoped, /^\/\* My Profile[\s\S]*?\*\/\s*@media \(min-width: 821px\)\s*\{/);
   assert.match(scoped, /\.tizibane-sidebar-profile\s*\{[\s\S]*?padding-bottom:\s*10px[\s\S]*?border-bottom:\s*1px solid/);
   assert.match(scoped, /\.tizibane-profile-destination\s*\{[\s\S]*?min-height:\s*30px !important[\s\S]*?background:\s*transparent !important[\s\S]*?box-shadow:\s*none !important/);
