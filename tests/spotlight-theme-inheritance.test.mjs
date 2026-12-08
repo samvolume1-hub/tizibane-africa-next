@@ -21,6 +21,15 @@ test("no globally imported stylesheet can override Spotlight through page-ID sel
   }
 });
 
+test("shared dark-mode typography and card systems defer Spotlight to its component theme", async () => {
+  const theme = await read("src/app/theme.css");
+  const reference = await read("src/app/reference-layout.css");
+  const contrast = await read("src/app/text-contrast-overrides.css");
+  assert.ok((theme.match(/:not\(:where\(#tizibane-spotlight-page \*\)\)/g) ?? []).length >= 8);
+  assert.ok((reference.match(/:not\(:where\(#tizibane-spotlight-page \*\)\)/g) ?? []).length >= 8);
+  assert.ok((contrast.match(/:not\(:where\(#tizibane-spotlight-page \*\)\)/g) ?? []).length >= 1);
+});
+
 test("Spotlight has one token-based dark-theme root layer and preserves Light Mode declarations", async () => {
   const hub = await read("src/components/spotlight-hub.module.css");
   const feed = await read("src/components/spotlight-vertical-feed.module.css");
