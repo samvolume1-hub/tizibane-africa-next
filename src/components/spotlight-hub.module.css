@@ -345,7 +345,7 @@
 
 
 
-:global(html[data-theme="dark"] #tizibane-spotlight-page) input[type="file"]::file-selector-button {
+:global(html[data-theme="dark"]) .spotlight input[type="file"]::file-selector-button {
   border-color: #806493 !important;
   border-radius: 999px !important;
   background-color: #493451 !important;
@@ -354,7 +354,7 @@
   -webkit-text-fill-color: #ffffff !important;
   box-shadow: 0 4px 0 rgba(0,0,0,.20), 0 7px 13px rgba(0,0,0,.24) !important;
 }
-:global(html[data-theme="dark"] #tizibane-spotlight-page) input[type="file"]::file-selector-button:hover {
+:global(html[data-theme="dark"]) .spotlight input[type="file"]::file-selector-button:hover {
   background-color: #60466e !important;
   background-image: none !important;
 }
