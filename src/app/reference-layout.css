@@ -2360,3 +2360,81 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .app-cont
   color: #302638 !important;
   -webkit-text-fill-color: #302638 !important;
 }
+
+
+/* Sidebar destination buttons: consistent light-purple Liquid Glass finish.
+   Scoped to the authenticated desktop sidebar; Create a Post and mobile bar
+   keep their own approved treatments. */
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link {
+  border: 1px solid rgba(255,255,255,.48) !important;
+  border-radius: 9px !important;
+  color: #38264b !important;
+  -webkit-text-fill-color: #38264b !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.58), rgba(255,255,255,0) 58%),
+    linear-gradient(112deg, #e8dcf8 0%, #ddcef1 54%, #d4c1ec 100%) !important;
+  box-shadow:
+    0 3px 0 rgba(91,66,126,.12),
+    0 5px 11px rgba(47,30,76,.13),
+    0 1px 0 rgba(255,255,255,.72) inset !important;
+  text-shadow: none !important;
+}
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link .tizibane-nav-icon {
+  color: #755493 !important;
+  filter: none !important;
+}
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link:hover,
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link:focus-visible {
+  border-color: rgba(255,255,255,.82) !important;
+  color: #2d1c40 !important;
+  -webkit-text-fill-color: #2d1c40 !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.68), rgba(255,255,255,.08) 58%),
+    linear-gradient(112deg, #f0e7fc 0%, #e4d6f5 54%, #dcc9f1 100%) !important;
+  box-shadow: 0 4px 0 rgba(91,66,126,.14), 0 7px 15px rgba(47,30,76,.17), 0 1px 0 rgba(255,255,255,.82) inset !important;
+}
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link[aria-current="page"] {
+  border-color: rgba(255,255,255,.78) !important;
+  color: #29183b !important;
+  -webkit-text-fill-color: #29183b !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.72), rgba(255,255,255,.08) 56%),
+    linear-gradient(112deg, #d7c0f0 0%, #c8aee8 56%, #bea0e1 100%) !important;
+  box-shadow: 0 4px 0 rgba(82,55,120,.18), 0 7px 16px rgba(47,30,76,.18), 0 1px 0 rgba(255,255,255,.82) inset !important;
+  font-weight: 750 !important;
+}
+body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link[aria-current="page"] .tizibane-nav-icon {
+  color: #624080 !important;
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link {
+  border-color: rgba(237,224,255,.42) !important;
+  color: #30203f !important;
+  -webkit-text-fill-color: #30203f !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.64), rgba(255,255,255,.04) 58%),
+    linear-gradient(112deg, #d8c5ef 0%, #cbb4e8 54%, #bea4df 100%) !important;
+  box-shadow: 0 3px 0 rgba(0,0,0,.20), 0 6px 13px rgba(0,0,0,.22), 0 1px 0 rgba(255,255,255,.64) inset !important;
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link .tizibane-nav-icon {
+  color: #62417f !important;
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link:hover,
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link:focus-visible {
+  border-color: rgba(255,255,255,.86) !important;
+  color: #241333 !important;
+  -webkit-text-fill-color: #241333 !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.76), rgba(255,255,255,.10) 58%),
+    linear-gradient(112deg, #e8dcf8 0%, #d9c8f0 54%, #ceb9ea 100%) !important;
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link[aria-current="page"] {
+  border-color: rgba(255,255,255,.84) !important;
+  color: #251436 !important;
+  -webkit-text-fill-color: #251436 !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.80), rgba(255,255,255,.10) 56%),
+    linear-gradient(112deg, #cbb0ed 0%, #b99adf 56%, #ad8bd7 100%) !important;
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-link[aria-current="page"] .tizibane-nav-icon {
+  color: #53336f !important;
+}
