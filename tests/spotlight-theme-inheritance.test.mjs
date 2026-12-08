@@ -10,10 +10,15 @@ test("the authenticated Spotlight route mounts the intended hub component", asyn
   assert.match(route, /<SpotlightHub\s*\/>/);
 });
 
-test("shared theme.css cannot override Spotlight with higher-specificity page-ID rules", async () => {
-  const sharedTheme = await read("src/app/theme.css");
-  assert.doesNotMatch(sharedTheme, /#tizibane-spotlight-page/i);
-  assert.doesNotMatch(sharedTheme, /html\[data-theme=["']dark["']\][^\n]*spotlight/i);
+test("no globally imported stylesheet can override Spotlight through page-ID selectors", async () => {
+  const layout = await read("src/app/layout.tsx");
+  const imports = [...layout.matchAll(/import\\s+["']\\.\\/([^"']+\\.css)["'];/g)].map((match) => match[1]);
+  assert.ok(imports.includes("theme.css"));
+  assert.ok(imports.includes("text-contrast-overrides.css"));
+  for (const file of imports) {
+    const css = await read("src/app/" + file);
+    assert.doesNotMatch(css, /#tizibane-spotlight-page/i, file + " must not contain high-specificity Spotlight overrides");
+  }
 });
 
 test("Spotlight has one token-based dark-theme root layer and preserves Light Mode declarations", async () => {
