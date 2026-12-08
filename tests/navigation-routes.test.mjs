@@ -30,31 +30,19 @@ test("navigation gives Activity, Discovery, Groups and Spotlight clear priority"
   assert.equal(navigationGroups[0].items.length, 4);
 });
 
-test("My Profile menu groups account destinations and places Log out last", () => {
+test("account destinations remain in the mobile More panel without the stray sidebar profile panels", () => {
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  const menu = source.slice(source.indexOf("const profileMenu"), source.indexOf("const renderNavigationItem"));
+  const menu = source.slice(source.indexOf('id="tizibane-more-destinations"'), source.indexOf("</nav>", source.indexOf('id="tizibane-more-destinations"')));
   const header = source.slice(source.indexOf("<header"), source.indexOf("</header>"));
-  assert.ok(menu.includes('href="/home/profile" onClick={() => setProfileOpen(false)}>Open My Profile</Link>'));
-  assert.ok(menu.includes('href="/home/messages" onClick={() => setProfileOpen(false)}>Messages</Link>'));
-  assert.ok(menu.includes('href="/home/notifications" onClick={() => setProfileOpen(false)}>Notifications</Link>'));
-  assert.ok(menu.includes('href="/home/blocked" onClick={() => setProfileOpen(false)}>Blocked Members</Link>'));
-  assert.ok(menu.includes('href="/home/settings" onClick={() => setProfileOpen(false)}>Settings &amp; Privacy</Link>'));
-  for (const match of menu.matchAll(/href="(\/home\/[^"]+)"/g)) {
-    const routePath = match[1].slice(1).split(/[?#]/)[0];
-    const pagePath = resolve(root, "src/app", routePath, "page.tsx");
-    assert.ok(existsSync(pagePath), "Missing account destination page: " + pagePath);
-  }
-  assert.doesNotMatch(header, /signOut|Log out|tizibane-topbar-signout/);
-  assert.match(menu, /className="tizibane-account-menu-section"/);
+  assert.match(menu, /href="\/home\/profile"/);
+  assert.match(menu, /href="\/home\/messages"/);
+  assert.match(menu, /href="\/home\/notifications"/);
+  assert.match(menu, /href="\/home\/blocked"/);
+  assert.match(menu, /href="\/home\/settings"/);
   assert.match(menu, /className="tizibane-account-menu-signout"/);
-  assert.match(menu, /className="tizibane-signout-button danger"/);
-  assert.ok(menu.indexOf("Settings &amp; Privacy") < menu.indexOf("Log out"));
-  assert.match(source, /className="tizibane-nav-link tizibane-profile-destination"/);
-  assert.match(source, /className="tizibane-mobile-account-group"/);
-  assert.match(source, /aria-label="Account"/);
-  assert.doesNotMatch(source, /tizibane-sidebar-signout|tizibane-mobile-signout/);
+  assert.doesNotMatch(header, /signOut|Log out/);
+  assert.doesNotMatch(source, /tizibane-sidebar-profile|tizibane-profile-destination|tizibane-profile-menu|profileOpen/);
 });
-
 test("every desktop and nested destination resolves to an existing Next.js page", () => {
   for (const item of allItems) {
     const routePath = item.href.slice(1).split(/[?#]/)[0];
@@ -65,7 +53,7 @@ test("every desktop and nested destination resolves to an existing Next.js page"
 
 test("mobile navigation retains five compact primary destinations", () => {
   assert.deepEqual(mobileNavigationItems.map((item) => item.label), [
-    "Activity", "Discover", "Create", "Spotlight",
+    "Activity", "Discover", "Create", "Spotlight", "Profile",
   ]);
   assert.equal(mobileNavigationItems[2].href, "/home#post-body");
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
@@ -87,7 +75,7 @@ test("every page active key is represented by the shared navigation or an explic
   }
   assert.ok(activeKeys.size > 0);
   for (const key of activeKeys) {
-    assert.ok(configuredKeys.has(key) || key === "activity" || key === "connect", "Unconfigured active key: " + key);
+    assert.ok(configuredKeys.has(key) || ["activity", "connect", "blocked", "messages", "notifications", "settings", "profile"].includes(key), "Unconfigured active key: " + key);
   }
 });
 
@@ -107,41 +95,36 @@ test("live notification bell is present in the authenticated toolbar at every br
   assert.ok(css.includes(".tizibane-shell-topbar .tizibane-notification-bell { flex-basis: 32px; width: 32px; height: 36px; }"), "The bell must retain compact mobile toolbar sizing");
 });
 
-test("desktop shell keeps account actions inside the profile menu", () => {
+test("desktop shell keeps account destinations without the stray sidebar profile panels", () => {
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const css = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.ok(source.includes('className="tizibane-shell-topbar"'));
   assert.ok(source.includes('className="tizibane-sidebar"'));
   assert.ok(source.includes('className="tizibane-nav-groups"'));
   assert.ok(source.includes('className="tizibane-create-post"'));
-  assert.ok(source.includes('className="tizibane-nav-link tizibane-profile-destination"'));
-  assert.ok(source.includes("tizibane-profile-menu"));
-  assert.ok(source.includes('className="tizibane-account-menu-signout"'));
+  assert.doesNotMatch(source, /tizibane-sidebar-profile|tizibane-profile-destination|tizibane-profile-menu/);
+  assert.ok(source.includes('href="/home/profile"'));
   assert.ok(source.includes('className="tizibane-mobile-account-group"'));
+  assert.ok(source.includes('className="tizibane-account-menu-signout"'));
   assert.ok(source.includes("toggleTheme"));
   assert.ok(css.includes(".tizibane-shell-search"));
-  assert.match(css, /\.tizibane-topbar-signout\s*\{[\s\S]*?display: none !important/);
+  assert.doesNotMatch(css, /tizibane-sidebar-profile|tizibane-profile-destination|tizibane-profile-menu/);
 });
-
 test("dropdowns layer above content and remain scrollable on small screens", () => {
   const css = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.match(css, /z-index:\s*5000 !important/);
   assert.match(css, /overflow:\s*visible/);
-  assert.match(css, /\.tizibane-profile-menu\s*\{[\s\S]*?z-index:\s*6000;/);
+  assert.doesNotMatch(css, /tizibane-sidebar-profile|tizibane-profile-destination|tizibane-profile-menu/);
   assert.match(css, /\.tizibane-mobile-more-panel\s*\{[\s\S]*?overflow-y:\s*auto/);
-  assert.match(css, /\.tizibane-mobile-profile-menu\s*\{[\s\S]*?bottom:\s*calc\(100% \+ 12px\)/);
 });
-
-test("profile and mobile menus dismiss accessibly and restore focus", () => {
+test("the More and nested mobile navigation menus dismiss accessibly and restore focus", () => {
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  assert.match(source, /aria-expanded=\{profileOpen\}/);
+  assert.doesNotMatch(source, /profileOpen|profileTriggerRef|tizibane-profile-menu/);
   assert.match(source, /aria-expanded=\{moreOpen\}/);
   assert.match(source, /document\.addEventListener\("keydown", handleKeyDown\)/);
   assert.match(source, /document\.addEventListener\("pointerdown", handlePointerDown\)/);
-  assert.match(source, /profileTriggerRef\.current\?\.focus\(\)/);
   assert.match(source, /moreTriggerRef\.current\?\.focus\(\)/);
 });
-
 test("administration destinations are rendered only after the platform-admin check", () => {
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const adminItems = navigationGroups.find((group) => group.label === "ADMINISTRATION")?.items ?? [];

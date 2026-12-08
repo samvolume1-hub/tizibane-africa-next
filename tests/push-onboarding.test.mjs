@@ -35,24 +35,24 @@ test("notification invitation layers above navigation and clears the mobile bott
 });
 
 // Account settings and sign-out stay together in the profile/account menu.
-test("Settings remain in the profile menu and Log out is its separated final action", () => {
+test("Settings remain in the mobile More account panel and Log out is its separated final action", () => {
   const navigation = readFileSync("src/components/community-navigation.tsx", "utf8");
   const navigationItems = readFileSync("src/components/navigation-items.ts", "utf8");
   const referenceStyles = readFileSync("src/app/reference-layout.css", "utf8");
   const appControls = readFileSync("src/components/app-page-controls.tsx", "utf8");
   const header = navigation.slice(navigation.indexOf("<header"), navigation.indexOf("</header>"));
-  const profileMenu = navigation.slice(navigation.indexOf("const profileMenu"), navigation.indexOf("const renderNavigationItem"));
+  const accountPanel = navigation.slice(navigation.indexOf('className="tizibane-mobile-account-group"'));
   assert.match(navigationItems, /label: "MAIN DESTINATIONS"/);
   assert.match(navigationItems, /label: "ADMINISTRATION"/);
   assert.match(navigationItems, /label: "Settings", key: "settings"/);
-  assert.ok(navigation.includes("tizibane-profile-menu"));
-  assert.ok(profileMenu.includes('href="/home/settings"'));
+  assert.doesNotMatch(navigation, /tizibane-profile-menu|const profileMenu/);
+  assert.ok(accountPanel.includes('href="/home/settings"'));
+  assert.ok(accountPanel.includes('href="/home/blocked"'));
   assert.doesNotMatch(header, /signOut|Log out|tizibane-topbar-signout/);
-  assert.match(profileMenu, /className="tizibane-account-menu-signout"/);
-  assert.match(profileMenu, /className="tizibane-signout-button danger"/);
-  assert.ok(profileMenu.indexOf("Settings &amp; Privacy") < profileMenu.indexOf("Log out"));
-  assert.match(navigation, /className="tizibane-mobile-account-group"/);
-  assert.match(navigation, /className="tizibane-account-menu-signout"/);
-  assert.ok(referenceStyles.includes("Unified account-action hierarchy"));
+  assert.match(accountPanel, /className="tizibane-account-menu-signout"/);
+  assert.match(accountPanel, /className="tizibane-signout-button danger"/);
+  assert.ok(accountPanel.indexOf("Settings &amp; Privacy") < accountPanel.indexOf("Log out"));
+  assert.ok(referenceStyles.includes(".tizibane-mobile-account-group"));
+  assert.ok(referenceStyles.includes(".tizibane-account-menu-signout"));
   assert.doesNotMatch(appControls, /Settings|Log out/);
 });

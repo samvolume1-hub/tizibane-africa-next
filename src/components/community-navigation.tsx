@@ -18,19 +18,15 @@ function initialsFromName(name: string) {
 export function CommunityNavigation({ active }: { active: string }) {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
-  const [profileOpen, setProfileOpen] = useState(false);
   const [expandedNavigation, setExpandedNavigation] = useState<string | null>(null);
-  const [memberName, setMemberName] = useState("Community Member");
   const [memberInitials, setMemberInitials] = useState("TM");
   const [isPlatformAdmin, setIsPlatformAdmin] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const navigationRef = useRef<HTMLElement>(null);
   const moreTriggerRef = useRef<HTMLButtonElement>(null);
-  const profileTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMoreOpen(false);
-    setProfileOpen(false);
     setExpandedNavigation(null);
   }, [pathname]);
 
@@ -62,7 +58,6 @@ export function CommunityNavigation({ active }: { active: string }) {
           // The navigation remains usable if profile details are temporarily unavailable.
         }
         if (alive) {
-          setMemberName(resolvedName);
           setMemberInitials(resolvedInitials);
         }
       }).catch(() => undefined);
@@ -73,25 +68,20 @@ export function CommunityNavigation({ active }: { active: string }) {
   }, []);
 
   useEffect(() => {
-    if (!moreOpen && !profileOpen && !expandedNavigation) return;
+    if (!moreOpen && !expandedNavigation) return;
     const handlePointerDown = (event: PointerEvent) => {
       if (event.target instanceof Node && !navigationRef.current?.contains(event.target) && !moreTriggerRef.current?.contains(event.target)) {
         setMoreOpen(false);
-        setProfileOpen(false);
         setExpandedNavigation(null);
       }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       event.preventDefault();
-      const restoreProfileFocus = profileOpen;
       const restoreMoreFocus = moreOpen;
       setMoreOpen(false);
-      setProfileOpen(false);
       setExpandedNavigation(null);
-      if (restoreProfileFocus) {
-        profileTriggerRef.current?.focus();
-      } else if (restoreMoreFocus) moreTriggerRef.current?.focus();
+      if (restoreMoreFocus) moreTriggerRef.current?.focus();
     };
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
@@ -99,7 +89,7 @@ export function CommunityNavigation({ active }: { active: string }) {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [moreOpen, profileOpen, expandedNavigation]);
+  }, [moreOpen, expandedNavigation]);
 
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
@@ -114,25 +104,6 @@ export function CommunityNavigation({ active }: { active: string }) {
     if (key === "people" && active === "connect") return true;
     return false;
   };
-
-  const profileMenu = (id: string, extraClass = "") => (
-    <div className={`tizibane-profile-menu ${extraClass}`} id={id} aria-label="My Profile menu">
-      <div className="tizibane-account-menu-section" aria-label="Account">
-        <Link href="/home/profile" onClick={() => setProfileOpen(false)}>Open My Profile</Link>
-        <Link href="/home/messages" onClick={() => setProfileOpen(false)}>Messages</Link>
-        <Link href="/home/notifications" onClick={() => setProfileOpen(false)}>Notifications</Link>
-      </div>
-      <div className="tizibane-account-menu-section" aria-label="Account settings">
-        <Link href="/home/settings" onClick={() => setProfileOpen(false)}>Settings &amp; Privacy</Link>
-        <Link href="/home/blocked" onClick={() => setProfileOpen(false)}>Blocked Members</Link>
-      </div>
-      <form action={signOut} className="tizibane-account-menu-signout">
-        <button type="submit" className="tizibane-signout-button danger">
-          <span aria-hidden="true">↪</span><span>Log out</span>
-        </button>
-      </form>
-    </div>
-  );
 
   const renderNavigationItem = (item: NavigationItem) => {
     if (!item.children?.length) {
@@ -164,7 +135,6 @@ export function CommunityNavigation({ active }: { active: string }) {
           aria-current={currentWithin ? "page" : undefined}
           onClick={() => {
             setExpandedNavigation((value) => value === item.key ? null : item.key);
-            setProfileOpen(false);
             setMoreOpen(false);
           }}
         >
@@ -232,7 +202,6 @@ export function CommunityNavigation({ active }: { active: string }) {
             aria-controls="tizibane-more-destinations"
             onClick={() => {
               setMoreOpen((value) => !value);
-              setProfileOpen(false);
               setExpandedNavigation(null);
             }}
           >
@@ -243,39 +212,6 @@ export function CommunityNavigation({ active }: { active: string }) {
       </header>
 
       <aside ref={navigationRef} className="tizibane-sidebar" aria-label="TIZIBANE navigation">
-        <div className="tizibane-sidebar-profile">
-          <span className="tizibane-profile-avatar" aria-hidden="true">{memberInitials}</span>
-          <span className="tizibane-profile-copy">
-            <strong>{memberName}</strong>
-            <small>Community member</small>
-          </span>
-        </div>
-
-        <button
-          ref={profileTriggerRef}
-          type="button"
-          className="tizibane-nav-link tizibane-profile-destination"
-          aria-haspopup="true"
-          aria-expanded={profileOpen}
-          aria-controls="tizibane-profile-menu-desktop"
-          onClick={() => {
-            setProfileOpen((value) => !value);
-            setMoreOpen(false);
-            setExpandedNavigation(null);
-          }}
-        >
-          <NavigationIcon name="profile" className="tizibane-nav-icon" />
-          <span className="tizibane-profile-button-copy">
-            <strong>My Profile</strong>
-            <small>View profile and account</small>
-          </span>
-          <span className="tizibane-profile-chevron" aria-hidden="true">
-            <span className="tizibane-profile-action-label">OPEN</span>
-            <span>{profileOpen ? "⌃" : "⌄"}</span>
-          </span>
-        </button>
-        {profileOpen && profileMenu("tizibane-profile-menu-desktop")}
-
         <Link href="/home#post-body" className="tizibane-create-post">
           <span aria-hidden="true">＋</span>
           Create a Post
@@ -306,7 +242,6 @@ export function CommunityNavigation({ active }: { active: string }) {
                 aria-label={item.key === "home" ? "Activity menu" : "Spotlight menu"}
                 onClick={() => {
                   setExpandedNavigation((value) => value === item.key ? null : item.key);
-                  setProfileOpen(false);
                   setMoreOpen(false);
                 }}
               >
