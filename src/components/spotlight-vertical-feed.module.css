@@ -218,3 +218,34 @@
   background: var(--tz-surface-raised) !important;
   border-color: var(--tz-border) !important;
 }
+
+
+/* Compact Spotlight feed actions. Keep mobile controls easy to tap while
+   removing the oversized desktop/tablet button treatment. */
+:global(body .app-layout) .feed :is(
+  .submitLink,.readStory,.navButton,.notificationsLink,.readerClose,
+  .backToStories,.readMoreButton,.premiumButton
+) {
+  min-height: 34px !important;
+  padding: 6px 11px !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  letter-spacing: normal !important;
+  box-shadow: 0 2px 6px rgba(45, 23, 59, .12) !important;
+}
+:global(body .app-layout) .feed .readMoreButton {
+  width: min(100%, 300px);
+  margin: 16px auto 18px;
+}
+@media (max-width: 640px) {
+  :global(body .app-layout) .feed :is(
+    .submitLink,.readStory,.navButton,.notificationsLink,.readerClose,
+    .backToStories,.readMoreButton,.premiumButton
+  ) {
+    min-height: 40px !important;
+    padding: 7px 12px !important;
+  }
+  :global(body .app-layout) .feed .readMoreButton {
+    width: 100%;
+  }
+}
