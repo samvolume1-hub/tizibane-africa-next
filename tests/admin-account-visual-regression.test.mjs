@@ -34,3 +34,11 @@ test("targeted styles stay within the authenticated shell and do not recolor the
   assert.match(layout, /@media \(min-width: 821px\)/);
   assert.doesNotMatch(layout.slice(layout.lastIndexOf("2026-12-08 targeted account-management")), /\.tizibane-mobile-link\s*\{/);
 });
+
+test("authenticated sidebar destination buttons use light-purple glass surfaces with high-contrast labels in both themes", () => {
+  assert.match(layout, /\.tizibane-sidebar \.tizibane-nav-link[\s\S]*?linear-gradient\(112deg, #e8dcf8 0%, #ddcef1 54%, #d4c1ec 100%\)/);
+  assert.match(layout, /\.tizibane-sidebar \.tizibane-nav-link[\s\S]*?color: #38264b !important/);
+  assert.match(layout, /html\[data-theme="dark"\][\s\S]*?\.tizibane-sidebar \.tizibane-nav-link[\s\S]*?linear-gradient\(112deg, #d8c5ef 0%, #cbb4e8 54%, #bea4df 100%\)/);
+  assert.match(layout, /\.tizibane-nav-link\[aria-current="page"\][\s\S]*?font-weight: 750 !important/);
+  assert.match(layout, /\.tizibane-nav-link:hover,[\s\S]*?background:[\s\S]*?#f0e7fc/);
+});
