@@ -42,3 +42,32 @@ test("authenticated sidebar destination buttons use light-purple glass surfaces 
   assert.match(layout, /\.tizibane-nav-group-links \.tizibane-nav-link\[aria-current="page"\][\s\S]*?font-weight: 750 !important/);
   assert.match(layout, /\.tizibane-nav-group-links \.tizibane-nav-link:hover,[\s\S]*?background:[\s\S]*?#f0e7fc/);
 });
+
+
+const navigation = readFileSync(new URL("../src/components/community-navigation.tsx", import.meta.url), "utf8");
+const navigationIcons = readFileSync(new URL("../src/components/navigation-icon.tsx", import.meta.url), "utf8");
+
+test("theme switch is a compact accessible icon-only control and More remains in the top action row", () => {
+  assert.match(navigation, /className="tizibane-shell-theme"[\s\S]*?aria-label=\{"Switch to "/);
+  assert.match(navigation, /NavigationIcon name=\{theme === "dark" \? "sun" : "moon"\}/);
+  assert.match(navigation, /className="tizibane-shell-more"/);
+  assert.match(navigation, /<NavigationIcon name="more" \/>/);
+  assert.match(navigationIcons, /sun:/);
+  assert.match(navigationIcons, /moon:/);
+});
+
+test("mobile primary navigation uses a compact round icon-only tab bar with accessible link names", () => {
+  assert.match(layout, /\.tizibane-mobile-bar[\s\S]*?border-radius: 25px !important/);
+  assert.match(layout, /\.tizibane-mobile-link > span[\s\S]*?display: none !important/);
+  assert.match(layout, /\.tizibane-mobile-link svg[\s\S]*?width: 22px !important/);
+  assert.match(navigation, /aria-label=\{item\.key === "profile" \? "My Profile" : item\.label\}/);
+  assert.match(layout, /\.tizibane-mobile-link\[aria-current="page"\][\s\S]*?linear-gradient\(145deg, #9875bd, #694986\)/);
+  assert.match(layout, /html\[data-theme="dark"\][\s\S]*?\.tizibane-mobile-bar[\s\S]*?rgba\(57,43,79,\.97\)/);
+});
+
+test("header actions share compact circular dimensions and the top-right More control remains visible on mobile", () => {
+  assert.match(layout, /\.tizibane-shell-actions > :is\([\s\S]*?flex: 0 0 38px !important/);
+  assert.match(layout, /\.tizibane-shell-theme svg[\s\S]*?width: 18px !important/);
+  assert.match(layout, /\.tizibane-shell-more[\s\S]*?border-radius: 50% !important/);
+  assert.match(layout, /@media \(max-width: 820px\)[\s\S]*?\.tizibane-shell-actions > :is\([\s\S]*?flex-basis: 34px !important/);
+});
