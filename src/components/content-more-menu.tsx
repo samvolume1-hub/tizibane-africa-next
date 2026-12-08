@@ -44,7 +44,7 @@ export function ContentMoreMenu({
 
   return (
     <details className="content-more-menu">
-      <summary aria-label="More content actions" title="More actions">{iconOnly ? null : "More"} <span aria-hidden="true">⋯</span></summary>
+      <summary aria-label="Post actions" title="Post actions"><span className="content-more-label">Post actions</span><span className="content-more-icon" aria-hidden="true">⋯</span></summary>
       <div className="content-more-panel">
         {edit && (
           <details className="content-more-submenu">
