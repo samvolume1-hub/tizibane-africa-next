@@ -3315,3 +3315,18 @@ html[data-theme="dark"] body .app-layout.profile-page:has(> .tizibane-shell-topb
     backdrop-filter: none !important;
   }
 }
+
+
+/* Keep sidebar destinations as one consistent interactive family. */
+body .app-layout:has(> .tizibane-shell-topbar) .tizibane-nav-group-links .tizibane-nav-link {
+  color: rgba(255,255,255,.94) !important;
+  border: 1px solid transparent !important;
+  border-radius: 11px !important;
+  background: transparent !important;
+}
+body .app-layout:has(> .tizibane-shell-topbar) .tizibane-nav-group-links .tizibane-nav-link:is(:hover,[aria-current="page"],.active) {
+  color: #fff !important;
+  border-color: rgba(255,255,255,.22) !important;
+  background: linear-gradient(110deg,rgba(255,255,255,.20),rgba(255,255,255,.08)) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.14) inset !important;
+}
