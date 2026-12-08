@@ -54,7 +54,17 @@ test("Spotlight root and containing page canvas use the dark palette", async () 
 test("Spotlight hub uses one explicit dark palette for publication surfaces and controls", async () => {
   const css = await read("src/components/spotlight-hub.module.css");
   for (const pattern of [/color:\s*#ffffff\s*!important/i,/color:\s*#e0d3e9\s*!important/i,/background:\s*#493451\s*!important/i,/border-color:\s*#806493\s*!important/i]) assert.match(css, pattern);
-  assert.doesNotMatch(css, /var\(--tz-(?:surface|surface-raised|surface-solid|border|text|muted|accent-soft|shadow)\)/);
+  const genericDarkRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(rule =>
+    rule[1].includes(':global(html[data-theme="dark"])') &&
+    !rule[1].includes(':global(html[data-theme="dark"] #tizibane-spotlight-page)')
+  );
+  assert.ok(genericDarkRules.length > 0);
+  for (const rule of genericDarkRules) assert.ok(rule[1].includes(":where(:not(#tizibane-spotlight-page *))"));
+  const ownedDarkRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(rule =>
+    rule[1].includes(':global(html[data-theme="dark"] #tizibane-spotlight-page)')
+  );
+  assert.ok(ownedDarkRules.length > 0);
+  for (const rule of ownedDarkRules) assert.doesNotMatch(rule[2], /var\(--tz-(?:surface|surface-raised|surface-solid|border|text|muted|accent-soft|shadow)\)/);
 });
 test("Spotlight upload previews and form controls remain legible in dark mode", async () => {
   const css = await read("src/components/spotlight-hub.module.css");
