@@ -441,3 +441,105 @@
     font-size: 11px !important;
   }
 }
+
+
+/* Dark-mode contrast correction: use explicit, tested Spotlight colours rather
+   than inheriting tokens whose value can vary by app shell or route. */
+:global(html[data-theme="dark"]) .spotlight {
+  color: #ffffff !important;
+  background: #21182a !important;
+  border-color: #60496f !important;
+}
+:global(html[data-theme="dark"]) .spotlight :is(
+  .reviewSection,.companySpotlight,.companyReview,.companyEmpty,.submissionPreview,
+  .submissionRow,.communitySpotlight,.communityPick,.officialFeature,
+  .officialReviewCard,.officialEmpty,.spotlightSharePanel,.embedUnavailable
+) {
+  color: #ffffff !important;
+  background: #2a2033 !important;
+  border-color: #725a82 !important;
+}
+:global(html[data-theme="dark"]) .spotlight :is(
+  .sectionHeading h2,.companyHeading h2,.companyReview h3,.companyEmpty strong,
+  .communitySpotlight h2,.communityPick h3,.submissionRow strong,.submissionPreview b,
+  .submissionPreview strong,.officialFeatureCopy h3,.officialReviewCopy h3,
+  .officialEmpty>div:last-child>strong,.reviewForm label,.inquiryForm label
+) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+:global(html[data-theme="dark"]) .spotlight :is(
+  .sectionIntro,.privacyNote,.companyIntro,.companyMeta,.companyMeta time,
+  .companyReview p,.companyEmpty,.communityPick p,.submissionPreview p,
+  .submissionRow span,.submissionRow small,.channelHint,.optional,
+  .officialFeatureCopy>p,.officialReviewCopy>p,.officialEmpty p,
+  .officialFeatureMeta,.officialFeatureMeta time,.spotlightUploadStatus,
+  .embeddedMediaHeader,.embedUnavailable span
+) {
+  color: #e0d3e9 !important;
+  -webkit-text-fill-color: #e0d3e9 !important;
+}
+:global(html[data-theme="dark"]) .spotlight :is(
+  .kicker,.pill,.companyPill,.featuredPill,.companySpotlight .companyMeta,
+  .communityPick>span,.submissionPreview span
+) {
+  color: #f0dcff !important;
+  -webkit-text-fill-color: #f0dcff !important;
+  background-color: #493451 !important;
+  border-color: #806493 !important;
+}
+:global(html[data-theme="dark"]) .spotlight :is(
+  .companySource,.directContact a,.communityPick a,.submissionPreview a,
+  .embeddedMediaHeader a
+) {
+  color: #e4c7ff !important;
+  -webkit-text-fill-color: #e4c7ff !important;
+}
+:global(html[data-theme="dark"]) .spotlight .officialFeatureCopy {
+  color: #ffffff !important;
+  background: #241a2e !important;
+}
+:global(html[data-theme="dark"]) .spotlight .officialFeatureMeta b {
+  color: #ffe8b5 !important;
+  -webkit-text-fill-color: #ffe8b5 !important;
+  background: #493a25 !important;
+  border-color: #a78a53 !important;
+}
+:global(html[data-theme="dark"]) .spotlight :is(
+  .reviewForm input,.reviewForm select,.reviewForm textarea,
+  .inquiryForm textarea,.inquiryForm select,.spotlightShareUrl
+) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: #1f1728 !important;
+  border-color: #806493 !important;
+}
+:global(html[data-theme="dark"]) .spotlight :is(
+  .reviewForm input::placeholder,.reviewForm textarea::placeholder,
+  .inquiryForm textarea::placeholder
+) {
+  color: #cbbbd7 !important;
+  -webkit-text-fill-color: #cbbbd7 !important;
+  opacity: 1;
+}
+:global(html[data-theme="dark"]) .spotlight :is(
+  .submitButton,.refreshStatus,.spotlightShareTrigger,
+  .spotlightSharePanel a,.spotlightSharePanel button,.embedUnavailable button
+) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: #493451 !important;
+  border-color: #806493 !important;
+}
+:global(html[data-theme="dark"]) .spotlight :is(
+  .submitButton:hover,.refreshStatus:hover,.spotlightShareTrigger:hover,
+  .spotlightSharePanel a:hover,.spotlightSharePanel button:hover
+) {
+  background: #60466e !important;
+}
+:global(html[data-theme="dark"]) .spotlight :is(.directContact,.submissionStatus) {
+  border-color: #725a82 !important;
+}
+:global(html[data-theme="dark"]) .spotlight :is(a,button,input,select,textarea):focus-visible {
+  outline-color: #e4c7ff !important;
+}
