@@ -45,10 +45,10 @@ test("existing responsive geometry, component sizing and navigation placement ar
     "grid-template-rows", "flex", "order", "inset", "top", "right", "bottom", "left"
   ]);
   parsed.walkDecls((decl) => assert.ok(!forbidden.has(decl.prop), "Unexpected geometry declaration: " + decl.prop));
-  assert.match(css, /@media\\s*\\(min-width:\\s*541px\\)/);
+  assert.ok(css.includes("@media (min-width: 541px)"));
   const rootRules = parsed.nodes.filter((node) => node.type === "rule");
   assert.equal(rootRules.length, 0, "All Light Mode overrides must remain inside the 541px+ guard");
-  assert.doesNotMatch(css, /\\.mobile-bottom-nav\\s+a\\[aria-current/);
+  assert.ok(!css.includes(".mobile-bottom-nav"));
 });
 
 test("small-phone screens are completely excluded and mobile navigation is never targeted", () => {
