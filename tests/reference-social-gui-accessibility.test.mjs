@@ -268,12 +268,13 @@ test("notification copy remains readable on Light and Dark Mode card surfaces", 
 });
 
 
-test("My Profile is available in desktop navigation and the mobile More account section", () => {
+test("My Profile stays reachable from the header and mobile More panel", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  assert.match(navigation, /className="tizibane-nav-link tizibane-profile-destination"/);
+  assert.match(navigation, /href="\\/home\\/profile"/);
   assert.match(navigation, /className="tizibane-mobile-account-group"/);
-  assert.match(navigation, /href="\/home\/profile" onClick={\(\) => setMoreOpen\(false\)}>\s*<NavigationIcon name="profile"/);
-  assert.match(layoutCss, /tizibane-profile-destination[\s\S]*?min-height:\s*46px/);
+  assert.match(navigation, /<nav className="tizibane-mobile-bar" aria-label="Mobile navigation">/);
+  assert.match(navigation, /mobileNavigationItems\\.map/);
+  assert.doesNotMatch(navigation, /tizibane-sidebar-profile|tizibane-profile-destination|tizibane-profile-menu|profileOpen/);
 });
 test("dark Settings mode uses readable dark ink on pale Appearance and Account panels", () => {
   const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
