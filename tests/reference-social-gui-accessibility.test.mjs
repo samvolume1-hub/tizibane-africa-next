@@ -356,3 +356,27 @@ test("Profile secondary header uses isolated accessible glass styling in both th
   assert.match(headerStyles, /@media \(max-width: 820px\)[\s\S]*?profile-page-header/);
   assert.match(headerStyles, /@media \(max-width: 420px\)[\s\S]*?profile-page-kicker/);
 });
+
+
+test("Profile cover keeps photography dominant and identity overlay compact across breakpoints", () => {
+  const profilePage = readFileSync(resolve(root, "src/app/home/profile/page.tsx"), "utf8");
+  const cover = profilePage.match(/<section className="profile-cover-preview[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.match(cover, /profile-page-hero social-profile-cover-shell/);
+  assert.match(cover, /<img src={avatarUrl} alt="Profile hero" className="profile-cover-image"/);
+  assert.match(cover, /<h1>{profileName}<\/h1>/);
+  assert.match(cover, /TIZIBANE member/);
+
+  const profileCoverStyles = readFileSync(resolve(root, "src/app/globals.css"), "utf8");
+  const coverFix = profileCoverStyles.slice(profileCoverStyles.lastIndexOf("Profile repair — pass 3"));
+  assert.match(coverFix, /height: clamp\(190px, 23vw, 260px\) !important/);
+  assert.match(coverFix, /object-fit: cover !important/);
+  assert.match(coverFix, /object-position: center 22% !important/);
+  assert.match(coverFix, /width: fit-content !important/);
+  assert.match(coverFix, /padding: 8px 13px !important/);
+  assert.match(coverFix, /border-radius: 12px !important/);
+  assert.match(coverFix, /font: 750 clamp\(17px, 2vw, 23px\)\/1\.12 Manrope, sans-serif !important/);
+  assert.match(coverFix, /font: 600 11px\/1\.3 Inter, sans-serif !important/);
+  assert.match(coverFix, /@media \(max-width: 820px\)[\s\S]*?height: 190px !important/);
+  assert.match(coverFix, /@media \(max-width: 540px\)[\s\S]*?height: 176px !important/);
+  assert.match(coverFix, /rgba\(18, 22, 51, \.60\)/);
+});
