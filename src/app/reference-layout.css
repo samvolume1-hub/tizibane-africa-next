@@ -3087,3 +3087,141 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
     min-height: 36px !important;
   }
 }
+
+
+/* Profile repair — pass 2: isolated glass breadcrumb/header.
+   The Profile page previously reused generic .topbar/.muted styles. These
+   scoped rules win over the legacy authenticated topbar cascade without
+   changing the global toolbar, other destinations, or protected auth pages. */
+body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 10px 16px !important;
+  width: auto !important;
+  min-width: 0 !important;
+  min-height: 48px !important;
+  height: auto !important;
+  margin: 16px 38px 0 !important;
+  padding: 7px 12px !important;
+  overflow: visible !important;
+  border: 1px solid rgba(153, 126, 184, .30) !important;
+  border-radius: 15px !important;
+  color: #49345f !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.70), rgba(255,255,255,.18) 58%),
+    linear-gradient(125deg, rgba(251,249,253,.94), rgba(238,231,247,.90) 58%, rgba(237,240,251,.90)) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(155%) !important;
+  backdrop-filter: blur(18px) saturate(155%) !important;
+  box-shadow:
+    0 8px 22px rgba(63, 43, 83, .08),
+    0 1px 0 rgba(255,255,255,.88) inset,
+    0 -1px 0 rgba(111,84,143,.07) inset !important;
+}
+
+body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header .profile-page-breadcrumb {
+  display: inline-flex !important;
+  flex: 0 1 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  min-height: 32px !important;
+  max-width: 100% !important;
+  padding: 6px 11px !important;
+  border: 1px solid rgba(139, 111, 171, .22) !important;
+  border-radius: 10px !important;
+  color: #49345f !important;
+  background: rgba(255,255,255,.58) !important;
+  font: 700 12px/1.35 Inter, sans-serif !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease !important;
+}
+
+body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header .profile-page-breadcrumb:hover,
+body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header .profile-page-breadcrumb:focus-visible {
+  border-color: rgba(111, 79, 151, .48) !important;
+  background: rgba(255,255,255,.88) !important;
+  box-shadow: 0 0 0 3px rgba(160, 128, 195, .16) !important;
+}
+
+body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header .profile-page-kicker {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  min-height: 30px !important;
+  padding: 0 5px !important;
+  color: #655078 !important;
+  font: 800 10px/1.4 Inter, sans-serif !important;
+  letter-spacing: .16em !important;
+  text-align: right !important;
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="dark"] body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header {
+  border-color: rgba(174, 157, 229, .34) !important;
+  color: #f8f6ff !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.015) 56%),
+    linear-gradient(120deg, rgba(34,48,99,.94), rgba(29,39,85,.94) 54%, rgba(42,28,75,.96)) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
+  backdrop-filter: blur(22px) saturate(175%) !important;
+  box-shadow:
+    0 10px 26px rgba(0,0,0,.22),
+    0 1px 0 rgba(226,220,255,.16) inset,
+    0 -1px 0 rgba(0,0,0,.16) inset !important;
+}
+
+html[data-theme="dark"] body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header .profile-page-breadcrumb {
+  border-color: rgba(207, 194, 246, .24) !important;
+  color: #f8f6ff !important;
+  background: linear-gradient(145deg, rgba(157,132,202,.30), rgba(93,75,143,.24)) !important;
+}
+
+html[data-theme="dark"] body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header .profile-page-breadcrumb:hover,
+html[data-theme="dark"] body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header .profile-page-breadcrumb:focus-visible {
+  border-color: rgba(229, 218, 255, .62) !important;
+  background: linear-gradient(145deg, rgba(178,154,222,.42), rgba(112,91,164,.34)) !important;
+  box-shadow: 0 0 0 3px rgba(168,142,220,.20) !important;
+}
+
+html[data-theme="dark"] body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header .profile-page-kicker {
+  color: #e7defb !important;
+}
+
+@media (max-width: 820px) {
+  body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header {
+    gap: 8px 12px !important;
+    min-height: 44px !important;
+    margin: 12px 15px 0 !important;
+    padding: 6px 9px !important;
+  }
+  body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header .profile-page-breadcrumb {
+    font-size: 11px !important;
+  }
+  body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header .profile-page-kicker {
+    font-size: 9px !important;
+    letter-spacing: .12em !important;
+  }
+}
+
+@media (max-width: 420px) {
+  body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header {
+    gap: 6px !important;
+    margin-inline: 10px !important;
+    padding-inline: 7px !important;
+  }
+  body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header .profile-page-breadcrumb {
+    padding-inline: 8px !important;
+    font-size: 10px !important;
+  }
+  body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profile-page-header .profile-page-kicker {
+    font-size: 8px !important;
+    letter-spacing: .10em !important;
+  }
+}
