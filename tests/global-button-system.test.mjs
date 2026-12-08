@@ -464,19 +464,19 @@ test("middle content uses compact standard, primary, tab and nested control sizi
 
 
 test("dropdown menus use compact Liquid Glass panels with readable theme-specific text", () => {
-  const layoutCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.match(layout, /\.\/reference-layout\.css/);
-  assert.match(layoutCss, /Final dropdown refinement — compact, quiet Liquid Glass menus/);
-  assert.match(layoutCss, /\.content-more-panel/);
-  assert.match(layoutCss, /max-width: min\(260px, calc\(100vw - 28px\)\)/);
-  assert.match(layoutCss, /width: 250px !important/);
-  assert.match(layoutCss, /html\[data-theme="dark"\]/);
-  assert.match(layoutCss, /color: #f4edf9 !important/);
-  assert.match(layoutCss, /color: #c9bbd8 !important/);
-  assert.match(layoutCss, /min-height: 30px !important/);
-  assert.match(layoutCss, /@media \(pointer: coarse\), \(max-width: 600px\)/);
-  assert.match(layoutCss, /min-height: 44px !important/);
-  assert.match(layoutCss, /prefers-reduced-motion|:focus-visible/);
+  assert.match(layout, /\.\/dropdown-menu-refinement\.css/);
+  assert.match(dropdownCss, /Final dropdown refinement — compact, quiet Liquid Glass menus/);
+  assert.match(dropdownCss, /\.content-more-panel/);
+  assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 28px\)\)/);
+  assert.match(dropdownCss, /width: 250px !important/);
+  assert.match(dropdownCss, /html\[data-theme="dark"\]/);
+  assert.match(dropdownCss, /color: #f4edf9 !important/);
+  assert.match(dropdownCss, /color: #c9bbd8 !important/);
+  assert.match(dropdownCss, /min-height: 30px !important/);
+  assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 600px\)/);
+  assert.match(dropdownCss, /min-height: 44px !important/);
+  assert.match(dropdownCss, /prefers-reduced-motion|:focus-visible/);
 });
 
 
