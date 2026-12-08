@@ -10,6 +10,7 @@ const postcss = require("postcss");
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
 const controlSizingCss = readFileSync(resolve(root, "src/app/global-control-sizing.css"), "utf8");
+const spotlightCss = readFileSync(resolve(root, "src/components/spotlight-hub.module.css"), "utf8");
 const controlSizingParsed = postcss.parse(controlSizingCss, { from: "src/app/global-control-sizing.css" });
 const guiCss = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
 const globalStyles = readFileSync(resolve(root, "src/app/globals.css"), "utf8");
@@ -434,4 +435,15 @@ test("sidebar destinations are consistent navigation rows, not competing CTA but
   assert.match(controlSizingCss, /html\[data-theme="dark"\][\s\S]*\.tizibane-nav-link:not\(\.tizibane-profile-destination\)/);
   assert.match(controlSizingCss, /\.tizibane-profile-destination[\s\S]*min-height: 44px !important/);
   assert.match(controlSizingCss, /\.tizibane-create-post[\s\S]*min-height: 44px !important/);
+});
+
+
+test("Spotlight submission CTA stays high-contrast in enabled, disabled and focus states", () => {
+  assert.match(spotlightCss, /\.reviewForm button\.submitButton/);
+  assert.match(spotlightCss, /background-image: linear-gradient\(145deg, #70418a, #432052\) !important/);
+  assert.match(spotlightCss, /color: #ffffff !important/);
+  assert.match(spotlightCss, /-webkit-text-fill-color: #ffffff !important/);
+  assert.match(spotlightCss, /\.reviewForm button\.submitButton:disabled[\s\S]*background: #e8e0ed !important[\s\S]*color: #493454 !important/);
+  assert.match(spotlightCss, /\.reviewForm button\.submitButton:focus-visible[\s\S]*outline: 3px solid #9b72b5 !important/);
+  assert.match(spotlightCss, /opacity: 1 !important/);
 });
