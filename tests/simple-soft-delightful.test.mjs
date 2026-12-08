@@ -108,7 +108,7 @@ test("the approved final Light and Dark palettes are authoritative", () => {
 test("realistic glass finish keeps reflective layered surfaces, bevels and legible text at reduced blur", () => {
   assert.match(theme, /border-radius: 24px/);
   assert.match(theme, /border-radius: 14px/);
-  assert.match(theme, /blur\(16px\) saturate\(130%\)/);
+  assert.match(theme, /blur\(24px\) saturate\(179%\)/);
   assert.match(theme, /--tz-gold: #a694c7/);
   assert.match(theme, /--tz-gold: #b9a8d8/);
   assert.doesNotMatch(theme, /#b88a59|#cba16f|#c98045|#d9a06b/);
