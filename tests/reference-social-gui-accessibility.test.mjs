@@ -444,11 +444,13 @@ test("Activity and Spotlight remain dropdown destinations on mobile, not orphane
 
 test("sidebar account identity is black on its pale glass panel and My Profile reads as a real action", () => {
   const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const pass = styles.slice(styles.lastIndexOf("Navigation refinement"));
   assert.match(pass, /\.tizibane-sidebar-profile[\s\S]*?background:\s*linear-gradient\(145deg, #ffffff/);
   assert.match(pass, /\.tizibane-profile-copy :is\(strong,small\)[\s\S]*?color: #000000 !important/);
   assert.match(pass, /\.tizibane-profile-destination[\s\S]*?min-height: 54px !important/);
-  assert.match(pass, /\.tizibane-profile-button-copy[\s\S]*?View profile and account/);
+  assert.match(pass, /\.tizibane-profile-button-copy[\s\S]*?display: grid !important/);
+  assert.match(navigation, /View profile and account/);
   assert.match(pass, /\.tizibane-signout-button[\s\S]*?min-height: 42px !important/);
   assert.match(pass, /@media \(max-width: 380px\)[\s\S]*?\.tizibane-signout-button/);
 });
