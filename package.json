@@ -20,7 +20,8 @@
     "test:spotlight-security": "node --experimental-strip-types --test tests/spotlight-security.test.mjs",
     "test:spotlight-member-submissions": "node --test tests/spotlight-member-submissions.test.mjs",
     "test:account-deletion": "node --test tests/account-deletion.test.mjs",
-    "test:refinement": "node --test tests/simple-soft-delightful.test.mjs"
+    "test:refinement": "node --test tests/simple-soft-delightful.test.mjs",
+    "test:admin-accounts": "node --test tests/admin-accounts-page-visual-regression.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
