@@ -300,3 +300,26 @@ test("authenticated action buttons hug their labels while retaining accessible t
   assert.match(buttons, /min-height:\s*40px/);
   assert.match(buttons, /data-full-width="true"/);
 });
+
+test("My Profile standalone styling is restricted to the desktop/tablet sidebar", () => {
+  const marker = "/* My Profile follows the supplied reference as a quiet standalone row.";
+  const markerIndex = layoutCss.lastIndexOf(marker);
+  assert.notEqual(markerIndex, -1, "My Profile scoped styling block must exist");
+  const scoped = layoutCss.slice(markerIndex);
+  assert.match(scoped, /^\/\* My Profile[\s\S]*?\*\/\s*@media \(min-width: 821px\)\s*\{/);
+  assert.match(scoped, /\.tizibane-sidebar-profile\s*\{[\s\S]*?padding-bottom:\s*10px[\s\S]*?border-bottom:\s*1px solid/);
+  assert.match(scoped, /\.tizibane-profile-destination\s*\{[\s\S]*?min-height:\s*30px !important[\s\S]*?background:\s*transparent !important[\s\S]*?box-shadow:\s*none !important/);
+  assert.match(scoped, /html\[data-theme="dark"\][\s\S]*?\.tizibane-profile-destination:hover[\s\S]*?background:\s*rgba\(190, 164, 218, \.18\) !important/);
+  assert.doesNotMatch(scoped, /\.tizibane-nav-group-links\s+\.tizibane-profile-destination/);
+  assert.doesNotMatch(scoped, /\.tizibane-mobile-link/);
+  assert.match(scoped, /\n}\s*$/);
+});
+
+test("My Profile route and dedicated mobile bottom navigation remain intact", () => {
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  assert.match(navigation, /href="\/home\/profile" className="tizibane-nav-link tizibane-profile-destination"/);
+  assert.match(navigation, /<nav className="tizibane-mobile-bar" aria-label="Mobile navigation">/);
+  assert.match(navigation, /mobileNavigationItems\.map/);
+  assert.match(navigation, /item\.key === "profile" \? "My Profile"/);
+  assert.match(navigation, /aria-label={item\.key === "profile" \? "My Profile"/);
+});
