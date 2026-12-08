@@ -32,7 +32,8 @@ const parsed = postcss.parse(css, { from: "src/app/global-button-system.css" });
 
 test("stylesheet loads after existing theme and GUI styles", () => {
   assert.ok(layout.indexOf("./global-button-system.css") > layout.indexOf("./reference-social-gui.css"));
-  assert.ok(layout.indexOf("./global-control-sizing.css") > layout.indexOf("./light-mode-consistency.css"));
+  assert.ok(layout.indexOf("./global-control-sizing.css") > layout.indexOf("./admin-accounts-page.css"));
+  assert.ok(layout.indexOf("./global-control-sizing.css") < layout.indexOf("./light-mode-consistency.css"));
 });
 
 
