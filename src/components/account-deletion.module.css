@@ -33,114 +33,89 @@
 @media(max-width:600px){.zone,.manager{padding:15px}.managerHeader{display:grid}.account{align-items:flex-start;flex-direction:column}.dangerSmall{align-self:flex-start}.confirmActions>*{flex:1}.dangerButton{justify-self:stretch}}
 
 
-/* Admin account manager — compact actions and high-contrast copy on its pale
-   control-centre surface. Keep this page independent of global CTA defaults. */
+/* Admin account manager — readable control-centre surface in both themes. */
 .manager {
-  border-color: rgba(130, 105, 155, .24);
+  border-color: rgba(130, 105, 155, .28);
   background: #fff;
   color: #302638;
 }
 .manager :is(h2, h3, p, label, strong, span, small, li, summary, details) {
-  color: #302638;
-  -webkit-text-fill-color: #302638;
-  text-shadow: none;
+  color: #302638 !important;
+  -webkit-text-fill-color: #302638 !important;
+  text-shadow: none !important;
 }
-.manager .eyebrow { color: #76558f; -webkit-text-fill-color: #76558f; }
-.managerHeader p { color: #62576a !important; -webkit-text-fill-color: #62576a !important; }
+.manager .eyebrow { color: #69447f !important; -webkit-text-fill-color: #69447f !important; }
+.managerHeader p { color: #51465d !important; -webkit-text-fill-color: #51465d !important; }
 .account {
-  border-color: rgba(120, 95, 140, .22);
-  background: #f8f6fa;
+  border-color: rgba(111, 78, 137, .26);
+  background: #f7f3fa;
 }
-.accountCopy strong { color: #34283b !important; -webkit-text-fill-color: #34283b !important; font-size: 13px; }
-.accountCopy span { color: #5f5268 !important; -webkit-text-fill-color: #5f5268 !important; font-size: 12px; }
-.accountCopy small { color: #75697d !important; -webkit-text-fill-color: #75697d !important; opacity: 1; font-size: 11px; }
-.manager .protected { color: #245b32; -webkit-text-fill-color: #245b32; }
-.manager .error { color: #8a1d2c; -webkit-text-fill-color: #8a1d2c; }
+.accountCopy strong { color: #302638 !important; -webkit-text-fill-color: #302638 !important; font-size: 13px; }
+.accountCopy span { color: #51465d !important; -webkit-text-fill-color: #51465d !important; font-size: 12px; }
+.accountCopy small { color: #65596e !important; -webkit-text-fill-color: #65596e !important; opacity: 1; font-size: 11px; }
+.manager .protected { color: #245b32 !important; -webkit-text-fill-color: #245b32 !important; }
+.manager .error { color: #8a1d2c !important; -webkit-text-fill-color: #8a1d2c !important; }
 .manager .report,
-.manager .report :is(h3, p, li, summary, h4) { color: #173d22; -webkit-text-fill-color: #173d22; }
+.manager .report :is(h3, p, li, summary, h4) { color: #173d22 !important; -webkit-text-fill-color: #173d22 !important; }
 .manager .confirmPanel,
-.manager .confirmPanel :is(h3, p, label, strong) { color: #29191d; -webkit-text-fill-color: #29191d; }
+.manager .confirmPanel :is(h3, p, label, strong) { color: #29191d !important; -webkit-text-fill-color: #29191d !important; }
 
-/* Match Create a Post: 42px control height, 12px type, tight horizontal
-   padding and a compact 11px corner. All actions hug their own labels. */
+/* Refresh and per-account Delete are deliberately smaller than the
+   42px Create a Post reference. Confirmation actions retain a larger target. */
 :global(body .app-layout) .manager .dangerButton,
 :global(body .app-layout) .manager .dangerSmall,
 :global(body .app-layout) .manager .secondaryButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: fit-content;
-  max-width: 100%;
-  min-width: 0;
-  min-height: 42px;
-  height: auto;
-  padding: 0 12px;
-  border-radius: 11px;
-  font: 700 12px/1.2 Inter, sans-serif;
-  white-space: normal;
-  text-align: center;
-  box-shadow: 0 3px 0 rgba(55, 35, 70, .14), 0 6px 12px rgba(45, 30, 58, .12), 0 1px 0 rgba(255,255,255,.34) inset;
-}
-:global(body .app-layout) .manager .dangerButton,
-:global(body .app-layout) .manager .dangerSmall {
-  border: 1px solid #a93648;
-  background: linear-gradient(145deg, #cf6675, #963244);
-  color: #fff;
-  -webkit-text-fill-color: #fff;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  padding: 0 10px !important;
+  border-radius: 10px !important;
+  font: 650 11px/1.2 Inter, sans-serif !important;
+  white-space: normal !important;
+  text-align: center !important;
+  box-shadow: 0 2px 0 rgba(55,35,70,.13), 0 4px 9px rgba(45,30,58,.10), 0 1px 0 rgba(255,255,255,.34) inset !important;
 }
 :global(body .app-layout) .manager .secondaryButton {
-  border: 1px solid #b8a8c5;
-  background: linear-gradient(145deg, #f8f4fb, #e9e1f0);
-  color: #493858;
-  -webkit-text-fill-color: #493858;
+  min-height: 36px !important;
+  border: 1px solid #b8a8c5 !important;
+  background: linear-gradient(145deg, #faf7fc, #e9e1f0) !important;
+  color: #493858 !important;
+  -webkit-text-fill-color: #493858 !important;
+}
+:global(body .app-layout) .manager .dangerSmall {
+  min-height: 34px !important;
+  border: 1px solid #a93648 !important;
+  background: linear-gradient(145deg, #cf6675, #963244) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+:global(body .app-layout) .manager .dangerButton {
+  min-height: 42px !important;
+  padding-inline: 12px !important;
+  border: 1px solid #a93648 !important;
+  background: linear-gradient(145deg, #cf6675, #963244) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  font-size: 12px !important;
 }
 :global(body .app-layout) .manager :is(.dangerButton, .dangerSmall, .secondaryButton):disabled {
   opacity: .55;
   cursor: not-allowed;
 }
 @media(max-width:600px) {
-  :global(body .app-layout) .manager .dangerSmall { align-self: flex-start; }
+  .zone,.manager { padding: 15px; }
+  .managerHeader { display: grid; }
+  .account { align-items: flex-start; flex-direction: column; }
+  .dangerSmall { align-self: flex-start; }
+  .confirmActions > * { flex: 1; }
+  .dangerButton { justify-self: stretch; }
   :global(body .app-layout) .manager .confirmActions > :is(.dangerButton, .secondaryButton) {
     flex: 1 1 auto;
     width: auto;
     min-width: 0;
   }
-}
-
-/* Win against inherited dark-theme text paint on this intentionally pale panel. */
-.manager :is(h2, h3, p, label, strong, span, small, li, summary, details) {
-  color: #302638 !important;
-  -webkit-text-fill-color: #302638 !important;
-}
-.manager .eyebrow { color: #76558f !important; -webkit-text-fill-color: #76558f !important; }
-.manager .report :is(h3, p, li, summary, h4) { color: #173d22 !important; -webkit-text-fill-color: #173d22 !important; }
-.manager .confirmPanel :is(h3, p, label, strong) { color: #29191d !important; -webkit-text-fill-color: #29191d !important; }
-
-/* Final precedence guard against the high-specificity shared button selector. */
-:global(body .app-layout) .manager .dangerButton,
-:global(body .app-layout) .manager .dangerSmall,
-:global(body .app-layout) .manager .secondaryButton {
-  display: inline-flex !important;
-  width: fit-content !important;
-  max-width: 100% !important;
-  min-width: 0 !important;
-  min-height: 42px !important;
-  height: auto !important;
-  padding: 0 12px !important;
-  border-radius: 11px !important;
-  font: 700 12px/1.2 Inter, sans-serif !important;
-  box-shadow: 0 3px 0 rgba(55, 35, 70, .14), 0 6px 12px rgba(45, 30, 58, .12), 0 1px 0 rgba(255,255,255,.34) inset !important;
-}
-:global(body .app-layout) .manager .dangerButton,
-:global(body .app-layout) .manager .dangerSmall {
-  border: 1px solid #a93648 !important;
-  background: linear-gradient(145deg, #cf6675, #963244) !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-}
-:global(body .app-layout) .manager .secondaryButton {
-  border: 1px solid #b8a8c5 !important;
-  background: linear-gradient(145deg, #f8f4fb, #e9e1f0) !important;
-  color: #493858 !important;
-  -webkit-text-fill-color: #493858 !important;
 }
