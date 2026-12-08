@@ -38,6 +38,8 @@ test("Spotlight dark surfaces and readable text are defined explicitly without r
     assert.doesNotMatch(css, /var\(--tz-(?:text|muted|surface|surface-raised|surface-solid|border|accent-soft|accent-strong|shadow)\)/,
       "Spotlight must not depend on app tokens that are not consistently available in dark mode");
   }
+  assert.match(hub, /color-scheme:\s*dark/);
+  assert.match(feed, /color-scheme:\s*dark/);
   assert.match(hub, /\.spotlight :is\([\s\S]*\.reviewForm label/);
   assert.match(hub, /\.spotlight :is\([\s\S]*\.spotlightSharePanel a/);
   assert.match(hub, /\.statusApproved/);
