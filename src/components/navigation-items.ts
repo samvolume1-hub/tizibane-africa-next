@@ -67,5 +67,4 @@ export const mobileNavigationItems: NavigationItem[] = [
   { href: "/home/people", label: "Discover", key: "people", icon: "compass" },
   { href: "/home#post-body", label: "Create", key: "create", icon: "plus" },
   { href: "/home/connect", label: "Spotlight", key: "connect", icon: "link" },
-  { href: "/home/profile", label: "Profile", key: "profile", icon: "profile" },
 ];
