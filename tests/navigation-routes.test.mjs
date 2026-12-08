@@ -34,10 +34,16 @@ test("My Profile contains secondary account destinations while Log out stays sep
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const menu = source.slice(source.indexOf("const profileMenu"), source.indexOf("const renderNavigationItem"));
   const header = source.slice(source.indexOf("<header"), source.indexOf("</header>"));
-  assert.match(menu, /href="\/home\/profile"[^>]*>Open My Profile/);
-  assert.match(menu, /href="\/home\/messages"[^>]*>Messages/);
-  assert.match(menu, /href="\/home\/notifications"[^>]*>Notifications/);
-  assert.match(menu, /href="\/home\/blocked"[^>]*>Blocked Members/);
+  assert.ok(menu.includes('href="/home/profile" onClick={() => setProfileOpen(false)}>Open My Profile</Link>'));
+  assert.ok(menu.includes('href="/home/messages" onClick={() => setProfileOpen(false)}>Messages</Link>'));
+  assert.ok(menu.includes('href="/home/notifications" onClick={() => setProfileOpen(false)}>Notifications</Link>'));
+  assert.ok(menu.includes('href="/home/blocked" onClick={() => setProfileOpen(false)}>Blocked Members</Link>'));
+  assert.ok(menu.includes('href="/home/settings" onClick={() => setProfileOpen(false)}>Settings &amp; Privacy</Link>'));
+  for (const match of menu.matchAll(/href="(\/home\/[^"]+)"/g)) {
+    const routePath = match[1].slice(1).split(/[?#]/)[0];
+    const pagePath = resolve(root, "src/app", routePath, "page.tsx");
+    assert.ok(existsSync(pagePath), "Missing account destination page: " + pagePath);
+  }
   assert.match(header, /<form action={signOut} className="tizibane-topbar-signout">/);
   assert.match(header, /<span>Log out<\/span>/);
   assert.doesNotMatch(menu, /Log out|signOut/);
@@ -66,6 +72,9 @@ test("mobile navigation retains five compact primary destinations", () => {
 
 test("every page active key is represented by the shared navigation or an explicit alias", () => {
   const configuredKeys = new Set([...allItems, ...mobileNavigationItems].map((item) => item.key));
+  const navigationSource = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const accountMenu = navigationSource.slice(navigationSource.indexOf("const profileMenu"), navigationSource.indexOf("const renderNavigationItem"));
+  for (const match of accountMenu.matchAll(/href="\/home\/([^"]+)"/g)) configuredKeys.add(match[1]);
   const pageFiles = collectPageFiles(resolve(root, "src/app/home"));
   const activeKeys = new Set();
   for (const pageFile of pageFiles) {
@@ -85,7 +94,7 @@ test("desktop shell keeps the authenticated toolbar and standalone sign-out cont
   assert.ok(source.includes('className="tizibane-sidebar"'));
   assert.ok(source.includes('className="tizibane-nav-groups"'));
   assert.ok(source.includes('className="tizibane-create-post"'));
-  assert.ok(source.includes('className="tizibane-profile-destination"'));
+  assert.ok(source.includes('className="tizibane-nav-link tizibane-profile-destination"'));
   assert.ok(source.includes('className="tizibane-profile-menu"'));
   assert.ok(source.includes('className="tizibane-topbar-signout"'));
   assert.ok(source.includes("toggleTheme"));
@@ -97,7 +106,7 @@ test("dropdowns layer above content and remain scrollable on small screens", () 
   const css = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.match(css, /z-index:\s*5000 !important/);
   assert.match(css, /overflow:\s*visible/);
-  assert.match(css, /\.tizibane-profile-menu\s*\{[\s\S]*?z-index:\s*1600;/);
+  assert.match(css, /\.tizibane-profile-menu\s*\{[\s\S]*?z-index:\s*6000;/);
   assert.match(css, /\.tizibane-mobile-more-panel\s*\{[\s\S]*?overflow-y:\s*auto/);
   assert.match(css, /\.tizibane-mobile-profile-menu\s*\{[\s\S]*?bottom:\s*calc\(100% \+ 12px\)/);
 });
