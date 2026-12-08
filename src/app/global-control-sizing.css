@@ -433,3 +433,122 @@ body .app-layout:has(.reference-right-rail) .reference-search input::placeholder
   opacity: 1 !important;
   font: 400 14px/1.2 Inter, sans-serif !important;
 }
+
+
+/* Pass 3 — preserve the four distinct action roles.
+   Text actions are tertiary links, not filled pills; icon-only actions stay
+   visually compact while retaining larger touch targets on coarse pointers. */
+body:not(.tizibane-call-active) .app-layout :is(
+  button.text-action,
+  .text-action
+) {
+  min-height: var(--tz-control-compact-height) !important;
+  height: auto !important;
+  padding: 4px 8px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--tz-button-secondary-text) !important;
+  -webkit-text-fill-color: var(--tz-button-secondary-text) !important;
+  box-shadow: none !important;
+  font: 600 13px/1.2 Inter, sans-serif !important;
+  text-shadow: none !important;
+  text-decoration: none !important;
+}
+
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  button.text-action,
+  .text-action
+) {
+  min-height: var(--tz-control-compact-height) !important;
+  padding: 4px 8px !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--tz-button-secondary-text) !important;
+  -webkit-text-fill-color: var(--tz-button-secondary-text) !important;
+  box-shadow: none !important;
+  font: 600 13px/1.2 Inter, sans-serif !important;
+  text-shadow: none !important;
+}
+
+body:not(.tizibane-call-active) .app-layout :is(
+  button.text-action,
+  .text-action
+):hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--tz-accent-soft) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* Explicit icon classes and labelled SVG-only controls share one geometry. */
+body:not(.tizibane-call-active) .app-layout :is(
+  button,
+  .btn,
+  a[role="button"],
+  [role="button"]
+):is(
+  .icon-button,
+  .icon-btn,
+  .btn-icon,
+  [data-icon-button="true"],
+  [aria-label]:has(svg)
+):not(.text-action) {
+  box-sizing: border-box !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  flex: 0 0 40px !important;
+}
+
+body:not(.tizibane-call-active) .app-layout :is(
+  button,
+  .btn,
+  a[role="button"],
+  [role="button"]
+):is(
+  .icon-button,
+  .icon-btn,
+  .btn-icon,
+  [data-icon-button="true"],
+  [aria-label]:has(svg)
+):not(.text-action) svg {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+@media (pointer: coarse), (max-width: 600px) {
+  body:not(.tizibane-call-active) .app-layout :is(
+    button.text-action,
+    .text-action
+  ) {
+    min-height: 44px !important;
+  }
+
+  body:not(.tizibane-call-active) .app-layout :is(
+    button,
+    .btn,
+    a[role="button"],
+    [role="button"]
+  ):is(
+    .icon-button,
+    .icon-btn,
+    .btn-icon,
+    [data-icon-button="true"],
+    [aria-label]:has(svg)
+  ):not(.text-action) {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    flex-basis: 44px !important;
+  }
+}
