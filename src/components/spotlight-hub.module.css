@@ -441,7 +441,10 @@
     min-height: 44px !important;
     padding: 0 !important;
   }
-  :global(#tizibane-spotlight-page) :is(.spotlightSharePanel a, .spotlightSharePanel button, .officialCarouselControls > button) {
+  :global(#tizibane-spotlight-page) :is(
+    .spotlightSharePanel a, .spotlightSharePanel button, .officialCarouselControls > button,
+    .navButton, .notificationsLink, .premiumButton, .readerClose, .backToStories, .originalSource
+  ) {
     min-height: 44px !important;
   }
   :global(#tizibane-spotlight-page) .officialCarouselControls > button {
