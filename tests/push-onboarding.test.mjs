@@ -46,8 +46,8 @@ test("Settings remain in the mobile More account panel and Log out is its separa
   assert.match(navigationItems, /label: "ADMINISTRATION"/);
   assert.match(navigationItems, /label: "Settings", key: "settings"/);
   assert.doesNotMatch(navigation, /tizibane-profile-menu|const profileMenu/);
-  assert.match(accountPanel, /href="\\/home\\/settings"/);
-  assert.match(accountPanel, /href="\\/home\\/blocked"/);
+  assert.ok(accountPanel.includes('href="/home/settings"'));
+  assert.ok(accountPanel.includes('href="/home/blocked"'));
   assert.doesNotMatch(header, /signOut|Log out|tizibane-topbar-signout/);
   assert.match(accountPanel, /className="tizibane-account-menu-signout"/);
   assert.match(accountPanel, /className="tizibane-signout-button danger"/);
