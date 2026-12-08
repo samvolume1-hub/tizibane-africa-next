@@ -3857,3 +3857,37 @@ html[data-theme="dark"] body .app-layout:has(.app-content.settings-page) > .app-
     gap: 10px;
   }
 }
+
+
+/* Settings breadcrumb ribbon contrast fix — explicit page structure selectors
+   override legacy .topbar charcoal styling without touching other page headers. */
+main.app-layout:has(> section.app-main > .app-content.settings-page) > section.app-main > header.topbar {
+  color: #261b32 !important;
+  background: linear-gradient(110deg, #f4eafa 0%, #e8dcf4 52%, #e3eafb 100%) !important;
+  border: 1px solid rgba(113, 78, 139, .28) !important;
+  box-shadow: 0 6px 18px rgba(58, 38, 78, .12), 0 1px 0 rgba(255,255,255,.96) inset !important;
+}
+main.app-layout:has(> section.app-main > .app-content.settings-page) > section.app-main > header.topbar .back-link {
+  color: #30203e !important;
+  -webkit-text-fill-color: #30203e !important;
+  font-weight: 800 !important;
+}
+main.app-layout:has(> section.app-main > .app-content.settings-page) > section.app-main > header.topbar .muted {
+  color: #51345f !important;
+  -webkit-text-fill-color: #51345f !important;
+  font-weight: 900 !important;
+}
+html[data-theme="dark"] main.app-layout:has(> section.app-main > .app-content.settings-page) > section.app-main > header.topbar {
+  color: #ffffff !important;
+  background: linear-gradient(110deg, #26366f 0%, #38275f 54%, #25234f 100%) !important;
+  border-color: rgba(190, 204, 255, .58) !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.30), 0 0 18px rgba(108,139,255,.18), 0 1px 0 rgba(255,255,255,.24) inset !important;
+}
+html[data-theme="dark"] main.app-layout:has(> section.app-main > .app-content.settings-page) > section.app-main > header.topbar .back-link {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html[data-theme="dark"] main.app-layout:has(> section.app-main > .app-content.settings-page) > section.app-main > header.topbar .muted {
+  color: #e6ddff !important;
+  -webkit-text-fill-color: #e6ddff !important;
+}
