@@ -34,17 +34,23 @@ test("notification invitation layers above navigation and clears the mobile bott
   assert.match(positioning, /max-height:\s*calc\(100dvh - 112px/);
 });
 
-test("Settings and Sign out remain accessible from the reference profile menu", () => {
+// Account settings stay in the profile menu; signing out remains a standalone toolbar action.
+test("Settings remain in the profile menu and Log out stays a separate topbar action", () => {
   const navigation = readFileSync("src/components/community-navigation.tsx", "utf8");
   const navigationItems = readFileSync("src/components/navigation-items.ts", "utf8");
   const referenceStyles = readFileSync("src/app/reference-layout.css", "utf8");
   const appControls = readFileSync("src/components/app-page-controls.tsx", "utf8");
-  assert.match(navigationItems, /label: "MORE & ACCOUNT"/);
+  const header = navigation.slice(navigation.indexOf("<header"), navigation.indexOf("</header>"));
+  const profileMenu = navigation.slice(navigation.indexOf("const profileMenu"), navigation.indexOf("const renderNavigationItem"));
+  assert.match(navigationItems, /label: "MAIN DESTINATIONS"/);
+  assert.match(navigationItems, /label: "ADMINISTRATION"/);
   assert.match(navigationItems, /label: "Settings", key: "settings"/);
-  assert.match(navigation, /className="tizibane-profile-menu"/);
-  assert.match(navigation, /href="\/home\/settings"/);
-  assert.match(navigation, /form action=\{signOut\}/);
-  assert.match(navigation, /className="tizibane-signout-confirm"/);
-  assert.match(referenceStyles, /\.tizibane-profile-menu\s*\{/);
-  assert.doesNotMatch(appControls, /Settings|Sign out/);
+  assert.ok(navigation.includes("tizibane-profile-menu"));
+  assert.ok(profileMenu.includes('href="/home/settings"'));
+  assert.match(header, /<form action={signOut} className="tizibane-topbar-signout">/);
+  assert.ok(header.includes("<span>Log out</span>"));
+  assert.doesNotMatch(profileMenu, /Log out|signOut/);
+  assert.match(navigation, /className="tizibane-signout-button"/);
+  assert.ok(referenceStyles.includes(".tizibane-profile-menu {"));
+  assert.doesNotMatch(appControls, /Settings|Log out/);
 });

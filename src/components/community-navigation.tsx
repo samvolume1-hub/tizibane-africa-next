@@ -199,15 +199,20 @@ export function CommunityNavigation({ active }: { active: string }) {
           <span className="tizibane-search-shortcut" aria-hidden="true">⌘ K</span>
         </form>
         <div className="tizibane-shell-actions">
-          <button
-            type="button"
-            className="tizibane-shell-theme"
-            onClick={toggleTheme}
-            aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"}
-            title={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"}
-          >
-            <NavigationIcon name={theme === "dark" ? "sun" : "moon"} />
-          </button>
+          <div className="tizibane-shell-theme-control">
+            <button
+              type="button"
+              className="tizibane-shell-theme"
+              onClick={toggleTheme}
+              aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"}
+              title={"Currently using " + (theme === "dark" ? "dark" : "light") + " mode. Switch to " + (theme === "dark" ? "light" : "dark") + " mode"}
+            >
+              <NavigationIcon name={theme === "dark" ? "sun" : "moon"} />
+            </button>
+            <span className="tizibane-shell-theme-label" aria-live="polite">
+              {theme === "dark" ? "DARK MODE" : "LIGHT MODE"}
+            </span>
+          </div>
           <button
             type="button"
             ref={moreTriggerRef}

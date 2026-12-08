@@ -3715,3 +3715,51 @@ body .app-layout:has(> .tizibane-shell-topbar) .tizibane-signout-button {
     font-size: 9px !important;
   }
 }
+
+/* Desktop header controls: no redundant More button; clearly identify the active theme. */
+@media (min-width: 821px) {
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-actions > .tizibane-shell-more {
+    display: none !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-theme-control {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 58px;
+    align-self: center;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-theme {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    padding: 0;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-theme-label {
+    display: block;
+    color: #6e5d7b;
+    font: 700 8px/1.1 Inter, sans-serif;
+    letter-spacing: .055em;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-theme-label {
+    color: #e0d4f0;
+  }
+}
+
+@media (max-width: 820px) {
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-theme-control {
+    display: contents;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-theme-label {
+    display: none;
+  }
+}

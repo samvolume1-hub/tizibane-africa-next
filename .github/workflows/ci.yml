@@ -35,6 +35,9 @@ jobs:
       - name: Check TypeScript
         run: npm run typecheck
 
+      - name: Test desktop header actions and preserve mobile More navigation
+        run: npm run test:desktop-header
+
       - name: Test comment moderation policy
         run: npm run test:moderation
 
