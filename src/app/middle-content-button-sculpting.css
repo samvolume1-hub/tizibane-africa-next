@@ -59,7 +59,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   -webkit-tap-highlight-color: transparent;
 }
 
-
 /* Secondary actions share the sculpted edge and depth, not the primary face. */
 
 
@@ -117,7 +116,6 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.app-layout >
     0 1px 0 rgba(255,255,255,.12) inset !important;
 }
 
-
 /* Destructive actions retain their red meaning with the shared sculpted form. */
 
 
@@ -148,7 +146,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     0 8px 14px rgba(117,31,49,.18),
     0 1px 0 rgba(255,255,255,.24) inset !important;
 }
-
 
 /* Disclosure triggers in the centre content are controls too. */
 
@@ -184,8 +181,6 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.app-layout >
   box-shadow: 0 4px 0 rgba(0,0,0,.20), 0 7px 13px rgba(0,0,0,.24),
     0 1px 0 rgba(255,255,255,.12) inset !important;
 }
-
-
 
 /* Native file-picker sub-buttons are part of the middle-column action set. */
 
@@ -260,7 +255,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   display: none;
 }
 
-
 /* Selected controls keep a stable raised face; busy/disabled wins at the end. */
 
 
@@ -325,8 +319,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   transform: translateY(1px) !important;
 }
 
-
-
 /* Destructive controls keep red feedback when hovered or pressed. */
 
 
@@ -368,7 +360,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   transform: translateY(1px) !important;
 }
 
-
 /* The selected category filter gets the primary active face. */
 
 
@@ -383,8 +374,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   -webkit-text-fill-color: #fff !important;
   box-shadow: var(--tz-button-shadow) !important;
 }
-
-
 
 /* Story viewer actions keep their photo-safe dark face while gaining the
    same raised edge, hover lift and pressed depth as every centre control. */
@@ -420,7 +409,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   transform: translateY(1px) !important;
 }
 
-
 /* Icon-only actions retain their circular geometry and comfortable hit area. */
 
 
@@ -436,7 +424,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   border-radius: 50% !important;
   flex: 0 0 auto !important;
 }
-
 
 /* Keyboard focus and disabled/busy precedence remain unmistakable. */
 
@@ -499,7 +486,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     transition-duration: .01ms !important;
   }
 }
-
 
 /* RESPONSIVE CENTRE-COLUMN CONTROL LAYOUT
    Sculpting alone is not enough on phones: keep every control inside its
@@ -627,8 +613,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     margin: 0 !important;
   }
 
-  
-  /* Hero and card action pairs become balanced full-width rows, never squeezed. */
+/* Hero and card action pairs become balanced full-width rows, never squeezed. */
 
 
   
@@ -653,8 +638,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     text-align: center !important;
   }
 
-  
-  /* Category/profile tabs stay tidy in one touch-scroll row instead of
+/* Category/profile tabs stay tidy in one touch-scroll row instead of
      wrapping into uneven button piles or shrinking below comfortable size. */
 
 
@@ -736,8 +720,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     max-width: calc(100vw - 40px) !important;
   }
 
-  
-  /* Long action labels wrap cleanly rather than push the content sideways. */
+/* Long action labels wrap cleanly rather than push the content sideways. */
 
 
   
@@ -794,8 +777,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   }
 }
 
-
-
 /* Unified professional sizing contract — all centre-column controls use the
    same 44px control height. Icon-only controls keep a square 44px footprint.
    Width remains content-led except where existing mobile layout rules stack
@@ -850,8 +831,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   min-height: 44px !important;
   box-sizing: border-box !important;
 }
-
-
 
 /* TIZIBANE — Simple, Soft & Delightful refinement
    Authenticated application only. Public Welcome and Sign-in/Login are outside
@@ -932,9 +911,6 @@ body:not(.tizibane-call-active) .app-layout {
   color: var(--tz-text);
 }
 
-
-
-
 /* Main content surfaces: softer corners, quiet edges, one restrained shadow. */
 
 
@@ -954,8 +930,6 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
   color: var(--tz-text) !important;
   box-shadow: 0 3px 10px rgba(45, 39, 52, .065) !important;
 }
-
-
 
 /* Gentle form fields with clear focus and readable placeholder text. */
 
@@ -981,7 +955,6 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(input:not([type="fi
   outline: 2px solid var(--tz-focus) !important;
   outline-offset: 2px !important;
 }
-
 
 /* Soften navigation colours only. Preserve its existing positions, sizes,
    destinations, labels, spacing, responsive rules and touch targets. */
@@ -1024,7 +997,6 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   -webkit-text-fill-color: var(--tz-button-primary-text) !important;
 }
 
-
 /* Keep content calm and legible in both themes without dimming important copy. */
 
 
@@ -1036,8 +1008,6 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(h1,h2,h3,h4):where(
 body:not(.tizibane-call-active) .app-layout .app-content :is(.muted,.field-help,.empty-state p,.module p):where(:not(#tizibane-spotlight-page *)) {
   color: var(--tz-muted) !important;
 }
-
-
 
 /* Keep images natural; round the frame without cropping or stretching media. */
 
@@ -1058,8 +1028,6 @@ body:not(.tizibane-call-active) .app-layout .app-content .post-photo:where(:not(
     animation-iteration-count: 1 !important;
   }
 }
-
-
 
 /* Editorial and overview panels share the same quiet surface language. */
 
@@ -1089,8 +1057,6 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
 ) :is(h1,h2,h3,h4):where(:not(#tizibane-spotlight-page *)) {
   color: var(--tz-text) !important;
 }
-
-
 
 /* Inline-styled notification panels also follow the softer theme. These
    selectors identify authenticated-only controls; the onboarding card sits
@@ -1133,10 +1099,6 @@ body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboardi
   -webkit-text-fill-color: var(--tz-status) !important;
 }
 
-
-
-
-
 /* Notification and sound settings cards retain their controls and copy,
    but replace the saturated plum inline surfaces with calm theme surfaces. */
 body:not(.tizibane-call-active) .app-layout [aria-labelledby="push-notifications-title"],
@@ -1178,12 +1140,6 @@ body:not(.tizibane-call-active) .app-layout [aria-labelledby="notification-sound
   accent-color: var(--tz-accent) !important;
 }
 
-
-
-
-
-
-
 /* Bring the remaining message workspace surfaces into the same calm palette. */
 
 
@@ -1203,8 +1159,6 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
   color: var(--tz-text) !important;
   box-shadow: 0 3px 10px rgba(45, 39, 52, .06) !important;
 }
-
-
 
 /* Profile editing and profile information use soft panels, not saturated blocks. */
 
@@ -1230,8 +1184,6 @@ body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats:w
   border-radius: 16px !important;
   background: var(--tz-surface) !important;
 }
-
-
 
 /* Theme previews now show the softer palette instead of the older pink-purple. */
 
@@ -1290,8 +1242,6 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .nav-illustr
   color: var(--tz-accent) !important;
 }
 
-
-
 /* Specialist admin and advertising panels use the same calm surfaces. */
 
 
@@ -1343,10 +1293,6 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
 body:not(.tizibane-call-active) .app-layout .app-content .premium-steps > div:where(:not(#tizibane-spotlight-page *)) {
   border-left-color: var(--tz-field-border) !important;
 }
-
-
-
-
 
 /* Authenticated text/surface parity audit — legacy fixed colours now use the shared
    derived theme tokens. No layout, navigation, image sizing, or interaction changes. */
@@ -1407,7 +1353,6 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   -webkit-text-fill-color: var(--tz-text) !important;
 }
 
-
 /* STORIES — preserve card structure and use the same derived theme surfaces and text. */
 
 
@@ -1426,7 +1371,6 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   color: var(--tz-muted) !important;
   -webkit-text-fill-color: var(--tz-muted) !important;
 }
-
 
 /* NOTIFICATIONS — the original notification copy was pale on a light card.
    Use the approved theme text tokens in both themes, including timestamps. */
@@ -1451,7 +1395,6 @@ body:not(.tizibane-call-active) .app-layout .app-content .notification-card .not
   color: var(--tz-accent-strong) !important;
   -webkit-text-fill-color: var(--tz-accent-strong) !important;
 }
-
 
 /* ANNOUNCEMENTS — keep headings, copy, labels and dates legible on the shared
    theme surfaces. Semantic status/pinned badges retain their own colours. */
@@ -1479,8 +1422,6 @@ body:not(.tizibane-call-active) .app-layout .app-content .community-feature-page
   -webkit-text-fill-color: var(--tz-muted) !important;
   opacity: 1 !important;
 }
-
-
 
 /* Shared text hierarchy for the existing soft surfaces.
    This closes legacy child-colour leaks without adding a palette: all values
@@ -1567,8 +1508,6 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
   -webkit-text-fill-color: var(--tz-accent-strong) !important;
 }
 
-
-
 /* GROUPS — use the shared authenticated theme tokens only.
    Keep all page backgrounds, layout geometry and navigation untouched. */
 
@@ -1632,8 +1571,6 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page 
   -webkit-text-fill-color: var(--tz-button-secondary-text) !important;
 }
 
-
-
 /* PREMIUM ADVERTISING — remove the legacy independent plum Dark Mode.
    Existing premium cards use the same 10%-darker shared surfaces; editorial
    intro/steps/pricing notes remain unboxed just as they are in Light Mode. */
@@ -1685,8 +1622,6 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   -webkit-text-fill-color: var(--tz-accent-strong) !important;
 }
 
-
-
 /* MESSAGES — sidebar and selected-conversation headings use shared text tokens;
    message bubbles retain their original green semantics at 90% RGB. */
 
@@ -1723,8 +1658,6 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
   color: var(--tz-text) !important;
   -webkit-text-fill-color: var(--tz-text) !important;
 }
-
-
 
 /* Groups filter and search controls share the same derived theme tokens. */
 
