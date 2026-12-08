@@ -228,3 +228,13 @@
   outline: 3px solid #e4c7ff !important;
   outline-offset: 3px !important;
 }
+
+/* Plain anchor actions are not caught by the generic button target rule. */
+@media (pointer: coarse), (max-width: 600px) {
+  :global(#tizibane-spotlight-page) .feed :is(
+    .navButton, .notificationsLink, .premiumButton, .readerClose,
+    .backToStories, .originalSource, .unavailableStory a
+  ) {
+    min-height: 44px !important;
+  }
+}
