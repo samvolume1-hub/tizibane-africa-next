@@ -65,6 +65,9 @@ jobs:
       - name: Test simple, soft and delightful UI refinement
         run: npm run test:refinement
 
+      - name: Test Spotlight theme inheritance and six topic carousels
+        run: npm run test:spotlight-theme
+
       - name: Test Spotlight publication and upload security
         run: npm run test:spotlight-security
 
