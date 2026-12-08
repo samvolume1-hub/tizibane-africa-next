@@ -43,7 +43,7 @@ test("Spotlight dark mode covers the hub, publication panels, inputs, share cont
   for (const selector of [
     ".reviewSection", ".companySpotlight", ".companyReview", ".communitySpotlight",
     ".communityPick", ".officialFeature", ".officialReviewCard", ".spotlightSharePanel",
-    ".embedUnavailable", ".spotlightUploadPreview", ".reviewForm input",
+    ".embedUnavailable", ".spotlightUploadPreview", ".officialFeatureCopy", ".officialFeatureLink", ".providerActions", ".providerActionDisabled", ".providerActionNote", ".reviewForm input",
     ".inquiryForm textarea", ".spotlightShareUrl", ".submitButton", ".refreshStatus"
   ]) {
     assert.ok(hub.includes(selector), "missing Spotlight hub theme coverage for " + selector);
@@ -56,7 +56,7 @@ test("Spotlight dark mode covers feed cards, expanded stories, nested reader, ac
   for (const selector of [
     ".card", ".cardTrigger", ".cardCopy", ".expanded", ".storyChoice",
     ".reader", ".readerTopline", ".readerBody", ".topicActions", ".storyMeta",
-    ".topicLabel", ".navButton", ".notificationsLink", ".readMoreButton"
+    ".topicLabel", ".toggle", ".navButton", ".notificationsLink", ".readMoreButton"
   ]) {
     assert.ok(feed.includes(selector), "missing Spotlight feed theme coverage for " + selector);
   }

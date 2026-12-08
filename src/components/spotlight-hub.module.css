@@ -325,7 +325,7 @@
 }
 :global(html[data-theme="dark"]) .spotlight :is(
   .reviewSection,.companySpotlight,.companyReview,.companyEmpty,.submissionPreview,
-  .submissionRow,.communitySpotlight,.communityPick,.officialFeature,
+  .submissionRow,.communitySpotlight,.communityPick,.officialFeature,.officialFeatureCopy,
   .officialReviewCard,.officialEmpty,.spotlightSharePanel,.embedUnavailable,
   .spotlightUploadPreview
 ) {
@@ -348,7 +348,7 @@
   .sectionIntro,.privacyNote,.companyIntro,.companyMeta,.companyMeta time,
   .companyReview p,.companyEmpty,.communityPick p,.submissionPreview p,
   .submissionRow span,.submissionRow small,.channelHint,.optional,
-  .officialFeatureCopy>p,.officialReviewCopy>p,.officialEmpty p,
+  .officialFeatureCopy>p,.officialReviewCopy>p,.officialEmpty p,.providerActionNote,
   .officialFeatureMeta,.officialFeatureMeta time,.spotlightUploadStatus,
   .embeddedMediaHeader,.embedUnavailable span
 ) {
@@ -356,7 +356,7 @@
   -webkit-text-fill-color: var(--tz-muted) !important;
 }
 :global(html[data-theme="dark"]) .spotlight :is(
-  .kicker,.companySource,.directContact a,.communityPick a,
+  .kicker,.toggle,.companySource,.directContact a,.communityPick a,
   .submissionPreview a,.embeddedMediaHeader a
 ) {
   color: var(--tz-accent-strong) !important;
@@ -389,7 +389,7 @@
   opacity: 1;
 }
 :global(html[data-theme="dark"]) .spotlight :is(
-  .submitButton,.refreshStatus,.spotlightShareTrigger,
+  .submitButton,.refreshStatus,.spotlightShareTrigger,.officialFeatureLink,.providerActions a,
   .spotlightSharePanel a,.spotlightSharePanel button,.embedUnavailable button
 ) {
   color: var(--tz-text) !important;
@@ -407,6 +407,13 @@
 }
 :global(html[data-theme="dark"]) .spotlight :is(.directContact,.submissionStatus) {
   border-color: var(--tz-border) !important;
+}
+:global(html[data-theme="dark"]) .spotlight .providerActionDisabled {
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+  background: var(--tz-surface) !important;
+  border-color: var(--tz-border) !important;
+  opacity: 1;
 }
 :global(html[data-theme="dark"]) .spotlight :is(a,button,input,select,textarea):focus-visible {
   outline: 3px solid var(--tz-accent) !important;
