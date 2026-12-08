@@ -424,3 +424,14 @@ test("selected-state styling excludes destructive controls on the same element",
   assert.match(middleCss, /:not\(\[class\*="remove"\]\)\n:is\(\[aria-pressed=/);
   assert.doesNotMatch(middleCss, /\n\s+:is\(\[aria-pressed=/);
 });
+
+
+test("sidebar destinations are consistent navigation rows, not competing CTA buttons", () => {
+  assert.match(controlSizingCss, /\.tizibane-sidebar \.tizibane-nav-link:not\(\.tizibane-profile-destination\)/);
+  assert.match(controlSizingCss, /min-height: 40px !important/);
+  assert.match(controlSizingCss, /background: transparent !important/);
+  assert.match(controlSizingCss, /\.tizibane-nav-link\[aria-current="page"\]/);
+  assert.match(controlSizingCss, /html\[data-theme="dark"\][\s\S]*\.tizibane-nav-link:not\(\.tizibane-profile-destination\)/);
+  assert.match(controlSizingCss, /\.tizibane-profile-destination[\s\S]*min-height: 44px !important/);
+  assert.match(controlSizingCss, /\.tizibane-create-post[\s\S]*min-height: 44px !important/);
+});
