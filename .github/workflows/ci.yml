@@ -74,6 +74,9 @@ jobs:
       - name: Test Member Account Management themes, phone protection and contrast
         run: npm run test:admin-accounts
 
+      - name: Test cross-app Light Mode palette, typography and layout preservation
+        run: npm run test:light-mode
+
       - name: Set up Deno for the Supabase Edge Function
         uses: denoland/setup-deno@v2
         with:
