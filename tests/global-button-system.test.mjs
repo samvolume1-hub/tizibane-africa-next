@@ -381,7 +381,7 @@ test("mobile category and profile tabs scroll horizontally instead of collapsing
 test("mobile feed reactions and comment actions preserve usable alignment", () => {
   assert.match(middleCss, /\.post-interactions(?::where\(:not\(#tizibane-spotlight-page \*\)\))?\s*\{[\s\S]*?flex-wrap: wrap !important/);
   assert.match(middleCss, /\.comment-form input(?::where\(:not\(#tizibane-spotlight-page \*\)\))?\s*\{[\s\S]*?flex: 1 1 0 !important/);
-  assert.match(middleCss, /\.comment-form \.text-action\s*\{[\s\S]*?width: 44px !important/);
+  assert.match(middleCss, /\.comment-form \.text-action(?::where\(:not\(#tizibane-spotlight-page \*\)\))?\s*\{[\s\S]*?width: 44px !important/);
   assert.match(middleCss, /\.content-more-panel(?::where\(:not\(#tizibane-spotlight-page \*\)\))?\s*\{[\s\S]*?calc\(100vw - 40px\)/);
 });
 
