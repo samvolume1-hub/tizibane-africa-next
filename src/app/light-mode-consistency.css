@@ -1,0 +1,189 @@
+/* TIZIBANE Light Mode consistency pass.
+   Authenticated app only. Palette and typography only: preserve every route,
+   component dimension, responsive breakpoint, navigation position and handler.
+   Public Welcome/Login and active Jitsi call UI remain outside this layer.
+   Small-phone screens (<= 540px) are intentionally excluded in full. */
+
+@media (min-width: 541px) {
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout {
+  --tz-page: #fbf9fd;
+  --tz-page-blue: #edf0fb;
+  --tz-page-pink: #f7edf4;
+  --tz-surface: rgba(255,255,255,.82);
+  --tz-surface-solid: #ffffff;
+  --tz-surface-raised: rgba(255,255,255,.94);
+  --tz-glass: rgba(255,255,255,.68);
+  --tz-glass-edge: rgba(255,255,255,.98);
+  --tz-border: rgba(216,207,230,.72);
+  --tz-text: #292436;
+  --tz-muted: #625a70;
+  --tz-accent: #a88bc8;
+  --tz-accent-strong: #675184;
+  --tz-accent-soft: rgba(168,139,200,.16);
+  --tz-gold: #a694c7;
+  color: #292436 !important;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(247,230,242,.72), transparent 36%),
+    radial-gradient(ellipse at 88% 16%, rgba(225,230,249,.72), transparent 40%),
+    radial-gradient(ellipse at 48% 92%, rgba(248,237,246,.54), transparent 42%),
+    linear-gradient(135deg,#fbf9fd 0%,#f5f1fa 52%,#edf0fb 100%) !important;
+  font-family: "Inter", sans-serif !important;
+}
+
+/* Bring both generations of authenticated top bars into the same pale-glass family. */
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .topbar,.reference-topbar,.tizibane-shell-topbar
+) {
+  color: #292436 !important;
+  background: linear-gradient(135deg,rgba(255,255,255,.94),rgba(247,243,251,.88)) !important;
+  border-color: rgba(216,207,230,.72) !important;
+  box-shadow: 0 8px 22px rgba(79,66,111,.07),0 1px 0 rgba(255,255,255,.98) inset !important;
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(155%);
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .topbar .back-link,.topbar .muted,.reference-topbar :is(a,button,span),
+  .tizibane-shell-icon,.tizibane-shell-theme,.tizibane-shell-more
+) {
+  color: #40364f !important;
+  -webkit-text-fill-color: #40364f !important;
+}
+
+/* The side rail is pale, not a large saturated-purple block. */
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout > :is(
+  .sidebar,.tizibane-sidebar,aside[aria-label="TIZIBANE navigation"]
+) {
+  color: #40364f !important;
+  background: linear-gradient(155deg,rgba(255,255,255,.94),rgba(239,234,248,.90)) !important;
+  border-color: rgba(216,207,230,.78) !important;
+  box-shadow: 5px 0 22px rgba(79,66,111,.07),0 1px 0 rgba(255,255,255,.96) inset !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .tizibane-nav-group-title,.tizibane-nav-link,.tizibane-nav-icon,
+  .side-nav a,.sidebar-note,.tizibane-sidebar-foot,.tizibane-profile-copy strong
+) {
+  color: #51465f !important;
+  -webkit-text-fill-color: #51465f !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .tizibane-nav-link[aria-current="page"],.side-nav a.active,
+  aside[aria-label="TIZIBANE navigation"] nav a[aria-current="page"]
+) {
+  color: #4e3b64 !important;
+  -webkit-text-fill-color: #4e3b64 !important;
+  background: linear-gradient(135deg,#ffffff,#e9e2f3) !important;
+  border-color: rgba(168,139,200,.42) !important;
+  box-shadow: 0 5px 13px rgba(79,66,111,.10),0 1px 0 #fff inset !important;
+}
+
+/* Harmonize recurring content surfaces without changing their layout or media. */
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .post-card,.composer,.home-composer,.profile-editor,.social-profile-editor,
+  .social-profile-preview,.social-profile-about,.social-profile-content,
+  .person-card,.notification-card,.conversation-card,.conversation-heading,
+  .group-card,.event-card,.empty-state,.module-section,.module,
+  .theme-settings-card,.people-search-panel,.request-row,.spotlight-audit-card,
+  .feature-admin-item,.reference-stories-strip,.reference-right-rail,
+  .reference-rail-card,.stories-intro,.stories-create-panel,.social-profile-stats,
+  .messages-titlebar,.messages-workspace,.messages-sidebar,.messages-chat-pane,
+  .messages-selected-heading,.messages-chat-placeholder,.messages-start-hero,
+  .messages-list-empty,.premium-hero,.premium-audience-card,.premium-individual-card,
+  .premium-package,.premium-process,.premium-bottom-cta,.premium-product-card,
+  .premium-empty-market,.premium-admin-heading,.premium-admin-form,
+  .premium-admin-list,.premium-admin-item,.premium-admin-shortcut,
+  .reference-profile-card,.reference-community-cta,.reference-story-empty
+) {
+  color: #292436 !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.94),rgba(248,245,251,.82) 58%,rgba(237,240,251,.72)) !important;
+  border-color: rgba(216,207,230,.78) !important;
+  box-shadow: 0 12px 28px rgba(79,66,111,.085),0 1px 0 rgba(255,255,255,.98) inset !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .social-profile-identity-copy strong,.social-profile-identity-copy span,
+  .social-profile-identity-copy small,.social-profile-about p,
+  .social-profile-about small,.social-profile-post-text,.social-profile-story,
+  .social-profile-stats strong,.social-profile-stats span,
+  .post-body,.comment p,.comment-count,.notification-copy span,
+  .messages-chat-placeholder,.premium-description
+) {
+  color: #40384d !important;
+  -webkit-text-fill-color: #40384d !important;
+}
+
+/* Profile title glass is light and readable; the actual cover photo is untouched. */
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout .social-profile-page-title {
+  color: #292436 !important;
+  background: linear-gradient(135deg,rgba(255,255,255,.88),rgba(247,241,251,.76)) !important;
+  border: 1px solid rgba(255,255,255,.94) !important;
+  box-shadow: 0 8px 22px rgba(55,42,72,.14),0 1px 0 rgba(255,255,255,.98) inset !important;
+  text-shadow: none !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout .social-profile-page-title :is(h1,p) {
+  color: #292436 !important;
+  -webkit-text-fill-color: #292436 !important;
+  text-shadow: none !important;
+}
+
+/* One consistent, AA-conscious control treatment across authenticated routes. */
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  input:not([type="file"]),select,textarea,.comment-form input,.message-composer textarea
+) {
+  color: #292436 !important;
+  background: rgba(255,255,255,.94) !important;
+  border-color: rgba(168,139,200,.38) !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .btn,button.btn,button[type="submit"],.photo-picker,.theme-choice-button,
+  .text-action,.comment-submit-icon,.report-menu-trigger,.profile-image-picker,
+  .messages-open-full,.messages-back-to-chats,.feature-secondary-button,
+  .mobile-more-menu>summary,.mobile-more-panel>a
+) {
+  color: #514064 !important;
+  background: linear-gradient(145deg,#ffffff,#eee9f6) !important;
+  border-color: rgba(168,139,200,.36) !important;
+  box-shadow: 0 6px 14px rgba(79,66,111,.10),0 1px 0 rgba(255,255,255,.98) inset !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .btn-primary,.btn.primary,.home-composer button[type="submit"],
+  .reference-top-actions>a,.reference-top-actions>button
+) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: linear-gradient(135deg,#78618f,#675184) !important;
+  border-color: rgba(255,255,255,.84) !important;
+  box-shadow: 0 8px 17px rgba(83,65,111,.18),0 1px 0 rgba(255,255,255,.38) inset !important;
+}
+
+/* TIZIBANE type system: Lora Bold display headings, Inter for all UI copy.
+   Keep the existing Cormorant/Great Vibes decorative wordmarks intact. */
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(h1,h2,h3,h4) {
+  font-family: "Lora", Georgia, serif !important;
+  font-weight: 700 !important;
+  letter-spacing: -.02em;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  p,span,small,label,input,select,textarea,button,a,legend,
+  .muted,.field-help,.post-author,.group-meta,.event-meta
+) {
+  font-family: "Inter", sans-serif !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .tizibane-welcome-title,.tizibane-welcome-name,.tizibane-welcome-script,
+  .tizibane-flourish-letter,.profile-page-hero-title,
+  .profile-title-initial,.profile-title-rest
+) {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .tizibane-welcome-title .tizibane-welcome-script,
+  .tizibane-welcome-title .tizibane-flourish-letter
+) {
+  font-family: "Great Vibes", cursive !important;
+}
+
+/* Focus remains visible against the lighter surfaces. */
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(a,button,input,select,textarea,summary):focus-visible {
+  outline: 2px solid #675184;
+  outline-offset: 3px;
+}
+}
