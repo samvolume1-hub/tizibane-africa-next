@@ -15,6 +15,7 @@ import "./admin-accounts-page.css";
 import "./global-control-sizing.css";
 import "./light-mode-consistency.css";
 import "./dropdown-menu-refinement.css";
+import "./responsive-navigation-actions.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
 
 const siteUrl = "https://tizibane-africa-next.onrender.com";
