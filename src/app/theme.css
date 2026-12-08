@@ -838,3 +838,10 @@ html[data-theme="dark"] body .app-layout .community-home-page .report-control .r
   outline: 3px solid #d9cfdf !important;
   outline-offset: 3px !important;
 }
+
+/* Spotlight's authenticated page canvas: route-specific, not an app-wide surface change. */
+html[data-theme="dark"] .app-layout .app-content:has(#tizibane-spotlight-page) {
+  background: #21182a !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
