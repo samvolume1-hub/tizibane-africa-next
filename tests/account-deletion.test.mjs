@@ -66,3 +66,18 @@ test("account Storage inventory is restricted to member buckets and service-role
   assert.match(migration, /revoke all on function public\.list_account_storage_objects\(uuid, jsonb\) from public, anon, authenticated/);
   assert.match(migration, /grant execute on function public\.list_account_storage_objects\(uuid, jsonb\) to service_role/);
 });
+
+
+test("admin account management uses compact Create a Post-sized actions and readable panel text", async () => {
+  const styles = await readFile("src/components/account-deletion.module.css", "utf8");
+  const reference = await readFile("src/app/reference-layout.css", "utf8");
+  const page = await readFile("src/app/home/premium/admin/accounts/page.tsx", "utf8");
+  assert.match(styles, /Match Create a Post: 42px control height, 12px type/);
+  assert.match(styles, /font: 700 12px\/1\.2 Inter, sans-serif/);
+  assert.match(styles, /\.manager \\{[\\s\\S]*?background: #fff;[\\s\\S]*?color: #302638/);
+  assert.match(styles, /\.accountCopy strong[\\s\\S]*?color: #34283b/);
+  assert.match(reference, /Compact, quiet sidebar navigation follows the supplied vertical references/);
+  assert.match(reference, /font: 500 12px\/1\.25 Inter, sans-serif !important/);
+  assert.match(reference, /admin-accounts-page > \.settings-welcome[\\s\\S]*?color: #302638/);
+  assert.match(page, /admin-accounts-page/);
+});
