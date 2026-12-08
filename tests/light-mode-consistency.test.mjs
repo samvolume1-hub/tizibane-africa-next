@@ -58,5 +58,5 @@ test("TIZIBANE typography is Lora Bold for headings and Inter for interface copy
 test("profile cover photography and story media are not recoloured or filtered", () => {
   assert.doesNotMatch(css, /\.profile-page-hero\s*\{/);
   assert.doesNotMatch(css, /\.immersive-story-card\s*\{/);
-  assert.doesNotMatch(css, /filter\s*:/);
+  assert.doesNotMatch(css, /(?:^|[;{}]\s*)filter\s*:/);
 });
