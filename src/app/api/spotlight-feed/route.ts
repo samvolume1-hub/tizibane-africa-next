@@ -193,23 +193,30 @@ async function readTopic(topic: (typeof topics)[number]) {
   const query = encodeURIComponent(topic.query);
   const googleUrl = "https://news.google.com/rss/search?q=" + query + "&hl=en-ZM&gl=ZM&ceid=ZM:en";
   const providers = topic.id === "music-reviews" ? musicProviders : [];
-  const [directResults, googleResult] = await Promise.all([
+  const fallbackProviders: Provider[] = topic.id === "chipata-activities"
+    ? [{ name: "Bing News", url: "https://www.bing.com/news/search?q=" + encodeURIComponent("Chipata OR \"Eastern Province\" Zambia news activities") + "&format=rss&setlang=en-ZM" }]
+    : [];
+  const [directResults, googleResult, fallbackResults] = await Promise.all([
     Promise.all(providers.map(fetchProvider)),
     fetchProvider({ name: "Google News", url: googleUrl }),
+    Promise.all(fallbackProviders.map(fetchProvider)),
   ]);
   const directItems = directResults.flatMap((result) => result.items);
+  const fallbackItems = fallbackResults.flatMap((result) => result.items);
   const googleItems = googleResult.items;
   const candidates = topic.id === "music-reviews"
     ? [...directItems.filter(isRelevantMusicStory), ...googleItems.filter(isRelevantMusicStory)]
-    : googleItems;
+    : topic.id === "chipata-activities"
+      ? [...googleItems, ...fallbackItems]
+      : googleItems;
   const accepted = candidates.filter(isRecent);
   const items = deduplicateAndRank(accepted);
-  const anyProviderSucceeded = googleResult.ok || directResults.some((result) => result.ok);
+  const anyProviderSucceeded = googleResult.ok || directResults.some((result) => result.ok) || fallbackResults.some((result) => result.ok);
   console.info("[spotlight-feed] topic summary", {
     topic: topic.id,
-    providersAttempted: providers.length + 1,
-    providersSucceeded: Number(googleResult.ok) + directResults.filter((result) => result.ok).length,
-    parsed: directItems.length + googleItems.length,
+    providersAttempted: providers.length + 1 + fallbackProviders.length,
+    providersSucceeded: Number(googleResult.ok) + directResults.filter((result) => result.ok).length + fallbackResults.filter((result) => result.ok).length,
+    parsed: directItems.length + googleItems.length + fallbackItems.length,
     relevant: candidates.length,
     recent: accepted.length,
     published: items.length,
