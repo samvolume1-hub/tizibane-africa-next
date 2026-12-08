@@ -415,7 +415,7 @@ test("Sign out is a standalone topbar form, never inside the profile menu", () =
   const header = navigation.slice(navigation.indexOf("<header"), navigation.indexOf("</header>"));
   const profileMenu = navigation.slice(navigation.indexOf("const profileMenu"), navigation.indexOf("const renderNavigationItem"));
   assert.match(header, /<form action={signOut} className="tizibane-topbar-signout">/);
-  assert.match(header, /<span>Sign out<\/span>/);
+  assert.match(header, /<span>Log out<\/span>/);
   assert.doesNotMatch(profileMenu, /signOut|Sign out/);
 });
 
@@ -439,4 +439,16 @@ test("Activity and Spotlight remain dropdown destinations on mobile, not orphane
   assert.match(navigation, /tizibane-mobile-nav-trigger/);
   assert.match(navigation, /tizibane-mobile-nav-menu/);
   assert.match(navigation, /aria-label={item\.key === "home" \? "Activity menu" : "Spotlight menu"}/);
+});
+
+
+test("sidebar account identity is black on its pale glass panel and My Profile reads as a real action", () => {
+  const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const pass = styles.slice(styles.lastIndexOf("Navigation refinement"));
+  assert.match(pass, /\.tizibane-sidebar-profile[\s\S]*?background:\s*linear-gradient\(145deg, #ffffff/);
+  assert.match(pass, /\.tizibane-profile-copy :is\(strong,small\)[\s\S]*?color: #000000 !important/);
+  assert.match(pass, /\.tizibane-profile-destination[\s\S]*?min-height: 54px !important/);
+  assert.match(pass, /\.tizibane-profile-button-copy[\s\S]*?View profile and account/);
+  assert.match(pass, /\.tizibane-signout-button[\s\S]*?min-height: 42px !important/);
+  assert.match(pass, /@media \(max-width: 380px\)[\s\S]*?\.tizibane-signout-button/);
 });
