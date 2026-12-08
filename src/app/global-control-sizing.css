@@ -552,3 +552,15 @@ body:not(.tizibane-call-active) .app-layout :is(
     flex-basis: 44px !important;
   }
 }
+
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  button.text-action,
+  .text-action
+):hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--tz-accent-soft) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
