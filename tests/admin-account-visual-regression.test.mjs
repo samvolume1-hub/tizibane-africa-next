@@ -7,7 +7,7 @@ const buttons = readFileSync(new URL("../src/app/global-button-system.css", impo
 
 test("desktop authenticated sidebar uses a richer purple Liquid Glass surface with readable labels", () => {
   assert.match(layout, /@media \(min-width: 821px\)[\s\S]*?\.tizibane-sidebar[\s\S]*?linear-gradient\(155deg, rgba\(164, 145, 222, \.94\)/);
-  assert.match(layout, /\.tizibane-sidebar \.tizibane-nav-link,[\s\S]*?color: #fbf9ff !important/);
+  assert.match(layout, /\.tizibane-sidebar \.tizibane-nav-group-links \.tizibane-nav-link,[\s\S]*?color: #fbf9ff !important/);
   assert.match(layout, /html\[data-theme="dark"\][\s\S]*?linear-gradient\(150deg, rgba\(64, 48, 103, \.96\)/);
 });
 
@@ -36,9 +36,9 @@ test("targeted styles stay within the authenticated shell and do not recolor the
 });
 
 test("authenticated sidebar destination buttons use light-purple glass surfaces with high-contrast labels in both themes", () => {
-  assert.match(layout, /\.tizibane-sidebar \.tizibane-nav-link[\s\S]*?linear-gradient\(112deg, #e8dcf8 0%, #ddcef1 54%, #d4c1ec 100%\)/);
-  assert.match(layout, /\.tizibane-sidebar \.tizibane-nav-link[\s\S]*?color: #38264b !important/);
-  assert.match(layout, /html\[data-theme="dark"\][\s\S]*?\.tizibane-sidebar \.tizibane-nav-link[\s\S]*?linear-gradient\(112deg, #d8c5ef 0%, #cbb4e8 54%, #bea4df 100%\)/);
-  assert.match(layout, /\.tizibane-nav-link\[aria-current="page"\][\s\S]*?font-weight: 750 !important/);
-  assert.match(layout, /\.tizibane-nav-link:hover,[\s\S]*?background:[\s\S]*?#f0e7fc/);
+  assert.match(layout, /\.tizibane-sidebar \.tizibane-nav-group-links \.tizibane-nav-link[\s\S]*?linear-gradient\(112deg, #e8dcf8 0%, #ddcef1 54%, #d4c1ec 100%\)/);
+  assert.match(layout, /\.tizibane-sidebar \.tizibane-nav-group-links \.tizibane-nav-link[\s\S]*?color: #38264b !important/);
+  assert.match(layout, /html\[data-theme="dark"\][\s\S]*?\.tizibane-sidebar \.tizibane-nav-group-links \.tizibane-nav-link[\s\S]*?linear-gradient\(112deg, #d8c5ef 0%, #cbb4e8 54%, #bea4df 100%\)/);
+  assert.match(layout, /\.tizibane-nav-group-links \.tizibane-nav-link\[aria-current="page"\][\s\S]*?font-weight: 750 !important/);
+  assert.match(layout, /\.tizibane-nav-group-links \.tizibane-nav-link:hover,[\s\S]*?background:[\s\S]*?#f0e7fc/);
 });
