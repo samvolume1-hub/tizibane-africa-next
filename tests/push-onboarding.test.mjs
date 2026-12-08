@@ -52,7 +52,7 @@ test("Settings remain in the mobile More account panel and Log out is its separa
   assert.match(accountPanel, /className="tizibane-account-menu-signout"/);
   assert.match(accountPanel, /className="tizibane-signout-button danger"/);
   assert.ok(accountPanel.indexOf("Settings &amp; Privacy") < accountPanel.indexOf("Log out"));
-  assert.match(referenceStyles, /\\.tizibane-mobile-account-group/);
-  assert.match(referenceStyles, /\\.tizibane-account-menu-signout/);
+  assert.ok(referenceStyles.includes(".tizibane-mobile-account-group"));
+  assert.ok(referenceStyles.includes(".tizibane-account-menu-signout"));
   assert.doesNotMatch(appControls, /Settings|Log out/);
 });
