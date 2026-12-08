@@ -8747,3 +8747,25 @@ html[data-theme="dark"] body .app-layout.profile-page .profile-direct-upload .bt
   body .app-layout.profile-page .social-profile-story-list { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
   body .app-layout.profile-page .profile-direct-upload { align-items:stretch !important; }
 }
+
+
+/* Profile navigation labels use pure-black ink on a pale glass tab surface
+   in both themes so the controls remain immediately readable. */
+body .app-layout.profile-page .social-profile-tabs {
+  border-color: rgba(112, 88, 145, .28) !important;
+  background: linear-gradient(135deg, #fff, #eee8f7 58%, #e8edf9) !important;
+  box-shadow: 0 6px 18px rgba(49, 35, 76, .10), 0 1px 0 rgba(255,255,255,.92) inset !important;
+}
+body .app-layout.profile-page .social-profile-tabs a,
+body .app-layout.profile-page .social-profile-tabs a:hover,
+body .app-layout.profile-page .social-profile-tabs a:focus-visible {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  background: rgba(255,255,255,.42) !important;
+  border-color: rgba(92, 69, 123, .18) !important;
+  font-weight: 800 !important;
+}
+body .app-layout.profile-page .social-profile-tabs a:focus-visible {
+  outline: 3px solid #6d4c91 !important;
+  outline-offset: 2px !important;
+}
