@@ -314,8 +314,8 @@
 }
 
 
-/* Dark theme inheritance: Spotlight consumes the authenticated app's shared tokens.
-   The Light Mode declarations above intentionally remain unchanged. */
+/* One authoritative Spotlight dark-theme layer.
+   All colours come from the authenticated app palette; Light Mode above is unchanged. */
 :global(html[data-theme="dark"]) .spotlight {
   color-scheme: dark;
   color: var(--tz-text);
@@ -326,7 +326,8 @@
 :global(html[data-theme="dark"]) .spotlight :is(
   .reviewSection,.companySpotlight,.companyReview,.companyEmpty,.submissionPreview,
   .submissionRow,.communitySpotlight,.communityPick,.officialFeature,
-  .officialReviewCard,.officialEmpty
+  .officialReviewCard,.officialEmpty,.spotlightSharePanel,.embedUnavailable,
+  .spotlightUploadPreview
 ) {
   color: var(--tz-text) !important;
   background: var(--tz-surface-raised) !important;
@@ -337,7 +338,8 @@
   .sectionHeading h2,.companyHeading h2,.companyReview h3,.companyEmpty strong,
   .communitySpotlight h2,.communityPick h3,.submissionRow strong,.submissionPreview b,
   .submissionPreview strong,.officialFeatureCopy h3,.officialReviewCopy h3,
-  .officialEmpty>div:last-child>strong
+  .officialEmpty>div:last-child>strong,.reviewForm label,.inquiryForm label,
+  .spotlightUploadPreview span
 ) {
   color: var(--tz-text) !important;
   -webkit-text-fill-color: var(--tz-text) !important;
@@ -347,29 +349,27 @@
   .companyReview p,.companyEmpty,.communityPick p,.submissionPreview p,
   .submissionRow span,.submissionRow small,.channelHint,.optional,
   .officialFeatureCopy>p,.officialReviewCopy>p,.officialEmpty p,
-  .officialFeatureMeta,.officialFeatureMeta time
+  .officialFeatureMeta,.officialFeatureMeta time,.spotlightUploadStatus,
+  .embeddedMediaHeader,.embedUnavailable span
 ) {
   color: var(--tz-muted) !important;
   -webkit-text-fill-color: var(--tz-muted) !important;
 }
-:global(html[data-theme="dark"]) .spotlight .officialFeatureCopy {
-  color: var(--tz-text) !important;
-  background: var(--tz-surface) !important;
-}
-:global(html[data-theme="dark"]) .spotlight :is(.companyPill,.featuredPill) {
-  color: var(--tz-text) !important;
-  -webkit-text-fill-color: var(--tz-text) !important;
-  background: var(--tz-accent-soft) !important;
-  border-color: var(--tz-border) !important;
-}
 :global(html[data-theme="dark"]) .spotlight :is(
-  .companySource,.directContact a,.communityPick a,.submissionPreview a
+  .kicker,.companySource,.directContact a,.communityPick a,
+  .submissionPreview a,.embeddedMediaHeader a
 ) {
   color: var(--tz-accent-strong) !important;
   -webkit-text-fill-color: var(--tz-accent-strong) !important;
 }
-:global(html[data-theme="dark"]) .spotlight :is(.reviewForm label,.inquiryForm label) {
-  color: var(--tz-text) !important;
+:global(html[data-theme="dark"]) .spotlight :is(
+  .pill,.companyPill,.featuredPill,.communityPick>span,.submissionPreview span,
+  .officialFeatureMeta b
+) {
+  color: var(--tz-accent-strong) !important;
+  -webkit-text-fill-color: var(--tz-accent-strong) !important;
+  background: var(--tz-accent-soft) !important;
+  border-color: var(--tz-border) !important;
 }
 :global(html[data-theme="dark"]) .spotlight :is(
   .reviewForm input,.reviewForm select,.reviewForm textarea,
@@ -381,7 +381,16 @@
   border-color: var(--tz-border) !important;
 }
 :global(html[data-theme="dark"]) .spotlight :is(
-  .submitButton,.refreshStatus,.spotlightShareTrigger
+  .reviewForm input::placeholder,.reviewForm textarea::placeholder,
+  .inquiryForm textarea::placeholder,.spotlightShareUrl::placeholder
+) {
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+  opacity: 1;
+}
+:global(html[data-theme="dark"]) .spotlight :is(
+  .submitButton,.refreshStatus,.spotlightShareTrigger,
+  .spotlightSharePanel a,.spotlightSharePanel button,.embedUnavailable button
 ) {
   color: var(--tz-text) !important;
   -webkit-text-fill-color: var(--tz-text) !important;
@@ -390,13 +399,18 @@
   box-shadow: var(--tz-shadow) !important;
 }
 :global(html[data-theme="dark"]) .spotlight :is(
-  .submitButton:hover,.refreshStatus:hover,.spotlightShareTrigger:hover
+  .submitButton:hover,.refreshStatus:hover,.spotlightShareTrigger:hover,
+  .spotlightSharePanel a:hover,.spotlightSharePanel button:hover,.embedUnavailable button:hover
 ) {
   background: var(--tz-surface-raised) !important;
   transform: none !important;
 }
 :global(html[data-theme="dark"]) .spotlight :is(.directContact,.submissionStatus) {
   border-color: var(--tz-border) !important;
+}
+:global(html[data-theme="dark"]) .spotlight :is(a,button,input,select,textarea):focus-visible {
+  outline: 3px solid var(--tz-accent) !important;
+  outline-offset: 3px !important;
 }
 :global(html[data-theme="dark"]) .spotlight .formError {
   color: #ffe8ee !important;
@@ -407,106 +421,4 @@
   color: #e8ffef !important;
   background: #1e3b2b !important;
   border-color: #548d69 !important;
-}
-
-
-/* Dark-mode contrast correction: explicit Spotlight colours avoid weak or
-   inconsistent text when shared app tokens differ between routes. */
-:global(html[data-theme="dark"]) .spotlight {
-  color: #ffffff !important;
-  background: #21182a !important;
-  border-color: #60496f !important;
-}
-:global(html[data-theme="dark"]) .spotlight :is(
-  .reviewSection,.companySpotlight,.companyReview,.companyEmpty,.submissionPreview,
-  .submissionRow,.communitySpotlight,.communityPick,.officialFeature,
-  .officialReviewCard,.officialEmpty,.spotlightSharePanel,.embedUnavailable
-) {
-  color: #ffffff !important;
-  background: #2a2033 !important;
-  border-color: #725a82 !important;
-}
-:global(html[data-theme="dark"]) .spotlight :is(
-  .sectionHeading h2,.companyHeading h2,.companyReview h3,.companyEmpty strong,
-  .communitySpotlight h2,.communityPick h3,.submissionRow strong,.submissionPreview b,
-  .submissionPreview strong,.officialFeatureCopy h3,.officialReviewCopy h3,
-  .officialEmpty>div:last-child>strong,.reviewForm label,.inquiryForm label
-) {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-}
-:global(html[data-theme="dark"]) .spotlight :is(
-  .sectionIntro,.privacyNote,.companyIntro,.companyMeta,.companyMeta time,
-  .companyReview p,.companyEmpty,.communityPick p,.submissionPreview p,
-  .submissionRow span,.submissionRow small,.channelHint,.optional,
-  .officialFeatureCopy>p,.officialReviewCopy>p,.officialEmpty p,
-  .officialFeatureMeta,.officialFeatureMeta time,.spotlightUploadStatus,
-  .embeddedMediaHeader,.embedUnavailable span
-) {
-  color: #e0d3e9 !important;
-  -webkit-text-fill-color: #e0d3e9 !important;
-}
-:global(html[data-theme="dark"]) .spotlight :is(
-  .kicker,.pill,.companyPill,.featuredPill,.companySpotlight .companyMeta,
-  .communityPick>span,.submissionPreview span
-) {
-  color: #f0dcff !important;
-  -webkit-text-fill-color: #f0dcff !important;
-  background-color: #493451 !important;
-  border-color: #806493 !important;
-}
-:global(html[data-theme="dark"]) .spotlight :is(
-  .companySource,.directContact a,.communityPick a,.submissionPreview a,
-  .embeddedMediaHeader a
-) {
-  color: #e4c7ff !important;
-  -webkit-text-fill-color: #e4c7ff !important;
-}
-:global(html[data-theme="dark"]) .spotlight .officialFeatureCopy {
-  color: #ffffff !important;
-  background: #241a2e !important;
-}
-:global(html[data-theme="dark"]) .spotlight .officialFeatureMeta b {
-  color: #ffe8b5 !important;
-  -webkit-text-fill-color: #ffe8b5 !important;
-  background: #493a25 !important;
-  border-color: #a78a53 !important;
-}
-:global(html[data-theme="dark"]) .spotlight :is(
-  .reviewForm input,.reviewForm select,.reviewForm textarea,
-  .inquiryForm textarea,.inquiryForm select,.spotlightShareUrl
-) {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  background: #1f1728 !important;
-  border-color: #806493 !important;
-}
-:global(html[data-theme="dark"]) .spotlight :is(
-  .reviewForm input::placeholder,.reviewForm textarea::placeholder,
-  .inquiryForm textarea::placeholder
-) {
-  color: #cbbbd7 !important;
-  -webkit-text-fill-color: #cbbbd7 !important;
-  opacity: 1;
-}
-:global(html[data-theme="dark"]) .spotlight :is(
-  .submitButton,.refreshStatus,.spotlightShareTrigger,
-  .spotlightSharePanel a,.spotlightSharePanel button,.embedUnavailable button
-) {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  background: #493451 !important;
-  border-color: #806493 !important;
-}
-:global(html[data-theme="dark"]) .spotlight :is(
-  .submitButton:hover,.refreshStatus:hover,.spotlightShareTrigger:hover,
-  .spotlightSharePanel a:hover,.spotlightSharePanel button:hover
-) {
-  background: #60466e !important;
-}
-:global(html[data-theme="dark"]) .spotlight :is(.directContact,.submissionStatus) {
-  border-color: #725a82 !important;
-}
-:global(html[data-theme="dark"]) .spotlight :is(a,button,input,select,textarea):focus-visible {
-  outline-color: #e4c7ff !important;
 }
