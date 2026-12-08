@@ -269,3 +269,46 @@
 :global(html[data-theme="dark"]) .providerActions a{background:#382a45;border-color:#6b5579;color:#f5eaff}
 :global(html[data-theme="dark"]) .providerActionDisabled{background:#39363e;border-color:#514c56;color:#aaa5af}
 :global(html[data-theme="dark"]) .providerActionNote{color:#d2c5dc}
+
+
+/* Spotlight submission CTA — keep the primary action readable even when the
+   form is initially disabled. The shared app button layer has higher
+   specificity than component-module selectors, so scope this override to
+   the submission form and explicitly set both enabled and disabled states. */
+:global(body .app-layout) .reviewForm button.submitButton {
+  min-height: 46px !important;
+  padding: 12px 22px !important;
+  border: 1px solid #432052 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(145deg, #70418a, #432052) !important;
+  background-image: linear-gradient(145deg, #70418a, #432052) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  line-height: 1.2 !important;
+  text-shadow: 0 1px 1px rgba(25, 12, 38, .24) !important;
+  box-shadow: 0 4px 0 rgba(45, 23, 59, .24), 0 7px 16px rgba(45, 23, 59, .22) !important;
+  opacity: 1 !important;
+}
+:global(body .app-layout) .reviewForm button.submitButton:hover:not(:disabled) {
+  background: linear-gradient(145deg, #603578, #351842) !important;
+  background-image: linear-gradient(145deg, #603578, #351842) !important;
+  box-shadow: 0 5px 0 rgba(45, 23, 59, .28), 0 10px 20px rgba(45, 23, 59, .26) !important;
+  transform: translateY(-1px);
+}
+:global(body .app-layout) .reviewForm button.submitButton:disabled {
+  border-color: #8b7698 !important;
+  background: #e8e0ed !important;
+  background-image: none !important;
+  color: #493454 !important;
+  -webkit-text-fill-color: #493454 !important;
+  text-shadow: none !important;
+  box-shadow: inset 0 1px 2px rgba(45, 23, 59, .08) !important;
+  opacity: 1 !important;
+  cursor: not-allowed;
+}
+:global(body .app-layout) .reviewForm button.submitButton:focus-visible {
+  outline: 3px solid #9b72b5 !important;
+  outline-offset: 3px !important;
+}
