@@ -2437,3 +2437,45 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tiziba
 html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-group-links .tizibane-nav-link[aria-current="page"] .tizibane-nav-icon {
   color: #53336f !important;
 }
+
+/* My Profile follows the supplied reference as a quiet standalone row.
+   Keep this treatment on the desktop/tablet sidebar only; mobile uses the
+   dedicated bottom navigation and must not inherit sidebar layout styling. */
+@media (min-width: 821px) {
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-sidebar-profile {
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(180, 151, 184, .24);
+  }
+  html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-sidebar-profile {
+    border-bottom-color: rgba(220, 202, 239, .24);
+  }
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination {
+    min-height: 30px !important;
+    margin: 7px 0 8px 2px !important;
+    padding: 4px 9px !important;
+    gap: 8px !important;
+    border: 1px solid transparent !important;
+    border-radius: 7px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-weight: 550 !important;
+  }
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination:hover,
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination:focus-visible {
+    background: rgba(225, 214, 232, .20) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination[aria-current="page"] {
+    background: rgba(225, 214, 232, .24) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    font-weight: 700 !important;
+  }
+  html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination:hover,
+  html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination:focus-visible,
+  html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-profile-destination[aria-current="page"] {
+    background: rgba(190, 164, 218, .18) !important;
+    border-color: transparent !important;
+  }
+}
