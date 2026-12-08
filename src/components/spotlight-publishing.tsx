@@ -159,7 +159,6 @@ export function SpotlightCompanyReviews() {
   const [reviews, setReviews] = useState<CompanyReview[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const submissionFormRef = useRef<HTMLFormElement | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -308,6 +307,7 @@ export function SpotlightCommunityPicks() {
 }
 
 export function SpotlightSubmissionCentre() {
+  const submissionFormRef = useRef<HTMLFormElement | null>(null);
   const [category, setCategory] = useState("Photography");
   const [editingSubmissionId, setEditingSubmissionId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
