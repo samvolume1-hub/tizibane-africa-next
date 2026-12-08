@@ -44,11 +44,11 @@ test("My Profile contains secondary account destinations while Log out stays sep
     const pagePath = resolve(root, "src/app", routePath, "page.tsx");
     assert.ok(existsSync(pagePath), "Missing account destination page: " + pagePath);
   }
-  assert.match(header, /<form action={signOut} className="tizibane-topbar-signout">/);
-  assert.match(header, /<span>Log out<\/span>/);
+  assert.doesNotMatch(header, /signOut|Log out|tizibane-topbar-signout/);
   assert.doesNotMatch(menu, /Log out|signOut/);
   assert.match(source, /className="tizibane-nav-link tizibane-profile-destination"/);
-  assert.match(source, /className="tizibane-mobile-link tizibane-mobile-profile-trigger"/);
+  assert.match(source, /className="tizibane-sidebar-signout"/);
+  assert.match(source, /className="tizibane-mobile-signout"/);
 });
 
 test("every desktop and nested destination resolves to an existing Next.js page", () => {
@@ -61,13 +61,13 @@ test("every desktop and nested destination resolves to an existing Next.js page"
 
 test("mobile navigation retains five compact primary destinations", () => {
   assert.deepEqual(mobileNavigationItems.map((item) => item.label), [
-    "Activity", "Discover", "Create", "Spotlight", "Profile",
+    "Activity", "Discover", "Create", "Spotlight",
   ]);
   assert.equal(mobileNavigationItems[2].href, "/home#post-body");
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   assert.match(source, /tizibane-mobile-nav-trigger/);
   assert.match(source, /tizibane-mobile-nav-menu/);
-  assert.match(source, /tizibane-mobile-profile-trigger/);
+  assert.doesNotMatch(source, /tizibane-mobile-profile-trigger|mobileProfileTriggerRef/);
 });
 
 test("every page active key is represented by the shared navigation or an explicit alias", () => {
@@ -96,10 +96,11 @@ test("desktop shell keeps the authenticated toolbar and standalone sign-out cont
   assert.ok(source.includes('className="tizibane-create-post"'));
   assert.ok(source.includes('className="tizibane-nav-link tizibane-profile-destination"'));
   assert.ok(source.includes("tizibane-profile-menu"));
-  assert.ok(source.includes('className="tizibane-topbar-signout"'));
+  assert.ok(source.includes('className="tizibane-sidebar-signout"'));
+  assert.ok(source.includes('className="tizibane-mobile-signout"'));
   assert.ok(source.includes("toggleTheme"));
   assert.ok(css.includes(".tizibane-shell-search"));
-  assert.match(css, /\.tizibane-topbar-signout[\s\S]*?display:\s*flex !important/);
+  assert.match(css, /\.tizibane-topbar-signout\s*\{[\s\S]*?display: none !important/);
 });
 
 test("dropdowns layer above content and remain scrollable on small screens", () => {
