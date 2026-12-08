@@ -6,12 +6,11 @@ import { useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { signOut } from "@/app/auth-actions";
 import { NavigationIcon } from "@/components/navigation-icon";
-import { NotificationBell } from "@/components/notification-bell";
 import { createClient } from "@/lib/supabase/client";
-import { navigationGroups, mobileNavigationItems } from "@/components/navigation-items";
+import { navigationGroups, mobileNavigationItems, type NavigationItem } from "@/components/navigation-items";
 
 function initialsFromName(name: string) {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const parts = name.trim().split(/\\s+/).filter(Boolean);
   return parts.slice(0, 2).map((part) => part[0] ?? "").join("").toUpperCase() || "TM";
 }
 
@@ -19,7 +18,7 @@ export function CommunityNavigation({ active }: { active: string }) {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
-  const [confirmSignOut, setConfirmSignOut] = useState(false);
+  const [expandedNavigation, setExpandedNavigation] = useState<string | null>(null);
   const [memberName, setMemberName] = useState("Community Member");
   const [memberInitials, setMemberInitials] = useState("TM");
   const [isPlatformAdmin, setIsPlatformAdmin] = useState(false);
@@ -27,11 +26,12 @@ export function CommunityNavigation({ active }: { active: string }) {
   const navigationRef = useRef<HTMLElement>(null);
   const moreTriggerRef = useRef<HTMLButtonElement>(null);
   const profileTriggerRef = useRef<HTMLButtonElement>(null);
+  const mobileProfileTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMoreOpen(false);
     setProfileOpen(false);
-    setConfirmSignOut(false);
+    setExpandedNavigation(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -73,23 +73,26 @@ export function CommunityNavigation({ active }: { active: string }) {
   }, []);
 
   useEffect(() => {
-    if (!moreOpen && !profileOpen) return;
+    if (!moreOpen && !profileOpen && !expandedNavigation) return;
     const handlePointerDown = (event: PointerEvent) => {
       if (event.target instanceof Node && !navigationRef.current?.contains(event.target) && !moreTriggerRef.current?.contains(event.target)) {
         setMoreOpen(false);
         setProfileOpen(false);
-        setConfirmSignOut(false);
+        setExpandedNavigation(null);
       }
     };
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       event.preventDefault();
       const restoreProfileFocus = profileOpen;
+      const restoreMoreFocus = moreOpen;
       setMoreOpen(false);
       setProfileOpen(false);
-      setConfirmSignOut(false);
-      if (restoreProfileFocus) profileTriggerRef.current?.focus();
-      else moreTriggerRef.current?.focus();
+      setExpandedNavigation(null);
+      if (restoreProfileFocus) {
+        if (window.matchMedia("(max-width: 820px)").matches) mobileProfileTriggerRef.current?.focus();
+        else profileTriggerRef.current?.focus();
+      } else if (restoreMoreFocus) moreTriggerRef.current?.focus();
     };
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
@@ -97,7 +100,7 @@ export function CommunityNavigation({ active }: { active: string }) {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [moreOpen, profileOpen]);
+  }, [moreOpen, profileOpen, expandedNavigation]);
 
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
@@ -112,7 +115,73 @@ export function CommunityNavigation({ active }: { active: string }) {
     if (key === "people" && active === "connect") return true;
     return false;
   };
-  const activeLinkLabel = navigationGroups.flatMap((group) => group.items).find((item) => isCurrent(item.key))?.label;
+
+  const profileMenu = (id: string, extraClass = "") => (
+    <div className={`tizibane-profile-menu ${extraClass}`} id={id} aria-label="My Profile menu">
+      <Link href="/home/profile" onClick={() => setProfileOpen(false)}>Open My Profile</Link>
+      <Link href="/home/messages" onClick={() => setProfileOpen(false)}>Messages</Link>
+      <Link href="/home/notifications" onClick={() => setProfileOpen(false)}>Notifications</Link>
+      <Link href="/home/blocked" onClick={() => setProfileOpen(false)}>Blocked Members</Link>
+      <Link href="/home/settings" onClick={() => setProfileOpen(false)}>Settings &amp; Privacy</Link>
+    </div>
+  );
+
+  const renderNavigationItem = (item: NavigationItem) => {
+    if (!item.children?.length) {
+      return (
+        <Link
+          key={item.label}
+          href={item.href}
+          className="tizibane-nav-link"
+          aria-current={isCurrent(item.key) ? "page" : undefined}
+          title={item.label}
+        >
+          <NavigationIcon name={item.icon} className="tizibane-nav-icon" />
+          <span>{item.label}</span>
+        </Link>
+      );
+    }
+
+    const expanded = expandedNavigation === item.key;
+    const menuId = `tizibane-submenu-${item.key}`;
+    const currentWithin = item.children.some((child) => isCurrent(child.key));
+    return (
+      <div className="tizibane-nav-disclosure-wrap" key={item.label}>
+        <button
+          type="button"
+          className="tizibane-nav-link tizibane-nav-disclosure"
+          aria-haspopup="true"
+          aria-expanded={expanded}
+          aria-controls={menuId}
+          aria-current={currentWithin ? "page" : undefined}
+          onClick={() => {
+            setExpandedNavigation((value) => value === item.key ? null : item.key);
+            setProfileOpen(false);
+            setMoreOpen(false);
+          }}
+        >
+          <NavigationIcon name={item.icon} className="tizibane-nav-icon" />
+          <span>{item.label}</span>
+          <span className="tizibane-nav-chevron" aria-hidden="true">{expanded ? "⌃" : "⌄"}</span>
+        </button>
+        {expanded && (
+          <div className="tizibane-nav-submenu" id={menuId}>
+            {item.children.map((child) => (
+              <Link
+                key={child.label}
+                href={child.href}
+                aria-current={isCurrent(child.key) ? "page" : undefined}
+                onClick={() => setExpandedNavigation(null)}
+              >
+                <NavigationIcon name={child.icon} />
+                <span>{child.label}</span>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  };
 
   return (
     <>
@@ -130,10 +199,6 @@ export function CommunityNavigation({ active }: { active: string }) {
           <span className="tizibane-search-shortcut" aria-hidden="true">⌘ K</span>
         </form>
         <div className="tizibane-shell-actions">
-          <NotificationBell />
-          <Link href="/home/messages" className="tizibane-shell-icon" aria-label="Messages" title="Messages">
-            <NavigationIcon name="mail" />
-          </Link>
           <button
             type="button"
             className="tizibane-shell-theme"
@@ -154,56 +219,47 @@ export function CommunityNavigation({ active }: { active: string }) {
             onClick={() => {
               setMoreOpen((value) => !value);
               setProfileOpen(false);
+              setExpandedNavigation(null);
             }}
           >
             <NavigationIcon name="more" />
           </button>
-          
+          <form action={signOut} className="tizibane-topbar-signout">
+            <button type="submit" className="tizibane-signout-button">
+              <span aria-hidden="true">↪</span>
+              <span>Sign out</span>
+            </button>
+          </form>
         </div>
       </header>
 
       <aside ref={navigationRef} className="tizibane-sidebar" aria-label="TIZIBANE navigation">
         <div className="tizibane-sidebar-profile">
-          <button
-            ref={profileTriggerRef}
-            type="button"
-            className="tizibane-profile-trigger"
-            aria-haspopup="true"
-            aria-expanded={profileOpen}
-            aria-controls="tizibane-profile-menu"
-            onClick={() => {
-              setProfileOpen((value) => !value);
-              setMoreOpen(false);
-            }}
-          >
-            <span className="tizibane-profile-avatar">{memberInitials}</span>
-            <span className="tizibane-profile-copy">
-              <strong>Welcome back</strong>
-              <small>{memberName}</small>
-            </span>
-            <span className="tizibane-profile-chevron" aria-hidden="true">⌄</span>
-          </button>
-          {profileOpen && (
-            <div className="tizibane-profile-menu" id="tizibane-profile-menu">
-              <Link href="/home/profile" onClick={() => setProfileOpen(false)}>My Profile</Link>
-              <Link href="/home/settings" onClick={() => setProfileOpen(false)}>Settings</Link>
-              {confirmSignOut ? (
-                <div className="tizibane-signout-confirm" role="group" aria-label="Confirm sign out">
-                  <span>Are you sure you want to sign out?</span>
-                  <form action={signOut}><button type="submit">Yes, sign out</button></form>
-                  <button type="button" onClick={() => setConfirmSignOut(false)}>Cancel</button>
-                </div>
-              ) : (
-                <button type="button" onClick={() => setConfirmSignOut(true)}>Sign out</button>
-              )}
-            </div>
-          )}
+          <span className="tizibane-profile-avatar" aria-hidden="true">{memberInitials}</span>
+          <span className="tizibane-profile-copy">
+            <strong>{memberName}</strong>
+            <small>Community member</small>
+          </span>
         </div>
 
-        <Link href="/home/profile" className="tizibane-nav-link tizibane-profile-destination" aria-current={isCurrent("profile") ? "page" : undefined} title="My Profile">
+        <button
+          ref={profileTriggerRef}
+          type="button"
+          className="tizibane-nav-link tizibane-profile-destination"
+          aria-haspopup="true"
+          aria-expanded={profileOpen}
+          aria-controls="tizibane-profile-menu-desktop"
+          onClick={() => {
+            setProfileOpen((value) => !value);
+            setMoreOpen(false);
+            setExpandedNavigation(null);
+          }}
+        >
           <NavigationIcon name="profile" className="tizibane-nav-icon" />
           <span>My Profile</span>
-        </Link>
+          <span className="tizibane-profile-chevron" aria-hidden="true">{profileOpen ? "⌃" : "⌄"}</span>
+        </button>
+        {profileOpen && profileMenu("tizibane-profile-menu-desktop")}
 
         <Link href="/home#post-body" className="tizibane-create-post">
           <span aria-hidden="true">＋</span>
@@ -215,18 +271,7 @@ export function CommunityNavigation({ active }: { active: string }) {
             <section className="tizibane-nav-group" key={group.label} aria-label={group.label}>
               <h2 className="tizibane-nav-group-title">{group.label}</h2>
               <div className="tizibane-nav-group-links">
-                {group.items.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className="tizibane-nav-link"
-                    aria-current={isCurrent(item.key) && item.label === activeLinkLabel ? "page" : undefined}
-                    title={item.label}
-                  >
-                    <NavigationIcon name={item.icon} className="tizibane-nav-icon" />
-                    <span>{item.label}</span>
-                  </Link>
-                ))}
+                {group.items.map(renderNavigationItem)}
               </div>
             </section>
           ))}
@@ -235,8 +280,30 @@ export function CommunityNavigation({ active }: { active: string }) {
         <div className="tizibane-sidebar-foot">A home for Zambian communities.</div>
 
         <nav className="tizibane-mobile-bar" aria-label="Mobile navigation">
-          {mobileNavigationItems.map((item) => (
-            <Link key={item.key} href={item.href} className="tizibane-mobile-link" aria-current={isCurrent(item.key) ? "page" : undefined} aria-label={item.key === "profile" ? "My Profile" : item.label} title={item.key === "profile" ? "My Profile" : item.label}>
+          {mobileNavigationItems.map((item) => item.key === "profile" ? (
+            <div className="tizibane-mobile-profile-wrap" key={item.key}>
+              <button
+                type="button"
+                ref={mobileProfileTriggerRef}
+                className="tizibane-mobile-link tizibane-mobile-profile-trigger"
+                aria-haspopup="true"
+                aria-expanded={profileOpen}
+                aria-controls="tizibane-profile-menu-mobile"
+                aria-label="My Profile"
+                title="My Profile"
+                onClick={() => {
+                  setProfileOpen((value) => !value);
+                  setMoreOpen(false);
+                  setExpandedNavigation(null);
+                }}
+              >
+                <NavigationIcon name={item.icon} />
+                <span>My Profile</span>
+              </button>
+              {profileOpen && profileMenu("tizibane-profile-menu-mobile", "tizibane-mobile-profile-menu")}
+            </div>
+          ) : (
+            <Link key={item.key} href={item.href} className="tizibane-mobile-link" aria-current={isCurrent(item.key) ? "page" : undefined} aria-label={item.label} title={item.label}>
               <NavigationIcon name={item.icon} />
               <span>{item.label}</span>
             </Link>
@@ -244,14 +311,22 @@ export function CommunityNavigation({ active }: { active: string }) {
         </nav>
 
         <nav id="tizibane-more-destinations" className="tizibane-mobile-more-panel" aria-label="More destinations" hidden={!moreOpen}>
-          {navigationGroups.filter((group) => group.label !== "START HERE" && (group.label !== "ADMINISTRATION" || isPlatformAdmin)).map((group) => (
+          {navigationGroups.filter((group) => group.label !== "MAIN DESTINATIONS" && (group.label !== "ADMINISTRATION" || isPlatformAdmin)).map((group) => (
             <section className="tizibane-mobile-more-group" key={group.label}>
               <h2>{group.label}</h2>
               {group.items.map((item) => (
-                <Link key={group.label + item.label} href={item.href} onClick={() => setMoreOpen(false)}>
-                  <NavigationIcon name={item.icon} />
-                  <span>{item.label}</span>
-                </Link>
+                <div key={group.label + item.label}>
+                  <Link href={item.href} onClick={() => setMoreOpen(false)}>
+                    <NavigationIcon name={item.icon} />
+                    <span>{item.label}</span>
+                  </Link>
+                  {item.children?.map((child) => (
+                    <Link key={child.label} href={child.href} onClick={() => setMoreOpen(false)}>
+                      <NavigationIcon name={child.icon} />
+                      <span>{child.label}</span>
+                    </Link>
+                  ))}
+                </div>
               ))}
             </section>
           ))}
