@@ -10,6 +10,7 @@ const postcss = require("postcss");
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
 const controlSizingCss = readFileSync(resolve(root, "src/app/global-control-sizing.css"), "utf8");
+const dropdownCss = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
 const spotlightCss = readFileSync(resolve(root, "src/components/spotlight-hub.module.css"), "utf8");
 const controlSizingParsed = postcss.parse(controlSizingCss, { from: "src/app/global-control-sizing.css" });
 const guiCss = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
@@ -476,4 +477,18 @@ test("dropdown menus use compact Liquid Glass panels with readable theme-specifi
   assert.match(layoutCss, /@media \(pointer: coarse\), \(max-width: 600px\)/);
   assert.match(layoutCss, /min-height: 44px !important/);
   assert.match(layoutCss, /prefers-reduced-motion|:focus-visible/);
+});
+
+
+test("dropdown refinement loads last and keeps menus compact, readable and touch-safe", () => {
+  assert.ok(layout.indexOf("./dropdown-menu-refinement.css") > layout.indexOf("./light-mode-consistency.css"));
+  assert.match(dropdownCss, /\.content-more-panel/);
+  assert.match(dropdownCss, /width: 250px !important/);
+  assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 28px\)\)/);
+  assert.match(dropdownCss, /html\[data-theme="dark"\]/);
+  assert.match(dropdownCss, /color: #f4edf9 !important/);
+  assert.match(dropdownCss, /color: #c9bbd8 !important/);
+  assert.match(dropdownCss, /min-height: 30px !important/);
+  assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 600px\)/);
+  assert.match(dropdownCss, /min-height: 44px !important/);
 });
