@@ -241,14 +241,12 @@ test("notifications use readable high-contrast text and actions in both themes",
 });
 
 
-test("My Profile is a prominent button with Messages, Notifications and Blocked Members nested inside", () => {
+test("My Profile remains reachable without a sidebar profile card", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  assert.match(navigation, /type="button"[\s\S]*?className="tizibane-nav-link tizibane-profile-destination"/);
-  assert.match(navigation, /Open My Profile/);
-  assert.match(navigation, /href="\/home\/messages"/);
-  assert.match(navigation, /href="\/home\/notifications"/);
-  assert.match(navigation, /href="\/home\/blocked"/);
-  assert.match(navigation, /aria-expanded={profileOpen}/);
+  assert.doesNotMatch(navigation, /tizibane-sidebar-profile|tizibane-profile-destination|tizibane-profile-menu|profileOpen/);
+  assert.match(navigation, /href="\\/home\\/profile"/);
+  assert.match(navigation, /className="tizibane-mobile-account-group"/);
+  assert.match(navigation, /mobileNavigationItems\\.map/);
 });
 test("activity composer reserves enough width for its visible Share update action", () => {
   const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
@@ -292,23 +290,21 @@ test("authenticated action buttons hug their labels while retaining accessible t
   assert.match(buttons, /data-full-width="true"/);
 });
 
-test("My Profile is styled as a prominent, obvious button rather than a quiet text link", () => {
+test("obsolete sidebar profile card and dropdown styling are completely removed", () => {
   const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
-  const pass = styles.slice(styles.lastIndexOf("Navigation priority pass"));
-  assert.match(pass, /\.tizibane-profile-destination[\s\S]*?min-height:\s*46px !important/);
-  assert.match(pass, /\.tizibane-profile-destination[\s\S]*?background:\s*linear-gradient/);
-  assert.match(pass, /\.tizibane-profile-menu > a[\s\S]*?color:\s*#24172f !important/);
-  assert.match(pass, /\.tizibane-nav-submenu/);
-  const accountActions = styles.slice(styles.lastIndexOf("Unified account-action hierarchy"));
-  assert.match(accountActions, /\.tizibane-account-menu-signout[\s\S]*?color:\s*#a12d43 !important/);
-  assert.match(accountActions, /min-height:\s*40px !important/);
+  assert.doesNotMatch(styles, /tizibane-sidebar-profile|tizibane-profile-destination|tizibane-profile-menu|tizibane-profile-avatar|tizibane-profile-copy|tizibane-profile-chevron|tizibane-profile-action-label/);
+  assert.match(styles, /\\.tizibane-mobile-more-panel/);
+  assert.match(styles, /\\.tizibane-shell-avatar/);
 });
-test("My Profile menu preserves the profile route and mobile bottom navigation", () => {
+test("My Profile route and all five mobile destinations remain available", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  assert.match(navigation, /href="\/home\/profile" onClick={\(\) => setProfileOpen\(false\)}>Open My Profile/);
+  const navItems = readFileSync(resolve(root, "src/components/navigation-items.ts"), "utf8");
+  assert.match(navigation, /href="\\/home\\/profile"/);
   assert.match(navigation, /<nav className="tizibane-mobile-bar" aria-label="Mobile navigation">/);
-  assert.match(navigation, /mobileNavigationItems\.map/);
-  assert.match(navigation, /className="tizibane-mobile-account-group"/);
+  assert.match(navigation, /mobileNavigationItems\\.map/);
+  assert.match(navItems, /label:\\s*"Profile"/);
+  assert.match(navItems, /href:\\s*"\\/home\\/profile"/);
+  assert.doesNotMatch(navigation, /tizibane-profile-destination|tizibane-profile-menu|profileOpen/);
 });
 test("profile repair pass 1 centres desktop search and gives theme switching a high-contrast glass control", () => {
   const toolbar = layoutCss.slice(layoutCss.lastIndexOf("Profile repair — pass 1"));
@@ -447,18 +443,14 @@ test("Activity and Spotlight remain dropdown destinations on mobile, not orphane
 });
 
 
-test("sidebar account identity is black on its pale glass panel and My Profile reads as a real action", () => {
+test("sidebar member identity and My Profile OPEN panel are removed at source and style level", () => {
   const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  const pass = styles.slice(styles.lastIndexOf("Navigation refinement"));
-  assert.match(pass, /\.tizibane-sidebar-profile[\s\S]*?background:\s*linear-gradient\(145deg, #ffffff/);
-  assert.match(pass, /\.tizibane-profile-copy :is\(strong,small\)[\s\S]*?color: #000000 !important/);
-  assert.match(pass, /\.tizibane-profile-destination[\s\S]*?min-height: 54px !important/);
-  assert.match(pass, /\.tizibane-profile-button-copy[\s\S]*?display: grid !important/);
-  assert.match(navigation, /View profile and account/);
-  assert.match(pass, /\.tizibane-signout-button[\s\S]*?min-height: 34px !important/);
+  assert.doesNotMatch(styles, /tizibane-sidebar-profile|tizibane-profile-copy|tizibane-profile-destination|tizibane-profile-menu/);
+  assert.doesNotMatch(navigation, /tizibane-sidebar-profile|tizibane-profile-destination|tizibane-profile-menu|profileOpen/);
+  assert.match(navigation, /href="\\/home\\/profile"/);
+  assert.match(navigation, /className="tizibane-mobile-bar"/);
 });
-
 test("mobile bottom navigation stays compact and account actions live in the More panel", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const header = navigation.slice(navigation.indexOf("<header"), navigation.indexOf("</header>"));
