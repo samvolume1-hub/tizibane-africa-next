@@ -460,3 +460,20 @@ test("middle content uses compact standard, primary, tab and nested control sizi
   assert.match(controlSizingCss, /--tz-control-standard-height:\s*36px/);
   assert.match(controlSizingCss, /--tz-control-prominent-height:\s*40px/);
 });
+
+
+test("dropdown menus use compact Liquid Glass panels with readable theme-specific text", () => {
+  const layoutCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(layout, /\.\/reference-layout\.css/);
+  assert.match(layoutCss, /Final dropdown refinement — compact, quiet Liquid Glass menus/);
+  assert.match(layoutCss, /\.content-more-panel/);
+  assert.match(layoutCss, /max-width: min\(260px, calc\(100vw - 28px\)\)/);
+  assert.match(layoutCss, /width: 250px !important/);
+  assert.match(layoutCss, /html\[data-theme="dark"\]/);
+  assert.match(layoutCss, /color: #f4edf9 !important/);
+  assert.match(layoutCss, /color: #c9bbd8 !important/);
+  assert.match(layoutCss, /min-height: 30px !important/);
+  assert.match(layoutCss, /@media \(pointer: coarse\), \(max-width: 600px\)/);
+  assert.match(layoutCss, /min-height: 44px !important/);
+  assert.match(layoutCss, /prefers-reduced-motion|:focus-visible/);
+});
