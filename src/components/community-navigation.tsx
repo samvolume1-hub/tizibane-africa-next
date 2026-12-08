@@ -195,14 +195,14 @@ export function CommunityNavigation({ active }: { active: string }) {
           )}
         </div>
 
-        <Link href="/home#post-body" className="tizibane-create-post">
-          <span aria-hidden="true">＋</span>
-          Create a Post
-        </Link>
-
         <Link href="/home/profile" className="tizibane-nav-link tizibane-profile-destination" aria-current={isCurrent("profile") ? "page" : undefined} title="My Profile">
           <NavigationIcon name="profile" className="tizibane-nav-icon" />
           <span>My Profile</span>
+        </Link>
+
+        <Link href="/home#post-body" className="tizibane-create-post">
+          <span aria-hidden="true">＋</span>
+          Create a Post
         </Link>
 
         <nav className="tizibane-nav-groups" aria-label="Main navigation">
