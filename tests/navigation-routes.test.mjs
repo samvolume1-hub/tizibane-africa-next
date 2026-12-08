@@ -34,11 +34,11 @@ test("account destinations remain in the mobile More panel without the stray sid
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const menu = source.slice(source.indexOf('id="tizibane-more-destinations"'), source.indexOf("</nav>", source.indexOf('id="tizibane-more-destinations"')));
   const header = source.slice(source.indexOf("<header"), source.indexOf("</header>"));
-  assert.match(menu, /href="\\/home\\/profile"/);
-  assert.match(menu, /href="\\/home\\/messages"/);
-  assert.match(menu, /href="\\/home\\/notifications"/);
-  assert.match(menu, /href="\\/home\\/blocked"/);
-  assert.match(menu, /href="\\/home\\/settings"/);
+  assert.match(menu, /href="\/home\/profile"/);
+  assert.match(menu, /href="\/home\/messages"/);
+  assert.match(menu, /href="\/home\/notifications"/);
+  assert.match(menu, /href="\/home\/blocked"/);
+  assert.match(menu, /href="\/home\/settings"/);
   assert.match(menu, /className="tizibane-account-menu-signout"/);
   assert.doesNotMatch(header, /signOut|Log out/);
   assert.doesNotMatch(source, /tizibane-sidebar-profile|tizibane-profile-destination|tizibane-profile-menu|profileOpen/);
