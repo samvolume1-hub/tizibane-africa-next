@@ -59,7 +59,6 @@ body:not(.tizibane-call-active) .app-layout :is(
   width: fit-content !important;
 }
 
-
 /* Secondary actions are visually compact; their semantic colours remain intact. */
 
 
@@ -78,7 +77,6 @@ body:not(.tizibane-call-active) .app-layout :is(
   font-size: 13px !important;
   border-radius: 10px !important;
 }
-
 
 /* Prominent actions are reserved for primary submissions and explicit CTAs. */
 
@@ -100,7 +98,6 @@ body:not(.tizibane-call-active) .app-layout :is(
   font-size: 14px !important;
   border-radius: 12px !important;
 }
-
 
 /* Icon controls keep a compact visual shape and a predictable glyph size. */
 
@@ -132,7 +129,6 @@ body:not(.tizibane-call-active) .app-layout :is(
   width: 18px !important;
   height: 18px !important;
 }
-
 
 /* Full-width actions are opt-in, never inferred from their page container. */
 
@@ -194,8 +190,6 @@ body:not(.tizibane-call-active) .app-layout :is(.btn-block, .button-block):where
     transition-duration: 0.01ms !important;
   }
 }
-
-
 
 /* Centre-column bridge: match the legacy sculpting selector's specificity so
    this final contract actually wins over its older 44px declarations. */
@@ -318,8 +312,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   }
 }
 
-
-
 /* Pass 2 — form fields and search inputs.
    Keep multiline editors naturally tall; centre single-line entry text and
    placeholders through a fixed control height and zero vertical padding. */
@@ -373,7 +365,6 @@ body:not(.tizibane-call-active) .app-layout textarea:where(:not(#tizibane-spotli
   resize: vertical;
 }
 
-
 /* Search controls are deliberately shorter than standard form fields. */
 
 
@@ -394,7 +385,6 @@ body:not(.tizibane-call-active) .app-layout :is(
   padding-inline: 14px !important;
   line-height: 1.2 !important;
 }
-
 
 /* Search wrappers and their text controls share the exact same centre line. */
 
@@ -429,7 +419,6 @@ body .app-layout:has(.reference-right-rail) .reference-search input:where(:not(#
   padding: 0 !important;
   font: 400 14px/1.2 Inter, sans-serif !important;
 }
-
 
 /* The high-specificity bridge defeats older per-page 52px/16px form rules. */
 
@@ -501,7 +490,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   font: 400 14px/1.2 Inter, sans-serif !important;
 }
 
-
 /* Search placeholders in the shell inherit the same readable grey and baseline. */
 
 
@@ -512,8 +500,6 @@ body .app-layout:has(.reference-right-rail) .reference-search input:where(:not(#
   opacity: 1 !important;
   font: 400 14px/1.2 Inter, sans-serif !important;
 }
-
-
 
 /* Pass 3 — preserve the four distinct action roles.
    Text actions are tertiary links, not filled pills; icon-only actions stay
@@ -573,7 +559,6 @@ body:not(.tizibane-call-active) .app-layout :is(
   text-decoration: underline !important;
   text-underline-offset: 3px;
 }
-
 
 /* Explicit icon classes and labelled SVG-only controls share one geometry. */
 
@@ -664,8 +649,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   text-underline-offset: 3px;
 }
 
-
-
 /* Pass 4 — responsive exceptions and explicit sizing opt-ins.
    These rules match the centre-column selector weight so touch targets and
    intentional full-width actions are not defeated by legacy per-page rules. */
@@ -740,8 +723,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   }
 }
 
-
-
 /* Navigation is not a stack of CTAs. Keep destinations as consistent,
    full-width navigation rows; reserve filled button treatments for actions. */
 
@@ -812,7 +793,6 @@ html[data-theme="dark"] body .app-layout .tizibane-sidebar .tizibane-nav-link:no
   color: #c0a9d1 !important;
 }
 
-
 /* Profile and Create Post remain deliberate actions, not destination rows. */
 
 
@@ -828,8 +808,6 @@ body .app-layout .tizibane-sidebar .tizibane-create-post:where(:not(#tizibane-sp
   border-radius: 12px !important;
   font: 750 13px/1.2 Inter, sans-serif !important;
 }
-
-
 
 /* Pass 5 — compact middle-content scale.
    The side navigation establishes the visual reference. Centre controls use
