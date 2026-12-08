@@ -71,3 +71,8 @@ test("header actions share compact circular dimensions and the top-right More co
   assert.match(layout, /\.tizibane-shell-more[\s\S]*?border-radius: 50% !important/);
   assert.match(layout, /@media \(max-width: 820px\)[\s\S]*?\.tizibane-shell-actions > :is\([\s\S]*?flex-basis: 34px !important/);
 });
+
+test("legacy More-button dimensions cannot override the compact 34px mobile control", () => {
+  assert.match(layout, /\.tizibane-shell-topbar \.tizibane-shell-more[\s\S]*?flex: 0 0 38px !important/);
+  assert.match(layout, /@media \(max-width: 820px\)[\s\S]*?\.tizibane-shell-topbar \.tizibane-shell-more[\s\S]*?flex-basis: 34px !important/);
+});
