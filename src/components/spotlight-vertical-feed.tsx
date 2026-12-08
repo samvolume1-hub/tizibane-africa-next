@@ -62,7 +62,9 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
     if (!frames.length) return;
 
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobileViewport = window.matchMedia("(max-width: 640px)");
     const visibleFrames = new Set<HTMLElement>();
+    const canAutoAdvance = () => !motionPreference.matches && !mobileViewport.matches && !document.hidden;
     const HOLD_MS = 4600;
     const TRANSITION_MS = 700;
     const INTERACTION_PAUSE_MS = 7000;
@@ -95,9 +97,11 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
     };
     const schedule = (frame: HTMLElement, delay: number) => {
       clearTimer(frame);
+      // Keep phone carousels still by default; users can continue to swipe or use arrows.
+      if (!canAutoAdvance() || !visibleFrames.has(frame)) return;
       const timer = window.setTimeout(() => {
         timers.delete(frame);
-        if (motionPreference.matches || document.hidden || !visibleFrames.has(frame)) return;
+        if (!canAutoAdvance() || !visibleFrames.has(frame)) return;
         const pauseRemaining = Number(frame.dataset.userPausedUntil || 0) - performance.now();
         if (pauseRemaining > 0) {
           schedule(frame, Math.min(pauseRemaining, RETRY_MS));
@@ -179,7 +183,13 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
       frames.forEach((frame) => {
         frame.dataset.reducedMotion = motionPreference.matches ? "true" : "false";
         clearTimer(frame);
-        if (!motionPreference.matches && visibleFrames.has(frame)) schedule(frame, HOLD_MS);
+        if (canAutoAdvance() && visibleFrames.has(frame)) schedule(frame, HOLD_MS);
+      });
+    };
+    const handleViewportChange = () => {
+      frames.forEach((frame) => {
+        clearTimer(frame);
+        if (canAutoAdvance() && visibleFrames.has(frame)) schedule(frame, HOLD_MS);
       });
     };
     const handleVisibilityChange = () => {
@@ -188,16 +198,18 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
         return;
       }
       frames.forEach((frame) => {
-        if (!motionPreference.matches && visibleFrames.has(frame)) schedule(frame, HOLD_MS);
+        if (canAutoAdvance() && visibleFrames.has(frame)) schedule(frame, HOLD_MS);
       });
     };
     motionPreference.addEventListener("change", handleMotionChange);
+    mobileViewport.addEventListener("change", handleViewportChange);
     document.addEventListener("visibilitychange", handleVisibilityChange);
     frames.forEach((frame) => { frame.dataset.reducedMotion = motionPreference.matches ? "true" : "false"; });
 
     return () => {
       observer.disconnect();
       motionPreference.removeEventListener("change", handleMotionChange);
+      mobileViewport.removeEventListener("change", handleViewportChange);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       frames.forEach((frame) => {
         clearTimer(frame);
