@@ -80,10 +80,13 @@ test("Spotlight small-phone carousel geometry and interaction remain unchanged",
   assert.match(source, /pointerdown|pointerup|data-carousel-step/); assert.match(source, /prefers-reduced-motion/);
   const hub = await read("src/components/spotlight-hub.module.css");
   assert.ok(hub.includes("Spotlight owns its control geometry"));
-  assert.ok(hub.includes(".navButton, .notificationsLink, .premiumButton"));
   assert.ok(hub.includes("officialCarouselControls > button"));
   assert.ok(hub.includes("min-height: 44px !important"));
   assert.ok(hub.includes("width: 44px !important"));
+  const feed = await read("src/components/spotlight-vertical-feed.module.css");
+  assert.ok(feed.includes("Plain anchor actions are not caught"));
+  assert.ok(feed.includes(".navButton, .notificationsLink, .premiumButton"));
+  assert.ok(feed.includes("min-height: 44px !important"));
 });
 
 test("global button paint and sizing rules yield to Spotlight while responsive layout helpers remain", async () => {
