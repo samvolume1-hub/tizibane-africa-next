@@ -2981,3 +2981,109 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
     min-height: 34px !important;
   }
 }
+
+
+/* Profile repair — pass 1: centre the desktop search in the toolbar's true
+   available width and give the theme/More actions unmistakable glass controls.
+   Scoped to the authenticated shell; mobile keeps its compact two-column header. */
+@media (min-width: 821px) {
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-shell-topbar {
+    grid-template-columns: minmax(190px, 1fr) minmax(0, 600px) minmax(190px, 1fr) !important;
+    gap: clamp(14px, 2.2vw, 32px) !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-search {
+    justify-self: center;
+    width: 100%;
+    max-width: 600px;
+  }
+}
+
+@media (min-width: 821px) and (max-width: 980px) {
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-shell-topbar {
+    grid-template-columns: minmax(175px, 1fr) minmax(0, min(46vw, 500px)) minmax(175px, 1fr) !important;
+    gap: clamp(10px, 1.5vw, 16px) !important;
+  }
+}
+
+body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-topbar .tizibane-shell-theme {
+  display: inline-flex !important;
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid rgba(125, 94, 157, .42) !important;
+  border-radius: 50% !important;
+  color: #49345f !important;
+  -webkit-text-fill-color: #49345f !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.10) 58%),
+    linear-gradient(145deg, #e5d8f2, #bba5d8 62%, #9b82bf) !important;
+  box-shadow:
+    0 4px 0 rgba(76, 53, 106, .17),
+    0 7px 15px rgba(64, 43, 91, .17),
+    0 1px 0 rgba(255,255,255,.82) inset,
+    0 -1px 0 rgba(74, 50, 105, .12) inset !important;
+  opacity: 1 !important;
+}
+
+body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-topbar .tizibane-shell-theme svg {
+  display: block !important;
+  width: 19px !important;
+  height: 19px !important;
+  color: currentColor !important;
+  stroke: currentColor !important;
+  stroke-width: 2.15 !important;
+  opacity: 1 !important;
+}
+
+body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-topbar .tizibane-shell-theme:hover,
+body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-topbar .tizibane-shell-theme:focus-visible {
+  border-color: rgba(92, 64, 130, .68) !important;
+  filter: brightness(1.06);
+  box-shadow:
+    0 5px 0 rgba(76, 53, 106, .18),
+    0 9px 18px rgba(64, 43, 91, .22),
+    0 0 0 3px rgba(157, 126, 195, .20),
+    0 1px 0 rgba(255,255,255,.88) inset !important;
+}
+
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-topbar .tizibane-shell-theme {
+  border-color: rgba(221, 204, 250, .48) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.05) 56%),
+    linear-gradient(145deg, #a68bcf, #755b9f 58%, #594579) !important;
+  box-shadow:
+    0 5px 0 rgba(20,14,42,.30),
+    0 8px 17px rgba(0,0,0,.30),
+    0 1px 0 rgba(255,255,255,.42) inset,
+    0 -2px 0 rgba(39,26,65,.20) inset !important;
+}
+
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-topbar .tizibane-shell-theme:hover,
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-topbar .tizibane-shell-theme:focus-visible {
+  border-color: rgba(245, 235, 255, .82) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.40), rgba(255,255,255,.08) 56%),
+    linear-gradient(145deg, #b69bdf, #8669b2 58%, #654d8d) !important;
+  box-shadow:
+    0 7px 20px rgba(0,0,0,.36),
+    0 0 18px rgba(165,132,220,.30),
+    0 1px 0 rgba(255,255,255,.48) inset !important;
+}
+
+@media (max-width: 820px) {
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-topbar .tizibane-shell-theme {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+  }
+}
