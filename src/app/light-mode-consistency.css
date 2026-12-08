@@ -1,8 +1,10 @@
 /* TIZIBANE Light Mode consistency pass.
    Authenticated app only. Palette and typography only: preserve every route,
    component dimension, responsive breakpoint, navigation position and handler.
-   Public Welcome/Login and active Jitsi call UI remain outside this layer. */
+   Public Welcome/Login and active Jitsi call UI remain outside this layer.
+   Small-phone screens (<= 540px) are intentionally excluded in full. */
 
+@media (min-width: 541px) {
 html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout {
   --tz-page: #fbf9fd;
   --tz-page-blue: #edf0fb;
@@ -65,8 +67,7 @@ html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
 }
 html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
   .tizibane-nav-link[aria-current="page"],.side-nav a.active,
-  aside[aria-label="TIZIBANE navigation"] nav a[aria-current="page"],
-  .mobile-bottom-nav a[aria-current="page"]
+  aside[aria-label="TIZIBANE navigation"] nav a[aria-current="page"]
 ) {
   color: #4e3b64 !important;
   -webkit-text-fill-color: #4e3b64 !important;
@@ -184,4 +185,5 @@ html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
 html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(a,button,input,select,textarea,summary):focus-visible {
   outline: 2px solid #675184;
   outline-offset: 3px;
+}
 }
