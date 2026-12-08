@@ -106,3 +106,12 @@
     min-width: 0;
   }
 }
+
+/* Win against inherited dark-theme text paint on this intentionally pale panel. */
+.manager :is(h2, h3, p, label, strong, span, small, li, summary, details) {
+  color: #302638 !important;
+  -webkit-text-fill-color: #302638 !important;
+}
+.manager .eyebrow { color: #76558f !important; -webkit-text-fill-color: #76558f !important; }
+.manager .report :is(h3, p, li, summary, h4) { color: #173d22 !important; -webkit-text-fill-color: #173d22 !important; }
+.manager .confirmPanel :is(h3, p, label, strong) { color: #29191d !important; -webkit-text-fill-color: #29191d !important; }
