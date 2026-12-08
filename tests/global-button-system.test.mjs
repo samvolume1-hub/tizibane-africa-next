@@ -121,6 +121,19 @@ test("multiline textareas retain natural height and readable entry spacing", () 
   assert.doesNotMatch(controlSizingCss, /textarea\s*\{[^}]*height: 46px !important/);
 });
 
+test("centre-column icon buttons and full-width opt-ins override legacy width rules", () => {
+  assert.match(controlSizingCss, /app-layout\.app-layout > \.app-main\.app-main > \.app-content\.app-content :is\([\s\S]*?\[aria-label\]:has\(svg\)/);
+  assert.match(controlSizingCss, /app-content\.app-content :is\([\s\S]*?\)\[data-full-width="true"\]/);
+  assert.match(controlSizingCss, /width: 100% !important/);
+  assert.match(controlSizingCss, /flex: 0 0 40px !important/);
+});
+
+test("centre-column text and icon controls keep 44px touch targets on touch layouts", () => {
+  assert.match(controlSizingCss, /@media \(pointer: coarse\), \(max-width: 600px\)[\s\S]*?app-layout\.app-layout > \.app-main\.app-main > \.app-content\.app-content/);
+  assert.match(controlSizingCss, /min-height: 44px !important/);
+  assert.match(controlSizingCss, /flex-basis: 44px !important/);
+});
+
 test("global button sizing preserves 44px touch targets and reduced-motion support", () => {
   assert.match(controlSizingCss, /@media \(pointer: coarse\), \(max-width: 600px\)/);
   assert.match(controlSizingCss, /min-height: 44px !important/);
