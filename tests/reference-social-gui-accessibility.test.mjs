@@ -380,3 +380,18 @@ test("Profile cover keeps photography dominant and identity overlay compact acro
   assert.match(coverFix, /@media \(max-width: 540px\)[\s\S]*?height: 176px !important/);
   assert.match(coverFix, /rgba\(18, 22, 51, \.60\)/);
 });
+
+
+test("authenticated sidebar uses one continuous purple glass rail in both themes", () => {
+  const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const pass = styles.slice(styles.lastIndexOf("Profile repair — pass 4"));
+  assert.match(pass, /@media \(min-width: 821px\)/);
+  assert.match(pass, /linear-gradient\(155deg, rgba\(137, 111, 190, \.98\)[\s\S]*?rgba\(88, 69, 139, \.99\)/);
+  assert.match(pass, /html\[data-theme="dark"\][\s\S]*?linear-gradient\(155deg, rgba\(76, 62, 125, \.99\)[\s\S]*?rgba\(39, 35, 77, 1\)/);
+  assert.match(pass, /\.tizibane-nav-group-title[\s\S]*?color: #fbf8ff !important/);
+  assert.match(pass, /\.tizibane-profile-copy strong[\s\S]*?color: #30213f !important/);
+  assert.match(pass, /\.tizibane-profile-copy small[\s\S]*?color: #f3eaff !important/);
+  assert.match(pass, /\.tizibane-sidebar-foot[\s\S]*?border-color: rgba\(245, 235, 255, \.30\)/);
+  assert.match(pass, /@media \(max-width: 820px\)[\s\S]*?background: transparent !important/);
+  assert.match(pass, /\.tizibane-nav-group-links \.tizibane-nav-link/);
+});
