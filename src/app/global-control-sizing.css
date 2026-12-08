@@ -615,7 +615,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     button,
     .btn,
     a[role="button"],
-    [role="button]
+    [role="button"]
   ):is(
     .icon-button,
     .icon-btn,
