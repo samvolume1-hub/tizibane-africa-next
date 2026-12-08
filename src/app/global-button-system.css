@@ -615,7 +615,7 @@ body .app-layout :is(
   .photo-picker,
   .messages-open-full,
   .messages-back-to-chats
-):not([data-full-width="true"]) {
+):not([data-full-width="true"]):where(:not(#tizibane-spotlight-page *)) {
   width: fit-content !important;
   max-width: 100%;
   min-width: 0;
