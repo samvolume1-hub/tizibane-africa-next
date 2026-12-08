@@ -9,7 +9,7 @@ export const primaryNavigationItems = [
 ] as const;
 
 export const secondaryNavigationItems = [
-  { href: "/home/connect", label: "Spotlight", key: "connect" },
+  { href: "/home/connect", label: "SPOTLIGHT", key: "connect" },
   { href: "/home/announcements", label: "Announcements", key: "announcements" },
   { href: "/home/activity", label: "Community activity", key: "activity" },
   { href: "/home/events", label: "FUNZONE", key: "events" },
