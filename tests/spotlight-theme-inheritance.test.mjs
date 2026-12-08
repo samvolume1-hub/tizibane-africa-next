@@ -30,7 +30,7 @@ function assertExcluded(css, needle, path) {
   }
 }
 test("global app-content styles leave Spotlight descendants to page components", async () => {
-  for (const path of ["src/app/theme.css","src/app/text-contrast-overrides.css","src/app/middle-content-button-sculpting.css"]) assertExcluded(await read(path), ".app-content", path);
+  for (const path of ["src/app/theme.css","src/app/text-contrast-overrides.css"]) assertExcluded(await read(path), ".app-content", path);
 });
 test("global control sizing leaves Spotlight controls to page components", async () => {
   assertExcluded(await read("src/app/global-control-sizing.css"), ".app-layout", "src/app/global-control-sizing.css");
@@ -78,4 +78,21 @@ test("Spotlight small-phone carousel geometry and interaction remain unchanged",
   const css = await read("src/components/spotlight-vertical-feed.module.css"), source = await read("src/components/spotlight-vertical-feed.tsx");
   assert.match(css, /@media\s*\(max-width:\s*640px\)[\s\S]*?\.imageFrame\[data-carousel-style\]\s*\{[^}]*aspect-ratio:\s*16\/10/i);
   assert.match(source, /pointerdown|pointerup|data-carousel-step/); assert.match(source, /prefers-reduced-motion/);
+  const hub = await read("src/components/spotlight-hub.module.css");
+  assert.match(hub, /Spotlight owns its control geometry[\\s\\S]*?min-height: 44px !important/);
+  assert.match(hub, /officialCarouselControls > button[\\s\\S]*?width: 44px !important/);
+});
+
+test("global button paint and sizing rules yield to Spotlight while responsive layout helpers remain", async () => {
+  const css = await read("src/app/middle-content-button-sculpting.css");
+  const rules = [...css.matchAll(/([^{}]+)\\{([^{}]*)\\}/g)].filter(match => {
+    const selector = match[1].replace(/\\/\\*[\\s\\S]*?\\*\\//g, "");
+    return selector.includes(".app-content") && selector.includes('[class*="navButton"]') && selector.includes('[class*="submitLink"]') && !match[2].includes("white-space: normal");
+  });
+  assert.ok(rules.length >= 4, "expected the primary, state and sizing rules that previously repainted Spotlight controls");
+  for (const rule of rules) assert.match(rule[1], /:where\\(:not\\(#tizibane-spotlight-page \\*\\)\\)/);
+  assert.match(css, /Long action labels wrap cleanly[\\s\\S]*?white-space: normal !important/);
+  assert.match(css, /\\[class\\*="topicActions"\\]\\s*\\{[\\s\\S]*?display: flex !important/);
+  assert.match(css, /\\[class\\*="inquiryForm"\\] > button\\s*\\{[\\s\\S]*?width: 100% !important/);
+  assert.match(css, /\\[class\\*="submitControls"\\] > :is\\(button, a, input\\[type="submit"\\]\\)\\s*\\{[\\s\\S]*?width: 100% !important/);
 });
