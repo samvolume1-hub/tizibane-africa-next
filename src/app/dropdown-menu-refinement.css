@@ -175,13 +175,13 @@ body:not(.tizibane-call-active) .tz-menu-viewport-positioned {
 
 @media (pointer: coarse), (max-width: 820px) {
   body:not(.tizibane-call-active) .app-layout .app-content :is(
-      .content-more-menu [role="menu"],
+    .content-more-menu [role="menu"],
     [role="menu"],
     [class*="dropdown-menu"],
     [class*="DropdownMenu"],
     [class*="menu-panel"],
-    [class*="MenuPanel"],
-      ) :is(button, a, [role="menuitem"], .content-menu-file, label),
+    [class*="MenuPanel"]
+  ) :is(button, a, [role="menuitem"], .content-menu-file, label),
   body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
     .tizibane-mobile-more-panel
   ) :is(
