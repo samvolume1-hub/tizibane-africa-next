@@ -466,7 +466,11 @@ body:not(.tizibane-call-active) .report-dialog-close {
     details > summary, input:is([type="button"], [type="submit"], [type="reset"]),
     a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
     .text-action, .btn-secondary, .button-secondary,
-    [data-variant="secondary"], [data-appearance="soft"]
+    [data-variant="secondary"], [data-appearance="soft"],
+    .photo-picker, .profile-image-picker, .content-menu-file,
+    .groups-category-chips a, .social-profile-tabs a,
+    .reference-add-story, .reference-story-open,
+    input[type="file"]::file-selector-button
   ):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]):not(.reaction-choice):not(.reaction-menu > summary) {
     min-height: 44px !important;
     padding-block: 8px !important;
