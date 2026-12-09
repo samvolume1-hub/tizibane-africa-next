@@ -55,6 +55,7 @@ test("Spotlight and installation CTA links are included even when they are not n
 
 test("icon controls and explicitly full-width actions retain intentional geometry", () => {
   assert.match(css, /\.icon-button[\s\S]*?width: 34px !important/);
+  assert.ok(css.includes(".comment-submit-icon") && css.includes(".report-menu-trigger"));
   assert.match(css, /\[data-full-width="true"\][\s\S]*?width: 100% !important/);
   assert.ok(css.includes(".btn-block") && css.includes(".button-block"));
   assert.match(css, /content-more-submenu[\s\S]*?width: 100% !important/);
