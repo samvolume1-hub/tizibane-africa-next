@@ -1354,12 +1354,6 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page 
   color: var(--tz-muted) !important;
   -webkit-text-fill-color: var(--tz-muted) !important;
 }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content [class*="groups-category-chips"] a[aria-current="page"] {
-  border-color: var(--tz-button-primary-border) !important;
-  background: var(--tz-button-primary-bottom) !important;
-  color: var(--tz-button-primary-text) !important;
-  -webkit-text-fill-color: var(--tz-button-primary-text) !important;
-}
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout.groups-page .app-content :is(
   [class*="createAction"],[class*="group-card-actions"] .btn,
   [class*="group-card-actions"] button,[class*="create-group-section"] [class*="submit"],

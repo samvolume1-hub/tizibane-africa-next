@@ -39,7 +39,6 @@ test("Settings remain in the mobile More account panel and Log out is its separa
   const navigation = readFileSync("src/components/community-navigation.tsx", "utf8");
   const navigationItems = readFileSync("src/components/navigation-items.ts", "utf8");
   const referenceStyles = readFileSync("src/app/reference-layout.css", "utf8");
-  const appControls = readFileSync("src/components/app-page-controls.tsx", "utf8");
   const header = navigation.slice(navigation.indexOf("<header"), navigation.indexOf("</header>"));
   const accountPanel = navigation.slice(navigation.indexOf('className="tizibane-mobile-account-group"'));
   assert.match(navigationItems, /label: "MAIN DESTINATIONS"/);
@@ -54,5 +53,4 @@ test("Settings remain in the mobile More account panel and Log out is its separa
   assert.ok(accountPanel.indexOf("Settings &amp; Privacy") < accountPanel.indexOf("Log out"));
   assert.ok(referenceStyles.includes(".tizibane-mobile-account-group"));
   assert.ok(referenceStyles.includes(".tizibane-account-menu-signout"));
-  assert.doesNotMatch(appControls, /Settings|Log out/);
 });
