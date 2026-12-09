@@ -2257,9 +2257,9 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tiziba
 
   /* Report popovers are portaled to body and use the shared viewport menu contract. */
 
-  body .app-layout:has(> .tizibane-shell-topbar) .report-dialog-backdrop {
+  body:has(.app-layout > .tizibane-shell-topbar) .report-dialog-backdrop {
     position: fixed !important;
-    z-index: 10000 !important;
+    z-index: 13000 !important;
     inset: 0 !important;
     display: grid !important;
     place-items: center !important;
@@ -2268,8 +2268,8 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tiziba
     overscroll-behavior: contain;
   }
 
-  body .app-layout:has(> .tizibane-shell-topbar) .report-dialog {
-    z-index: 10001 !important;
+  body:has(.app-layout > .tizibane-shell-topbar) .report-dialog {
+    z-index: 13001 !important;
     width: min(100%, 480px) !important;
     max-width: 100% !important;
     max-height: min(84dvh, 720px) !important;
@@ -2280,12 +2280,12 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tiziba
 }
 
 /* Report dialogs must sit above the sticky header and fixed mobile navigation. */
-body .app-layout:has(> .tizibane-shell-topbar) .report-dialog-backdrop {
-  z-index: 10000 !important;
+body:has(.app-layout > .tizibane-shell-topbar) .report-dialog-backdrop {
+  z-index: 13000 !important;
 }
-body .app-layout:has(> .tizibane-shell-topbar) .report-dialog {
+body:has(.app-layout > .tizibane-shell-topbar) .report-dialog {
   position: relative;
-  z-index: 10001 !important;
+  z-index: 13001 !important;
   min-width: 0;
 }
 
