@@ -162,7 +162,11 @@
   .btn,
   a[role="button"],
   [role="button"]
-):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"], [aria-label]:has(svg)) {
+):is(
+  .icon-button, .icon-btn, .btn-icon, [data-icon-button="true"], [aria-label]:has(svg),
+  .report-dialog-close, .premium-gallery-controls button,
+  .officialCarouselControls button, .carouselControls button
+) {
   box-sizing: border-box !important;
   width: 34px !important;
   min-width: 34px !important;
@@ -197,7 +201,18 @@
   .submitLink,
   .readMoreButton,
   .premiumButton,
-  .unavailableStory a
+  .unavailableStory a,
+  .premium-wide-button,
+  .premium-contact-seller,
+  .hero-actions .btn,
+  .people-search .btn,
+  .module-form > .btn,
+  .message-composer .btn,
+  .profile-form-actions .btn,
+  .report-dialog-actions .btn,
+  .readerClose,
+  .backToStories,
+  .originalSource
 ) {
   width: 100% !important;
 }
@@ -279,6 +294,48 @@
   }
 }
 
+
+/* Portal dialogs are rendered outside .app-content, but their controls still
+   belong to the page action system. Keep shell navigation and Jitsi isolated. */
+body:not(.tizibane-call-active) :is(.report-dialog, .tiz-confirm-dialog) :is(
+  button, .btn, a[role="button"], [role="button"]
+) {
+  box-sizing: border-box !important;
+  min-height: 34px !important;
+  height: auto !important;
+  min-width: 0 !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: 7px 11px !important;
+  border-radius: 9px !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  font-weight: 650 !important;
+}
+body:not(.tizibane-call-active) :is(.report-dialog, .tiz-confirm-dialog) :is(
+  button, .btn, a[role="button"], [role="button"]
+):focus-visible {
+  outline: 2px solid var(--tz-focus-ring, #8c6bb1) !important;
+  outline-offset: 2px !important;
+}
+body:not(.tizibane-call-active) .report-dialog-close {
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+}
+@media (pointer: coarse), (max-width: 600px) {
+  body:not(.tizibane-call-active) :is(.report-dialog, .tiz-confirm-dialog) :is(
+    button, .btn, a[role="button"], [role="button"]
+  ) { min-height: 44px !important; }
+  body:not(.tizibane-call-active) .report-dialog-close {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+  }
+}
 
 /* Native upload controls are buttons too; keep their label chips compact. */
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) input[type="file"]::file-selector-button {
