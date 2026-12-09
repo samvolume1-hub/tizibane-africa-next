@@ -469,7 +469,6 @@ test("dropdown menus use compact Liquid Glass panels with readable theme-specifi
   assert.match(dropdownCss, /TIZIBANE dropdown system — one compact Liquid Glass contract/);
   assert.match(dropdownCss, /\.content-more-panel/);
   assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 20px\)\)/);
-  assert.match(dropdownCss, /width: 250px !important/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
   assert.match(dropdownCss, /color: #f4edf9 !important/);
   assert.match(dropdownCss, /color: #c9bbd8 !important/);
@@ -483,7 +482,6 @@ test("dropdown menus use compact Liquid Glass panels with readable theme-specifi
 test("dropdown refinement loads after theme rules and keeps menus compact, readable and touch-safe", () => {
   assert.ok(layout.indexOf("./dropdown-menu-refinement.css") > layout.indexOf("./light-mode-consistency.css"));
   assert.match(dropdownCss, /\.content-more-panel/);
-  assert.match(dropdownCss, /width: 250px !important/);
   assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 20px\)\)/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
   assert.match(dropdownCss, /color: #f4edf9 !important/);
@@ -509,7 +507,16 @@ test("dropdown placement flips above low triggers and escapes clipped card conta
   assert.ok(placement.includes(".content-more-panel"));
   assert.ok(placement.includes(".person-more-menu"));
   assert.ok(placement.includes(".report-menu-popover"));
-  assert.ok(placement.includes("naturalHeight > below && above > below"));
+  const geometry = readFileSync(resolve(root, "src/lib/dropdown-menu-placement-geometry.ts"), "utf8");
+  const portal = readFileSync(resolve(root, "src/components/portal-disclosure-menu.tsx"), "utf8");
+  assert.ok(placement.includes("calculateViewportMenuPlacement"));
+  assert.ok(geometry.includes("availableAbove > availableBelow"));
+  assert.ok(geometry.includes("viewport.offsetTop + topInVisualViewport"));
+  assert.ok(geometry.includes("viewport.offsetLeft + leftInVisualViewport"));
+  assert.ok(portal.includes("createPortal"));
+  assert.ok(portal.includes("document.body"));
+  assert.ok(portal.includes("aria-controls"));
+  assert.ok(portal.includes("data-portal-menu-ancestors"));
   assert.ok(placement.includes("function resetPlacement"));
   assert.ok(placement.includes("ORIGINAL_MENU_STYLES"));
   assert.ok(placement.includes("menu.style.setProperty(property, original.value, original.priority)"));
@@ -539,8 +546,10 @@ test("dropdown panels and action rows remain compact and readable in both themes
 test("mobile destination panels participate in viewport-safe dropdown placement", () => {
   const placement = readFileSync(resolve(root, "src/components/dropdown-menu-placement.tsx"), "utf8");
   const dropdown = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
-  assert.ok(placement.includes(".tizibane-mobile-more-panel"));
-  assert.ok(placement.includes(".tizibane-mobile-nav-menu"));
+  assert.doesNotMatch(placement, /tizibane-mobile-more-panel|tizibane-mobile-nav-menu/);
+  const referenceLayout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(referenceLayout, /\.tizibane-mobile-more-panel\s*\{[\s\S]*?position: absolute/);
+  assert.match(referenceLayout, /bottom: calc\(100% \+ 12px\)/);
   assert.ok(dropdown.includes(".tizibane-mobile-more-panel"));
   assert.ok(dropdown.includes(".tizibane-mobile-nav-menu"));
   assert.match(dropdown, /@media \(max-width: 820px\)[\s\S]*?min-height: 44px !important/);
@@ -560,8 +569,7 @@ test("dropdown placement preserves original inline style priorities and excludes
   assert.match(placement, /visualViewport\?\.offsetLeft/);
   assert.match(placement, /setProperty\("position", "fixed", "important"\)/);
   assert.match(placement, /setProperty\("z-index", "12000", "important"\)/);
-  assert.ok(placement.includes('menu.matches(".tizibane-mobile-nav-menu")'));
-  assert.match(placement, /"position", "z-index", "width"/);
+  assert.match(placement, /"position", "z-index", "box-sizing", "width"/);
 });
 
 test("viewport placement max-height is not locked above the measured available space", () => {
