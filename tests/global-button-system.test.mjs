@@ -527,3 +527,14 @@ test("dropdown panels and action rows remain compact and readable in both themes
   assert.ok(dropdown.includes("color: #f4edf9 !important"));
   assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 600px\)[\s\S]*?min-height: 44px !important/);
 });
+
+
+test("mobile destination panels participate in viewport-safe dropdown placement", () => {
+  const placement = readFileSync(resolve(root, "src/components/dropdown-menu-placement.tsx"), "utf8");
+  const dropdown = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
+  assert.ok(placement.includes(".tizibane-mobile-more-panel"));
+  assert.ok(placement.includes(".tizibane-mobile-nav-menu"));
+  assert.match(dropdown, /\.tizibane-mobile-more-panel\.tz-menu-viewport-positioned/);
+  assert.match(dropdown, /\.tizibane-mobile-nav-menu\.tz-menu-viewport-positioned/);
+  assert.match(dropdown, /@media \(max-width: 820px\)[\s\S]*?min-height: 44px !important/);
+});
