@@ -419,7 +419,6 @@ export default async function Home({
               </span>
               <span className={dashboardStyles.metricValue}>{acceptedConnectionIds.length.toLocaleString("en-ZM")}</span>
               <strong>Connections</strong>
-
             </Link>
             <Link href="/home/groups" className={dashboardStyles.metric}>
               <span className={dashboardStyles.metricTop}>
@@ -428,7 +427,6 @@ export default async function Home({
               </span>
               <span className={dashboardStyles.metricValue}>{groupJoinedCount.toLocaleString("en-ZM")}</span>
               <strong>Groups joined</strong>
-
             </Link>
             <Link href="/home/messages" className={dashboardStyles.metric}>
               <span className={dashboardStyles.metricTop}>
@@ -446,7 +444,6 @@ export default async function Home({
               </span>
               <span className={dashboardStyles.metricValue}>{upcomingEvents.length.toLocaleString("en-ZM")}</span>
               <strong>Activities</strong>
-
             </Link>
           </section>
           <div className="reference-home-columns">
