@@ -332,6 +332,7 @@ body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .repor
   box-sizing: border-box !important;
   width: 34px !important;
   min-width: 34px !important;
+  height: 34px !important;
   min-height: 34px !important;
   align-items: center;
   justify-content: center;
@@ -378,6 +379,7 @@ body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .repor
   body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .report-menu-trigger {
     width: 44px !important;
     min-width: 44px !important;
+    height: 44px !important;
     min-height: 44px !important;
   }
 }
