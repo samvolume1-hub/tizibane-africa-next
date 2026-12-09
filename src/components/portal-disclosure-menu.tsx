@@ -18,6 +18,7 @@ type Props = {
   triggerTitle?: string;
   panelClassName: string;
   children: ReactNode;
+  closeOnPanelClick?: boolean;
 };
 
 /**
@@ -32,6 +33,7 @@ export function PortalDisclosureMenu({
   triggerTitle,
   panelClassName,
   children,
+  closeOnPanelClick = false,
 }: Props) {
   const id = useId();
   const triggerId = `tz-menu-trigger-${id}`;
@@ -51,6 +53,11 @@ export function PortalDisclosureMenu({
       const target = event.target;
       if (!(target instanceof Node)) return;
       if (rootRef.current?.contains(target) || panelRef.current?.contains(target)) return;
+      const clickedPortal = target instanceof Element
+        ? target.closest<HTMLElement>("[data-portal-menu-panel]")
+        : null;
+      const ancestors = clickedPortal?.dataset.portalMenuAncestors?.split(" ").filter(Boolean) ?? [];
+      if (panelRef.current?.id && ancestors.includes(panelRef.current.id)) return;
       setOpen(false);
     };
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
@@ -59,11 +66,14 @@ export function PortalDisclosureMenu({
       setOpen(false);
       triggerRef.current?.focus();
     };
+    const handleCloseAll = () => setOpen(false);
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("tizibane:close-portal-menus", handleCloseAll);
     return () => {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("tizibane:close-portal-menus", handleCloseAll);
     };
   }, [open]);
 
@@ -90,6 +100,12 @@ export function PortalDisclosureMenu({
     }
   }
 
+  const parentPanel = rootRef.current?.closest<HTMLElement>("[data-portal-menu-panel]");
+  const portalAncestors = [
+    parentPanel?.id,
+    parentPanel?.dataset.portalMenuAncestors,
+  ].filter(Boolean).join(" ");
+
   return (
     <div ref={rootRef} className={className} data-open={open ? "true" : "false"}>
       <button
@@ -114,6 +130,14 @@ export function PortalDisclosureMenu({
           className={panelClassName}
           aria-labelledby={triggerId}
           role="region"
+          data-portal-menu-panel="true"
+          data-portal-menu-ancestors={portalAncestors}
+          onClick={(event) => {
+            if (!closeOnPanelClick) return;
+            if (event.target instanceof Element && event.target.closest("button, a")) {
+              document.dispatchEvent(new Event("tizibane:close-portal-menus"));
+            }
+          }}
         >
           {children}
         </div>,
