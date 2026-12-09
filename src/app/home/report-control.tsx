@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { PendingIconButton } from "@/components/pending-icon-button";
 import { PortalDisclosureMenu } from "@/components/portal-disclosure-menu";
@@ -23,6 +23,19 @@ export function ReportControl(props: Props) {
   const [reason, setReason] = useState("");
   const [step, setStep] = useState<1 | 2>(1);
   const selectedReason = reasons.find((item) => item.value === reason);
+
+  useEffect(() => {
+    const closeForActiveCall = () => {
+      if (!document.body.classList.contains("tizibane-call-active")) return;
+      setDialogOpen(false);
+      setReason("");
+      setStep(1);
+    };
+    const observer = new MutationObserver(closeForActiveCall);
+    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    closeForActiveCall();
+    return () => observer.disconnect();
+  }, []);
 
   function openReport() {
     setReason("");
