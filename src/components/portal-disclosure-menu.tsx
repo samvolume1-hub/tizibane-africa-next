@@ -60,6 +60,7 @@ export function PortalDisclosureMenu({
       if (panelRef.current?.id && ancestors.includes(panelRef.current.id)) return;
       setOpen(false);
     };
+    const handleCloseAll = () => setOpen(false);
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key !== "Escape") return;
       event.preventDefault();
@@ -68,9 +69,11 @@ export function PortalDisclosureMenu({
     };
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("tizibane:close-portal-menus", handleCloseAll);
     return () => {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("tizibane:close-portal-menus", handleCloseAll);
     };
   }, [open]);
 
