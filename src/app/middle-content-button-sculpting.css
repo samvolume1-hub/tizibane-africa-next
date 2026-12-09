@@ -663,7 +663,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 }
 
 
-/* Unified compact sizing contract — centre-column controls use compact visual dimensions. Touch hit areas are handled independently at small/coarse-pointer breakpoints.
+/* Unified professional sizing contract — compact 30px visual controls; touch-safe 44px fallbacks remain in responsive rules. Unified compact sizing contract.
    Width remains content-led except where existing mobile layout rules stack
    primary actions; labels may wrap rather than clip or force overflow. */
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
