@@ -94,6 +94,7 @@ test("portal disclosures close when focus leaves while preserving nested portal 
   assert.match(portal, /function isFocusWithinDisclosure/);
   assert.match(portal, /event\.relatedTarget/);
   assert.match(portal, /onBlur=\{handleBlur\}/);
+  assert.match(portal, /portal\?\.dataset\.portalMenuAncestors\?\.split\(" "\)/);
   assert.match(portal, /ancestors\.includes\(panelRef\.current\.id\)/);
 });
 
