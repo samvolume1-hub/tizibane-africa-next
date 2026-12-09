@@ -8,6 +8,7 @@ const root = process.cwd();
 const postcss = createRequire(import.meta.url)("postcss");
 const css = readFileSync(resolve(root, "src/app/content-button-system.css"), "utf8");
 const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+const sculptingCssForTest = () => readFileSync(resolve(root, "src/app/middle-content-button-sculpting.css"), "utf8");
 
 test("unified content button system is the final app content style layer", () => {
   assert.match(layout, /import "\.\/content-button-system\.css";/);
@@ -17,10 +18,10 @@ test("unified content button system is the final app content style layer", () =>
 });
 
 test("labelled actions use a compact consistent hierarchy", () => {
-  assert.match(css, /--tz-content-action-height:\s*34px/);
-  assert.match(css, /--tz-content-primary-height:\s*36px/);
-  assert.match(css, /--tz-content-tab-height:\s*32px/);
-  assert.match(css, /--tz-content-nested-height:\s*30px/);
+  assert.match(css, /--tz-content-action-height:\s*30px/);
+  assert.match(css, /--tz-content-primary-height:\s*32px/);
+  assert.match(css, /--tz-content-tab-height:\s*28px/);
+  assert.match(css, /--tz-content-nested-height:\s*26px/);
   assert.match(css, /width: fit-content !important/);
   assert.match(css, /max-width: 100% !important/);
   assert.match(css, /font-size: var\(--tz-content-action-font\) !important/);
@@ -101,4 +102,17 @@ test("reaction choices and the reaction disclosure keep their 44px circular cont
   assert.match(baseRule.selector, /:not\(\.reaction-menu > summary\)/);
   assert.match(sculptingCss, /\.reaction-choice[\s\S]*?width:\s*44px !important[\s\S]*?height:\s*44px !important[\s\S]*?border-radius:\s*50% !important/);
   assert.match(sculptingCss, /\.reaction-menu > summary[\s\S]*?width:\s*44px !important[\s\S]*?height:\s*44px !important[\s\S]*?border-radius:\s*50% !important/);
+});
+
+
+test("centre-column sizing no longer re-expands every control to 44px", () => {
+  const sculpt = sculptingCssForTest();
+  const contract = sculpt.slice(sculpt.indexOf("Unified compact sizing contract"));
+  assert.match(contract, /min-height: 30px !important/);
+  assert.doesNotMatch(contract, /min-height: 44px !important/);
+});
+
+test("mobile compact controls retain 44px hit areas with a smaller visible face", () => {
+  assert.match(css, /Mobile: preserve a 44px hit area while painting a compact inner control/);
+  assert.match(css, /min-height: 44px !important;[\\s\\S]*?padding-block: 8px !important;[\\s\\S]*?background-clip: content-box !important/);
 });
