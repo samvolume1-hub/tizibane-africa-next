@@ -3455,6 +3455,19 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
     height: 22px !important;
     stroke-width: 1.9;
   }
+
+  /* Light Mode: render the More glyph as solid, high-contrast dots.
+     Keep the correction limited to the small-screen More control. */
+  html:not([data-theme="dark"]) body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-more-trigger svg {
+    color: #fff !important;
+    stroke: #fff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  html:not([data-theme="dark"]) body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-more-trigger svg circle {
+    fill: #fff !important;
+    stroke: #fff !important;
+  }
   body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-more-trigger[aria-expanded="true"] {
     border-color: rgba(255,255,255,.86) !important;
     color: #fff !important;
