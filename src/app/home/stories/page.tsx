@@ -55,7 +55,7 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
     <main className="app-layout">
       <CommunityNavigation active="stories" />
       <section className="app-main">
-        <header className="topbar"><Link href="/home" className="back-link">← Community home</Link><span className="muted">COMMUNITY STORIES</span></header>
+        <header className="topbar"><Link href="/home" className="back-link">← Community home</Link></header>
         <div className="app-content community-stories-page reference-stories-page">
           <section className="welcome stories-intro"><div><h1>Stories</h1></div><span className="stories-intro-mark" aria-hidden="true">✦</span></section>
           {params.updated && <div className="notice" role="status">Your story has been updated.</div>}
