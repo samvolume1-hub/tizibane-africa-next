@@ -1,0 +1,51 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+const root = process.cwd();
+const css = readFileSync(resolve(root, "src/app/content-button-system.css"), "utf8");
+const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+
+test("unified content button system is the final authenticated content style layer", () => {
+  assert.match(layout, /import "\.\/content-button-system\.css";/);
+  assert.ok(layout.indexOf("./content-button-system.css") > layout.indexOf("./responsive-navigation-actions.css"));
+  assert.match(css, /body:not\(\.tizibane-call-active\) \.app-layout\.app-layout > \.app-main\.app-main > \.app-content\.app-content/);
+});
+
+test("labelled actions use a compact consistent hierarchy", () => {
+  assert.match(css, /--tz-content-action-height:\s*34px/);
+  assert.match(css, /--tz-content-primary-height:\s*36px/);
+  assert.match(css, /--tz-content-tab-height:\s*32px/);
+  assert.match(css, /--tz-content-nested-height:\s*30px/);
+  assert.match(css, /width: fit-content !important/);
+  assert.match(css, /max-width: 100% !important/);
+  assert.match(css, /font-size: var\(--tz-content-action-font\) !important/);
+});
+
+test("primary, secondary, tertiary, tab, nested and destructive actions remain distinct", () => {
+  assert.match(css, /\.btn-primary[\s\S]*?min-height: var\(--tz-content-primary-height\) !important/);
+  assert.match(css, /\.btn-secondary[\s\S]*?min-height: 32px !important/);
+  assert.match(css, /button\.text-action[\s\S]*?background: transparent !important/);
+  assert.match(css, /\[role="tab"\][\s\S]*?min-height: var\(--tz-content-tab-height\) !important/);
+  assert.match(css, /\[role="menu"\][\s\S]*?min-height: var\(--tz-content-nested-height\) !important/);
+  assert.match(css, /\[data-destructive="true"\][\s\S]*?min-height: var\(--tz-content-nested-height\) !important/);
+});
+
+test("icon controls and explicitly full-width actions retain intentional geometry", () => {
+  assert.match(css, /\.icon-button[\s\S]*?width: 34px !important/);
+  assert.match(css, /\[data-full-width="true"\][\s\S]*?width: 100% !important/);
+  assert.match(css, /\.btn-block, \.button-block/);
+});
+
+test("touch targets, keyboard focus and reduced motion remain accessible", () => {
+  assert.match(css, /@media \(pointer: coarse\), \(max-width: 600px\)[\s\S]*?min-height: 44px !important/);
+  assert.match(css, /:focus-visible[\s\S]*?outline: 2px solid var\(--tz-focus-ring/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+});
+
+test("public auth pages, shell navigation and active calls are outside the button redesign scope", () => {
+  assert.match(css, /body:not\(\.tizibane-call-active\)/);
+  assert.match(css, /\.app-layout\.app-layout > \.app-main\.app-main > \.app-content\.app-content/);
+  assert.doesNotMatch(css, /\.tizibane-sidebar|\.tizibane-shell-topbar|\.login-page|\.welcome-page/);
+});
