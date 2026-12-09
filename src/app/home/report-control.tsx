@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { PendingIconButton } from "@/components/pending-icon-button";
 import { PortalDisclosureMenu } from "@/components/portal-disclosure-menu";
 import { reportMember, reportPost } from "./safety-actions";
@@ -33,6 +34,7 @@ export function ReportControl(props: Props) {
     setDialogOpen(false);
     setReason("");
     setStep(1);
+    document.dispatchEvent(new Event("tizibane:close-portal-menus"));
   }
 
   return (
@@ -48,7 +50,7 @@ export function ReportControl(props: Props) {
         <button type="button" onClick={openReport}>Report</button>
       </PortalDisclosureMenu>
 
-      {dialogOpen && (
+      {dialogOpen && typeof document !== "undefined" && createPortal(
         <div className="report-dialog-backdrop" onMouseDown={(event) => {
           if (event.target === event.currentTarget) closeReport();
         }}>
@@ -102,7 +104,8 @@ export function ReportControl(props: Props) {
               </>
             )}
           </section>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );
