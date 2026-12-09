@@ -555,6 +555,9 @@ test("dropdown placement preserves original inline style priorities and excludes
   assert.match(placement, /setProperty\(property, original\.value, original\.priority\)/);
   assert.match(placement, /"aria-hidden", "data-state", "data-open"/);
   assert.match(placement, /visualViewport\?\.addEventListener\("resize"/);
+  assert.match(placement, /visualViewport\?\.height/);
+  assert.match(placement, /visualViewport\?\.offsetTop/);
+  assert.match(placement, /visualViewport\?\.offsetLeft/);
 });
 
 test("viewport placement max-height is not locked above the measured available space", () => {
