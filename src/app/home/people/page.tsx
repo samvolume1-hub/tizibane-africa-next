@@ -270,7 +270,7 @@ export default async function PeoplePage({
       <section className="app-main">
         <header className="topbar">
           <Link href="/home" className="back-link">← Community home</Link>
-          <span className="muted">MEMBER DIRECTORY</span>
+          
         </header>
         <div className={`app-content people-directory people-discovery-page ${styles.peopleDiscoveryPage}`}>
           {params.error && <div className="notice" role="alert">{params.error}</div>}
