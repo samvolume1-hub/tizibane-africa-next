@@ -27,7 +27,7 @@ export default async function CommunityActivityPage() {
         const target = item.target_type === "group" ? groupNames.get(item.target_id) : item.target_type === "event" ? eventNames.get(item.target_id) : null;
         const href = item.target_type === "group" ? "/home/groups/" + item.target_id : item.target_type === "event" ? "/home/events" : "/home";
         return <article className="feature-activity-row" key={item.id}><span className="feature-activity-icon" aria-hidden="true">{item.target_type === "group" ? "◈" : item.target_type === "event" ? "◇" : "✦"}</span><div><p><strong>A community member</strong> {label}{target ? <>: <Link href={href}>{target}</Link></> : null}</p><time>{new Date(item.created_at).toLocaleString("en-ZM", { dateStyle: "medium", timeStyle: "short" })}</time></div><Link href={href} className="home-view-all">View ↗</Link></article>;
-      })}</div> : <div className="empty-state"><div className="empty-symbol">◷</div><h3>It's quiet for now.</h3><p>Posts, groups and events will appear as people join in.</p></div>}
+      })}</div> : <div className="empty-state"><div className="empty-symbol">◷</div><h3>No activity yet.</h3><p>Check back for new activity.</p></div>}
 </div>
   </section></main>;
 }
