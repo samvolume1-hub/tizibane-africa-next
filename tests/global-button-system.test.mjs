@@ -576,5 +576,5 @@ test("viewport placement max-height is not locked above the measured available s
   assert.match(dropdown, /\.tz-menu-viewport-positioned\s*\{[\s\S]*?position: fixed !important/);
   assert.match(dropdown, /max-height: calc\(100dvh - 20px\);/);
   assert.doesNotMatch(dropdown, /max-height: calc\(100dvh - 20px\) !important/);
-  assert.match(dropdown, /Mobile destination panels retain their own visual design/);
+  assert.match(dropdown, /The mobile More tray keeps its dedicated bottom-bar anchor/);
 });
