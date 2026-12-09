@@ -107,8 +107,14 @@ function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
     );
   }
 
-  const viewportWidth = document.documentElement.clientWidth;
-  const viewportHeight = window.innerHeight;
+  const visualViewport = window.visualViewport;
+  const viewportLeft = visualViewport?.offsetLeft ?? 0;
+  const viewportTop = visualViewport?.offsetTop ?? 0;
+  const viewportWidth = visualViewport?.width ?? document.documentElement.clientWidth;
+  const viewportHeight = visualViewport?.height ?? window.innerHeight;
+  const triggerTop = triggerRect.top - viewportTop;
+  const triggerBottom = triggerRect.bottom - viewportTop;
+  const triggerRight = triggerRect.right - viewportLeft;
   const maxWidth = Math.max(0, viewportWidth - VIEWPORT_GAP * 2);
   const width = Math.min(Math.max(before.width, 190), maxWidth);
 
@@ -124,17 +130,17 @@ function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
 
   const measured = menu.getBoundingClientRect();
   const naturalHeight = Math.max(measured.height, menu.scrollHeight);
-  const below = Math.max(0, viewportHeight - triggerRect.bottom - EDGE_GAP - VIEWPORT_GAP);
-  const above = Math.max(0, triggerRect.top - EDGE_GAP - VIEWPORT_GAP);
+  const below = Math.max(0, viewportHeight - triggerBottom - EDGE_GAP - VIEWPORT_GAP);
+  const above = Math.max(0, triggerTop - EDGE_GAP - VIEWPORT_GAP);
   const openAbove = naturalHeight > below && above > below;
   const available = openAbove ? above : below;
   const height = Math.min(naturalHeight, available);
   const top = openAbove
-    ? Math.max(VIEWPORT_GAP, triggerRect.top - height - EDGE_GAP)
-    : Math.max(VIEWPORT_GAP, Math.min(viewportHeight - VIEWPORT_GAP - height, triggerRect.bottom + EDGE_GAP));
+    ? Math.max(VIEWPORT_GAP, triggerTop - height - EDGE_GAP)
+    : Math.max(VIEWPORT_GAP, Math.min(viewportHeight - VIEWPORT_GAP - height, triggerBottom + EDGE_GAP));
   const left = Math.max(
     VIEWPORT_GAP,
-    Math.min(triggerRect.right - width, viewportWidth - width - VIEWPORT_GAP),
+    Math.min(triggerRight - width, viewportWidth - width - VIEWPORT_GAP),
   );
 
   menu.style.left = String(left) + "px";
