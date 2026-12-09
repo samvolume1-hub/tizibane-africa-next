@@ -2181,11 +2181,6 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tiziba
   color: #53336f !important;
 }
 
-/* My Profile follows the supplied reference as a quiet standalone row.
-   Keep this treatment on the desktop/tablet sidebar only; mobile uses the
-   dedicated bottom navigation and must not inherit sidebar layout styling. */
-@media (min-width: 821px) {
-}
 
 
 /* 2026-12-08 mobile stability pass — authenticated app only.
