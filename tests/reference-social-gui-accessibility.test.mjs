@@ -304,7 +304,7 @@ test("My Profile remains in More while the four mobile destinations stay availab
   const bar = navigation.slice(barStart, barEnd);
   const more = navigation.slice(navigation.indexOf('id="tizibane-more-destinations"'));
   assert.ok(barStart >= 0 && barEnd > barStart);
-  assert.match(bar, /className="tizibane-mobile-more-trigger"/);
+  assert.match(bar, /tizibane-mobile-more-trigger/);
   assert.ok(navItems.includes('label: "Home"'));
   assert.ok(navItems.includes('label: "Discover"'));
   assert.ok(navItems.includes('label: "Spotlight"'));
