@@ -208,7 +208,7 @@ test("Reference Activity dashboard uses live connections, group, message and eve
   const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
   const dashboard = readFileSync(resolve(root, "src/app/home/bolt-dashboard.module.css"), "utf8");
   assert.ok(home.includes("dashboardStyles.hero"));
-  assert.ok(home.includes("Together, we build"));
+  assert.ok(home.includes("Connect and grow."));
   assert.ok(home.includes("acceptedConnectionIds.length"));
   assert.ok(home.includes("groupJoinedCount"));
   assert.ok(home.includes("messageCount"));
