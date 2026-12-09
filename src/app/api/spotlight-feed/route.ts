@@ -4,18 +4,48 @@ import { NextResponse } from "next/server";
 export const revalidate = 300;
 
 const topics = [
-  { id: "music-reviews", label: "Music Reviews", query: "Zambian music new releases album reviews artist spotlight music videos Zambia" },
-  { id: "sports-feed", label: "Sports Feed", query: "Zambia sports football basketball tennis athletics international sport" },
-  { id: "chipata-activities", label: "Chipata Activities", query: "Chipata Eastern Province Zambia community events business development local news" },
-  { id: "zambian-politics", label: "Zambian Politics", query: "Zambia politics parliament public policy government civic affairs analysis" },
-  { id: "learn-trading", label: "Learn Online Trading", query: "beginner financial education forex stocks crypto trading platforms risk management" },
-  { id: "business-hub", label: "Business Hub", query: "Lusaka Chipata Zambia local businesses entrepreneurs small business markets shops services business openings" },
+  {
+    id: "music-reviews",
+    label: "Music Reviews",
+    query: 'Zambian music new releases album reviews artist spotlight music videos Zambia when:45d',
+    fallbackQuery: 'Zambia Zambian artists music entertainment new songs releases',
+  },
+  {
+    id: "sports-feed",
+    label: "Sports Feed",
+    query: 'Zambia sports football FAZ Chipolopolo athletics basketball tennis sports news when:45d',
+    fallbackQuery: 'Zambia sports news football international sport African football athletics',
+  },
+  {
+    id: "chipata-activities",
+    label: "Chipata Activities",
+    query: 'Chipata OR "Eastern Province" Zambia community events local development activities when:45d',
+    fallbackQuery: '"Chipata" Zambia news OR events OR community OR Eastern Province',
+  },
+  {
+    id: "zambian-politics",
+    label: "Zambian Politics",
+    query: 'Zambia politics parliament government policy elections public affairs when:45d',
+    fallbackQuery: 'Zambia government parliament National Assembly public policy political news',
+  },
+  {
+    id: "learn-trading",
+    label: "Learn Online Trading",
+    query: 'financial education beginner trading forex stocks investing risk management education when:45d',
+    fallbackQuery: 'beginner guide financial markets trading education risk management forex stocks',
+  },
+  {
+    id: "business-hub",
+    label: "Business Hub",
+    query: 'Zambia business entrepreneurs SMEs markets economy business news when:45d',
+    fallbackQuery: 'Zambia Lusaka Chipata small business entrepreneurs enterprise economy markets',
+  },
 ] as const;
 
-const USER_AGENT = "Mozilla/5.0 (compatible; TIZIBANE-Spotlight/1.1; +https://tizibane-africa-next.onrender.com)";
-const FEED_TIMEOUT_MS = 8000;
+const USER_AGENT = "Mozilla/5.0 (compatible; TIZIBANE-Spotlight/1.2; +https://tizibane-africa-next.onrender.com)";
+const FEED_TIMEOUT_MS = 10_000;
 const MAX_FEED_BYTES = 512_000;
-const MAX_CANDIDATES = 40;
+const MAX_CANDIDATES = 60;
 const MAX_STORY_AGE_DAYS = 45;
 
 type FeedItem = {
@@ -50,15 +80,7 @@ function decodeXml(value: string) {
 function readTag(xml: string, tag: string) {
   const escapedTag = tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const match = xml.match(new RegExp("<" + escapedTag + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + escapedTag + ">", "i"));
-  return match ? decodeXml(match[1]).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "";
-}
-
-function readArticleLink(item: string) {
-  const linkTag = item.match(/<link(?:\s[^>]*)?>([\s\S]*?)<\/link>/i);
-  const linkAttribute = item.match(/<link\b[^>]*\bhref=["']([^"']+)["'][^>]*\/?\s*>/i);
-  const guid = item.match(/<guid\b[^>]*>([\s\S]*?)<\/guid>/i);
-  const candidate = linkTag?.[1] || linkAttribute?.[1] || (guid?.[1] || "");
-  return safeHttps(decodeXml(candidate.replace(/<[^>]+>/g, "").trim()));
+  return match ? decodeXml(match[1]).replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim() : "";
 }
 
 function safeHttps(value: string) {
@@ -67,12 +89,20 @@ function safeHttps(value: string) {
     if (url.protocol !== "https:" || url.username || url.password) return null;
     if (url.port && url.port !== "443") return null;
     const host = url.hostname.toLowerCase();
-    if (!host || isIP(host.replace(/^\[|\]$/g, "")) || host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) return null;
-    if (/^(127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(host) || /^172\.(1[6-9]|2\d|3[01])\./.test(host) || host === "::1" || host.startsWith("fc") || host.startsWith("fd") || host.startsWith("fe80:")) return null;
+    if (!host || isIP(host.replace(/^\\[|\\]$/g, "")) || host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) return null;
+    if (/^(127\\.|10\\.|192\\.168\\.|169\\.254\\.|0\\.)/.test(host) || /^172\\.(1[6-9]|2\\d|3[01])\\./.test(host) || host === "::1" || host.startsWith("fc") || host.startsWith("fd") || host.startsWith("fe80:")) return null;
     return url.toString();
   } catch {
     return null;
   }
+}
+
+function readArticleLink(item: string) {
+  const linkTag = item.match(/<link(?:\\s[^>]*)?>([\\s\\S]*?)<\\/link>/i);
+  const linkAttribute = item.match(/<link\\b[^>]*\\bhref=["']([^"']+)["'][^>]*\\/?\\s*>/i);
+  const guid = item.match(/<guid\\b[^>]*>([\\s\\S]*?)<\\/guid>/i);
+  const candidate = linkTag?.[1] || linkAttribute?.[1] || guid?.[1] || "";
+  return safeHttps(decodeXml(candidate.replace(/<[^>]+>/g, "").trim()));
 }
 
 async function readLimitedText(response: Response) {
@@ -101,21 +131,23 @@ async function readLimitedText(response: Response) {
 }
 
 function parseFeed(xml: string, providerName: string): FeedItem[] {
-  const entries = [...xml.matchAll(/<(?:item|entry)\b[^>]*>([\s\S]*?)<\/(?:item|entry)>/gi)]
+  const entries = [...xml.matchAll(/<(?:item|entry)\\b[^>]*>([\\s\\S]*?)<\\/(?:item|entry)>/gi)]
     .slice(0, MAX_CANDIDATES);
   return entries.map((match) => {
     const item = match[1];
     const articleUrl = readArticleLink(item);
     const title = readTag(item, "title");
     if (!articleUrl || !title) return null;
-    const sourceTag = item.match(/<source\b[^>]*>([\s\S]*?)<\/source>/i);
+    const sourceTag = item.match(/<source\\b[^>]*>([\\s\\S]*?)<\\/source>/i);
     const source = sourceTag ? decodeXml(sourceTag[1]).replace(/<[^>]+>/g, "").trim() : providerName;
+    const description = readTag(item, "description") || readTag(item, "summary") || readTag(item, "content:encoded") || readTag(item, "content");
+    const extended = readTag(item, "content:encoded") || readTag(item, "content") || description;
     return {
       title: title.slice(0, 240),
       source: source.slice(0, 100) || providerName,
       publishedAt: readTag(item, "pubDate") || readTag(item, "published") || readTag(item, "updated"),
-      summary: (readTag(item, "description") || readTag(item, "summary") || readTag(item, "content:encoded") || readTag(item, "content")).slice(0, 900),
-      extendedSummary: (readTag(item, "content:encoded") || readTag(item, "content") || readTag(item, "description") || readTag(item, "summary")).slice(0, 1800),
+      summary: description.slice(0, 900),
+      extendedSummary: extended.slice(0, 1800),
       articleUrl,
     } satisfies FeedItem;
   }).filter((item): item is FeedItem => Boolean(item));
@@ -139,14 +171,16 @@ async function fetchProvider(provider: Provider) {
       return { items: [] as FeedItem[], ok: false };
     }
     const xml = await readLimitedText(response);
-    const items = parseFeed(xml, provider.name);
-    const looksLikeFeed = /<(?:rss|feed|rdf:RDF)\b/i.test(xml);
-    if (!looksLikeFeed) {
+    if (!/<(?:rss|feed|rdf:RDF)\\b/i.test(xml)) {
       console.warn("[spotlight-feed] provider returned non-feed content", { provider: provider.name, bytes: xml.length });
       return { items: [] as FeedItem[], ok: false };
     }
-    console.info("[spotlight-feed] provider fetched", { provider: provider.name, status: response.status, parsed: items.length, durationMs: Date.now() - startedAt });
-    return { items, ok: true };
+    const items = parseFeed(xml, provider.name);
+    console.info("[spotlight-feed] provider fetched", {
+      provider: provider.name, status: response.status, parsed: items.length, durationMs: Date.now() - startedAt,
+    });
+    // An HTTP 200 with an empty or unusable feed is not counted as useful coverage.
+    return { items, ok: items.length > 0 };
   } catch (error) {
     console.warn("[spotlight-feed] provider request failed", {
       provider: provider.name,
@@ -157,13 +191,6 @@ async function fetchProvider(provider: Provider) {
   }
 }
 
-function isRelevantMusicStory(item: FeedItem) {
-  const text = (item.title + " " + item.summary).toLowerCase();
-  const relevant = /zambia|zambian|zed music|zed artist|album|single|music|musician|artist|singer|rapper|producer|song|video|concert|afrobeats|afropop|zamrock|gospel|hip.?hop|r.?&.?b|entertainment/.test(text);
-  const obviousNoise = /betting bonus|casino|loan offer|job vacancy|real estate listing|cryptocurrency giveaway/.test(text);
-  return relevant && !obviousNoise;
-}
-
 function isRecent(item: FeedItem) {
   if (!item.publishedAt) return true;
   const timestamp = Date.parse(item.publishedAt);
@@ -172,56 +199,70 @@ function isRecent(item: FeedItem) {
   return age <= MAX_STORY_AGE_DAYS * 24 * 60 * 60 * 1000 && age >= -24 * 60 * 60 * 1000;
 }
 
-function deduplicateAndRank(items: FeedItem[], limit = 6) {
+function isRelevant(topicId: string, item: FeedItem) {
+  const text = (item.title + " " + item.summary).toLowerCase();
+  const noise = /casino|betting bonus|loan offer|job vacancy|giveaway|price prediction|guaranteed profit|signals group/.test(text);
+  if (noise) return false;
+  const rules: Record<string, RegExp> = {
+    "music-reviews": /zambia|zambian|zed music|album|single|music|musician|artist|singer|rapper|producer|song|video|concert|afrobeats|afropop|zamrock|gospel|hip.?hop|r.?&.?b|entertainment/,
+    "sports-feed": /zambia|zambian|chipolopolo|faz|football|soccer|sport|athletics|basketball|tennis|rugby|cricket|olympic|premier league|afcon/,
+    "chipata-activities": /chipata|eastern province|eastern zambia|petauke|katete|sinda|lundazi|nyimba/,
+    "zambian-politics": /zambia|zambian|lusaka|parliament|national assembly|government|minister|president|politic|election|policy|cabinet|court/,
+    "learn-trading": /trading|forex|foreign exchange|stock market|stocks|shares|investing|investment|financial market|risk management|market analysis|financial education/,
+    "business-hub": /zambia|zambian|lusaka|chipata|business|businesses|entrepreneur|enterprise|small business|sme|economy|market|trade|industry/,
+  };
+  return rules[topicId]?.test(text) ?? false;
+}
+
+function deduplicateAndRank(items: FeedItem[], limit = 8) {
   const seen = new Set<string>();
   return items
     .filter((item) => {
-      const key = item.articleUrl.replace(/\/$/, "").toLowerCase();
+      const key = item.articleUrl.replace(/\\/$/, "").toLowerCase();
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
     })
-    .sort((a, b) => {
-      const aDate = Date.parse(a.publishedAt) || 0;
-      const bDate = Date.parse(b.publishedAt) || 0;
-      return bDate - aDate;
-    })
+    .sort((a, b) => (Date.parse(b.publishedAt) || 0) - (Date.parse(a.publishedAt) || 0))
     .slice(0, limit);
 }
 
+function searchProviders(topic: (typeof topics)[number]): Provider[] {
+  const makeGoogle = (query: string): Provider => ({
+    name: "Google News",
+    url: "https://news.google.com/rss/search?q=" + encodeURIComponent(query) + "&hl=en-ZM&gl=ZM&ceid=ZM:en",
+  });
+  const makeBing = (query: string): Provider => ({
+    name: "Bing News",
+    url: "https://www.bing.com/news/search?q=" + encodeURIComponent(query) + "&format=rss&setlang=en-ZM",
+  });
+  return [
+    makeGoogle(topic.query),
+    makeGoogle(topic.fallbackQuery),
+    makeBing(topic.fallbackQuery),
+  ];
+}
+
 async function readTopic(topic: (typeof topics)[number]) {
-  const query = encodeURIComponent(topic.query);
-  const googleUrl = "https://news.google.com/rss/search?q=" + query + "&hl=en-ZM&gl=ZM&ceid=ZM:en";
-  const providers = topic.id === "music-reviews" ? musicProviders : [];
-  const fallbackProviders: Provider[] = topic.id === "chipata-activities"
-    ? [{ name: "Bing News", url: "https://www.bing.com/news/search?q=" + encodeURIComponent("Chipata OR \"Eastern Province\" Zambia news activities") + "&format=rss&setlang=en-ZM" }]
-    : [];
-  const [directResults, googleResult, fallbackResults] = await Promise.all([
-    Promise.all(providers.map(fetchProvider)),
-    fetchProvider({ name: "Google News", url: googleUrl }),
-    Promise.all(fallbackProviders.map(fetchProvider)),
-  ]);
-  const directItems = directResults.flatMap((result) => result.items);
-  const fallbackItems = fallbackResults.flatMap((result) => result.items);
-  const googleItems = googleResult.items;
-  const candidates = topic.id === "music-reviews"
-    ? [...directItems.filter(isRelevantMusicStory), ...googleItems.filter(isRelevantMusicStory)]
-    : topic.id === "chipata-activities"
-      ? [...googleItems, ...fallbackItems]
-      : googleItems;
-  const accepted = candidates.filter(isRecent);
-  const items = deduplicateAndRank(accepted);
-  const anyProviderSucceeded = googleResult.ok || directResults.some((result) => result.ok) || fallbackResults.some((result) => result.ok);
+  const providers = [
+    ...(topic.id === "music-reviews" ? musicProviders : []),
+    ...searchProviders(topic),
+  ];
+  const results = await Promise.all(providers.map(fetchProvider));
+  const parsed = results.flatMap((result) => result.items);
+  const relevant = parsed.filter((item) => isRelevant(topic.id, item));
+  const recent = relevant.filter(isRecent);
+  const items = deduplicateAndRank(recent);
   console.info("[spotlight-feed] topic summary", {
     topic: topic.id,
-    providersAttempted: providers.length + 1 + fallbackProviders.length,
-    providersSucceeded: Number(googleResult.ok) + directResults.filter((result) => result.ok).length + fallbackResults.filter((result) => result.ok).length,
-    parsed: directItems.length + googleItems.length + fallbackItems.length,
-    relevant: candidates.length,
-    recent: accepted.length,
+    providersAttempted: providers.length,
+    providersWithUsableItems: results.filter((result) => result.ok).length,
+    parsed: parsed.length,
+    relevant: relevant.length,
+    recent: recent.length,
     published: items.length,
   });
-  return { id: topic.id, label: topic.label, available: anyProviderSucceeded, items };
+  return { id: topic.id, label: topic.label, available: items.length > 0, items };
 }
 
 export async function GET() {
