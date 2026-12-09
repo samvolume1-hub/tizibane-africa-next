@@ -25,7 +25,7 @@ type InlineStyleSnapshot = {
 
 const ORIGINAL_MENU_STYLES = new WeakMap<HTMLElement, Map<string, InlineStyleSnapshot>>();
 const POSITIONED_STYLE_PROPERTIES = [
-  "width", "min-width", "max-width", "left", "right", "top",
+  "position", "z-index", "width", "min-width", "max-width", "left", "right", "top",
   "bottom", "transform", "max-height",
 ];
 
@@ -119,14 +119,18 @@ function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
   const width = Math.min(Math.max(before.width, 190), maxWidth);
 
   menu.classList.add("tz-menu-viewport-positioned");
-  menu.style.width = String(width) + "px";
-  menu.style.minWidth = "0";
-  menu.style.maxWidth = String(maxWidth) + "px";
-  menu.style.left = "0";
-  menu.style.right = "auto";
-  menu.style.top = "0";
-  menu.style.bottom = "auto";
-  menu.style.transform = "none";
+  // Inline important geometry must beat older high-specificity mobile menu
+  // rules. Every property and its original priority is restored on close.
+  menu.style.setProperty("position", "fixed", "important");
+  menu.style.setProperty("z-index", "12000", "important");
+  menu.style.setProperty("width", String(width) + "px", "important");
+  menu.style.setProperty("min-width", "0", "important");
+  menu.style.setProperty("max-width", String(maxWidth) + "px", "important");
+  menu.style.setProperty("left", "0", "important");
+  menu.style.setProperty("right", "auto", "important");
+  menu.style.setProperty("top", "0", "important");
+  menu.style.setProperty("bottom", "auto", "important");
+  menu.style.setProperty("transform", "none", "important");
 
   const measured = menu.getBoundingClientRect();
   const naturalHeight = Math.max(measured.height, menu.scrollHeight);
@@ -138,16 +142,19 @@ function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
   const top = openAbove
     ? Math.max(VIEWPORT_GAP, triggerTop - height - EDGE_GAP)
     : Math.max(VIEWPORT_GAP, Math.min(viewportHeight - VIEWPORT_GAP - height, triggerBottom + EDGE_GAP));
+  const desiredLeft = menu.matches(".tizibane-mobile-nav-menu")
+    ? triggerRect.left + triggerRect.width / 2 - viewportLeft - width / 2
+    : triggerRight - width;
   const left = Math.max(
     VIEWPORT_GAP,
-    Math.min(triggerRight - width, viewportWidth - width - VIEWPORT_GAP),
+    Math.min(desiredLeft, viewportWidth - width - VIEWPORT_GAP),
   );
 
-  menu.style.left = String(left) + "px";
-  menu.style.top = String(top) + "px";
+  menu.style.setProperty("left", String(left) + "px", "important");
+  menu.style.setProperty("top", String(top) + "px", "important");
   // This inline limit intentionally wins over the CSS fallback so a menu
   // near a viewport edge can use the actual space available on that side.
-  menu.style.maxHeight = String(Math.max(0, Math.min(height, viewportHeight - VIEWPORT_GAP * 2))) + "px";
+  menu.style.setProperty("max-height", String(Math.max(0, Math.min(height, viewportHeight - VIEWPORT_GAP * 2))) + "px", "important");
   menu.dataset.viewportPlacement = openAbove ? "top" : "bottom";
 }
 
