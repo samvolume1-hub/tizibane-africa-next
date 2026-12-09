@@ -128,7 +128,7 @@ export default async function MemberProfilePage({
             <span className="muted">{posts.length} shown</span>
           </div>
           {postResult.error ? <div className="module"><h3>Posts are temporarily unavailable</h3><p>Please refresh in a moment.</p></div> : posts.length === 0 ? (
-            <div className="empty-state"><div className="empty-symbol">✦</div><h3>No posts yet.</h3><p></p></div>
+            <div className="empty-state"><div className="empty-symbol">✦</div><h3>No posts yet.</h3></div>
           ) : <div className="feed-list member-profile-posts">
             {posts.map((post) => {
               const postComments = commentGroups.get(post.id) ?? [];
