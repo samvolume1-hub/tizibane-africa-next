@@ -156,4 +156,5 @@ test("FUNZONE remains nested under Activity and retains its real Events destinat
   assert.match(page, /<h1[^>]*>FUNZONE<\/h1>/);
   assert.match(page, /Create activity/);
   assert.match(dashboard, /<strong>Activities<\/strong>/);
+  assert.match(page, /MEMBERS ONLY/);
 });
