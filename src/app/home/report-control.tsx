@@ -27,19 +27,6 @@ export function ReportControl(props: Props) {
   const parentPanel = reportControlRef.current?.closest<HTMLElement>("[data-portal-menu-panel]");
   const dialogPortalAncestors = [parentPanel?.id, parentPanel?.dataset.portalMenuAncestors].filter(Boolean).join(" ");
 
-  useEffect(() => {
-    const closeForActiveCall = () => {
-      if (!document.body.classList.contains("tizibane-call-active")) return;
-      setDialogOpen(false);
-      setReason("");
-      setStep(1);
-    };
-    const observer = new MutationObserver(closeForActiveCall);
-    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
-    closeForActiveCall();
-    return () => observer.disconnect();
-  }, []);
-
   function openReport() {
     setReason("");
     setStep(1);
@@ -52,6 +39,26 @@ export function ReportControl(props: Props) {
     setStep(1);
     document.dispatchEvent(new Event("tizibane:close-portal-menus"));
   }
+
+  useEffect(() => {
+    if (!dialogOpen) return;
+    const closeForOverlay = () => {
+      setDialogOpen(false);
+      setReason("");
+      setStep(1);
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      closeReport();
+    };
+    document.addEventListener("tizibane:close-portal-menus", closeForOverlay);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("tizibane:close-portal-menus", closeForOverlay);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [dialogOpen]);
 
   return (
     <div ref={reportControlRef} className="report-control">
