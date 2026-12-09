@@ -96,7 +96,7 @@
   [data-variant="secondary"],
   [data-appearance="soft"]
 ) {
-  min-height: 32px !important;
+  min-height: 30px !important;
   padding: 4px 8px !important;
   border-radius: 8px !important;
   font-size: 12px !important;
@@ -182,12 +182,12 @@
   [class*="officialCarouselControls"] button, [class*="carouselControls"] button
 ) {
   box-sizing: border-box !important;
-  width: 34px !important;
-  min-width: 34px !important;
-  height: 34px !important;
-  min-height: 34px !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
   padding: 0 !important;
-  flex: 0 0 34px !important;
+  flex: 0 0 30px !important;
   border-radius: 9px !important;
   font-size: 22px !important;
   line-height: 1 !important;
@@ -371,7 +371,7 @@ body:not(.tizibane-call-active) :is(.report-dialog, .tiz-confirm-dialog) :is(
   button, .btn, a[role="button"], [role="button"]
 ) {
   box-sizing: border-box !important;
-  min-height: 34px !important;
+  min-height: 30px !important;
   height: auto !important;
   min-width: 0 !important;
   width: fit-content !important;
@@ -393,10 +393,10 @@ body:not(.tizibane-call-active) .report-dialog-actions .btn { width: fit-content
   body:not(.tizibane-call-active) .report-dialog .report-dialog-actions .btn { width: 100% !important; }
 }
 body:not(.tizibane-call-active) .report-dialog-close {
-  width: 34px !important;
-  min-width: 34px !important;
-  height: 34px !important;
-  min-height: 34px !important;
+  width: 30px !important;
+  min-width: 30px !important;
+  height: 30px !important;
+  min-height: 30px !important;
   padding: 0 !important;
   font-size: 22px !important;
 }
