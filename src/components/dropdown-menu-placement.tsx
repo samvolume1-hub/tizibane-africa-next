@@ -4,6 +4,8 @@ import { useEffect } from "react";
 
 const MENU_SELECTOR = [
   ".content-more-panel",
+  ".tizibane-mobile-more-panel",
+  ".tizibane-mobile-nav-menu",
   ".person-more-menu",
   ".report-menu-popover",
   "[role='menu']",
