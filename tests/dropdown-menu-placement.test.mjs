@@ -1,5 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
+const root = process.cwd();
 import { calculateViewportMenuPlacement } from "../src/lib/dropdown-menu-placement-geometry.ts";
 
 const viewport = { offsetLeft: 0, offsetTop: 0, width: 390, height: 844 };
