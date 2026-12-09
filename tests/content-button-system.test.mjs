@@ -63,6 +63,7 @@ test("icon controls and explicitly full-width actions retain intentional geometr
 
 test("touch targets, keyboard focus and reduced motion remain accessible", () => {
   assert.match(css, /@media \(pointer: coarse\), \(max-width: 600px\)[\s\S]*?min-height: 44px !important/);
+  for (const selector of [".reference-rail-action", ".messages-start-link", ".messages-back-to-chats", ".messages-open-full", ".messages-new-button", "[class*=\"notificationsLink\"]", "[class*=\"officialCarouselControls\"] button"]) assert.ok(css.includes(selector), "Missing mobile target coverage: " + selector);
   assert.match(css, /:focus-visible[\s\S]*?outline: 2px solid var\(--tz-focus-ring/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });
