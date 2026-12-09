@@ -76,7 +76,7 @@ export default async function ProfilePage({
     <main className="app-layout profile-page">
       <CommunityNavigation active="profile" />
       <section className="app-main">
-        <header className="topbar profile-page-header" aria-label="Profile page navigation"><Link href="/home" className="back-link profile-page-breadcrumb">← Community home</Link><span className="profile-page-kicker">ACCOUNT PROFILE</span></header>
+        <header className="topbar profile-page-header" aria-label="Profile page navigation"><Link href="/home" className="back-link profile-page-breadcrumb">← Community home</Link></header>
         <div className="app-content">
           <section className="profile-cover-preview profile-cover-shared profile-page-hero social-profile-cover-shell" aria-label="My Profile">
             {avatarUrl ? <img src={avatarUrl} alt="Profile hero" className="profile-cover-image" /> : <div className="profile-cover-placeholder" />}
@@ -111,11 +111,11 @@ export default async function ProfilePage({
             <div className="social-profile-stats" aria-label="Profile activity"><div><strong>{postCount ?? 0}</strong><span>Posts shared</span></div><div><strong>{storyCount ?? 0}</strong><span>Stories shared</span></div><div><strong>{selectedInterests.size}</strong><span>Interests</span></div></div>
             <section id="profile-about" className="social-profile-about"><span className="eyebrow">ABOUT</span><p>{profile?.bio || "This member has not added a bio yet."}</p><small>{profile?.location || "Location not shared"}</small></section>
             <section id="profile-posts" className="social-profile-content">
-              <div className="feed-heading"><div><span className="eyebrow">RECENT ACTIVITY</span><h2>Posts</h2></div></div>
+              <div className="feed-heading"><div><h2>Posts</h2></div></div>
               {recentPosts.length ? <div className="social-profile-post-grid">{recentPosts.map((post) => <article className="social-profile-post" key={post.id}>{post.photo_path && profileImageUrlByPath.get(post.photo_path) ? <img src={profileImageUrlByPath.get(post.photo_path)!} alt="Photo from your post" loading="lazy" /> : <div className="social-profile-post-text">{post.body || "Shared a moment with the community"}</div>}<small>{new Date(post.created_at).toLocaleDateString("en-ZM",{day:"numeric",month:"short",year:"numeric"})}</small></article>)}</div> : <p className="reference-rail-empty">Your posts will appear here.</p>}
             </section>
             <section id="profile-stories" className="social-profile-content">
-              <div className="feed-heading"><div><span className="eyebrow">YOUR MOMENTS</span><h2>Active stories</h2></div></div>
+              <div className="feed-heading"><div><h2>Active stories</h2></div></div>
               {recentStories.length ? <div className="social-profile-story-list">{recentStories.map((story) => <Link href={`/home/stories#story-${story.id}`} className="social-profile-story" key={story.id}>{story.photo_path && profileImageUrlByPath.get(story.photo_path) ? <img src={profileImageUrlByPath.get(story.photo_path)!} alt="" loading="lazy" /> : <span>✦</span>}<strong>{story.caption || "Your story"}</strong></Link>)}</div> : <p className="reference-rail-empty">Your active stories will appear here.</p>}
             </section>
             <details className="social-profile-edit-details social-profile-settings">
