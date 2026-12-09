@@ -16,7 +16,7 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
 ),
 body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
   .tizibane-mobile-more-panel
-):not(.tizibane-mobile-nav-menu) {
+) {
   box-sizing: border-box !important;
   width: max-content;
   min-width: min(190px, calc(100vw - 20px)) !important;
@@ -46,7 +46,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
 ),
 html[data-theme="dark"] body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
   .tizibane-mobile-more-panel
-):not(.tizibane-mobile-nav-menu) {
+) {
   border-color: rgba(183, 157, 216, .30) !important;
   color: #f7f1fc !important;
   background: rgba(35, 27, 49, .98) !important;
@@ -66,7 +66,7 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
 ) :is(button, a, [role="menuitem"], .content-menu-file, label),
 body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
   .tizibane-mobile-more-panel
-):not(.tizibane-mobile-nav-menu) :is(
+) :is(
   button, a, [role="menuitem"], .content-menu-file, label
 ) {
   box-sizing: border-box !important;
@@ -100,7 +100,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
 ) :is(button, a, [role="menuitem"], .content-menu-file, label),
 html[data-theme="dark"] body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
   .tizibane-mobile-more-panel
-):not(.tizibane-mobile-nav-menu) :is(
+) :is(
   button, a, [role="menuitem"], .content-menu-file, label
 ) {
   border-color: rgba(183, 157, 216, .18) !important;
@@ -122,7 +122,7 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
 ) :is(button, a, [role="menuitem"], .content-menu-file, label):is(:hover, :focus-visible),
 body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
   .tizibane-mobile-more-panel
-):not(.tizibane-mobile-nav-menu) :is(
+) :is(
   button, a, [role="menuitem"], .content-menu-file, label
 ):is(:hover, :focus-visible) {
   border-color: rgba(157, 119, 193, .48) !important;
@@ -144,7 +144,7 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
 ) :is(button, a, [role="menuitem"], .content-menu-file, label):is(:hover, :focus-visible),
 html[data-theme="dark"] body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
   .tizibane-mobile-more-panel
-):not(.tizibane-mobile-nav-menu) :is(
+) :is(
   button, a, [role="menuitem"], .content-menu-file, label
 ):is(:hover, :focus-visible) {
   border-color: rgba(193, 155, 229, .58) !important;
@@ -211,7 +211,7 @@ body:not(.tizibane-call-active) .tz-menu-viewport-positioned {
   ) :is(button, a, [role="menuitem"], .content-menu-file, label),
   body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
     .tizibane-mobile-more-panel
-  ):not(.tizibane-mobile-nav-menu) :is(
+  ) :is(
     button, a, [role="menuitem"], .content-menu-file, label
   ) {
     min-height: 44px !important;
