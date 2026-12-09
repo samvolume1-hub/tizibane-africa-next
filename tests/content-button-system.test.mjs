@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 import { createRequire } from "node:module";
 
 const root = process.cwd();
+const postcss = createRequire(import.meta.url)("postcss");
 const css = readFileSync(resolve(root, "src/app/content-button-system.css"), "utf8");
 const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 
