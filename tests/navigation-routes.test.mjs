@@ -155,6 +155,6 @@ test("FUNZONE remains nested under Activity and retains its real Events destinat
   assert.equal(funzone?.href, "/home/events");
   assert.match(page, /COMMUNITY FUNZONE/);
   assert.match(page, /<h1[^>]*>FUNZONE<\/h1>/);
-  assert.match(page, /Create a Funzone activity/);
-  assert.match(dashboard, /Upcoming in Funzone/);
+  assert.match(page, /Create activity/);
+  assert.match(dashboard, /<strong>Activities<\/strong>/);
 });
