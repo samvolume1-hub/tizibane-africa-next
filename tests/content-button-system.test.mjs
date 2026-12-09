@@ -73,3 +73,12 @@ test("public auth pages, shell navigation and active calls are outside the butto
   assert.match(css, /\.app-layout\.app-layout > \.app-main\.app-main > \.app-content\.app-content/);
   assert.doesNotMatch(css, /\.tizibane-sidebar|\.tizibane-shell-topbar|\.login-page|\.welcome-page/);
 });
+
+
+test("mobile dropdown rows keep accessible touch targets after compact desktop sizing", () => {
+  const mobileMenuOverride = css.slice(css.indexOf("/* Mobile dropdown rows must retain the shared 44px touch target."));
+  assert.match(mobileMenuOverride, /@media \(pointer: coarse\), \(max-width: 820px\)/);
+  assert.match(mobileMenuOverride, /\[role="menu"\][\s\S]*?min-height: 44px !important/);
+  assert.match(mobileMenuOverride, /padding: 8px 10px !important/);
+  assert.match(mobileMenuOverride, /font-size: 12px !important/);
+});
