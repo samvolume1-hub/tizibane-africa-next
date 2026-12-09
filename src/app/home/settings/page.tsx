@@ -23,7 +23,7 @@ export default async function SettingsPage() {
           <section className="welcome settings-welcome">
             <span className="eyebrow">MAKE TIZIBANE YOURS</span>
             <h1>Settings</h1>
-            <p>Make TIZIBANE work the way you like.</p>
+            <p></p>
           </section>
           <ThemeSettings />
           {isPlatformAdmin && (
