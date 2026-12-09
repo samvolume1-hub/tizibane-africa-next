@@ -189,7 +189,16 @@
   a[role="button"],
   [role="button"]
 )[data-full-width="true"],
-:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(.btn-block, .button-block) {
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
+  .btn-block,
+  .button-block,
+  .submit,
+  .submitButton,
+  .submitLink,
+  .readMoreButton,
+  .premiumButton,
+  .unavailableStory a
+) {
   width: 100% !important;
 }
 
