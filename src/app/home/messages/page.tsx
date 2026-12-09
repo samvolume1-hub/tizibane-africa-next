@@ -96,7 +96,6 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
       <section className="app-main">
         <header className="topbar messages-topbar">
           <Link href="/home" className="back-link">← Community home</Link>
-          
         </header>
         <div className="app-content messages-page">
           <header className="messages-titlebar">
@@ -164,12 +163,6 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
                   <h2>No conversations yet.</h2>
                   <p>Choose a friend to start chatting.</p>
                   <Link href="/home/people" className="messages-start-link messages-start-primary"><span aria-hidden="true">＋</span> Choose a friend</Link>
-                  <div className="messages-start-steps" aria-label="How to start messaging">
-                    <span><b>1</b> Choose a friend</span>
-                    <span><b>2</b> Tap Message on their profile</span>
-                    <span><b>3</b> Send a message</span>
-                    <span><b>4</b> Choose Voice call or Video call</span>
-                  </div>
                   <span className="messages-privacy-note"><span aria-hidden="true">🔒</span> Private chats between friends</span>
                 </div>
               )}
