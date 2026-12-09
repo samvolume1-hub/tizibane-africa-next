@@ -6,10 +6,13 @@ const layout = readFileSync(new URL("../src/app/reference-layout.css", import.me
 const navigation = readFileSync(new URL("../src/components/community-navigation.tsx", import.meta.url), "utf8");
 const imageForm = readFileSync(new URL("../src/components/compressed-image-form.tsx", import.meta.url), "utf8");
 
-test("mobile bottom navigation does not duplicate the desktop My Profile shortcut", () => {
-  assert.match(navigation, /className="tizibane-nav-link tizibane-profile-destination"/);
-  assert.match(layout, /@media \(max-width: 820px\)[\s\S]*?\.tizibane-sidebar \.tizibane-profile-destination\s*\{\s*display: none !important/);
-  assert.match(layout, /\.tizibane-mobile-bar\s*\{\s*display: grid/);
+test("mobile bottom navigation uses four columns and keeps My Profile in More", () => {
+  const bar = navigation.slice(navigation.indexOf('className="tizibane-mobile-bar"'), navigation.indexOf('id="tizibane-more-destinations"'));
+  const more = navigation.slice(navigation.indexOf('id="tizibane-more-destinations"'));
+  assert.match(bar, /tizibane-mobile-more-trigger/);
+  assert.doesNotMatch(bar, /href="\/home\/profile"|>Profile</);
+  assert.match(more, /href="\/home\/profile"/);
+  assert.match(layout, /\.tizibane-mobile-bar[\s\S]*?grid-template-columns:\s*repeat\(4,/);
 });
 
 test("mobile Report popover opens above its trigger and above adjacent feed cards", () => {
