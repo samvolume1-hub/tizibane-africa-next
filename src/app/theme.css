@@ -1,19 +1,4 @@
-/* Give the new Settings destination a clear icon without changing the existing navigation artwork. */
-.app-layout .nav-illustration[data-icon="settings"] {
-  display: grid !important;
-  place-items: center !important;
-  background-image: none !important;
-}
-.app-layout .nav-illustration[data-icon="settings"]::before {
-  content: "⚙";
-  display: block;
-  color: #302d35;
-  font-size: 20px;
-  line-height: 1;
-}
-html[data-theme="dark"] .app-layout .nav-illustration[data-icon="settings"]::before {
-  color: #9581a7;
-}
+
 .app-layout .settings-page { display: grid; gap: 20px; }
 .app-layout .settings-welcome { margin-bottom: 0; }
 .theme-settings-card {
