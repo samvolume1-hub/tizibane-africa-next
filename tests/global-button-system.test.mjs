@@ -581,6 +581,23 @@ test("dropdown placement preserves original inline style priorities and excludes
   assert.match(placement, /"position", "z-index", "box-sizing", "width"/);
 });
 
+test("legacy in-card dropdown geometry is removed from the shared menu system", () => {
+  const globals = readFileSync(resolve(root, "src/app/globals.css"), "utf8");
+  const middle = readFileSync(resolve(root, "src/app/middle-content-button-sculpting.css"), "utf8");
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const theme = readFileSync(resolve(root, "src/app/theme.css"), "utf8");
+  assert.doesNotMatch(globals, /\.app-layout \.content-more-panel\\{position:absolute/);
+  assert.doesNotMatch(globals, /\.app-layout \.people-directory \.person-more-menu/);
+  assert.doesNotMatch(globals, /\.report-menu-popover\\{position:absolute/);
+  assert.doesNotMatch(middle, /\.content-more-panel\\s*\\{/);
+  assert.doesNotMatch(middle, /\.content-more-menu > summary/);
+  assert.doesNotMatch(layout, /person-more-actions\\[open\\]/);
+  assert.doesNotMatch(theme, /report-menu-trigger/);
+  assert.match(globals, /story-card \.content-more-menu > \.content-more-trigger/);
+  assert.match(layout, /person-more-actions > \.person-more-trigger[\\s\\S]*?min-height: 34px/);
+  assert.match(layout, /pointer: coarse[\\s\\S]*?person-more-trigger[\\s\\S]*?min-height: 44px/);
+});
+
 test("viewport placement max-height is not locked above the measured available space", () => {
   const dropdown = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
   assert.match(dropdown, /\.tz-menu-viewport-positioned\s*\{[\s\S]*?position: fixed !important/);
