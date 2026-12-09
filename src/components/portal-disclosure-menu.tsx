@@ -53,7 +53,7 @@ export function PortalDisclosureMenu({
     if (rootRef.current?.contains(target) || panelRef.current?.contains(target)) return true;
     if (!(target instanceof Element) || !panelRef.current?.id) return false;
     const portal = target.closest<HTMLElement>("[data-portal-menu-ancestors]");
-    const ancestors = portal?.dataset.portalMenuAncestors?.split(/\\s+/).filter(Boolean) ?? [];
+    const ancestors = portal?.dataset.portalMenuAncestors?.split(" ").filter(Boolean) ?? [];
     return ancestors.includes(panelRef.current.id);
   }
 
