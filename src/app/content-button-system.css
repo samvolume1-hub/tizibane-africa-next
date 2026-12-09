@@ -30,6 +30,12 @@
   a[class*="button"],
   [class*="navButton"],
   [class*="notificationsLink"],
+  .tizibane-page-create,
+  .reference-rail-action,
+  .messages-back-to-chats,
+  .messages-start-link,
+  .messages-open-full,
+  .messages-new-button,
   [class*="premiumButton"],
   [class*="readStory"],
   [class*="submitLink"],
@@ -66,6 +72,7 @@
   .button-primary,
   .primary-button,
   .feature-primary-button,
+  .messages-start-primary,
   [data-variant="primary"],
   [data-prominent="true"],
   button[type="submit"]:not(.btn-secondary):not(.button-secondary):not(.text-action):not([data-variant="secondary"]):not([data-appearance="soft"]),
@@ -228,7 +235,8 @@
   .button-block,
   button[class*="submit"]:not([class*="submitButton"]),
   .premium-wide-button,
-  .premium-contact-seller
+  .premium-contact-seller,
+  .reference-rail-action
 ) {
   width: 100% !important;
 }
