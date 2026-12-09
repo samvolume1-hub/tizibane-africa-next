@@ -3093,38 +3093,6 @@ body .app-layout.profile-page:has(> .tizibane-shell-topbar) > .app-main > .profi
     color: #fff !important;
     background: rgba(126,91,164,.30) !important;
   }
-  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-nav-menu {
-    position: absolute !important;
-    z-index: 1800 !important;
-    right: 50% !important;
-    bottom: calc(100% + 12px) !important;
-    display: grid !important;
-    gap: 4px !important;
-    width: min(260px, calc(100vw - 24px)) !important;
-    max-height: min(58dvh, 420px) !important;
-    overflow-y: auto !important;
-    padding: 8px !important;
-    border: 1px solid rgba(255,255,255,.72) !important;
-    border-radius: 14px !important;
-    background: linear-gradient(145deg, rgba(255,255,255,.99), rgba(237,230,248,.99)) !important;
-    box-shadow: 0 16px 38px rgba(25,15,43,.28) !important;
-    transform: translateX(50%) !important;
-  }
-  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-nav-menu a {
-    display: flex !important;
-    align-items: center !important;
-    gap: 9px !important;
-    min-height: 42px !important;
-    padding: 8px 10px !important;
-    border-radius: 9px !important;
-    color: #24172f !important;
-    -webkit-text-fill-color: #24172f !important;
-    font: 700 12px/1.25 Inter, sans-serif !important;
-    text-decoration: none !important;
-  }
-  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-nav-menu a:hover {
-    background: #e5dcf2 !important;
-  }
 }
 body .app-layout:has(> .tizibane-shell-topbar) .tizibane-topbar-signout {
   display: flex !important;
