@@ -505,10 +505,13 @@ test("middle-content controls use the tighter 30/34/36 hierarchy while phones re
 test("dropdown placement flips above low triggers and escapes clipped card containers", () => {
   const placement = readFileSync(resolve(root, "src/components/dropdown-menu-placement.tsx"), "utf8");
   const dropdown = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
+  assert.match(layout, /DropdownMenuPlacement/);
   assert.ok(placement.includes(".content-more-panel"));
   assert.ok(placement.includes(".person-more-menu"));
   assert.ok(placement.includes(".report-menu-popover"));
   assert.ok(placement.includes("naturalHeight > below && above > below"));
+  assert.ok(placement.includes("function resetPlacement"));
+  assert.ok(placement.includes("menu.scrollHeight"));
   assert.ok(placement.includes('addEventListener("scroll", schedule, true)'));
   assert.ok(placement.includes('addEventListener("resize", schedule)'));
   assert.match(dropdown, /\.tz-menu-viewport-positioned[\s\S]*?position: fixed !important/);
