@@ -82,13 +82,20 @@ async function readTopic(topic: (typeof spotlightTopics)[number]) {
   const googleUrl = "https://news.google.com/rss/search?q=" + encodeURIComponent(topic.query) + "&hl=en-ZM&gl=ZM&ceid=ZM:en";
   const bingUrl = "https://www.bing.com/news/search?q=" + encodeURIComponent(topic.fallbackQuery) + "&format=rss&setlang=en-ZM";
   const providers = topicProviders[topic.id];
-  const [directResults, googleResult, bingResult] = await Promise.all([
+  const [directResults, googleResult] = await Promise.all([
     Promise.all(providers.map(fetchProvider)),
     fetchProvider({ name: "Google News", url: googleUrl }),
-    fetchProvider({ name: "Bing News", url: bingUrl }),
   ]);
-  const allResults = [...directResults, googleResult, bingResult];
-  const rawItems = allResults.flatMap((result) => result.items);
+  const primaryResults = [...directResults, googleResult];
+  const primaryItems = primaryResults.flatMap((result) => result.items);
+  const primaryRelevant = primaryItems.filter((item) => isRelevantSpotlightStory(topic.id, item));
+  const primaryRecent = primaryRelevant.filter(isRecentSpotlightStory);
+  // Only contact the secondary search provider when primary publishers yield no usable current stories.
+  const fallbackResults = primaryRecent.length === 0
+    ? [await fetchProvider({ name: "Bing News", url: bingUrl })]
+    : [];
+  const allResults = [...primaryResults, ...fallbackResults];
+  const rawItems = [...primaryItems, ...fallbackResults.flatMap((result) => result.items)];
   const relevant = rawItems.filter((item) => isRelevantSpotlightStory(topic.id, item));
   const recent = relevant.filter(isRecentSpotlightStory);
   const items = deduplicateSpotlightStories(recent);
