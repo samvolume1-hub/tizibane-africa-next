@@ -17,7 +17,13 @@ const MENU_SELECTOR = [
 
 const EDGE_GAP = 8;
 const VIEWPORT_GAP = 10;
-const ORIGINAL_MENU_STYLES = new WeakMap<HTMLElement, Map<string, string>>();
+
+type InlineStyleSnapshot = {
+  value: string;
+  priority: string;
+};
+
+const ORIGINAL_MENU_STYLES = new WeakMap<HTMLElement, Map<string, InlineStyleSnapshot>>();
 const POSITIONED_STYLE_PROPERTIES = [
   "width", "min-width", "max-width", "left", "right", "top",
   "bottom", "transform", "max-height",
@@ -31,7 +37,7 @@ function findTrigger(menu: HTMLElement): HTMLElement | null {
   const controlledId = menu.id;
   if (controlledId) {
     const controlled = menu.ownerDocument.querySelector<HTMLElement>(
-      `[aria-controls="${CSS.escape(controlledId)}"]`,
+      \`[aria-controls="\${CSS.escape(controlledId)}"]\`,
     );
     if (controlled) return controlled;
   }
@@ -56,9 +62,12 @@ function resetPlacement(menu: HTMLElement): void {
   const originalStyles = ORIGINAL_MENU_STYLES.get(menu);
   if (originalStyles) {
     for (const property of POSITIONED_STYLE_PROPERTIES) {
-      const originalValue = originalStyles.get(property);
-      if (originalValue) menu.style.setProperty(property, originalValue);
-      else menu.style.removeProperty(property);
+      const original = originalStyles.get(property);
+      if (original?.value) {
+        menu.style.setProperty(property, original.value, original.priority);
+      } else {
+        menu.style.removeProperty(property);
+      }
     }
     ORIGINAL_MENU_STYLES.delete(menu);
   }
@@ -66,16 +75,19 @@ function resetPlacement(menu: HTMLElement): void {
 }
 
 function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
+  // The manager must never reposition controls belonging to an active Jitsi
+  // call. Restore only menus that this manager itself had previously changed.
+  if (document.body.classList.contains("tizibane-call-active")) {
+    if (ORIGINAL_MENU_STYLES.has(menu)) resetPlacement(menu);
+    return;
+  }
+
   const trigger = findTrigger(menu);
   // Menus rendered through portals may live under document.body rather than
   // inside the app grid. Only manage them when their trigger belongs to TIZIBANE.
   if (!appRoot.contains(menu) && (!trigger || !appRoot.contains(trigger))) return;
 
-  if (!isVisible(menu)) {
-    resetPlacement(menu);
-    return;
-  }
-  if (!trigger) {
+  if (!isVisible(menu) || !trigger) {
     resetPlacement(menu);
     return;
   }
@@ -85,18 +97,25 @@ function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
   if (!ORIGINAL_MENU_STYLES.has(menu)) {
     ORIGINAL_MENU_STYLES.set(
       menu,
-      new Map(POSITIONED_STYLE_PROPERTIES.map((property) => [property, menu.style.getPropertyValue(property)])),
+      new Map(POSITIONED_STYLE_PROPERTIES.map((property) => [
+        property,
+        {
+          value: menu.style.getPropertyValue(property),
+          priority: menu.style.getPropertyPriority(property),
+        },
+      ])),
     );
   }
+
   const viewportWidth = document.documentElement.clientWidth;
   const viewportHeight = window.innerHeight;
   const maxWidth = Math.max(0, viewportWidth - VIEWPORT_GAP * 2);
   const width = Math.min(Math.max(before.width, 190), maxWidth);
 
   menu.classList.add("tz-menu-viewport-positioned");
-  menu.style.width = `${width}px`;
+  menu.style.width = \`\${width}px\`;
   menu.style.minWidth = "0";
-  menu.style.maxWidth = `${maxWidth}px`;
+  menu.style.maxWidth = \`\${maxWidth}px\`;
   menu.style.left = "0";
   menu.style.right = "auto";
   menu.style.top = "0";
@@ -109,18 +128,20 @@ function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
   const above = Math.max(0, triggerRect.top - EDGE_GAP - VIEWPORT_GAP);
   const openAbove = naturalHeight > below && above > below;
   const available = openAbove ? above : below;
-  const height = Math.min(naturalHeight, Math.max(0, available));
+  const height = Math.min(naturalHeight, available);
   const top = openAbove
     ? Math.max(VIEWPORT_GAP, triggerRect.top - height - EDGE_GAP)
-    : Math.min(viewportHeight - VIEWPORT_GAP - height, triggerRect.bottom + EDGE_GAP);
+    : Math.max(VIEWPORT_GAP, Math.min(viewportHeight - VIEWPORT_GAP - height, triggerRect.bottom + EDGE_GAP));
   const left = Math.max(
     VIEWPORT_GAP,
     Math.min(triggerRect.right - width, viewportWidth - width - VIEWPORT_GAP),
   );
 
-  menu.style.left = `${left}px`;
-  menu.style.top = `${top}px`;
-  menu.style.maxHeight = `${Math.max(0, Math.min(height, viewportHeight - VIEWPORT_GAP * 2))}px`;
+  menu.style.left = \`\${left}px\`;
+  menu.style.top = \`\${top}px\`;
+  // This inline limit intentionally wins over the CSS fallback so a menu
+  // near a viewport edge can use the actual space available on that side.
+  menu.style.maxHeight = \`\${Math.max(0, Math.min(height, viewportHeight - VIEWPORT_GAP * 2))}px\`;
   menu.dataset.viewportPlacement = openAbove ? "top" : "bottom";
 }
 
@@ -144,17 +165,23 @@ export function DropdownMenuPlacement() {
       subtree: true,
       childList: true,
       attributes: true,
-      attributeFilter: ["open", "hidden", "aria-expanded", "class"],
+      attributeFilter: [
+        "open", "hidden", "aria-expanded", "aria-hidden", "data-state", "data-open", "class",
+      ],
     });
 
     document.addEventListener("scroll", schedule, true);
     window.addEventListener("resize", schedule);
+    window.visualViewport?.addEventListener("resize", schedule);
+    window.visualViewport?.addEventListener("scroll", schedule);
     schedule();
 
     return () => {
       observer.disconnect();
       document.removeEventListener("scroll", schedule, true);
       window.removeEventListener("resize", schedule);
+      window.visualViewport?.removeEventListener("resize", schedule);
+      window.visualViewport?.removeEventListener("scroll", schedule);
       if (frame) window.cancelAnimationFrame(frame);
       document.body.querySelectorAll<HTMLElement>(".tz-menu-viewport-positioned").forEach((menu) => {
         const trigger = findTrigger(menu);
