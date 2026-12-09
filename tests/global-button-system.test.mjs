@@ -466,9 +466,9 @@ test("middle content uses compact standard, primary, tab and nested control sizi
 test("dropdown menus use compact Liquid Glass panels with readable theme-specific text", () => {
   const layoutCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.match(layout, /\.\/reference-layout\.css/);
-  assert.match(dropdownCss, /Final dropdown refinement — compact, quiet Liquid Glass menus/);
+  assert.match(dropdownCss, /TIZIBANE dropdown system — one compact Liquid Glass contract/);
   assert.match(dropdownCss, /\.content-more-panel/);
-  assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 28px\)\)/);
+  assert.match(dropdownCss, /max-width: min\(260px, calc\\(100vw - 20px\\)\)/);
   assert.match(dropdownCss, /width: 250px !important/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
   assert.match(dropdownCss, /color: #f4edf9 !important/);
@@ -484,7 +484,7 @@ test("dropdown refinement loads last and keeps menus compact, readable and touch
   assert.ok(layout.indexOf("./dropdown-menu-refinement.css") > layout.indexOf("./light-mode-consistency.css"));
   assert.match(dropdownCss, /\.content-more-panel/);
   assert.match(dropdownCss, /width: 250px !important/);
-  assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 28px\)\)/);
+  assert.match(dropdownCss, /max-width: min\(260px, calc\\(100vw - 20px\\)\)/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
   assert.match(dropdownCss, /color: #f4edf9 !important/);
   assert.match(dropdownCss, /color: #c9bbd8 !important/);
@@ -512,7 +512,7 @@ test("dropdown placement flips above low triggers and escapes clipped card conta
   assert.ok(placement.includes("naturalHeight > below && above > below"));
   assert.ok(placement.includes("function resetPlacement"));
   assert.ok(placement.includes("ORIGINAL_MENU_STYLES"));
-  assert.ok(placement.includes("menu.style.setProperty(property, originalValue)"));
+  assert.ok(placement.includes("menu.style.setProperty(property, original.value, original.priority)"));
   assert.ok(placement.includes("menu.scrollHeight"));
   assert.ok(placement.includes("document.body.querySelectorAll"));
   assert.ok(placement.includes("appRoot.contains(trigger)"));
