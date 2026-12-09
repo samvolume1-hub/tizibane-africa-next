@@ -23,6 +23,7 @@ test("all six Spotlight topics have independent direct sources and dual news-sea
   const route = await (await import("node:fs/promises")).readFile("src/app/api/spotlight-feed/route.ts", "utf8");
   assert.match(route, /name: "Google News"/);
   assert.match(route, /name: "Bing News"/);
+  assert.match(route, /primaryRecent\.length === 0/);
   assert.match(route, /available: items\.length > 0/);
   assert.match(route, /sourceStatus: items\.length > 0 \? "available" : usableProviders > 0 \? "no-relevant-stories" : "sources-unavailable"/);
 });
