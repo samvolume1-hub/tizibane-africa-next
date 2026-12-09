@@ -8,15 +8,24 @@ const responsive = readFileSync(new URL("../src/app/responsive-navigation-action
 const postMenu = readFileSync(new URL("../src/components/content-more-menu.tsx", import.meta.url), "utf8");
 const postMenuCss = readFileSync(new URL("../src/app/home/post-more-menu.module.css", import.meta.url), "utf8");
 
-test("desktop header removes only the redundant topbar More control", () => {
-  assert.match(layout, /@media \(min-width: 821px\)[\s\S]*?\.tizibane-shell-actions > \.tizibane-shell-more\s*\{\s*display: none !important/);
-  assert.match(navigation, /className="tizibane-shell-more"/);
+test("More is removed from the header and placed in the four-item mobile bar", () => {
+  const header = navigation.slice(navigation.indexOf("<header"), navigation.indexOf("</header>"));
+  const mobileBarStart = navigation.indexOf('className="tizibane-mobile-bar"');
+  const mobileBarEnd = navigation.indexOf('id="tizibane-more-destinations"', mobileBarStart);
+  const mobileBar = navigation.slice(mobileBarStart, mobileBarEnd);
+  assert.doesNotMatch(header, /tizibane-shell-more/);
+  assert.match(mobileBar, /tizibane-mobile-more-trigger/);
+  assert.match(mobileBar, /aria-label="More destinations"/);
+  assert.match(mobileBar, /aria-controls="tizibane-more-destinations"/);
   assert.match(layout, /\.tizibane-mobile-more-trigger/);
+  assert.match(layout, /grid-template-columns:\s*repeat\(4,/);
 });
 
-test("the existing mobile header More control remains visible and functional", () => {
-  assert.match(navigation, /aria-label="More destinations"/);
-  assert.match(layout, /@media \(max-width: 820px\)[\s\S]*?\.tizibane-shell-more\s*\{\s*display: inline-flex/);
+test("the More destination panel remains accessible and functional", () => {
+  assert.match(navigation, /id="tizibane-more-destinations" className="tizibane-mobile-more-panel"/);
+  assert.match(navigation, /aria-expanded=\{moreOpen\}/);
+  assert.match(navigation, /setMoreOpen\(\(value\) => !value\)/);
+  assert.match(navigation, /href="\/home\/profile"/);
 });
 
 test("theme toggle keeps the active mode label visible on desktop, tablet and phone", () => {
@@ -31,9 +40,9 @@ test("theme toggle keeps the active mode label visible on desktop, tablet and ph
 });
 
 test("navigation overflow is visibly named More while post overflow is named Post actions", () => {
-  assert.match(navigation, /className="tizibane-shell-more-label">More</);
-  assert.match(responsive, /\.tizibane-shell-more-label/);
-  assert.match(responsive, /\.tizibane-shell-more\s*\{[\s\S]*?flex: 0 0 auto !important;[\s\S]*?width: auto !important/);
+  assert.match(navigation, /className="tizibane-mobile-link tizibane-mobile-more-trigger"/);
+  assert.match(navigation, /<span>\{item.label\}<\/span>/);
+  assert.match(layout, /\.tizibane-mobile-more-trigger/);
   assert.match(postMenu, /aria-label="Post actions" title="Post actions"/);
   assert.match(postMenu, /className="content-more-label">Post actions</);
   assert.match(postMenuCss, /\.content-more-label/);
