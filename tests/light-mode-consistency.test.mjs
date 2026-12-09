@@ -12,9 +12,11 @@ const cssPath = "src/app/light-mode-consistency.css";
 const css = readFileSync(resolve(root, cssPath), "utf8");
 const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 
-test("Light Mode layer loads after shared styles and before responsive navigation overrides", () => {
+test("Light Mode layer remains in the shared theme stack and the content button layer is the final content override", () => {
   const imports = [...layout.matchAll(/import ["']\.\/([^"']+\.css)["'];/g)].map((match) => match[1]);
-  assert.equal(imports.at(-1), "responsive-navigation-actions.css");
+  assert.equal(imports.at(-1), "content-button-system.css");
+  assert.ok(imports.indexOf("content-button-system.css") > imports.indexOf("responsive-navigation-actions.css"));
+  assert.ok(imports.indexOf("content-button-system.css") > imports.indexOf("light-mode-consistency.css"));
   assert.ok(imports.indexOf("light-mode-consistency.css") > imports.indexOf("admin-accounts-page.css"));
   assert.ok(imports.indexOf("responsive-navigation-actions.css") > imports.indexOf("light-mode-consistency.css"));
   assert.ok(imports.includes("liquid-glass-theme.css"));
