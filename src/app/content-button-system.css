@@ -333,6 +333,13 @@
     a[class*="officialFeatureLink"],
     a[class*="spotlightShareTrigger"],
     a[class*="refreshStatus"],
+    [class*="notificationsLink"],
+    .tizibane-page-create,
+    .reference-rail-action,
+    .messages-back-to-chats,
+    .messages-start-link,
+    .messages-open-full,
+    .messages-new-button,
     a[class*="providerActionDisabled"],
     [class*="providerActions"] a,
     [class*="platformLinks"] a,
@@ -347,7 +354,7 @@
   }
   :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
     button, .btn, a[role="button"], [role="button"]
-  ):is(.icon-button, .icon-btn, .btn-icon, .comment-submit-icon, .report-menu-trigger, [data-icon-button="true"], [aria-label]:has(svg), .report-dialog-close, .premium-gallery-controls button, .officialCarouselControls button, .carouselControls button) {
+  ):is(.icon-button, .icon-btn, .btn-icon, .comment-submit-icon, .report-menu-trigger, [data-icon-button="true"], [aria-label]:has(svg), .report-dialog-close, .premium-gallery-controls button, [class*="officialCarouselControls"] button, [class*="carouselControls"] button) {
     width: 44px !important;
     min-width: 44px !important;
     height: 44px !important;
