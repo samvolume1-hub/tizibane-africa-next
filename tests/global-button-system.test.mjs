@@ -546,9 +546,9 @@ test("dropdown panels and action rows remain compact and readable in both themes
   assert.ok(dropdown.includes("font: 600 11.5px/1.25 Inter, sans-serif !important"));
   assert.ok(dropdown.includes('html[data-theme="dark"]'));
   assert.ok(dropdown.includes("color: #f4edf9 !important"));
-  assert.match(dropdown, /report-menu-trigger[\\s\\S]*?min-height: 34px !important/);
-  assert.match(dropdown, /html\\[data-theme="dark"\\][\\s\\S]*?report-menu-trigger[\\s\\S]*?color: #f4edf9 !important/);
-  assert.match(dropdown, /@media \\(pointer: coarse\\), \\(max-width: 820px\\)[\\s\\S]*?report-menu-trigger[\\s\\S]*?min-height: 44px !important/);
+  assert.match(dropdown, /report-menu-trigger[\s\S]*?min-height: 34px !important/);
+  assert.match(dropdown, /html\[data-theme="dark"\][\s\S]*?report-menu-trigger[\s\S]*?color: #f4edf9 !important/);
+  assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?report-menu-trigger[\s\S]*?min-height: 44px !important/);
   assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?min-height: 44px !important/);
 });
 
