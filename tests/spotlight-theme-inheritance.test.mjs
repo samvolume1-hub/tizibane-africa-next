@@ -73,7 +73,9 @@ test("Spotlight dark mode covers feed cards, expanded stories, nested reader, ac
     assert.ok(feed.includes(selector), "missing Spotlight feed theme coverage for " + selector);
   }
   assert.match(feed, /:focus-visible/);
-  const actionStart = feed.indexOf(':global(html[data-theme="dark"]) .feed :is(\\n  .submitLink');
+  const actionMarker = feed.indexOf(".submitLink,.readStory");
+  const actionStart = feed.lastIndexOf(':global(html[data-theme="dark"]) .feed :is(', actionMarker);
+  assert.notEqual(actionMarker, -1, "missing the dark-mode action-button selector");
   assert.notEqual(actionStart, -1, "missing the dark-mode action-button styling block");
   const actionOpen = feed.indexOf("{", actionStart);
   const actionEnd = feed.indexOf("}", actionOpen);
