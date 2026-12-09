@@ -194,7 +194,7 @@ export default async function EventsPage({
           </section>
 
           <div className="feed-heading">
-            <div><span className="eyebrow">Coming up</span><h2>Upcoming</h2></div>
+            <div><h2>Upcoming</h2></div>
             <span className="muted">{events.length} activities</span>
           </div>
 
