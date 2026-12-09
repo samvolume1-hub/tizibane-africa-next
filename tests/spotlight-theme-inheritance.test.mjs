@@ -73,6 +73,10 @@ test("Spotlight dark mode covers feed cards, expanded stories, nested reader, ac
     assert.ok(feed.includes(selector), "missing Spotlight feed theme coverage for " + selector);
   }
   assert.match(feed, /:focus-visible/);
+  const darkActions = feed.slice(feed.lastIndexOf(':global(html[data-theme="dark"]) .feed :is('));
+  assert.match(darkActions, /--tz-button-primary-text/);
+  assert.match(darkActions, /--tz-button-primary-bottom/);
+  assert.match(darkActions, /font-weight: 850/);
 });
 
 test("all six existing Spotlight topics and their carousel motion modes remain intact", async () => {
