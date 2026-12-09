@@ -48,6 +48,16 @@ export function PortalDisclosureMenu({
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {
+    const closeForActiveCall = () => {
+      if (document.body.classList.contains("tizibane-call-active")) setOpen(false);
+    };
+    const observer = new MutationObserver(closeForActiveCall);
+    observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    closeForActiveCall();
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     const handlePointerDown = (event: PointerEvent) => {
       const target = event.target;
