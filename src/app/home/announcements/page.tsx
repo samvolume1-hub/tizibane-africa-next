@@ -53,7 +53,7 @@ export default async function AnnouncementsPage({ searchParams }: { searchParams
   return <main className="app-layout"><CommunityNavigation active="announcements" /><section className="app-main">
     <header className="topbar"><Link href="/home" className="back-link">← Community home</Link><span className="muted">TIZIBANE UPDATES</span></header>
     <div className="app-content community-feature-page">
-      <section className="welcome announcement-hero-card"><span className="eyebrow">FROM THE TIZIBANE TEAM</span><h1>Announcements</h1><p>News and updates from the TIZIBANE team.</p></section>
+      <section className="welcome announcement-hero-card"><span className="eyebrow">FROM THE TIZIBANE TEAM</span><h1>Announcements</h1><p></p></section>
       {params.notice && <div className="notice" role="status">{params.notice === "commented" ? "Your comment has been added." : params.notice === "comment-updated" ? "Your comment has been updated." : params.notice === "comment-deleted" ? "Your comment has been deleted." : params.notice}</div>}
       {params.error === "admin" && <div className="notice" role="alert">Administrator access is required for that area.</div>}
       {adminFlag === true && <div className="feature-admin-link"><span>Platform administration</span><Link href="/home/announcements/manage" className="btn btn-primary">Manage announcements</Link></div>}
@@ -72,7 +72,7 @@ export default async function AnnouncementsPage({ searchParams }: { searchParams
           <div className="feature-announcement-comments">{itemComments.map((comment) => <div className="feature-announcement-comment" key={comment.id}><strong>{profileNames.get(comment.author_id) ?? "Member"}</strong><p>{comment.body}</p>{comment.author_id === user.id && <ContentMoreMenu fields={{ comment_id: comment.id }} edit={{ action: updateAnnouncementComment, value: comment.body, label: "Edit comment", maxLength: 1000, rows: 3 }} deleteAction={deleteAnnouncementComment} deleteLabel="Delete comment" />}</div>)}</div>
           <form action={commentOnAnnouncement} className="feature-announcement-comment-form"><input type="hidden" name="announcement_id" value={item.id}/><label className="sr-only" htmlFor={"announcement-comment-" + item.id}>Write a comment</label><input id={"announcement-comment-" + item.id} name="body" maxLength={1000} required placeholder="Add a thoughtful comment…"/><PendingIconButton className="btn btn-primary" label="Comment on announcement" pendingLabel="Sending…">Comment</PendingIconButton></form>
         </article>;
-      })}</div> : <div className="empty-state"><div className="empty-symbol">✦</div><h3>No official announcements yet.</h3><p>When the TIZIBANE team publishes an update, it will appear here.</p></div>}
+      })}</div> : <div className="empty-state"><div className="empty-symbol">✦</div><h3>No announcements yet.</h3><p>Official updates will appear here.</p></div>}
 </div>
   </section></main>;
 }
