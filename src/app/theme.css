@@ -687,11 +687,6 @@ html[data-theme="light"] body .app-layout .community-home-page .home-composer :i
   opacity: 1 !important;
   text-shadow: none !important;
 }
-html[data-theme="light"] body .app-layout .community-home-page .home-composer :is(.photo-picker, .btn.btn-primary) * {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  font-weight: 800 !important;
-}
 html[data-theme="light"] body .app-layout .community-home-page .home-feed-heading > div > .eyebrow {
   color: #302d35 !important;
   -webkit-text-fill-color: #302d35 !important;
@@ -719,11 +714,6 @@ html[data-theme="dark"] body .app-layout .community-home-page .home-composer :is
   text-shadow: none !important;
   box-shadow: 0 3px 10px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.16) !important;
 }
-html[data-theme="dark"] body .app-layout .community-home-page .home-composer :is(.photo-picker, .btn.btn-primary) * {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  font-weight: 900 !important;
-}
 html[data-theme="dark"] body .app-layout .community-home-page .home-feed-heading > div > .eyebrow {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
@@ -740,12 +730,6 @@ html[data-theme="dark"] body .app-layout .community-home-page .comment-form .com
   opacity: 1 !important;
   text-shadow: none !important;
   box-shadow: 0 3px 10px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.16) !important;
-}
-html[data-theme="dark"] body .app-layout .community-home-page .comment-form .comment-submit-icon :is(svg,span,i) {
-  color: #ffffff !important;
-  fill: #ffffff !important;
-  stroke: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
 }
 html[data-theme="light"] body .app-layout .community-home-page .comment-form .comment-submit-icon:focus-visible,
 html[data-theme="dark"] body .app-layout .community-home-page .comment-form .comment-submit-icon:focus-visible,

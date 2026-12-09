@@ -339,9 +339,6 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   .person-copy p,.group-card p,.event-details p,.comment p,.member-profile-bio p,
   .message-bubble,.premium-description
 ) { color: #edf0ff; }
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
-  h1,h2,h3,h4,strong,label,legend
-) { color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   body:not(.tizibane-call-active) .app-layout :is(.btn,button.btn,button[type="submit"],.side-nav a,.mobile-bottom-nav a) {
     transition: none;
@@ -728,14 +725,6 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
 ) {
   border: 1px solid rgba(188,207,255,.58);
   box-shadow: 0 8px 20px rgba(0,0,0,.30),0 0 14px rgba(90,144,255,.16);
-}
-html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
-  input:not([type="file"]),select,textarea,.comment-form input,.message-composer textarea
-) {
-  color: #fbfaff;
-  border-color: rgba(174,197,255,.48);
-  background: rgba(7,15,42,.70);
-  box-shadow: 0 4px 12px rgba(0,0,0,.22) inset,0 1px 0 rgba(255,255,255,.12);
 }
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
   .group-category,.event-kicker,.eyebrow,.premium-kicker
