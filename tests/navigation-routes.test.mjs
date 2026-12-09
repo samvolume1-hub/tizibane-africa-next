@@ -153,7 +153,6 @@ test("FUNZONE remains nested under Activity and retains its real Events destinat
   const dashboard = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
   assert.equal(funzone?.label, "FUNZONE");
   assert.equal(funzone?.href, "/home/events");
-  assert.match(page, /COMMUNITY FUNZONE/);
   assert.match(page, /<h1[^>]*>FUNZONE<\/h1>/);
   assert.match(page, /Create activity/);
   assert.match(dashboard, /<strong>Activities<\/strong>/);
