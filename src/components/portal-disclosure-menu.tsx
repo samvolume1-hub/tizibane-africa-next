@@ -66,14 +66,11 @@ export function PortalDisclosureMenu({
       setOpen(false);
       triggerRef.current?.focus();
     };
-    const handleCloseAll = () => setOpen(false);
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("tizibane:close-portal-menus", handleCloseAll);
     return () => {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("tizibane:close-portal-menus", handleCloseAll);
     };
   }, [open]);
 
@@ -135,7 +132,7 @@ export function PortalDisclosureMenu({
           onClick={(event) => {
             if (!closeOnPanelClick) return;
             if (event.target instanceof Element && event.target.closest("button, a")) {
-              document.dispatchEvent(new Event("tizibane:close-portal-menus"));
+              setOpen(false);
             }
           }}
         >
