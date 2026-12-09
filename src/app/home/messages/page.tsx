@@ -96,7 +96,7 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
       <section className="app-main">
         <header className="topbar messages-topbar">
           <Link href="/home" className="back-link">← Community home</Link>
-          <span className="muted">MESSAGES</span>
+          
         </header>
         <div className="app-content messages-page">
           <header className="messages-titlebar">
