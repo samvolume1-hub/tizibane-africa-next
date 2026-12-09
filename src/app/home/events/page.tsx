@@ -126,7 +126,7 @@ export default async function EventsPage({
       <section className="app-main">
         <header className="topbar">
           <Link href="/home" className="back-link">← Community home</Link>
-          <span className="muted">COMMUNITY FUNZONE</span>
+          
         </header>
         <div className="app-content">
           <section className="welcome groups-welcome">
@@ -143,7 +143,7 @@ export default async function EventsPage({
 
           <section id="event-create" className="module-section events-create-section">
             <div className="section-title-row">
-              <div><span className="eyebrow">MAKE IT HAPPEN</span><h2>Create activity</h2></div>
+              <div><h2>Create activity</h2></div>
             </div>
             <form action={createEvent} className="module-form">
               <TimezoneOffsetField />
@@ -201,7 +201,7 @@ export default async function EventsPage({
           {error ? (
             <div className="module"><h3>FUNZONE is temporarily unavailable</h3><p>Please refresh in a moment.</p></div>
           ) : events.length === 0 ? (
-            <div className="empty-state"><div className="empty-symbol">◇</div><h3>No activities yet.</h3><p>Create activity and invite people.</p></div>
+            <div className="empty-state"><div className="empty-symbol">◇</div><h3>No activities yet.</h3></div>
           ) : (
             <div className="event-list">
               {events.map((event) => {
