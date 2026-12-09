@@ -64,7 +64,7 @@ export function PortalDisclosureMenu({
       if (!(target instanceof Node)) return;
       if (rootRef.current?.contains(target) || panelRef.current?.contains(target)) return;
       const clickedPortal = target instanceof Element
-        ? target.closest<HTMLElement>("[data-portal-menu-panel]")
+        ? target.closest<HTMLElement>("[data-portal-menu-ancestors]")
         : null;
       const ancestors = clickedPortal?.dataset.portalMenuAncestors?.split(" ").filter(Boolean) ?? [];
       if (panelRef.current?.id && ancestors.includes(panelRef.current.id)) return;
