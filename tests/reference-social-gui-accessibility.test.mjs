@@ -1,13 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
 const layoutCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
-const palette = readFileSync(resolve(root, "src/app/approved-palette-overrides.css"), "utf8");
 const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
 const stories = readFileSync(resolve(root, "src/app/home/stories/page.tsx"), "utf8");
 const navigationCss = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
@@ -31,7 +30,7 @@ test("Unified Liquid Glass theme is the active app theme and leaves Welcome/Logi
   const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
   assert.match(layout, /liquid-glass-theme\.css/);
-  assert.doesNotMatch(layout, /soft-3d-lavender\.css|approved-palette-overrides\.css/);
+  assert.doesNotMatch(layout, /approved-palette-overrides\.css|illustrated-navigation-fix\.css|navigation-labels\.css|soft-3d-lavender\.css/);
   assert.match(theme, /\.app-layout/);
   assert.doesNotMatch(theme, /\.tizibane-landing|\.login-page|\.auth-page/);
 });
@@ -314,6 +313,17 @@ test("My Profile remains in More while the four mobile destinations stay availab
   assert.ok(more.includes("<span>My Profile</span>"));
   assert.ok(navigation.includes("mobileNavigationItems.map"));
 });
+test("superseded unimported global stylesheets are deleted rather than left as dead CSS systems", () => {
+  for (const filename of [
+    "approved-palette-overrides.css",
+    "illustrated-navigation-fix.css",
+    "navigation-labels.css",
+    "soft-3d-lavender.css",
+  ]) {
+    assert.equal(existsSync(resolve(root, "src/app", filename)), false, filename + " is obsolete and unimported");
+  }
+});
+
 test("profile repair pass 1 centres desktop search and gives theme switching a high-contrast glass control", () => {
   const toolbar = layoutCss.slice(layoutCss.lastIndexOf("Profile repair — pass 1"));
   assert.match(toolbar, /grid-template-columns: minmax\(190px, 1fr\) minmax\(0, 600px\) minmax\(190px, 1fr\)/);
