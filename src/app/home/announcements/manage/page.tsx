@@ -16,9 +16,9 @@ export default async function ManageAnnouncements({ searchParams }: { searchPara
   const { data } = await supabase.from("community_announcements").select("id,title,body,status,is_pinned,expires_at,created_at,published_at,broadcasted_at").order("created_at", { ascending: false });
   const announcements = (data ?? []) as Announcement[];
   return <main className="app-layout"><CommunityNavigation active="announcements"/><section className="app-main">
-    <header className="topbar"><Link href="/home/announcements" className="back-link">← Official announcements</Link><span className="muted">ADMINISTRATION</span></header>
+    <header className="topbar"><Link href="/home/announcements" className="back-link">← Official announcements</Link></header>
     <div className="app-content community-feature-page">
-      <section className="welcome"><span className="eyebrow">AUTHORISED ADMINISTRATORS</span><h1>Manage announcements</h1><p>Write official updates, pin notices or archive old ones.</p></section>
+      <section className="welcome"><h1>Manage announcements</h1><p>Create, pin or archive updates.</p></section>
       {params.created && <div className="notice" role="status">Announcement saved.</div>}
       {params.updated && <div className="notice" role="status">Announcement updated.</div>}
       {params.deleted && <div className="notice" role="status">Announcement deleted.</div>}
@@ -31,7 +31,7 @@ export default async function ManageAnnouncements({ searchParams }: { searchPara
         <label className="feature-pin-check"><input type="checkbox" name="is_pinned"/> Pin to top</label>
         <PendingIconButton className="btn btn-primary" label="Save announcement" pendingLabel="Saving…">Save announcement</PendingIconButton>
       </form></section>
-      <section className="feature-admin-list"><div className="feed-heading"><div><span className="eyebrow">CONTENT CONTROL</span><h2>Announcements</h2></div><span className="muted">{announcements.length} total</span></div>
+      <section className="feature-admin-list"><div className="feed-heading"><div><h2>Announcements</h2></div><span className="muted">{announcements.length} total</span></div>
         {announcements.length ? announcements.map((item) => <article className="feature-admin-item" key={item.id}><div className="feature-admin-item-copy"><span className={"feature-status status-" + item.status}>{item.status}</span>{item.is_pinned && <span className="home-pinned-label">PINNED</span>}<h3>{item.title}</h3><p>{item.body.length > 180 ? item.body.slice(0,180) + "…" : item.body}</p></div><div className="feature-admin-item-actions">
           {item.status === "published" && !item.broadcasted_at && <form action={broadcastAnnouncement}><input type="hidden" name="id" value={item.id}/><PendingIconButton className="btn btn-primary" label="Send announcement to all members" pendingLabel="Queuing…">Send to all members</PendingIconButton></form>}
           {item.broadcasted_at && <span className="feature-status status-published">SENT TO MEMBERS</span>}
@@ -47,7 +47,7 @@ export default async function ManageAnnouncements({ searchParams }: { searchPara
               <label htmlFor={"edit-body-" + item.id}>Message</label><textarea id={"edit-body-" + item.id} name="body" minLength={3} maxLength={8000} rows={5} required defaultValue={item.body}/>
               <PendingIconButton className="btn btn-primary" label="Save announcement changes" pendingLabel="Saving…">Save changes</PendingIconButton>
             </form>
-          </details></article>) : <p className="home-empty-preview">Announcements will appear here.</p>}
+          </details></article>) : <p className="home-empty-preview">No announcements yet.</p>}
       </section>
 </div>
   </section></main>;

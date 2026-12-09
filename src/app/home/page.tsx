@@ -388,20 +388,13 @@ export default async function Home({
 
         </header>
         <div className="app-content community-home-page">
-          <section className="tizibane-page-intro" aria-labelledby="tizibane-page-title">
-            <div>
-              <span className="tizibane-page-kicker">YOUR COMMUNITY SPACE</span>
-              <h1 id="tizibane-page-title">Activity</h1>
-              <p>Connect with people, discover opportunities and grow together.</p>
-            </div>
+          <section className="tizibane-page-intro">
             <Link href="/home#post-body" className="tizibane-page-create">＋ <span>Create Post</span></Link>
           </section>
           <section className={dashboardStyles.hero} aria-labelledby="community-hero-title">
             <div className={dashboardStyles.heroCopy}>
-              <span className={dashboardStyles.kicker}>WELCOME TO TIZIBANE</span>
-              <h2 className={dashboardStyles.heroTitle} id="community-hero-title">Together, we build<br /><em>something greater.</em></h2>
-              <p className={dashboardStyles.heroDescription}>A place for meaningful connections, shared experiences and opportunities across Africa.</p>
-              <Link href="/home/people" className={dashboardStyles.heroAction}>Discover your community <span aria-hidden="true">↗</span></Link>
+              <h2 className={dashboardStyles.heroTitle} id="community-hero-title">Connect and grow.</h2>
+              <Link href="/home/people" className={dashboardStyles.heroAction}>Find people <span aria-hidden="true">↗</span></Link>
             </div>
             <div className={dashboardStyles.heroArt} aria-hidden="true">
               <span className={dashboardStyles.orbit} />
@@ -414,8 +407,7 @@ export default async function Home({
           </section>
           <div className="tizibane-section-heading">
             <div>
-              <span className="tizibane-page-kicker">YOUR NETWORK</span>
-              <h2>Community overview</h2>
+              <h2>Overview</h2>
             </div>
             <Link href="/home/people" className="tizibane-view-insights">View insights <span aria-hidden="true">→</span></Link>
           </div>
@@ -427,7 +419,6 @@ export default async function Home({
               </span>
               <span className={dashboardStyles.metricValue}>{acceptedConnectionIds.length.toLocaleString("en-ZM")}</span>
               <strong>Connections</strong>
-              <small>Your accepted connections</small>
             </Link>
             <Link href="/home/groups" className={dashboardStyles.metric}>
               <span className={dashboardStyles.metricTop}>
@@ -436,7 +427,6 @@ export default async function Home({
               </span>
               <span className={dashboardStyles.metricValue}>{groupJoinedCount.toLocaleString("en-ZM")}</span>
               <strong>Groups joined</strong>
-              <small>Discover more groups</small>
             </Link>
             <Link href="/home/messages" className={dashboardStyles.metric}>
               <span className={dashboardStyles.metricTop}>
@@ -453,8 +443,7 @@ export default async function Home({
                 <span className={dashboardStyles.metricArrow} aria-hidden="true">↗</span>
               </span>
               <span className={dashboardStyles.metricValue}>{upcomingEvents.length.toLocaleString("en-ZM")}</span>
-              <strong>Upcoming in Funzone</strong>
-              <small>Your next Funzone activity is soon</small>
+              <strong>Activities</strong>
             </Link>
           </section>
           <div className="reference-home-columns">
@@ -474,8 +463,7 @@ export default async function Home({
                   : <div className="home-composer-avatar home-composer-avatar-fallback" style={{ background: ownProfile?.avatar_color || "#8053ad" }} aria-hidden="true">{initialsFromName(displayName)}</div>}
               </Link>
               <div>
-                <div className="home-section-kicker">YOUR VOICE</div>
-                <div className="eyebrow">Share a moment</div>
+                  <div className="eyebrow">Share a moment</div>
               </div>
             </div>
             <CompressedImageForm action={createPost} className="reference-activity-composer-form">
@@ -501,7 +489,7 @@ export default async function Home({
           {params.error && <div className="notice" role="alert">{params.error}</div>}
 
           <div id="community-feed" className="feed-heading home-feed-heading">
-            <div><span className="eyebrow">STAY CONNECTED</span><h2>Community activity</h2></div>
+            <div><h2>Feed</h2></div>
             <Link href="/home/activity" className="home-view-all">View all <span aria-hidden="true">→</span></Link>
           </div>
 
@@ -578,7 +566,7 @@ export default async function Home({
             <aside className="reference-right-rail" aria-label="Discover community opportunities">
               <section className="reference-rail-card">
                 <div className="reference-rail-heading">
-                  <div><span className="eyebrow">DISCOVER</span><h2>Suggested groups</h2></div>
+                  <div><h2>Groups</h2></div>
                   <span aria-hidden="true" className="reference-rail-sparkle">✧</span>
                 </div>
                 {featuredGroups.length ? featuredGroups.slice(0, 3).map((group) => (
@@ -587,12 +575,12 @@ export default async function Home({
                     <span><strong>{group.name}</strong><small>{group.category || "Community group"}</small></span>
                     <span className="reference-suggestion-arrow" aria-hidden="true">＋</span>
                   </Link>
-                )) : <p className="reference-rail-empty">New groups will appear here as the community grows.</p>}
+                )) : <p className="reference-rail-empty">No groups yet.</p>}
                 <Link href="/home/groups" className="reference-rail-action">Explore all groups <span aria-hidden="true">→</span></Link>
               </section>
               <section className="reference-rail-card">
                 <div className="reference-rail-heading">
-                  <div><span className="eyebrow">WHAT'S HAPPENING</span><h2>Upcoming opportunities</h2></div>
+                  <div><h2>Upcoming</h2></div>
                 </div>
                 {upcomingEvents.length ? upcomingEvents.slice(0, 2).map((event) => (
                   <Link className="reference-event-row" href={"/home/events#event-" + event.id} key={event.id}>
@@ -602,7 +590,7 @@ export default async function Home({
                     </span>
                     <span><strong>{event.name}</strong><small>{[event.category, event.location].filter(Boolean).join(" · ") || "Community opportunity"}</small></span>
                   </Link>
-                )) : <p className="reference-rail-empty">Upcoming opportunities will appear here.</p>}
+                )) : <p className="reference-rail-empty">No upcoming activities.</p>}
                 <Link href="/home/events" className="reference-rail-action">Explore Funzone <span aria-hidden="true">→</span></Link>
               </section>
               <section className="reference-community-cta">
