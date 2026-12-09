@@ -105,6 +105,9 @@ export function PortalDisclosureMenu({
     parentPanel?.id,
     parentPanel?.dataset.portalMenuAncestors,
   ].filter(Boolean).join(" ");
+  const portalAppOwned = Boolean(
+    rootRef.current?.closest(".app-layout") || parentPanel?.dataset.portalMenuAppOwned === "true",
+  );
 
   return (
     <div ref={rootRef} className={className} data-open={open ? "true" : "false"}>
@@ -132,6 +135,7 @@ export function PortalDisclosureMenu({
           role="region"
           data-portal-menu-panel="true"
           data-portal-menu-ancestors={portalAncestors}
+          data-portal-menu-app-owned={portalAppOwned ? "true" : "false"}
           onClick={(event) => {
             if (!closeOnPanelClick) return;
             if (event.target instanceof Element && event.target.closest("button, a")) {
