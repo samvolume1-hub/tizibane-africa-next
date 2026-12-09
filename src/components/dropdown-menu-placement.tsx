@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
+import { calculateViewportMenuPlacement } from "@/lib/dropdown-menu-placement-geometry";
 
 const MENU_SELECTOR = [
   ".content-more-panel",
-  ".tizibane-mobile-more-panel",
-  ".tizibane-mobile-nav-menu",
   ".person-more-menu",
   ".report-menu-popover",
   "[role='menu']",
@@ -15,8 +14,10 @@ const MENU_SELECTOR = [
   "[class*='MenuPanel']",
 ].join(",");
 
-const EDGE_GAP = 8;
-const VIEWPORT_GAP = 10;
+const POSITIONED_STYLE_PROPERTIES = [
+  "position", "z-index", "width", "min-width", "max-width", "left", "right", "top",
+  "bottom", "transform", "max-height",
+];
 
 type InlineStyleSnapshot = {
   value: string;
@@ -24,10 +25,6 @@ type InlineStyleSnapshot = {
 };
 
 const ORIGINAL_MENU_STYLES = new WeakMap<HTMLElement, Map<string, InlineStyleSnapshot>>();
-const POSITIONED_STYLE_PROPERTIES = [
-  "position", "z-index", "width", "min-width", "max-width", "left", "right", "top",
-  "bottom", "transform", "max-height",
-];
 
 function findTrigger(menu: HTMLElement): HTMLElement | null {
   const details = menu.closest("details");
@@ -75,16 +72,13 @@ function resetPlacement(menu: HTMLElement): void {
 }
 
 function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
-  // The manager must never reposition controls belonging to an active Jitsi
-  // call. Restore only menus that this manager itself had previously changed.
   if (document.body.classList.contains("tizibane-call-active")) {
     if (ORIGINAL_MENU_STYLES.has(menu)) resetPlacement(menu);
     return;
   }
 
   const trigger = findTrigger(menu);
-  // Menus rendered through portals may live under document.body rather than
-  // inside the app grid. Only manage them when their trigger belongs to TIZIBANE.
+  // Portal panels are outside .app-layout, so their trigger is the ownership boundary.
   if (!appRoot.contains(menu) && (!trigger || !appRoot.contains(trigger))) return;
 
   if (!isVisible(menu) || !trigger) {
@@ -93,7 +87,7 @@ function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
   }
 
   const triggerRect = trigger.getBoundingClientRect();
-  const before = menu.getBoundingClientRect();
+  const menuRect = menu.getBoundingClientRect();
   if (!ORIGINAL_MENU_STYLES.has(menu)) {
     ORIGINAL_MENU_STYLES.set(
       menu,
@@ -108,65 +102,56 @@ function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
   }
 
   const visualViewport = window.visualViewport;
-  const viewportLeft = visualViewport?.offsetLeft ?? 0;
-  const viewportTop = visualViewport?.offsetTop ?? 0;
-  const viewportWidth = visualViewport?.width ?? document.documentElement.clientWidth;
-  const viewportHeight = visualViewport?.height ?? window.innerHeight;
-  const triggerTop = triggerRect.top - viewportTop;
-  const triggerBottom = triggerRect.bottom - viewportTop;
-  const triggerRight = triggerRect.right - viewportLeft;
-  const maxWidth = Math.max(0, viewportWidth - VIEWPORT_GAP * 2);
-  const width = Math.min(Math.max(before.width, 190), maxWidth);
+  const viewport = {
+    offsetLeft: visualViewport?.offsetLeft ?? 0,
+    offsetTop: visualViewport?.offsetTop ?? 0,
+    width: visualViewport?.width ?? document.documentElement.clientWidth,
+    height: visualViewport?.height ?? window.innerHeight,
+  };
+  const isReportMenu = menu.matches(".report-menu-popover");
+  const placement = calculateViewportMenuPlacement({
+    trigger: {
+      top: triggerRect.top,
+      right: triggerRect.right,
+      bottom: triggerRect.bottom,
+      left: triggerRect.left,
+      width: triggerRect.width,
+    },
+    naturalWidth: Math.max(menuRect.width, menu.scrollWidth),
+    naturalHeight: Math.max(menuRect.height, menu.scrollHeight),
+    viewport,
+    alignment: "end",
+    minWidth: isReportMenu ? 150 : 190,
+    maxWidth: isReportMenu ? 190 : 260,
+  });
 
   menu.classList.add("tz-menu-viewport-positioned");
-  // Inline important geometry must beat older high-specificity mobile menu
-  // rules. Every property and its original priority is restored on close.
   menu.style.setProperty("position", "fixed", "important");
   menu.style.setProperty("z-index", "12000", "important");
-  menu.style.setProperty("width", String(width) + "px", "important");
+  menu.style.setProperty("box-sizing", "border-box", "important");
+  menu.style.setProperty("width", String(placement.width) + "px", "important");
   menu.style.setProperty("min-width", "0", "important");
-  menu.style.setProperty("max-width", String(maxWidth) + "px", "important");
-  menu.style.setProperty("left", "0", "important");
+  menu.style.setProperty("max-width", String(placement.maxWidth) + "px", "important");
+  menu.style.setProperty("left", String(placement.left) + "px", "important");
   menu.style.setProperty("right", "auto", "important");
-  menu.style.setProperty("top", "0", "important");
+  menu.style.setProperty("top", String(placement.top) + "px", "important");
   menu.style.setProperty("bottom", "auto", "important");
   menu.style.setProperty("transform", "none", "important");
-
-  const measured = menu.getBoundingClientRect();
-  const naturalHeight = Math.max(measured.height, menu.scrollHeight);
-  const below = Math.max(0, viewportHeight - triggerBottom - EDGE_GAP - VIEWPORT_GAP);
-  const above = Math.max(0, triggerTop - EDGE_GAP - VIEWPORT_GAP);
-  const openAbove = naturalHeight > below && above > below;
-  const available = openAbove ? above : below;
-  const height = Math.min(naturalHeight, available);
-  const top = openAbove
-    ? Math.max(VIEWPORT_GAP, triggerTop - height - EDGE_GAP)
-    : Math.max(VIEWPORT_GAP, Math.min(viewportHeight - VIEWPORT_GAP - height, triggerBottom + EDGE_GAP));
-  const desiredLeft = menu.matches(".tizibane-mobile-nav-menu")
-    ? triggerRect.left + triggerRect.width / 2 - viewportLeft - width / 2
-    : triggerRight - width;
-  const left = Math.max(
-    VIEWPORT_GAP,
-    Math.min(desiredLeft, viewportWidth - width - VIEWPORT_GAP),
-  );
-
-  menu.style.setProperty("left", String(left) + "px", "important");
-  menu.style.setProperty("top", String(top) + "px", "important");
-  // This inline limit intentionally wins over the CSS fallback so a menu
-  // near a viewport edge can use the actual space available on that side.
-  menu.style.setProperty("max-height", String(Math.max(0, Math.min(height, viewportHeight - VIEWPORT_GAP * 2))) + "px", "important");
-  menu.dataset.viewportPlacement = openAbove ? "top" : "bottom";
+  menu.style.setProperty("max-height", String(placement.maxHeight) + "px", "important");
+  menu.dataset.viewportPlacement = placement.side;
 }
 
 export function DropdownMenuPlacement() {
   useEffect(() => {
-    const root = document.querySelector<HTMLElement>(".app-layout");
-    if (!root) return;
-
     let frame = 0;
     const update = () => {
       frame = 0;
-      document.body.querySelectorAll<HTMLElement>(MENU_SELECTOR).forEach((menu) => placeMenu(menu, root));
+      const appRoot = document.querySelector<HTMLElement>(".app-layout");
+      if (!appRoot) {
+        document.body.querySelectorAll<HTMLElement>(".tz-menu-viewport-positioned").forEach(resetPlacement);
+        return;
+      }
+      document.body.querySelectorAll<HTMLElement>(MENU_SELECTOR).forEach((menu) => placeMenu(menu, appRoot));
     };
     const schedule = () => {
       if (frame) return;
@@ -196,10 +181,7 @@ export function DropdownMenuPlacement() {
       window.visualViewport?.removeEventListener("resize", schedule);
       window.visualViewport?.removeEventListener("scroll", schedule);
       if (frame) window.cancelAnimationFrame(frame);
-      document.body.querySelectorAll<HTMLElement>(".tz-menu-viewport-positioned").forEach((menu) => {
-        const trigger = findTrigger(menu);
-        if (root.contains(menu) || (trigger && root.contains(trigger))) resetPlacement(menu);
-      });
+      document.body.querySelectorAll<HTMLElement>(".tz-menu-viewport-positioned").forEach(resetPlacement);
     };
   }, []);
 
