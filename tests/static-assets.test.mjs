@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFile, readdir } from "node:fs/promises";
+import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 
@@ -41,7 +41,13 @@ test("all local /images references resolve to committed public assets", async ()
         continue;
       }
       const target = path.resolve(imageRoot, relative);
-      if (!target.startsWith(imageRoot + path.sep) || !files.includes(target)) {
+      if (!target.startsWith(imageRoot + path.sep)) {
+        missing.push({ file: path.relative(root, file), reference: match[0] });
+        continue;
+      }
+      try {
+        await access(target);
+      } catch {
         missing.push({ file: path.relative(root, file), reference: match[0] });
       }
     }
