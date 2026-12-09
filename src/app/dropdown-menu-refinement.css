@@ -362,7 +362,7 @@ body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .repor
   align-items: center;
   justify-content: center;
   padding: 0 !important;
-  border: 1px solid rgba(146, 119, 169, .30) !important;
+  border: 1px solid #8b7899 !important;
   border-radius: 50% !important;
   color: #59436b !important;
   -webkit-text-fill-color: #59436b !important;
@@ -381,7 +381,7 @@ body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .repor
 }
 
 html[data-theme="dark"] body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .report-menu-trigger {
-  border-color: rgba(183, 157, 216, .34) !important;
+  border-color: #a98cbb !important;
   color: #f4edf9 !important;
   -webkit-text-fill-color: #f4edf9 !important;
   background: rgba(79, 62, 101, .52) !important;
