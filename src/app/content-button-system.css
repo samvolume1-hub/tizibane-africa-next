@@ -76,6 +76,7 @@
   .messages-start-primary,
   [data-variant="primary"],
   [data-prominent="true"],
+  [data-size="large"],
   button[type="submit"]:not(.btn-secondary):not(.button-secondary):not(.text-action):not([data-variant="secondary"]):not([data-appearance="soft"]),
   input[type="submit"]:not(.btn-secondary):not(.button-secondary):not([data-variant="secondary"]):not([data-appearance="soft"])
 ) {
