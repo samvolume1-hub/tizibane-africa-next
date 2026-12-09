@@ -297,15 +297,22 @@ test("obsolete sidebar profile card and dropdown styling are completely removed"
   assert.ok(styles.includes(".tizibane-mobile-more-panel"));
   assert.ok(styles.includes(".tizibane-shell-avatar"));
 });
-test("My Profile route and all five mobile destinations remain available", () => {
+test("My Profile remains in More while the four mobile destinations stay available", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const navItems = readFileSync(resolve(root, "src/components/navigation-items.ts"), "utf8");
-  assert.match(navigation, /href="\/home\/profile"/);
-  assert.match(navigation, /<nav className="tizibane-mobile-bar" aria-label="Mobile navigation">/);
+  const barStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
+  const barEnd = navigation.indexOf("</nav>", barStart);
+  const bar = navigation.slice(barStart, barEnd);
+  const more = navigation.slice(navigation.indexOf('id="tizibane-more-destinations"'));
+  assert.ok(barStart >= 0 && barEnd > barStart);
+  assert.match(bar, /className="tizibane-mobile-more-trigger"/);
+  assert.ok(navItems.includes('label: "Home"'));
+  assert.ok(navItems.includes('label: "Discover"'));
+  assert.ok(navItems.includes('label: "Spotlight"'));
+  assert.ok(navItems.includes('label: "More"'));
+  assert.ok(more.includes('href="/home/profile"'));
+  assert.ok(more.includes("<span>My Profile</span>"));
   assert.ok(navigation.includes("mobileNavigationItems.map"));
-  assert.ok(navItems.includes('label: "Profile"'));
-  assert.ok(navItems.includes('href: "/home/profile"'));
-  assert.doesNotMatch(navigation, /tizibane-profile-destination|tizibane-profile-menu|profileOpen/);
 });
 test("profile repair pass 1 centres desktop search and gives theme switching a high-contrast glass control", () => {
   const toolbar = layoutCss.slice(layoutCss.lastIndexOf("Profile repair — pass 1"));
@@ -433,14 +440,21 @@ test("Profile page top header tab uses pure-black text in both themes", () => {
 });
 
 
-test("Activity and Spotlight remain dropdown destinations on mobile, not orphaned links", () => {
+test("mobile More panel retains secondary destinations while Spotlight stays a direct bottom destination", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  assert.match(navigation, /tizibane-mobile-nav-trigger/);
-  assert.match(navigation, /tizibane-mobile-nav-menu/);
-  assert.match(navigation, /aria-label={item\.key === "home" \? "Activity menu" : "Spotlight menu"}/);
+  const navItems = readFileSync(resolve(root, "src/components/navigation-items.ts"), "utf8");
+  const barStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
+  const barEnd = navigation.indexOf("</nav>", barStart);
+  const bar = navigation.slice(barStart, barEnd);
+  const more = navigation.slice(navigation.indexOf('id="tizibane-more-destinations"'));
+  assert.match(bar, /aria-label="More destinations"/);
+  assert.match(bar, /tizibane-mobile-more-trigger/);
+  assert.match(more, /className="tizibane-mobile-more-panel"/);
+  assert.ok(navItems.includes('label: "Activity"'));
+  assert.ok(navItems.includes('label: "SPOTLIGHT"'));
+  assert.ok(navItems.includes('label: "Spotlight"'));
+  assert.ok(more.includes('className="tizibane-mobile-account-group"'));
 });
-
-
 test("sidebar member identity and My Profile OPEN panel are removed at source and style level", () => {
   const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
