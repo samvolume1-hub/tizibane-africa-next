@@ -32,10 +32,11 @@ test("all local /images references resolve to committed public assets", async ()
   const missing = [];
   for (const file of sourceFiles) {
     const source = await readFile(file, "utf8");
-    for (const match of source.matchAll(/\/images\/([^"'\x60\s)]+)/g)) {
+    for (const match of source.matchAll(/\/images\/([^\x22\x27\x60\r\n)]+)/g)) {
       let relative;
       try {
-        relative = decodeURIComponent(match[1].split(/[?#]/, 1)[0]);
+        relative = decodeURIComponent(match[1].trim().split(/[?#]/, 1)[0]);
+        if (relative.includes("$" + "{")) continue;
       } catch {
         missing.push({ file: path.relative(root, file), reference: match[0], reason: "invalid URL encoding" });
         continue;
