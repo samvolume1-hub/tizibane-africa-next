@@ -37,10 +37,10 @@ test("primary, secondary, tertiary, tab, nested and destructive actions remain d
 test("CSS parses and intentional full-width and card-like controls are preserved", () => {
   const require = createRequire(import.meta.url);
   require("postcss").parse(css);
-  for (const selector of [".submit", ".submitButton", ".submitLink", ".readMoreButton", ".premiumButton", ".premium-wide-button", ".premium-contact-seller", ".report-dialog-actions .btn", ".message-composer .btn", ".profile-form-actions .btn"]) {
+  for (const selector of ["[class*=\"submit\"]", "[class*=\"submitButton\"]", "[class*=\"submitLink\"]", "[class*=\"readMoreButton\"]", "[class*=\"premiumButton\"]", ".premium-wide-button", ".premium-contact-seller", ".report-dialog-actions .btn", ".message-composer .btn", ".profile-form-actions .btn"]) {
     assert.ok(css.includes(selector), "Missing intentional full-width exception: " + selector);
   }
-  for (const selector of [".cardTrigger", ".storyChoice", ".officialCarouselDots button", ".report-dialog", ".tiz-confirm-dialog"]) {
+  for (const selector of ["[class*=\"cardTrigger\"]", "[class*=\"storyChoice\"]", "[class*=\"officialCarouselDots\"] button", ".report-dialog", ".tiz-confirm-dialog"]) {
     assert.ok(css.includes(selector), "Missing special-control treatment: " + selector);
   }
 });
