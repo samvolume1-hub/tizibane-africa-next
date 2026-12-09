@@ -3438,11 +3438,12 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
     max-height: 44px !important;
     margin: 0 !important;
     padding: 0 !important;
-    border: 1px solid transparent !important;
+    border: 1px solid rgba(255,255,255,.86) !important;
     border-radius: 50% !important;
-    color: #624b76 !important;
-    background: transparent !important;
-    box-shadow: none !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background: linear-gradient(145deg, #9875bd, #694986) !important;
+    box-shadow: 0 4px 10px rgba(78,49,111,.28), 0 1px 0 rgba(255,255,255,.34) inset !important;
     cursor: pointer !important;
   }
   body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-more-trigger > span {
@@ -3461,7 +3462,15 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
     box-shadow: 0 4px 10px rgba(78,49,111,.28), 0 1px 0 rgba(255,255,255,.34) inset !important;
   }
   html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-more-trigger {
-    color: #d9c9eb !important;
+    border-color: rgba(218,198,245,.48) !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background: linear-gradient(145deg, #8d70bd, #59447f) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,.28), 0 1px 0 rgba(255,255,255,.18) inset !important;
+  }
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-more-trigger svg {
+    color: #fff !important;
+    stroke: currentColor !important;
   }
   html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-more-trigger[aria-expanded="true"] {
     border-color: rgba(245,235,255,.68) !important;

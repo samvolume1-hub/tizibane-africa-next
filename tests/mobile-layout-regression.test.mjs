@@ -38,3 +38,13 @@ test("narrow composer controls can wrap without forcing horizontal overflow", ()
   assert.match(layout, /\.reference-activity-composer-form:focus-within \.composer-options\s*\{[\s\S]*?flex-wrap: wrap !important/);
   assert.match(layout, /\.community-home-page \.reference-activity-composer-form > \*\s*\{\s*min-width: 0 !important/);
 });
+
+test("small-screen More control keeps a purple raised surface and high-contrast visible glyph in both themes", () => {
+  const mobileMore = layout.slice(layout.lastIndexOf("/* Four-item mobile navigation: Home, Discover, Spotlight, More. */"));
+  assert.match(mobileMore, /@media \(max-width: 820px\)/);
+  assert.match(mobileMore, /\.tizibane-mobile-more-trigger\s*\{[\s\S]*?background: linear-gradient\(145deg, #9875bd, #694986\) !important/);
+  assert.match(mobileMore, /\.tizibane-mobile-more-trigger svg\s*\{[\s\S]*?stroke: currentColor !important/);
+  assert.match(mobileMore, /html\[data-theme="dark"\][\s\S]*?\.tizibane-mobile-more-trigger\s*\{[\s\S]*?background: linear-gradient\(145deg, #8d70bd, #59447f\) !important/);
+  assert.match(mobileMore, /\.tizibane-mobile-more-trigger\[aria-expanded="true"\]/);
+  assert.doesNotMatch(mobileMore, /@media \(min-width: 821px\)/);
+});
