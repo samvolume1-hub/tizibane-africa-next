@@ -15,7 +15,7 @@ const MENU_SELECTOR = [
 ].join(",");
 
 const POSITIONED_STYLE_PROPERTIES = [
-  "position", "z-index", "width", "min-width", "max-width", "left", "right", "top",
+  "position", "z-index", "box-sizing", "width", "min-width", "max-width", "left", "right", "top",
   "bottom", "transform", "max-height",
 ];
 
