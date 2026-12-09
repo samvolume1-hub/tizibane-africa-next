@@ -185,7 +185,7 @@ body:not(.tizibane-call-active) .app-layout .app-content .content-more-panel {
 /* Viewport placement is applied only while a menu is open. Fixed positioning
    escapes clipped feed/card ancestors; the placement manager flips menus above
    their trigger when the remaining space below is insufficient. */
-body:not(.tizibane-call-active) .app-layout :is(.tz-menu-viewport-positioned, .tizibane-mobile-more-panel.tz-menu-viewport-positioned, .tizibane-mobile-nav-menu.tz-menu-viewport-positioned) {
+body:not(.tizibane-call-active) .tz-menu-viewport-positioned {
   position: fixed !important;
   z-index: 12000 !important;
   box-sizing: border-box !important;
@@ -257,8 +257,13 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
 }
 
 @media (pointer: coarse), (max-width: 600px) {
-  body:not(.tizibane-call-active) .app-layout .tz-menu-viewport-positioned {
+  body:not(.tizibane-call-active) .tz-menu-viewport-positioned {
     max-height: calc(100dvh - 20px) !important;
+  }
+  body:not(.tizibane-call-active) .tz-menu-viewport-positioned :is(
+    button, a, [role="menuitem"], .content-menu-file, label
+  ) {
+    min-height: 44px !important;
   }
   body:not(.tizibane-call-active) .app-layout .app-content :is(
     .person-more-menu,
