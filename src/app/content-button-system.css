@@ -176,7 +176,7 @@
   a[role="button"],
   [role="button"]
 ):is(
-  .icon-button, .icon-btn, .btn-icon, [data-icon-button="true"], [aria-label]:has(svg),
+  .icon-button, .icon-btn, .btn-icon, .comment-submit-icon, .report-menu-trigger, [data-icon-button="true"], [aria-label]:has(svg),
   .report-dialog-close, .premium-gallery-controls button,
   [class*="officialCarouselControls"] button, [class*="carouselControls"] button
 ) {
