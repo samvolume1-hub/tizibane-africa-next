@@ -326,6 +326,8 @@
   padding: 0 !important;
   flex: 0 0 34px !important;
   border-radius: 9px !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
 }
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   button,
@@ -518,6 +520,7 @@ body:not(.tizibane-call-active) .report-dialog-close {
   height: 34px !important;
   min-height: 34px !important;
   padding: 0 !important;
+  font-size: 22px !important;
 }
 @media (pointer: coarse), (max-width: 600px) {
   body:not(.tizibane-call-active) :is(.report-dialog, .tiz-confirm-dialog) :is(
