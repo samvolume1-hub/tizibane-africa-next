@@ -550,9 +550,9 @@ test("dropdown panels and action rows remain compact and readable in both themes
   assert.match(dropdown, /html\[data-theme="dark"\][\s\S]*?report-menu-trigger[\s\S]*?color: #f4edf9 !important/);
   assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?report-menu-trigger[\s\S]*?min-height: 44px !important/);
   assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?min-height: 44px !important/);
-  assert.match(dropdown, /content-menu-form > label[\\s\\S]*?display: grid/);
-  assert.match(dropdown, /tz-menu-viewport-positioned \.danger-action[\\s\\S]*?color: #9c3045 !important/);
-  assert.match(dropdown, /html\\[data-theme="dark"\\][\\s\\S]*?tz-menu-viewport-positioned \.danger-action[\\s\\S]*?color: #ff9cab !important/);
+  assert.match(dropdown, /content-menu-form > label[\s\S]*?display: grid/);
+  assert.match(dropdown, /tz-menu-viewport-positioned \.danger-action[\s\S]*?color: #9c3045 !important/);
+  assert.match(dropdown, /html\[data-theme="dark"\][\s\S]*?tz-menu-viewport-positioned \.danger-action[\s\S]*?color: #ff9cab !important/);
 });
 
 
