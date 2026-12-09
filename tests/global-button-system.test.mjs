@@ -511,6 +511,8 @@ test("dropdown placement flips above low triggers and escapes clipped card conta
   assert.ok(placement.includes(".report-menu-popover"));
   assert.ok(placement.includes("naturalHeight > below && above > below"));
   assert.ok(placement.includes("function resetPlacement"));
+  assert.ok(placement.includes("ORIGINAL_MENU_STYLES"));
+  assert.ok(placement.includes("menu.style.setProperty(property, originalValue)"));
   assert.ok(placement.includes("menu.scrollHeight"));
   assert.ok(placement.includes("document.body.querySelectorAll"));
   assert.ok(placement.includes("appRoot.contains(trigger)"));
