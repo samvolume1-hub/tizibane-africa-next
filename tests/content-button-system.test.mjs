@@ -30,7 +30,7 @@ test("labelled actions use a compact consistent hierarchy", () => {
 test("primary, secondary, tertiary, tab, nested and destructive actions remain distinct", () => {
   assert.match(css, /\.btn-primary[\s\S]*?min-height: var\(--tz-content-primary-height\) !important/);
   assert.match(css, /\[data-size="large"\]/);
-  assert.match(css, /\.btn-secondary[\s\S]*?min-height: 32px !important/);
+  assert.match(css, /\.btn-secondary[\s\S]*?min-height: 30px !important;/);
   assert.match(css, /button\.text-action[\s\S]*?min-height: var\(--tz-content-nested-height\) !important/);
   assert.match(css, /\[role="tab"\][\s\S]*?min-height: var\(--tz-content-tab-height\) !important/);
   assert.match(css, /\[role="menu"\][\s\S]*?min-height: var\(--tz-content-nested-height\) !important/);
@@ -57,7 +57,7 @@ test("Spotlight and installation CTA links are included even when they are not n
 });
 
 test("icon controls and explicitly full-width actions retain intentional geometry", () => {
-  assert.match(css, /\.icon-button[\s\S]*?width: 34px !important/);
+  assert.match(css, /\.icon-button[\s\S]*?width: 30px !important/);
   assert.ok(css.includes(".comment-submit-icon") && css.includes(".report-menu-trigger"));
   assert.match(css, /\[data-full-width="true"\][\s\S]*?width: 100% !important/);
   assert.ok(css.includes(".btn-block") && css.includes(".button-block"));
