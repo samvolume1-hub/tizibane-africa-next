@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PendingIconButton } from "@/components/pending-icon-button";
 import { PortalDisclosureMenu } from "@/components/portal-disclosure-menu";
@@ -19,10 +19,13 @@ type Props =
   | { kind: "member"; targetId: string; displayName: string };
 
 export function ReportControl(props: Props) {
+  const reportControlRef = useRef<HTMLDivElement>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [reason, setReason] = useState("");
   const [step, setStep] = useState<1 | 2>(1);
   const selectedReason = reasons.find((item) => item.value === reason);
+  const parentPanel = reportControlRef.current?.closest<HTMLElement>("[data-portal-menu-panel]");
+  const dialogPortalAncestors = [parentPanel?.id, parentPanel?.dataset.portalMenuAncestors].filter(Boolean).join(" ");
 
   useEffect(() => {
     const closeForActiveCall = () => {
@@ -51,7 +54,7 @@ export function ReportControl(props: Props) {
   }
 
   return (
-    <div className="report-control">
+    <div ref={reportControlRef} className="report-control">
       <PortalDisclosureMenu
         className="report-menu-wrap"
         triggerClassName="report-menu-trigger"
@@ -64,7 +67,7 @@ export function ReportControl(props: Props) {
       </PortalDisclosureMenu>
 
       {dialogOpen && typeof document !== "undefined" && createPortal(
-        <div className="report-dialog-backdrop" onMouseDown={(event) => {
+        <div className="report-dialog-backdrop" data-portal-menu-ancestors={dialogPortalAncestors} onMouseDown={(event) => {
           if (event.target === event.currentTarget) closeReport();
         }}>
           <section className="report-dialog" role="dialog" aria-modal="true" aria-labelledby="report-dialog-title">
