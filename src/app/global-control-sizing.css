@@ -706,7 +706,7 @@ body .app-layout .tizibane-sidebar .tizibane-create-post {
 
 /* Pass 5 — compact middle-content scale.
    The side navigation establishes the visual reference. Centre controls use
-   a 32/36/40 hierarchy: nested actions, standard controls, then primary CTAs.
+   a 30/34/36 hierarchy: nested actions, standard controls, then primary CTAs.
    Mobile keeps 44px hit areas while retaining the compact type and spacing. */
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button:not([role="switch"]),
@@ -717,12 +717,12 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   details > summary,
   input:is([type="button"], [type="submit"], [type="reset"])
 ):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]):not(.btn-block):not(.button-block):not([data-full-width="true"]) {
-  min-height: 36px !important;
-  padding-inline: 10px !important;
-  border-radius: 9px !important;
-  font-size: 13px !important;
+  min-height: 34px !important;
+  padding-inline: 9px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
   line-height: 1.2 !important;
-  gap: 6px !important;
+  gap: 5px !important;
 }
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   .btn-primary, .button-primary, .primary-button, .feature-primary-button,
@@ -730,15 +730,15 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   button[type="submit"]:not(.btn-secondary):not(.button-secondary):not(.text-action):not([data-variant="secondary"]):not([data-appearance="soft"]),
   input[type="submit"]:not(.btn-secondary):not(.button-secondary):not([data-variant="secondary"]):not([data-appearance="soft"])
 ) {
-  min-height: 40px !important;
-  padding-inline: 13px !important;
-  border-radius: 10px !important;
-  font-size: 13px !important;
+  min-height: 36px !important;
+  padding-inline: 11px !important;
+  border-radius: 9px !important;
+  font-size: 12px !important;
 }
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is([role="tab"], .tab, [class*="tabButton"], [class*="TabButton"]) {
-  min-height: 34px !important;
-  padding: 6px 10px !important;
-  border-radius: 9px !important;
+  min-height: 32px !important;
+  padding: 5px 9px !important;
+  border-radius: 8px !important;
   font-size: 12px !important;
   line-height: 1.2 !important;
 }
@@ -746,19 +746,19 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   [role="menu"], [role="group"], [class*="dropdown-menu"], [class*="DropdownMenu"],
   [class*="menu-panel"], [class*="MenuPanel"]
 ) :is(button, .btn, a[role="button"], [role="button"], [role="menuitem"]) {
-  min-height: 32px !important;
-  padding: 6px 9px !important;
-  border-radius: 8px !important;
-  font-size: 12px !important;
+  min-height: 30px !important;
+  padding: 5px 8px !important;
+  border-radius: 7px !important;
+  font-size: 11.5px !important;
   line-height: 1.2 !important;
 }
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   .dangerSmall, [class*="dangerSmall"], [data-size="compact"], .nested-action, [class*="nestedAction"]
 ) {
-  min-height: 32px !important;
-  padding: 5px 9px !important;
-  border-radius: 8px !important;
-  font-size: 11.5px !important;
+  min-height: 30px !important;
+  padding: 4px 8px !important;
+  border-radius: 7px !important;
+  font-size: 11px !important;
 }
 @media (pointer: coarse), (max-width: 600px) {
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
