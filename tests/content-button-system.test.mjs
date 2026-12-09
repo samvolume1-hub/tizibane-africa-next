@@ -83,3 +83,21 @@ test("mobile dropdown rows keep accessible touch targets after compact desktop s
   assert.match(mobileMenuOverride, /padding: 8px 10px !important/);
   assert.match(mobileMenuOverride, /font-size: 12px !important/);
 });
+
+
+test("theme choice cards are excluded from the global action geometry and retain card sizing", () => {
+  const themeCss = readFileSync(resolve(root, "src/app/theme.css"), "utf8");
+  const baseRule = postcss.parse(css).nodes.find((node) => node.type === "rule" && node.selector.includes("button:not([role=\"switch\"])"));
+  assert.ok(baseRule, "Expected the shared labelled-action base selector");
+  assert.match(baseRule.selector, /:not\(\.theme-choice-button\)/);
+  assert.match(themeCss, /\.theme-choice-button[\s\S]*?min-height:\s*78px/i);
+});
+
+test("reaction choices and the reaction disclosure keep their 44px circular controls", () => {
+  const sculptingCss = readFileSync(resolve(root, "src/app/middle-content-button-sculpting.css"), "utf8");
+  const baseRule = postcss.parse(css).nodes.find((node) => node.type === "rule" && node.selector.includes("button:not([role=\"switch\"])"));
+  assert.match(baseRule.selector, /:not\(\.reaction-choice\)/);
+  assert.match(baseRule.selector, /:not\(\.reaction-menu > summary\)/);
+  assert.match(sculptingCss, /\.reaction-choice[\s\S]*?width:\s*44px !important[\s\S]*?height:\s*44px !important[\s\S]*?border-radius:\s*50% !important/);
+  assert.match(sculptingCss, /\.reaction-menu > summary[\s\S]*?width:\s*44px !important[\s\S]*?height:\s*44px !important[\s\S]*?border-radius:\s*50% !important/);
+});

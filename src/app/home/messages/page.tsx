@@ -96,11 +96,10 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
       <section className="app-main">
         <header className="topbar messages-topbar">
           <Link href="/home" className="back-link">← Community home</Link>
-          <span className="muted">MESSAGES</span>
         </header>
         <div className="app-content messages-page">
           <header className="messages-titlebar">
-            <div><h1>Messages</h1><p>Your private chats.</p></div>
+            <div><h1>Messages</h1></div>
           </header>
           {params.error && <div className="notice" role="alert">{params.error}</div>}
           <section className={"messages-workspace messages-workspace-live" + (activeConversation ? " messages-workspace-has-active" : "")} aria-label="Messaging workspace">
@@ -112,7 +111,7 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
                 <div className="messages-list-empty">
                   <div className="messages-empty-icon" aria-hidden="true">✉</div>
                   <strong>No conversations yet</strong>
-                  <p>Choose a friend and tap Message.</p>
+                  <p>Choose a friend to message.</p>
                 </div>
               ) : (
                 <div className="conversation-list">
@@ -161,15 +160,9 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
                 <div className="messages-chat-placeholder messages-start-hero">
                   <span className="messages-hero-eyebrow">YOUR MESSAGES</span>
                   <div className="messages-placeholder-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 11.5h32v23H8z" /><path d="m9 13 15 12 15-12" /><path d="M15 29h8" /></svg></div>
-                  <h2>Start a conversation.</h2>
-                  <p>Choose a friend to chat. Use Voice call or Video call at the top. Tap Answer when someone calls.</p>
+                  <h2>No conversations yet.</h2>
+                  <p>Choose a friend to start chatting.</p>
                   <Link href="/home/people" className="messages-start-link messages-start-primary"><span aria-hidden="true">＋</span> Choose a friend</Link>
-                  <div className="messages-start-steps" aria-label="How to start messaging">
-                    <span><b>1</b> Choose a friend</span>
-                    <span><b>2</b> Tap Message on their profile</span>
-                    <span><b>3</b> Send a message</span>
-                    <span><b>4</b> Choose Voice call or Video call</span>
-                  </div>
                   <span className="messages-privacy-note"><span aria-hidden="true">🔒</span> Private chats between friends</span>
                 </div>
               )}

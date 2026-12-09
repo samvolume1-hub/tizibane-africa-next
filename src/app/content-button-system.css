@@ -48,7 +48,7 @@
   [class*="providerActions"] a,
   [class*="platformLinks"] a,
   [class*="spotlightSharePanel"] a
-):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]):not([class*="cardTrigger"]):not([class*="storyChoice"]):not([class*="officialCarouselDot"]):not([class*="officialCarouselDots"] button) {
+):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]):not([class*="cardTrigger"]):not([class*="storyChoice"]):not([class*="officialCarouselDot"]):not([class*="officialCarouselDots"] button):not(.theme-choice-button):not(.reaction-choice):not(.reaction-menu > summary) {
   box-sizing: border-box !important;
   min-height: var(--tz-content-action-height) !important;
   height: auto !important;

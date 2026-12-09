@@ -19,7 +19,7 @@ export default async function AdminAccountsPage() {
         <section className="welcome settings-welcome">
           <span className="eyebrow">ROYALTY CONTROL CENTRE</span>
           <h1>Member account management</h1>
-          <p>Delete non-administrator accounts and clean up their member data and owned files.</p>
+          <p>Delete non-admin accounts and remove their data and files.</p>
         </section>
         <AdminAccountManager />
       </div>

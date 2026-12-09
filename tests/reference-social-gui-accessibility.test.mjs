@@ -26,6 +26,17 @@ function contrast(foreground, background) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
+test("concise interface copy preserves privacy context and removes the redundant messaging tutorial", () => {
+  const messages = readFileSync(resolve(root, "src/app/home/messages/page.tsx"), "utf8");
+  const people = readFileSync(resolve(root, "src/app/home/people/page.tsx"), "utf8");
+  const group = readFileSync(resolve(root, "src/app/home/groups/[id]/page.tsx"), "utf8");
+  assert.match(messages, /Choose a friend to start chatting/);
+  assert.doesNotMatch(messages, /messages-start-steps|Tap Message on their profile|Choose Voice call or Video call/);
+  assert.match(people, /Only profiles you can view appear/);
+  assert.match(people, /Blocked and muted members are hidden/);
+  assert.match(group, /MEMBERS ONLY/);
+});
+
 test("Unified Liquid Glass theme is the active app theme and leaves Welcome/Login outside scope", () => {
   const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
@@ -136,11 +147,11 @@ test("landscape navigation changes are scoped to the reference Home layout", () 
 });
 
 
-test("Activity discovery rail follows the supplied Suggested groups and Upcoming opportunities design", () => {
-  assert.match(home, /Suggested groups/);
+test("Activity discovery rail keeps concise group and upcoming headings", () => {
+  assert.match(home, /<h2>Groups<\/h2>/);
   assert.match(home, /featuredGroups\.slice\(0, 3\)/);
   assert.match(home, /href="\/home\/groups"/);
-  assert.match(home, /Upcoming opportunities/);
+  assert.match(home, /<h2>Upcoming<\/h2>/);
   assert.match(home, /THE TIZIBANE SPIRIT/);
   assert.doesNotMatch(home, /People you may know/);
 });
@@ -208,7 +219,7 @@ test("Reference Activity dashboard uses live connections, group, message and eve
   const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
   const dashboard = readFileSync(resolve(root, "src/app/home/bolt-dashboard.module.css"), "utf8");
   assert.ok(home.includes("dashboardStyles.hero"));
-  assert.ok(home.includes("Together, we build"));
+  assert.ok(home.includes("Connect and grow."));
   assert.ok(home.includes("acceptedConnectionIds.length"));
   assert.ok(home.includes("groupJoinedCount"));
   assert.ok(home.includes("messageCount"));

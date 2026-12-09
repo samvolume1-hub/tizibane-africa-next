@@ -270,16 +270,13 @@ export default async function PeoplePage({
       <section className="app-main">
         <header className="topbar">
           <Link href="/home" className="back-link">← Community home</Link>
-          <span className="muted">MEMBER DIRECTORY</span>
         </header>
         <div className={`app-content people-directory people-discovery-page ${styles.peopleDiscoveryPage}`}>
           {params.error && <div className="notice" role="alert">{params.error}</div>}
           {params.status && <div className="notice" role="status">{params.status}</div>}
           <section className="people-search-panel people-title-panel" aria-labelledby="find-people-title">
             <div className="people-hero-copy">
-              <span className="people-hero-kicker">Grow your community</span>
               <h1 id="find-people-title">Find people</h1>
-              <p>Meet people and find shared interests.</p>
             </div>
             <form method="get" className="people-search" role="search">
               <label className="people-search-label" htmlFor="people-query">Search people</label>
@@ -327,7 +324,7 @@ export default async function PeoplePage({
                   {section("Other Profiles", "Explore the community", otherProfiles, "There are no additional profiles to show right now.")}
                 </>}
 
-          <p className="people-directory-note">Only profiles you can view appear. Blocked and muted members are excluded.</p>
+          <p className="people-directory-note">Only profiles you can view appear. Blocked and muted members are hidden.</p>
         </div>
       </section>
     </main>
