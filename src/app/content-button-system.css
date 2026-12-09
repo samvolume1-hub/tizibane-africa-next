@@ -19,7 +19,7 @@
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button:not([role="switch"]),
   .btn,
-  a[role="button],
+  a[role="button"],
   [role="button"]:not([role="switch"]),
   [role="menuitem"],
   details > summary,
