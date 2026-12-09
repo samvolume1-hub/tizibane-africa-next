@@ -41,7 +41,7 @@
   [class*="providerActions"] a,
   [class*="platformLinks"] a,
   [class*="spotlightSharePanel"] a
-):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]):not(.cardTrigger):not(.storyChoice):not(.officialCarouselDot):not(.officialCarouselDots button) {
+):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]):not([class*="cardTrigger"]):not([class*="storyChoice"]):not([class*="officialCarouselDot"]):not([class*="officialCarouselDots"] button) {
   box-sizing: border-box !important;
   min-height: var(--tz-content-action-height) !important;
   height: auto !important;
@@ -167,7 +167,7 @@
 ):is(
   .icon-button, .icon-btn, .btn-icon, [data-icon-button="true"], [aria-label]:has(svg),
   .report-dialog-close, .premium-gallery-controls button,
-  .officialCarouselControls button, .carouselControls button
+  [class*="officialCarouselControls"] button, [class*="carouselControls"] button
 ) {
   box-sizing: border-box !important;
   width: 34px !important;
@@ -190,7 +190,7 @@
 
 /* Spotlight carousel dots retain their visible dot while exposing a 44px
    pointer target. The pseudo-element is the visible indicator, not the hitbox. */
-:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) .officialCarouselDots button {
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) [class*="officialCarouselDots"] button {
   display: grid !important;
   place-items: center !important;
   width: 44px !important;
@@ -202,7 +202,7 @@
   border-radius: 50% !important;
   background: transparent !important;
 }
-:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) .officialCarouselDots button::before {
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) [class*="officialCarouselDots"] button::before {
   content: "";
   display: block;
   width: 7px;
@@ -211,7 +211,7 @@
   background: rgba(255,255,255,.56);
   transition: width 220ms ease, background 220ms ease;
 }
-:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) .officialCarouselDots .officialCarouselDotActive::before {
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) [class*="officialCarouselDots"] [class*="officialCarouselDotActive"]::before {
   width: 19px;
   background: #fff;
 }
@@ -226,12 +226,12 @@
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   .btn-block,
   .button-block,
-  .submit,
-  .submitButton,
-  .submitLink,
-  .readMoreButton,
-  .premiumButton,
-  .unavailableStory a,
+  [class*="submit"],
+  [class*="submitButton"],
+  [class*="submitLink"],
+  [class*="readMoreButton"],
+  [class*="premiumButton"],
+  [class*="unavailableStory"] a,
   .premium-wide-button,
   .premium-contact-seller,
   .hero-actions .btn,
@@ -240,9 +240,9 @@
   .message-composer .btn,
   .profile-form-actions .btn,
   .report-dialog-actions .btn,
-  .readerClose,
-  .backToStories,
-  .originalSource
+  [class*="readerClose"],
+  [class*="backToStories"],
+  [class*="originalSource"]
 ) {
   width: 100% !important;
 }
