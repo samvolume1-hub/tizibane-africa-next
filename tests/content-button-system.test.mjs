@@ -37,7 +37,7 @@ test("primary, secondary, tertiary, tab, nested and destructive actions remain d
 test("CSS parses and intentional full-width and card-like controls are preserved", () => {
   const require = createRequire(import.meta.url);
   require("postcss").parse(css);
-  for (const selector of ["[class*=\"submit\"]", "[class*=\"submitButton\"]", "[class*=\"submitLink\"]", "[class*=\"readMoreButton\"]", "[class*=\"premiumButton\"]", ".premium-wide-button", ".premium-contact-seller", ".report-dialog-actions .btn", ".message-composer .btn", ".profile-form-actions .btn"]) {
+  for (const selector of ["button[class*=\"submit\"]", "[class*=\"submitButton\"]", "[class*=\"submitLink\"]", "[class*=\"readMoreButton\"]", "[class*=\"premiumButton\"]", ".premium-wide-button", ".premium-contact-seller", ".report-dialog-actions .btn", ".message-composer .btn", ".profile-form-actions .btn", ".reference-rail-action", ".messages-start-link", ".messages-back-to-chats"]) {
     assert.ok(css.includes(selector), "Missing intentional full-width exception: " + selector);
   }
   for (const selector of ["[class*=\"cardTrigger\"]", "[class*=\"storyChoice\"]", "[class*=\"officialCarouselDots\"] button", ".report-dialog", ".tiz-confirm-dialog"]) {
@@ -55,6 +55,7 @@ test("icon controls and explicitly full-width actions retain intentional geometr
   assert.match(css, /\.icon-button[\s\S]*?width: 34px !important/);
   assert.match(css, /\[data-full-width="true"\][\s\S]*?width: 100% !important/);
   assert.ok(css.includes(".btn-block") && css.includes(".button-block"));
+  assert.match(css, /content-more-submenu[\s\S]*?width: 100% !important/);
 });
 
 test("touch targets, keyboard focus and reduced motion remain accessible", () => {
