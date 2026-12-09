@@ -34,7 +34,7 @@ function findTrigger(menu: HTMLElement): HTMLElement | null {
   );
   return owner?.querySelector<HTMLElement>(
     "button[aria-haspopup], button[aria-expanded='true'], [role='button'][aria-expanded='true']",
-  ) ?? null;
+  ) ?? owner?.querySelector<HTMLElement>("button, [role='button']") ?? null;
 }
 
 function isVisible(menu: HTMLElement): boolean {
