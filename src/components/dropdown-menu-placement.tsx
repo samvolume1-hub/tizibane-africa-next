@@ -56,19 +56,19 @@ function resetPlacement(menu: HTMLElement): void {
 }
 
 function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
+  const trigger = findTrigger(menu);
+  // Menus rendered through portals may live under document.body rather than
+  // inside the app grid. Only manage them when their trigger belongs to TIZIBANE.
+  if (!appRoot.contains(menu) && (!trigger || !appRoot.contains(trigger))) return;
+
   if (!isVisible(menu)) {
     resetPlacement(menu);
     return;
   }
-
-  const trigger = findTrigger(menu);
   if (!trigger) {
     resetPlacement(menu);
     return;
   }
-  // Menus rendered through portals may live under document.body rather than
-  // inside the app grid. Only manage them when their trigger belongs to TIZIBANE.
-  if (!appRoot.contains(menu) && !appRoot.contains(trigger)) return;
 
   const triggerRect = trigger.getBoundingClientRect();
   const before = menu.getBoundingClientRect();
