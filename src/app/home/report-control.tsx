@@ -20,6 +20,8 @@ type Props =
 
 export function ReportControl(props: Props) {
   const reportControlRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [reason, setReason] = useState("");
   const [step, setStep] = useState<1 | 2>(1);
@@ -28,16 +30,31 @@ export function ReportControl(props: Props) {
   const dialogPortalAncestors = [parentPanel?.id, parentPanel?.dataset.portalMenuAncestors].filter(Boolean).join(" ");
 
   function openReport() {
+    const ownerPanel = reportControlRef.current?.closest<HTMLElement>("[data-portal-menu-panel]");
+    const ownerTrigger = ownerPanel?.id
+      ? Array.from(document.querySelectorAll<HTMLElement>("[aria-controls]"))
+          .find((element) => element.getAttribute("aria-controls") === ownerPanel.id) ?? null
+      : null;
+    returnFocusRef.current = ownerTrigger
+      ?? reportControlRef.current?.querySelector<HTMLElement>(".report-menu-trigger")
+      ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     setReason("");
     setStep(1);
     setDialogOpen(true);
   }
 
   function closeReport() {
+    const returnTarget = returnFocusRef.current;
+    returnFocusRef.current = null;
     setDialogOpen(false);
     setReason("");
     setStep(1);
     document.dispatchEvent(new Event("tizibane:close-portal-menus"));
+    if (returnTarget) {
+      window.requestAnimationFrame(() => {
+        if (returnTarget.isConnected) returnTarget.focus();
+      });
+    }
   }
 
   useEffect(() => {
@@ -47,18 +64,45 @@ export function ReportControl(props: Props) {
       setReason("");
       setStep(1);
     };
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      closeReport();
+    const focusableSelector = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
+    const focusDialog = () => {
+      const initialTarget = step === 1
+        ? dialogRef.current?.querySelector<HTMLElement>('input[type="radio"]')
+        : dialogRef.current?.querySelector<HTMLElement>(".report-dialog-actions button:not([disabled])");
+      (initialTarget ?? dialogRef.current?.querySelector<HTMLElement>(focusableSelector) ?? dialogRef.current)?.focus();
+    };
+    const focusFrame = window.requestAnimationFrame(focusDialog);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeReport();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(focusableSelector) ?? []);
+      if (!focusable.length) {
+        event.preventDefault();
+        dialogRef.current?.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("tizibane:close-portal-menus", closeForOverlay);
-    document.addEventListener("keydown", handleEscape);
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
+      window.cancelAnimationFrame(focusFrame);
       document.removeEventListener("tizibane:close-portal-menus", closeForOverlay);
-      document.removeEventListener("keydown", handleEscape);
+      document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [dialogOpen]);
+  }, [dialogOpen, step]);
 
   return (
     <div ref={reportControlRef} className="report-control">
@@ -77,7 +121,7 @@ export function ReportControl(props: Props) {
         <div className="report-dialog-backdrop" data-portal-menu-ancestors={dialogPortalAncestors} onMouseDown={(event) => {
           if (event.target === event.currentTarget) closeReport();
         }}>
-          <section className="report-dialog" role="dialog" aria-modal="true" aria-labelledby="report-dialog-title">
+          <section ref={dialogRef} className="report-dialog" role="dialog" aria-modal="true" aria-labelledby="report-dialog-title" tabIndex={-1}>
             <button className="report-dialog-close" type="button" onClick={closeReport} aria-label="Close report">×</button>
             {step === 1 ? (
               <>
