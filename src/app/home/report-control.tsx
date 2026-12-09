@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { PendingIconButton } from "@/components/pending-icon-button";
+import { PortalDisclosureMenu } from "@/components/portal-disclosure-menu";
 import { reportMember, reportPost } from "./safety-actions";
 
 const reasons = [
@@ -17,50 +19,109 @@ type Props =
   | { kind: "member"; targetId: string; displayName: string };
 
 export function ReportControl(props: Props) {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const reportControlRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [reason, setReason] = useState("");
   const [step, setStep] = useState<1 | 2>(1);
-
   const selectedReason = reasons.find((item) => item.value === reason);
+  const parentPanel = reportControlRef.current?.closest<HTMLElement>("[data-portal-menu-panel]");
+  const dialogPortalAncestors = [parentPanel?.id, parentPanel?.dataset.portalMenuAncestors].filter(Boolean).join(" ");
 
   function openReport() {
-    setMenuOpen(false);
+    const ownerPanel = reportControlRef.current?.closest<HTMLElement>("[data-portal-menu-panel]");
+    const ownerTrigger = ownerPanel?.id
+      ? Array.from(document.querySelectorAll<HTMLElement>("[aria-controls]"))
+          .find((element) => element.getAttribute("aria-controls") === ownerPanel.id) ?? null
+      : null;
+    returnFocusRef.current = ownerTrigger
+      ?? reportControlRef.current?.querySelector<HTMLElement>(".report-menu-trigger")
+      ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     setReason("");
     setStep(1);
     setDialogOpen(true);
   }
 
   function closeReport() {
+    const returnTarget = returnFocusRef.current;
+    returnFocusRef.current = null;
     setDialogOpen(false);
     setReason("");
     setStep(1);
+    document.dispatchEvent(new Event("tizibane:close-portal-menus"));
+    if (returnTarget) {
+      window.requestAnimationFrame(() => {
+        if (returnTarget.isConnected) returnTarget.focus();
+      });
+    }
   }
 
-  return (
-    <div className="report-control">
-      <div className="report-menu-wrap">
-        <button
-          className="report-menu-trigger"
-          type="button"
-          aria-label="More options"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((value) => !value)}
-        >
-          <span aria-hidden="true">•••</span>
-        </button>
-        {menuOpen && (
-          <div className="report-menu-popover">
-            <button type="button" onClick={openReport}>Report</button>
-          </div>
-        )}
-      </div>
+  useEffect(() => {
+    if (!dialogOpen) return;
+    const closeForOverlay = () => {
+      setDialogOpen(false);
+      setReason("");
+      setStep(1);
+    };
+    const focusableSelector = 'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
+    const focusDialog = () => {
+      const initialTarget = step === 1
+        ? dialogRef.current?.querySelector<HTMLElement>('input[type="radio"]')
+        : dialogRef.current?.querySelector<HTMLElement>(".report-dialog-actions button:not([disabled])");
+      (initialTarget ?? dialogRef.current?.querySelector<HTMLElement>(focusableSelector) ?? dialogRef.current)?.focus();
+    };
+    const focusFrame = window.requestAnimationFrame(focusDialog);
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeReport();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(focusableSelector) ?? []);
+      if (!focusable.length) {
+        event.preventDefault();
+        dialogRef.current?.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialogRef.current)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("tizibane:close-portal-menus", closeForOverlay);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.cancelAnimationFrame(focusFrame);
+      document.removeEventListener("tizibane:close-portal-menus", closeForOverlay);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [dialogOpen, step]);
 
-      {dialogOpen && (
-        <div className="report-dialog-backdrop" onMouseDown={(event) => {
+  return (
+    <div ref={reportControlRef} className="report-control">
+      <PortalDisclosureMenu
+        className="report-menu-wrap"
+        triggerClassName="report-menu-trigger"
+        triggerLabel="More options"
+        trigger={<span aria-hidden="true">•••</span>}
+        panelClassName="report-menu-popover"
+        closeOnPanelClick
+      >
+        <button type="button" onClick={openReport}>Report</button>
+      </PortalDisclosureMenu>
+
+      {dialogOpen && typeof document !== "undefined" && createPortal(
+        <div className="report-dialog-backdrop" data-portal-menu-ancestors={dialogPortalAncestors} onMouseDown={(event) => {
           if (event.target === event.currentTarget) closeReport();
         }}>
-          <section className="report-dialog" role="dialog" aria-modal="true" aria-labelledby="report-dialog-title">
+          <section ref={dialogRef} className="report-dialog" role="dialog" aria-modal="true" aria-labelledby="report-dialog-title" tabIndex={-1}>
             <button className="report-dialog-close" type="button" onClick={closeReport} aria-label="Close report">×</button>
             {step === 1 ? (
               <>
@@ -110,7 +171,8 @@ export function ReportControl(props: Props) {
               </>
             )}
           </section>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

@@ -43,7 +43,8 @@ test("navigation overflow is visibly named More while post overflow is named Pos
   assert.match(navigation, /className="tizibane-mobile-link tizibane-mobile-more-trigger"/);
   assert.match(navigation, /<span>\{item.label\}<\/span>/);
   assert.match(layout, /\.tizibane-mobile-more-trigger/);
-  assert.match(postMenu, /aria-label="Post actions" title="Post actions"/);
+  assert.match(postMenu, /triggerLabel="Post actions"/);
+  assert.match(postMenu, /triggerTitle="Post actions"/);
   assert.match(postMenu, /className="content-more-label">Post actions</);
   assert.match(postMenuCss, /\.content-more-label/);
   assert.match(postMenuCss, /min-height: 44px/);

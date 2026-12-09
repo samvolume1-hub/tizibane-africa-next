@@ -382,7 +382,7 @@ test("mobile feed reactions and comment actions preserve usable alignment", () =
   assert.match(middleCss, /\.post-interactions\s*\{[\s\S]*?flex-wrap: wrap !important/);
   assert.match(middleCss, /\.comment-form input\s*\{[\s\S]*?flex: 1 1 0 !important/);
   assert.match(middleCss, /\.comment-form \.text-action\s*\{[\s\S]*?width: 44px !important/);
-  assert.match(middleCss, /\.content-more-panel\s*\{[\s\S]*?calc\(100vw - 40px\)/);
+  assert.match(dropdownCss, /max-width:\s*min\(260px, calc\(100vw - 20px\)\)/);
 });
 
 test("CSS-module action containers are targeted through their emitted class names", () => {
@@ -451,12 +451,12 @@ test("Spotlight submission CTA stays high-contrast in enabled, disabled and focu
 
 
 test("middle content uses compact standard, primary, tab and nested control sizing", () => {
-  assert.match(controlSizingCss, /min-height: 36px !important/);
-  assert.match(controlSizingCss, /min-height: 40px !important/);
   assert.match(controlSizingCss, /min-height: 34px !important/);
+  assert.match(controlSizingCss, /min-height: 36px !important/);
   assert.match(controlSizingCss, /min-height: 32px !important/);
+  assert.match(controlSizingCss, /min-height: 30px !important/);
   assert.match(controlSizingCss, /\[role="tab"\][\s\S]*font-size: 12px !important/);
-  assert.match(controlSizingCss, /\[role="menu"\][\s\S]*min-height: 32px !important/);
+  assert.match(controlSizingCss, /\[role="menu"\][\s\S]*min-height: 30px !important/);
   assert.match(controlSizingCss, /@media \(pointer: coarse\), \(max-width: 600px\)[\s\S]*min-height: 44px !important/);
   assert.match(controlSizingCss, /--tz-control-standard-height:\s*36px/);
   assert.match(controlSizingCss, /--tz-control-prominent-height:\s*40px/);
@@ -466,29 +466,145 @@ test("middle content uses compact standard, primary, tab and nested control sizi
 test("dropdown menus use compact Liquid Glass panels with readable theme-specific text", () => {
   const layoutCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.match(layout, /\.\/reference-layout\.css/);
-  assert.match(dropdownCss, /Final dropdown refinement — compact, quiet Liquid Glass menus/);
+  assert.match(dropdownCss, /TIZIBANE dropdown system — one compact Liquid Glass contract/);
   assert.match(dropdownCss, /\.content-more-panel/);
-  assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 28px\)\)/);
-  assert.match(dropdownCss, /width: 250px !important/);
+  assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 20px\)\)/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
   assert.match(dropdownCss, /color: #f4edf9 !important/);
   assert.match(dropdownCss, /color: #c9bbd8 !important/);
   assert.match(dropdownCss, /min-height: 30px !important/);
-  assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 600px\)/);
+  assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 820px\)/);
   assert.match(dropdownCss, /min-height: 44px !important/);
-  assert.match(dropdownCss, /prefers-reduced-motion|:focus-visible/);
+  assert.match(dropdownCss, /:focus-visible/);
 });
 
 
-test("dropdown refinement loads last and keeps menus compact, readable and touch-safe", () => {
+test("dropdown refinement loads after theme rules and keeps menus compact, readable and touch-safe", () => {
   assert.ok(layout.indexOf("./dropdown-menu-refinement.css") > layout.indexOf("./light-mode-consistency.css"));
   assert.match(dropdownCss, /\.content-more-panel/);
-  assert.match(dropdownCss, /width: 250px !important/);
-  assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 28px\)\)/);
+  assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 20px\)\)/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
   assert.match(dropdownCss, /color: #f4edf9 !important/);
   assert.match(dropdownCss, /color: #c9bbd8 !important/);
   assert.match(dropdownCss, /min-height: 30px !important/);
-  assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 600px\)/);
+  assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 820px\)/);
   assert.match(dropdownCss, /min-height: 44px !important/);
+});
+
+
+test("middle-content controls use the tighter 30/34/36 hierarchy while phones retain touch targets", () => {
+  assert.match(controlSizingCss, /min-height: 34px !important/);
+  assert.match(controlSizingCss, /min-height: 36px !important/);
+  assert.match(controlSizingCss, /min-height: 32px !important/);
+  assert.match(controlSizingCss, /min-height: 30px !important/);
+  assert.match(controlSizingCss, /@media \(pointer: coarse\), \(max-width: 600px\)[\s\S]*?min-height: 44px !important/);
+});
+
+test("dropdown placement flips above low triggers and escapes clipped card containers", () => {
+  const placement = readFileSync(resolve(root, "src/components/dropdown-menu-placement.tsx"), "utf8");
+  const dropdown = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
+  assert.match(layout, /DropdownMenuPlacement/);
+  assert.ok(placement.includes(".content-more-panel"));
+  assert.ok(placement.includes(".person-more-menu"));
+  assert.ok(placement.includes(".report-menu-popover"));
+  const geometry = readFileSync(resolve(root, "src/lib/dropdown-menu-placement-geometry.ts"), "utf8");
+  const portal = readFileSync(resolve(root, "src/components/portal-disclosure-menu.tsx"), "utf8");
+  assert.ok(placement.includes("calculateViewportMenuPlacement"));
+  assert.ok(geometry.includes("availableAbove > availableBelow"));
+  assert.ok(geometry.includes("viewport.offsetTop + topInVisualViewport"));
+  assert.ok(geometry.includes("viewport.offsetLeft + leftInVisualViewport"));
+  assert.ok(portal.includes("createPortal"));
+  assert.ok(portal.includes("document.body"));
+  assert.ok(portal.includes("aria-controls"));
+  assert.ok(portal.includes("data-portal-menu-ancestors"));
+  assert.ok(portal.includes("data-portal-menu-app-owned"));
+  assert.ok(portal.includes("event.key === \"ArrowDown\""));
+  assert.ok(portal.includes("event.stopImmediatePropagation()"));
+  assert.ok(portal.includes("summary, a[href]"));
+  const report = readFileSync(resolve(root, "src/app/home/report-control.tsx"), "utf8");
+  assert.ok(report.includes("createPortal"));
+  assert.ok(report.includes("data-portal-menu-ancestors={dialogPortalAncestors}"));
+  assert.ok(placement.includes("function resetPlacement"));
+  assert.ok(placement.includes("ORIGINAL_MENU_STYLES"));
+  assert.ok(placement.includes("menu.style.setProperty(property, original.value, original.priority)"));
+  assert.ok(placement.includes("menu.scrollHeight"));
+  assert.ok(placement.includes("document.body.querySelectorAll"));
+  assert.ok(placement.includes("appRoot.contains(trigger)"));
+  assert.ok(placement.includes("observer.observe(document.body"));
+  assert.ok(placement.includes('addEventListener("scroll", schedule, true)'));
+  assert.ok(placement.includes('addEventListener("resize", schedule)'));
+  assert.match(dropdown, /\.tz-menu-viewport-positioned[\s\S]*?position: fixed !important/);
+  assert.match(dropdown, /overflow-y: auto !important/);
+  assert.match(dropdown, /body:not\(\.tizibane-call-active\) \.tz-menu-viewport-positioned[\s\S]*?position: fixed !important/);
+  assert.match(dropdown, /html\[data-theme="dark"\][\s\S]*?\.tz-menu-viewport-positioned[\s\S]*?background: rgba\(35, 27, 49, \.98\) !important/);
+  assert.ok(dropdown.includes("max-height: calc(100dvh - 20px)"));
+});
+
+test("dropdown panels and action rows remain compact and readable in both themes", () => {
+  const dropdown = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
+  assert.match(dropdown, /min-height: 30px !important/);
+  assert.ok(dropdown.includes("font: 600 11.5px/1.25 Inter, sans-serif !important"));
+  assert.ok(dropdown.includes('html[data-theme="dark"]'));
+  assert.ok(dropdown.includes("color: #f4edf9 !important"));
+  assert.match(dropdown, /report-menu-trigger[\s\S]*?min-height: 34px !important/);
+  assert.match(dropdown, /html\[data-theme="dark"\][\s\S]*?report-menu-trigger[\s\S]*?color: #f4edf9 !important/);
+  assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?report-menu-trigger[\s\S]*?min-height: 44px !important/);
+  assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?min-height: 44px !important/);
+  assert.match(dropdown, /content-menu-form > label[\s\S]*?display: grid/);
+  assert.match(dropdown, /tz-menu-viewport-positioned \.danger-action[\s\S]*?color: #9c3045 !important/);
+  assert.match(dropdown, /html\[data-theme="dark"\][\s\S]*?tz-menu-viewport-positioned \.danger-action[\s\S]*?color: #ff9cab !important/);
+});
+
+
+test("mobile More destination panel keeps its dedicated bottom-bar placement", () => {
+  const placement = readFileSync(resolve(root, "src/components/dropdown-menu-placement.tsx"), "utf8");
+  const dropdown = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
+  assert.doesNotMatch(placement, /tizibane-mobile-more-panel|tizibane-mobile-nav-menu/);
+  const referenceLayout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.match(referenceLayout, /\.tizibane-mobile-more-panel\s*\{[\s\S]*?position: absolute/);
+  assert.match(referenceLayout, /bottom: calc\(100% \+ 12px\)/);
+  assert.ok(dropdown.includes(".tizibane-mobile-more-panel"));
+  assert.match(dropdown, /@media \(max-width: 820px\)[\s\S]*?min-height: 44px !important/);
+  assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?\.tz-menu-viewport-positioned[\s\S]*?min-height: 44px !important/);
+});
+
+
+test("dropdown placement preserves original inline style priorities and excludes active calls", () => {
+  const placement = readFileSync(resolve(root, "src/components/dropdown-menu-placement.tsx"), "utf8");
+  assert.match(placement, /document\.body\.classList\.contains\("tizibane-call-active"\)/);
+  assert.match(placement, /getPropertyPriority\(property\)/);
+  assert.match(placement, /setProperty\(property, original\.value, original\.priority\)/);
+  assert.match(placement, /"aria-hidden", "data-state", "data-open"/);
+  assert.match(placement, /visualViewport\?\.addEventListener\("resize"/);
+  assert.match(placement, /visualViewport\?\.height/);
+  assert.match(placement, /visualViewport\?\.offsetTop/);
+  assert.match(placement, /visualViewport\?\.offsetLeft/);
+  assert.match(placement, /setProperty\("position", "fixed", "important"\)/);
+  assert.match(placement, /setProperty\("z-index", "12000", "important"\)/);
+  assert.match(placement, /"position", "z-index", "box-sizing", "width"/);
+});
+
+test("legacy in-card dropdown geometry is removed from the shared menu system", () => {
+  const globals = readFileSync(resolve(root, "src/app/globals.css"), "utf8");
+  const middle = readFileSync(resolve(root, "src/app/middle-content-button-sculpting.css"), "utf8");
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const theme = readFileSync(resolve(root, "src/app/theme.css"), "utf8");
+  assert.doesNotMatch(globals, /\.app-layout \.content-more-panel\{position:absolute/);
+  assert.doesNotMatch(globals, /\.app-layout \.people-directory \.person-more-menu/);
+  assert.doesNotMatch(globals, /\.report-menu-popover\{position:absolute/);
+  assert.doesNotMatch(middle, /\.content-more-panel\s*\{/);
+  assert.doesNotMatch(middle, /\.content-more-menu > summary/);
+  assert.doesNotMatch(layout, /person-more-actions\[open\]/);
+  assert.doesNotMatch(theme, /report-menu-trigger/);
+  assert.match(globals, /story-card \.content-more-menu > \.content-more-trigger/);
+  assert.match(layout, /person-more-actions > \.person-more-trigger[\s\S]*?min-height: 34px/);
+  assert.match(layout, /pointer: coarse[\s\S]*?person-more-trigger[\s\S]*?min-height: 44px/);
+});
+
+test("viewport placement max-height is not locked above the measured available space", () => {
+  const dropdown = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
+  assert.match(dropdown, /\.tz-menu-viewport-positioned\s*\{[\s\S]*?position: fixed !important/);
+  assert.match(dropdown, /max-height: calc\(100dvh - 20px\);/);
+  assert.doesNotMatch(dropdown, /max-height: calc\(100dvh - 20px\) !important/);
+  assert.match(dropdown, /The mobile More tray keeps its dedicated bottom-bar anchor/);
 });

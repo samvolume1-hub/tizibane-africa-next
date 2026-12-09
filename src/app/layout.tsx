@@ -17,6 +17,7 @@ import "./light-mode-consistency.css";
 import "./dropdown-menu-refinement.css";
 import "./responsive-navigation-actions.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
+import { DropdownMenuPlacement } from "@/components/dropdown-menu-placement";
 
 const siteUrl = "https://tizibane-africa-next.onrender.com";
 const previewImage = "/images/zfYl72ihl030o9SInNkzfy4-KiVQKN_NSxKvmFQPSJ_TsRvOTWXol0PwR-_i9ylJeocFChP4YecYSB8rj33c-3K7f8Z0MUJOfhDOS1AImcZOaZquQcuhHsjk56tioosY2XbBpKWUkKvAIGTI3NZcPHcvrDD588zSAZrotyamDJB9NUTqtNuOdiGMgZSIFdFi.jpg?v=2";
@@ -66,7 +67,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=Lora:wght@700&family=Manrope:wght@400;500;600;700;800&display=swap" />
       </head>
-      <body>{children}<NotificationSoundListener /></body>
+      <body>{children}<NotificationSoundListener /><DropdownMenuPlacement /></body>
     </html>
   );
 }

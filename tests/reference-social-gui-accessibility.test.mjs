@@ -253,10 +253,14 @@ test("activity composer reserves enough width for its visible Share update actio
   assert.match(layout, /composer-bottom > button\[type="submit"\][\s\S]*?min-width:\s*112px !important/);
 });
 
-test("Find People and member-card More controls have explicit readable theme-aware contrast", () => {
+test("Find People member More trigger and portal panel retain readable theme-aware contrast", () => {
   const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
-  assert.match(layout, /person-more-actions > summary[\s\S]*?color:\s*#302d35 !important/);
-  assert.match(layout, /html\[data-theme="dark"\] \.app-layout \.people-directory \.person-more-actions > summary[\s\S]*?color:\s*#f8f1fb !important/);
+  const dropdownCss = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
+  const portal = readFileSync(resolve(root, "src/components/portal-disclosure-menu.tsx"), "utf8");
+  assert.match(layout, /person-more-actions > \.person-more-trigger[\s\S]*?color:\s*#302d35 !important/);
+  assert.match(layout, /html\[data-theme="dark"\] \.app-layout \.people-directory \.person-more-actions > \.person-more-trigger[\s\S]*?color:\s*#f8f1fb !important/);
+  assert.match(dropdownCss, /html\[data-theme="dark"\][\s\S]*?tz-menu-viewport-positioned[\s\S]*?background:\s*rgba\(35, 27, 49, \.98\)/);
+  assert.match(portal, /data-portal-menu-app-owned/);
   assert.match(layout, /people-title-panel \.people-hero-copy :is\([\s\S]*?color:\s*#302d35 !important/);
 });
 
