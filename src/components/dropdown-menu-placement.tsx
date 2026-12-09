@@ -44,14 +44,26 @@ function isVisible(menu: HTMLElement): boolean {
     rect.width > 0 && rect.height > 0;
 }
 
+function resetPlacement(menu: HTMLElement): void {
+  menu.classList.remove("tz-menu-viewport-positioned");
+  for (const property of [
+    "width", "min-width", "max-width", "left", "right", "top",
+    "bottom", "transform", "max-height",
+  ]) menu.style.removeProperty(property);
+  delete menu.dataset.viewportPlacement;
+}
+
 function placeMenu(menu: HTMLElement): void {
   if (!isVisible(menu)) {
-    menu.classList.remove("tz-menu-viewport-positioned");
+    resetPlacement(menu);
     return;
   }
 
   const trigger = findTrigger(menu);
-  if (!trigger) return;
+  if (!trigger) {
+    resetPlacement(menu);
+    return;
+  }
 
   const triggerRect = trigger.getBoundingClientRect();
   const before = menu.getBoundingClientRect();
@@ -123,19 +135,7 @@ export function DropdownMenuPlacement() {
       document.removeEventListener("scroll", schedule, true);
       window.removeEventListener("resize", schedule);
       if (frame) window.cancelAnimationFrame(frame);
-      root.querySelectorAll<HTMLElement>(".tz-menu-viewport-positioned").forEach((menu) => {
-        menu.classList.remove("tz-menu-viewport-positioned");
-        menu.style.removeProperty("width");
-        menu.style.removeProperty("min-width");
-        menu.style.removeProperty("max-width");
-        menu.style.removeProperty("left");
-        menu.style.removeProperty("right");
-        menu.style.removeProperty("top");
-        menu.style.removeProperty("bottom");
-        menu.style.removeProperty("transform");
-        menu.style.removeProperty("max-height");
-        delete menu.dataset.viewportPlacement;
-      });
+      root.querySelectorAll<HTMLElement>(".tz-menu-viewport-positioned").forEach(resetPlacement);
     };
   }, []);
 
