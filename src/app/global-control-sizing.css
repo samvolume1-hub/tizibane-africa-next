@@ -1,8 +1,10 @@
-/* TIZIBANE — Global Control Sizing Contract, Pass 1: buttons.
-   Loaded last so this contract wins over legacy per-page sizing rules.
+/* TIZIBANE — shared global control sizing foundation.
+   Imported after the centre-column sculpting layer; its high-specificity bridge
+   and final middle-content pass establish the compact centre-column hierarchy.
    Authenticated app only; public Welcome/Login and active Jitsi calls are excluded.
-   Visual sizing is compact on pointer devices, with 44px minimum touch targets
-   on coarse-pointer devices and narrow mobile layouts.
+   Generic shell controls retain the shared 32/36/40px scale, while centre-column
+   actions, tabs and nested menu rows receive their narrower 34/36/32/30px scale.
+   Coarse pointers and narrow screens retain accessible 44px touch targets.
 */
 
 :root {
