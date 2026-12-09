@@ -1117,13 +1117,7 @@ body .app-layout:has(> .tizibane-shell-topbar) .content-more-menu {
   z-index: 5000 !important;
 }
 
-body .app-layout:has(> .tizibane-shell-topbar) .content-more-menu[open] {
-  z-index: 6000 !important;
-}
-
 body:has(.app-layout > .tizibane-shell-topbar) .content-more-panel {
-  position: absolute;
-  z-index: 7000 !important;
   border-color: var(--tz-border);
   border-radius: 13px;
   color: var(--tz-text);
@@ -1513,7 +1507,7 @@ body .app-layout:has(> .tizibane-shell-topbar) .tizibane-page-create:not(:disabl
 .app-layout .people-directory .person-more-actions[open] {
   z-index: 6000 !important;
 }
-.app-layout .people-directory .person-more-actions > summary {
+.app-layout .people-directory .person-more-actions > .person-more-trigger {
   color: #302d35 !important;
   -webkit-text-fill-color: #302d35 !important;
   background: linear-gradient(145deg, #f4edf7, #e5deef) !important;
@@ -1521,38 +1515,18 @@ body .app-layout:has(> .tizibane-shell-topbar) .tizibane-page-create:not(:disabl
   box-shadow: 0 3px 9px rgba(58,52,65,.12), 0 1px 0 rgba(255,255,255,.8) inset !important;
   font-weight: 850 !important;
 }
-.app-layout .people-directory .person-more-actions > summary:hover,
-.app-layout .people-directory .person-more-actions > summary:focus-visible {
+.app-layout .people-directory .person-more-actions > .person-more-trigger:hover,
+.app-layout .people-directory .person-more-actions > .person-more-trigger:focus-visible {
   color: #241b2b !important;
   -webkit-text-fill-color: #241b2b !important;
   background: #e5deef !important;
 }
-.app-layout .people-directory .person-more-menu {
-  z-index: 7000 !important;
-  color: #302d35 !important;
-  background: #fffafd !important;
-  border-color: #c9b8d2 !important;
-}
-html[data-theme="dark"] .app-layout .people-directory .person-more-actions > summary {
+html[data-theme="dark"] .app-layout .people-directory .person-more-actions > .person-more-trigger {
   color: #f8f1fb !important;
   -webkit-text-fill-color: #f8f1fb !important;
   background: linear-gradient(145deg, #57466a, #392d4a) !important;
   border-color: rgba(209,190,233,.35) !important;
 }
-html[data-theme="dark"] .app-layout .people-directory .person-more-menu {
-  color: #f8f1fb !important;
-  background: #2b2238 !important;
-  border-color: rgba(209,190,233,.35) !important;
-}
-html[data-theme="dark"] .app-layout .people-directory .person-more-menu :is(button,a) {
-  color: #f8f1fb !important;
-  -webkit-text-fill-color: #f8f1fb !important;
-}
-html[data-theme="dark"] .app-layout .people-directory .person-more-menu :is(button,a):hover,
-html[data-theme="dark"] .app-layout .people-directory .person-more-menu :is(button,a):focus-visible {
-  background: rgba(167,128,193,.2) !important;
-}
-
 /* Find People headings and empty states: dark foreground on the pale Light Mode panels. */
 .app-layout .people-directory .people-title-panel .people-hero-copy :is(.people-hero-kicker, h1, p),
 .app-layout .people-directory .people-title-panel .people-search-label,
