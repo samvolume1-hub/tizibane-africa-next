@@ -32,7 +32,14 @@
   [class*="notificationsLink"],
   [class*="premiumButton"],
   [class*="readStory"],
-  [class*="submitLink"]
+  [class*="submitLink"],
+  [class*="officialFeatureLink"],
+  [class*="spotlightShareTrigger"],
+  [class*="refreshStatus"],
+  [class*="providerActionDisabled"],
+  [class*="providerActions"] a,
+  [class*="platformLinks"] a,
+  [class*="spotlightSharePanel"] a
 ):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]):not(.btn-block):not(.button-block):not([data-full-width="true"]) {
   box-sizing: border-box !important;
   min-height: var(--tz-content-action-height) !important;
@@ -239,7 +246,14 @@
     a[class*="Action"],
     a[class*="action"],
     a[class*="Button"],
-    a[class*="button"]
+    a[class*="button"],
+    a[class*="officialFeatureLink"],
+    a[class*="spotlightShareTrigger"],
+    a[class*="refreshStatus"],
+    a[class*="providerActionDisabled"],
+    [class*="providerActions"] a,
+    [class*="platformLinks"] a,
+    [class*="spotlightSharePanel"] a
   ):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]) {
     min-height: 44px !important;
   }
