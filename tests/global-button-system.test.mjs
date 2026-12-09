@@ -543,7 +543,7 @@ test("dropdown panels and action rows remain compact and readable in both themes
 });
 
 
-test("mobile destination panels participate in viewport-safe dropdown placement", () => {
+test("mobile More destination panel keeps its dedicated bottom-bar placement", () => {
   const placement = readFileSync(resolve(root, "src/components/dropdown-menu-placement.tsx"), "utf8");
   const dropdown = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
   assert.doesNotMatch(placement, /tizibane-mobile-more-panel|tizibane-mobile-nav-menu/);
