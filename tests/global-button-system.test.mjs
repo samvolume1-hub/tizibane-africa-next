@@ -382,7 +382,7 @@ test("mobile feed reactions and comment actions preserve usable alignment", () =
   assert.match(middleCss, /\.post-interactions\s*\{[\s\S]*?flex-wrap: wrap !important/);
   assert.match(middleCss, /\.comment-form input\s*\{[\s\S]*?flex: 1 1 0 !important/);
   assert.match(middleCss, /\.comment-form \.text-action\s*\{[\s\S]*?width: 44px !important/);
-  assert.match(middleCss, /\.content-more-panel\s*\{[\s\S]*?calc\(100vw - 40px\)/);
+  assert.match(dropdownCss, /max-width:\s*min\(260px, calc\(100vw - 20px\)\)/);
 });
 
 test("CSS-module action containers are targeted through their emitted class names", () => {
