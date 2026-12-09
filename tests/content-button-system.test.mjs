@@ -33,6 +33,12 @@ test("primary, secondary, tertiary, tab, nested and destructive actions remain d
   assert.match(css, /\[data-destructive="true"\][\s\S]*?min-height: var\(--tz-content-nested-height\) !important/);
 });
 
+test("Spotlight and installation CTA links are included even when they are not native buttons", () => {
+  for (const selector of ["officialFeatureLink", "providerActions", "platformLinks", "spotlightSharePanel", "spotlightShareTrigger"]) {
+    assert.ok(css.includes(selector), "Missing explicit CTA coverage for " + selector);
+  }
+});
+
 test("icon controls and explicitly full-width actions retain intentional geometry", () => {
   assert.match(css, /\.icon-button[\s\S]*?width: 34px !important/);
   assert.match(css, /\[data-full-width="true"\][\s\S]*?width: 100% !important/);
