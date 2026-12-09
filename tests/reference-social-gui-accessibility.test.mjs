@@ -258,11 +258,11 @@ test("Find People member More trigger and portal panel retain readable theme-awa
   const peopleCss = readFileSync(resolve(root, "src/app/home/people/people.module.css"), "utf8");
   const dropdownCss = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
   const portal = readFileSync(resolve(root, "src/components/portal-disclosure-menu.tsx"), "utf8");
-  assert.match(peopleCss, /person-more-trigger[\\s\\S]*?color:\\s*#5e4b70/);
-  assert.match(peopleCss, /html\\[data-theme="dark"\\][\\s\\S]*?person-more-trigger[\\s\\S]*?color:\\s*#f1e8f6/);
-  assert.match(dropdownCss, /html\\[data-theme="dark"\\][\\s\\S]*?tz-menu-viewport-positioned[\\s\\S]*?background:\\s*rgba\\(35, 27, 49, \\.98\\)/);
+  assert.match(peopleCss, /person-more-trigger[\s\S]*?color:\s*#5e4b70/);
+  assert.match(peopleCss, /html\[data-theme="dark"\][\s\S]*?person-more-trigger[\s\S]*?color:\s*#f1e8f6/);
+  assert.match(dropdownCss, /html\[data-theme="dark"\][\s\S]*?tz-menu-viewport-positioned[\s\S]*?background:\s*rgba\(35, 27, 49, \.98\)/);
   assert.match(portal, /data-portal-menu-app-owned/);
-  assert.match(layout, /people-title-panel \\.people-hero-copy :is\\([\\s\\S]*?color:\\s*#302d35 !important/);
+  assert.match(layout, /people-title-panel \.people-hero-copy :is\([\s\S]*?color:\s*#302d35 !important/);
 });
 
 test("notification copy remains readable on Light and Dark Mode card surfaces", () => {
