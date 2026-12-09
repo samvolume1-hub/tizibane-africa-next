@@ -317,3 +317,67 @@ body.tizibane-call-active [data-portal-menu-panel],
 body.tizibane-call-active .report-dialog-backdrop {
   display: none !important;
 }
+
+
+/* Report overflow trigger stays a compact icon control; its panel is portaled. */
+body:not(.tizibane-call-active) .app-layout .report-control,
+body:not(.tizibane-call-active) .app-layout .report-menu-wrap {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+body:not(.tizibane-call-active) .app-layout .report-menu-trigger {
+  display: inline-flex !important;
+  box-sizing: border-box !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  border: 1px solid rgba(146, 119, 169, .30) !important;
+  border-radius: 50% !important;
+  color: #59436b !important;
+  -webkit-text-fill-color: #59436b !important;
+  background: rgba(232, 223, 241, .58) !important;
+  font: 750 12px/1 Inter, sans-serif !important;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+body:not(.tizibane-call-active) .app-layout .report-menu-trigger:is(:hover, :focus-visible),
+body:not(.tizibane-call-active) .app-layout .report-menu-wrap[data-open="true"] > .report-menu-trigger {
+  border-color: rgba(157, 119, 193, .58) !important;
+  color: #352344 !important;
+  -webkit-text-fill-color: #352344 !important;
+  background: rgba(218, 202, 235, .82) !important;
+}
+
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .report-menu-trigger {
+  border-color: rgba(183, 157, 216, .34) !important;
+  color: #f4edf9 !important;
+  -webkit-text-fill-color: #f4edf9 !important;
+  background: rgba(79, 62, 101, .52) !important;
+}
+
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .report-menu-trigger:is(:hover, :focus-visible),
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .report-menu-wrap[data-open="true"] > .report-menu-trigger {
+  border-color: rgba(193, 155, 229, .65) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: rgba(111, 83, 143, .76) !important;
+}
+
+body:not(.tizibane-call-active) .app-layout .report-menu-trigger:focus-visible {
+  outline: 3px solid rgba(168, 126, 207, .48) !important;
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse), (max-width: 820px) {
+  body:not(.tizibane-call-active) .app-layout .report-menu-trigger {
+    width: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+}
