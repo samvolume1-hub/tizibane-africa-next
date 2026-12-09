@@ -33,7 +33,7 @@ test("theme toggle keeps the active mode label visible on desktop, tablet and ph
   assert.match(navigation, /theme === "dark" \? "DARK MODE" : "LIGHT MODE"/);
   assert.match(responsive, /\.tizibane-shell-theme-label\s*\{\s*display: block !important/);
   assert.match(responsive, /@media \(max-width: 820px\)[\s\S]*?\.tizibane-shell-theme-label\s*\{[\s\S]*?display: block !important/);
-  assert.match(responsive, /@media \(max-width: 380px\)[\s\S]*?\.tizibane-shell-theme-label\s*\{[\s\S]*?font-size: 7px/);
+  assert.match(responsive, /@media \(max-width: 380px\)[\s\S]*?\.tizibane-shell-theme-label\s*\{[\s\S]*?font-size: 8px/);
   assert.match(responsive, /html\[data-theme="dark"\][\s\S]*?\.tizibane-shell-theme-label/);
   assert.doesNotMatch(responsive, /\.tizibane-shell-theme-label\s*\{\s*display: none/);
   assert.doesNotMatch(layout, /\.tizibane-shell-theme::after\s*\{\s*content:/);
