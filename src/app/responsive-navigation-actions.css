@@ -12,15 +12,15 @@ body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-theme-control {
 
 body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-theme-label {
   display: block !important;
-  color: #6e5d7b;
-  font: 700 8px/1.1 Inter, sans-serif;
+  color: #49345f;
+  font: 800 9px/1.15 Inter, sans-serif;
   letter-spacing: .055em;
   white-space: nowrap;
   pointer-events: none;
 }
 
 html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-theme-label {
-  color: #e0d4f0;
+  color: #f4edff;
 }
 
 body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-more {
@@ -53,7 +53,7 @@ body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-more-label {
 
   body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-theme-label {
     display: block !important;
-    font-size: 7.5px !important;
+    font-size: 8.5px !important;
     line-height: 1.1 !important;
     letter-spacing: .035em !important;
     white-space: nowrap !important;
@@ -85,7 +85,7 @@ body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-more-label {
   }
 
   body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-theme-label {
-    font-size: 7px !important;
+    font-size: 8px !important;
   }
 
   body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-more {
