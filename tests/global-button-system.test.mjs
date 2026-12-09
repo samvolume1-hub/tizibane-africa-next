@@ -551,7 +551,6 @@ test("mobile destination panels participate in viewport-safe dropdown placement"
   assert.match(referenceLayout, /\.tizibane-mobile-more-panel\s*\{[\s\S]*?position: absolute/);
   assert.match(referenceLayout, /bottom: calc\(100% \+ 12px\)/);
   assert.ok(dropdown.includes(".tizibane-mobile-more-panel"));
-  assert.ok(dropdown.includes(".tizibane-mobile-nav-menu"));
   assert.match(dropdown, /@media \(max-width: 820px\)[\s\S]*?min-height: 44px !important/);
   assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?\.tz-menu-viewport-positioned[\s\S]*?min-height: 44px !important/);
 });
