@@ -167,8 +167,7 @@
 ):is(
   .icon-button, .icon-btn, .btn-icon, [data-icon-button="true"], [aria-label]:has(svg),
   .report-dialog-close, .premium-gallery-controls button,
-  .officialCarouselControls button, .carouselControls button,
-  .officialCarouselDots button
+  .officialCarouselControls button, .carouselControls button
 ) {
   box-sizing: border-box !important;
   width: 34px !important;
@@ -187,6 +186,34 @@
 ):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) svg {
   width: 17px !important;
   height: 17px !important;
+}
+
+/* Spotlight carousel dots retain their visible dot while exposing a 44px
+   pointer target. The pseudo-element is the visible indicator, not the hitbox. */
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) .officialCarouselDots button {
+  display: grid !important;
+  place-items: center !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+}
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) .officialCarouselDots button::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(255,255,255,.56);
+  transition: width 220ms ease, background 220ms ease;
+}
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) .officialCarouselDots .officialCarouselDotActive::before {
+  width: 19px;
+  background: #fff;
 }
 
 /* Full-width actions remain full-width only when explicitly requested. */
@@ -288,7 +315,7 @@
   }
   :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
     button, .btn, a[role="button"], [role="button"]
-  ):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"], [aria-label]:has(svg), .report-dialog-close, .premium-gallery-controls button, .officialCarouselControls button, .carouselControls button, .officialCarouselDots button) {
+  ):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"], [aria-label]:has(svg), .report-dialog-close, .premium-gallery-controls button, .officialCarouselControls button, .carouselControls button) {
     width: 44px !important;
     min-width: 44px !important;
     height: 44px !important;
@@ -320,6 +347,10 @@ body:not(.tizibane-call-active) :is(.report-dialog, .tiz-confirm-dialog) :is(
 ):focus-visible {
   outline: 2px solid var(--tz-focus-ring, #8c6bb1) !important;
   outline-offset: 2px !important;
+}
+body:not(.tizibane-call-active) .report-dialog-actions .btn { width: fit-content !important; }
+@media (pointer: coarse), (max-width: 600px) {
+  body:not(.tizibane-call-active) .report-dialog-actions .btn { width: 100% !important; }
 }
 body:not(.tizibane-call-active) .report-dialog-close {
   width: 34px !important;
