@@ -456,7 +456,7 @@ test("middle content uses compact standard, primary, tab and nested control sizi
   assert.match(controlSizingCss, /min-height: 32px !important/);
   assert.match(controlSizingCss, /min-height: 30px !important/);
   assert.match(controlSizingCss, /\[role="tab"\][\s\S]*font-size: 12px !important/);
-  assert.match(controlSizingCss, /\[role="menu"\][\s\S]*min-height: 32px !important/);
+  assert.match(controlSizingCss, /\[role="menu"\][\s\S]*min-height: 30px !important/);
   assert.match(controlSizingCss, /@media \(pointer: coarse\), \(max-width: 600px\)[\s\S]*min-height: 44px !important/);
   assert.match(controlSizingCss, /--tz-control-standard-height:\s*36px/);
   assert.match(controlSizingCss, /--tz-control-prominent-height:\s*40px/);
