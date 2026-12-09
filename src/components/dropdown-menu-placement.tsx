@@ -17,6 +17,11 @@ const MENU_SELECTOR = [
 
 const EDGE_GAP = 8;
 const VIEWPORT_GAP = 10;
+const ORIGINAL_MENU_STYLES = new WeakMap<HTMLElement, Map<string, string>>();
+const POSITIONED_STYLE_PROPERTIES = [
+  "width", "min-width", "max-width", "left", "right", "top",
+  "bottom", "transform", "max-height",
+];
 
 function findTrigger(menu: HTMLElement): HTMLElement | null {
   const details = menu.closest("details");
@@ -48,10 +53,15 @@ function isVisible(menu: HTMLElement): boolean {
 
 function resetPlacement(menu: HTMLElement): void {
   menu.classList.remove("tz-menu-viewport-positioned");
-  for (const property of [
-    "width", "min-width", "max-width", "left", "right", "top",
-    "bottom", "transform", "max-height",
-  ]) menu.style.removeProperty(property);
+  const originalStyles = ORIGINAL_MENU_STYLES.get(menu);
+  if (originalStyles) {
+    for (const property of POSITIONED_STYLE_PROPERTIES) {
+      const originalValue = originalStyles.get(property);
+      if (originalValue) menu.style.setProperty(property, originalValue);
+      else menu.style.removeProperty(property);
+    }
+    ORIGINAL_MENU_STYLES.delete(menu);
+  }
   delete menu.dataset.viewportPlacement;
 }
 
@@ -72,6 +82,12 @@ function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
 
   const triggerRect = trigger.getBoundingClientRect();
   const before = menu.getBoundingClientRect();
+  if (!ORIGINAL_MENU_STYLES.has(menu)) {
+    ORIGINAL_MENU_STYLES.set(
+      menu,
+      new Map(POSITIONED_STYLE_PROPERTIES.map((property) => [property, menu.style.getPropertyValue(property)])),
+    );
+  }
   const viewportWidth = document.documentElement.clientWidth;
   const viewportHeight = window.innerHeight;
   const maxWidth = Math.max(0, viewportWidth - VIEWPORT_GAP * 2);
