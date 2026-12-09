@@ -83,6 +83,14 @@ test("primary button foregrounds meet WCAG AA contrast in both themes", () => {
   assert.ok(contrast("#ffffff", "#6756a0") >= 4.5);
 });
 
+test("small-screen Light Mode More navigation glyph remains visibly rendered", () => {
+  const moreIcon = layoutCss.slice(layoutCss.indexOf("Four-item mobile navigation: Home, Discover, Spotlight, More."));
+  assert.match(moreIcon, /@media \(max-width: 820px\)/);
+  assert.match(moreIcon, /html:not\(\[data-theme="dark"\]\)[\s\S]*?\.tizibane-mobile-more-trigger svg circle\s*\{[^}]*fill: #fff !important/s);
+  assert.match(moreIcon, /\.tizibane-mobile-more-trigger svg\s*\{[^}]*stroke: #fff !important/s);
+  assert.match(moreIcon, /\.tizibane-mobile-more-trigger\s*\{[^}]*background: linear-gradient\(145deg, #9875bd, #694986\) !important/s);
+});
+
 test("right-rail links and primary reference controls retain visible keyboard focus", () => {
   assert.match(css, /\.reference-right-rail a:focus-visible/);
   assert.match(css, /\.reference-top-actions > a:focus-visible/);
