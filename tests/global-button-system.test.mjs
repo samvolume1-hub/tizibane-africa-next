@@ -519,6 +519,8 @@ test("dropdown placement flips above low triggers and escapes clipped card conta
   assert.ok(placement.includes('addEventListener("resize", schedule)'));
   assert.match(dropdown, /\.tz-menu-viewport-positioned[\s\S]*?position: fixed !important/);
   assert.match(dropdown, /overflow-y: auto !important/);
+  assert.match(dropdown, /body:not\(\.tizibane-call-active\) \.tz-menu-viewport-positioned[\s\S]*?position: fixed !important/);
+  assert.match(dropdown, /html\[data-theme="dark"\][\s\S]*?\.tz-menu-viewport-positioned[\s\S]*?background: rgba\(35, 27, 49, \.98\) !important/);
   assert.ok(dropdown.includes("max-height: calc(100dvh - 20px)"));
 });
 
@@ -540,4 +542,5 @@ test("mobile destination panels participate in viewport-safe dropdown placement"
   assert.match(dropdown, /\.tizibane-mobile-more-panel\.tz-menu-viewport-positioned/);
   assert.match(dropdown, /\.tizibane-mobile-nav-menu\.tz-menu-viewport-positioned/);
   assert.match(dropdown, /@media \(max-width: 820px\)[\s\S]*?min-height: 44px !important/);
+  assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?\.tz-menu-viewport-positioned[\s\S]*?min-height: 44px !important/);
 });
