@@ -1146,12 +1146,7 @@ body *{
 /* Small-phone refinement: reclaim space for the actual community content.
    This is layout-only; the existing pink navigation/canvas artwork is untouched. */
 @media (max-width: 820px) {
-  .app-layout {
-    
-    width: 100%;
-    max-width: 100%;
-  }
-  .app-layout > .sidebar {
+    .app-layout > .sidebar {
     width: 64px !important;
     min-width: 0;
     padding: 7px 4px !important;
@@ -3675,7 +3670,7 @@ main > .landing-contacts .landing-contact-panel a {
 .app-layout .community-feature-page > .announcement-hero-card {
   background-image:
     linear-gradient(90deg, rgba(58,52,65, .88) 0%, rgba(58,52,65, .72) 58%, rgba(58,52,65, .56) 100%),
-    url("/images/events-background.webp") !important;
+    url("/images/EVENTS.jpg") !important;
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -3689,79 +3684,9 @@ main > .landing-contacts .landing-contact-panel a {
   text-shadow: none !important;
 }
 
-/* Compact navigation helpers shared by authenticated community pages. */
-.app-page-controls {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 30;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 7px;
-}
 
-.app-page-control {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-width: 74px;
-  min-height: 34px;
-  padding: 7px 11px;
-  border: 1px solid rgba(170, 166, 223, .6);
-  border-radius: 999px;
-  background: rgba(58,52,65, .6);
-  color: rgba(255, 255, 255, .6);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-  opacity: .6;
-  transition: opacity .18s ease, background-color .18s ease, border-color .18s ease;
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-}
 
-.app-page-control span:first-child {
-  font-size: 15px;
-  line-height: .9;
-}
 
-.app-page-control:hover,
-.app-page-control:focus-visible {
-  opacity: 1;
-  background: rgba(58,52,65, .96);
-  border-color: #d9cfdf;
-  color: #ffffff;
-}
-
-.app-page-control:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
-}
-
-@media (max-width: 820px) {
-  .app-page-controls {
-    right: 12px;
-    bottom: 88px;
-  }
-}
-
-@media (max-width: 540px) {
-  .app-page-controls {
-    right: 10px;
-    bottom: 82px;
-    gap: 6px;
-  }
-
-  .app-page-control {
-    min-width: 68px;
-    min-height: 32px;
-    padding: 6px 9px;
-    font-size: 10px;
-  }
-}
 
 /* Use the EVENTS photograph on announcement content cards, matching the announcement hero. */
 .app-layout .community-feature-page .feature-announcement-card,
@@ -3771,7 +3696,7 @@ main > .landing-contacts .landing-contact-panel a {
   background-color:#f4edf3 !important;
   background-image:
     linear-gradient(90deg,rgba(58,52,65,.88) 0%,rgba(58,52,65,.76) 58%,rgba(58,52,65,.66) 100%),
-    url("/images/events-background.webp") !important;
+    url("/images/EVENTS.jpg") !important;
   background-position:center;
   background-size:cover;
   background-repeat:no-repeat;
@@ -3839,65 +3764,6 @@ main > .landing-contacts .landing-contact-panel a {
 }
 
 
-/* Opposite-side logout control: same compact, translucent treatment as Back/Top. */
-.app-logout-controls {
-  position: fixed;
-  left: 18px;
-  bottom: 18px;
-  z-index: 30;
-  display: flex;
-  align-items: flex-end;
-}
-.app-logout-trigger {
-  min-width: 82px;
-}
-.app-logout-confirm {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-  max-width: min(360px, calc(100vw - 36px));
-  padding: 9px;
-  border: 1px solid rgba(170, 166, 223, .6);
-  border-radius: 14px;
-  background: rgba(58,52,65, .92);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 700;
-}
-.app-logout-confirm form {
-  margin: 0;
-}
-.app-logout-confirm .app-page-control {
-  min-width: 48px;
-}
-.app-logout-confirm .app-logout-yes,
-.app-logout-confirm .app-logout-no {
-  opacity: .85;
-}
-.app-logout-confirm .app-logout-yes:hover,
-.app-logout-confirm .app-logout-no:hover,
-.app-logout-confirm .app-logout-yes:focus-visible,
-.app-logout-confirm .app-logout-no:focus-visible {
-  opacity: 1;
-}
-@media (max-width: 820px) {
-  .app-logout-controls {
-    left: 12px;
-    bottom: 88px;
-  }
-}
-@media (max-width: 540px) {
-  .app-logout-controls {
-    left: 10px;
-    bottom: 82px;
-  }
-  .app-logout-confirm {
-    gap: 6px;
-    padding: 8px;
-    font-size: 11px;
-  }
-}
 
 
 /* Login-only request: change entered characters only; preserve fields and all other styling. */
@@ -5011,223 +4877,11 @@ main > .landing-contacts .landing-contact-panel a {
     font-size: 9px !important;
   }
 }
-
-
-
-/* TIZIBANE illustrated navigation — scoped to the authenticated sidebar only. */
-.app-layout > .sidebar.tizibane-illustrated-sidebar {
-  position: sticky !important;
-  top: 0;
-  align-self: start;
-  width: 108px;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 0;
-  overflow: visible;
-  padding: 12px 8px 76px;
-  display: flex;
-  flex-direction: column;
-  background: #fff !important;
-  color: #151515;
-  border-right: 1px solid #ececec;
-  z-index: 20;
-}
-.tizibane-illustrated-sidebar .community-nav-section {
-  display: flex;
-  flex: 1 1 auto;
-  min-height: 0;
-  flex-direction: column;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: #fff !important;
-  color: #171717;
-}
-.tizibane-illustrated-sidebar .community-nav-brand {
-  display: flex;
-  justify-content: center;
-  padding: 2px 0 12px;
-  border-bottom: 1px solid #eeeeee;
-}
-.tizibane-illustrated-sidebar .community-nav-brand .brand {
-  justify-content: center;
-  min-height: 42px;
-  padding: 0;
-  border: 0;
-  color: #171717;
-}
-.tizibane-illustrated-sidebar .community-nav-brand .brand > span:last-child {
-  display: none;
-}
-.tizibane-illustrated-sidebar .community-nav-brand .brand-mark {
-  width: 38px;
-  height: 38px;
-  border: 1px solid #d6b36a;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: none;
-}
-.tizibane-illustrated-sidebar .community-nav-brand .brand-letter {
-  color: #171717;
-  text-shadow: none;
-}
-.tizibane-illustrated-sidebar nav.illustrated-side-nav {
-  display: flex !important;
-  flex: 1 1 auto;
-  min-height: 0;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  margin: 10px 0 0;
-  padding: 2px 0 8px;
-  scrollbar-width: thin;
-  scrollbar-color: #e6d6b1 transparent;
-}
-.tizibane-illustrated-sidebar nav.illustrated-side-nav a {
-  position: relative;
-  display: grid;
-  flex: 0 0 52px;
-  place-items: center;
-  width: 64px;
-  min-height: 52px;
-  padding: 2px;
-  border: 1px solid transparent;
-  border-radius: 15px;
-  background: #fff !important;
-  color: #171717;
-  box-shadow: none;
-  transition: border-color .16s ease, background-color .16s ease, transform .16s ease;
-}
-.tizibane-illustrated-sidebar nav.illustrated-side-nav a:hover,
-.tizibane-illustrated-sidebar nav.illustrated-side-nav a:focus-visible {
-  border-color: #ead8ad;
-  background: #fffdf8 !important;
-  transform: translateY(-1px);
-  outline: none;
-}
-.tizibane-illustrated-sidebar nav.illustrated-side-nav a.active {
-  border-color: #d6b36a;
-  background: #fffaf0 !important;
-  box-shadow: inset 0 0 0 1px #d6b36a22;
-}
-.tizibane-illustrated-sidebar nav.illustrated-side-nav .nav-illustration {
-  display: block;
-  width: 48px;
-  height: 48px;
-  flex: none;
-  background-image: url('/images/tizibane-navigation-3d-sprite.webp');
-  background-repeat: no-repeat;
-  background-size: 48px 624px;
-  background-position-x: center;
-  image-rendering: auto;
-}
-.tizibane-illustrated-sidebar nav.illustrated-side-nav a::after {
-  content: none !important;
-  display: none !important;
-}
-.tizibane-illustrated-sidebar .sidebar-note,
-.tizibane-illustrated-sidebar .sidebar-signout,
-.tizibane-illustrated-sidebar .mobile-bottom-nav {
-  display: none !important;
-}
-.tizibane-illustrated-sidebar .app-logout-controls {
-  position: absolute !important;
-  left: 50% !important;
-  right: auto !important;
-  bottom: 10px !important;
-  transform: translateX(-50%);
-  display: flex;
-  justify-content: center;
-  width: 64px;
-}
-.tizibane-illustrated-sidebar .app-logout-trigger {
-  display: grid;
-  place-items: center;
-  gap: 0;
-  width: 48px;
-  min-width: 48px;
-  min-height: 48px;
-  padding: 0;
-  border: 1px solid #e8e1d3;
-  border-radius: 14px;
-  background: #fff;
-  color: #171717;
-  opacity: 1;
-}
-.tizibane-illustrated-sidebar .app-logout-trigger span:last-child {
-  display: none;
-}
-.tizibane-illustrated-sidebar .app-logout-trigger span:first-child {
-  color: #b58b3f;
-  font-size: 20px;
-}
-.tizibane-illustrated-sidebar .app-logout-confirm {
-  position: absolute;
-  left: calc(100% + 8px);
-  bottom: 0;
-  width: max-content;
-  max-width: min(320px, calc(100vw - 90px));
-  background: #fff;
-  color: #171717;
-  border-color: #e8d7b0;
-  box-shadow: 0 8px 28px #0002;
-}
-.tizibane-illustrated-sidebar .app-logout-confirm .app-page-control {
-  color: #171717;
-  border-color: #e8d7b0;
-  background: #fff;
-}
 @media (max-width: 820px) {
   .app-layout {
     min-height: 100vh;
 
     
-  }
-  .app-layout > .sidebar.tizibane-illustrated-sidebar {
-    position: sticky !important;
-    inset: auto !important;
-    grid-column: 1;
-    grid-row: 1;
-    width: 72px;
-    height: 100vh;
-    height: 100dvh;
-    padding: 8px 4px 72px;
-    border-right: 1px solid #ececec;
-    border-bottom: 0;
-  }
-  .app-layout > .sidebar.tizibane-illustrated-sidebar .community-nav-brand {
-    padding-bottom: 8px;
-  }
-  .tizibane-illustrated-sidebar nav.illustrated-side-nav {
-    display: flex !important;
-    flex-direction: column;
-    overflow-y: auto;
-    overflow-x: hidden;
-    gap: 3px;
-    margin-top: 7px;
-  }
-  .tizibane-illustrated-sidebar nav.illustrated-side-nav a {
-    width: 58px;
-    min-height: 48px;
-    flex-basis: 48px;
-    border-radius: 12px;
-  }
-  .tizibane-illustrated-sidebar nav.illustrated-side-nav .nav-illustration {
-    width: 44px;
-    height: 44px;
-    background-size: 44px 572px;
-  }
-  .tizibane-illustrated-sidebar .app-logout-controls {
-    bottom: 8px !important;
-    width: 56px;
-  }
-  .tizibane-illustrated-sidebar .app-logout-trigger {
-    width: 44px;
-    min-width: 44px;
-    min-height: 44px;
   }
   .app-layout > .app-main {
     grid-column: 2;
@@ -5240,29 +4894,6 @@ main > .landing-contacts .landing-contact-panel a {
   }
 }
 @media (max-width: 540px) {
-  
-  .app-layout > .sidebar.tizibane-illustrated-sidebar {
-    width: 64px;
-    padding: 6px 2px 66px;
-  }
-  .tizibane-illustrated-sidebar nav.illustrated-side-nav a {
-    width: 54px;
-    min-height: 46px;
-    flex-basis: 46px;
-  }
-  .tizibane-illustrated-sidebar nav.illustrated-side-nav .nav-illustration {
-    width: 42px;
-    height: 42px;
-    background-size: 42px 546px;
-  }
-  .tizibane-illustrated-sidebar .app-logout-controls {
-    width: 52px;
-  }
-  .tizibane-illustrated-sidebar .app-logout-trigger {
-    width: 42px;
-    min-width: 42px;
-    min-height: 42px;
-  }
   .app-layout > .app-main .app-content {
     padding: 16px 10px;
   }
@@ -5271,13 +4902,7 @@ main > .landing-contacts .landing-contact-panel a {
 /* Match the desktop grid track to the compact illustration rail. */
 
 /* Keep sprite-cell spacing exact at every viewport size. */
-@media (max-width: 820px) {
-  .tizibane-illustrated-sidebar nav.illustrated-side-nav .nav-illustration {
-    width: 48px !important;
-    height: 48px !important;
-    background-size: 48px 624px !important;
-  }
-}
+
 
 
 
@@ -5376,9 +5001,6 @@ main > .landing-contacts .landing-contact-panel a {
     padding: 4px 12px 6px !important;
     gap: .12em !important;
   }
-  .app-layout .community-home-page .home-welcome-copy .tizibane-welcome-name {
-    font-size: 1.3em !important;
-  }
   /* Save and Cancel: compact, label-hugging controls on small screens only. */
   .app-layout .profile-form-actions {
     flex-direction: row !important;
@@ -5408,10 +5030,6 @@ main > .landing-contacts .landing-contact-panel a {
   }
   .app-layout .profile-form-actions {
     justify-content: flex-end !important;
-  }
-  .app-layout .profile-form-actions .btn {
-    padding: 6px 9px !important;
-    font-size: 9.1px !important;
   }
 }
 
@@ -5649,7 +5267,7 @@ main > .landing-contacts .landing-contact-panel a {
 .app-layout .community-stories-page > .welcome {
   background:
     linear-gradient(105deg, rgba(58,52,65, .76) 0%, rgba(58,52,65, .58) 55%, rgba(58,52,65, .68) 100%),
-    url("/images/community-background.webp") center 42% / cover no-repeat !important;
+    url("/images/laugh.jpg") center 42% / cover no-repeat !important;
   border-color: rgba(255, 255, 255, .34) !important;
 }
 .app-layout .community-stories-page > .welcome,
@@ -5738,25 +5356,6 @@ main > .landing-contacts .landing-contact-panel a {
 .notifications-page .notification-action-button:hover{filter:brightness(1.08);}
 .notifications-page .notification-action-button:disabled{opacity:.7;cursor:wait;}
 
-
-/* LOG OUT CONFIRMATION — enlarge the complete prompt and both tap targets.
-   Desktop: 30% larger. Phones: 40% larger. Keep the existing content and behaviour. */
-.tizibane-illustrated-sidebar .app-logout-confirm {
-  max-width: min(320px, calc((100vw - 90px) / 1.3)) !important;
-  transform: scale(1.3) !important;
-  transform-origin: bottom left !important;
-}
-.tizibane-illustrated-sidebar .app-logout-confirm .app-logout-yes,
-.tizibane-illustrated-sidebar .app-logout-confirm .app-logout-no {
-  touch-action: manipulation !important;
-}
-@media (max-width: 540px) {
-  .tizibane-illustrated-sidebar .app-logout-confirm {
-    max-width: min(320px, calc((100vw - 90px) / 1.4)) !important;
-    transform: scale(1.4) !important;
-    transform-origin: bottom left !important;
-  }
-}
 
 
 /* Welcome contact dropdowns: true black, pure white, and 30% larger. */
@@ -5848,9 +5447,6 @@ main > .landing-contacts .landing-contact-panel a:focus-visible {
   transform: translateX(2px) !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  main > .landing-contacts .landing-contact-panel a {
-    transition: none !important;
-  }
   main > .landing-contacts .landing-contact-panel a:hover,
   main > .landing-contacts .landing-contact-panel a:focus-visible {
     transform: none !important;

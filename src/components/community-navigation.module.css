@@ -502,13 +502,6 @@
     margin-top: 0;
   }
 
-  .secondaryRail .utilityTopLink {
-    width: 100%;
-    margin-top: auto;
-    appearance: none;
-    text-align: left;
-    cursor: pointer;
-  }
 }
 
 
