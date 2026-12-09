@@ -71,6 +71,9 @@ jobs:
       - name: Test Spotlight publication and upload security
         run: npm run test:spotlight-security
 
+      - name: Test all six Spotlight news feed fallbacks and empty-provider handling
+        run: npm run test:spotlight-feed
+
       - name: Test member Spotlight artwork uploads and approval workflow
         run: npm run test:spotlight-member-submissions
 
