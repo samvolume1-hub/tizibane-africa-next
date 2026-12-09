@@ -55,7 +55,7 @@ function resetPlacement(menu: HTMLElement): void {
   delete menu.dataset.viewportPlacement;
 }
 
-function placeMenu(menu: HTMLElement): void {
+function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
   if (!isVisible(menu)) {
     resetPlacement(menu);
     return;
@@ -66,6 +66,9 @@ function placeMenu(menu: HTMLElement): void {
     resetPlacement(menu);
     return;
   }
+  // Menus rendered through portals may live under document.body rather than
+  // inside the app grid. Only manage them when their trigger belongs to TIZIBANE.
+  if (!appRoot.contains(menu) && !appRoot.contains(trigger)) return;
 
   const triggerRect = trigger.getBoundingClientRect();
   const before = menu.getBoundingClientRect();
@@ -113,7 +116,7 @@ export function DropdownMenuPlacement() {
     let frame = 0;
     const update = () => {
       frame = 0;
-      root.querySelectorAll<HTMLElement>(MENU_SELECTOR).forEach(placeMenu);
+      document.body.querySelectorAll<HTMLElement>(MENU_SELECTOR).forEach((menu) => placeMenu(menu, root));
     };
     const schedule = () => {
       if (frame) return;
@@ -121,7 +124,7 @@ export function DropdownMenuPlacement() {
     };
 
     const observer = new MutationObserver(schedule);
-    observer.observe(root, {
+    observer.observe(document.body, {
       subtree: true,
       childList: true,
       attributes: true,
@@ -137,7 +140,10 @@ export function DropdownMenuPlacement() {
       document.removeEventListener("scroll", schedule, true);
       window.removeEventListener("resize", schedule);
       if (frame) window.cancelAnimationFrame(frame);
-      root.querySelectorAll<HTMLElement>(".tz-menu-viewport-positioned").forEach(resetPlacement);
+      document.body.querySelectorAll<HTMLElement>(".tz-menu-viewport-positioned").forEach((menu) => {
+        const trigger = findTrigger(menu);
+        if (root.contains(menu) || (trigger && root.contains(trigger))) resetPlacement(menu);
+      });
     };
   }, []);
 
