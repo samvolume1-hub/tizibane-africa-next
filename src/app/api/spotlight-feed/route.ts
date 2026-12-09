@@ -80,7 +80,7 @@ function decodeXml(value: string) {
 function readTag(xml: string, tag: string) {
   const escapedTag = tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const match = xml.match(new RegExp("<" + escapedTag + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + escapedTag + ">", "i"));
-  return match ? decodeXml(match[1]).replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim() : "";
+  return match ? decodeXml(match[1]).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "";
 }
 
 function safeHttps(value: string) {
@@ -89,8 +89,8 @@ function safeHttps(value: string) {
     if (url.protocol !== "https:" || url.username || url.password) return null;
     if (url.port && url.port !== "443") return null;
     const host = url.hostname.toLowerCase();
-    if (!host || isIP(host.replace(/^\\[|\\]$/g, "")) || host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) return null;
-    if (/^(127\\.|10\\.|192\\.168\\.|169\\.254\\.|0\\.)/.test(host) || /^172\\.(1[6-9]|2\\d|3[01])\\./.test(host) || host === "::1" || host.startsWith("fc") || host.startsWith("fd") || host.startsWith("fe80:")) return null;
+    if (!host || isIP(host.replace(/^\[|\]$/g, "")) || host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) return null;
+    if (/^(127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(host) || /^172\.(1[6-9]|2\d|3[01])\./.test(host) || host === "::1" || host.startsWith("fc") || host.startsWith("fd") || host.startsWith("fe80:")) return null;
     return url.toString();
   } catch {
     return null;
@@ -98,9 +98,9 @@ function safeHttps(value: string) {
 }
 
 function readArticleLink(item: string) {
-  const linkTag = item.match(/<link(?:\\s[^>]*)?>([\\s\\S]*?)<\\/link>/i);
-  const linkAttribute = item.match(/<link\\b[^>]*\\bhref=["']([^"']+)["'][^>]*\\/?\\s*>/i);
-  const guid = item.match(/<guid\\b[^>]*>([\\s\\S]*?)<\\/guid>/i);
+  const linkTag = item.match(/<link(?:\s[^>]*)?>([\s\S]*?)<\/link>/i);
+  const linkAttribute = item.match(/<link\b[^>]*\bhref=["']([^"']+)["'][^>]*\/?\s*>/i);
+  const guid = item.match(/<guid\b[^>]*>([\s\S]*?)<\/guid>/i);
   const candidate = linkTag?.[1] || linkAttribute?.[1] || guid?.[1] || "";
   return safeHttps(decodeXml(candidate.replace(/<[^>]+>/g, "").trim()));
 }
@@ -131,14 +131,14 @@ async function readLimitedText(response: Response) {
 }
 
 function parseFeed(xml: string, providerName: string): FeedItem[] {
-  const entries = [...xml.matchAll(/<(?:item|entry)\\b[^>]*>([\\s\\S]*?)<\\/(?:item|entry)>/gi)]
+  const entries = [...xml.matchAll(/<(?:item|entry)\b[^>]*>([\s\S]*?)<\/(?:item|entry)>/gi)]
     .slice(0, MAX_CANDIDATES);
   return entries.map((match) => {
     const item = match[1];
     const articleUrl = readArticleLink(item);
     const title = readTag(item, "title");
     if (!articleUrl || !title) return null;
-    const sourceTag = item.match(/<source\\b[^>]*>([\\s\\S]*?)<\\/source>/i);
+    const sourceTag = item.match(/<source\b[^>]*>([\s\S]*?)<\/source>/i);
     const source = sourceTag ? decodeXml(sourceTag[1]).replace(/<[^>]+>/g, "").trim() : providerName;
     const description = readTag(item, "description") || readTag(item, "summary") || readTag(item, "content:encoded") || readTag(item, "content");
     const extended = readTag(item, "content:encoded") || readTag(item, "content") || description;
@@ -171,7 +171,7 @@ async function fetchProvider(provider: Provider) {
       return { items: [] as FeedItem[], ok: false };
     }
     const xml = await readLimitedText(response);
-    if (!/<(?:rss|feed|rdf:RDF)\\b/i.test(xml)) {
+    if (!/<(?:rss|feed|rdf:RDF)\b/i.test(xml)) {
       console.warn("[spotlight-feed] provider returned non-feed content", { provider: provider.name, bytes: xml.length });
       return { items: [] as FeedItem[], ok: false };
     }
@@ -218,7 +218,7 @@ function deduplicateAndRank(items: FeedItem[], limit = 8) {
   const seen = new Set<string>();
   return items
     .filter((item) => {
-      const key = item.articleUrl.replace(/\\/$/, "").toLowerCase();
+      const key = item.articleUrl.replace(/\/$/, "").toLowerCase();
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
