@@ -1121,7 +1121,7 @@ body .app-layout:has(> .tizibane-shell-topbar) .content-more-menu[open] {
   z-index: 6000 !important;
 }
 
-body .app-layout:has(> .tizibane-shell-topbar) .content-more-panel {
+body:has(.app-layout > .tizibane-shell-topbar) .content-more-panel {
   position: absolute;
   z-index: 7000 !important;
   border-color: var(--tz-border);
@@ -1132,29 +1132,29 @@ body .app-layout:has(> .tizibane-shell-topbar) .content-more-panel {
   backdrop-filter: blur(20px);
 }
 
-body .app-layout:has(> .tizibane-shell-topbar) .content-more-submenu {
+body:has(.app-layout > .tizibane-shell-topbar) .content-more-submenu {
   border-color: rgba(161,128,171,.20);
   border-radius: 9px;
   background: rgba(239,227,242,.38);
 }
 
-body .app-layout:has(> .tizibane-shell-topbar) .content-more-submenu > summary {
+body:has(.app-layout > .tizibane-shell-topbar) .content-more-submenu > summary {
   color: #674573;
 }
 
-html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .content-more-panel {
+html[data-theme="dark"] body:has(.app-layout > .tizibane-shell-topbar) .content-more-panel {
   border-color: rgba(207,187,232,.25);
   color: #f1eafa;
   background: rgba(40,31,54,.98);
   box-shadow: 0 20px 48px rgba(0,0,0,.48);
 }
 
-html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .content-more-submenu {
+html[data-theme="dark"] body:has(.app-layout > .tizibane-shell-topbar) .content-more-submenu {
   border-color: rgba(207,187,232,.18);
   background: rgba(255,255,255,.045);
 }
 
-html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .content-more-submenu > summary {
+html[data-theme="dark"] body:has(.app-layout > .tizibane-shell-topbar) .content-more-submenu > summary {
   color: #e3c8ee;
 }
 
@@ -2255,33 +2255,7 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tiziba
     max-width: 100% !important;
   }
 
-  /* The report control sits at the foot of each post. Open its menu upward
-     and promote only the active post, so the next post cannot paint over it. */
-  body .app-layout:has(> .tizibane-shell-topbar) .post-card:has(.report-control:has(.report-menu-popover)) {
-    position: relative !important;
-    z-index: 8400 !important;
-    isolation: isolate;
-  }
-
-  body .app-layout:has(> .tizibane-shell-topbar) .report-control:has(.report-menu-popover) {
-    position: relative !important;
-    z-index: 8500 !important;
-  }
-
-  body .app-layout:has(> .tizibane-shell-topbar) .report-menu-popover {
-    top: auto !important;
-    bottom: calc(100% + 8px) !important;
-    right: 0 !important;
-    z-index: 8600 !important;
-    width: min(190px, calc(100vw - 32px)) !important;
-    min-width: 0 !important;
-    max-width: calc(100vw - 32px) !important;
-  }
-
-  body .app-layout:has(> .tizibane-shell-topbar) .report-menu-popover button {
-    min-height: 44px;
-    white-space: normal;
-  }
+  /* Report popovers are portaled to body and use the shared viewport menu contract. */
 
   body .app-layout:has(> .tizibane-shell-topbar) .report-dialog-backdrop {
     position: fixed !important;
