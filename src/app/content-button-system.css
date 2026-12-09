@@ -40,7 +40,7 @@
   [class*="providerActions"] a,
   [class*="platformLinks"] a,
   [class*="spotlightSharePanel"] a
-):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]):not(.btn-block):not(.button-block):not([data-full-width="true"]) {
+):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]) {
   box-sizing: border-box !important;
   min-height: var(--tz-content-action-height) !important;
   height: auto !important;
