@@ -7,10 +7,11 @@ const root = process.cwd();
 const css = readFileSync(resolve(root, "src/app/content-button-system.css"), "utf8");
 const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 
-test("unified content button system is the final authenticated content style layer", () => {
+test("unified content button system is the final app content style layer", () => {
   assert.match(layout, /import "\.\/content-button-system\.css";/);
   assert.ok(layout.indexOf("./content-button-system.css") > layout.indexOf("./responsive-navigation-actions.css"));
-  assert.match(css, /body:not\(\.tizibane-call-active\) \.app-layout\.app-layout > \.app-main\.app-main > \.app-content\.app-content/);
+  assert.match(css, /\.app-layout\.app-layout > \.app-main\.app-main > \.app-content\.app-content/);
+  assert.match(css, /main\[class\*="publicSpotlightPage"\]/);
 });
 
 test("labelled actions use a compact consistent hierarchy", () => {
