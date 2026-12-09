@@ -560,7 +560,7 @@ test("dropdown placement preserves original inline style priorities and excludes
   assert.match(placement, /visualViewport\?\.offsetLeft/);
   assert.match(placement, /setProperty\("position", "fixed", "important"\)/);
   assert.match(placement, /setProperty\("z-index", "12000", "important"\)/);
-  assert.match(placement, /menu.matches("\.tizibane-mobile-nav-menu")/);
+  assert.ok(placement.includes('menu.matches(".tizibane-mobile-nav-menu")'));
   assert.match(placement, /"position", "z-index", "width"/);
 });
 
