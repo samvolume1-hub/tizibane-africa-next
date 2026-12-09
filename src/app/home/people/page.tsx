@@ -12,6 +12,7 @@ import { blockMember } from "../safety-actions";
 import { toggleMemberPreference } from "../member-preference-actions";
 import { ReportControl } from "../report-control";
 import { PendingIconButton } from "@/components/pending-icon-button";
+import { PortalDisclosureMenu } from "@/components/portal-disclosure-menu";
 import { filterDiscoveryPeople, getOtherProfiles, rankDiscoveryPeople } from "@/lib/member-discovery";
 
 type Profile = {
@@ -225,22 +226,25 @@ export default async function PeoplePage({
               {preferences.get(profile.id)?.best_friend ? "★ Best friend" : "☆ Best friend"}
             </PendingIconButton>
           </form>
-          <details className="person-more-actions">
-            <summary>More</summary>
-            <div className="person-more-menu">
-              {areFriends && <form action={endFriendship}><input type="hidden" name="friendship_id" value={friendship!.id} /><input type="hidden" name="query" value={q} /><PendingIconButton className="text-action muted-action" label="Remove friend" pendingLabel="Updating…">Remove friend</PendingIconButton></form>}
-              {outgoingRequest && <form action={cancelFriendRequest}><input type="hidden" name="friendship_id" value={friendship!.id} /><input type="hidden" name="query" value={q} /><PendingIconButton className="text-action muted-action" label="Cancel friend request" pendingLabel="Cancelling…">Cancel request</PendingIconButton></form>}
-              <form action={toggleMemberPreference}>
-                <input type="hidden" name="member_id" value={profile.id} /><input type="hidden" name="preference" value="muted" />
-                <input type="hidden" name="enabled" value={String(!preferences.get(profile.id)?.muted)} />
-                <PendingIconButton className="text-action muted-action" label={preferences.get(profile.id)?.muted ? "Unmute member" : "Mute member"} pendingLabel="Updating…" pressed={Boolean(preferences.get(profile.id)?.muted)}>
-                  {preferences.get(profile.id)?.muted ? "Unmute" : "Mute"}
-                </PendingIconButton>
-              </form>
-              <form action={blockMember}><input type="hidden" name="member_id" value={profile.id} /><PendingIconButton className="text-action muted-action" label="Block member" pendingLabel="Blocking…">Block</PendingIconButton></form>
-              <ReportControl kind="member" targetId={profile.id} displayName={profile.display_name} />
-            </div>
-          </details>
+          <PortalDisclosureMenu
+            className="person-more-actions"
+            triggerClassName="person-more-trigger"
+            triggerLabel="More member actions"
+            trigger="More"
+            panelClassName="person-more-menu"
+          >
+            {areFriends && <form action={endFriendship}><input type="hidden" name="friendship_id" value={friendship!.id} /><input type="hidden" name="query" value={q} /><PendingIconButton className="text-action muted-action" label="Remove friend" pendingLabel="Updating…">Remove friend</PendingIconButton></form>}
+            {outgoingRequest && <form action={cancelFriendRequest}><input type="hidden" name="friendship_id" value={friendship!.id} /><input type="hidden" name="query" value={q} /><PendingIconButton className="text-action muted-action" label="Cancel friend request" pendingLabel="Cancelling…">Cancel request</PendingIconButton></form>}
+            <form action={toggleMemberPreference}>
+              <input type="hidden" name="member_id" value={profile.id} /><input type="hidden" name="preference" value="muted" />
+              <input type="hidden" name="enabled" value={String(!preferences.get(profile.id)?.muted)} />
+              <PendingIconButton className="text-action muted-action" label={preferences.get(profile.id)?.muted ? "Unmute member" : "Mute member"} pendingLabel="Updating…" pressed={Boolean(preferences.get(profile.id)?.muted)}>
+                {preferences.get(profile.id)?.muted ? "Unmute" : "Mute"}
+              </PendingIconButton>
+            </form>
+            <form action={blockMember}><input type="hidden" name="member_id" value={profile.id} /><PendingIconButton className="text-action muted-action" label="Block member" pendingLabel="Blocking…">Block</PendingIconButton></form>
+            <ReportControl kind="member" targetId={profile.id} displayName={profile.display_name} />
+          </PortalDisclosureMenu>
         </div>
       </article>
     );
