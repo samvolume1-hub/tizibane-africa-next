@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { PendingIconButton } from "@/components/pending-icon-button";
+import { PortalDisclosureMenu } from "@/components/portal-disclosure-menu";
 import { reportMember, reportPost } from "./safety-actions";
 
 const reasons = [
@@ -17,15 +18,12 @@ type Props =
   | { kind: "member"; targetId: string; displayName: string };
 
 export function ReportControl(props: Props) {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [reason, setReason] = useState("");
   const [step, setStep] = useState<1 | 2>(1);
-
   const selectedReason = reasons.find((item) => item.value === reason);
 
   function openReport() {
-    setMenuOpen(false);
     setReason("");
     setStep(1);
     setDialogOpen(true);
@@ -39,22 +37,15 @@ export function ReportControl(props: Props) {
 
   return (
     <div className="report-control">
-      <div className="report-menu-wrap">
-        <button
-          className="report-menu-trigger"
-          type="button"
-          aria-label="More options"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((value) => !value)}
-        >
-          <span aria-hidden="true">•••</span>
-        </button>
-        {menuOpen && (
-          <div className="report-menu-popover">
-            <button type="button" onClick={openReport}>Report</button>
-          </div>
-        )}
-      </div>
+      <PortalDisclosureMenu
+        className="report-menu-wrap"
+        triggerClassName="report-menu-trigger"
+        triggerLabel="More options"
+        trigger={<span aria-hidden="true">•••</span>}
+        panelClassName="report-menu-popover"
+      >
+        <button type="button" onClick={openReport}>Report</button>
+      </PortalDisclosureMenu>
 
       {dialogOpen && (
         <div className="report-dialog-backdrop" onMouseDown={(event) => {
