@@ -347,7 +347,7 @@
   }
   :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
     button, .btn, a[role="button"], [role="button"]
-  ):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"], [aria-label]:has(svg), .report-dialog-close, .premium-gallery-controls button, .officialCarouselControls button, .carouselControls button) {
+  ):is(.icon-button, .icon-btn, .btn-icon, .comment-submit-icon, .report-menu-trigger, [data-icon-button="true"], [aria-label]:has(svg), .report-dialog-close, .premium-gallery-controls button, .officialCarouselControls button, .carouselControls button) {
     width: 44px !important;
     min-width: 44px !important;
     height: 44px !important;
