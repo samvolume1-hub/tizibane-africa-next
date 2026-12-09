@@ -37,7 +37,7 @@ function findTrigger(menu: HTMLElement): HTMLElement | null {
   const controlledId = menu.id;
   if (controlledId) {
     const controlled = menu.ownerDocument.querySelector<HTMLElement>(
-      \`[aria-controls="\${CSS.escape(controlledId)}"]\`,
+      "[aria-controls=\"" + CSS.escape(controlledId) + "\"]",
     );
     if (controlled) return controlled;
   }
@@ -113,9 +113,9 @@ function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
   const width = Math.min(Math.max(before.width, 190), maxWidth);
 
   menu.classList.add("tz-menu-viewport-positioned");
-  menu.style.width = \`\${width}px\`;
+  menu.style.width = String(width) + "px";
   menu.style.minWidth = "0";
-  menu.style.maxWidth = \`\${maxWidth}px\`;
+  menu.style.maxWidth = String(maxWidth) + "px";
   menu.style.left = "0";
   menu.style.right = "auto";
   menu.style.top = "0";
@@ -137,11 +137,11 @@ function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
     Math.min(triggerRect.right - width, viewportWidth - width - VIEWPORT_GAP),
   );
 
-  menu.style.left = \`\${left}px\`;
-  menu.style.top = \`\${top}px\`;
+  menu.style.left = String(left) + "px";
+  menu.style.top = String(top) + "px";
   // This inline limit intentionally wins over the CSS fallback so a menu
   // near a viewport edge can use the actual space available on that side.
-  menu.style.maxHeight = \`\${Math.max(0, Math.min(height, viewportHeight - VIEWPORT_GAP * 2))}px\`;
+  menu.style.maxHeight = String(Math.max(0, Math.min(height, viewportHeight - VIEWPORT_GAP * 2))) + "px";
   menu.dataset.viewportPlacement = openAbove ? "top" : "bottom";
 }
 
