@@ -64,6 +64,7 @@ export function PortalDisclosureMenu({
     const handleKeyDown = (event: globalThis.KeyboardEvent) => {
       if (event.key !== "Escape") return;
       event.preventDefault();
+      event.stopImmediatePropagation();
       setOpen(false);
       triggerRef.current?.focus();
     };
@@ -81,17 +82,23 @@ export function PortalDisclosureMenu({
     if (!open || !keyboardOpening.current) return;
     keyboardOpening.current = false;
     panelRef.current?.querySelector<HTMLElement>(
-      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      'button:not([disabled]), summary, a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
     )?.focus();
   }, [open]);
 
   function handleTriggerKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
-    if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
+    if (event.key === "ArrowDown" && !open) {
+      event.preventDefault();
+      keyboardOpening.current = true;
+      setOpen(true);
+      return;
+    }
+    if (event.key === "Enter" || event.key === " ") {
       keyboardOpening.current = !open;
     }
     if (event.key === "Tab" && open && !event.shiftKey) {
       const first = panelRef.current?.querySelector<HTMLElement>(
-        'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        'button:not([disabled]), summary, a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
       );
       if (first) {
         event.preventDefault();
@@ -118,7 +125,6 @@ export function PortalDisclosureMenu({
         className={triggerClassName}
         aria-label={triggerLabel}
         title={triggerTitle}
-        aria-haspopup="true"
         aria-expanded={open}
         aria-controls={panelId}
         onKeyDown={handleTriggerKeyDown}
