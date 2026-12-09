@@ -1,0 +1,85 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { calculateViewportMenuPlacement } from "../src/lib/dropdown-menu-placement-geometry.ts";
+
+const viewport = { offsetLeft: 0, offsetTop: 0, width: 390, height: 844 };
+const trigger = { top: 100, right: 350, bottom: 140, left: 300, width: 50 };
+
+test("keeps a normal menu below its trigger and caps its width", () => {
+  const result = calculateViewportMenuPlacement({ trigger, naturalWidth: 420, naturalHeight: 180, viewport });
+  assert.equal(result.side, "bottom");
+  assert.equal(result.width, 260);
+  assert.equal(result.left, 90);
+  assert.equal(result.top, 148);
+  assert.equal(result.maxHeight, 180);
+});
+
+test("flips a menu above a low trigger when the space above is larger", () => {
+  const result = calculateViewportMenuPlacement({
+    trigger: { ...trigger, top: 760, bottom: 800 },
+    naturalWidth: 220, naturalHeight: 200, viewport,
+  });
+  assert.equal(result.side, "top");
+  assert.equal(result.top, 552);
+  assert.equal(result.maxHeight, 200);
+});
+
+test("constrains tall menus to the larger available side without leaving the viewport", () => {
+  const result = calculateViewportMenuPlacement({
+    trigger: { ...trigger, top: 390, bottom: 410 },
+    naturalWidth: 240, naturalHeight: 900, viewport: { ...viewport, height: 800 },
+  });
+  assert.equal(result.side, "bottom");
+  assert.equal(result.maxHeight, 372);
+  assert.equal(result.top, 418);
+  assert.ok(result.top >= 10);
+  assert.ok(result.top + result.maxHeight <= 790);
+});
+
+test("converts visual viewport coordinates back to layout viewport CSS coordinates", () => {
+  const result = calculateViewportMenuPlacement({
+    trigger: { top: 500, right: 320, bottom: 540, left: 280, width: 40 },
+    naturalWidth: 300, naturalHeight: 200,
+    viewport: { offsetLeft: 60, offsetTop: 120, width: 300, height: 500 },
+  });
+  assert.equal(result.side, "top");
+  assert.equal(result.left, 70);
+  assert.equal(result.top, 292);
+  assert.ok(result.left >= 70);
+  assert.ok(result.top >= 130);
+  assert.ok(result.left + result.width <= 350);
+  assert.ok(result.top + result.maxHeight <= 610);
+});
+
+test("keeps an off-screen trigger from pushing its menu outside the visible viewport", () => {
+  const result = calculateViewportMenuPlacement({
+    trigger: { ...trigger, top: 900, bottom: 940 },
+    naturalWidth: 240, naturalHeight: 700, viewport: { ...viewport, height: 600 },
+  });
+  assert.equal(result.side, "top");
+  assert.equal(result.maxHeight, 580);
+  assert.equal(result.top, 10);
+  assert.ok(result.top + result.maxHeight <= 590);
+});
+
+test("uses a narrower cap for report menus and adapts minimum width to tiny screens", () => {
+  const report = calculateViewportMenuPlacement({
+    trigger, naturalWidth: 320, naturalHeight: 80, viewport, minWidth: 150, maxWidth: 190,
+  });
+  assert.equal(report.width, 190);
+  const tiny = calculateViewportMenuPlacement({
+    trigger, naturalWidth: 200, naturalHeight: 80,
+    viewport: { offsetLeft: 0, offsetTop: 0, width: 180, height: 360 },
+    minWidth: 190, maxWidth: 260,
+  });
+  assert.equal(tiny.width, 160);
+  assert.equal(tiny.left, 10);
+});
+
+test("supports centered alignment for a navigation menu trigger", () => {
+  const result = calculateViewportMenuPlacement({
+    trigger: { top: 700, right: 220, bottom: 740, left: 170, width: 50 },
+    naturalWidth: 240, naturalHeight: 100, viewport, alignment: "center",
+  });
+  assert.equal(result.left, 75);
+});
