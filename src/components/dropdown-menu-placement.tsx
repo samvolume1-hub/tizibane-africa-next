@@ -149,6 +149,9 @@ export function DropdownMenuPlacement() {
     let frame = 0;
     const update = () => {
       frame = 0;
+      if (document.body.classList.contains("tizibane-call-active")) {
+        document.dispatchEvent(new Event("tizibane:close-portal-menus"));
+      }
       const appRoot = document.querySelector<HTMLElement>(".app-layout");
       if (!appRoot) {
         document.body.querySelectorAll<HTMLElement>(".tz-menu-viewport-positioned").forEach(resetPlacement);
