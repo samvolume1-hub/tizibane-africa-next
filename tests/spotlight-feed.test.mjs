@@ -7,7 +7,7 @@ import {
   isRelevantSpotlightStory,
   isRecentSpotlightStory,
   deduplicateSpotlightStories,
-} from "../src/app/api/spotlight-feed/route.ts";
+} from "../src/lib/spotlight-feed-core.ts";
 
 const story = (title, articleUrl, publishedAt = "2026-12-08T10:00:00Z", summary = "") => ({
   title, source: "Test Publisher", publishedAt, summary, extendedSummary: summary, articleUrl,
