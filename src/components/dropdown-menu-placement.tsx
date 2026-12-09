@@ -71,12 +71,12 @@ function placeMenu(menu: HTMLElement): void {
   menu.style.transform = "none";
 
   const measured = menu.getBoundingClientRect();
-  const naturalHeight = measured.height;
+  const naturalHeight = Math.max(measured.height, menu.scrollHeight);
   const below = Math.max(0, viewportHeight - triggerRect.bottom - EDGE_GAP - VIEWPORT_GAP);
   const above = Math.max(0, triggerRect.top - EDGE_GAP - VIEWPORT_GAP);
   const openAbove = naturalHeight > below && above > below;
   const available = openAbove ? above : below;
-  const height = Math.min(naturalHeight, Math.max(96, available));
+  const height = Math.min(naturalHeight, Math.max(0, available));
   const top = openAbove
     ? Math.max(VIEWPORT_GAP, triggerRect.top - height - EDGE_GAP)
     : Math.min(viewportHeight - VIEWPORT_GAP - height, triggerRect.bottom + EDGE_GAP);
@@ -87,7 +87,7 @@ function placeMenu(menu: HTMLElement): void {
 
   menu.style.left = `${left}px`;
   menu.style.top = `${top}px`;
-  menu.style.maxHeight = `${Math.max(96, Math.min(height, viewportHeight - VIEWPORT_GAP * 2))}px`;
+  menu.style.maxHeight = `${Math.max(0, Math.min(height, viewportHeight - VIEWPORT_GAP * 2))}px`;
   menu.dataset.viewportPlacement = openAbove ? "top" : "bottom";
 }
 
