@@ -16,7 +16,7 @@
 }
 
 /* One predictable, content-hugging base for labelled controls. */
-body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   button:not([role="switch"]),
   .btn,
   a[role="button"],
@@ -53,7 +53,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 }
 
 /* Primary actions are only slightly more prominent—not oversized. */
-body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   .btn-primary,
   .button-primary,
   .primary-button,
@@ -71,7 +71,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 }
 
 /* Secondary actions stay lighter and a touch smaller. */
-body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   .btn-secondary,
   .button-secondary,
   .feature-secondary-button,
@@ -86,7 +86,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 }
 
 /* Text actions remain quiet links, not filled pills. */
-body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   button.text-action,
   .text-action
 ) {
@@ -101,7 +101,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 }
 
 /* Tabs are compact navigation controls with a clear selected state retained. */
-body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   [role="tab"],
   .tab,
   [class*="tabButton"],
@@ -118,7 +118,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 }
 
 /* Nested menu rows and compact row actions use the smallest visual scale. */
-body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   [role="menu"],
   [role="group"],
   [class*="dropdown-menu"],
@@ -133,7 +133,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   font-weight: 600 !important;
 }
 
-body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   .dangerSmall,
   [class*="dangerSmall"],
   [data-size="compact"],
@@ -153,12 +153,12 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 }
 
 /* Icon-only controls retain their compact square silhouette. */
-body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   button,
   .btn,
   a[role="button"],
   [role="button"]
-):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
+):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"], [aria-label]:has(svg)) {
   box-sizing: border-box !important;
   width: 34px !important;
   min-width: 34px !important;
@@ -168,7 +168,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   flex: 0 0 34px !important;
   border-radius: 9px !important;
 }
-body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   button,
   .btn,
   a[role="button"],
@@ -179,18 +179,18 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 }
 
 /* Full-width actions remain full-width only when explicitly requested. */
-body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   button,
   .btn,
   a[role="button"],
   [role="button"]
 )[data-full-width="true"],
-body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(.btn-block, .button-block) {
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(.btn-block, .button-block) {
   width: 100% !important;
 }
 
 /* Restrained feedback; semantic colours and selected/disabled styling survive. */
-body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   button,
   .btn,
   a[role="button"],
@@ -201,7 +201,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 ):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([aria-busy="true"]):hover {
   filter: brightness(1.025);
 }
-body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   button,
   .btn,
   a[role="button"],
@@ -213,7 +213,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   outline: 2px solid var(--tz-focus-ring, #8c6bb1) !important;
   outline-offset: 2px !important;
 }
-body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   button,
   .btn,
   a[role="button"],
@@ -228,7 +228,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 
 /* Touch target enlargement is independent of the compact visual language. */
 @media (pointer: coarse), (max-width: 600px) {
-  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
     button:not([role="switch"]),
     .btn,
     a[role="button"],
@@ -243,14 +243,14 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   ):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]) {
     min-height: 44px !important;
   }
-  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
     [role="tab"], .tab, [class*="tabButton"], [class*="TabButton"]
   ) {
     min-height: 44px !important;
   }
-  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
     button, .btn, a[role="button"], [role="button"]
-  ):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
+  ):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"], [aria-label]:has(svg)) {
     width: 44px !important;
     min-width: 44px !important;
     height: 44px !important;
@@ -259,9 +259,20 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   }
 }
 
+
+/* Native upload controls are buttons too; keep their label chips compact. */
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) input[type="file"]::file-selector-button {
+  min-height: 30px;
+  margin-inline-end: 8px;
+  padding: 6px 9px;
+  border-radius: 8px;
+  font: 600 11.5px/1.2 Inter, sans-serif;
+  cursor: pointer;
+}
+
 /* Keep the app's motion accessible. */
 @media (prefers-reduced-motion: reduce) {
-  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
     button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"]
   ) {
     transition-duration: 0.01ms !important;
