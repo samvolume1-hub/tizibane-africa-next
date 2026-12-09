@@ -32,6 +32,8 @@ test("primary, secondary, tertiary, tab, nested and destructive actions remain d
   assert.match(css, /\[role="tab"\][\s\S]*?min-height: var\(--tz-content-tab-height\) !important/);
   assert.match(css, /\[role="menu"\][\s\S]*?min-height: var\(--tz-content-nested-height\) !important/);
   assert.match(css, /\[data-destructive="true"\][\s\S]*?min-height: var\(--tz-content-nested-height\) !important/);
+  assert.ok(css.includes("[class*=\"dangerButton\"]") && css.includes("[class*=\"secondaryButton\"]"));
+  assert.match(css, /confirmActions[\s\S]*?flex: 0 0 auto !important/);
 });
 
 test("CSS parses and intentional full-width and card-like controls are preserved", () => {
