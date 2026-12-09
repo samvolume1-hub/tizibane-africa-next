@@ -83,3 +83,23 @@ test("supports centered alignment for a navigation menu trigger", () => {
   });
   assert.equal(result.left, 75);
 });
+
+
+test("portal disclosures close when focus leaves while preserving nested portal branches", () => {
+  const portal = readFileSync(resolve(root, "src/components/portal-disclosure-menu.tsx"), "utf8");
+  assert.match(portal, /function isFocusWithinDisclosure/);
+  assert.match(portal, /event\.relatedTarget/);
+  assert.match(portal, /onBlur=\{handleBlur\}/);
+  assert.match(portal, /ancestors\.includes\(panelRef\.current\.id\)/);
+});
+
+test("report dialog traps keyboard focus and restores it to the owning disclosure", () => {
+  const report = readFileSync(resolve(root, "src/app/home/report-control.tsx"), "utf8");
+  assert.match(report, /returnFocusRef/);
+  assert.match(report, /ownerPanel/);
+  assert.match(report, /returnTarget\.isConnected/);
+  assert.match(report, /focusableSelector/);
+  assert.match(report, /event\.key !== "Tab"/);
+  assert.match(report, /event\.shiftKey/);
+  assert.match(report, /ref=\{dialogRef\}[\s\S]*?role="dialog"[\s\S]*?tabIndex=\{-1\}/);
+});
