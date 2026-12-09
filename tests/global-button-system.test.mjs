@@ -451,10 +451,10 @@ test("Spotlight submission CTA stays high-contrast in enabled, disabled and focu
 
 
 test("middle content uses compact standard, primary, tab and nested control sizing", () => {
-  assert.match(controlSizingCss, /min-height: 36px !important/);
-  assert.match(controlSizingCss, /min-height: 40px !important/);
   assert.match(controlSizingCss, /min-height: 34px !important/);
+  assert.match(controlSizingCss, /min-height: 36px !important/);
   assert.match(controlSizingCss, /min-height: 32px !important/);
+  assert.match(controlSizingCss, /min-height: 30px !important/);
   assert.match(controlSizingCss, /\[role="tab"\][\s\S]*font-size: 12px !important/);
   assert.match(controlSizingCss, /\[role="menu"\][\s\S]*min-height: 32px !important/);
   assert.match(controlSizingCss, /@media \(pointer: coarse\), \(max-width: 600px\)[\s\S]*min-height: 44px !important/);
@@ -491,4 +491,37 @@ test("dropdown refinement loads last and keeps menus compact, readable and touch
   assert.match(dropdownCss, /min-height: 30px !important/);
   assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 600px\)/);
   assert.match(dropdownCss, /min-height: 44px !important/);
+});
+
+
+test("middle-content controls use the tighter 30/34/36 hierarchy while phones retain touch targets", () => {
+  assert.match(controlSizingCss, /min-height: 34px !important/);
+  assert.match(controlSizingCss, /min-height: 36px !important/);
+  assert.match(controlSizingCss, /min-height: 32px !important/);
+  assert.match(controlSizingCss, /min-height: 30px !important/);
+  assert.match(controlSizingCss, /@media \\(pointer: coarse\\), \\(max-width: 600px\\)[\\s\\S]*?min-height: 44px !important/);
+});
+
+test("dropdown placement flips above low triggers and escapes clipped card containers", () => {
+  const placement = readFileSync(resolve(root, "src/components/dropdown-menu-placement.tsx"), "utf8");
+  const dropdown = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
+  assert.match(placement, /\.content-more-panel/);
+  assert.match(placement, /\.person-more-menu/);
+  assert.match(placement, /\.report-menu-popover/);
+  assert.match(placement, /naturalHeight > below && above > below/);
+  assert.match(placement, /positioned/);
+  assert.match(placement, /addEventListener\("scroll", schedule, true\)/);
+  assert.match(placement, /addEventListener\("resize", schedule\)/);
+  assert.match(dropdown, /\.tz-menu-viewport-positioned[\\s\\S]*?position: fixed !important/);
+  assert.match(dropdown, /overflow-y: auto !important/);
+  assert.match(dropdown, /max-height: min\\(250px, calc\\(100vh - 20px\\)\\)|max-height: calc\\(100dvh - 20px\\)/);
+});
+
+test("dropdown panels and action rows remain compact and readable in both themes", () => {
+  const dropdown = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
+  assert.match(dropdown, /min-height: 30px !important/);
+  assert.match(dropdown, /font: 600 11\.5px\\/1\.25 Inter, sans-serif !important/);
+  assert.match(dropdown, /html\\[data-theme="dark"\\]/);
+  assert.match(dropdown, /color: #f4edf9 !important/);
+  assert.match(dropdown, /@media \\(pointer: coarse\\), \\(max-width: 600px\\)[\\s\\S]*?min-height: 44px !important/);
 });
