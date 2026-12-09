@@ -1,0 +1,143 @@
+"use client";
+
+import { useEffect } from "react";
+
+const MENU_SELECTOR = [
+  ".content-more-panel",
+  ".person-more-menu",
+  ".report-menu-popover",
+  "[role='menu']",
+  "[class*='dropdown-menu']",
+  "[class*='DropdownMenu']",
+  "[class*='menu-panel']",
+  "[class*='MenuPanel']",
+].join(",");
+
+const EDGE_GAP = 8;
+const VIEWPORT_GAP = 10;
+
+function findTrigger(menu: HTMLElement): HTMLElement | null {
+  const details = menu.closest("details");
+  const summary = details?.querySelector<HTMLElement>(":scope > summary");
+  if (summary) return summary;
+
+  const controlledId = menu.id;
+  if (controlledId) {
+    const controlled = menu.ownerDocument.querySelector<HTMLElement>(
+      `[aria-controls="${CSS.escape(controlledId)}"]`,
+    );
+    if (controlled) return controlled;
+  }
+
+  const owner = menu.closest(
+    ".report-control, [data-dropdown-root], [data-menu-root], .person-more-actions",
+  );
+  return owner?.querySelector<HTMLElement>(
+    "button[aria-haspopup], button[aria-expanded='true'], [role='button'][aria-expanded='true']",
+  ) ?? null;
+}
+
+function isVisible(menu: HTMLElement): boolean {
+  const style = window.getComputedStyle(menu);
+  const rect = menu.getBoundingClientRect();
+  return style.display !== "none" && style.visibility !== "hidden" &&
+    rect.width > 0 && rect.height > 0;
+}
+
+function placeMenu(menu: HTMLElement): void {
+  if (!isVisible(menu)) {
+    menu.classList.remove("tz-menu-viewport-positioned");
+    return;
+  }
+
+  const trigger = findTrigger(menu);
+  if (!trigger) return;
+
+  const triggerRect = trigger.getBoundingClientRect();
+  const before = menu.getBoundingClientRect();
+  const viewportWidth = document.documentElement.clientWidth;
+  const viewportHeight = window.innerHeight;
+  const maxWidth = Math.max(0, viewportWidth - VIEWPORT_GAP * 2);
+  const width = Math.min(Math.max(before.width, 190), maxWidth);
+
+  menu.classList.add("tz-menu-viewport-positioned");
+  menu.style.width = `${width}px`;
+  menu.style.minWidth = "0";
+  menu.style.maxWidth = `${maxWidth}px`;
+  menu.style.left = "0";
+  menu.style.right = "auto";
+  menu.style.top = "0";
+  menu.style.bottom = "auto";
+  menu.style.transform = "none";
+
+  const measured = menu.getBoundingClientRect();
+  const naturalHeight = measured.height;
+  const below = Math.max(0, viewportHeight - triggerRect.bottom - EDGE_GAP - VIEWPORT_GAP);
+  const above = Math.max(0, triggerRect.top - EDGE_GAP - VIEWPORT_GAP);
+  const openAbove = naturalHeight > below && above > below;
+  const available = openAbove ? above : below;
+  const height = Math.min(naturalHeight, Math.max(96, available));
+  const top = openAbove
+    ? Math.max(VIEWPORT_GAP, triggerRect.top - height - EDGE_GAP)
+    : Math.min(viewportHeight - VIEWPORT_GAP - height, triggerRect.bottom + EDGE_GAP);
+  const left = Math.max(
+    VIEWPORT_GAP,
+    Math.min(triggerRect.right - width, viewportWidth - width - VIEWPORT_GAP),
+  );
+
+  menu.style.left = `${left}px`;
+  menu.style.top = `${top}px`;
+  menu.style.maxHeight = `${Math.max(96, Math.min(height, viewportHeight - VIEWPORT_GAP * 2))}px`;
+  menu.dataset.viewportPlacement = openAbove ? "top" : "bottom";
+}
+
+export function DropdownMenuPlacement() {
+  useEffect(() => {
+    const root = document.querySelector<HTMLElement>(".app-layout");
+    if (!root) return;
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      root.querySelectorAll<HTMLElement>(MENU_SELECTOR).forEach(placeMenu);
+    };
+    const schedule = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+
+    const observer = new MutationObserver(schedule);
+    observer.observe(root, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ["open", "hidden", "aria-expanded", "class"],
+    });
+
+    document.addEventListener("scroll", schedule, true);
+    window.addEventListener("resize", schedule);
+    schedule();
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("scroll", schedule, true);
+      window.removeEventListener("resize", schedule);
+      if (frame) window.cancelAnimationFrame(frame);
+      root.querySelectorAll<HTMLElement>(".tz-menu-viewport-positioned").forEach((menu) => {
+        menu.classList.remove("tz-menu-viewport-positioned");
+        menu.style.removeProperty("width");
+        menu.style.removeProperty("min-width");
+        menu.style.removeProperty("max-width");
+        menu.style.removeProperty("left");
+        menu.style.removeProperty("right");
+        menu.style.removeProperty("top");
+        menu.style.removeProperty("bottom");
+        menu.style.removeProperty("transform");
+        menu.style.removeProperty("max-height");
+        delete menu.dataset.viewportPlacement;
+      });
+    };
+  }, []);
+
+  return null;
+}
