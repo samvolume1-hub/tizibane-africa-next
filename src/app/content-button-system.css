@@ -19,6 +19,7 @@
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   button:not([role="switch"]),
   .btn,
+  .text-action,
   a[role="button"],
   [role="button"]:not([role="switch"]),
   [role="menuitem"],
