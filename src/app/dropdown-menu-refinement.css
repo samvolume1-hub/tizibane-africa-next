@@ -4,15 +4,12 @@
    provides a fallback without overriding that measured limit. */
 
 body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .content-more-panel,
   .content-more-menu [role="menu"],
   [role="menu"],
   [class*="dropdown-menu"],
   [class*="DropdownMenu"],
   [class*="menu-panel"],
-  [class*="MenuPanel"],
-  .person-more-menu,
-  .report-menu-popover
+  [class*="MenuPanel"]
 ),
 body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
   .tizibane-mobile-more-panel
@@ -34,15 +31,12 @@ body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
 }
 
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .content-more-panel,
   .content-more-menu [role="menu"],
   [role="menu"],
   [class*="dropdown-menu"],
   [class*="DropdownMenu"],
   [class*="menu-panel"],
-  [class*="MenuPanel"],
-  .person-more-menu,
-  .report-menu-popover
+  [class*="MenuPanel"]
 ),
 html[data-theme="dark"] body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
   .tizibane-mobile-more-panel
@@ -54,15 +48,12 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .tz-menu-viewport-positi
 }
 
 body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .content-more-panel,
   .content-more-menu [role="menu"],
   [role="menu"],
   [class*="dropdown-menu"],
   [class*="DropdownMenu"],
   [class*="menu-panel"],
-  [class*="MenuPanel"],
-  .person-more-menu,
-  .report-menu-popover
+  [class*="MenuPanel"]
 ) :is(button, a, [role="menuitem"], .content-menu-file, label),
 body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
   .tizibane-mobile-more-panel
@@ -88,15 +79,12 @@ body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
 }
 
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .content-more-panel,
   .content-more-menu [role="menu"],
   [role="menu"],
   [class*="dropdown-menu"],
   [class*="DropdownMenu"],
   [class*="menu-panel"],
-  [class*="MenuPanel"],
-  .person-more-menu,
-  .report-menu-popover
+  [class*="MenuPanel"]
 ) :is(button, a, [role="menuitem"], .content-menu-file, label),
 html[data-theme="dark"] body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
   .tizibane-mobile-more-panel
@@ -110,15 +98,12 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .tz-menu-viewport-positi
 }
 
 body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .content-more-panel,
   .content-more-menu [role="menu"],
   [role="menu"],
   [class*="dropdown-menu"],
   [class*="DropdownMenu"],
   [class*="menu-panel"],
-  [class*="MenuPanel"],
-  .person-more-menu,
-  .report-menu-popover
+  [class*="MenuPanel"]
 ) :is(button, a, [role="menuitem"], .content-menu-file, label):is(:hover, :focus-visible),
 body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
   .tizibane-mobile-more-panel
@@ -132,15 +117,12 @@ body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
 }
 
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .content-more-panel,
   .content-more-menu [role="menu"],
   [role="menu"],
   [class*="dropdown-menu"],
   [class*="DropdownMenu"],
   [class*="menu-panel"],
-  [class*="MenuPanel"],
-  .person-more-menu,
-  .report-menu-popover
+  [class*="MenuPanel"]
 ) :is(button, a, [role="menuitem"], .content-menu-file, label):is(:hover, :focus-visible),
 html[data-theme="dark"] body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
   .tizibane-mobile-more-panel
@@ -154,15 +136,12 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .tz-menu-viewport-positi
 }
 
 body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .content-more-panel,
   .content-more-menu [role="menu"],
   [role="menu"],
   [class*="dropdown-menu"],
   [class*="DropdownMenu"],
   [class*="menu-panel"],
-  [class*="MenuPanel"],
-  .person-more-menu,
-  .report-menu-popover
+  [class*="MenuPanel"]
 ) :is(p, small, .hint, .helper-text, [class*="hint"], [class*="help"]) {
   margin: 3px 2px !important;
   color: #695d76 !important;
@@ -170,15 +149,12 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
 }
 
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content :is(
-  .content-more-panel,
   .content-more-menu [role="menu"],
   [role="menu"],
   [class*="dropdown-menu"],
   [class*="DropdownMenu"],
   [class*="menu-panel"],
-  [class*="MenuPanel"],
-  .person-more-menu,
-  .report-menu-popover
+  [class*="MenuPanel"]
 ) :is(p, small, .hint, .helper-text, [class*="hint"], [class*="help"]) {
   color: #c9bbd8 !important;
   -webkit-text-fill-color: #c9bbd8 !important;
@@ -199,16 +175,13 @@ body:not(.tizibane-call-active) .tz-menu-viewport-positioned {
 
 @media (pointer: coarse), (max-width: 820px) {
   body:not(.tizibane-call-active) .app-layout .app-content :is(
-    .content-more-panel,
-    .content-more-menu [role="menu"],
+      .content-more-menu [role="menu"],
     [role="menu"],
     [class*="dropdown-menu"],
     [class*="DropdownMenu"],
     [class*="menu-panel"],
     [class*="MenuPanel"],
-    .person-more-menu,
-    .report-menu-popover
-  ) :is(button, a, [role="menuitem"], .content-menu-file, label),
+      ) :is(button, a, [role="menuitem"], .content-menu-file, label),
   body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
     .tizibane-mobile-more-panel
   ) :is(
