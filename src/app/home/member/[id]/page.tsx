@@ -100,7 +100,7 @@ export default async function MemberProfilePage({
       <section className="app-main">
         <header className="topbar">
           <Link href="/home/people" className="back-link">← Back to people</Link>
-          <span className="muted">MEMBER PROFILE</span>
+          
         </header>
         <div className="app-content member-profile-page">
           {notices.error && <div className="notice" role="alert">{notices.error}</div>}
@@ -124,11 +124,11 @@ export default async function MemberProfilePage({
           </section>
           {profile.bio && <section className="member-profile-bio"><span className="eyebrow">ABOUT</span><p>{profile.bio}</p></section>}
           <div className="feed-heading member-profile-feed-heading">
-            <div><span className="eyebrow">POSTS</span><h2>{isOwnProfile ? "Your posts" : "Posts by " + profile.display_name}</h2></div>
+            <div><span className="eyebrow">POSTS</span><h2>Posts</h2></div>
             <span className="muted">{posts.length} shown</span>
           </div>
           {postResult.error ? <div className="module"><h3>Posts are temporarily unavailable</h3><p>Please refresh in a moment.</p></div> : posts.length === 0 ? (
-            <div className="empty-state"><div className="empty-symbol">✦</div><h3>No posts yet.</h3><p>Posts shared with you will appear here.</p></div>
+            <div className="empty-state"><div className="empty-symbol">✦</div><h3>No posts yet.</h3><p></p></div>
           ) : <div className="feed-list member-profile-posts">
             {posts.map((post) => {
               const postComments = commentGroups.get(post.id) ?? [];
