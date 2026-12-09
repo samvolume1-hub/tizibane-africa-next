@@ -517,6 +517,13 @@ test("dropdown placement flips above low triggers and escapes clipped card conta
   assert.ok(portal.includes("document.body"));
   assert.ok(portal.includes("aria-controls"));
   assert.ok(portal.includes("data-portal-menu-ancestors"));
+  assert.ok(portal.includes("data-portal-menu-app-owned"));
+  assert.ok(portal.includes("event.key === \"ArrowDown\""));
+  assert.ok(portal.includes("event.stopImmediatePropagation()"));
+  assert.ok(portal.includes("summary, a[href]"));
+  const report = readFileSync(resolve(root, "src/app/home/report-control.tsx"), "utf8");
+  assert.ok(report.includes("createPortal"));
+  assert.ok(report.includes("data-portal-menu-ancestors={dialogPortalAncestors}"));
   assert.ok(placement.includes("function resetPlacement"));
   assert.ok(placement.includes("ORIGINAL_MENU_STYLES"));
   assert.ok(placement.includes("menu.style.setProperty(property, original.value, original.priority)"));
@@ -539,6 +546,9 @@ test("dropdown panels and action rows remain compact and readable in both themes
   assert.ok(dropdown.includes("font: 600 11.5px/1.25 Inter, sans-serif !important"));
   assert.ok(dropdown.includes('html[data-theme="dark"]'));
   assert.ok(dropdown.includes("color: #f4edf9 !important"));
+  assert.match(dropdown, /report-menu-trigger[\\s\\S]*?min-height: 34px !important/);
+  assert.match(dropdown, /html\\[data-theme="dark"\\][\\s\\S]*?report-menu-trigger[\\s\\S]*?color: #f4edf9 !important/);
+  assert.match(dropdown, /@media \\(pointer: coarse\\), \\(max-width: 820px\\)[\\s\\S]*?report-menu-trigger[\\s\\S]*?min-height: 44px !important/);
   assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?min-height: 44px !important/);
 });
 
