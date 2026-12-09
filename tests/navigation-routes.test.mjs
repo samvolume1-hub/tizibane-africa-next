@@ -150,11 +150,12 @@ test("FUNZONE remains nested under Activity and retains its real Events destinat
   const activity = navigationGroups[0].items.find((item) => item.key === "home");
   const funzone = activity?.children?.find((item) => item.key === "events");
   const page = readFileSync(resolve(root, "src/app/home/events/page.tsx"), "utf8");
+  const groupPage = readFileSync(resolve(root, "src/app/home/groups/[id]/page.tsx"), "utf8");
   const dashboard = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
   assert.equal(funzone?.label, "FUNZONE");
   assert.equal(funzone?.href, "/home/events");
   assert.match(page, /<h1[^>]*>FUNZONE<\/h1>/);
   assert.match(page, /Create activity/);
   assert.match(dashboard, /<strong>Activities<\/strong>/);
-  assert.match(page, /MEMBERS ONLY/);
+  assert.match(groupPage, /MEMBERS ONLY/);
 });
