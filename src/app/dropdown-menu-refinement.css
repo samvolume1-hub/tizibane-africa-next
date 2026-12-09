@@ -265,6 +265,31 @@ body:not(.tizibane-call-active) .content-more-panel .content-menu-form {
   padding: 2px 0 8px !important;
 }
 
+body:not(.tizibane-call-active) .content-more-panel .content-menu-form > label {
+  display: grid;
+  gap: 5px;
+  color: #51435d;
+  font: 550 11px/1.35 Inter, sans-serif;
+}
+
+html[data-theme="dark"] body:not(.tizibane-call-active) .content-more-panel .content-menu-form > label {
+  color: #eee5f5;
+}
+
+body:not(.tizibane-call-active) .content-more-panel .content-menu-file {
+  display: grid;
+  gap: 6px;
+}
+
+body:not(.tizibane-call-active) .content-more-panel .content-menu-form > p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+body:not(.tizibane-call-active) .content-more-panel .content-more-submenu > summary::-webkit-details-marker {
+  display: none;
+}
+
 body:not(.tizibane-call-active) .content-more-panel .content-menu-form :is(input:not([type="hidden"]), select, textarea) {
   box-sizing: border-box;
   width: 100%;
