@@ -43,6 +43,7 @@ export function ReportControl(props: Props) {
         triggerLabel="More options"
         trigger={<span aria-hidden="true">•••</span>}
         panelClassName="report-menu-popover"
+        closeOnPanelClick
       >
         <button type="button" onClick={openReport}>Report</button>
       </PortalDisclosureMenu>
