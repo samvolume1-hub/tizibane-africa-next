@@ -17,7 +17,7 @@ export default async function SettingsPage() {
       <section className="app-main">
         <header className="topbar">
           <Link href="/home" className="back-link">← Community home</Link>
-          <span className="muted">SETTINGS</span>
+          
         </header>
         <div className="app-content settings-page">
           <section className="welcome settings-welcome">
