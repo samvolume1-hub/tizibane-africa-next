@@ -57,7 +57,7 @@ export default async function StoriesPage({ searchParams }: { searchParams: Prom
       <section className="app-main">
         <header className="topbar"><Link href="/home" className="back-link">← Community home</Link><span className="muted">COMMUNITY STORIES</span></header>
         <div className="app-content community-stories-page reference-stories-page">
-          <section className="welcome stories-intro"><div><span className="eyebrow"></span><h1>Stories</h1><p></p></div><span className="stories-intro-mark" aria-hidden="true">✦</span></section>
+          <section className="welcome stories-intro"><div><h1>Stories</h1></div><span className="stories-intro-mark" aria-hidden="true">✦</span></section>
           {params.updated && <div className="notice" role="status">Your story has been updated.</div>}
           {params.deleted && <div className="notice" role="status">Your story has been deleted from TIZIBANE.</div>}
           {params.cleanup && <div className="notice" role="alert">Your story change was saved, but an old photo could not be cleared from storage. Please contact support.</div>}
