@@ -1,13 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
 const layoutCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
-const palette = readFileSync(resolve(root, "src/app/approved-palette-overrides.css"), "utf8");
 const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
 const stories = readFileSync(resolve(root, "src/app/home/stories/page.tsx"), "utf8");
 const navigationCss = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
@@ -31,7 +30,7 @@ test("Unified Liquid Glass theme is the active app theme and leaves Welcome/Logi
   const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
   assert.match(layout, /liquid-glass-theme\.css/);
-  assert.doesNotMatch(layout, /soft-3d-lavender\.css|approved-palette-overrides\.css/);
+  assert.doesNotMatch(layout, /approved-palette-overrides\.css|illustrated-navigation-fix\.css|navigation-labels\.css|soft-3d-lavender\.css/);
   assert.match(theme, /\.app-layout/);
   assert.doesNotMatch(theme, /\.tizibane-landing|\.login-page|\.auth-page/);
 });
@@ -297,16 +296,34 @@ test("obsolete sidebar profile card and dropdown styling are completely removed"
   assert.ok(styles.includes(".tizibane-mobile-more-panel"));
   assert.ok(styles.includes(".tizibane-shell-avatar"));
 });
-test("My Profile route and all five mobile destinations remain available", () => {
+test("My Profile remains in More while the four mobile destinations stay available", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const navItems = readFileSync(resolve(root, "src/components/navigation-items.ts"), "utf8");
-  assert.match(navigation, /href="\/home\/profile"/);
-  assert.match(navigation, /<nav className="tizibane-mobile-bar" aria-label="Mobile navigation">/);
+  const barStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
+  const barEnd = navigation.indexOf("</nav>", barStart);
+  const bar = navigation.slice(barStart, barEnd);
+  const more = navigation.slice(navigation.indexOf('id="tizibane-more-destinations"'));
+  assert.ok(barStart >= 0 && barEnd > barStart);
+  assert.match(bar, /tizibane-mobile-more-trigger/);
+  assert.ok(navItems.includes('label: "Home"'));
+  assert.ok(navItems.includes('label: "Discover"'));
+  assert.ok(navItems.includes('label: "Spotlight"'));
+  assert.ok(navItems.includes('label: "More"'));
+  assert.ok(more.includes('href="/home/profile"'));
+  assert.ok(more.includes("<span>My Profile</span>"));
   assert.ok(navigation.includes("mobileNavigationItems.map"));
-  assert.ok(navItems.includes('label: "Profile"'));
-  assert.ok(navItems.includes('href: "/home/profile"'));
-  assert.doesNotMatch(navigation, /tizibane-profile-destination|tizibane-profile-menu|profileOpen/);
 });
+test("superseded unimported global stylesheets are deleted rather than left as dead CSS systems", () => {
+  for (const filename of [
+    "approved-palette-overrides.css",
+    "illustrated-navigation-fix.css",
+    "navigation-labels.css",
+    "soft-3d-lavender.css",
+  ]) {
+    assert.equal(existsSync(resolve(root, "src/app", filename)), false, filename + " is obsolete and unimported");
+  }
+});
+
 test("profile repair pass 1 centres desktop search and gives theme switching a high-contrast glass control", () => {
   const toolbar = layoutCss.slice(layoutCss.lastIndexOf("Profile repair — pass 1"));
   assert.match(toolbar, /grid-template-columns: minmax\(190px, 1fr\) minmax\(0, 600px\) minmax\(190px, 1fr\)/);
@@ -433,14 +450,21 @@ test("Profile page top header tab uses pure-black text in both themes", () => {
 });
 
 
-test("Activity and Spotlight remain dropdown destinations on mobile, not orphaned links", () => {
+test("mobile More panel retains secondary destinations while Spotlight stays a direct bottom destination", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  assert.match(navigation, /tizibane-mobile-nav-trigger/);
-  assert.match(navigation, /tizibane-mobile-nav-menu/);
-  assert.match(navigation, /aria-label={item\.key === "home" \? "Activity menu" : "Spotlight menu"}/);
+  const navItems = readFileSync(resolve(root, "src/components/navigation-items.ts"), "utf8");
+  const barStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
+  const barEnd = navigation.indexOf("</nav>", barStart);
+  const bar = navigation.slice(barStart, barEnd);
+  const more = navigation.slice(navigation.indexOf('id="tizibane-more-destinations"'));
+  assert.match(bar, /aria-label="More destinations"/);
+  assert.match(bar, /tizibane-mobile-more-trigger/);
+  assert.match(more, /className="tizibane-mobile-more-panel"/);
+  assert.ok(navItems.includes('label: "Activity"'));
+  assert.ok(navItems.includes('label: "SPOTLIGHT"'));
+  assert.ok(navItems.includes('label: "Spotlight"'));
+  assert.ok(more.includes('className="tizibane-mobile-account-group"'));
 });
-
-
 test("sidebar member identity and My Profile OPEN panel are removed at source and style level", () => {
   const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
