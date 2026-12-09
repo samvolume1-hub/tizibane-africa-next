@@ -408,3 +408,15 @@ body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .repor
     min-height: 44px !important;
   }
 }
+
+
+/* Destructive member and post actions remain visibly distinct in both themes. */
+body:not(.tizibane-call-active) .tz-menu-viewport-positioned .danger-action {
+  color: #9c3045 !important;
+  -webkit-text-fill-color: #9c3045 !important;
+}
+
+html[data-theme="dark"] body:not(.tizibane-call-active) .tz-menu-viewport-positioned .danger-action {
+  color: #ff9cab !important;
+  -webkit-text-fill-color: #ff9cab !important;
+}
