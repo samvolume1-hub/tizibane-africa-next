@@ -360,7 +360,7 @@ body:not(.tizibane-call-active) :is(.report-dialog, .tiz-confirm-dialog) :is(
 }
 body:not(.tizibane-call-active) .report-dialog-actions .btn { width: fit-content !important; }
 @media (pointer: coarse), (max-width: 600px) {
-  body:not(.tizibane-call-active) .report-dialog-actions .btn { width: 100% !important; }
+  body:not(.tizibane-call-active) .report-dialog .report-dialog-actions .btn { width: 100% !important; }
 }
 body:not(.tizibane-call-active) .report-dialog-close {
   width: 34px !important;
