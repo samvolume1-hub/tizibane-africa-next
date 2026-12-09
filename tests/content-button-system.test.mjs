@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { createRequire } from "node:module";
 
 const root = process.cwd();
 const css = readFileSync(resolve(root, "src/app/content-button-system.css"), "utf8");
@@ -53,7 +54,7 @@ test("Spotlight and installation CTA links are included even when they are not n
 test("icon controls and explicitly full-width actions retain intentional geometry", () => {
   assert.match(css, /\.icon-button[\s\S]*?width: 34px !important/);
   assert.match(css, /\[data-full-width="true"\][\s\S]*?width: 100% !important/);
-  assert.match(css, /\.btn-block, \.button-block/);
+  assert.ok(css.includes(".btn-block") && css.includes(".button-block"));
 });
 
 test("touch targets, keyboard focus and reduced motion remain accessible", () => {
