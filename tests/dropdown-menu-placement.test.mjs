@@ -103,3 +103,11 @@ test("report dialog traps keyboard focus and restores it to the owning disclosur
   assert.match(report, /event\.shiftKey/);
   assert.match(report, /ref=\{dialogRef\}[\s\S]*?role="dialog"[\s\S]*?tabIndex=\{-1\}/);
 });
+
+
+test("report confirmation overlays portal menus without leaking into active calls", () => {
+  const dropdown = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
+  assert.match(dropdown, /\.tz-menu-viewport-positioned\s*\{[\s\S]*?z-index:\s*12000 !important/);
+  assert.match(dropdown, /body:not\(\.tizibane-call-active\) \.report-dialog-backdrop\s*\{[\s\S]*?z-index:\s*13000 !important/);
+  assert.match(dropdown, /body\.tizibane-call-active \.report-dialog-backdrop\s*\{[\s\S]*?display:\s*none !important/);
+});
