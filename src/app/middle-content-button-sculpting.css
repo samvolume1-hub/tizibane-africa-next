@@ -620,13 +620,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
     margin-left: 0 !important;
   }
 
-  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .content-more-panel {
-    right: 0 !important;
-    left: auto !important;
-    width: min(320px, calc(100vw - 40px)) !important;
-    max-width: calc(100vw - 40px) !important;
-  }
-
   /* Long action labels wrap cleanly rather than push the content sideways. */
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
     button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"],
@@ -648,10 +641,6 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   }
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .post-author .content-more-menu {
     margin-left: auto !important;
-  }
-  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .content-more-menu > summary {
-    min-width: 44px !important;
-    min-height: 44px !important;
   }
 }
 
