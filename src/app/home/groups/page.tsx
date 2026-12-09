@@ -40,11 +40,9 @@ export default async function GroupsPage({searchParams}:{searchParams:Promise<{e
  let pending:Pending[]=[];if(managedIds.length){const {data}=await supabase.from("group_members").select("group_id,user_id").in("group_id",managedIds).eq("status","pending");pending=(data??[]) as Pending[]}
  const pendingIds=[...new Set(pending.map(p=>p.user_id))];let pendingProfiles:Profile[]=[];if(pendingIds.length){const {data}=await supabase.from("profiles").select("id,display_name,handle").in("id",pendingIds);pendingProfiles=(data??[]) as Profile[]}
  const profileById=new Map(pendingProfiles.map(p=>[p.id,p])),groupById=new Map(groups.map(g=>[g.id,g]));
- return <main className={`app-layout groups-page ${styles.scope} ${editorial.editorial}`}><CommunityNavigation active="groups" /><section className="app-main"><header className="topbar"><Link href="/home" className="back-link">← Home</Link><span className="muted">TIZIBANE GROUPS</span></header><div className="app-content"><section className={editorial.editorialHero} aria-labelledby="groups-title">
+ return <main className={`app-layout groups-page ${styles.scope} ${editorial.editorial}`}><CommunityNavigation active="groups" /><section className="app-main"><header className="topbar"><Link href="/home" className="back-link">← Home</Link></header><div className="app-content"><section className={editorial.editorialHero} aria-labelledby="groups-title">
   <div className={editorial.editorialIntro}>
-   <span className={editorial.kicker}>TIZIBANE GROUPS</span>
    <h1 id="groups-title">Groups</h1>
-   <p></p>
    <div className={editorial.heroActions}><a className={editorial.createAction} href="#create-group">✦ &nbsp; Create group</a><a className={editorial.exploreAction} href="#discover-groups">⌕ &nbsp; Explore groups</a></div>
   </div>
   <div className={editorial.editorialMainImage}><img src="/images/connct%20with%20friends.jpg" alt="Friends enjoying time together" fetchPriority="high"/></div>
