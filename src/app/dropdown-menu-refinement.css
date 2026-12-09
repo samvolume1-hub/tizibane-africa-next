@@ -338,6 +338,13 @@ body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .conte
   }
 }
 
+/* The report confirmation dialog must sit above every 12,000-layer portal menu. */
+body:not(.tizibane-call-active) .report-dialog-backdrop {
+  position: fixed !important;
+  z-index: 13000 !important;
+  isolation: isolate;
+}
+
 body.tizibane-call-active [data-portal-menu-panel],
 body.tizibane-call-active .report-dialog-backdrop {
   display: none !important;
