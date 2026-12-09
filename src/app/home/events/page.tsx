@@ -143,7 +143,7 @@ export default async function EventsPage({
 
           <section id="event-create" className="module-section events-create-section">
             <div className="section-title-row">
-              <div><span className="eyebrow">MAKE IT HAPPEN</span><h2>Create a Funzone activity</h2></div>
+              <div><span className="eyebrow">MAKE IT HAPPEN</span><h2>Create activity</h2></div>
             </div>
             <form action={createEvent} className="module-form">
               <TimezoneOffsetField />
@@ -194,14 +194,14 @@ export default async function EventsPage({
           </section>
 
           <div className="feed-heading">
-            <div><span className="eyebrow">Coming up</span><h2>Upcoming in Funzone</h2></div>
+            <div><span className="eyebrow">Coming up</span><h2>Upcoming</h2></div>
             <span className="muted">{events.length} activities</span>
           </div>
 
           {error ? (
             <div className="module"><h3>FUNZONE is temporarily unavailable</h3><p>Please refresh in a moment.</p></div>
           ) : events.length === 0 ? (
-            <div className="empty-state"><div className="empty-symbol">◇</div><h3>Nothing in Funzone yet.</h3><p>Create a Funzone activity and invite people.</p></div>
+            <div className="empty-state"><div className="empty-symbol">◇</div><h3>No activities yet.</h3><p>Create activity and invite people.</p></div>
           ) : (
             <div className="event-list">
               {events.map((event) => {
