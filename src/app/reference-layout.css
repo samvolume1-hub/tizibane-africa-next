@@ -1498,14 +1498,10 @@ body .app-layout:has(> .tizibane-shell-topbar) .tizibane-page-create:not(:disabl
   -webkit-text-fill-color: #fff !important;
 }
 
-/* Member-card More controls had white lettering on a pale lavender surface.
-   Raise the open card's stacking context so its menu is not buried by adjacent cards. */
+/* Member More remains a compact in-card trigger; its panel is portaled to body. */
 .app-layout .people-directory .person-more-actions {
   position: relative !important;
   z-index: 2;
-}
-.app-layout .people-directory .person-more-actions[open] {
-  z-index: 6000 !important;
 }
 .app-layout .people-directory .person-more-actions > .person-more-trigger {
   color: #302d35 !important;
