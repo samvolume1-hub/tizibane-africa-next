@@ -136,11 +136,11 @@ test("landscape navigation changes are scoped to the reference Home layout", () 
 });
 
 
-test("Activity discovery rail follows the supplied Suggested groups and Upcoming opportunities design", () => {
-  assert.match(home, /Suggested groups/);
+test("Activity discovery rail keeps concise group and upcoming headings", () => {
+  assert.match(home, /<h2>Groups<\/h2>/);
   assert.match(home, /featuredGroups\.slice\(0, 3\)/);
   assert.match(home, /href="\/home\/groups"/);
-  assert.match(home, /Upcoming opportunities/);
+  assert.match(home, /<h2>Upcoming<\/h2>/);
   assert.match(home, /THE TIZIBANE SPIRIT/);
   assert.doesNotMatch(home, /People you may know/);
 });
