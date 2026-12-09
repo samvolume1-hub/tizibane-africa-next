@@ -97,10 +97,16 @@ export function PortalDisclosureMenu({
   }, [open]);
 
   function handleTriggerKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
-    if (event.key === "ArrowDown" && !open) {
+    if (event.key === "ArrowDown") {
       event.preventDefault();
-      keyboardOpening.current = true;
-      setOpen(true);
+      if (!open) {
+        keyboardOpening.current = true;
+        setOpen(true);
+      } else {
+        panelRef.current?.querySelector<HTMLElement>(
+          'button:not([disabled]), summary, a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        )?.focus();
+      }
       return;
     }
     if (event.key === "Enter" || event.key === " ") {
