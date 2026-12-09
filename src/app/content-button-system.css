@@ -226,26 +226,36 @@
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   .btn-block,
   .button-block,
-  [class*="submit"],
-  [class*="submitButton"],
-  [class*="submitLink"],
-  [class*="readMoreButton"],
-  [class*="premiumButton"],
-  [class*="unavailableStory"] a,
+  button[class*="submit"]:not([class*="submitButton"]),
   .premium-wide-button,
-  .premium-contact-seller,
-  .hero-actions .btn,
-  .people-search .btn,
-  .module-form > .btn,
-  .message-composer .btn,
-  .profile-form-actions .btn,
-  .report-dialog-actions .btn,
-  [class*="readerClose"],
-  [class*="backToStories"],
-  [class*="originalSource"]
+  .premium-contact-seller
 ) {
   width: 100% !important;
 }
+
+/* These controls expand only at the breakpoints where their own layouts
+   intentionally become stacked; desktop CTAs remain content-hugging. */
+@media (max-width: 640px) {
+  :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
+    [class*="submitButton"],
+    [class*="submitLink"],
+    [class*="readMoreButton"],
+    [class*="premiumButton"],
+    [class*="unavailableStory"] a,
+    [class*="readerClose"],
+    [class*="backToStories"],
+    [class*="originalSource"],
+    .hero-actions .btn,
+    .people-search .btn,
+    .module-form > .btn,
+    .message-composer .btn,
+    .profile-form-actions .btn,
+    .report-dialog-actions .btn
+  ) {
+    width: 100% !important;
+  }
+}
+
 
 /* Restrained feedback; semantic colours and selected/disabled styling survive. */
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
