@@ -100,7 +100,7 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
         </header>
         <div className="app-content messages-page">
           <header className="messages-titlebar">
-            <div><h1>Messages</h1><p></p></div>
+            <div><h1>Messages</h1></div>
           </header>
           {params.error && <div className="notice" role="alert">{params.error}</div>}
           <section className={"messages-workspace messages-workspace-live" + (activeConversation ? " messages-workspace-has-active" : "")} aria-label="Messaging workspace">
