@@ -187,12 +187,12 @@ async function fetchProvider(provider: Provider) {
 }
 
 const relevance: Record<SpotlightTopicId, RegExp> = {
-  "music-reviews": /zambia|zambian|zed music|zed artist|album|single|music|musician|artist|singer|rapper|producer|song|video|concert|afrobeats|afropop|zamrock|gospel|hip.?hop|r.?&.?b|entertainment/i,
-  "sports-feed": /sport|football|soccer|zambia|zambian|chipolopolo|copper queens|zpl|athletics|basketball|tennis|rugby|cricket|coach|league|tournament|championship|fifa|caf|olympic/i,
+  "music-reviews": /zed music|zed artist|album|single|music|musician|artist|singer|rapper|producer|song|video|concert|afrobeats|afropop|zamrock|gospel|hip.?hop|r.?&.?b|entertainment/i,
+  "sports-feed": /sport|football|soccer|chipolopolo|copper queens|zpl|athletics|basketball|tennis|rugby|cricket|coach|league|tournament|championship|fifa|caf|olympic/i,
   "chipata-activities": /chipata|eastern province|eastern provincial|chipata district|chipata council|petauke|katete|lundazi|nyimba|sinda|chadiza|mambwe|chama|zambia/i,
-  "zambian-politics": /zambia|zambian|government|president|parliament|minister|cabinet|politic|election|constituency|policy|national assembly|local government|court|governance/i,
+  "zambian-politics": /government|president|parliament|minister|cabinet|politic|election|constituency|policy|national assembly|local government|governance/i,
   "learn-trading": /trading|forex|foreign exchange|stock market|investing|investment|crypto|cryptocurrency|technical analysis|risk management|trader|broker|market analysis|financial education|portfolio|shares|commodit/i,
-  "business-hub": /zambia|zambian|business|entrepreneur|company|companies|economy|economic|investment|trade|market|industry|mining|agriculture|startup|small business|enterprise|export|import|bank|finance/i,
+  "business-hub": /business|entrepreneur|company|companies|economy|economic|investment|trade|market|industry|mining|agriculture|startup|small business|enterprise|export|import|bank|finance/i,
 };
 
 export function isRelevantSpotlightStory(topicId: SpotlightTopicId, item: Pick<FeedItem, "title" | "summary">) {
