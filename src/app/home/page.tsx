@@ -388,15 +388,13 @@ export default async function Home({
 
         </header>
         <div className="app-content community-home-page">
-          <section className="tizibane-page-intro" aria-labelledby="tizibane-page-title">
-            <div>
-            </div>
+          <section className="tizibane-page-intro">
             <Link href="/home#post-body" className="tizibane-page-create">＋ <span>Create Post</span></Link>
           </section>
           <section className={dashboardStyles.hero} aria-labelledby="community-hero-title">
             <div className={dashboardStyles.heroCopy}>
               <h2 className={dashboardStyles.heroTitle} id="community-hero-title">Connect and grow.</h2>
-              <Link href="/home/people" className={dashboardStyles.heroAction}>Discover your community <span aria-hidden="true">↗</span></Link>
+              <Link href="/home/people" className={dashboardStyles.heroAction}>Find people <span aria-hidden="true">↗</span></Link>
             </div>
             <div className={dashboardStyles.heroArt} aria-hidden="true">
               <span className={dashboardStyles.orbit} />
@@ -447,7 +445,7 @@ export default async function Home({
                 <span className={dashboardStyles.metricArrow} aria-hidden="true">↗</span>
               </span>
               <span className={dashboardStyles.metricValue}>{upcomingEvents.length.toLocaleString("en-ZM")}</span>
-              <strong>Upcoming in Funzone</strong>
+              <strong>Activities</strong>
 
             </Link>
           </section>
@@ -468,8 +466,7 @@ export default async function Home({
                   : <div className="home-composer-avatar home-composer-avatar-fallback" style={{ background: ownProfile?.avatar_color || "#8053ad" }} aria-hidden="true">{initialsFromName(displayName)}</div>}
               </Link>
               <div>
-                <div className="home-section-kicker">YOUR VOICE</div>
-                <div className="eyebrow">Share a moment</div>
+                  <div className="eyebrow">Share a moment</div>
               </div>
             </div>
             <CompressedImageForm action={createPost} className="reference-activity-composer-form">
