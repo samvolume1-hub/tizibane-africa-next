@@ -16,6 +16,7 @@ import "./global-control-sizing.css";
 import "./light-mode-consistency.css";
 import "./dropdown-menu-refinement.css";
 import "./responsive-navigation-actions.css";
+import "./content-button-system.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
 import { DropdownMenuPlacement } from "@/components/dropdown-menu-placement";
 
