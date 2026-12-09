@@ -3684,79 +3684,9 @@ main > .landing-contacts .landing-contact-panel a {
   text-shadow: none !important;
 }
 
-/* Compact navigation helpers shared by authenticated community pages. */
-.app-page-controls {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 30;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 7px;
-}
 
-.app-page-control {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-width: 74px;
-  min-height: 34px;
-  padding: 7px 11px;
-  border: 1px solid rgba(170, 166, 223, .6);
-  border-radius: 999px;
-  background: rgba(58,52,65, .6);
-  color: rgba(255, 255, 255, .6);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-  cursor: pointer;
-  opacity: .6;
-  transition: opacity .18s ease, background-color .18s ease, border-color .18s ease;
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-}
 
-.app-page-control span:first-child {
-  font-size: 15px;
-  line-height: .9;
-}
 
-.app-page-control:hover,
-.app-page-control:focus-visible {
-  opacity: 1;
-  background: rgba(58,52,65, .96);
-  border-color: #d9cfdf;
-  color: #ffffff;
-}
-
-.app-page-control:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
-}
-
-@media (max-width: 820px) {
-  .app-page-controls {
-    right: 12px;
-    bottom: 88px;
-  }
-}
-
-@media (max-width: 540px) {
-  .app-page-controls {
-    right: 10px;
-    bottom: 82px;
-    gap: 6px;
-  }
-
-  .app-page-control {
-    min-width: 68px;
-    min-height: 32px;
-    padding: 6px 9px;
-    font-size: 10px;
-  }
-}
 
 /* Use the EVENTS photograph on announcement content cards, matching the announcement hero. */
 .app-layout .community-feature-page .feature-announcement-card,
@@ -3834,65 +3764,6 @@ main > .landing-contacts .landing-contact-panel a {
 }
 
 
-/* Opposite-side logout control: same compact, translucent treatment as Back/Top. */
-.app-logout-controls {
-  position: fixed;
-  left: 18px;
-  bottom: 18px;
-  z-index: 30;
-  display: flex;
-  align-items: flex-end;
-}
-.app-logout-trigger {
-  min-width: 82px;
-}
-.app-logout-confirm {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-  max-width: min(360px, calc(100vw - 36px));
-  padding: 9px;
-  border: 1px solid rgba(170, 166, 223, .6);
-  border-radius: 14px;
-  background: rgba(58,52,65, .92);
-  color: #ffffff;
-  font-size: 12px;
-  font-weight: 700;
-}
-.app-logout-confirm form {
-  margin: 0;
-}
-.app-logout-confirm .app-page-control {
-  min-width: 48px;
-}
-.app-logout-confirm .app-logout-yes,
-.app-logout-confirm .app-logout-no {
-  opacity: .85;
-}
-.app-logout-confirm .app-logout-yes:hover,
-.app-logout-confirm .app-logout-no:hover,
-.app-logout-confirm .app-logout-yes:focus-visible,
-.app-logout-confirm .app-logout-no:focus-visible {
-  opacity: 1;
-}
-@media (max-width: 820px) {
-  .app-logout-controls {
-    left: 12px;
-    bottom: 88px;
-  }
-}
-@media (max-width: 540px) {
-  .app-logout-controls {
-    left: 10px;
-    bottom: 82px;
-  }
-  .app-logout-confirm {
-    gap: 6px;
-    padding: 8px;
-    font-size: 11px;
-  }
-}
 
 
 /* Login-only request: change entered characters only; preserve fields and all other styling. */
