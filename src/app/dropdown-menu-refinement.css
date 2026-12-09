@@ -287,3 +287,46 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .app-content
     font-size: 12px !important;
   }
 }
+
+
+/* The placement class also covers React portal menus rendered under body,
+   outside .app-layout. Give those panels the same Liquid Glass treatment. */
+body:not(.tizibane-call-active) .tz-menu-viewport-positioned {
+  border: 1px solid rgba(151, 124, 177, .28) !important;
+  border-radius: 12px !important;
+  color: #382b47 !important;
+  background: rgba(250, 247, 253, .98) !important;
+  box-shadow: 0 12px 28px rgba(39, 26, 55, .18), 0 1px 0 rgba(255,255,255,.88) inset !important;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .tz-menu-viewport-positioned {
+  border-color: rgba(183, 157, 216, .30) !important;
+  color: #f7f1fc !important;
+  background: rgba(35, 27, 49, .98) !important;
+  box-shadow: 0 14px 32px rgba(0,0,0,.38), 0 1px 0 rgba(226,210,245,.10) inset !important;
+}
+body:not(.tizibane-call-active) .tz-menu-viewport-positioned :is(
+  button, a, [role="menuitem"], .content-menu-file, label
+) {
+  box-sizing: border-box !important;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0 !important;
+  min-height: 30px !important;
+  padding: 5px 8px !important;
+  border-radius: 7px !important;
+  color: #40334d !important;
+  background: rgba(232, 223, 241, .48) !important;
+  font: 600 11.5px/1.25 Inter, sans-serif !important;
+  text-align: left;
+  white-space: normal;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .tz-menu-viewport-positioned :is(
+  button, a, [role="menuitem"], .content-menu-file, label
+) {
+  color: #f4edf9 !important;
+  -webkit-text-fill-color: #f4edf9 !important;
+  background: rgba(79, 62, 101, .42) !important;
+}
