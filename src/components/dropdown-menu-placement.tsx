@@ -79,7 +79,10 @@ function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
 
   const trigger = findTrigger(menu);
   // Portal panels are outside .app-layout, so their trigger is the ownership boundary.
-  if (!appRoot.contains(menu) && (!trigger || !appRoot.contains(trigger))) return;
+  const triggerOwnedByPortal = Boolean(
+    trigger?.closest("[data-portal-menu-panel][data-portal-menu-app-owned=\"true\"]"),
+  );
+  if (!appRoot.contains(menu) && (!trigger || (!appRoot.contains(trigger) && !triggerOwnedByPortal))) return;
 
   if (!isVisible(menu) || !trigger) {
     resetPlacement(menu);
