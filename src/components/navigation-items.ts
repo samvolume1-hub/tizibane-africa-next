@@ -63,9 +63,8 @@ export const navigationGroups: NavigationGroup[] = [
 ];
 
 export const mobileNavigationItems: NavigationItem[] = [
-  { href: "/home", label: "Activity", key: "home", icon: "activity" },
-  { href: "/home/people", label: "Discover", key: "people", icon: "compass" },
-  { href: "/home#post-body", label: "Create", key: "create", icon: "plus" },
-  { href: "/home/connect", label: "Spotlight", key: "connect", icon: "link" },
-  { href: "/home/profile", label: "Profile", key: "profile", icon: "profile" },
+  { href: "/home", label: "Home", key: "home", icon: "home" },
+  { href: "/home/people", label: "Discover", key: "people", icon: "search" },
+  { href: "/home/connect", label: "Spotlight", key: "connect", icon: "connect" },
+  { href: "#more", label: "More", key: "more", icon: "more" },
 ];

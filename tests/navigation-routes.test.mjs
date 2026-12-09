@@ -51,15 +51,20 @@ test("every desktop and nested destination resolves to an existing Next.js page"
   }
 });
 
-test("mobile navigation retains five compact primary destinations", () => {
-  assert.deepEqual(mobileNavigationItems.map((item) => item.label), [
-    "Activity", "Discover", "Create", "Spotlight", "Profile",
+test("mobile navigation presents four clear destinations in the approved order", () => {
+  assert.deepEqual(mobileNavigationItems.map((item) => [item.label, item.key, item.icon]), [
+    ["Home", "home", "home"],
+    ["Discover", "people", "search"],
+    ["Spotlight", "connect", "connect"],
+    ["More", "more", "more"],
   ]);
-  assert.equal(mobileNavigationItems[2].href, "/home#post-body");
   const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  assert.match(source, /tizibane-mobile-nav-trigger/);
-  assert.match(source, /tizibane-mobile-nav-menu/);
-  assert.doesNotMatch(source, /tizibane-mobile-profile-trigger|mobileProfileTriggerRef/);
+  const bar = source.slice(source.indexOf('className="tizibane-mobile-bar"'), source.indexOf('id="tizibane-more-destinations"'));
+  assert.match(bar, /tizibane-mobile-more-trigger/);
+  assert.match(bar, /aria-controls="tizibane-more-destinations"/);
+  assert.doesNotMatch(bar, /Create|Profile|Activity menu|Spotlight menu/);
+  assert.doesNotMatch(source.slice(source.indexOf("<header"), source.indexOf("</header>")), /tizibane-shell-more/);
+  assert.match(source, /href="\/home#post-body" className="tizibane-create-post"/);
 });
 
 test("every page active key is represented by the shared navigation or an explicit alias", () => {
