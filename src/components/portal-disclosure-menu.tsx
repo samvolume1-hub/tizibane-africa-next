@@ -5,6 +5,7 @@ import {
   useId,
   useRef,
   useState,
+  type FocusEvent,
   type KeyboardEvent,
   type ReactNode,
 } from "react";
@@ -46,6 +47,20 @@ export function PortalDisclosureMenu({
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
+
+  function isFocusWithinDisclosure(target: EventTarget | null): boolean {
+    if (!(target instanceof Node)) return false;
+    if (rootRef.current?.contains(target) || panelRef.current?.contains(target)) return true;
+    if (!(target instanceof Element) || !panelRef.current?.id) return false;
+    const portal = target.closest<HTMLElement>("[data-portal-menu-ancestors]");
+    const ancestors = portal?.dataset.portalMenuAncestors?.split(/\\s+/).filter(Boolean) ?? [];
+    return ancestors.includes(panelRef.current.id);
+  }
+
+  function handleBlur(event: FocusEvent<HTMLDivElement>) {
+    if (!open || isFocusWithinDisclosure(event.relatedTarget)) return;
+    setOpen(false);
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -123,7 +138,7 @@ export function PortalDisclosureMenu({
   );
 
   return (
-    <div ref={rootRef} className={className} data-open={open ? "true" : "false"}>
+    <div ref={rootRef} className={className} data-open={open ? "true" : "false"} onBlur={handleBlur}>
       <button
         ref={triggerRef}
         id={triggerId}
