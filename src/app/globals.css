@@ -3833,7 +3833,6 @@ main > .landing-contacts .landing-contact-panel a {
 
 /* App-wide content controls and media feedback. Scoped to authenticated app only. */
 .app-layout .content-more-menu{position:relative;display:inline-block;margin-left:auto;flex:0 0 auto;font-size:12px}
-.app-layout .content-more-submenu>summary::-webkit-details-marker{display:none}
 .app-layout .danger-action{color:#9581a7}
 .app-layout .image-upload-preview{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#ffffff06}
 .app-layout .image-upload-preview img{display:block;width:auto;max-width:min(220px,48%);max-height:150px;object-fit:contain;border-radius:8px;background:#050806}
@@ -3850,9 +3849,6 @@ main > .landing-contacts .landing-contact-panel a {
 .app-layout .story-photo{display:block;width:100%;max-height:520px;object-fit:contain;border-radius:12px;margin-top:14px;background:#050806}
 .app-layout .story-caption{white-space:pre-wrap;color:#e1e9e2;font-size:13px;line-height:1.7;margin:12px 0 6px}
 .app-layout .story-expiry{display:block;margin-top:10px}
-.app-layout .event-edit-form{min-width:0}
-.app-layout .event-edit-form label{display:grid;gap:5px;color:#cbd6ce;font-size:11px}
-.app-layout .event-edit-form input,.app-layout .event-edit-form select,.app-layout .event-edit-form textarea{width:100%;min-width:0;background:#090e0b;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}
 .app-layout .event-actions>.content-more-menu{margin:0 0 8px}
 @media(max-width:540px){.app-layout .profile-image-controls{justify-content:flex-start;flex-wrap:wrap}.app-layout .image-upload-preview{align-items:flex-start}}
 
