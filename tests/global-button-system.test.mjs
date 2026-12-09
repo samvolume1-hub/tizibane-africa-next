@@ -468,28 +468,28 @@ test("dropdown menus use compact Liquid Glass panels with readable theme-specifi
   assert.match(layout, /\.\/reference-layout\.css/);
   assert.match(dropdownCss, /TIZIBANE dropdown system — one compact Liquid Glass contract/);
   assert.match(dropdownCss, /\.content-more-panel/);
-  assert.match(dropdownCss, /max-width: min\(260px, calc\\(100vw - 20px\\)\)/);
+  assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 20px\)\)/);
   assert.match(dropdownCss, /width: 250px !important/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
   assert.match(dropdownCss, /color: #f4edf9 !important/);
   assert.match(dropdownCss, /color: #c9bbd8 !important/);
   assert.match(dropdownCss, /min-height: 30px !important/);
-  assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 600px\)/);
+  assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 820px\)/);
   assert.match(dropdownCss, /min-height: 44px !important/);
-  assert.match(dropdownCss, /prefers-reduced-motion|:focus-visible/);
+  assert.match(dropdownCss, /:focus-visible/);
 });
 
 
-test("dropdown refinement loads last and keeps menus compact, readable and touch-safe", () => {
+test("dropdown refinement loads after theme rules and keeps menus compact, readable and touch-safe", () => {
   assert.ok(layout.indexOf("./dropdown-menu-refinement.css") > layout.indexOf("./light-mode-consistency.css"));
   assert.match(dropdownCss, /\.content-more-panel/);
   assert.match(dropdownCss, /width: 250px !important/);
-  assert.match(dropdownCss, /max-width: min\(260px, calc\\(100vw - 20px\\)\)/);
+  assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 20px\)\)/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
   assert.match(dropdownCss, /color: #f4edf9 !important/);
   assert.match(dropdownCss, /color: #c9bbd8 !important/);
   assert.match(dropdownCss, /min-height: 30px !important/);
-  assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 600px\)/);
+  assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 820px\)/);
   assert.match(dropdownCss, /min-height: 44px !important/);
 });
 
