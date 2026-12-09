@@ -1,0 +1,269 @@
+/* TIZIBANE — unified authenticated content-button system.
+   Final geometry layer for all content routes. Existing component colours and
+   semantic states remain owned by their page/theme styles; this file unifies
+   dimensions, spacing, typography, focus and interaction polish only.
+   Excludes shell navigation, public auth screens and active Jitsi calls.
+*/
+
+:root {
+  --tz-content-action-height: 34px;
+  --tz-content-primary-height: 36px;
+  --tz-content-tab-height: 32px;
+  --tz-content-nested-height: 30px;
+  --tz-content-action-radius: 9px;
+  --tz-content-action-font: 12px;
+  --tz-content-action-gap: 6px;
+}
+
+/* One predictable, content-hugging base for labelled controls. */
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  button:not([role="switch"]),
+  .btn,
+  a[role="button],
+  [role="button"]:not([role="switch"]),
+  [role="menuitem"],
+  details > summary,
+  input:is([type="button"], [type="submit"], [type="reset"]),
+  a[class*="Action"],
+  a[class*="action"],
+  a[class*="Button"],
+  a[class*="button"],
+  [class*="navButton"],
+  [class*="notificationsLink"],
+  [class*="premiumButton"],
+  [class*="readStory"],
+  [class*="submitLink"]
+):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]):not(.btn-block):not(.button-block):not([data-full-width="true"]) {
+  box-sizing: border-box !important;
+  min-height: var(--tz-content-action-height) !important;
+  height: auto !important;
+  min-width: 0 !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: 7px 11px !important;
+  gap: var(--tz-content-action-gap) !important;
+  border-radius: var(--tz-content-action-radius) !important;
+  font-size: var(--tz-content-action-font) !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+  letter-spacing: .005em;
+  white-space: normal;
+  text-decoration-thickness: from-font;
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, color 160ms ease, transform 160ms ease !important;
+}
+
+/* Primary actions are only slightly more prominent—not oversized. */
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  .btn-primary,
+  .button-primary,
+  .primary-button,
+  .feature-primary-button,
+  [data-variant="primary"],
+  [data-prominent="true"],
+  button[type="submit"]:not(.btn-secondary):not(.button-secondary):not(.text-action):not([data-variant="secondary"]):not([data-appearance="soft"]),
+  input[type="submit"]:not(.btn-secondary):not(.button-secondary):not([data-variant="secondary"]):not([data-appearance="soft"])
+) {
+  min-height: var(--tz-content-primary-height) !important;
+  padding: 8px 13px !important;
+  border-radius: 10px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+}
+
+/* Secondary actions stay lighter and a touch smaller. */
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  .btn-secondary,
+  .button-secondary,
+  .feature-secondary-button,
+  [data-variant="secondary"],
+  [data-appearance="soft"]
+) {
+  min-height: 32px !important;
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+/* Text actions remain quiet links, not filled pills. */
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  button.text-action,
+  .text-action
+) {
+  min-height: var(--tz-content-nested-height) !important;
+  padding: 5px 7px !important;
+  border: 1px solid transparent !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+/* Tabs are compact navigation controls with a clear selected state retained. */
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  [role="tab"],
+  .tab,
+  [class*="tabButton"],
+  [class*="TabButton"],
+  .social-profile-tabs a
+) {
+  box-sizing: border-box !important;
+  min-height: var(--tz-content-tab-height) !important;
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  font-weight: 650 !important;
+}
+
+/* Nested menu rows and compact row actions use the smallest visual scale. */
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  [role="menu"],
+  [role="group"],
+  [class*="dropdown-menu"],
+  [class*="DropdownMenu"],
+  [class*="menu-panel"],
+  [class*="MenuPanel"]
+) :is(button, .btn, a[role="button"], [role="button"], [role="menuitem"]) {
+  min-height: var(--tz-content-nested-height) !important;
+  padding: 5px 8px !important;
+  border-radius: 7px !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+}
+
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  .dangerSmall,
+  [class*="dangerSmall"],
+  [data-size="compact"],
+  .nested-action,
+  [class*="nestedAction"],
+  .danger-action,
+  .danger-button,
+  .feature-danger-button,
+  [data-variant="danger"],
+  [data-destructive="true"]
+) {
+  min-height: var(--tz-content-nested-height) !important;
+  padding: 5px 8px !important;
+  border-radius: 7px !important;
+  font-size: 11.5px !important;
+  font-weight: 650 !important;
+}
+
+/* Icon-only controls retain their compact square silhouette. */
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  button,
+  .btn,
+  a[role="button"],
+  [role="button"]
+):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
+  box-sizing: border-box !important;
+  width: 34px !important;
+  min-width: 34px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  flex: 0 0 34px !important;
+  border-radius: 9px !important;
+}
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  button,
+  .btn,
+  a[role="button"],
+  [role="button"]
+):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+/* Full-width actions remain full-width only when explicitly requested. */
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  button,
+  .btn,
+  a[role="button"],
+  [role="button"]
+)[data-full-width="true"],
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(.btn-block, .button-block) {
+  width: 100% !important;
+}
+
+/* Restrained feedback; semantic colours and selected/disabled styling survive. */
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  button,
+  .btn,
+  a[role="button"],
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  details > summary
+):not(:disabled):not([disabled]):not([aria-disabled="true"]):not([aria-busy="true"]):hover {
+  filter: brightness(1.025);
+}
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  button,
+  .btn,
+  a[role="button"],
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  details > summary
+):focus-visible {
+  outline: 2px solid var(--tz-focus-ring, #8c6bb1) !important;
+  outline-offset: 2px !important;
+}
+body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+  button,
+  .btn,
+  a[role="button"],
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  details > summary
+):is(:disabled, [disabled], [aria-disabled="true"], [aria-busy="true"]) {
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Touch target enlargement is independent of the compact visual language. */
+@media (pointer: coarse), (max-width: 600px) {
+  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+    button:not([role="switch"]),
+    .btn,
+    a[role="button"],
+    [role="button"]:not([role="switch"]),
+    [role="menuitem"],
+    details > summary,
+    input:is([type="button"], [type="submit"], [type="reset"]),
+    a[class*="Action"],
+    a[class*="action"],
+    a[class*="Button"],
+    a[class*="button"]
+  ):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]) {
+    min-height: 44px !important;
+  }
+  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+    [role="tab"], .tab, [class*="tabButton"], [class*="TabButton"]
+  ) {
+    min-height: 44px !important;
+  }
+  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+    button, .btn, a[role="button"], [role="button"]
+  ):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    flex-basis: 44px !important;
+  }
+}
+
+/* Keep the app's motion accessible. */
+@media (prefers-reduced-motion: reduce) {
+  body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
+    button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"]
+  ) {
+    transition-duration: 0.01ms !important;
+  }
+}
