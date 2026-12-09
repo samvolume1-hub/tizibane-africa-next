@@ -546,3 +546,21 @@ test("mobile destination panels participate in viewport-safe dropdown placement"
   assert.match(dropdown, /@media \(max-width: 820px\)[\s\S]*?min-height: 44px !important/);
   assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?\.tz-menu-viewport-positioned[\s\S]*?min-height: 44px !important/);
 });
+
+
+test("dropdown placement preserves original inline style priorities and excludes active calls", () => {
+  const placement = readFileSync(resolve(root, "src/components/dropdown-menu-placement.tsx"), "utf8");
+  assert.match(placement, /document\.body\.classList\.contains\("tizibane-call-active"\)/);
+  assert.match(placement, /getPropertyPriority\(property\)/);
+  assert.match(placement, /setProperty\(property, original\.value, original\.priority\)/);
+  assert.match(placement, /"aria-hidden", "data-state", "data-open"/);
+  assert.match(placement, /visualViewport\?\.addEventListener\("resize"/);
+});
+
+test("viewport placement max-height is not locked above the measured available space", () => {
+  const dropdown = readFileSync(resolve(root, "src/app/dropdown-menu-refinement.css"), "utf8");
+  assert.match(dropdown, /\.tz-menu-viewport-positioned\s*\{[\s\S]*?position: fixed !important/);
+  assert.match(dropdown, /max-height: calc\(100dvh - 20px\);/);
+  assert.doesNotMatch(dropdown, /max-height: calc\(100dvh - 20px\) !important/);
+  assert.match(dropdown, /Mobile destination panels retain their own visual design/);
+});
