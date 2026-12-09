@@ -91,6 +91,7 @@
   .btn-secondary,
   .button-secondary,
   .feature-secondary-button,
+  [class*="secondaryButton"],
   [data-variant="secondary"],
   [data-appearance="soft"]
 ) {
@@ -151,6 +152,7 @@
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   .dangerSmall,
   [class*="dangerSmall"],
+  [class*="dangerButton"],
   [data-size="compact"],
   .nested-action,
   [class*="nestedAction"],
@@ -268,6 +270,14 @@
   }
 }
 
+
+/* Account-management confirmation actions must hug their labels even on
+   narrow screens; do not let the legacy equal-flex rule stretch both buttons. */
+:is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content) [class*="manager"] [class*="confirmActions"] > :is([class*="dangerButton"], [class*="secondaryButton"]) {
+  flex: 0 0 auto !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+}
 
 /* Restrained feedback; semantic colours and selected/disabled styling survive. */
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
