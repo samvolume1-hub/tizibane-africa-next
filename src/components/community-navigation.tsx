@@ -192,22 +192,6 @@ export function CommunityNavigation({ active }: { active: string }) {
               {theme === "dark" ? "DARK MODE" : "LIGHT MODE"}
             </span>
           </div>
-          <button
-            type="button"
-            ref={moreTriggerRef}
-            className="tizibane-shell-more"
-            aria-label="More destinations"
-            aria-haspopup="true"
-            aria-expanded={moreOpen}
-            aria-controls="tizibane-more-destinations"
-            onClick={() => {
-              setMoreOpen((value) => !value);
-              setExpandedNavigation(null);
-            }}
-          >
-            <NavigationIcon name="more" />
-            <span className="tizibane-shell-more-label">More</span>
-          </button>
         </div>
       </header>
 
@@ -231,36 +215,33 @@ export function CommunityNavigation({ active }: { active: string }) {
         <div className="tizibane-sidebar-foot">A home for Zambian communities.</div>
 
         <nav className="tizibane-mobile-bar" aria-label="Mobile navigation">
-          {mobileNavigationItems.map((item) => (item.key === "home" || item.key === "connect") ? (
-            <div className="tizibane-mobile-nav-wrap" key={item.key}>
-              <button
-                type="button"
-                className="tizibane-mobile-link tizibane-mobile-nav-trigger"
-                aria-haspopup="true"
-                aria-expanded={expandedNavigation === item.key}
-                aria-controls={`tizibane-mobile-submenu-${item.key}`}
-                aria-label={item.key === "home" ? "Activity menu" : "Spotlight menu"}
-                onClick={() => {
-                  setExpandedNavigation((value) => value === item.key ? null : item.key);
-                  setMoreOpen(false);
-                }}
-              >
-                <NavigationIcon name={item.icon} />
-                <span>{item.label}</span>
-              </button>
-              {expandedNavigation === item.key && (
-                <div className="tizibane-mobile-nav-menu" id={`tizibane-mobile-submenu-${item.key}`}>
-                  {navigationGroups.flatMap((group) => group.items).find((entry) => entry.key === item.key)?.children?.map((child) => (
-                    <Link key={child.label} href={child.href} onClick={() => setExpandedNavigation(null)}>
-                      <NavigationIcon name={child.icon} />
-                      <span>{child.label}</span>
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </div>
+          {mobileNavigationItems.map((item) => item.key === "more" ? (
+            <button
+              key={item.key}
+              type="button"
+              ref={moreTriggerRef}
+              className="tizibane-mobile-link tizibane-mobile-more-trigger"
+              aria-label="More destinations"
+              aria-haspopup="true"
+              aria-expanded={moreOpen}
+              aria-controls="tizibane-more-destinations"
+              onClick={() => {
+                setMoreOpen((value) => !value);
+                setExpandedNavigation(null);
+              }}
+            >
+              <NavigationIcon name={item.icon} />
+              <span>{item.label}</span>
+            </button>
           ) : (
-            <Link key={item.key} href={item.href} className="tizibane-mobile-link" aria-current={isCurrent(item.key) ? "page" : undefined} aria-label={item.label} title={item.label}>
+            <Link
+              key={item.key}
+              href={item.href}
+              className="tizibane-mobile-link"
+              aria-current={isCurrent(item.key) ? "page" : undefined}
+              aria-label={item.label}
+              title={item.label}
+            >
               <NavigationIcon name={item.icon} />
               <span>{item.label}</span>
             </Link>
