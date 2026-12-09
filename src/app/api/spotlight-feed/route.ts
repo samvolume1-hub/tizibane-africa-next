@@ -77,8 +77,8 @@ function decodeXml(value: string) {
 }
 
 function readTag(xml: string, tag: string) {
-  const escapedTag = tag.replace(/[.*+?^${}()|[\]\]/g, "\\$&");
-  const match = xml.match(new RegExp("<" + escapedTag + "(?:\s[^>]*)?>([\s\S]*?)</" + escapedTag + ">", "i"));
+  const escapedTag = tag.replace(/[.*+?^\${}()|[\]\\]/g, "\\$&");
+  const match = xml.match(new RegExp("<" + escapedTag + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + escapedTag + ">", "i"));
   return match ? decodeXml(match[1]).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : "";
 }
 
