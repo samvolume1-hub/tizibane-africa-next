@@ -277,9 +277,9 @@ export default async function PeoplePage({
           {params.status && <div className="notice" role="status">{params.status}</div>}
           <section className="people-search-panel people-title-panel" aria-labelledby="find-people-title">
             <div className="people-hero-copy">
-              <span className="people-hero-kicker"></span>
+              
               <h1 id="find-people-title">Find people</h1>
-              <p></p>
+              
             </div>
             <form method="get" className="people-search" role="search">
               <label className="people-search-label" htmlFor="people-query">Search people</label>
