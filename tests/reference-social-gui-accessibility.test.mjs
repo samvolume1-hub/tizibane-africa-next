@@ -26,6 +26,17 @@ function contrast(foreground, background) {
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 }
 
+test("concise interface copy preserves privacy context and removes the redundant messaging tutorial", () => {
+  const messages = readFileSync(resolve(root, "src/app/home/messages/page.tsx"), "utf8");
+  const people = readFileSync(resolve(root, "src/app/home/people/page.tsx"), "utf8");
+  const group = readFileSync(resolve(root, "src/app/home/groups/[id]/page.tsx"), "utf8");
+  assert.match(messages, /Choose a friend to start chatting/);
+  assert.doesNotMatch(messages, /messages-start-steps|Tap Message on their profile|Choose Voice call or Video call/);
+  assert.match(people, /Only profiles you can view appear/);
+  assert.match(people, /Blocked and muted members are hidden/);
+  assert.match(group, /MEMBERS ONLY/);
+});
+
 test("Unified Liquid Glass theme is the active app theme and leaves Welcome/Login outside scope", () => {
   const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
   const theme = readFileSync(resolve(root, "src/app/liquid-glass-theme.css"), "utf8");
