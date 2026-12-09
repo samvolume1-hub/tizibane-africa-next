@@ -1,4 +1,4 @@
-/* TIZIBANE — unified authenticated content-button system.
+/* TIZIBANE — unified content-button system.
    Final geometry layer for all content routes. Existing component colours and
    semantic states remain owned by their page/theme styles; this file unifies
    dimensions, spacing, typography, focus and interaction polish only.
@@ -262,12 +262,18 @@
 
 /* Native upload controls are buttons too; keep their label chips compact. */
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) input[type="file"]::file-selector-button {
-  min-height: 30px;
+  min-height: 30px !important;
   margin-inline-end: 8px;
-  padding: 6px 9px;
-  border-radius: 8px;
-  font: 600 11.5px/1.2 Inter, sans-serif;
+  padding: 6px 9px !important;
+  border-radius: 8px !important;
+  font: 600 11.5px/1.2 Inter, sans-serif !important;
   cursor: pointer;
+}
+
+@media (pointer: coarse), (max-width: 600px) {
+  :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) input[type="file"]::file-selector-button {
+    min-height: 44px !important;
+  }
 }
 
 /* Keep the app's motion accessible. */
