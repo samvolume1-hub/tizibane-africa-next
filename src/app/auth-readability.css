@@ -1,22 +1,27 @@
-/* TIZIBANE authentication form readability.
-   Keep text legible in light input fields across sign-in, registration and resend-confirmation forms. */
+/* TIZIBANE authentication readability corrections.
+   Loaded last in the global stylesheet order so broad theme/button rules cannot
+   wash out authentication controls. Visual structure and control dimensions stay page-owned. */
+
+/* Keep the existing input geometry while replacing glaring white with a soft
+   lavender-tinted surface and dark, high-contrast entered text. */
 .auth-wrap .auth-card .field input,
 .auth-wrap .auth-card .password-input-wrap input,
 .auth-wrap .auth-card .field select,
 .auth-wrap .auth-card .field textarea {
   color-scheme: light !important;
-  background-color: #ffffff !important;
+  background: #f1edf5 !important;
   color: #302632 !important;
   -webkit-text-fill-color: #302632 !important;
-  caret-color: #704184 !important;
-  border-color: #d9c9df !important;
+  caret-color: #5e3a75 !important;
+  border-color: #cbbbd6 !important;
+  box-shadow: inset 0 1px 3px rgba(48, 38, 50, .08) !important;
 }
 
 .auth-wrap .auth-card .field input::placeholder,
 .auth-wrap .auth-card .password-input-wrap input::placeholder,
 .auth-wrap .auth-card .field textarea::placeholder {
-  color: #756b75 !important;
-  -webkit-text-fill-color: #756b75 !important;
+  color: #706477 !important;
+  -webkit-text-fill-color: #706477 !important;
   opacity: 1 !important;
 }
 
@@ -27,9 +32,9 @@
 .auth-wrap .auth-card .password-input-wrap input:-webkit-autofill:hover,
 .auth-wrap .auth-card .password-input-wrap input:-webkit-autofill:focus {
   -webkit-text-fill-color: #302632 !important;
-  caret-color: #704184 !important;
-  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
-  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  caret-color: #5e3a75 !important;
+  -webkit-box-shadow: 0 0 0 1000px #f1edf5 inset !important;
+  box-shadow: 0 0 0 1000px #f1edf5 inset !important;
   transition: background-color 99999s ease-out 0s;
 }
 
@@ -37,6 +42,94 @@
 .auth-wrap .auth-card .password-input-wrap input:focus-visible,
 .auth-wrap .auth-card .field select:focus-visible,
 .auth-wrap .auth-card .field textarea:focus-visible {
-  outline: 2px solid #a94f7b !important;
+  outline: 2px solid #8a5aa0 !important;
   outline-offset: 2px;
+}
+
+/* The visibility control sits fully inside the password field, with a clear
+   dark-plum eye glyph and its own hit area. */
+.auth-wrap .auth-card .password-input-wrap {
+  position: relative !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.auth-wrap .auth-card .password-input-wrap input {
+  padding-right: 54px !important;
+}
+
+.auth-wrap .auth-card .password-toggle {
+  position: absolute !important;
+  z-index: 2 !important;
+  top: 50% !important;
+  right: 7px !important;
+  transform: translateY(-50%) !important;
+  display: grid !important;
+  place-items: center !important;
+  box-sizing: border-box !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  margin: 0 !important;
+  padding: 7px !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  color: #5e3a75 !important;
+  -webkit-text-fill-color: #5e3a75 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+.auth-wrap .auth-card .password-toggle:hover {
+  color: #432451 !important;
+  -webkit-text-fill-color: #432451 !important;
+  background: rgba(94, 58, 117, .10) !important;
+}
+
+.auth-wrap .auth-card .password-toggle:focus-visible {
+  outline: 2px solid #8a5aa0 !important;
+  outline-offset: 1px !important;
+}
+
+.auth-wrap .auth-card .password-toggle svg {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+/* Restore the deep plum primary action on BOTH Login and Create Account.
+   Do not set sizing, spacing, typography, or page layout here. */
+.auth-wrap .auth-card form > button.btn-primary {
+  background: linear-gradient(135deg, #80558f 0%, #684276 54%, #50315f 100%) !important;
+  background-color: #684276 !important;
+  border: 1px solid rgba(255, 239, 255, .62) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(24, 9, 28, .58) !important;
+  box-shadow: 0 8px 20px rgba(20, 8, 24, .34), inset 0 1px 0 rgba(255,255,255,.24) !important;
+}
+
+.auth-wrap .auth-card form > button.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.10) saturate(1.08);
+  box-shadow: 0 10px 23px rgba(20, 8, 24, .40), inset 0 1px 0 rgba(255,255,255,.30) !important;
+}
+
+.auth-wrap .auth-card form > button.btn-primary:focus-visible {
+  outline: 3px solid #f0d8ff !important;
+  outline-offset: 3px !important;
+}
+
+.auth-wrap .auth-card form > button.btn-primary:disabled {
+  opacity: 1 !important;
+  filter: saturate(.82);
+  cursor: wait;
 }
