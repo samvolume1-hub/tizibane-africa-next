@@ -10,7 +10,7 @@ export default function SignupSuccess() {
         <div className="signup-success-mark" aria-hidden="true">✓</div>
         <p className="signup-step-label">STEP 1 — REGISTRATION REQUEST</p>
         <h1>Check your email to continue.</h1>
-        <p>Supabase accepted the registration request. Your account is not ready to use until the email address has been confirmed.</p>
+        <p>Your request has been received. If this address is eligible for a new account, TIZIBANE will send a confirmation message. If you already have an account, sign in or request a fresh confirmation email.</p>
 
         <div className="signup-step">
           <span>STEP 2 — EMAIL CONFIRMATION</span>
