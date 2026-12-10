@@ -429,3 +429,37 @@
   background: #1e3b2b !important;
   border-color: #548d69 !important;
 }
+
+
+/* Keep the Creative category control readable in both themes without
+   changing other Spotlight form fields or dropdowns. */
+.spotlight .reviewForm .creativeCategorySelect,
+.spotlight .reviewForm .creativeCategorySelect option {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  background-color: #ffffff !important;
+  color-scheme: light;
+}
+:global(html[data-theme="dark"]) .spotlight .reviewForm .creativeCategorySelect,
+:global(html[data-theme="dark"]) .spotlight .reviewForm .creativeCategorySelect option {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  background-color: #ffffff !important;
+  color-scheme: light;
+}
+
+/* Small, local remove control for selected upload thumbnails only. */
+.spotlightUploadRemove {
+  justify-self: start;
+  min-height: 26px;
+  padding: 4px 9px;
+  border: 1px solid #684083;
+  border-radius: 999px;
+  background: #59316f;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.spotlightUploadRemove:hover { background: #422252; }

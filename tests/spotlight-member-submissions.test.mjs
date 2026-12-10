@@ -169,3 +169,32 @@ test("Spotlight update access uses one consolidated RLS policy", async () => {
   assert.match(migration, /status in \('pending','request_changes'\)/);
   assert.match(migration, /status = 'pending'/);
 });
+
+
+test("Spotlight upload previews show valid images, warn on oversized files, and allow individual removal", async () => {
+  const form = await readFile("src/components/spotlight-publishing.tsx", "utf8");
+  const styles = await readFile("src/components/spotlight-hub.module.css", "utf8");
+  assert.match(form, /URL\.createObjectURL\(file\)/);
+  assert.match(form, /URL\.revokeObjectURL\(url\)/);
+  assert.match(form, /selected\.length > 4/);
+  assert.match(form, /file\.size > 1024 \* 1024/);
+  assert.match(form, /Over 1 MB and not added/);
+  assert.match(form, /setFiles\(valid\)/);
+  assert.match(form, /function removeSelectedFile\(index: number\)/);
+  assert.match(form, /setFiles\(current => current\.filter\(\(_, fileIndex\) => fileIndex !== index\)\)/);
+  assert.match(form, /className=\{styles\.spotlightUploadRemove\}/);
+  assert.match(form, /aria-label=\{\`Remove /);
+  assert.match(form, /files\.forEach\(file => form\.append\("images", file\)\)/);
+  assert.match(form, /Private until approved/);
+  assert.match(styles, /\.spotlightUploadRemove/);
+});
+
+test("Spotlight Creative category dropdown uses a white surface and pure-black option text only", async () => {
+  const form = await readFile("src/components/spotlight-publishing.tsx", "utf8");
+  const styles = await readFile("src/components/spotlight-hub.module.css", "utf8");
+  assert.match(form, /className=\{styles\.creativeCategorySelect\}/);
+  assert.match(styles, /\.creativeCategorySelect,\s*\.spotlight \.reviewForm \.creativeCategorySelect option/);
+  assert.match(styles, /color: #000000 !important/);
+  assert.match(styles, /background-color: #ffffff !important/);
+  assert.match(styles, /html\[data-theme="dark"\][\s\S]*?\.creativeCategorySelect option/);
+});
