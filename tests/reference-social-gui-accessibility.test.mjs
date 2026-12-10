@@ -649,15 +649,14 @@ test("desktop purple sidebar destinations hug content and exactly match the Crea
   assert.match(mobileMore, /className="tizibane-account-menu-signout"/);
 });
 
-test("small-screen Light Mode More navigation stays flat with a black label and three black dots", () => {
+test("small-screen Light Mode More navigation shows only three horizontal black dots", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const mobileMore = layoutCss.slice(layoutCss.indexOf("/* Four-item mobile navigation"), layoutCss.indexOf("/* Desktop-only hierarchy"));
   assert.match(navigation, /className="tizibane-mobile-more-glyph" aria-hidden="true"[\s\S]*?<i \/>[\s\S]*?<i \/>[\s\S]*?<i \/>/);
   assert.match(mobileMore, /@media \(max-width: 820px\)/);
   assert.match(mobileMore, /html:not\(\[data-theme="dark"\]\)[\s\S]*?\.tizibane-mobile-more-trigger\s*\{[^}]*color: #000 !important/s);
-  assert.match(mobileMore, /tizibane-mobile-more-trigger > span\s*\{[^}]*display: inline !important/s);
+  assert.match(mobileMore, /tizibane-mobile-more-trigger > span:not\(\.tizibane-mobile-more-glyph\)\s*\{[^}]*display: none !important/s);
+  assert.match(mobileMore, /\.tizibane-mobile-more-glyph\s*\{[^}]*flex-direction: row !important/s);
   assert.match(mobileMore, /tizibane-mobile-more-glyph > i\s*\{[^}]*background: #000 !important/s);
   assert.doesNotMatch(mobileMore, /border: 1px solid|box-shadow:|linear-gradient/);
-  assert.doesNotMatch(mobileMore, /\.tizibane-mobile-more-trigger\s*\{[^}]*border-radius: 50%/s);
-  assert.doesNotMatch(mobileMore, /tizibane-mobile-more-trigger > span\s*\{[^}]*display: none/);
 });
