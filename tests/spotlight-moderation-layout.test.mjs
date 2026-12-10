@@ -45,3 +45,12 @@ test("Light and Dark Mode styling is scoped to the moderation module", () => {
   assert.match(styles, /:global\(html\[data-theme="dark"\]\) \.moderationSection/);
   assert.match(styles, /:global\(html\[data-theme="dark"\]\) \.decisionPanel/);
 });
+
+test("artwork previews use separate padded canvases and never crop source images", () => {
+  assert.match(styles, /\.artworkGrid\{[^}]*grid-template-columns:repeat\(auto-fit/);
+  assert.match(styles, /\.artworkLink img\{[^}]*object-fit:contain/);
+  assert.match(styles, /\.artworkLink img\{[^}]*aspect-ratio:4\/3/);
+  assert.match(styles, /\.artworkLink\{[^}]*overflow:hidden/);
+  assert.match(styles, /\.embeddedPreview[^\n]*:global\(iframe\)/);
+  assert.match(styles, /:global\(html\[data-theme="dark"\]\) \.artworkLink/);
+});
