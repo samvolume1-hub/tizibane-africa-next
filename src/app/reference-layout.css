@@ -3651,6 +3651,76 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
 }
 
 
+/* Final desktop sidebar sizing correction: match Create a Post exactly,
+   but let every destination hug its own content instead of filling the rail.
+   Kept above the mobile breakpoint; no mobile controls are selected here. */
+@media (min-width: 821px) {
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link,
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a {
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-self: flex-start !important;
+    justify-self: start !important;
+    width: fit-content !important;
+    max-width: calc(100% - 2px) !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    height: auto !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 7px !important;
+    padding: 0 12px !important;
+    border: 1px solid rgba(255,255,255,.5) !important;
+    border-radius: 11px !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background: linear-gradient(110deg, #9b66a3, #75447f) !important;
+    box-shadow: 0 9px 19px rgba(111, 68, 122, .22), 0 1px 0 rgba(255,255,255,.22) inset !important;
+    font: 750 12px/1.2 Inter, sans-serif !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    white-space: nowrap !important;
+    transition: transform .16s ease, box-shadow .16s ease, filter .16s ease !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link > *,
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a > * {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link .tizibane-nav-icon,
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a svg {
+    flex: 0 0 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+    color: #fff !important;
+    stroke: currentColor !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link:hover,
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link:focus-visible,
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a:hover,
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a:focus-visible {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    filter: brightness(1.10) saturate(1.08) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 12px 24px rgba(111,68,122,.28), 0 1px 0 rgba(255,255,255,.28) inset !important;
+    outline-offset: 2px !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link[aria-current="page"],
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a[aria-current="page"] {
+    border-color: rgba(255,255,255,.5) !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background: linear-gradient(110deg, #9b66a3, #75447f) !important;
+    box-shadow: 0 9px 19px rgba(111, 68, 122, .22), 0 1px 0 rgba(255,255,255,.22) inset !important;
+  }
+}
+
 /* Mobile More glyph: use real dot elements instead of relying on SVG fill inheritance.
    The prior SVG-only correction did not survive the active mobile icon cascade. */
 @media (max-width: 820px) {
