@@ -144,6 +144,17 @@ test("signup normalizes email, retains both profile name metadata keys, and neve
   assert.doesNotMatch(successPage, /Account created successfully/);
 });
 
+test("signup admin redirect is outside the RPC catch so Next.js redirect signals are not swallowed", () => {
+  const source = readFileSync(new URL("../src/app/auth-actions.ts", import.meta.url), "utf8");
+  const sessionBranch = source.slice(source.indexOf("if (signup.session)"), source.indexOf("redirect(\"/signup/success\")"));
+  assert.match(sessionBranch, /let isPlatformAdmin = false/);
+  assert.match(sessionBranch, /try \{/);
+  assert.match(sessionBranch, /isPlatformAdmin = !adminCheckError && Boolean\(data\)/);
+  assert.match(sessionBranch, /if \(isPlatformAdmin\) redirect\("\/home\/premium\/admin\?welcome=1"\)/);
+  assert.ok(sessionBranch.indexOf("if (isPlatformAdmin) redirect") > sessionBranch.indexOf("} catch (error)"));
+  assert.match(sessionBranch, /Next\.js redirect\(\) throws internally/);
+});
+
 test("auth email documentation requires custom SMTP and cross-browser token-hash templates", () => {
   const guide = readFileSync(new URL("../docs/AUTH-EMAIL-DELIVERY.md", import.meta.url), "utf8");
   assert.match(guide, /smtp-relay\.brevo\.com/);
