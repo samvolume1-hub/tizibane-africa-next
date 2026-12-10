@@ -275,7 +275,11 @@ export function CommunityNavigation({ active }: { active: string }) {
                 setExpandedNavigation(null);
               }}
             >
-              <NavigationIcon name={item.icon} />
+              <span className="tizibane-mobile-more-glyph" aria-hidden="true">
+                <i />
+                <i />
+                <i />
+              </span>
               <span>{item.label}</span>
             </button>
           ) : (
