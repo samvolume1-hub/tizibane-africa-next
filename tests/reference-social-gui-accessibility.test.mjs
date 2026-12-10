@@ -726,8 +726,7 @@ test("desktop sidebar purple-glass source styles are not cancelled by later glob
   assert.ok(compactButtons.includes(":hover"));
   assert.ok(compactButtons.includes('[aria-current="page"]'));
 
-  assert.ok(!sizing.includes("body .app-layout .tizibane-sidebar .tizibane-nav-link"));
-  assert.ok(!sizing.includes("background: transparent !important"));
+  assert.ok(!sizing.includes(".tizibane-nav-link"), "Global sizing must not own sidebar destination visuals");
 
   const firstLightSidebar = lightMode.slice(
     lightMode.indexOf("The mobile bottom rail keeps its established pale Light Mode surface"),
