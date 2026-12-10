@@ -83,12 +83,11 @@ test("primary button foregrounds meet WCAG AA contrast in both themes", () => {
   assert.ok(contrast("#ffffff", "#6756a0") >= 4.5);
 });
 
-test("small-screen Light Mode More navigation glyph remains visibly rendered", () => {
-  const moreIcon = layoutCss.slice(layoutCss.indexOf("Four-item mobile navigation: Home, Discover, Spotlight, More."));
-  assert.match(moreIcon, /@media \(max-width: 820px\)/);
-  assert.match(moreIcon, /html:not\(\[data-theme="dark"\]\)[\s\S]*?\.tizibane-mobile-more-trigger svg circle\s*\{[^}]*fill: #fff !important/s);
-  assert.match(moreIcon, /\.tizibane-mobile-more-trigger svg\s*\{[^}]*stroke: #fff !important/s);
-  assert.match(moreIcon, /\.tizibane-mobile-more-trigger\s*\{[^}]*background: linear-gradient\(145deg, #9875bd, #694986\) !important/s);
+test("small-screen mobile navigation retains four destinations and hides duplicate toolbar More", () => {
+  const mobileMore = layoutCss.slice(layoutCss.indexOf("/* Four-item mobile navigation"), layoutCss.indexOf("/* Desktop-only hierarchy"));
+  assert.match(mobileMore, /@media \(max-width: 820px\)/);
+  assert.match(mobileMore, /grid-template-columns: repeat\(4, minmax\(0, 1fr\)\) !important/);
+  assert.match(mobileMore, /\.tizibane-shell-topbar \.tizibane-shell-more\s*\{[^}]*display: none !important/s);
 });
 
 test("right-rail links and primary reference controls retain visible keyboard focus", () => {
@@ -650,12 +649,15 @@ test("desktop purple sidebar destinations hug content and exactly match the Crea
   assert.match(mobileMore, /className="tizibane-account-menu-signout"/);
 });
 
-test("small-screen Light Mode More navigation glyph uses explicit visible dot elements", () => {
+test("small-screen Light Mode More navigation stays flat with a black label and three black dots", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  const moreIcon = layoutCss.slice(layoutCss.lastIndexOf("Mobile More glyph: use real dot elements"));
+  const mobileMore = layoutCss.slice(layoutCss.indexOf("/* Four-item mobile navigation"), layoutCss.indexOf("/* Desktop-only hierarchy"));
   assert.match(navigation, /className="tizibane-mobile-more-glyph" aria-hidden="true"[\s\S]*?<i \/>[\s\S]*?<i \/>[\s\S]*?<i \/>/);
-  assert.match(moreIcon, /@media \(max-width: 820px\)/);
-  assert.match(moreIcon, /\.tizibane-mobile-more-trigger > \.tizibane-mobile-more-glyph > i[\s\S]*?background: currentColor !important/s);
-  assert.match(moreIcon, /html:not\(\[data-theme="dark"\]\)[\s\S]*?\.tizibane-mobile-more-glyph\s*\{[^}]*color: #fff !important/s);
-  assert.match(layoutCss, /\.tizibane-mobile-more-trigger\s*\{[^}]*background: linear-gradient\(145deg, #9875bd, #694986\) !important/s);
+  assert.match(mobileMore, /@media \(max-width: 820px\)/);
+  assert.match(mobileMore, /html:not\(\[data-theme="dark"\]\)[\s\S]*?\.tizibane-mobile-more-trigger\s*\{[^}]*color: #000 !important/s);
+  assert.match(mobileMore, /tizibane-mobile-more-trigger > span\s*\{[^}]*display: inline !important/s);
+  assert.match(mobileMore, /tizibane-mobile-more-glyph > i\s*\{[^}]*background: #000 !important/s);
+  assert.doesNotMatch(mobileMore, /border: 1px solid|box-shadow:|linear-gradient/);
+  assert.doesNotMatch(mobileMore, /\.tizibane-mobile-more-trigger\s*\{[^}]*border-radius: 50%/s);
+  assert.doesNotMatch(mobileMore, /tizibane-mobile-more-trigger > span\s*\{[^}]*display: none/);
 });
