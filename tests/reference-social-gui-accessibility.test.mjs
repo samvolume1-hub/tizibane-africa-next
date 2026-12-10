@@ -706,3 +706,51 @@ test("legacy Android WebView receives a flex-based shell without changing modern
   assert.ok(legacy.includes(".tizibane-mobile-bar"));
   assert.ok(legacy.includes(".tizibane-mobile-more-panel"));
 });
+
+
+test("desktop sidebar purple-glass source styles are not cancelled by later global layers", () => {
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const sizing = readFileSync(resolve(root, "src/app/global-control-sizing.css"), "utf8");
+  const lightMode = readFileSync(resolve(root, "src/app/light-mode-consistency.css"), "utf8");
+  const rootLayout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+
+  const purpleRail = layout.slice(layout.indexOf("Profile repair — pass 4"));
+  const purpleButtons = layout.slice(layout.indexOf("Purple sidebar button unification"));
+  const compactButtons = layout.slice(layout.indexOf("Final desktop sidebar sizing correction"));
+
+  assert.match(purpleRail, /@media \\(min-width: 821px\\)/);
+  assert.match(purpleRail, /linear-gradient\\(155deg, rgba\\(137, 111, 190, \\.98\\)/);
+  assert.match(purpleRail, /linear-gradient\\(155deg, rgba\\(76, 62, 125, \\.99\\)/);
+  assert.match(purpleButtons, /linear-gradient\\(110deg, #9b66a3, #75447f\\)/);
+  assert.match(compactButtons, /width: fit-content !important/);
+  assert.match(compactButtons, /:hover[\\s\\S]*?box-shadow:/);
+  assert.match(compactButtons, /\\[aria-current="page"\\]/);
+
+  assert.doesNotMatch(sizing, /\\.tizibane-sidebar \\.tizibane-nav-link[^}]*background: transparent !important/s);
+  assert.doesNotMatch(sizing, /\\.tizibane-sidebar \\.tizibane-nav-link[^}]*box-shadow: none !important/s);
+
+  const firstLightSidebar = lightMode.slice(
+    lightMode.indexOf("The mobile bottom rail keeps its established pale Light Mode surface"),
+    lightMode.indexOf("Harmonize recurring content surfaces")
+  );
+  const laterLightSidebar = lightMode.slice(
+    lightMode.indexOf("@media (max-width: 820px)", lightMode.indexOf("Stronger definition on the glass frame")),
+    lightMode.indexOf("More luminous, distinctly separated Liquid Glass content panels")
+  );
+  assert.match(firstLightSidebar, /@media \\(max-width: 820px\\)/);
+  assert.match(laterLightSidebar, /\\.tizibane-sidebar/);
+  assert.match(laterLightSidebar, /\\.tizibane-nav-link/);
+  assert.match(rootLayout, /reference-layout\\.css/);
+  assert.match(rootLayout, /global-control-sizing\\.css/);
+});
+
+test("sidebar source repair leaves public authentication pages and mobile navigation markup untouched", () => {
+  const rootLayout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+
+  assert.doesNotMatch(rootLayout, /Welcome|Login|login-page|auth-page/);
+  assert.match(navigation, /className="tizibane-mobile-bar"/);
+  assert.match(navigation, /id="tizibane-more-destinations"/);
+  assert.match(layout, /@media \\(max-width: 820px\\)[\\s\\S]*?\.tizibane-mobile-bar/);
+});
