@@ -152,12 +152,16 @@ export async function signUp(data: FormData) {
   }
 
   if (signup.session) {
+    let isPlatformAdmin = false;
     try {
-      const { data: isPlatformAdmin, error: adminCheckError } = await supabase.rpc("is_current_platform_admin");
-      if (!adminCheckError && isPlatformAdmin) redirect("/home/premium/admin?welcome=1");
+      const { data, error: adminCheckError } = await supabase.rpc("is_current_platform_admin");
+      isPlatformAdmin = !adminCheckError && Boolean(data);
     } catch (error) {
       logAuthEvent("sign_up_admin_check_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
     }
+    // Next.js redirect() throws internally. Keep it outside the try/catch so
+    // an intentional admin redirect is not mistaken for an RPC failure.
+    if (isPlatformAdmin) redirect("/home/premium/admin?welcome=1");
     redirect("/home?welcome=1");
   }
 
