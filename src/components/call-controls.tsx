@@ -301,13 +301,11 @@ export function CallControls({ conversationId, userId }: { conversationId: strin
     <>
       <div className="message-call-control-group">
       <div className="message-call-actions" aria-label="Calling options">
-        <button type="button" className="message-call-button" aria-label="Start a voice call" onClick={() => void startCall("audio")} disabled={Boolean(busy)} title="Start a secure voice call">
+        <button type="button" className="message-call-button" aria-label="Voice call" onClick={() => void startCall("audio")} disabled={Boolean(busy)} title="Voice call">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.8 9.1 3.3l2 4.7-2 1.5a15 15 0 0 0 5.4 5.4l1.5-2 4.7 2-.5 2.5a2 2 0 0 1-2 1.6A15.5 15.5 0 0 1 4.9 5.8a2 2 0 0 1 1.7-2Z" /></svg>
-          <span>{busy === "audio" ? "Calling…" : "Voice"}</span>
         </button>
-        <button type="button" className="message-call-button" aria-label="Start a video call" onClick={() => void startCall("video")} disabled={Boolean(busy)} title="Start a secure video call">
+        <button type="button" className="message-call-button" aria-label="Video call" onClick={() => void startCall("video")} disabled={Boolean(busy)} title="Video call">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2" /><path d="m15 10 6-3v10l-6-3" /></svg>
-          <span>{busy === "video" ? "Calling…" : "Video"}</span>
         </button>
       </div>
       <p className="message-call-hint">Choose Voice or Video to ring this member. Keep this conversation open to receive their call, then select Answer.</p>
