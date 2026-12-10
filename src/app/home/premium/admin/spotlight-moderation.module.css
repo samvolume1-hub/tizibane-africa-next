@@ -91,3 +91,18 @@
 :global(html[data-theme="dark"]) .actionForm label span{color:#cbbbd7}
 :global(html[data-theme="dark"]) .actionForm textarea{background:#211a2c;border-color:#665474;color:#fff}
 :global(html[data-theme="dark"]) .previewWarning{background:#4c3920;border-color:#8d713a;color:#ffe5b5}
+
+
+/* Artwork canvases: preserve the complete original image without cropping or stretching. */
+.artworkGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;align-items:stretch}
+.artworkLink{align-content:start;gap:9px;padding:10px;border:1px solid #e2d7eb;border-radius:14px;background:linear-gradient(145deg,#fff,#f7f2fa);box-shadow:0 5px 14px rgba(62,40,79,.06);overflow:hidden}
+.artworkLink img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center;padding:9px;box-sizing:border-box;border:1px solid #e7deed;border-radius:10px;background:linear-gradient(145deg,#f2edf6,#fff)}
+.artworkLink span{display:block;padding:0 2px;line-height:1.4;overflow-wrap:anywhere}
+.embeddedPreview{min-width:0;overflow:hidden}
+.embeddedPreview>div[class*="embeddedMedia"]{display:block;width:100%;max-width:100%;min-width:0;min-height:0;overflow:hidden;border:1px solid #e2d7eb;border-radius:13px;background:linear-gradient(145deg,#f2edf6,#fff);padding:8px;box-sizing:border-box}
+.embeddedPreview>div[class*="embeddedMedia"] :global(iframe),.embeddedPreview>div[class*="embeddedMedia"] :global(video){display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border:0;border-radius:8px}
+.embeddedPreview>div[class*="embeddedMedia"] :global(img){display:block;max-width:100%;height:auto;object-fit:contain;object-position:center}
+:global(html[data-theme="dark"]) .artworkLink{background:linear-gradient(145deg,#3b3049,#30263d);border-color:#665474;box-shadow:0 5px 16px rgba(0,0,0,.18)}
+:global(html[data-theme="dark"]) .artworkLink img{background:linear-gradient(145deg,#211a2c,#30263d);border-color:#665474}
+:global(html[data-theme="dark"]) .embeddedPreview>div[class*="embeddedMedia"]{background:linear-gradient(145deg,#211a2c,#30263d);border-color:#665474}
+@media(max-width:540px){.artworkGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.artworkLink{padding:7px;gap:7px}.artworkLink img{padding:6px;aspect-ratio:1/1}}
