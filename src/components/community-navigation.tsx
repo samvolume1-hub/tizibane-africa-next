@@ -123,7 +123,7 @@ export function CommunityNavigation({ active }: { active: string }) {
 
     const expanded = expandedNavigation === item.key;
     const menuId = `tizibane-submenu-${item.key}`;
-    const currentWithin = item.children.some((child) => isCurrent(child.key));
+    const currentWithin = isCurrent(item.key) || item.children.some((child) => isCurrent(child.key));
     return (
       <div className="tizibane-nav-disclosure-wrap" key={item.label}>
         <button
@@ -202,14 +202,59 @@ export function CommunityNavigation({ active }: { active: string }) {
         </Link>
 
         <nav className="tizibane-nav-groups" aria-label="Main navigation">
-          {navigationGroups.filter((group) => group.label !== "ADMINISTRATION" || isPlatformAdmin).map((group) => (
-            <section className="tizibane-nav-group" key={group.label} aria-label={group.label}>
-              <h2 className="tizibane-nav-group-title">{group.label}</h2>
-              <div className="tizibane-nav-group-links">
-                {group.items.map(renderNavigationItem)}
-              </div>
-            </section>
-          ))}
+          {([
+            {
+              href: "/home",
+              label: "Home / Activity Feed",
+              key: "home",
+              icon: "activity",
+            },
+            {
+              href: "/home/profile",
+              label: "My Profile",
+              key: "profile",
+              icon: "profile",
+              children: [
+                { href: "/home/messages", label: "Messages", key: "messages", icon: "messages" },
+                { href: "/home/notifications", label: "Notifications", key: "notifications", icon: "notifications" },
+              ],
+            },
+            { href: "/home/people", label: "Find People", key: "people", icon: "people" },
+            { href: "/home/groups", label: "Groups", key: "groups", icon: "groups" },
+            {
+              href: "/home/connect",
+              label: "Spotlight",
+              key: "connect",
+              icon: "link",
+              children: [
+                { href: "/home/connect", label: "Spotlight Home", key: "connect", icon: "link" },
+                { href: "/home/events", label: "FUNZONE", key: "events", icon: "events" },
+                { href: "/home/premium", label: "Business Hub", key: "premium", icon: "premium" },
+                { href: "/home/people", label: "Member Profiles", key: "people", icon: "profile" },
+              ],
+            },
+            {
+              href: "/home/settings",
+              label: "More",
+              key: "more",
+              icon: "more",
+              children: [
+                { href: "/home/settings", label: "Settings & Privacy", key: "settings", icon: "settings" },
+                { href: "/home/blocked", label: "Blocked Members", key: "blocked", icon: "blocked" },
+              ],
+            },
+            ...(isPlatformAdmin ? [{
+              href: "/home/announcements/manage",
+              label: "Administration",
+              key: "administration",
+              icon: "settings",
+              children: [
+                { href: "/home/announcements/manage", label: "Announcement Management", key: "announcements", icon: "announcements" },
+                { href: "/home/premium/admin", label: "Premium Admin", key: "premium", icon: "premium" },
+                { href: "/home/premium/admin/accounts", label: "Account Management", key: "settings", icon: "settings" },
+              ],
+            }] : []),
+          ] satisfies NavigationItem[]).map(renderNavigationItem)}
         </nav>
 
         <div className="tizibane-sidebar-foot">A home for Zambian communities.</div>

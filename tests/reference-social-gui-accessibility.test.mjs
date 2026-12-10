@@ -441,11 +441,49 @@ test("profile cards, photo controls and Posts/Stories/About tabs share a respons
 });
 
 
-test("Activity groups Stories and FUNZONE; Spotlight groups business, announcements and member profiles", () => {
-  const items = readFileSync(resolve(root, "src/components/navigation-items.ts"), "utf8");
-  assert.match(items, /label: "Activity"[\s\S]*?label: "Stories"[\s\S]*?label: "FUNZONE"/);
-  assert.match(items, /label: "SPOTLIGHT"[\s\S]*?label: "Business & Advertising"[\s\S]*?label: "Announcements"[\s\S]*?label: "Member Profiles"/);
-  assert.match(items, /label: "Spotlight"/);
+test("approved desktop hierarchy nests account, Spotlight, More and admin destinations", () => {
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const desktop = navigation.slice(
+    navigation.indexOf('<nav className="tizibane-nav-groups"'),
+    navigation.indexOf('</nav>', navigation.indexOf('<nav className="tizibane-nav-groups"'))
+  );
+  const expected = [
+    'label: "Home / Activity Feed"',
+    'label: "My Profile"',
+    'label: "Messages"',
+    'label: "Notifications"',
+    'label: "Find People"',
+    'label: "Groups"',
+    'label: "Spotlight"',
+    'label: "Spotlight Home"',
+    'label: "FUNZONE"',
+    'label: "Business Hub"',
+    'label: "Member Profiles"',
+    'label: "More"',
+    'label: "Settings & Privacy"',
+    'label: "Blocked Members"',
+    'label: "Administration"',
+    'label: "Announcement Management"',
+    'label: "Premium Admin"',
+    'label: "Account Management"',
+  ];
+  let previous = -1;
+  for (const label of expected) {
+    const position = desktop.indexOf(label);
+    assert.ok(position > previous, label + " must appear in approved order");
+    previous = position;
+  }
+  assert.match(desktop, /\.\.\.\(isPlatformAdmin \?/);
+  assert.doesNotMatch(desktop, /label: "Stories"|label: "Events"|label: "Business & Advertising"/);
+  assert.match(layoutCss, /@media \(min-width: 821px\)[\s\S]*?\.tizibane-nav-submenu/);
+  const desktopRules = layoutCss.slice(layoutCss.lastIndexOf("Desktop-only hierarchy"));
+  assert.doesNotMatch(desktopRules, /@media \(max-width:/);
+  const mobileBar = navigation.slice(navigation.indexOf('<nav className="tizibane-mobile-bar"'), navigation.indexOf('id="tizibane-more-destinations"'));
+  const mobileMore = navigation.slice(navigation.indexOf('id="tizibane-more-destinations"'));
+  assert.match(mobileBar, /mobileNavigationItems\.map/);
+  assert.match(mobileMore, /className="tizibane-mobile-account-group"/);
+  assert.match(mobileMore, /href="\/home\/messages"/);
+  assert.match(mobileMore, /href="\/home\/notifications"/);
 });
 
 test("Log out remains the separated final action in the mobile More account panel", () => {
@@ -507,4 +545,59 @@ test("mobile bottom navigation stays compact and account actions live in the Mor
   assert.match(morePanel, /className="tizibane-mobile-account-group"/);
   assert.match(morePanel, /className="tizibane-account-menu-signout"/);
   assert.ok(morePanel.indexOf("Blocked Members") < morePanel.indexOf("Log out"));
+});
+
+
+test("desktop sidebar follows the approved hierarchy and isolates all new styling from mobile", () => {
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const desktopSidebar = navigation.slice(
+    navigation.indexOf('<nav className="tizibane-nav-groups"'),
+    navigation.indexOf('</nav>', navigation.indexOf('<nav className="tizibane-nav-groups"'))
+  );
+  const labels = [
+    'label: "Home / Activity Feed"',
+    'label: "My Profile"',
+    'label: "Messages"',
+    'label: "Notifications"',
+    'label: "Find People"',
+    'label: "Groups"',
+    'label: "Spotlight"',
+    'label: "Spotlight Home"',
+    'label: "FUNZONE"',
+    'label: "Business Hub"',
+    'label: "Member Profiles"',
+    'label: "More"',
+    'label: "Settings & Privacy"',
+    'label: "Blocked Members"',
+    'label: "Administration"',
+    'label: "Announcement Management"',
+    'label: "Premium Admin"',
+    'label: "Account Management"',
+  ];
+  let previous = -1;
+  for (const label of labels) {
+    const position = desktopSidebar.indexOf(label);
+    assert.ok(position > previous, label + " must appear in approved order");
+    previous = position;
+  }
+  assert.match(desktopSidebar, /\.\.\.\(isPlatformAdmin \?/);
+  assert.doesNotMatch(desktopSidebar, /label: "Stories"|label: "Events"|label: "Business & Advertising"/);
+  const desktopRules = styles.slice(styles.lastIndexOf("Desktop-only hierarchy"));
+  assert.match(desktopRules, /@media \(min-width: 821px\)/);
+  assert.match(desktopRules, /\.tizibane-nav-submenu/);
+  assert.doesNotMatch(desktopRules, /@media \(max-width:/);
+  assert.match(styles, /@media \(max-width: 820px\)[\s\S]*?\.tizibane-nav-groups[\s\S]*?display: none/);
+
+  const mobileBarStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
+  const mobileBarEnd = navigation.indexOf("</nav>", mobileBarStart);
+  const moreStart = navigation.indexOf('id="tizibane-more-destinations"');
+  const mobileBar = navigation.slice(mobileBarStart, mobileBarEnd);
+  const mobileMore = navigation.slice(moreStart);
+  assert.match(mobileBar, /mobileNavigationItems\.map/);
+  assert.match(mobileMore, /className="tizibane-mobile-account-group"/);
+  for (const href of ["/home/profile", "/home/messages", "/home/notifications", "/home/settings", "/home/blocked"]) {
+    assert.ok(mobileMore.includes('href="' + href + '"'), href);
+  }
+  assert.match(mobileMore, /className="tizibane-account-menu-signout"/);
 });
