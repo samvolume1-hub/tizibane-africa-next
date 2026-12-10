@@ -148,3 +148,16 @@
 :global(html[data-theme="dark"]) .actionForm,:global(html[data-theme="dark"]) .reviewedNotice{background:rgba(45,37,61,.82);border-color:rgba(174,145,205,.28);box-shadow:0 3px 10px rgba(0,0,0,.1)}
 :global(html[data-theme="dark"]) .emptyQueue{background:linear-gradient(145deg,rgba(52,43,69,.86),rgba(42,39,63,.86));border-color:rgba(174,145,205,.3)}
 @media(max-width:540px){.moderationSection{gap:18px;padding:13px!important;border-radius:20px!important}.queueSummary{gap:8px}.summaryCard{padding:12px 11px;border-radius:14px}.submissionCard{gap:15px;border-radius:17px}.contentPanel,.mediaPanel,.decisionPanel{border-radius:14px}}
+
+
+/* Up to four submitted images: a deliberate, generous two-by-two gallery. */
+.artworkGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.artworkLink{display:grid;grid-template-rows:1fr auto;align-content:stretch;gap:11px;padding:12px;border:1px solid rgba(164,143,190,.34);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(245,239,252,.96));box-shadow:0 8px 20px rgba(85,65,119,.075),0 1px 0 rgba(255,255,255,.96) inset;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.artworkLink:hover{transform:translateY(-2px);border-color:rgba(142,112,177,.55);box-shadow:0 12px 25px rgba(85,65,119,.12),0 1px 0 rgba(255,255,255,.96) inset}
+.artworkLink img{display:block;width:100%;height:clamp(160px,18vw,230px);min-height:0;aspect-ratio:4/3;object-fit:contain;object-position:center;padding:12px;border:1px solid rgba(170,151,194,.28);border-radius:13px;background:radial-gradient(ellipse at 50% 35%,rgba(255,255,255,.98),rgba(239,233,248,.96))}
+.artworkLink span{padding:0 3px 1px;font-size:12px;font-weight:700;letter-spacing:.01em}
+:global(html[data-theme="dark"]) .artworkLink{background:linear-gradient(145deg,rgba(64,52,83,.98),rgba(47,41,67,.98));border-color:rgba(174,145,205,.36);box-shadow:0 8px 20px rgba(0,0,0,.2),0 1px 0 rgba(255,255,255,.06) inset}
+:global(html[data-theme="dark"]) .artworkLink:hover{border-color:rgba(197,169,224,.62);box-shadow:0 12px 25px rgba(0,0,0,.26),0 1px 0 rgba(255,255,255,.06) inset}
+:global(html[data-theme="dark"]) .artworkLink img{background:radial-gradient(ellipse at 50% 35%,rgba(65,54,83,.98),rgba(37,31,51,.98));border-color:rgba(174,145,205,.34)}
+@media(max-width:540px){.artworkGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.artworkLink{padding:8px;gap:8px;border-radius:15px}.artworkLink img{height:clamp(118px,36vw,158px);padding:7px;border-radius:10px}.artworkLink span{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.artworkLink{transition:none}.artworkLink:hover{transform:none}}
