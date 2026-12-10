@@ -316,6 +316,7 @@ export function SpotlightSubmissionCentre() {
   const [files, setFiles] = useState<File[]>([]);
   const [existingImageUrls, setExistingImageUrls] = useState<string[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
+  const [uploadWarning, setUploadWarning] = useState("");
   const [authenticated, setAuthenticated] = useState<boolean | null>(null);
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [busy, setBusy] = useState(false);
@@ -347,12 +348,31 @@ export function SpotlightSubmissionCentre() {
 
   function chooseFiles(event: ChangeEvent<HTMLInputElement>) {
     const selected = Array.from(event.target.files ?? []);
-    if (selected.length > 4) { setError("Choose no more than four images."); event.target.value = ""; return; }
-    if (selected.some(file => !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 1024 * 1024)) {
-      setError("Use JPG, PNG or WebP images up to 1 MB each."); event.target.value = ""; return;
+    event.target.value = "";
+    if (selected.length > 4) {
+      setUploadWarning("Choose no more than four images. Your existing selection has been kept.");
+      return;
     }
+
+    const oversized = selected.filter(file => file.size > 1024 * 1024);
+    const unsupported = selected.filter(file => !["image/jpeg", "image/png", "image/webp"].includes(file.type));
+    const valid = selected.filter(file =>
+      ["image/jpeg", "image/png", "image/webp"].includes(file.type) && file.size <= 1024 * 1024
+    );
+    const warnings = [
+      oversized.length ? `Over 1 MB and not added: ${oversized.map(file => file.name).join(", ")}.` : "",
+      unsupported.length ? `Unsupported image type and not added: ${unsupported.map(file => file.name).join(", ")}.` : "",
+    ].filter(Boolean);
+
     setError("");
-    setFiles(selected);
+    setUploadWarning(warnings.join(" "));
+    setFiles(valid);
+  }
+
+  function removeSelectedFile(index: number) {
+    setFiles(current => current.filter((_, fileIndex) => fileIndex !== index));
+    const fileInput = submissionFormRef.current?.querySelector<HTMLInputElement>('input[type="file"]');
+    if (fileInput) fileInput.value = "";
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -375,7 +395,7 @@ export function SpotlightSubmissionCentre() {
       }
       if (data.submission) setSubmissions(current => [data.submission!, ...current.filter(item => item.id !== data.submission!.id)]);
       setMessage("Your work has been received. It is private while our team reviews it and will only appear publicly after approval.");
-      setTitle(""); setPublicUrl(""); setNote(""); setFiles([]); setExistingImageUrls([]); setEditingSubmissionId(null);
+      setTitle(""); setPublicUrl(""); setNote(""); setFiles([]); setUploadWarning(""); setExistingImageUrls([]); setEditingSubmissionId(null);
       setAuthenticated(true);
     } catch {
       setError("A connection problem prevented the submission. Please try again.");
@@ -390,7 +410,7 @@ export function SpotlightSubmissionCentre() {
     <p className={styles.sectionIntro}>Upload your best artwork, photography or creative work, or share a public link. Your submission goes to the TIZIBANE review team. It will not appear in the official Spotlight showcase until an authorised administrator approves it. Ordinary Community posts remain available separately from the Community home page.</p>
     <form ref={submissionFormRef} className={styles.reviewForm} onSubmit={submit}>
       <label>Creative category
-        <select value={category} onChange={event => setCategory(event.target.value)}>
+        <select className={styles.creativeCategorySelect} value={category} onChange={event => setCategory(event.target.value)}>
           {["Photography", "Digital Art & Design", "Visual Art & Illustration", "Music Talent", "Music talent", "Music Video (link only)", "Music video", "Other Creative Work"].map(item => <option key={item}>{item}</option>)}
         </select>
       </label>
@@ -406,9 +426,14 @@ export function SpotlightSubmissionCentre() {
         <strong>Current artwork</strong>{existingImageUrls.map((url, index) => <div className={styles.spotlightUploadPreview} key={url}><img src={url} alt={`Current artwork ${index + 1}`}/></div>)}
         <p className={styles.spotlightUploadStatus}>These images will be kept unless you choose replacements.</p>
       </div>}
+      {uploadWarning && <p className={styles.formError} role="alert">{uploadWarning}</p>}
       {editingSubmissionId && files.length > 0 && <p className={styles.spotlightUploadStatus}>The new images will replace the current artwork when you resubmit.</p>}
       {previews.length > 0 && <div className={styles.spotlightUploadPreviews} aria-label="Submission image previews">
-        {previews.map((url, index) => <div className={styles.spotlightUploadPreview} key={url}><img src={url} alt={files[index]?.name || "Artwork preview"}/><span>{files[index]?.name}</span></div>)}
+        {previews.map((url, index) => <div className={styles.spotlightUploadPreview} key={url}>
+          <img src={url} alt={files[index]?.name ? `Artwork preview: ${files[index].name}` : "Artwork preview"}/>
+          <span>{files[index]?.name}</span>
+          <button type="button" className={styles.spotlightUploadRemove} onClick={() => removeSelectedFile(index)} aria-label={`Remove ${files[index]?.name || `image ${index + 1}`}`}>Remove</button>
+        </div>)}
         <p className={styles.spotlightUploadStatus}>{files.length} image{files.length === 1 ? "" : "s"} selected · ready for private review</p>
       </div>}
       <label className={styles.fullField}>Public link <span className={styles.optional}>Optional · HTTPS only</span>
@@ -433,7 +458,7 @@ export function SpotlightSubmissionCentre() {
     {authenticated && <div className={styles.submissionStatus}>
       <div className={styles.sectionHeading}><div><span className={styles.kicker}>YOUR ACCOUNT</span><h3>Your submissions</h3></div><button type="button" className={styles.refreshStatus} onClick={() => void refresh()}>Refresh status</button></div>
       {submissions.length === 0 ? <p className={styles.companyEmpty}>You have not submitted any work yet.</p> : submissions.map(item => <article className={styles.submissionRow} key={item.id}>
-        <div><strong>{item.title}</strong><span>{item.category} · {new Date(item.created_at).toLocaleDateString("en-ZM")}</span>{item.admin_note && <small>Review note: {item.admin_note}</small>}{item.status === "request_changes" && <button type="button" className={styles.refreshStatus} onClick={() => { setEditingSubmissionId(item.id); setCategory(item.category); setTitle(item.title); setPublicUrl(item.public_url === "https://tizibane-africa-next.onrender.com/home/connect" ? "" : item.public_url); setNote(item.note); setFiles([]); setExistingImageUrls(item.image_urls ?? []); setMessage("Update your work below, then send it back for review."); document.getElementById("submit-review")?.scrollIntoView({behavior:"smooth",block:"start"}); }}>Revise submission</button>}</div>
+        <div><strong>{item.title}</strong><span>{item.category} · {new Date(item.created_at).toLocaleDateString("en-ZM")}</span>{item.admin_note && <small>Review note: {item.admin_note}</small>}{item.status === "request_changes" && <button type="button" className={styles.refreshStatus} onClick={() => { setEditingSubmissionId(item.id); setCategory(item.category); setTitle(item.title); setPublicUrl(item.public_url === "https://tizibane-africa-next.onrender.com/home/connect" ? "" : item.public_url); setNote(item.note); setFiles([]); setUploadWarning(""); setExistingImageUrls(item.image_urls ?? []); setMessage("Update your work below, then send it back for review."); document.getElementById("submit-review")?.scrollIntoView({behavior:"smooth",block:"start"}); }}>Revise submission</button>}</div>
         <span className={item.status === "approved" ? styles.statusApproved : item.status === "rejected" ? styles.statusRejected : styles.statusPending}>{item.status === "approved" ? "Approved" : item.status === "rejected" ? "Not approved" : item.status === "request_changes" ? "Changes requested" : "Awaiting review"}</span>
       </article>)}
     </div>}
