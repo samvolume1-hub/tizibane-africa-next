@@ -709,20 +709,22 @@ test("legacy Android WebView receives a flex-based shell without changing modern
 });
 
 
-test("desktop sidebar purple-glass source styles are not cancelled by later global layers", () => {
+test("desktop sidebar theme-surface styles and independent navigation controls survive later global layers", () => {
   const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   const sizing = readFileSync(resolve(root, "src/app/global-control-sizing.css"), "utf8");
   const globalButtons = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
   const lightMode = readFileSync(resolve(root, "src/app/light-mode-consistency.css"), "utf8");
   const rootLayout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 
-  const purpleRail = layout.slice(layout.indexOf("Profile repair — pass 4"));
+  const themeSidebar = layout.slice(layout.indexOf("Authenticated desktop sidebar surface"));
   const purpleButtons = layout.slice(layout.indexOf("Purple sidebar button unification"));
   const compactButtons = layout.slice(layout.indexOf("Final desktop sidebar sizing correction"));
 
-  assert.ok(purpleRail.includes("@media (min-width: 821px)"));
-  assert.ok(purpleRail.includes("linear-gradient(155deg, rgba(137, 111, 190, .98)"));
-  assert.ok(purpleRail.includes("linear-gradient(155deg, rgba(76, 62, 125, .99)"));
+  assert.ok(themeSidebar.includes("@media (min-width: 821px)"));
+  assert.ok(themeSidebar.includes("background: var(--tz-surface) !important"));
+  assert.ok(themeSidebar.includes("border-right: 1px solid var(--tz-border) !important"));
+  assert.ok(themeSidebar.includes("backdrop-filter: blur(18px) saturate(115%) !important"));
+  assert.ok(themeSidebar.includes('html[data-theme="dark"]'));
   assert.ok(purpleButtons.includes("linear-gradient(110deg, #9b66a3, #75447f)"));
   assert.ok(compactButtons.includes("width: fit-content !important"));
   assert.ok(compactButtons.includes(":hover"));
