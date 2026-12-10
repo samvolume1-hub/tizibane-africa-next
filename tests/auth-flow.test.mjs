@@ -128,3 +128,27 @@ test("login and registration authentication controls retain readable contrast af
   assert.match(authStyles, /stroke: currentColor !important/);
   assert.doesNotMatch(authStyles, /\.app-layout/);
 });
+
+
+test("signup normalizes email, retains both profile name metadata keys, and never reports duplicate accounts as new", () => {
+  const signupAction = readFileSync(new URL("../src/app/auth-actions.ts", import.meta.url), "utf8");
+  const signupPage = readFileSync(new URL("../src/app/signup/page.tsx", import.meta.url), "utf8");
+  const successPage = readFileSync(new URL("../src/app/signup/success/page.tsx", import.meta.url), "utf8");
+  assert.match(signupAction, /\.trim\(\)\.toLowerCase\(\)/);
+  assert.match(signupAction, /data: \{ display_name: name, full_name: name \}/);
+  assert.match(signupAction, /signup\.user\.identities\?\.length === 0/);
+  assert.match(signupAction, /email_address_not_authorized/);
+  assert.match(signupAction, /over_email_send_rate_limit/);
+  assert.match(signupPage, /p\.message/);
+  assert.match(successPage, /Supabase accepted the registration request/);
+  assert.doesNotMatch(successPage, /Account created successfully/);
+});
+
+test("auth email documentation requires custom SMTP and cross-browser token-hash templates", () => {
+  const guide = readFileSync(new URL("../docs/AUTH-EMAIL-DELIVERY.md", import.meta.url), "utf8");
+  assert.match(guide, /smtp-relay\.brevo\.com/);
+  assert.match(guide, /token_hash=\{\{ \.TokenHash \}\}/);
+  assert.match(guide, /type=signup/);
+  assert.match(guide, /type=recovery/);
+  assert.match(guide, /Do not disable email confirmation/);
+});
