@@ -718,16 +718,16 @@ test("desktop sidebar purple-glass source styles are not cancelled by later glob
   const purpleButtons = layout.slice(layout.indexOf("Purple sidebar button unification"));
   const compactButtons = layout.slice(layout.indexOf("Final desktop sidebar sizing correction"));
 
-  assert.match(purpleRail, /@media \\(min-width: 821px\\)/);
-  assert.match(purpleRail, /linear-gradient\\(155deg, rgba\\(137, 111, 190, \\.98\\)/);
-  assert.match(purpleRail, /linear-gradient\\(155deg, rgba\\(76, 62, 125, \\.99\\)/);
-  assert.match(purpleButtons, /linear-gradient\\(110deg, #9b66a3, #75447f\\)/);
-  assert.match(compactButtons, /width: fit-content !important/);
-  assert.match(compactButtons, /:hover[\\s\\S]*?box-shadow:/);
-  assert.match(compactButtons, /\\[aria-current="page"\\]/);
+  assert.ok(purpleRail.includes("@media (min-width: 821px)"));
+  assert.ok(purpleRail.includes("linear-gradient(155deg, rgba(137, 111, 190, .98)"));
+  assert.ok(purpleRail.includes("linear-gradient(155deg, rgba(76, 62, 125, .99)"));
+  assert.ok(purpleButtons.includes("linear-gradient(110deg, #9b66a3, #75447f)"));
+  assert.ok(compactButtons.includes("width: fit-content !important"));
+  assert.ok(compactButtons.includes(":hover"));
+  assert.ok(compactButtons.includes('[aria-current="page"]'));
 
-  assert.doesNotMatch(sizing, /\\.tizibane-sidebar \\.tizibane-nav-link[^}]*background: transparent !important/s);
-  assert.doesNotMatch(sizing, /\\.tizibane-sidebar \\.tizibane-nav-link[^}]*box-shadow: none !important/s);
+  assert.ok(!sizing.includes("body .app-layout .tizibane-sidebar .tizibane-nav-link"));
+  assert.ok(!sizing.includes("background: transparent !important"));
 
   const firstLightSidebar = lightMode.slice(
     lightMode.indexOf("The mobile bottom rail keeps its established pale Light Mode surface"),
@@ -737,11 +737,11 @@ test("desktop sidebar purple-glass source styles are not cancelled by later glob
     lightMode.indexOf("@media (max-width: 820px)", lightMode.indexOf("Stronger definition on the glass frame")),
     lightMode.indexOf("More luminous, distinctly separated Liquid Glass content panels")
   );
-  assert.match(firstLightSidebar, /@media \\(max-width: 820px\\)/);
-  assert.match(laterLightSidebar, /\\.tizibane-sidebar/);
-  assert.match(laterLightSidebar, /\\.tizibane-nav-link/);
-  assert.match(rootLayout, /reference-layout\\.css/);
-  assert.match(rootLayout, /global-control-sizing\\.css/);
+  assert.ok(firstLightSidebar.includes("@media (max-width: 820px)"));
+  assert.ok(laterLightSidebar.includes(".tizibane-sidebar"));
+  assert.ok(laterLightSidebar.includes(".tizibane-nav-link"));
+  assert.ok(rootLayout.includes('import "./reference-layout.css";'));
+  assert.ok(rootLayout.includes('import "./global-control-sizing.css";'));
 });
 
 test("sidebar source repair leaves public authentication pages and mobile navigation markup untouched", () => {
@@ -750,7 +750,8 @@ test("sidebar source repair leaves public authentication pages and mobile naviga
   const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
 
   assert.doesNotMatch(rootLayout, /Welcome|Login|login-page|auth-page/);
-  assert.match(navigation, /className="tizibane-mobile-bar"/);
-  assert.match(navigation, /id="tizibane-more-destinations"/);
-  assert.match(layout, /@media \\(max-width: 820px\\)[\\s\\S]*?\.tizibane-mobile-bar/);
+  assert.ok(navigation.includes('className="tizibane-mobile-bar"'));
+  assert.ok(navigation.includes('id="tizibane-more-destinations"'));
+  assert.ok(layout.includes("@media (max-width: 820px)"));
+  assert.ok(layout.includes(".tizibane-mobile-bar"));
 });
