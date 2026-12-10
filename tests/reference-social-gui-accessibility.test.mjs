@@ -548,29 +548,56 @@ test("mobile bottom navigation stays compact and account actions live in the Mor
 });
 
 
-test("desktop sidebar restores My Profile and account destinations while preserving mobile navigation", () => {
+test("desktop sidebar follows the approved hierarchy and isolates all new styling from mobile", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   const desktopSidebar = navigation.slice(
     navigation.indexOf('<nav className="tizibane-nav-groups"'),
     navigation.indexOf('</nav>', navigation.indexOf('<nav className="tizibane-nav-groups"'))
   );
-  assert.ok(desktopSidebar.indexOf('label === "MAIN DESTINATIONS"') < desktopSidebar.indexOf('className="tizibane-sidebar-account-group"'));
-  assert.ok(desktopSidebar.indexOf('className="tizibane-sidebar-account-group"') < desktopSidebar.indexOf('label === "ADMINISTRATION"'));
-  for (const [href, label] of [
-    ["/home/profile", "My Profile"],
-    ["/home/messages", "Messages"],
-    ["/home/notifications", "Notifications"],
-    ["/home/settings", "Settings &amp; Privacy"],
-    ["/home/blocked", "Blocked Members"],
-  ]) {
-    assert.ok(desktopSidebar.includes('href="' + href + '"'), href);
-    assert.ok(desktopSidebar.includes(">" + label + "</span>"), label);
+  const labels = [
+    'label: "Home / Activity Feed"',
+    'label: "My Profile"',
+    'label: "Messages"',
+    'label: "Notifications"',
+    'label: "Find People"',
+    'label: "Groups"',
+    'label: "Spotlight"',
+    'label: "Spotlight Home"',
+    'label: "FUNZONE"',
+    'label: "Business Hub"',
+    'label: "Member Profiles"',
+    'label: "More"',
+    'label: "Settings & Privacy"',
+    'label: "Blocked Members"',
+    'label: "Administration"',
+    'label: "Announcement Management"',
+    'label: "Premium Admin"',
+    'label: "Account Management"',
+  ];
+  let previous = -1;
+  for (const label of labels) {
+    const position = desktopSidebar.indexOf(label);
+    assert.ok(position > previous, label + " must appear in approved order");
+    previous = position;
   }
-  assert.match(styles, /@media \(min-width: 821px\)[\s\S]*?\.tizibane-sidebar-account-group/);
-  const desktopAccountRules = styles.slice(styles.lastIndexOf("Desktop sidebar account destinations"));
-  assert.doesNotMatch(desktopAccountRules, /@media \(max-width:/);
+  assert.match(desktopSidebar, /\.\.\.\(isPlatformAdmin \?/);
+  assert.doesNotMatch(desktopSidebar, /label: "Stories"|label: "Events"|label: "Business & Advertising"/);
+  const desktopRules = styles.slice(styles.lastIndexOf("Desktop-only hierarchy"));
+  assert.match(desktopRules, /@media \(min-width: 821px\)/);
+  assert.match(desktopRules, /\.tizibane-nav-submenu/);
+  assert.doesNotMatch(desktopRules, /@media \(max-width:/);
   assert.match(styles, /@media \(max-width: 820px\)[\s\S]*?\.tizibane-nav-groups[\s\S]*?display: none/);
-  assert.match(navigation, /<nav className="tizibane-mobile-bar" aria-label="Mobile navigation">/);
-  assert.match(navigation, /id="tizibane-more-destinations" className="tizibane-mobile-more-panel"/);
+
+  const mobileBarStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
+  const mobileBarEnd = navigation.indexOf("</nav>", mobileBarStart);
+  const moreStart = navigation.indexOf('id="tizibane-more-destinations"');
+  const mobileBar = navigation.slice(mobileBarStart, mobileBarEnd);
+  const mobileMore = navigation.slice(moreStart);
+  assert.match(mobileBar, /mobileNavigationItems\.map/);
+  assert.match(mobileMore, /className="tizibane-mobile-account-group"/);
+  for (const href of ["/home/profile", "/home/messages", "/home/notifications", "/home/settings", "/home/blocked"]) {
+    assert.ok(mobileMore.includes('href="' + href + '"'), href);
+  }
+  assert.match(mobileMore, /className="tizibane-account-menu-signout"/);
 });
