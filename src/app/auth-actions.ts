@@ -144,13 +144,6 @@ export async function signUp(data: FormData) {
     redirectWithError("/signup", "TIZIBANE could not confirm that your account was created. Please try again.");
   }
 
-  // Supabase intentionally returns a user with no identities for an already
-  // registered address when email confirmations are enabled. Do not tell that
-  // person a second account was created.
-  if (signup.user.identities?.length === 0) {
-    redirect("/signup?message=If%20this%20address%20already%20has%20a%20TIZIBANE%20account,%20sign%20in%20or%20request%20a%20fresh%20confirmation%20email.");
-  }
-
   if (signup.session) {
     let isPlatformAdmin = false;
     try {
