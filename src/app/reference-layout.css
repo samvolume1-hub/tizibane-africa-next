@@ -3589,3 +3589,63 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
     background: rgba(255,255,255,.14) !important;
   }
 }
+
+
+/* Purple sidebar button unification — desktop only.
+   Match every destination to the existing Create a Post action; mobile navigation
+   and the mobile More panel intentionally retain their original treatment. */
+@media (min-width: 821px) {
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link,
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    padding: 0 12px !important;
+    border: 1px solid rgba(255,255,255,.5) !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background: linear-gradient(110deg, #9b66a3, #75447f) !important;
+    box-shadow: 0 5px 12px rgba(111, 68, 122, .18), 0 1px 0 rgba(255,255,255,.22) inset !important;
+    font: 750 12px/1.2 Inter, sans-serif !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    transition: transform .16s ease, box-shadow .16s ease, filter .16s ease !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link .tizibane-nav-icon,
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a svg {
+    color: #fff !important;
+    stroke: currentColor !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link:hover,
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link:focus-visible,
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a:hover,
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a:focus-visible {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    filter: brightness(1.10) saturate(1.08) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 8px 16px rgba(111, 68, 122, .25), 0 1px 0 rgba(255,255,255,.28) inset !important;
+    outline-offset: 2px !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link[aria-current="page"],
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a[aria-current="page"] {
+    border-color: rgba(255,255,255,.82) !important;
+    background: linear-gradient(110deg, #87528f, #63366e) !important;
+    box-shadow: 0 6px 15px rgba(92, 48, 105, .30), 0 1px 0 rgba(255,255,255,.24) inset !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-chevron {
+    margin-left: auto !important;
+    color: #fff !important;
+    opacity: .95 !important;
+  }
+}
