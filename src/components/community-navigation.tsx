@@ -249,7 +249,7 @@ export function CommunityNavigation({ active }: { active: string }) {
               key: "administration",
               icon: "settings",
               children: [
-                { href: "/home/announcements/manage", label: "Announcements", key: "announcements", icon: "announcements" },
+                { href: "/home/announcements/manage", label: "News", key: "announcements", icon: "announcements" },
                 { href: "/home/premium/admin", label: "Premium", key: "premium", icon: "premium" },
                 { href: "/home/premium/admin/accounts", label: "Accounts", key: "settings", icon: "settings" },
               ],
