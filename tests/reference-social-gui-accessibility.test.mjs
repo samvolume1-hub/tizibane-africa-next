@@ -508,3 +508,31 @@ test("mobile bottom navigation stays compact and account actions live in the Mor
   assert.match(morePanel, /className="tizibane-account-menu-signout"/);
   assert.ok(morePanel.indexOf("Blocked Members") < morePanel.indexOf("Log out"));
 });
+
+
+test("desktop sidebar restores My Profile and account destinations while preserving mobile navigation", () => {
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const desktopSidebar = navigation.slice(
+    navigation.indexOf('<nav className="tizibane-nav-groups"'),
+    navigation.indexOf('</nav>', navigation.indexOf('<nav className="tizibane-nav-groups"'))
+  );
+  assert.ok(desktopSidebar.indexOf('label === "MAIN DESTINATIONS"') < desktopSidebar.indexOf('className="tizibane-sidebar-account-group"'));
+  assert.ok(desktopSidebar.indexOf('className="tizibane-sidebar-account-group"') < desktopSidebar.indexOf('label === "ADMINISTRATION"'));
+  for (const [href, label] of [
+    ["/home/profile", "My Profile"],
+    ["/home/messages", "Messages"],
+    ["/home/notifications", "Notifications"],
+    ["/home/settings", "Settings &amp; Privacy"],
+    ["/home/blocked", "Blocked Members"],
+  ]) {
+    assert.ok(desktopSidebar.includes('href="' + href + '"'), href);
+    assert.ok(desktopSidebar.includes(">" + label + "</span>"), label);
+  }
+  assert.match(styles, /@media \(min-width: 821px\)[\s\S]*?\.tizibane-sidebar-account-group/);
+  const desktopAccountRules = styles.slice(styles.lastIndexOf("Desktop sidebar account destinations"));
+  assert.doesNotMatch(desktopAccountRules, /@media \(max-width:/);
+  assert.match(styles, /@media \(max-width: 820px\)[\s\S]*?\.tizibane-nav-groups[\s\S]*?display: none/);
+  assert.match(navigation, /<nav className="tizibane-mobile-bar" aria-label="Mobile navigation">/);
+  assert.match(navigation, /id="tizibane-more-destinations" className="tizibane-mobile-more-panel"/);
+});
