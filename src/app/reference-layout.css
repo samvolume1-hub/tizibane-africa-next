@@ -3432,11 +3432,12 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
     color: #000 !important;
     -webkit-text-fill-color: #000 !important;
   }
-  html:not([data-theme="dark"]) body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-more-trigger > span {
-    display: inline !important;
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-more-trigger > span:not(.tizibane-mobile-more-glyph) {
+    display: none !important;
   }
   body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-more-trigger > .tizibane-mobile-more-glyph {
     display: flex !important;
+    flex-direction: row !important;
     align-items: center !important;
     justify-content: center !important;
     gap: 3px !important;
