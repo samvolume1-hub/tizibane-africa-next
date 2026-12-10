@@ -3494,3 +3494,71 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
     display: none !important;
   }
 }
+
+
+/* Desktop sidebar account destinations.
+   This is intentionally desktop-only: the established mobile bottom bar and More
+   panel remain the sole small-screen navigation surfaces. */
+@media (min-width: 821px) {
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-nav-groups {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding: 0 2px 12px 0 !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,.38) transparent;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-sidebar-account-group {
+    display: grid !important;
+    flex: 0 0 auto !important;
+    gap: 7px !important;
+    margin: 1px 0 0 !important;
+    padding: 12px 0 0 !important;
+    border-top: 1px solid rgba(255,255,255,.28) !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-sidebar-account-links {
+    display: grid !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-sidebar-account-links .tizibane-nav-link {
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 9px !important;
+    padding: 7px 10px !important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    color: rgba(255,255,255,.94) !important;
+    background: transparent !important;
+    font: 650 11px/1.25 Inter, sans-serif !important;
+    text-align: left !important;
+    text-decoration: none !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-sidebar-account-links .tizibane-nav-link .tizibane-nav-icon {
+    flex: 0 0 17px !important;
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-sidebar-account-links .tizibane-nav-link:hover,
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-sidebar-account-links .tizibane-nav-link:focus-visible,
+  body .app-layout:has(> .tizibane-shell-topbar) .tizibane-sidebar-account-links .tizibane-nav-link[aria-current="page"] {
+    border-color: rgba(255,255,255,.26) !important;
+    color: #fff !important;
+    background: linear-gradient(110deg,rgba(255,255,255,.20),rgba(255,255,255,.09)) !important;
+    box-shadow: 0 1px 0 rgba(255,255,255,.14) inset !important;
+    outline-offset: 2px !important;
+  }
+}
