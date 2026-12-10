@@ -83,12 +83,14 @@ test("primary button foregrounds meet WCAG AA contrast in both themes", () => {
   assert.ok(contrast("#ffffff", "#6756a0") >= 4.5);
 });
 
-test("small-screen Light Mode More navigation glyph remains visibly rendered", () => {
-  const moreIcon = layoutCss.slice(layoutCss.indexOf("Four-item mobile navigation: Home, Discover, Spotlight, More."));
+test("small-screen Light Mode More navigation glyph uses explicit visible dot elements", () => {
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const moreIcon = layoutCss.slice(layoutCss.lastIndexOf("Mobile More glyph: use real dot elements"));
+  assert.match(navigation, /className="tizibane-mobile-more-glyph" aria-hidden="true"[\s\S]*?<i \/>[\s\S]*?<i \/>[\s\S]*?<i \/>/);
   assert.match(moreIcon, /@media \(max-width: 820px\)/);
-  assert.match(moreIcon, /html:not\(\[data-theme="dark"\]\)[\s\S]*?\.tizibane-mobile-more-trigger svg circle\s*\{[^}]*fill: #fff !important/s);
-  assert.match(moreIcon, /\.tizibane-mobile-more-trigger svg\s*\{[^}]*stroke: #fff !important/s);
-  assert.match(moreIcon, /\.tizibane-mobile-more-trigger\s*\{[^}]*background: linear-gradient\(145deg, #9875bd, #694986\) !important/s);
+  assert.match(moreIcon, /\.tizibane-mobile-more-trigger > \.tizibane-mobile-more-glyph > i[\s\S]*?background: currentColor !important/s);
+  assert.match(moreIcon, /html:not\(\[data-theme="dark"\]\)[\s\S]*?\.tizibane-mobile-more-glyph\s*\{[^}]*color: #fff !important/s);
+  assert.match(layoutCss, /\.tizibane-mobile-more-trigger\s*\{[^}]*background: linear-gradient\(145deg, #9875bd, #694986\) !important/s);
 });
 
 test("right-rail links and primary reference controls retain visible keyboard focus", () => {
