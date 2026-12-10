@@ -635,7 +635,8 @@ test("desktop purple sidebar destinations hug content and exactly match the Crea
   assert.match(correction, /padding: 0 12px !important/);
   assert.match(correction, /font: 750 12px\/1\.2 Inter, sans-serif !important/);
   assert.match(correction, /background: #402957 !important/);
-  assert.equal((correction.match(/background: #402957 !important/g) || []).length, 2);
+  assert.equal((correction.match(/background: #402957 !important/g) || []).length, 3);
+  assert.match(correction, /\.tizibane-create-post \{\s*background: #402957 !important;/);
   assert.doesNotMatch(correction, /background: linear-gradient|html\[data-theme="dark"\]/);
   assert.match(correction, /filter: none !important/);
   assert.match(correction, /0 9px 19px rgba\(111, 68, 122, \.22\)/);
