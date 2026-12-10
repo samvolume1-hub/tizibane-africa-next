@@ -15,7 +15,7 @@ export default function SignupSuccess() {
         <div className="signup-step">
           <span>STEP 2 — EMAIL CONFIRMATION</span>
           <h2>Open the newest confirmation message.</h2>
-          <p>Check your inbox and spam folder. Open the newest TIZIBANE confirmation email. The confirmation link is designed to work even if you open it in a different browser from the one used to register.</p>
+          <p>Check your inbox and spam folder. Open the newest TIZIBANE confirmation email. To use the link in a different browser, the Supabase Confirm Signup email template must use TIZIBANE’s token-hash confirmation URL. The setup instructions are in the Auth email delivery guide.</p>
         </div>
 
         <div className="signup-step">
