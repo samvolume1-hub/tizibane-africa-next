@@ -198,3 +198,18 @@ test("Spotlight Creative category dropdown uses a white surface and pure-black o
   assert.match(styles, /background-color: #ffffff !important/);
   assert.match(styles, /html\[data-theme="dark"\][\s\S]*?\.creativeCategorySelect option/);
 });
+
+
+test("member Spotlight submissions validate the configured public origin behind a reverse proxy", async () => {
+  const route = await readFile("src/app/api/spotlight-publication/route.ts", "utf8");
+  assert.match(route, /isTrustedRequestOrigin\(request, process\.env\.NEXT_PUBLIC_SITE_URL\)/);
+  assert.doesNotMatch(route, /new URL\(origin\)\.origin !== new URL\(request\.url\)\.origin/);
+  const { isTrustedRequestOrigin } = await import("../src/lib/request-origin.ts");
+  const proxiedRequest = new Request("http://internal-render-host:10000/api/spotlight-publication", {
+    method: "POST", headers: { origin: "https://tizibane-africa-next.onrender.com" },
+  });
+  assert.equal(isTrustedRequestOrigin(proxiedRequest, "https://tizibane-africa-next.onrender.com", true), true);
+  assert.equal(isTrustedRequestOrigin(proxiedRequest, "https://evil.example", true), false);
+  assert.equal(isTrustedRequestOrigin(proxiedRequest, undefined, true), false);
+  assert.equal(isTrustedRequestOrigin(new Request(proxiedRequest.url, { method: "POST" }), "https://tizibane-africa-next.onrender.com", true), false);
+});
