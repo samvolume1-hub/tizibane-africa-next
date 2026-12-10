@@ -114,5 +114,5 @@ test("centre-column sizing no longer re-expands every control to 44px", () => {
 
 test("mobile compact controls retain 44px hit areas with a smaller visible face", () => {
   assert.match(css, /Mobile: preserve a 44px hit area while painting a compact inner control/);
-  assert.match(css, /min-height: 44px !important;[\s\S]*?padding-block: 8px !important;[\\s\\S]*?background-clip: content-box !important/);
+  assert.match(css, /min-height: 44px !important;[\s\S]*?padding-block: 8px !important;[\s\S]*?background-clip: content-box !important/);
 });
