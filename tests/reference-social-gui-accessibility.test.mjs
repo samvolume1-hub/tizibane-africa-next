@@ -634,10 +634,11 @@ test("desktop purple sidebar destinations hug content and exactly match the Crea
   assert.match(correction, /border-radius: 11px !important/);
   assert.match(correction, /padding: 0 12px !important/);
   assert.match(correction, /font: 750 12px\/1\.2 Inter, sans-serif !important/);
-  assert.match(correction, /linear-gradient\(110deg, #9b66a3, #75447f\)/);
+  assert.match(correction, /background: #402957 !important/);
+  assert.equal((correction.match(/background: #402957 !important/g) || []).length, 2);
+  assert.doesNotMatch(correction, /background: linear-gradient|html\[data-theme="dark"\]/);
+  assert.match(correction, /filter: none !important/);
   assert.match(correction, /0 9px 19px rgba\(111, 68, 122, \.22\)/);
-  assert.match(correction, /html\[data-theme="dark"\][\s\S]*?background: linear-gradient\(110deg, #65447f, #402957\)/);
-  assert.match(correction, /html\[data-theme="dark"\][\s\S]*?background: linear-gradient\(110deg, #795394, #50356a\)/);
   assert.doesNotMatch(correction, /\.app-main|\.app-content|tizibane-shell-topbar \{/);
   assert.doesNotMatch(correction, /width: 100% !important/);
   assert.doesNotMatch(correction, /@media \(max-width:/);
