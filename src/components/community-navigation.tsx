@@ -202,7 +202,7 @@ export function CommunityNavigation({ active }: { active: string }) {
         </Link>
 
         <nav className="tizibane-nav-groups" aria-label="Main navigation">
-          {[
+          {([
             {
               href: "/home",
               label: "Home / Activity Feed",
@@ -254,7 +254,7 @@ export function CommunityNavigation({ active }: { active: string }) {
                 { href: "/home/premium/admin/accounts", label: "Account Management", key: "settings", icon: "settings" },
               ],
             }] : []),
-          ] satisfies NavigationItem[] .map(renderNavigationItem)}
+          ] satisfies NavigationItem[]).map(renderNavigationItem)}
         </nav>
 
         <div className="tizibane-sidebar-foot">A home for Zambian communities.</div>
