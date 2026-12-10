@@ -161,6 +161,8 @@ test("auth server actions record privacy-safe stages and catch Supabase network 
   assert.match(authActions, /sign_up_started/);
   assert.match(authActions, /sign_up_request_failed/);
   assert.match(authActions, /sign_in_request_failed/);
+  assert.match(authActions, /sign_in_session_check_failed/);
+  assert.match(authActions, /sign_up_admin_check_failed/);
   assert.match(authActions, /resend_confirmation_request_failed/);
   assert.match(recoveryActions, /password_recovery_request_failed/);
   assert.match(recoveryActions, /password_recovery_session_check_failed/);
