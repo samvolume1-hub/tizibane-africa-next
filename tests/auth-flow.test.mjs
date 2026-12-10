@@ -110,10 +110,13 @@ test("login actions retain rich, high-contrast finishes outside authenticated-ap
 test("login and registration authentication controls retain readable contrast after all theme styles", () => {
   const authStyles = readFileSync(new URL("../src/app/auth-readability.css", import.meta.url), "utf8");
   const layout = readFileSync(new URL("../src/app/layout.tsx", import.meta.url), "utf8");
-  const lastStyleImport = layout.lastIndexOf('import "./auth-readability.css";');
-  const otherStyleImports = [...layout.matchAll(/import "\.\/[^"]+\.css";/g)].map((match) => match.index);
+  const authStyleImport = layout.indexOf('import "./auth-readability.css";');
+  const contentButtonImport = layout.indexOf('import "./content-button-system.css";');
+  const responsiveNavigationImport = layout.indexOf('import "./responsive-navigation-actions.css";');
 
-  assert.ok(lastStyleImport > Math.max(...otherStyleImports.filter((index) => index !== lastStyleImport)));
+  assert.ok(authStyleImport > responsiveNavigationImport);
+  assert.ok(authStyleImport < contentButtonImport);
+  assert.equal(layout.trim().split("\\n").filter((line) => line.startsWith('import "./') && line.endsWith('.css";')).at(-1), 'import "./content-button-system.css";');
   assert.match(authStyles, /\.auth-wrap \.auth-card form > button\.btn-primary/);
   assert.match(authStyles, /linear-gradient\(135deg, #80558f 0%, #684276 54%, #50315f 100%\)/);
   assert.match(authStyles, /-webkit-text-fill-color: #ffffff !important/);
