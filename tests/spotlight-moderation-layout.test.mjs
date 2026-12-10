@@ -7,7 +7,7 @@ const styles = readFileSync(new URL("../src/app/home/premium/admin/spotlight-mod
 const actions = readFileSync(new URL("../src/app/home/premium/spotlight-actions.ts", import.meta.url), "utf8");
 
 test("Spotlight moderation uses a dedicated responsive dashboard stylesheet", () => {
-  assert.match(page, /spotlight-moderation-admin.*styles\.moderationSection/);
+  assert.ok(page.includes("spotlight-moderation-admin ${styles.moderationSection}"));
   assert.match(page, /spotlight-moderation-admin.*styles\\.moderationSection/);
   assert.match(styles, /\.moderationSection/);
   assert.match(styles, /\.submissionGrid\s*\{[^}]*grid-template-columns:/);
