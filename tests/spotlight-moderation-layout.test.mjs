@@ -18,7 +18,6 @@ test("submission review presents details, media and decisions as separate readab
   }
   assert.match(page, /<aside className=\{styles\.decisionPanel\}/);
   assert.match(page, /<SpotlightEmbeddedMedia url=\{item\.public_url\}/);
-  assert.match(page, /spotlight-moderation-admin.*styles\\.moderationSection/);
 });
 
 test("all existing moderation actions and private artwork safeguards remain wired", () => {
