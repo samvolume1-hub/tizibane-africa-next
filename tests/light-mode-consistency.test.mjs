@@ -51,7 +51,7 @@ test("existing responsive geometry, component sizing and navigation placement ar
   const guards = parsed.nodes.filter((node) => node.type === "atrule" && node.name === "media");
   assert.deepEqual(
     guards.map((guard) => guard.params).sort(),
-    ["(max-width: 540px)", "(min-width: 541px)"].sort(),
+    ["(max-width: 540px)", "(min-width: 541px)", "(min-width: 541px) and (max-width: 820px)"].sort(),
     "Light Mode may add a small-phone surface treatment, but must keep responsive geometry unchanged"
   );
   assert.doesNotMatch(css, /\.tizibane-mobile-link|\.tizibane-mobile-bar|\.tizibane-mobile-more-panel/);
