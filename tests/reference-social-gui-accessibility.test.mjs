@@ -626,23 +626,30 @@ test("desktop sidebar destinations share the purple Create a Post button treatme
 
 test("desktop purple sidebar destinations hug content and exactly match the Create a Post control without changing mobile", () => {
   const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
-  const correction = styles.slice(styles.lastIndexOf("Final desktop sidebar sizing correction"));
-  assert.match(correction, /@media \(min-width: 821px\)/);
+  const unificationStart = styles.lastIndexOf("Purple sidebar button unification");
+  const sizingStart = styles.lastIndexOf("Final desktop sidebar sizing correction");
+  const unification = styles.slice(unificationStart, sizingStart);
+  const correction = styles.slice(sizingStart);
+  assert.ok(unificationStart >= 0 && sizingStart > unificationStart);
+  assert.match(unification, /@media \\(min-width: 821px\\)/);
+  assert.match(unification, /\\.tizibane-create-post \\{\\s*background: #402957 !important;/);
+  assert.match(unification, /background: #402957 !important/);
+  assert.doesNotMatch(unification, /background: linear-gradient|html\\[data-theme="dark"\\]/);
+  assert.match(correction, /@media \\(min-width: 821px\\)/);
   assert.match(correction, /width: fit-content !important/);
   assert.match(correction, /align-self: flex-start !important/);
   assert.match(correction, /min-height: 42px !important/);
   assert.match(correction, /border-radius: 11px !important/);
   assert.match(correction, /padding: 0 12px !important/);
-  assert.match(correction, /font: 750 12px\/1\.2 Inter, sans-serif !important/);
+  assert.match(correction, /font: 750 12px\\/1\\.2 Inter, sans-serif !important/);
   assert.match(correction, /background: #402957 !important/);
-  assert.equal((correction.match(/background: #402957 !important/g) || []).length, 3);
-  assert.match(correction, /\.tizibane-create-post \{\s*background: #402957 !important;/);
-  assert.doesNotMatch(correction, /background: linear-gradient|html\[data-theme="dark"\]/);
+  assert.equal((correction.match(/background: #402957 !important/g) || []).length, 2);
+  assert.doesNotMatch(correction, /background: linear-gradient|html\\[data-theme="dark"\\]/);
   assert.match(correction, /filter: none !important/);
-  assert.match(correction, /0 9px 19px rgba\(111, 68, 122, \.22\)/);
-  assert.doesNotMatch(correction, /\.app-main|\.app-content|tizibane-shell-topbar \{/);
+  assert.match(correction, /0 9px 19px rgba\\(111, 68, 122, \\.22\\)/);
+  assert.doesNotMatch(correction, /\\.app-main|\\.app-content|tizibane-shell-topbar \\{/);
   assert.doesNotMatch(correction, /width: 100% !important/);
-  assert.doesNotMatch(correction, /@media \(max-width:/);
+  assert.doesNotMatch(correction, /@media \\(max-width:/);
 
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const mobileBarStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
