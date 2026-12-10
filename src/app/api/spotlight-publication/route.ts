@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isTrustedRequestOrigin } from "@/lib/request-origin";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
@@ -125,12 +126,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const origin = request.headers.get("origin");
-  try {
-    if (!origin || new URL(origin).origin !== new URL(request.url).origin) {
-      return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
-    }
-  } catch { return NextResponse.json({ error: "This request could not be verified." }, { status: 403 }); }
+  if (!isTrustedRequestOrigin(request, process.env.NEXT_PUBLIC_SITE_URL)) {
+    return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
+  }
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
