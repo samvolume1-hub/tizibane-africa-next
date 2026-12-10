@@ -3719,4 +3719,31 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
     background: linear-gradient(110deg, #9b66a3, #75447f) !important;
     box-shadow: 0 9px 19px rgba(111, 68, 122, .22), 0 1px 0 rgba(255,255,255,.22) inset !important;
   }
+
+  /* Dark Mode only: use a deeper purple glass treatment for navigation.
+     Do not alter the approved workspace, sidebar surface, cards, or toolbar. */
+  html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link,
+  html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a {
+    border-color: rgba(218, 198, 245, .48) !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background: linear-gradient(110deg, #65447f, #402957) !important;
+    box-shadow: 0 8px 18px rgba(8, 5, 22, .34), 0 1px 0 rgba(255,255,255,.18) inset !important;
+  }
+
+  html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link:hover,
+  html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link:focus-visible,
+  html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a:hover,
+  html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a:focus-visible {
+    border-color: rgba(235, 220, 255, .72) !important;
+    background: linear-gradient(110deg, #76518f, #4b3264) !important;
+    box-shadow: 0 11px 22px rgba(8, 5, 22, .40), 0 1px 0 rgba(255,255,255,.22) inset !important;
+  }
+
+  html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link[aria-current="page"],
+  html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a[aria-current="page"] {
+    border-color: rgba(235, 220, 255, .78) !important;
+    background: linear-gradient(110deg, #795394, #50356a) !important;
+    box-shadow: 0 8px 18px rgba(8, 5, 22, .40), 0 1px 0 rgba(255,255,255,.22) inset !important;
+  }
 }
