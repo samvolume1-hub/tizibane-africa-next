@@ -462,7 +462,7 @@ test("approved desktop hierarchy nests account, Spotlight, More and admin destin
     'label: "Settings & Privacy"',
     'label: "Blocked Members"',
     'label: "Administration"',
-    'label: "Announcements"',
+    'label: "News"',
     'label: "Premium"',
     'label: "Accounts"',
   ];
@@ -570,7 +570,7 @@ test("desktop sidebar follows the approved hierarchy and isolates all new stylin
     'label: "Settings & Privacy"',
     'label: "Blocked Members"',
     'label: "Administration"',
-    'label: "Announcements"',
+    'label: "News"',
     'label: "Premium"',
     'label: "Accounts"',
   ];
