@@ -150,5 +150,5 @@ test("auth email documentation requires custom SMTP and cross-browser token-hash
   assert.match(guide, /token_hash=\{\{ \.TokenHash \}\}/);
   assert.match(guide, /type=signup/);
   assert.match(guide, /type=recovery/);
-  assert.match(guide, /Do not disable email confirmation/);
+  assert.match(guide, /Do not disable confirmation/);
 });
