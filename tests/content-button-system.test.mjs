@@ -116,3 +116,18 @@ test("mobile compact controls retain 44px hit areas with a smaller visible face"
   assert.match(css, /Mobile: preserve a 44px hit area while painting a compact inner control/);
   assert.match(css, /min-height: 44px !important;[\s\S]*?padding-block: 8px !important;[\s\S]*?background-clip: content-box !important/);
 });
+
+
+test("button saturation is reduced by 40% on surfaces without filtering labels or page content", () => {
+  const surfaceRule = css.slice(css.indexOf("/* Button-surface saturation refinement."));
+  postcss.parse(surfaceRule);
+  assert.match(surfaceRule, /body:not\(\.tizibane-call-active\) \.app-layout/);
+  assert.match(surfaceRule, /button:not\(\[role="switch"\]\)/);
+  assert.match(surfaceRule, /\.tizibane-nav-link/);
+  assert.match(surfaceRule, /backdrop-filter: saturate\(\.6\)/);
+  assert.match(surfaceRule, /-webkit-backdrop-filter: saturate\(\.6\)/);
+  assert.match(surfaceRule, /z-index: -1/);
+  assert.match(surfaceRule, /pointer-events: none/);
+  assert.doesNotMatch(surfaceRule, /(^|[;{\s])filter:\s*saturate|color:\s*|text-fill-color|opacity:/);
+  assert.match(surfaceRule, /\.reference-top-avatar/);
+});
