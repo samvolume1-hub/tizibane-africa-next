@@ -503,7 +503,7 @@ body:not(.tizibane-call-active) .app-layout :is(
   button:not([role="switch"]),
   input:is([type="button"], [type="submit"], [type="reset"]),
   .btn,
-  a[role="button],
+  a[role="button"],
   [role="button"]:not([role="switch"]),
   [role="tab"],
   [role="menuitem"],
