@@ -51,7 +51,7 @@ html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
 
 /* The mobile bottom rail keeps its established pale Light Mode surface. Desktop
    and tablet sidebars retain the purple-glass treatment owned by reference-layout.css. */
-@media (max-width: 820px) {
+@media (min-width: 541px) and (max-width: 820px) {
 /* The side rail is pale, not a large saturated-purple block. */
 html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout > :is(
   .sidebar,.tizibane-sidebar,aside[aria-label="TIZIBANE navigation"]
@@ -233,7 +233,7 @@ html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
   backdrop-filter: blur(24px) saturate(185%) !important;
   -webkit-backdrop-filter: blur(24px) saturate(185%) !important;
 }
-@media (max-width: 820px) {
+@media (min-width: 541px) and (max-width: 820px) {
 html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
   .tizibane-sidebar,.sidebar,aside[aria-label="TIZIBANE navigation"]
 ) {
