@@ -3510,6 +3510,21 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
     color: currentColor !important;
   }
   body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-more-trigger > .tizibane-mobile-more-glyph > i {
+    display: block !important;
+    flex: 0 0 4px !important;
+    width: 4px !important;
+    height: 4px !important;
+    min-width: 4px !important;
+    min-height: 4px !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: currentColor !important;
+    opacity: 1 !important;
+  }
+  html:not([data-theme="dark"]) body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-more-trigger > .tizibane-mobile-more-glyph {
+    color: #fff !important;
+  }
+}
 
 /* Desktop-only hierarchy and disclosure styling.
    The mobile bottom bar and More panel retain their existing markup and rules. */
@@ -3733,21 +3748,5 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
     -webkit-text-fill-color: #fff !important;
     background: linear-gradient(110deg, #9b66a3, #75447f) !important;
     box-shadow: 0 9px 19px rgba(111, 68, 122, .22), 0 1px 0 rgba(255,255,255,.22) inset !important;
-  }
-}
-
-    display: block !important;
-    flex: 0 0 4px !important;
-    width: 4px !important;
-    height: 4px !important;
-    min-width: 4px !important;
-    min-height: 4px !important;
-    border: 0 !important;
-    border-radius: 50% !important;
-    background: currentColor !important;
-    opacity: 1 !important;
-  }
-  html:not([data-theme="dark"]) body .app-layout:has(> .tizibane-shell-topbar) .tizibane-mobile-more-trigger > .tizibane-mobile-more-glyph {
-    color: #fff !important;
   }
 }
