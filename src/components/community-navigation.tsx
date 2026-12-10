@@ -249,9 +249,9 @@ export function CommunityNavigation({ active }: { active: string }) {
               key: "administration",
               icon: "settings",
               children: [
-                { href: "/home/announcements/manage", label: "Announcement Management", key: "announcements", icon: "announcements" },
-                { href: "/home/premium/admin", label: "Premium Admin", key: "premium", icon: "premium" },
-                { href: "/home/premium/admin/accounts", label: "Account Management", key: "settings", icon: "settings" },
+                { href: "/home/announcements/manage", label: "News", key: "announcements", icon: "announcements" },
+                { href: "/home/premium/admin", label: "Premium", key: "premium", icon: "premium" },
+                { href: "/home/premium/admin/accounts", label: "Accounts", key: "settings", icon: "settings" },
               ],
             }] : []),
           ] satisfies NavigationItem[]).map(renderNavigationItem)}
