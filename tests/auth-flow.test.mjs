@@ -130,17 +130,18 @@ test("login and registration authentication controls retain readable contrast af
 });
 
 
-test("signup normalizes email, retains both profile name metadata keys, and never reports duplicate accounts as new", () => {
+test("signup normalizes email, preserves profile metadata, and uses a neutral anti-enumeration response", () => {
   const signupAction = readFileSync(new URL("../src/app/auth-actions.ts", import.meta.url), "utf8");
   const signupPage = readFileSync(new URL("../src/app/signup/page.tsx", import.meta.url), "utf8");
   const successPage = readFileSync(new URL("../src/app/signup/success/page.tsx", import.meta.url), "utf8");
   assert.match(signupAction, /\.trim\(\)\.toLowerCase\(\)/);
   assert.match(signupAction, /data: \{ display_name: name, full_name: name \}/);
-  assert.match(signupAction, /signup\.user\.identities\?\.length === 0/);
+  assert.doesNotMatch(signupAction, /signup\.user\.identities\?\.length/);
   assert.match(signupAction, /email_address_not_authorized/);
   assert.match(signupAction, /over_email_send_rate_limit/);
   assert.match(signupPage, /p\.message/);
-  assert.match(successPage, /Supabase accepted the registration request/);
+  assert.match(successPage, /If this address is eligible for a new account/);
+  assert.match(successPage, /If you already have an account, sign in/);
   assert.doesNotMatch(successPage, /Account created successfully/);
 });
 
