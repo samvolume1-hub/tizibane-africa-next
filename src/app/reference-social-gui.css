@@ -1,6 +1,6 @@
 /* TIZIBANE 2.0 — reference social workspace
    Authenticated application only. Public Welcome and Login remain outside .app-layout. */
-body .app-layout:has(.reference-right-rail) {
+body .app-layout-home {
   display: grid;
   grid-template-columns: 232px minmax(0, 1fr) 318px;
   align-items: start;
@@ -8,14 +8,14 @@ body .app-layout:has(.reference-right-rail) {
   background: var(--tz-page);
   color: #302d35;
 }
-body .app-layout:has(.reference-right-rail) > .app-main {
+body .app-layout-home > .app-main {
   grid-column: 2;
   min-width: 0;
   width: 100%;
   padding-right: 0;
   background: var(--tz-page);
 }
-body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+body .app-layout-home > aside[aria-label="TIZIBANE navigation"] {
   grid-column: 1;
   grid-row: 1;
   position: sticky;
@@ -29,7 +29,7 @@ body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigat
   box-shadow: 5px 0 22px rgba(58,52,65, .045);
   backdrop-filter: none;
 }
-.app-layout:has(.reference-right-rail) > .app-main .reference-topbar {
+.app-layout-home > .app-main .reference-topbar {
   position: sticky;
   top: 0;
   z-index: 20;
@@ -62,7 +62,7 @@ body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigat
   box-shadow: 0 3px 10px rgba(58,52,65, .055);
 }
 .reference-search > span { font-size: 23px; line-height: 1; }
-body .app-layout:has(.reference-right-rail) > .app-main .reference-search input {
+body .app-layout-home > .app-main .reference-search input {
   width: 100%;
   min-width: 0;
   border: 0;
@@ -94,7 +94,7 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   font-weight: 800;
 }
 .reference-top-avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-.app-layout:has(.reference-right-rail) > .app-main > .app-content.community-home-page {
+.app-layout-home > .app-main > .app-content.community-home-page {
   width: 100%;
   max-width: none;
   padding: 18px 22px 32px;
@@ -359,17 +359,17 @@ body .app-layout:has(.reference-right-rail) > .app-main .reference-search input 
   margin-top: 5px; padding: 9px 12px; border-radius: 9px; background: #e5deef;
   color: #fff; font-size: 10px; font-weight: 800;
 }
-html[data-theme="dark"] .app-layout:has(.reference-right-rail),
-html[data-theme="dark"] .app-layout:has(.reference-right-rail) > .app-main,
-html[data-theme="dark"] .app-layout:has(.reference-right-rail) > .app-main > .app-content.community-home-page,
-html[data-theme="dark"] .app-layout:has(.reference-right-rail) > .reference-right-rail {
+html[data-theme="dark"] .app-layout-home,
+html[data-theme="dark"] .app-layout-home > .app-main,
+html[data-theme="dark"] .app-layout-home > .app-main > .app-content.community-home-page,
+html[data-theme="dark"] .app-layout-home > .reference-right-rail {
   background: var(--tz-page);
   color: #9581a7;
 }
-html[data-theme="dark"] .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+html[data-theme="dark"] .app-layout-home > aside[aria-label="TIZIBANE navigation"] {
   border-color: #d9cfdf; background: #f4edf3; color: #9581a7;
 }
-html[data-theme="dark"] .app-layout:has(.reference-right-rail) > .app-main .reference-topbar,
+html[data-theme="dark"] .app-layout-home > .app-main .reference-topbar,
 html[data-theme="dark"] .reference-stories-strip,
 html[data-theme="dark"] .reference-profile-card,
 html[data-theme="dark"] .reference-rail-card,
@@ -390,9 +390,9 @@ html[data-theme="dark"] .reference-story-empty strong {
   color: #fff;
 }
 html[data-theme="dark"] .reference-search { border-color: #d9cfdf; background: #f4edf3; }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-search input { color: #fff; }
+html[data-theme="dark"] body .app-layout-home .reference-search input { color: #fff; }
 html[data-theme="dark"] .reference-search input::placeholder { color: #9581a7; }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-top-actions > a { color: #fff; }
+html[data-theme="dark"] body .app-layout-home .reference-top-actions > a { color: #fff; }
 html[data-theme="dark"] .reference-story-ring img, html[data-theme="dark"] .reference-story-ring > span {
   border-color: #d9cfdf; background: #f4edf3; color: #fff;
 }
@@ -409,7 +409,7 @@ html[data-theme="dark"] .reference-event-row small,
 html[data-theme="dark"] .reference-rail-empty { color: #9581a7; }
 html[data-theme="dark"] .reference-community-cta { border-color: #d9cfdf; background: linear-gradient(135deg,#f4edf3,#f4edf3); }
 html[data-theme="dark"] .reference-community-cta strong, html[data-theme="dark"] .reference-community-cta p { color: #fff; }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-community-cta a { background: #e5deef; color: #fff; }
+html[data-theme="dark"] body .app-layout-home .reference-community-cta a { background: #e5deef; color: #fff; }
 /* Dedicated reference treatment for authenticated Profile and Stories destinations. */
 .reference-stories-page,.profile-page .app-content { width:min(100%,1120px); margin-inline:auto; padding:26px clamp(14px,3vw,36px) 44px; }
 .profile-page-hero.social-profile-cover-shell { min-height:230px; border-radius:24px; overflow:hidden; position:relative; box-shadow:0 14px 36px rgba(58,52,65,.12); }
@@ -544,20 +544,20 @@ html[data-theme="dark"] .social-profile-stats strong { color: #9581a7; }
 
 /* Wide desktop */
 @media (min-width: 1181px) {
-  body .app-layout:has(.reference-right-rail) {
+  body .app-layout-home {
     grid-template-columns: 232px minmax(0, 1fr) 318px;
     min-height: 100dvh;
     column-gap: 0;
   }
-  body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+  body .app-layout-home > aside[aria-label="TIZIBANE navigation"] {
     position: sticky;
     top: 0;
     width: 232px;
     min-width: 232px;
     height: 100dvh;
   }
-  body .app-layout:has(.reference-right-rail) > .app-main { grid-column: 2; min-width: 0; }
-  body .app-layout:has(.reference-right-rail) > .reference-right-rail {
+  body .app-layout-home > .app-main { grid-column: 2; min-width: 0; }
+  body .app-layout-home > .reference-right-rail {
     grid-column: 3;
     grid-row: 1;
     position: sticky;
@@ -570,18 +570,18 @@ html[data-theme="dark"] .social-profile-stats strong { color: #9581a7; }
 /* Compact landscape tablets and small laptops: keep all three reference rails
    visible, but reclaim width from navigation and the community overview. */
 @media (min-width: 1025px) and (max-width: 1180px) {
-  body .app-layout:has(.reference-right-rail) {
+  body .app-layout-home {
     grid-template-columns: 190px minmax(0, 1fr) 245px;
     column-gap: 8px;
     min-height: 100dvh;
   }
-  body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+  body .app-layout-home > aside[aria-label="TIZIBANE navigation"] {
     width: 190px;
     min-width: 190px;
     padding-inline: 12px;
   }
-  body .app-layout:has(.reference-right-rail) > .app-main { grid-column: 2; min-width: 0; }
-  body .app-layout:has(.reference-right-rail) > .reference-right-rail {
+  body .app-layout-home > .app-main { grid-column: 2; min-width: 0; }
+  body .app-layout-home > .reference-right-rail {
     display: grid;
     grid-column: 3;
     grid-row: 1;
@@ -593,11 +593,11 @@ html[data-theme="dark"] .social-profile-stats strong { color: #9581a7; }
     gap: 9px;
     padding: 14px 8px 20px 0;
   }
-  .app-layout:has(.reference-right-rail) > .app-main > .app-content.community-home-page { padding: 14px 10px 28px; }
+  .app-layout-home > .app-main > .app-content.community-home-page { padding: 14px 10px 28px; }
   .reference-home-columns { grid-template-columns: minmax(0, 1.12fr) minmax(190px, .78fr); gap: 10px; }
   .reference-story-spotlight { min-height: 470px; height: min(70dvh, 680px); }
   .reference-profile-card,.reference-rail-card { padding: 12px; }
-  body .app-layout:has(.reference-right-rail) > .app-main .reference-topbar {
+  body .app-layout-home > .app-main .reference-topbar {
     grid-template-columns: minmax(100px,1fr) minmax(160px,230px) auto;
     gap: 10px;
     padding-inline: 14px;
@@ -607,18 +607,18 @@ html[data-theme="dark"] .social-profile-stats strong { color: #9581a7; }
 /* Narrower landscape tablet: keep the right overview compact and the feed
    legible. The middle workspace still has a dedicated Story Spotlight. */
 @media (min-width: 901px) and (max-width: 1024px) {
-  body .app-layout:has(.reference-right-rail) {
+  body .app-layout-home {
     grid-template-columns: 164px minmax(0,1fr) 195px;
     column-gap: 7px;
     min-height: 100dvh;
   }
-  body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+  body .app-layout-home > aside[aria-label="TIZIBANE navigation"] {
     width: 164px;
     min-width: 164px;
     padding: 18px 8px 14px;
   }
-  body .app-layout:has(.reference-right-rail) > .app-main { grid-column: 2; min-width: 0; }
-  body .app-layout:has(.reference-right-rail) > .reference-right-rail {
+  body .app-layout-home > .app-main { grid-column: 2; min-width: 0; }
+  body .app-layout-home > .reference-right-rail {
     display: grid;
     grid-column: 3;
     grid-row: 1;
@@ -630,7 +630,7 @@ html[data-theme="dark"] .social-profile-stats strong { color: #9581a7; }
     gap: 7px;
     padding: 10px 5px 16px 0;
   }
-  body .app-layout:has(.reference-right-rail) > .app-main > .app-content.community-home-page { padding: 12px 8px 24px; }
+  body .app-layout-home > .app-main > .app-content.community-home-page { padding: 12px 8px 24px; }
   .reference-home-columns { grid-template-columns: minmax(0,1fr) minmax(165px,.72fr); gap: 8px; }
   .reference-story-spotlight { min-height: 410px; height: min(66dvh, 560px); padding: 11px; }
   .reference-profile-card,.reference-rail-card { padding: 9px; }
@@ -640,7 +640,7 @@ html[data-theme="dark"] .social-profile-stats strong { color: #9581a7; }
   .reference-profile-card > p,.reference-profile-heading small,.reference-rail-empty { font-size: 9px; }
   .reference-trend-row,.reference-suggestion-row,.reference-event-row { gap: 6px; padding: 7px 0; }
   .reference-trend-row strong,.reference-suggestion-row strong,.reference-event-row strong { font-size: 9px; }
-  body .app-layout:has(.reference-right-rail) > .app-main .reference-topbar {
+  body .app-layout-home > .app-main .reference-topbar {
     grid-template-columns: minmax(84px,1fr) minmax(125px,170px) auto;
     gap: 7px;
     min-height: 68px;
@@ -654,24 +654,24 @@ html[data-theme="dark"] .social-profile-stats strong { color: #9581a7; }
 /* Tablet widths below 900px: keep a generous feed and the Story Spotlight;
    move only the lower-priority community overview into a compact second row. */
 @media (min-width: 821px) and (max-width: 900px) {
-  body .app-layout:has(.reference-right-rail) {
+  body .app-layout-home {
     grid-template-columns: 170px minmax(0,1fr);
     column-gap: 8px;
     row-gap: 12px;
   }
-  body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+  body .app-layout-home > aside[aria-label="TIZIBANE navigation"] {
     width: 170px;
     min-width: 170px;
     padding-inline: 9px;
   }
-  body .app-layout:has(.reference-right-rail) > .app-main { grid-column: 2; grid-row: 1; min-width: 0; }
-  body .app-layout:has(.reference-right-rail) > .reference-right-rail {
+  body .app-layout-home > .app-main { grid-column: 2; grid-row: 1; min-width: 0; }
+  body .app-layout-home > .reference-right-rail {
     display: none;
   }
-  body .app-layout:has(.reference-right-rail) > .app-main > .app-content.community-home-page { padding: 14px 12px 26px; }
+  body .app-layout-home > .app-main > .app-content.community-home-page { padding: 14px 12px 26px; }
   .reference-home-columns { grid-template-columns: minmax(0,1fr) minmax(210px,.68fr); gap: 12px; }
   .reference-story-spotlight { min-height: 440px; height: min(70dvh, 620px); }
-  body .app-layout:has(.reference-right-rail) > .app-main .reference-topbar {
+  body .app-layout-home > .app-main .reference-topbar {
     grid-template-columns: minmax(100px,1fr) minmax(150px,220px) auto;
     gap: 10px;
     padding-inline: 12px;
@@ -681,13 +681,13 @@ html[data-theme="dark"] .social-profile-stats strong { color: #9581a7; }
 /* Portrait phones and compact portrait tablets: one-column Community feed.
    The navigation is a genuinely fixed bottom bar, not a flow/contents node. */
 @media (max-width: 820px) {
-  body .app-layout:has(.reference-right-rail) {
+  body .app-layout-home {
     display: block;
     width: 100%;
     min-height: 100dvh;
     padding: 0 0 calc(64px + max(40px, env(safe-area-inset-bottom, 0px)) + 16px);
   }
-  body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+  body .app-layout-home > aside[aria-label="TIZIBANE navigation"] {
     position: fixed;
     inset: auto 0 max(40px, env(safe-area-inset-bottom, 0px));
     z-index: 1200;
@@ -704,17 +704,17 @@ html[data-theme="dark"] .social-profile-stats strong { color: #9581a7; }
     box-shadow: 0 -5px 22px rgba(58,52,65,.12);
     backdrop-filter: blur(16px);
   }
-  body .app-layout:has(.reference-right-rail) > .app-main {
+  body .app-layout-home > .app-main {
     display: block;
     width: 100%;
     min-width: 0;
     padding: 0;
   }
-  body .app-layout:has(.reference-right-rail) > .reference-right-rail,
-  .app-layout:has(.reference-right-rail) .reference-story-viewer {
+  body .app-layout-home > .reference-right-rail,
+  .app-layout-home .reference-story-viewer {
     display: none;
   }
-  body .app-layout:has(.reference-right-rail) > .app-main .reference-topbar {
+  body .app-layout-home > .app-main .reference-topbar {
     position: sticky;
     top: 0;
     z-index: 20;
@@ -728,7 +728,7 @@ html[data-theme="dark"] .social-profile-stats strong { color: #9581a7; }
   .reference-search { grid-column: 1 / -1; grid-row: 2; min-height: 42px; }
   .reference-top-actions { grid-column: 2; grid-row: 1; gap: 5px; }
   .reference-top-actions > a { width: 40px; height: 40px; }
-  .app-layout:has(.reference-right-rail) > .app-main > .app-content.community-home-page { padding: 12px 12px 24px; }
+  .app-layout-home > .app-main > .app-content.community-home-page { padding: 12px 12px 24px; }
   .reference-home-columns { display: block; }
   .reference-stories-strip { padding: 12px; margin-bottom: 13px; }
   .reference-story-list { gap: 11px; }
@@ -743,13 +743,13 @@ html[data-theme="dark"] .social-profile-stats strong { color: #9581a7; }
    locking orientation. Keep the feed as the primary screen and retain fixed
    navigation; Profile and Stories grids gain columns to use horizontal space. */
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 1024px) {
-  body .app-layout:has(.reference-right-rail) {
+  body .app-layout-home {
     display: block;
     width: 100%;
     min-height: 100dvh;
     padding: 0 0 calc(64px + max(40px, env(safe-area-inset-bottom, 0px)) + 16px);
   }
-  body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+  body .app-layout-home > aside[aria-label="TIZIBANE navigation"] {
     position: fixed;
     inset: auto 0 max(40px, env(safe-area-inset-bottom, 0px));
     z-index: 1200;
@@ -766,10 +766,10 @@ html[data-theme="dark"] .social-profile-stats strong { color: #9581a7; }
     box-shadow: 0 -5px 22px rgba(58,52,65,.12);
     backdrop-filter: blur(16px);
   }
-  body .app-layout:has(.reference-right-rail) > .app-main { width: 100%; min-width: 0; padding: 0; }
-  body .app-layout:has(.reference-right-rail) > .reference-right-rail,
-  .app-layout:has(.reference-right-rail) .reference-story-viewer { display: none; }
-  body .app-layout:has(.reference-right-rail) > .app-main .reference-topbar {
+  body .app-layout-home > .app-main { width: 100%; min-width: 0; padding: 0; }
+  body .app-layout-home > .reference-right-rail,
+  .app-layout-home .reference-story-viewer { display: none; }
+  body .app-layout-home > .app-main .reference-topbar {
     position: relative;
     min-height: 54px;
     grid-template-columns: minmax(0,1fr) minmax(160px,240px) auto;
@@ -777,7 +777,7 @@ html[data-theme="dark"] .social-profile-stats strong { color: #9581a7; }
     gap: 8px;
     padding: 6px 12px;
   }
-  body .app-layout:has(.reference-right-rail) > .app-main > .app-content.community-home-page { padding: 10px 12px 16px; }
+  body .app-layout-home > .app-main > .app-content.community-home-page { padding: 10px 12px 16px; }
   .reference-home-columns { display: block; }
   .reference-search { grid-column: auto; grid-row: auto; min-height: 38px; }
   .reference-top-actions { grid-column: auto; grid-row: auto; }
@@ -808,10 +808,10 @@ html[data-theme="dark"] .social-profile-stats strong { color: #9581a7; }
 }
 .reference-action-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .reference-top-actions .reference-top-action { display: grid; place-items: center; }
-body .app-layout:has(.reference-right-rail) > .app-main .reference-search input:focus-visible { outline: 2px solid #b7a5c6; outline-offset: 2px; border-radius: 6px; }
+body .app-layout-home > .app-main .reference-search input:focus-visible { outline: 2px solid #b7a5c6; outline-offset: 2px; border-radius: 6px; }
 .reference-profile-heading,.reference-rail-card,.reference-profile-card { min-width: 0; }
 .reference-trend-row strong,.reference-suggestion-row strong,.reference-event-row strong { overflow-wrap: anywhere; }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+html[data-theme="dark"] body .app-layout-home > aside[aria-label="TIZIBANE navigation"] {
   border-color: #d9cfdf;
   background: rgba(58,52,65,.97);
 }
@@ -820,26 +820,26 @@ html[data-theme="dark"] .reference-story-tile:focus-visible,
 html[data-theme="dark"] .reference-story-spotlight:focus-visible { outline-color: #d9cfdf; }
 
 @media (prefers-reduced-motion: reduce) {
-  .app-layout:has(.reference-right-rail) .reference-story-list { scroll-behavior: auto; }
-  .app-layout:has(.reference-right-rail) .reference-top-actions > a,
-  .app-layout:has(.reference-right-rail) .reference-story-tile { transition: none; }
+  .app-layout-home .reference-story-list { scroll-behavior: auto; }
+  .app-layout-home .reference-top-actions > a,
+  .app-layout-home .reference-story-tile { transition: none; }
 }
 
 /* High-specificity colour-only bridges for the legacy authenticated link rules.
    Geometry stays at component specificity so tablet/phone breakpoints can resize it. */
-body .app-layout:has(.reference-right-rail) .reference-top-actions > a { color: #302d35; }
-body .app-layout:has(.reference-right-rail) .reference-top-actions .reference-top-avatar { color: #9581a7; }
-body .app-layout:has(.reference-right-rail) .reference-strip-heading > a,
-body .app-layout:has(.reference-right-rail) .reference-rail-heading > a { color: #9581a7; }
-body .app-layout:has(.reference-right-rail) .reference-story-tile { color: #302d35; }
-body .app-layout:has(.reference-right-rail) .reference-story-spotlight { color: #fff; }
-body .app-layout:has(.reference-right-rail) .reference-story-background { border-radius: 0; }
-body .app-layout:has(.reference-right-rail) .reference-story-empty a { color: #9581a7; }
-body .app-layout:has(.reference-right-rail) .reference-profile-card > a { color: #9581a7; }
-body .app-layout:has(.reference-right-rail) .reference-trend-row,
-body .app-layout:has(.reference-right-rail) .reference-suggestion-row,
-body .app-layout:has(.reference-right-rail) .reference-event-row { color: #302d35; }
-body .app-layout:has(.reference-right-rail) .reference-community-cta a { color: #fff; }
+body .app-layout-home .reference-top-actions > a { color: #302d35; }
+body .app-layout-home .reference-top-actions .reference-top-avatar { color: #9581a7; }
+body .app-layout-home .reference-strip-heading > a,
+body .app-layout-home .reference-rail-heading > a { color: #9581a7; }
+body .app-layout-home .reference-story-tile { color: #302d35; }
+body .app-layout-home .reference-story-spotlight { color: #fff; }
+body .app-layout-home .reference-story-background { border-radius: 0; }
+body .app-layout-home .reference-story-empty a { color: #9581a7; }
+body .app-layout-home .reference-profile-card > a { color: #9581a7; }
+body .app-layout-home .reference-trend-row,
+body .app-layout-home .reference-suggestion-row,
+body .app-layout-home .reference-event-row { color: #302d35; }
+body .app-layout-home .reference-community-cta a { color: #fff; }
 
 /* Dark-mode contrast repair for muted labels, links and supporting UI. */
 html[data-theme="dark"] .community-home-page .home-composer .eyebrow,
@@ -867,37 +867,37 @@ html[data-theme="dark"] .reference-stories-empty,
 html[data-theme="dark"] .reference-story-empty p {
   color: #9581a7;
 }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-strip-heading > a,
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-rail-heading > a,
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-story-empty a,
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-profile-card > a {
+html[data-theme="dark"] body .app-layout-home .reference-strip-heading > a,
+html[data-theme="dark"] body .app-layout-home .reference-rail-heading > a,
+html[data-theme="dark"] body .app-layout-home .reference-story-empty a,
+html[data-theme="dark"] body .app-layout-home .reference-profile-card > a {
   color: #9581a7;
 }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-story-tile,
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-trend-row,
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-suggestion-row,
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-event-row {
+html[data-theme="dark"] body .app-layout-home .reference-story-tile,
+html[data-theme="dark"] body .app-layout-home .reference-trend-row,
+html[data-theme="dark"] body .app-layout-home .reference-suggestion-row,
+html[data-theme="dark"] body .app-layout-home .reference-event-row {
   color: #9581a7;
 }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-trend-icon,
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-suggestion-icon {
+html[data-theme="dark"] body .app-layout-home .reference-trend-icon,
+html[data-theme="dark"] body .app-layout-home .reference-suggestion-icon {
   background: #f4edf3;
   color: #9581a7;
 }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-suggestion-arrow { color: #9581a7; }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-event-date {
+html[data-theme="dark"] body .app-layout-home .reference-suggestion-arrow { color: #9581a7; }
+html[data-theme="dark"] body .app-layout-home .reference-event-date {
   background: #f4edf3;
   color: #9581a7;
 }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-event-date strong { color: #fff; }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-event-date small { color: #9581a7; }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-profile-heading > span {
+html[data-theme="dark"] body .app-layout-home .reference-event-date strong { color: #fff; }
+html[data-theme="dark"] body .app-layout-home .reference-event-date small { color: #9581a7; }
+html[data-theme="dark"] body .app-layout-home .reference-profile-heading > span {
   border-color: #d9cfdf;
   background: #f4edf3;
   color: #9581a7;
 }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-story-empty-icon,
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-community-cta > span {
+html[data-theme="dark"] body .app-layout-home .reference-story-empty-icon,
+html[data-theme="dark"] body .app-layout-home .reference-community-cta > span {
   color: #9581a7;
 }
 
@@ -908,7 +908,7 @@ html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-c
 
 /* Card and field boundaries must remain perceivable against their actual
    adjacent surfaces in both themes (WCAG 1.4.11, 3:1 minimum). */
-html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) :is(
+html:not([data-theme="dark"]) body .app-layout-home :is(
   .reference-topbar, .reference-search, .reference-stories-strip,
   .community-home-page .home-composer, .community-home-page .post-card,
   .community-home-page .post-interactions, .reference-profile-card,
@@ -918,7 +918,7 @@ html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) :is(
 ) {
   border-color: #8b7899;
 }
-html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) :is(
+html:not([data-theme="dark"]) body .app-layout-home :is(
   .community-home-page .home-composer textarea,
   .community-home-page .home-composer .photo-picker,
   .community-home-page .comment-form input,
@@ -928,16 +928,16 @@ html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) :is(
 ) {
   border-color: #8b7899;
 }
-html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) :is(
+html:not([data-theme="dark"]) body .app-layout-home :is(
   .reference-trend-row, .reference-suggestion-row, .reference-event-row,
   .social-profile-stats
 ) {
   border-color: #8b7899;
 }
-html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+html:not([data-theme="dark"]) body .app-layout-home > aside[aria-label="TIZIBANE navigation"] {
   border-right-color: #8b7899;
 }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) :is(
+html[data-theme="dark"] body .app-layout-home :is(
   .reference-topbar, .reference-search, .reference-stories-strip,
   .community-home-page .home-composer, .community-home-page .post-card,
   .community-home-page .post-interactions, .reference-profile-card,
@@ -947,7 +947,7 @@ html[data-theme="dark"] body .app-layout:has(.reference-right-rail) :is(
 ) {
   border-color: #d9cfdf;
 }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) :is(
+html[data-theme="dark"] body .app-layout-home :is(
   .community-home-page .home-composer textarea,
   .community-home-page .home-composer .photo-picker,
   .community-home-page .comment-form input,
@@ -957,13 +957,13 @@ html[data-theme="dark"] body .app-layout:has(.reference-right-rail) :is(
 ) {
   border-color: #d9cfdf;
 }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) :is(
+html[data-theme="dark"] body .app-layout-home :is(
   .reference-trend-row, .reference-suggestion-row, .reference-event-row,
   .social-profile-stats
 ) {
   border-color: #d9cfdf;
 }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+html[data-theme="dark"] body .app-layout-home > aside[aria-label="TIZIBANE navigation"] {
   border-right-color: #d9cfdf;
 }
 .reference-story-spotlight { border-color: #d9cfdf; }
@@ -999,22 +999,22 @@ html:not([data-theme="dark"]) .reference-event-row small { color: #6e6682; }
 
 /* The right rail is outside .app-content, so it needs its own keyboard focus
    treatment instead of relying on the general app-content focus rule. */
-body .app-layout:has(.reference-right-rail) > .reference-right-rail a:focus-visible {
+body .app-layout-home > .reference-right-rail a:focus-visible {
   outline: 3px solid #b7a5c6;
   outline-offset: 3px;
   border-radius: 6px;
 }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) > .reference-right-rail a:focus-visible {
+html[data-theme="dark"] body .app-layout-home > .reference-right-rail a:focus-visible {
   outline-color: #d9cfdf;
 }
 
 /* At 901–1024px, reclaim a little width from the left navigation and keep
    supporting text at a legible size without dropping the three-rail layout. */
 @media (min-width: 901px) and (max-width: 1024px) {
-  body .app-layout:has(.reference-right-rail) {
+  body .app-layout-home {
     grid-template-columns: 170px minmax(0, 1fr) 210px;
   }
-  body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+  body .app-layout-home > aside[aria-label="TIZIBANE navigation"] {
     width: 170px;
     min-width: 170px;
   }
@@ -1032,22 +1032,22 @@ html[data-theme="dark"] body .app-layout:has(.reference-right-rail) > .reference
    regions: navigation, the feed/story workspace, and the community overview.
    The overview remains scrollable rather than disappearing. */
 @media (min-width: 821px) and (max-width: 900px) {
-  body .app-layout:has(.reference-right-rail) {
+  body .app-layout-home {
     grid-template-columns: 140px minmax(0, 1fr) 180px;
     column-gap: 6px;
     row-gap: 0;
   }
-  body .app-layout:has(.reference-right-rail) > aside[aria-label="TIZIBANE navigation"] {
+  body .app-layout-home > aside[aria-label="TIZIBANE navigation"] {
     width: 140px;
     min-width: 140px;
     padding: 16px 8px 12px;
   }
-  body .app-layout:has(.reference-right-rail) > .app-main {
+  body .app-layout-home > .app-main {
     grid-column: 2;
     grid-row: 1;
     min-width: 0;
   }
-  body .app-layout:has(.reference-right-rail) > .reference-right-rail {
+  body .app-layout-home > .reference-right-rail {
     display: grid;
     grid-column: 3;
     grid-row: 1;
@@ -1059,7 +1059,7 @@ html[data-theme="dark"] body .app-layout:has(.reference-right-rail) > .reference
     gap: 7px;
     padding: 10px 6px 18px 0;
   }
-  body .app-layout:has(.reference-right-rail) > .app-main > .app-content.community-home-page {
+  body .app-layout-home > .app-main > .app-content.community-home-page {
     padding: 12px 8px 24px;
   }
   .reference-home-columns {
@@ -1091,7 +1091,7 @@ html[data-theme="dark"] body .app-layout:has(.reference-right-rail) > .reference
     gap: 5px;
     padding: 6px 0;
   }
-  body .app-layout:has(.reference-right-rail) > .app-main .reference-topbar {
+  body .app-layout-home > .app-main .reference-topbar {
     grid-template-columns: minmax(76px, 1fr) minmax(110px, 145px) auto;
     gap: 6px;
     min-height: 64px;
@@ -1141,9 +1141,9 @@ html[data-theme="dark"] body .app-layout :is(
 
 /* Placeholder copy is normal-size text too; keep it above AA rather than
    relying on browser-default opacity or a low-contrast muted tone. */
-html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) .reference-search input::placeholder,
-html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) .community-home-page .home-composer textarea::placeholder,
-html:not([data-theme="dark"]) body .app-layout:has(.reference-right-rail) .community-home-page .comment-form input::placeholder {
+html:not([data-theme="dark"]) body .app-layout-home .reference-search input::placeholder,
+html:not([data-theme="dark"]) body .app-layout-home .community-home-page .home-composer textarea::placeholder,
+html:not([data-theme="dark"]) body .app-layout-home .community-home-page .comment-form input::placeholder {
   color: #6e6682;
   opacity: 1;
 }
@@ -1476,7 +1476,7 @@ html[data-theme="dark"] .reference-suggestion-avatar {
 /* Photo integrity: preserve complete photographs inside authenticated media frames.
    Full-photo cards use contain; story frames keep their designed 9:16 ratio and
    use letterboxing rather than cropping. Identity avatars are deliberately excluded. */
-body .app-layout:has(.reference-right-rail) .community-home-page .post-photo {
+body .app-layout-home .community-home-page .post-photo {
   display: block;
   width: 100%;
   height: auto;
@@ -1486,7 +1486,7 @@ body .app-layout:has(.reference-right-rail) .community-home-page .post-photo {
   object-position: center;
   background: #e5deef;
 }
-body .app-layout:has(.reference-right-rail) .reference-story-background {
+body .app-layout-home .reference-story-background {
   position: absolute;
   inset: 0;
   display: block;
@@ -1521,16 +1521,16 @@ body .app-layout .profile-page .profile-page-hero > img {
 }
 
 /* Media frames provide neutral letterboxing without changing the photo. */
-body .app-layout:has(.reference-right-rail) .community-home-page .post-card,
-body .app-layout:has(.reference-right-rail) .reference-story-spotlight,
+body .app-layout-home .community-home-page .post-card,
+body .app-layout-home .reference-story-spotlight,
 body .app-layout .reference-stories-page .immersive-story-card,
 body .app-layout .profile-page .social-profile-post,
 body .app-layout .profile-page .social-profile-story,
 body .app-layout .profile-page .profile-page-hero {
   background-color: #e5deef;
 }
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .community-home-page .post-card,
-html[data-theme="dark"] body .app-layout:has(.reference-right-rail) .reference-story-spotlight,
+html[data-theme="dark"] body .app-layout-home .community-home-page .post-card,
+html[data-theme="dark"] body .app-layout-home .reference-story-spotlight,
 html[data-theme="dark"] body .app-layout .reference-stories-page .immersive-story-card,
 html[data-theme="dark"] body .app-layout .profile-page .social-profile-post,
 html[data-theme="dark"] body .app-layout .profile-page .social-profile-story,
@@ -1547,12 +1547,12 @@ html[data-theme="dark"] body .app-layout .profile-page .profile-page-hero {
    Home overview follows the feed; on wide desktops it gets its own fourth track.
    Tablet and phone breakpoints are intentionally not touched. */
 @media (min-width: 1101px) and (max-width: 1499px) {
-  body .app-layout:has(.reference-right-rail) {
+  body .app-layout-home {
     grid-template-columns: 232px minmax(0, 1fr) 180px;
     column-gap: 16px;
   }
 
-  body .app-layout:has(.reference-right-rail) > .reference-right-rail {
+  body .app-layout-home > .reference-right-rail {
     position: static;
     grid-column: 2;
     grid-row: 2;
@@ -1565,12 +1565,12 @@ html[data-theme="dark"] body .app-layout .profile-page .profile-page-hero {
 }
 
 @media (min-width: 1500px) {
-  body .app-layout:has(.reference-right-rail) {
+  body .app-layout-home {
     grid-template-columns: 232px minmax(0, 1fr) 180px 318px;
     column-gap: 16px;
   }
 
-  body .app-layout:has(.reference-right-rail) > .reference-right-rail {
+  body .app-layout-home > .reference-right-rail {
     position: sticky;
     grid-column: 4;
     grid-row: 1;

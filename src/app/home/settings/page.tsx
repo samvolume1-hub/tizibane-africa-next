@@ -12,7 +12,7 @@ export default async function SettingsPage() {
   const { data: isPlatformAdmin } = await supabase.rpc("is_current_platform_admin");
 
   return (
-    <main className="app-layout">
+    <main className="app-layout app-layout-settings">
       <CommunityNavigation active="settings" />
       <section className="app-main">
         <header className="topbar">

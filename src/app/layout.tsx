@@ -16,6 +16,7 @@ import "./light-mode-consistency.css";
 import "./dropdown-menu-refinement.css";
 import "./responsive-navigation-actions.css";
 import "./auth-readability.css";
+import "./legacy-webview-layout.css";
 import "./content-button-system.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
 import { DropdownMenuPlacement } from "@/components/dropdown-menu-placement";

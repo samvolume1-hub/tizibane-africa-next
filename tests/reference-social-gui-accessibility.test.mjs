@@ -142,15 +142,15 @@ test("responsive layout declares distinct phone, tablet, compact desktop and wid
 
 
 test("reference GUI preserves the locked shared application canvas in both themes", () => {
-  assert.match(css, /body \.app-layout:has\(\.reference-right-rail\)\s*\{[^}]*background:\s*var\(--tz-page\)/s);
-  assert.match(css, /\.app-layout:has\(\.reference-right-rail\) > \.app-main\s*\{[^}]*background:\s*var\(--tz-page\)/s);
+  assert.match(css, /body \.app-layout-home\s*\{[^}]*background:\s*var\(--tz-page\)/s);
+  assert.match(css, /\.app-layout-home > \.app-main\s*\{[^}]*background:\s*var\(--tz-page\)/s);
   assert.doesNotMatch(css, /background:\s*#(?:f1eef8|f7f5fc|100b19)\s*;/i);
 });
 
 
 test("landscape navigation changes are scoped to the reference Home layout", () => {
   assert.doesNotMatch(navigationCss, /@media\s*\(orientation:\s*landscape\)[\s\S]*:global\(\.app-layout\):has\(> \.sidebar\)/);
-  assert.match(css, /@media\s*\(orientation:\s*landscape\)[\s\S]*body \.app-layout:has\(\.reference-right-rail\)/);
+  assert.match(css, /@media\s*\(orientation:\s*landscape\)[\s\S]*body \.app-layout-home/);
 });
 
 
@@ -252,7 +252,7 @@ test("notifications use readable high-contrast text and actions in both themes",
   assert.match(layout, /html\[data-theme="dark"\][\s\S]*\.app-layout\.notifications-page \.notification-copy \.text-action[\s\S]*?background:\s*#e5d4f1/);
   assert.match(layout, /html\[data-theme="dark"\] body \.app-layout\.notifications-page \.notification-card[\s\S]*?background:\s*linear-gradient\(145deg,[^;]+\) !important/);
   assert.match(layout, /html\[data-theme="dark"\] body \.app-layout\.notifications-page \.notification-card\.notification-unread[\s\S]*?background:\s*linear-gradient\(145deg,[^;]+\) !important/);
-  assert.match(layout, /\.app-layout:has\(> \.tizibane-shell-topbar\) \.app-content \.notification-card[\s\S]*?background:[^;]+!important/);
+  assert.match(layout, /\.app-layout \.app-content \.notification-card[\s\S]*?background:[^;]+!important/);
   assert.match(layout, /width:\s*fit-content !important/);
   assert.match(layout, /padding-inline:\s*\.9em !important/);
 });
@@ -672,4 +672,37 @@ test("desktop sidebar navigation distributes destinations through the available 
   assert.match(spacingRule, /\.tizibane-nav-groups > \*\s*\{[^}]*flex: 0 0 auto !important/s);
   assert.doesNotMatch(spacingRule, /\.tizibane-sidebar-foot\s*\{/);
   assert.match(spacingRule, /Mobile navigation is intentionally untouched/);
+});
+
+
+
+test("authenticated shell uses selector-compatible classes instead of parent :has() for core layout", () => {
+  const rootLayout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+  const homePage = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
+  const settingsPage = readFileSync(resolve(root, "src/app/home/settings/page.tsx"), "utf8");
+  const shell = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const social = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
+  const legacy = readFileSync(resolve(root, "src/app/legacy-webview-layout.css"), "utf8");
+  assert.ok(rootLayout.includes('import "./legacy-webview-layout.css";'));
+  assert.ok(homePage.includes('className="app-layout app-layout-home"'));
+  assert.ok(settingsPage.includes('className="app-layout app-layout-settings"'));
+  assert.ok(!shell.includes(":has(> .tizibane-shell-topbar)"));
+  assert.ok(!shell.includes(":has(.app-content.settings-page)"));
+  assert.ok(!social.includes(":has(.reference-right-rail)"));
+  assert.ok(shell.includes("body .app-layout {"));
+  assert.ok(social.includes("body .app-layout-home {"));
+  assert.ok(legacy.includes("@supports not (display: grid)"));
+  assert.ok(legacy.includes("display: flex !important"));
+  assert.ok(legacy.includes("@media (max-width: 820px)"));
+  assert.ok(legacy.includes("@media (orientation: landscape)"));
+});
+
+test("legacy Android WebView receives a flex-based shell without changing modern grid layouts", () => {
+  const legacy = readFileSync(resolve(root, "src/app/legacy-webview-layout.css"), "utf8");
+  assert.ok(legacy.includes("body .app-layout > .tizibane-shell-topbar"));
+  assert.ok(legacy.includes("body .app-layout > .tizibane-sidebar"));
+  assert.ok(legacy.includes("body .app-layout > .app-main"));
+  assert.ok(legacy.includes("word-break: normal"));
+  assert.ok(legacy.includes(".tizibane-mobile-bar"));
+  assert.ok(legacy.includes(".tizibane-mobile-more-panel"));
 });

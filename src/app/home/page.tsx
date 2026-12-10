@@ -378,7 +378,7 @@ export default async function Home({
   }
 
   return (
-    <main className="app-layout">
+    <main className="app-layout app-layout-home">
       <CommunityNavigation active="home" />
 
       <section className="app-main">

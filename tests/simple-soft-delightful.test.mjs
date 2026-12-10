@@ -121,8 +121,8 @@ test("realistic glass finish keeps reflective layered surfaces, bevels and legib
 
 test("authenticated canvas background and palette tokens are authoritative in both themes", () => {
   const referenceLayout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
-  assert.match(referenceLayout, /body \.app-layout:has\(> \.tizibane-shell-topbar\)[\s\S]*?--tz-page: #fbf9fd;[\s\S]*?--tz-page-blue: #edf0fb;[\s\S]*?--tz-page-pink: #f7edf4;/);
-  assert.match(referenceLayout, /html\[data-theme="dark"\] body \.app-layout:has\(> \.tizibane-shell-topbar\)[\s\S]*?--tz-page: #080d24;[\s\S]*?--tz-page-blue: #101d49;[\s\S]*?--tz-page-pink: #281744;/);
+  assert.match(referenceLayout, /body \.app-layout[\s\S]*?--tz-page: #fbf9fd;[\s\S]*?--tz-page-blue: #edf0fb;[\s\S]*?--tz-page-pink: #f7edf4;/);
+  assert.match(referenceLayout, /html\[data-theme="dark"\] body \.app-layout[\s\S]*?--tz-page: #080d24;[\s\S]*?--tz-page-blue: #101d49;[\s\S]*?--tz-page-pink: #281744;/);
 });
 
 test("the locked Login markup is restored and no Login-only refinement stylesheet is loaded", () => {
@@ -149,7 +149,7 @@ test("sidebar actions are content-sized and My Profile sits at the top of the le
 
 test("Dark Mode gives authenticated interface text a thin realistic shadow without touching public or call screens", () => {
   const referenceLayout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
-  assert.ok(referenceLayout.includes('html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout:has(> .tizibane-shell-topbar)'));
+  assert.ok(referenceLayout.includes('html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout'));
   assert.ok(referenceLayout.includes('text-shadow: 0 1px 1.5px rgba(0, 0, 0, .52) !important;'));
   assert.ok(referenceLayout.includes('input, textarea, select'));
   assert.ok(referenceLayout.includes('text-shadow: 0 1px 1.5px rgba(0, 0, 0, .44) !important;'));
