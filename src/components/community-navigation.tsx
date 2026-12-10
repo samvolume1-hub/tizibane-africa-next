@@ -202,7 +202,42 @@ export function CommunityNavigation({ active }: { active: string }) {
         </Link>
 
         <nav className="tizibane-nav-groups" aria-label="Main navigation">
-          {navigationGroups.filter((group) => group.label !== "ADMINISTRATION" || isPlatformAdmin).map((group) => (
+          {navigationGroups.filter((group) => group.label === "MAIN DESTINATIONS").map((group) => (
+            <section className="tizibane-nav-group" key={group.label} aria-label={group.label}>
+              <h2 className="tizibane-nav-group-title">{group.label}</h2>
+              <div className="tizibane-nav-group-links">
+                {group.items.map(renderNavigationItem)}
+              </div>
+            </section>
+          ))}
+
+          <section className="tizibane-sidebar-account-group" aria-label="Your account">
+            <h2 className="tizibane-nav-group-title">YOUR ACCOUNT</h2>
+            <div className="tizibane-sidebar-account-links">
+              <Link href="/home/profile" className="tizibane-nav-link" aria-current={isCurrent("profile") ? "page" : undefined}>
+                <NavigationIcon name="profile" className="tizibane-nav-icon" />
+                <span>My Profile</span>
+              </Link>
+              <Link href="/home/messages" className="tizibane-nav-link" aria-current={isCurrent("messages") ? "page" : undefined}>
+                <NavigationIcon name="messages" className="tizibane-nav-icon" />
+                <span>Messages</span>
+              </Link>
+              <Link href="/home/notifications" className="tizibane-nav-link" aria-current={isCurrent("notifications") ? "page" : undefined}>
+                <NavigationIcon name="notifications" className="tizibane-nav-icon" />
+                <span>Notifications</span>
+              </Link>
+              <Link href="/home/settings" className="tizibane-nav-link" aria-current={isCurrent("settings") ? "page" : undefined}>
+                <NavigationIcon name="settings" className="tizibane-nav-icon" />
+                <span>Settings &amp; Privacy</span>
+              </Link>
+              <Link href="/home/blocked" className="tizibane-nav-link" aria-current={isCurrent("blocked") ? "page" : undefined}>
+                <NavigationIcon name="blocked" className="tizibane-nav-icon" />
+                <span>Blocked Members</span>
+              </Link>
+            </div>
+          </section>
+
+          {navigationGroups.filter((group) => group.label === "ADMINISTRATION" && isPlatformAdmin).map((group) => (
             <section className="tizibane-nav-group" key={group.label} aria-label={group.label}>
               <h2 className="tizibane-nav-group-title">{group.label}</h2>
               <div className="tizibane-nav-group-links">
