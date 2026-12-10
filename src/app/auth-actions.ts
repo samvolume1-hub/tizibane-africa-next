@@ -35,19 +35,35 @@ function redirectWithError(path: string, message: string): never {
   redirect(`${path}?error=${encodeURIComponent(message)}`);
 }
 
+// Diagnostic events intentionally exclude emails, passwords, tokens, and user IDs.
+function logAuthEvent(event: string, requestId: string, details: Record<string, string | number | boolean | null> = {}) {
+  console.info(JSON.stringify({ source: "tizibane-auth-flow", event, requestId, ...details, timestamp: new Date().toISOString() }));
+}
+
 export async function signIn(data: FormData) {
   const email = String(data.get("email") ?? "").trim().toLowerCase();
   const password = String(data.get("password") ?? "");
   if (!email || !password) redirectWithError("/login", "Enter your email and password.");
+  const requestId = crypto.randomUUID();
+  logAuthEvent("sign_in_started", requestId);
 
   let supabase;
   try {
     supabase = await createClient();
-  } catch {
+  } catch (error) {
+    logAuthEvent("sign_in_client_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
     redirectWithError("/login", "Authentication is temporarily unavailable. Please try again.");
   }
 
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  let signInResult;
+  try {
+    signInResult = await supabase.auth.signInWithPassword({ email, password });
+  } catch (error) {
+    logAuthEvent("sign_in_request_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    redirectWithError("/login", "We could not reach the sign-in service. Please try again.");
+  }
+  const { error } = signInResult;
+  logAuthEvent(error ? "sign_in_rejected" : "sign_in_accepted", requestId, { errorCode: error?.code ?? null });
   if (error?.code === "email_not_confirmed") {
     redirectWithError("/login", "Please confirm your email first. Use the resend option below.");
   }
@@ -73,23 +89,38 @@ export async function signUp(data: FormData) {
   if (!name || !email || password.length < 8) {
     redirectWithError("/signup", "Enter your name and email. Password must be at least 8 characters.");
   }
+  const requestId = crypto.randomUUID();
+  logAuthEvent("sign_up_started", requestId);
 
   let supabase;
   try {
     supabase = await createClient();
-  } catch {
+  } catch (error) {
+    logAuthEvent("sign_up_client_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
     redirectWithError("/signup", "Authentication is temporarily unavailable. Please try again.");
   }
 
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://tizibane-africa-next.onrender.com").replace(/\/+$/, "");
-  const { data: signup, error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      // Keep both keys until every deployed profile trigger has been verified.
-      data: { display_name: name, full_name: name },
-      emailRedirectTo: `${siteUrl}/auth/confirm?next=/home`,
-    },
+  let signupResult;
+  try {
+    signupResult = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { display_name: name, full_name: name },
+        emailRedirectTo: `${siteUrl}/auth/confirm?next=/home`,
+      },
+    });
+  } catch (error) {
+    logAuthEvent("sign_up_request_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    redirectWithError("/signup", "We could not reach the registration service. Please try again.");
+  }
+  const { data: signup, error } = signupResult;
+  logAuthEvent(error ? "sign_up_rejected" : "sign_up_accepted", requestId, {
+    errorCode: error?.code ?? null,
+    hasUser: Boolean(signup?.user),
+    hasSession: Boolean(signup?.session),
+    identitiesCount: signup?.user?.identities?.length ?? null,
   });
 
   if (error) {
@@ -118,22 +149,31 @@ export async function signUp(data: FormData) {
 export async function resendConfirmation(data: FormData) {
   const email = String(data.get("email") ?? "").trim().toLowerCase();
   if (!email) redirectWithError("/login", "Enter your email address first.");
+  const requestId = crypto.randomUUID();
+  logAuthEvent("resend_confirmation_started", requestId);
 
   let supabase;
   try {
     supabase = await createClient();
-  } catch {
+  } catch (error) {
+    logAuthEvent("resend_confirmation_client_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
     redirectWithError("/login", "Authentication is temporarily unavailable. Please try again.");
   }
 
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://tizibane-africa-next.onrender.com").replace(/\/+$/, "");
-  const { error } = await supabase.auth.resend({
-    type: "signup",
-    email,
-    options: {
-      emailRedirectTo: `${siteUrl}/auth/confirm?next=/home`,
-    },
-  });
+  let resendResult;
+  try {
+    resendResult = await supabase.auth.resend({
+      type: "signup",
+      email,
+      options: { emailRedirectTo: `${siteUrl}/auth/confirm?next=/home` },
+    });
+  } catch (error) {
+    logAuthEvent("resend_confirmation_request_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    redirectWithError("/login", "We could not reach the email service. Please try again.");
+  }
+  const { error } = resendResult;
+  logAuthEvent(error ? "resend_confirmation_rejected" : "resend_confirmation_accepted", requestId, { errorCode: error?.code ?? null });
 
   if (error) {
     redirectWithError("/login", authEmailFailure(error, "Could not request a new confirmation email. Please try again."));
