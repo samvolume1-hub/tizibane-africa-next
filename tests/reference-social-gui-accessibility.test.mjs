@@ -601,3 +601,24 @@ test("desktop sidebar follows the approved hierarchy and isolates all new stylin
   }
   assert.match(mobileMore, /className="tizibane-account-menu-signout"/);
 });
+
+
+test("desktop sidebar destinations share the purple Create a Post button treatment without changing mobile navigation", () => {
+  const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const unified = styles.slice(styles.lastIndexOf("Purple sidebar button unification"));
+  assert.match(unified, /@media \(min-width: 821px\)/);
+  assert.match(unified, /\.tizibane-nav-link,[\s\S]*?\.tizibane-nav-submenu > a/);
+  assert.match(unified, /linear-gradient\(110deg, #9b66a3, #75447f\)/);
+  assert.match(unified, /min-height: 42px !important/);
+  assert.match(unified, /border-radius: 12px !important/);
+  assert.doesNotMatch(unified, /@media \(max-width:/);
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const mobileBarStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
+  const mobileBarEnd = navigation.indexOf("</nav>", mobileBarStart);
+  const mobileMoreStart = navigation.indexOf('id="tizibane-more-destinations"');
+  const mobileBar = navigation.slice(mobileBarStart, mobileBarEnd);
+  const mobileMore = navigation.slice(mobileMoreStart);
+  assert.match(mobileBar, /mobileNavigationItems\.map/);
+  assert.match(mobileMore, /className="tizibane-mobile-account-group"/);
+  assert.match(mobileMore, /className="tizibane-account-menu-signout"/);
+});
