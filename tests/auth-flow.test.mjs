@@ -152,3 +152,26 @@ test("auth email documentation requires custom SMTP and cross-browser token-hash
   assert.match(guide, /type=recovery/);
   assert.match(guide, /Do not disable confirmation/);
 });
+
+
+test("auth server actions record privacy-safe stages and catch Supabase network failures", () => {
+  const authActions = readFileSync(new URL("../src/app/auth-actions.ts", import.meta.url), "utf8");
+  const recoveryActions = readFileSync(new URL("../src/app/password-recovery-actions.ts", import.meta.url), "utf8");
+  assert.match(authActions, /source: "tizibane-auth-flow"/);
+  assert.match(authActions, /sign_up_started/);
+  assert.match(authActions, /sign_up_request_failed/);
+  assert.match(authActions, /sign_in_request_failed/);
+  assert.match(authActions, /resend_confirmation_request_failed/);
+  assert.match(recoveryActions, /password_recovery_request_failed/);
+  assert.match(recoveryActions, /password_recovery_session_check_failed/);
+  assert.match(recoveryActions, /password_update_request_failed/);
+  assert.doesNotMatch(authActions, /logAuthEvent\([^\n]*(?:email|password|token)/i);
+});
+
+test("confirmation endpoint supports token-hash verification without a browser PKCE verifier", () => {
+  const confirmRoute = readFileSync(new URL("../src/app/auth/confirm/route.ts", import.meta.url), "utf8");
+  assert.match(confirmRoute, /url\.searchParams\.get\("token_hash"\)/);
+  assert.match(confirmRoute, /supabase\.auth\.verifyOtp/);
+  assert.match(confirmRoute, /token_hash: tokenHash/);
+  assert.match(confirmRoute, /exchangeCodeForSession\(code\)/);
+});
