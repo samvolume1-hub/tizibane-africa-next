@@ -75,10 +75,24 @@ export async function signIn(data: FormData) {
         : "Sign-in could not be completed. Please check your details and try again.",
     );
   }
-  const { data: { user } } = await supabase.auth.getUser();
+  let userResult;
+  try {
+    userResult = await supabase.auth.getUser();
+  } catch (error) {
+    logAuthEvent("sign_in_session_check_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    redirectWithError("/login", "Your sign-in could not be verified. Please try again.");
+  }
+  const { data: { user } } = userResult;
   if (!user) redirectWithError("/login", "Could not verify your sign-in session. Please try again.");
-  const { data: isPlatformAdmin } = await supabase.rpc("is_current_platform_admin");
-  if (isPlatformAdmin) redirect("/home/premium/admin?welcome=1");
+
+  let adminResult;
+  try {
+    adminResult = await supabase.rpc("is_current_platform_admin");
+  } catch (error) {
+    logAuthEvent("sign_in_admin_check_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    redirect("/home?welcome=1");
+  }
+  if (adminResult.data) redirect("/home/premium/admin?welcome=1");
   redirect("/home?welcome=1");
 }
 
@@ -138,8 +152,12 @@ export async function signUp(data: FormData) {
   }
 
   if (signup.session) {
-    const { data: isPlatformAdmin } = await supabase.rpc("is_current_platform_admin");
-    if (isPlatformAdmin) redirect("/home/premium/admin?welcome=1");
+    try {
+      const { data: isPlatformAdmin, error: adminCheckError } = await supabase.rpc("is_current_platform_admin");
+      if (!adminCheckError && isPlatformAdmin) redirect("/home/premium/admin?welcome=1");
+    } catch (error) {
+      logAuthEvent("sign_up_admin_check_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    }
     redirect("/home?welcome=1");
   }
 
