@@ -428,14 +428,15 @@ test("selected-state styling excludes destructive controls on the same element",
 });
 
 
-test("sidebar destinations are consistent navigation rows, not competing CTA buttons", () => {
-  assert.match(controlSizingCss, /\.tizibane-sidebar \.tizibane-nav-link:not\(\.tizibane-profile-destination\)/);
-  assert.match(controlSizingCss, /min-height: 40px !important/);
-  assert.match(controlSizingCss, /background: transparent !important/);
-  assert.match(controlSizingCss, /\.tizibane-nav-link\[aria-current="page"\]/);
-  assert.match(controlSizingCss, /html\[data-theme="dark"\][\s\S]*\.tizibane-nav-link:not\(\.tizibane-profile-destination\)/);
+test("sidebar destination visuals belong to the purple-glass layout source, not global sizing", () => {
+  const sidebarLayoutCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  assert.doesNotMatch(controlSizingCss, /\.tizibane-nav-link/);
+  assert.ok(sidebarLayoutCss.includes("Purple sidebar button unification"));
+  assert.ok(sidebarLayoutCss.includes("Final desktop sidebar sizing correction"));
+  assert.ok(sidebarLayoutCss.includes("linear-gradient(110deg, #9b66a3, #75447f)"));
   assert.match(controlSizingCss, /\.tizibane-profile-destination[\s\S]*min-height: 44px !important/);
   assert.match(controlSizingCss, /\.tizibane-create-post[\s\S]*min-height: 44px !important/);
+  assert.ok(css.includes('nav[aria-label="Main navigation"]:not(.tizibane-nav-groups) a'));
 });
 
 

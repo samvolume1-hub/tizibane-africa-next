@@ -706,3 +706,59 @@ test("legacy Android WebView receives a flex-based shell without changing modern
   assert.ok(legacy.includes(".tizibane-mobile-bar"));
   assert.ok(legacy.includes(".tizibane-mobile-more-panel"));
 });
+
+
+test("desktop sidebar purple-glass source styles are not cancelled by later global layers", () => {
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const sizing = readFileSync(resolve(root, "src/app/global-control-sizing.css"), "utf8");
+  const globalButtons = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
+  const lightMode = readFileSync(resolve(root, "src/app/light-mode-consistency.css"), "utf8");
+  const rootLayout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+
+  const purpleRail = layout.slice(layout.indexOf("Profile repair — pass 4"));
+  const purpleButtons = layout.slice(layout.indexOf("Purple sidebar button unification"));
+  const compactButtons = layout.slice(layout.indexOf("Final desktop sidebar sizing correction"));
+
+  assert.ok(purpleRail.includes("@media (min-width: 821px)"));
+  assert.ok(purpleRail.includes("linear-gradient(155deg, rgba(137, 111, 190, .98)"));
+  assert.ok(purpleRail.includes("linear-gradient(155deg, rgba(76, 62, 125, .99)"));
+  assert.ok(purpleButtons.includes("linear-gradient(110deg, #9b66a3, #75447f)"));
+  assert.ok(compactButtons.includes("width: fit-content !important"));
+  assert.ok(compactButtons.includes(":hover"));
+  assert.ok(compactButtons.includes('[aria-current="page"]'));
+
+  assert.ok(!sizing.includes(".tizibane-nav-link"), "Global sizing must not own sidebar destination visuals");
+  const darkLegacyBridge = globalButtons.slice(
+    globalButtons.indexOf("Legacy navigation needs"),
+    globalButtons.indexOf('html:not([data-theme="dark"]) .app-layout .community-nav-section')
+  );
+  assert.ok(darkLegacyBridge.includes('nav[aria-label="Main navigation"]:not(.tizibane-nav-groups) a'));
+  assert.ok(darkLegacyBridge.includes('nav[aria-label="Main navigation"]:not(.tizibane-nav-groups) a[aria-current="page"]'));
+  assert.ok(darkLegacyBridge.includes('nav[aria-label="Mobile navigation"] a'));
+
+  const firstLightSidebar = lightMode.slice(
+    lightMode.indexOf("The mobile bottom rail keeps its established pale Light Mode surface"),
+    lightMode.indexOf("Harmonize recurring content surfaces")
+  );
+  const laterLightSidebar = lightMode.slice(
+    lightMode.indexOf("@media (min-width: 541px) and (max-width: 820px)", lightMode.indexOf("Stronger definition on the glass frame")),
+    lightMode.indexOf("More luminous, distinctly separated Liquid Glass content panels")
+  );
+  assert.ok(firstLightSidebar.includes("@media (min-width: 541px) and (max-width: 820px)"));
+  assert.ok(laterLightSidebar.includes(".tizibane-sidebar"));
+  assert.ok(laterLightSidebar.includes(".tizibane-nav-link"));
+  assert.ok(rootLayout.includes('import "./reference-layout.css";'));
+  assert.ok(rootLayout.includes('import "./global-control-sizing.css";'));
+});
+
+test("sidebar source repair leaves public authentication pages and mobile navigation markup untouched", () => {
+  const rootLayout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+
+  assert.doesNotMatch(rootLayout, /Welcome|Login|login-page|auth-page/);
+  assert.ok(navigation.includes('className="tizibane-mobile-bar"'));
+  assert.ok(navigation.includes('id="tizibane-more-destinations"'));
+  assert.ok(layout.includes("@media (max-width: 820px)"));
+  assert.ok(layout.includes(".tizibane-mobile-bar"));
+});
