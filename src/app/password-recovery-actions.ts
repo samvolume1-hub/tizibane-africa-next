@@ -6,17 +6,24 @@ import { createClient } from "@/lib/supabase/server";
 const siteUrl = () =>
   (process.env.NEXT_PUBLIC_SITE_URL || "https://tizibane-africa-next.onrender.com").replace(/\/+$/, "");
 
+function logRecoveryEvent(event: string, requestId: string, details: Record<string, string | null> = {}) {
+  console.info(JSON.stringify({ source: "tizibane-auth-flow", event, requestId, ...details, timestamp: new Date().toISOString() }));
+}
+
 export async function requestPasswordReset(data: FormData) {
   const email = String(data.get("email") ?? "").trim().toLowerCase();
 
   if (!email) {
     redirect("/auth/forgot-password?error=Enter%20the%20email%20address%20on%20your%20TIZIBANE%20account");
   }
+  const requestId = crypto.randomUUID();
+  logRecoveryEvent("password_recovery_started", requestId);
 
   let supabase;
   try {
     supabase = await createClient();
-  } catch {
+  } catch (error) {
+    logRecoveryEvent("password_recovery_client_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
     redirect("/auth/forgot-password?error=Password%20recovery%20is%20temporarily%20unavailable.%20Please%20try%20again");
   }
 
@@ -24,9 +31,17 @@ export async function requestPasswordReset(data: FormData) {
   redirectTo.searchParams.set("next", "/auth/reset-password");
   redirectTo.searchParams.set("type", "recovery");
 
-  const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: redirectTo.toString(),
-  });
+  let resetResult;
+  try {
+    resetResult = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: redirectTo.toString(),
+    });
+  } catch (error) {
+    logRecoveryEvent("password_recovery_request_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    redirect("/auth/forgot-password?error=We%20could%20not%20reach%20the%20email%20service.%20Please%20try%20again");
+  }
+  const { error } = resetResult;
+  logRecoveryEvent(error ? "password_recovery_rejected" : "password_recovery_accepted", requestId, { errorCode: error?.code ?? null });
 
   if (error) {
     redirect("/auth/forgot-password?error=We%20could%20not%20send%20the%20recovery%20email%20right%20now.%20Please%20wait%20a%20moment%20and%20try%20again");
