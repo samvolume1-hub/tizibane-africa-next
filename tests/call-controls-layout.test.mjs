@@ -26,6 +26,7 @@ test("icon-only call buttons remain centered and preserve their purple dimension
   assert.match(styles, /\.message-call-button\s*\{[^}]*min-width:\s*112px[^}]*min-height:\s*42px[^}]*padding:\s*9px 14px/s);
   assert.match(styles, /background:\s*linear-gradient\(145deg,#68408b,#40205f\) !important/);
   assert.match(styles, /\.message-call-button svg\s*\{[^}]*display:\s*block[^}]*width:\s*16px[^}]*height:\s*16px/s);
+  assert.match(styles, /\.message-call-actions\s*\{[^}]*display:\s*flex[^}]*flex-wrap:\s*nowrap/s);
   assert.match(styles, /grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
-  assert.match(styles, /@media\s*\(max-width:\s*280px\)[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
+  assert.doesNotMatch(styles, /@media\s*\(max-width:\s*280px\)[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/);
 });

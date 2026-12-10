@@ -9,7 +9,7 @@
 }
 .app-layout .message-call-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-end;
   gap: 8px;
 }
@@ -59,7 +59,4 @@
   }
   .app-layout .message-call-button { width: 100%; min-width: 0; }
   .app-layout .message-call-hint { max-width: 100%; text-align: left; }
-}
-@media (max-width: 280px) {
-  .app-layout .message-call-actions { grid-template-columns: minmax(0, 1fr); }
 }
