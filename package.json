@@ -18,7 +18,7 @@
     "test:reference-gui": "node --test tests/reference-social-gui-accessibility.test.mjs",
     "test:buttons": "node --experimental-strip-types --test tests/global-button-system.test.mjs tests/dropdown-menu-placement.test.mjs tests/content-button-system.test.mjs tests/call-controls-layout.test.mjs",
     "test:spotlight-security": "node --experimental-strip-types --test tests/spotlight-security.test.mjs",
-    "test:spotlight-member-submissions": "node --test tests/spotlight-member-submissions.test.mjs",
+    "test:spotlight-member-submissions": "node --experimental-strip-types --test tests/spotlight-member-submissions.test.mjs",
     "test:account-deletion": "node --test tests/account-deletion.test.mjs",
     "test:refinement": "node --test tests/simple-soft-delightful.test.mjs",
     "test:admin-accounts": "node --test tests/admin-accounts-page-visual-regression.test.mjs",
