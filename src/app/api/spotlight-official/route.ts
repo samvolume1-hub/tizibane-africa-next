@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isTrustedRequestOrigin } from "@/lib/request-origin";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { getFutureSpotlightExpiryIso, isValidContentLengthHeader } from "@/lib/spotlight-validation";
@@ -50,12 +51,7 @@ export async function PUT(request: Request) {
   if (contentLength !== null && !isValidContentLengthHeader(contentLength, maxUpdateBytes)) {
     return NextResponse.json({ error: "The update is too large. Four images of up to 1 MB each are supported." }, { status: 413 });
   }
-  try {
-    const origin = request.headers.get("origin");
-    if (!origin || new URL(origin).origin !== new URL(request.url).origin) {
-      return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
-    }
-  } catch {
+  if (!isTrustedRequestOrigin(request, process.env.NEXT_PUBLIC_SITE_URL)) {
     return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
   }
 
