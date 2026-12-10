@@ -128,3 +128,75 @@ test("login and registration authentication controls retain readable contrast af
   assert.match(authStyles, /stroke: currentColor !important/);
   assert.doesNotMatch(authStyles, /\.app-layout/);
 });
+
+
+test("signup normalizes email, preserves profile metadata, and uses a neutral anti-enumeration response", () => {
+  const signupAction = readFileSync(new URL("../src/app/auth-actions.ts", import.meta.url), "utf8");
+  const signupPage = readFileSync(new URL("../src/app/signup/page.tsx", import.meta.url), "utf8");
+  const successPage = readFileSync(new URL("../src/app/signup/success/page.tsx", import.meta.url), "utf8");
+  assert.match(signupAction, /\.trim\(\)\.toLowerCase\(\)/);
+  assert.match(signupAction, /data: \{ display_name: name, full_name: name \}/);
+  assert.doesNotMatch(signupAction, /signup\.user\.identities\?\.length/);
+  assert.match(signupAction, /email_address_not_authorized/);
+  assert.match(signupAction, /over_email_send_rate_limit/);
+  assert.match(signupPage, /p\.message/);
+  assert.match(successPage, /If this address is eligible for a new account/);
+  assert.match(successPage, /If you already have an account, sign in/);
+  assert.doesNotMatch(successPage, /Account created successfully/);
+});
+
+test("signup admin redirect is outside the RPC catch so Next.js redirect signals are not swallowed", () => {
+  const source = readFileSync(new URL("../src/app/auth-actions.ts", import.meta.url), "utf8");
+  const sessionBranch = source.slice(source.indexOf("if (signup.session)"), source.indexOf("redirect(\"/signup/success\")"));
+  assert.match(sessionBranch, /let isPlatformAdmin = false/);
+  assert.match(sessionBranch, /try \{/);
+  assert.match(sessionBranch, /isPlatformAdmin = !adminCheckError && Boolean\(data\)/);
+  assert.match(sessionBranch, /if \(isPlatformAdmin\) redirect\("\/home\/premium\/admin\?welcome=1"\)/);
+  assert.ok(sessionBranch.indexOf("if (isPlatformAdmin) redirect") > sessionBranch.indexOf("} catch (error)"));
+  assert.match(sessionBranch, /Next\.js redirect\(\) throws internally/);
+});
+
+test("database hardening removes RLS-bypassing table privileges and future unsafe defaults", () => {
+  const migration = readFileSync(
+    new URL("../supabase/migrations/20261210031209_revoke_unsafe_public_table_privileges.sql", import.meta.url),
+    "utf8",
+  );
+  assert.match(migration, /REVOKE TRUNCATE, REFERENCES, TRIGGER, MAINTAIN/);
+  assert.match(migration, /ON ALL TABLES IN SCHEMA public/);
+  assert.match(migration, /ALTER DEFAULT PRIVILEGES IN SCHEMA public/);
+  assert.doesNotMatch(migration, /REVOKE ALL PRIVILEGES/);
+});
+
+test("auth email documentation requires custom SMTP and cross-browser token-hash templates", () => {
+  const guide = readFileSync(new URL("../docs/AUTH-EMAIL-DELIVERY.md", import.meta.url), "utf8");
+  assert.match(guide, /smtp-relay\.brevo\.com/);
+  assert.match(guide, /token_hash=\{\{ \.TokenHash \}\}/);
+  assert.match(guide, /type=signup/);
+  assert.match(guide, /type=recovery/);
+  assert.match(guide, /Do not disable confirmation/);
+});
+
+
+test("auth server actions record privacy-safe stages and catch Supabase network failures", () => {
+  const authActions = readFileSync(new URL("../src/app/auth-actions.ts", import.meta.url), "utf8");
+  const recoveryActions = readFileSync(new URL("../src/app/password-recovery-actions.ts", import.meta.url), "utf8");
+  assert.match(authActions, /source: "tizibane-auth-flow"/);
+  assert.match(authActions, /sign_up_started/);
+  assert.match(authActions, /sign_up_request_failed/);
+  assert.match(authActions, /sign_in_request_failed/);
+  assert.match(authActions, /sign_in_session_check_failed/);
+  assert.match(authActions, /sign_up_admin_check_failed/);
+  assert.match(authActions, /resend_confirmation_request_failed/);
+  assert.match(recoveryActions, /password_recovery_request_failed/);
+  assert.match(recoveryActions, /password_recovery_session_check_failed/);
+  assert.match(recoveryActions, /password_update_request_failed/);
+  assert.doesNotMatch(authActions, /logAuthEvent\([^\n]*(?:email|password|token)/i);
+});
+
+test("confirmation endpoint supports token-hash verification without a browser PKCE verifier", () => {
+  const confirmRoute = readFileSync(new URL("../src/app/auth/confirm/route.ts", import.meta.url), "utf8");
+  assert.match(confirmRoute, /url\.searchParams\.get\("token_hash"\)/);
+  assert.match(confirmRoute, /supabase\.auth\.verifyOtp/);
+  assert.match(confirmRoute, /token_hash: tokenHash/);
+  assert.match(confirmRoute, /exchangeCodeForSession\(code\)/);
+});

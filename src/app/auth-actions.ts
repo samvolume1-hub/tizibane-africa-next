@@ -12,86 +12,189 @@ const MIME_TO_EXTENSION: Record<string, string> = {
   "image/webp": "webp",
 };
 
+function authEmailFailure(error: { code?: string; message?: string }, fallback: string) {
+  const code = error.code ?? "";
+  const message = (error.message ?? "").toLowerCase();
+
+  if (code === "email_address_not_authorized" || message.includes("email address not authorized")) {
+    return "Email delivery is not configured for this address yet. TIZIBANE needs its own verified Auth email sender before this address can receive confirmation messages.";
+  }
+  if (code === "over_email_send_rate_limit" || code === "over_request_rate_limit") {
+    return "Too many email requests were made. Please wait a little while before requesting another message.";
+  }
+  if (code === "signup_disabled") {
+    return "New account registration is temporarily unavailable. Please try again later.";
+  }
+  if (code === "weak_password") {
+    return "Choose a stronger password and try again.";
+  }
+  return fallback;
+}
+
+function redirectWithError(path: string, message: string): never {
+  redirect(`${path}?error=${encodeURIComponent(message)}`);
+}
+
+// Diagnostic events intentionally exclude emails, passwords, tokens, and user IDs.
+function logAuthEvent(event: string, requestId: string, details: Record<string, string | number | boolean | null> = {}) {
+  console.info(JSON.stringify({ source: "tizibane-auth-flow", event, requestId, ...details, timestamp: new Date().toISOString() }));
+}
+
 export async function signIn(data: FormData) {
-  const email = String(data.get("email") ?? "").trim();
+  const email = String(data.get("email") ?? "").trim().toLowerCase();
   const password = String(data.get("password") ?? "");
-  if (!email || !password) redirect("/login?error=Enter%20your%20email%20and%20password");
+  if (!email || !password) redirectWithError("/login", "Enter your email and password.");
+  const requestId = crypto.randomUUID();
+  logAuthEvent("sign_in_started", requestId);
 
   let supabase;
   try {
     supabase = await createClient();
-  } catch {
-    redirect("/login?error=Authentication%20is%20not%20configured");
+  } catch (error) {
+    logAuthEvent("sign_in_client_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    redirectWithError("/login", "Authentication is temporarily unavailable. Please try again.");
   }
 
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error?.code === "email_not_confirmed") {
-    redirect("/login?error=Please%20confirm%20your%20email%20first.%20Use%20the%20resend%20option%20below");
+  let signInResult;
+  try {
+    signInResult = await supabase.auth.signInWithPassword({ email, password });
+  } catch (error) {
+    logAuthEvent("sign_in_request_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    redirectWithError("/login", "We could not reach the sign-in service. Please try again.");
   }
-  if (error) redirect("/login?error=Sign-in%20failed.%20Check%20your%20email%20and%20password");
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/login?error=Could%20not%20verify%20your%20session");
-  const { data: isPlatformAdmin } = await supabase.rpc("is_current_platform_admin");
-  if (isPlatformAdmin) redirect("/home/premium/admin?welcome=1");
+  const { error } = signInResult;
+  logAuthEvent(error ? "sign_in_rejected" : "sign_in_accepted", requestId, { errorCode: error?.code ?? null });
+  if (error?.code === "email_not_confirmed") {
+    redirectWithError("/login", "Please confirm your email first. Use the resend option below.");
+  }
+  if (error) {
+    redirectWithError(
+      "/login",
+      error.code === "invalid_credentials"
+        ? "The email and password do not match. If you have not confirmed your email, request a fresh confirmation message below."
+        : "Sign-in could not be completed. Please check your details and try again.",
+    );
+  }
+  let userResult;
+  try {
+    userResult = await supabase.auth.getUser();
+  } catch (error) {
+    logAuthEvent("sign_in_session_check_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    redirectWithError("/login", "Your sign-in could not be verified. Please try again.");
+  }
+  const { data: { user } } = userResult;
+  if (!user) redirectWithError("/login", "Could not verify your sign-in session. Please try again.");
+
+  let adminResult;
+  try {
+    adminResult = await supabase.rpc("is_current_platform_admin");
+  } catch (error) {
+    logAuthEvent("sign_in_admin_check_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    redirect("/home?welcome=1");
+  }
+  if (adminResult.data) redirect("/home/premium/admin?welcome=1");
   redirect("/home?welcome=1");
 }
 
 export async function signUp(data: FormData) {
   const name = String(data.get("name") ?? "").trim();
-  const email = String(data.get("email") ?? "").trim();
+  const email = String(data.get("email") ?? "").trim().toLowerCase();
   const password = String(data.get("password") ?? "");
   if (!name || !email || password.length < 8) {
-    redirect("/signup?error=Enter%20your%20name%20and%20email.%20Password%20must%20be%20at%20least%208%20characters");
+    redirectWithError("/signup", "Enter your name and email. Password must be at least 8 characters.");
   }
+  const requestId = crypto.randomUUID();
+  logAuthEvent("sign_up_started", requestId);
 
   let supabase;
   try {
     supabase = await createClient();
-  } catch {
-    redirect("/signup?error=Authentication%20is%20not%20configured");
+  } catch (error) {
+    logAuthEvent("sign_up_client_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    redirectWithError("/signup", "Authentication is temporarily unavailable. Please try again.");
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tizibane-africa-next.onrender.com";
-  const { error } = await supabase.auth.signUp({
-    email,
-    password,
-    options: {
-      data: { display_name: name },
-      emailRedirectTo: `${siteUrl}/auth/confirm?next=/home`,
-    },
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://tizibane-africa-next.onrender.com").replace(/\/+$/, "");
+  let signupResult;
+  try {
+    signupResult = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: { display_name: name, full_name: name },
+        emailRedirectTo: `${siteUrl}/auth/confirm?next=/home`,
+      },
+    });
+  } catch (error) {
+    logAuthEvent("sign_up_request_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    redirectWithError("/signup", "We could not reach the registration service. Please try again.");
+  }
+  const { data: signup, error } = signupResult;
+  logAuthEvent(error ? "sign_up_rejected" : "sign_up_accepted", requestId, {
+    errorCode: error?.code ?? null,
+    hasUser: Boolean(signup?.user),
+    hasSession: Boolean(signup?.session),
+    identitiesCount: signup?.user?.identities?.length ?? null,
   });
-  if (error) redirect("/signup?error=Account%20creation%20failed.%20Please%20try%20again");
+
+  if (error) {
+    redirectWithError("/signup", authEmailFailure(error, "Account creation could not be completed. Please try again."));
+  }
+  if (!signup.user) {
+    redirectWithError("/signup", "TIZIBANE could not confirm that your account was created. Please try again.");
+  }
+
+  if (signup.session) {
+    let isPlatformAdmin = false;
+    try {
+      const { data, error: adminCheckError } = await supabase.rpc("is_current_platform_admin");
+      isPlatformAdmin = !adminCheckError && Boolean(data);
+    } catch (error) {
+      logAuthEvent("sign_up_admin_check_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    }
+    // Next.js redirect() throws internally. Keep it outside the try/catch so
+    // an intentional admin redirect is not mistaken for an RPC failure.
+    if (isPlatformAdmin) redirect("/home/premium/admin?welcome=1");
+    redirect("/home?welcome=1");
+  }
+
   redirect("/signup/success");
 }
 
 export async function resendConfirmation(data: FormData) {
-  const email = String(data.get("email") ?? "").trim();
-
-  if (!email) {
-    redirect("/login?error=Enter%20your%20email%20address%20first");
-  }
+  const email = String(data.get("email") ?? "").trim().toLowerCase();
+  if (!email) redirectWithError("/login", "Enter your email address first.");
+  const requestId = crypto.randomUUID();
+  logAuthEvent("resend_confirmation_started", requestId);
 
   let supabase;
   try {
     supabase = await createClient();
-  } catch {
-    redirect("/login?error=Authentication%20is%20not%20configured");
+  } catch (error) {
+    logAuthEvent("resend_confirmation_client_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    redirectWithError("/login", "Authentication is temporarily unavailable. Please try again.");
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tizibane-africa-next.onrender.com";
-  const { error } = await supabase.auth.resend({
-    type: "signup",
-    email,
-    options: {
-      emailRedirectTo: `${siteUrl}/auth/confirm?next=/home`,
-    },
-  });
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://tizibane-africa-next.onrender.com").replace(/\/+$/, "");
+  let resendResult;
+  try {
+    resendResult = await supabase.auth.resend({
+      type: "signup",
+      email,
+      options: { emailRedirectTo: `${siteUrl}/auth/confirm?next=/home` },
+    });
+  } catch (error) {
+    logAuthEvent("resend_confirmation_request_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
+    redirectWithError("/login", "We could not reach the email service. Please try again.");
+  }
+  const { error } = resendResult;
+  logAuthEvent(error ? "resend_confirmation_rejected" : "resend_confirmation_accepted", requestId, { errorCode: error?.code ?? null });
 
   if (error) {
-    redirect("/login?error=Could%20not%20send%20a%20new%20confirmation%20email.%20Please%20check%20the%20address%20and%20try%20again");
+    redirectWithError("/login", authEmailFailure(error, "Could not request a new confirmation email. Please try again."));
   }
 
-  redirect("/login?message=If%20the%20account%20needs%20confirmation,%20a%20fresh%20email%20has%20been%20sent.%20Check%20your%20inbox");
+  redirect("/login?message=If%20this%20account%20needs%20confirmation,%20Supabase%20accepted%20the%20request.%20Check%20your%20inbox%20and%20spam%20folder.");
 }
 
 export async function signOut() {
