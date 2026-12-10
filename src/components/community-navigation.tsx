@@ -123,7 +123,7 @@ export function CommunityNavigation({ active }: { active: string }) {
 
     const expanded = expandedNavigation === item.key;
     const menuId = `tizibane-submenu-${item.key}`;
-    const currentWithin = item.children.some((child) => isCurrent(child.key));
+    const currentWithin = isCurrent(item.key) || item.children.some((child) => isCurrent(child.key));
     return (
       <div className="tizibane-nav-disclosure-wrap" key={item.label}>
         <button
