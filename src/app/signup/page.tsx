@@ -4,7 +4,7 @@ import { PasswordField } from "@/components/password-field";
 import Link from "next/link";
 import { signUp } from "../auth-actions";
 
-export default async function Signup({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
+export default async function Signup({ searchParams }: { searchParams: Promise<{ error?: string; message?: string }> }) {
   const p = await searchParams;
 
   return (
@@ -15,6 +15,7 @@ export default async function Signup({ searchParams }: { searchParams: Promise<{
         <h1>Your circle starts here.</h1>
         <p>Create your account and join the conversation.</p>
         {p.error && <div className="notice" role="alert">{p.error}</div>}
+        {p.message && <div className="notice" role="status">{p.message}</div>}
 
         <form action={signUp}>
           <div className="field">
@@ -40,7 +41,6 @@ export default async function Signup({ searchParams }: { searchParams: Promise<{
 
         <p><Link href="/" className="muted">← Back to home</Link></p>
       </section>
-      
     </main>
   );
 }
