@@ -492,3 +492,60 @@ body:not(.tizibane-call-active) .report-dialog-close {
     box-shadow: none !important;
   }
 }
+
+
+/* Button-surface saturation refinement.
+   Reduce colour intensity by 40% on button surfaces only. The backdrop-filter
+   sits on a negative stacking layer, so labels, icons and all page content
+   retain their original colours. Active Jitsi calls and public/auth screens
+   remain outside this rule. */
+body:not(.tizibane-call-active) .app-layout :is(
+  button:not([role="switch"]),
+  input:is([type="button"], [type="submit"], [type="reset"]),
+  .btn,
+  a[role="button],
+  [role="button"]:not([role="switch"]),
+  [role="tab"],
+  [role="menuitem"],
+  details > summary,
+  .photo-picker,
+  .reaction-choice,
+  .mobile-bottom-nav > a,
+  .mobile-bottom-nav .mobile-more-menu > summary,
+  .mobile-more-panel > a,
+  .mobile-more-signout button,
+  .tizibane-nav-link,
+  .tizibane-nav-submenu > a,
+  .reference-top-actions > a:not(.reference-top-avatar)
+):not(.reference-top-avatar) {
+  position: relative;
+  isolation: isolate;
+}
+body:not(.tizibane-call-active) .app-layout :is(
+  button:not([role="switch"]),
+  input:is([type="button"], [type="submit"], [type="reset"]),
+  .btn,
+  a[role="button"],
+  [role="button"]:not([role="switch"]),
+  [role="tab"],
+  [role="menuitem"],
+  details > summary,
+  .photo-picker,
+  .reaction-choice,
+  .mobile-bottom-nav > a,
+  .mobile-bottom-nav .mobile-more-menu > summary,
+  .mobile-more-panel > a,
+  .mobile-more-signout button,
+  .tizibane-nav-link,
+  .tizibane-nav-submenu > a,
+  .reference-top-actions > a:not(.reference-top-avatar)
+):not(.reference-top-avatar)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  -webkit-backdrop-filter: saturate(.6);
+  backdrop-filter: saturate(.6);
+  pointer-events: none;
+}
