@@ -1,6 +1,5 @@
 import type {Metadata, Viewport} from "next";
 import "./globals.css";
-import "./auth-readability.css";
 import "./theme.css";
 import "./app-polish.css";
 import "./calling.css";
@@ -17,6 +16,7 @@ import "./light-mode-consistency.css";
 import "./dropdown-menu-refinement.css";
 import "./responsive-navigation-actions.css";
 import "./content-button-system.css";
+import "./auth-readability.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
 import { DropdownMenuPlacement } from "@/components/dropdown-menu-placement";
 
