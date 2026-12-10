@@ -156,6 +156,17 @@ test("signup admin redirect is outside the RPC catch so Next.js redirect signals
   assert.match(sessionBranch, /Next\.js redirect\(\) throws internally/);
 });
 
+test("database hardening removes RLS-bypassing table privileges and future unsafe defaults", () => {
+  const migration = readFileSync(
+    new URL("../supabase/migrations/20261210031209_revoke_unsafe_public_table_privileges.sql", import.meta.url),
+    "utf8",
+  );
+  assert.match(migration, /REVOKE TRUNCATE, REFERENCES, TRIGGER, MAINTAIN/);
+  assert.match(migration, /ON ALL TABLES IN SCHEMA public/);
+  assert.match(migration, /ALTER DEFAULT PRIVILEGES IN SCHEMA public/);
+  assert.doesNotMatch(migration, /REVOKE ALL PRIVILEGES/);
+});
+
 test("auth email documentation requires custom SMTP and cross-browser token-hash templates", () => {
   const guide = readFileSync(new URL("../docs/AUTH-EMAIL-DELIVERY.md", import.meta.url), "utf8");
   assert.match(guide, /smtp-relay\.brevo\.com/);
