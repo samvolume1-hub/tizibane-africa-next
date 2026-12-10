@@ -54,3 +54,11 @@ test("artwork previews use separate padded canvases and never crop source images
   assert.match(styles, /\.embeddedPreview[^\n]*:global\(iframe\)/);
   assert.match(styles, /:global\(html\[data-theme="dark"\]\) \.artworkLink/);
 });
+
+test("moderation section follows the luminous Spotlight visual language in both themes", () => {
+  assert.match(styles, /radial-gradient\(ellipse at 8% 0%/);
+  assert.match(styles, /backdrop-filter:blur\(18px\)/);
+  assert.match(styles, /linear-gradient\(145deg,rgba\(255,255,255/);
+  assert.match(styles, /:global\(html\[data-theme="dark"\]\) \.moderationSection\{background:radial-gradient/);
+  assert.match(styles, /\.submissionCard\{[^}]*border-radius:21px/);
+});
