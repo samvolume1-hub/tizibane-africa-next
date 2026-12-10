@@ -636,6 +636,9 @@ test("desktop purple sidebar destinations hug content and exactly match the Crea
   assert.match(correction, /font: 750 12px\/1\.2 Inter, sans-serif !important/);
   assert.match(correction, /linear-gradient\(110deg, #9b66a3, #75447f\)/);
   assert.match(correction, /0 9px 19px rgba\(111, 68, 122, \.22\)/);
+  assert.match(correction, /html\[data-theme="dark"\][\s\S]*?background: linear-gradient\(110deg, #65447f, #402957\)/);
+  assert.match(correction, /html\[data-theme="dark"\][\s\S]*?background: linear-gradient\(110deg, #795394, #50356a\)/);
+  assert.doesNotMatch(correction, /\.app-main|\.app-content|tizibane-shell-topbar \{/);
   assert.doesNotMatch(correction, /width: 100% !important/);
   assert.doesNotMatch(correction, /@media \(max-width:/);
 
