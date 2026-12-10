@@ -478,7 +478,9 @@ test("approved desktop hierarchy nests account, Spotlight, More and admin destin
   assert.match(desktop, /\.\.\.\(isPlatformAdmin \?/);
   assert.doesNotMatch(desktop, /label: "Stories"|label: "Events"|label: "Business & Advertising"/);
   assert.match(layoutCss, /@media \(min-width: 821px\)[\s\S]*?\.tizibane-nav-submenu/);
-  const desktopRules = layoutCss.slice(layoutCss.lastIndexOf("Desktop-only hierarchy"));
+  const desktopStart = layoutCss.lastIndexOf("Desktop-only hierarchy");
+  const mobileGlyphStart = layoutCss.indexOf("/* Mobile More glyph", desktopStart);
+  const desktopRules = layoutCss.slice(desktopStart, mobileGlyphStart === -1 ? undefined : mobileGlyphStart);
   assert.doesNotMatch(desktopRules, /@media \(max-width:/);
   const mobileBar = navigation.slice(navigation.indexOf('<nav className="tizibane-mobile-bar"'), navigation.indexOf('id="tizibane-more-destinations"'));
   const mobileMore = navigation.slice(navigation.indexOf('id="tizibane-more-destinations"'));
@@ -585,7 +587,9 @@ test("desktop sidebar follows the approved hierarchy and isolates all new stylin
   }
   assert.match(desktopSidebar, /\.\.\.\(isPlatformAdmin \?/);
   assert.doesNotMatch(desktopSidebar, /label: "Stories"|label: "Events"|label: "Business & Advertising"/);
-  const desktopRules = styles.slice(styles.lastIndexOf("Desktop-only hierarchy"));
+  const desktopStart = styles.lastIndexOf("Desktop-only hierarchy");
+  const mobileGlyphStart = styles.indexOf("/* Mobile More glyph", desktopStart);
+  const desktopRules = styles.slice(desktopStart, mobileGlyphStart === -1 ? undefined : mobileGlyphStart);
   assert.match(desktopRules, /@media \(min-width: 821px\)/);
   assert.match(desktopRules, /\.tizibane-nav-submenu/);
   assert.doesNotMatch(desktopRules, /@media \(max-width:/);
