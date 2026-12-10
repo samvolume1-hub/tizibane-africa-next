@@ -202,49 +202,59 @@ export function CommunityNavigation({ active }: { active: string }) {
         </Link>
 
         <nav className="tizibane-nav-groups" aria-label="Main navigation">
-          {navigationGroups.filter((group) => group.label === "MAIN DESTINATIONS").map((group) => (
-            <section className="tizibane-nav-group" key={group.label} aria-label={group.label}>
-              <h2 className="tizibane-nav-group-title">{group.label}</h2>
-              <div className="tizibane-nav-group-links">
-                {group.items.map(renderNavigationItem)}
-              </div>
-            </section>
-          ))}
-
-          <section className="tizibane-sidebar-account-group" aria-label="Your account">
-            <h2 className="tizibane-nav-group-title">YOUR ACCOUNT</h2>
-            <div className="tizibane-sidebar-account-links">
-              <Link href="/home/profile" className="tizibane-nav-link" aria-current={isCurrent("profile") ? "page" : undefined}>
-                <NavigationIcon name="profile" className="tizibane-nav-icon" />
-                <span>My Profile</span>
-              </Link>
-              <Link href="/home/messages" className="tizibane-nav-link" aria-current={isCurrent("messages") ? "page" : undefined}>
-                <NavigationIcon name="messages" className="tizibane-nav-icon" />
-                <span>Messages</span>
-              </Link>
-              <Link href="/home/notifications" className="tizibane-nav-link" aria-current={isCurrent("notifications") ? "page" : undefined}>
-                <NavigationIcon name="notifications" className="tizibane-nav-icon" />
-                <span>Notifications</span>
-              </Link>
-              <Link href="/home/settings" className="tizibane-nav-link" aria-current={isCurrent("settings") ? "page" : undefined}>
-                <NavigationIcon name="settings" className="tizibane-nav-icon" />
-                <span>Settings &amp; Privacy</span>
-              </Link>
-              <Link href="/home/blocked" className="tizibane-nav-link" aria-current={isCurrent("blocked") ? "page" : undefined}>
-                <NavigationIcon name="blocked" className="tizibane-nav-icon" />
-                <span>Blocked Members</span>
-              </Link>
-            </div>
-          </section>
-
-          {navigationGroups.filter((group) => group.label === "ADMINISTRATION" && isPlatformAdmin).map((group) => (
-            <section className="tizibane-nav-group" key={group.label} aria-label={group.label}>
-              <h2 className="tizibane-nav-group-title">{group.label}</h2>
-              <div className="tizibane-nav-group-links">
-                {group.items.map(renderNavigationItem)}
-              </div>
-            </section>
-          ))}
+          {[
+            {
+              href: "/home",
+              label: "Home / Activity Feed",
+              key: "home",
+              icon: "activity",
+            },
+            {
+              href: "/home/profile",
+              label: "My Profile",
+              key: "profile",
+              icon: "profile",
+              children: [
+                { href: "/home/messages", label: "Messages", key: "messages", icon: "messages" },
+                { href: "/home/notifications", label: "Notifications", key: "notifications", icon: "notifications" },
+              ],
+            },
+            { href: "/home/people", label: "Find People", key: "people", icon: "people" },
+            { href: "/home/groups", label: "Groups", key: "groups", icon: "groups" },
+            {
+              href: "/home/connect",
+              label: "Spotlight",
+              key: "connect",
+              icon: "link",
+              children: [
+                { href: "/home/connect", label: "Spotlight Home", key: "connect", icon: "link" },
+                { href: "/home/events", label: "FUNZONE", key: "events", icon: "events" },
+                { href: "/home/premium", label: "Business Hub", key: "premium", icon: "premium" },
+                { href: "/home/people", label: "Member Profiles", key: "people", icon: "profile" },
+              ],
+            },
+            {
+              href: "/home/settings",
+              label: "More",
+              key: "more",
+              icon: "more",
+              children: [
+                { href: "/home/settings", label: "Settings & Privacy", key: "settings", icon: "settings" },
+                { href: "/home/blocked", label: "Blocked Members", key: "blocked", icon: "blocked" },
+              ],
+            },
+            ...(isPlatformAdmin ? [{
+              href: "/home/announcements/manage",
+              label: "Administration",
+              key: "administration",
+              icon: "settings",
+              children: [
+                { href: "/home/announcements/manage", label: "Announcement Management", key: "announcements", icon: "announcements" },
+                { href: "/home/premium/admin", label: "Premium Admin", key: "premium", icon: "premium" },
+                { href: "/home/premium/admin/accounts", label: "Account Management", key: "settings", icon: "settings" },
+              ],
+            }] : []),
+          ] satisfies NavigationItem[] .map(renderNavigationItem)}
         </nav>
 
         <div className="tizibane-sidebar-foot">A home for Zambian communities.</div>
