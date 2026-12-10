@@ -11,6 +11,7 @@ import { SpotlightImageForm } from "@/components/spotlight-image-form";
 import { SpotlightEditForm, SpotlightRefreshButton } from "@/components/spotlight-edit-form";
 import { ConfirmSubmitButton } from "@/components/confirm-submit-button";
 import { SpotlightEmbeddedMedia } from "@/components/spotlight-publishing";
+import styles from "./spotlight-moderation.module.css";
 
 type Product = {
   id: string; product_name: string; seller_type: string; seller_name: string;
@@ -186,31 +187,86 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
             </article>;
           })}</div>}
       </section>
-      <section className="premium-admin-list spotlight-moderation-admin">
-        <div className="feed-heading"><div><span className="eyebrow">COMMUNITY MODERATION</span><h2>Spotlight submissions</h2></div><span className="muted">{pendingSubmissionCount} awaiting review · {historySubmissionCount} reviewed</span></div>
+      <section className={`premium-admin-list spotlight-moderation-admin ${styles.moderationSection}`} aria-labelledby="spotlight-moderation-title">
+        <div className={styles.sectionHeading}>
+          <div>
+            <span className="eyebrow">COMMUNITY MODERATION</span>
+            <h2 id="spotlight-moderation-title">Spotlight submissions</h2>
+            <p>Review member creativity, inspect the attached work and make a clear moderation decision.</p>
+          </div>
+          <span className={styles.queueLabel}>Review queue</span>
+        </div>
+        <div className={styles.queueSummary} aria-label="Submission review summary">
+          <div className={styles.summaryCard}><span>Awaiting review</span><strong>{pendingSubmissionCount}</strong><small>Pending decisions</small></div>
+          <div className={styles.summaryCard}><span>Reviewed</span><strong>{historySubmissionCount}</strong><small>Decision recorded</small></div>
+          <div className={styles.summaryCard}><span>Total submissions</span><strong>{pendingSubmissionCount + historySubmissionCount}</strong><small>Across both queues</small></div>
+        </div>
         {submissionsError ? <div className="notice" role="alert">Spotlight submissions could not be loaded. Refresh this page before reviewing or changing any submission.</div> : <>
-        {pendingSubmissionCount > 0 && submissionPagination("pending", currentPendingPage, pendingPageCount)}
-        {submissionImageError && <div className="notice" role="alert">Some private artwork previews could not be loaded. Do not approve a submission until you can inspect its artwork; refresh and try again.</div>}
-        {!submissions.length ? <div className="empty-state"><h3>No community submissions yet</h3><p>Member submissions will appear here after they are sent from the Spotlight Submission Centre.</p></div> :
-          <div className="premium-admin-items">{submissions.map((item: {id:string;user_id:string;category:string;title:string;public_url:string;note:string;image_paths:string[];status:string;admin_note:string;created_at:string}) => <article className="premium-admin-item" key={item.id}>
-            <div><strong>{item.title}</strong><p>{item.category} · Member {item.user_id.slice(0,8)} · {new Date(item.created_at).toLocaleDateString("en-ZM")}</p><span className={`premium-status premium-status-${item.status}`}>{item.status.replace("_"," ")}</span><p>{item.note || "No extra note."}</p>
-              {(item.image_paths ?? []).map((path,index) => { const url=submissionImageUrlByPath.get(path); return url ? <a key={path} href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={`Submitted artwork ${index+1}`} style={{width:112,height:92,objectFit:"cover",borderRadius:10,margin:"6px 8px 6px 0"}}/></a> : null; })}
-              {(item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path)) && <p role="status">One or more private artwork previews are unavailable. Refresh before making a decision.</p>}
-              {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <SpotlightEmbeddedMedia url={item.public_url} title={item.title}/>}
-            </div>
-            <div className="premium-admin-actions">
-              {item.status === "pending" ? <>
-                <form action={moderateSpotlightSubmission} className="content-menu-form"><input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value="approved"/><label>Approval note (optional)<textarea name="admin_note" rows={2} maxLength={1000} defaultValue=""/></label><PendingIconButton className="btn btn-primary" label="Approve and publish submission" pendingLabel="Approving…" disabled={(item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path))}>Approve & publish</PendingIconButton></form>
-                <form action={moderateSpotlightSubmission} className="content-menu-form"><input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value="request_changes"/><label>What should the member change?<textarea name="admin_note" rows={2} maxLength={1000} minLength={5} required/></label><PendingIconButton className="btn" label="Request changes from member" pendingLabel="Sending…" disabled={(item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path))}>Request changes</PendingIconButton></form>
-                <form action={moderateSpotlightSubmission} className="content-menu-form"><input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value="rejected"/><label>Reason / private note<textarea name="admin_note" rows={2} maxLength={1000} minLength={5} required/></label><PendingIconButton className="btn" label="Decline submission" pendingLabel="Declining…" disabled={(item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path))}>Decline</PendingIconButton></form>
-              </> : <p className="muted">{item.status === "request_changes" ? "Waiting for the member to revise and resubmit this work." : "This submission has already been reviewed. Its decision is retained in the review history."}</p>}
-              <form action={deleteSpotlightSubmission} className="content-menu-form">
-                <input type="hidden" name="id" value={item.id}/>
-                <ConfirmSubmitButton className="btn danger-action" label={`Permanently delete submission: ${item.title}`} pendingLabel="Deleting submission…" confirmMessage={`PERMANENTLY DELETE THE COMMUNITY SUBMISSION “${item.title}” (status: ${item.status})? This removes only this submission, its attached artwork from spotlight-submissions, and its linked review notifications. It does NOT delete a TIZIBANE Originals post or any carousel topic images. This cannot be undone.`}>Delete submission</ConfirmSubmitButton>
-              </form>
-            </div>
-          </article>)}</div>}
-        {historySubmissionCount > 0 && submissionPagination("history", currentHistoryPage, historyPageCount)}
+          {pendingSubmissionCount > 0 && submissionPagination("pending", currentPendingPage, pendingPageCount)}
+          {submissionImageError && <div className="notice" role="alert">Some private artwork previews could not be loaded. Do not approve a submission until you can inspect its artwork; refresh and try again.</div>}
+          {!submissions.length ? <div className={styles.emptyQueue}><h3>No community submissions yet</h3><p>Member submissions will appear here after they are sent from the Spotlight Submission Centre.</p></div> :
+            <div className={styles.submissionList}>{submissions.map((item: {id:string;user_id:string;category:string;title:string;public_url:string;note:string;image_paths:string[];status:string;admin_note:string;created_at:string}) => {
+              const missingArtwork = (item.image_paths ?? []).some(path => !submissionImageUrlByPath.get(path));
+              const hasMediaLink = Boolean(item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect");
+              return <article className={styles.submissionCard} key={item.id}>
+                <div className={styles.submissionHeader}>
+                  <div className={styles.submissionTitleGroup}>
+                    <span className={styles.submissionKicker}>{item.category}</span>
+                    <h3>{item.title}</h3>
+                    <p>Member {item.user_id.slice(0,8)} <span aria-hidden="true">·</span> Submitted {new Date(item.created_at).toLocaleDateString("en-ZM", {day:"numeric",month:"short",year:"numeric"})}</p>
+                  </div>
+                  <span className={`${styles.statusPill} ${styles[`status_${item.status}`] ?? ""}`}>{item.status.replaceAll("_"," ")}</span>
+                </div>
+                <div className={styles.submissionGrid}>
+                  <div className={styles.contentColumn}>
+                    <section className={styles.contentPanel} aria-label="Submitted content">
+                      <div className={styles.panelHeading}><div><span>01</span><h4>Submission details</h4></div></div>
+                      <p className={styles.submissionNote}>{item.note || "The member did not add an extra description."}</p>
+                      {item.admin_note && item.status !== "pending" && <div className={styles.previousNote}><strong>Previous moderator note</strong><p>{item.admin_note}</p></div>}
+                    </section>
+                    <section className={styles.mediaPanel} aria-label="Submitted media preview">
+                      <div className={styles.panelHeading}><div><span>02</span><h4>Media & artwork</h4></div><small>{(item.image_paths ?? []).length} artwork file(s)</small></div>
+                      {(item.image_paths ?? []).length > 0 ? <div className={styles.artworkGrid}>
+                        {(item.image_paths ?? []).map((path,index) => {
+                          const url=submissionImageUrlByPath.get(path);
+                          return url ? <a className={styles.artworkLink} key={path} href={url} target="_blank" rel="noopener noreferrer"><img src={url} alt={`Submitted artwork ${index+1}`}/><span>View image {index+1} ↗</span></a> : <div className={styles.artworkUnavailable} key={path}>Artwork preview unavailable</div>;
+                        })}
+                      </div> : <p className={styles.mediaEmpty}>No uploaded artwork was attached to this submission.</p>}
+                      {hasMediaLink ? <div className={styles.embeddedPreview}><div className={styles.mediaLinkHeading}><span>Linked media preview</span><a href={item.public_url} target="_blank" rel="noopener noreferrer">Open original link ↗</a></div><SpotlightEmbeddedMedia url={item.public_url} title={item.title}/></div> : <div className={styles.mediaEmpty}>No external video or media link was provided.</div>}
+                    </section>
+                    {missingArtwork && <p className={styles.previewWarning} role="status">One or more private artwork previews are unavailable. Refresh before making a moderation decision.</p>}
+                  </div>
+                  <aside className={styles.decisionPanel} aria-label={`Moderation actions for ${item.title}`}>
+                    <div className={styles.panelHeading}><div><span>03</span><h4>Moderation decision</h4></div></div>
+                    {item.status === "pending" ? <>
+                      <p className={styles.decisionIntro}>Choose the appropriate next step. Your decision will be recorded against this submission.</p>
+                      <form action={moderateSpotlightSubmission} className={`content-menu-form ${styles.actionForm}`}>
+                        <input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value="approved"/>
+                        <label>Approval note <span>(optional)</span><textarea name="admin_note" rows={2} maxLength={1000} defaultValue=""/></label>
+                        <PendingIconButton className="btn btn-primary" label="Approve and publish submission" pendingLabel="Approving…" disabled={missingArtwork}>Approve & publish</PendingIconButton>
+                      </form>
+                      <form action={moderateSpotlightSubmission} className={`content-menu-form ${styles.actionForm}`}>
+                        <input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value="request_changes"/>
+                        <label>Changes requested <span>(explain what is needed)</span><textarea name="admin_note" rows={2} maxLength={1000} minLength={5} required/></label>
+                        <PendingIconButton className="btn" label="Request changes from member" pendingLabel="Sending…" disabled={missingArtwork}>Request changes</PendingIconButton>
+                      </form>
+                      <form action={moderateSpotlightSubmission} className={`content-menu-form ${styles.actionForm} ${styles.rejectForm}`}>
+                        <input type="hidden" name="id" value={item.id}/><input type="hidden" name="status" value="rejected"/>
+                        <label>Rejection reason <span>(private note to the member)</span><textarea name="admin_note" rows={2} maxLength={1000} minLength={5} required/></label>
+                        <PendingIconButton className="btn" label="Decline submission" pendingLabel="Declining…" disabled={missingArtwork}>Reject submission</PendingIconButton>
+                      </form>
+                    </> : <div className={styles.reviewedNotice}><strong>Review completed</strong><p>{item.status === "request_changes" ? "Waiting for the member to revise and resubmit this work." : "This submission has already been reviewed. Its decision is retained in the review history."}</p></div>}
+                    <div className={styles.deleteAction}>
+                      <form action={deleteSpotlightSubmission}>
+                        <input type="hidden" name="id" value={item.id}/>
+                        <ConfirmSubmitButton className="btn danger-action" label={`Permanently delete submission: ${item.title}`} pendingLabel="Deleting submission…" confirmMessage={`PERMANENTLY DELETE THE COMMUNITY SUBMISSION “${item.title}” (status: ${item.status})? This removes only this submission, its attached artwork from spotlight-submissions, and its linked review notifications. It does NOT delete a TIZIBANE Originals post or any carousel topic images. This cannot be undone.`}>Delete submission</ConfirmSubmitButton>
+                      </form>
+                    </div>
+                  </aside>
+                </div>
+              </article>;
+            })}</div>}
+          {historySubmissionCount > 0 && submissionPagination("history", currentHistoryPage, historyPageCount)}
         </>}
       </section>
       <section className="premium-admin-list spotlight-audit" aria-labelledby="content-deletion-audit-title">
