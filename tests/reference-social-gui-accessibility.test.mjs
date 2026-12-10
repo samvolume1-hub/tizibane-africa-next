@@ -402,17 +402,18 @@ test("Profile cover keeps photography dominant and identity overlay compact acro
 });
 
 
-test("authenticated sidebar uses one continuous purple glass rail in both themes", () => {
+test("authenticated desktop sidebar uses the app theme surface while navigation controls remain independent", () => {
   const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
-  const pass = styles.slice(styles.lastIndexOf("Profile repair — pass 4"));
-  assert.match(pass, /@media \(min-width: 821px\)/);
-  assert.match(pass, /linear-gradient\(155deg, rgba\(137, 111, 190, \.98\)[\s\S]*?rgba\(88, 69, 139, \.99\)/);
-  assert.match(pass, /html\[data-theme="dark"\][\s\S]*?linear-gradient\(155deg, rgba\(76, 62, 125, \.99\)[\s\S]*?rgba\(39, 35, 77, 1\)/);
-  assert.match(pass, /\.tizibane-nav-group-title[\s\S]*?color: #fbf8ff !important/);
+  const surface = styles.slice(styles.indexOf("Authenticated desktop sidebar surface"));
+  assert.match(surface, /@media \(min-width: 821px\)/);
+  assert.match(surface, /background: var\(--tz-surface\) !important/);
+  assert.match(surface, /border-right: 1px solid var\(--tz-border\) !important/);
+  assert.match(surface, /html\[data-theme="dark"\][\s\S]*?border-right-color: var\(--tz-border\) !important/);
+  assert.doesNotMatch(surface.slice(0, surface.indexOf("@media (max-width: 820px)")), /linear-gradient\(/);
   assert.doesNotMatch(styles, /tizibane-sidebar-profile|tizibane-profile-copy|tizibane-profile-destination|tizibane-profile-menu/);
-  assert.match(pass, /\.tizibane-sidebar-foot[\s\S]*?border-color: rgba\(245, 235, 255, \.30\)/);
-  assert.match(pass, /@media \(max-width: 820px\)[\s\S]*?background: transparent !important/);
-  assert.match(pass, /\.tizibane-nav-group-links \.tizibane-nav-link/);
+  assert.match(surface, /\.tizibane-sidebar-foot[\s\S]*?border-color: var\(--tz-border\) !important/);
+  assert.match(surface, /@media \(max-width: 820px\)[\s\S]*?background: transparent !important/);
+  assert.match(styles.slice(styles.indexOf("Purple sidebar button unification")), /linear-gradient\(110deg, #9b66a3, #75447f\)/);
 });
 
 
