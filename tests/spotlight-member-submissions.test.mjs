@@ -112,7 +112,7 @@ test("Spotlight review decisions use the existing email and web-push delivery qu
   assert.match(admin, /pendingSubmissionCount/);
   assert.match(admin, /submissionImageError/);
   assert.match(admin, /item\.status === "pending"/);
-  assert.match(admin, /disabled=\{\(item\.image_paths/);
+  assert.match(admin, /disabled=\{missingArtwork\}/);
 });
 
 
