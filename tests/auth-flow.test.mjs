@@ -105,3 +105,23 @@ test("login actions retain rich, high-contrast finishes outside authenticated-ap
   assert.match(controlSizing, /body:not\(\.tizibane-call-active\) \.app-layout/);
   assert.match(globalStyles, /\.auth-card button\{width:100%;margin-top:10px\}/);
 });
+
+
+test("login and registration authentication controls retain readable contrast after all theme styles", () => {
+  const authStyles = readFileSync(new URL("../src/app/auth-readability.css", import.meta.url), "utf8");
+  const layout = readFileSync(new URL("../src/app/layout.tsx", import.meta.url), "utf8");
+  const lastStyleImport = layout.lastIndexOf('import "./auth-readability.css";');
+  const otherStyleImports = [...layout.matchAll(/import "\.\/[^"]+\.css";/g)].map((match) => match.index);
+
+  assert.ok(lastStyleImport > Math.max(...otherStyleImports.filter((index) => index !== lastStyleImport)));
+  assert.match(authStyles, /\.auth-wrap \.auth-card form > button\.btn-primary/);
+  assert.match(authStyles, /linear-gradient\(135deg, #80558f 0%, #684276 54%, #50315f 100%\)/);
+  assert.match(authStyles, /-webkit-text-fill-color: #ffffff !important/);
+  assert.match(authStyles, /background: #f1edf5 !important/);
+  assert.match(authStyles, /-webkit-text-fill-color: #302632 !important/);
+  assert.match(authStyles, /\.auth-wrap \.auth-card \.password-toggle/);
+  assert.match(authStyles, /right: 7px !important/);
+  assert.match(authStyles, /width: 36px !important/);
+  assert.match(authStyles, /stroke: currentColor !important/);
+  assert.doesNotMatch(authStyles, /\.app-layout/);
+});
