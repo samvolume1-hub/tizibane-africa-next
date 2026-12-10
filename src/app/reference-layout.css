@@ -3595,6 +3595,10 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
    Match every destination to the existing Create a Post action; mobile navigation
    and the mobile More panel intentionally retain their original treatment. */
 @media (min-width: 821px) {
+  body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-create-post {
+    background: #402957 !important;
+  }
+
   body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link,
   body .app-layout:has(> .tizibane-shell-topbar) > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a {
     display: flex !important;
