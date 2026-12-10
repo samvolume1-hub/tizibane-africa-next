@@ -673,3 +673,35 @@ test("desktop sidebar navigation distributes destinations through the available 
   assert.doesNotMatch(spacingRule, /\.tizibane-sidebar-foot\s*\{/);
   assert.match(spacingRule, /Mobile navigation is intentionally untouched/);
 });
+
+
+test("authenticated shell uses selector-compatible classes instead of parent :has() for core layout", () => {
+  const rootLayout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+  const homePage = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
+  const settingsPage = readFileSync(resolve(root, "src/app/home/settings/page.tsx"), "utf8");
+  const shell = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const social = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
+  const legacy = readFileSync(resolve(root, "src/app/legacy-webview-layout.css"), "utf8");
+  assert.match(rootLayout, /legacy-webview-layout\\.css/);
+  assert.match(homePage, /className="app-layout app-layout-home"/);
+  assert.match(settingsPage, /className="app-layout app-layout-settings"/);
+  assert.doesNotMatch(shell, /:has\\(> \\.tizibane-shell-topbar\\)/);
+  assert.doesNotMatch(shell, /:has\\(\\.app-content\\.settings-page\\)/);
+  assert.doesNotMatch(social, /:has\\(\\.reference-right-rail\\)/);
+  assert.match(shell, /body \\.app-layout \\{/);
+  assert.match(social, /body \\.app-layout-home \\{/);
+  assert.match(legacy, /@supports not \\(display:\\s*grid\\)/);
+  assert.match(legacy, /display:\\s*flex/);
+  assert.match(legacy, /@media \\(max-width:\\s*820px\\)/);
+  assert.match(legacy, /@media \\(orientation:\\s*landscape\\)/);
+});
+
+test("legacy Android WebView receives a flex-based shell without changing modern grid layouts", () => {
+  const legacy = readFileSync(resolve(root, "src/app/legacy-webview-layout.css"), "utf8");
+  assert.match(legacy, /body \\.app-layout > \\.tizibane-shell-topbar/);
+  assert.match(legacy, /body \\.app-layout > \\.tizibane-sidebar/);
+  assert.match(legacy, /body \\.app-layout > \\.app-main/);
+  assert.match(legacy, /\\.tizibane-nav-link[\\s\\S]*?word-break:\\s*normal/);
+  assert.match(legacy, /\\.tizibane-mobile-bar[\\s\\S]*?display:\\s*flex/);
+  assert.match(legacy, /\\.tizibane-mobile-more-panel/);
+});
