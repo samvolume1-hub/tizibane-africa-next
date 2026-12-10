@@ -83,6 +83,14 @@ test("primary button foregrounds meet WCAG AA contrast in both themes", () => {
   assert.ok(contrast("#ffffff", "#6756a0") >= 4.5);
 });
 
+test("small-screen Light Mode More navigation glyph remains visibly rendered", () => {
+  const moreIcon = layoutCss.slice(layoutCss.indexOf("Four-item mobile navigation: Home, Discover, Spotlight, More."));
+  assert.match(moreIcon, /@media \(max-width: 820px\)/);
+  assert.match(moreIcon, /html:not\(\[data-theme="dark"\]\)[\s\S]*?\.tizibane-mobile-more-trigger svg circle\s*\{[^}]*fill: #fff !important/s);
+  assert.match(moreIcon, /\.tizibane-mobile-more-trigger svg\s*\{[^}]*stroke: #fff !important/s);
+  assert.match(moreIcon, /\.tizibane-mobile-more-trigger\s*\{[^}]*background: linear-gradient\(145deg, #9875bd, #694986\) !important/s);
+});
+
 test("small-screen Light Mode More navigation glyph uses explicit visible dot elements", () => {
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const moreIcon = layoutCss.slice(layoutCss.lastIndexOf("Mobile More glyph: use real dot elements"));
@@ -620,6 +628,33 @@ test("desktop sidebar destinations share the purple Create a Post button treatme
   assert.match(unified, /min-height: 42px !important/);
   assert.match(unified, /border-radius: 12px !important/);
   assert.doesNotMatch(unified, /@media \(max-width:/);
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const mobileBarStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
+  const mobileBarEnd = navigation.indexOf("</nav>", mobileBarStart);
+  const mobileMoreStart = navigation.indexOf('id="tizibane-more-destinations"');
+  const mobileBar = navigation.slice(mobileBarStart, mobileBarEnd);
+  const mobileMore = navigation.slice(mobileMoreStart);
+  assert.match(mobileBar, /mobileNavigationItems\.map/);
+  assert.match(mobileMore, /className="tizibane-mobile-account-group"/);
+  assert.match(mobileMore, /className="tizibane-account-menu-signout"/);
+});
+
+
+test("desktop purple sidebar destinations hug content and exactly match the Create a Post control without changing mobile", () => {
+  const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const correction = styles.slice(styles.lastIndexOf("Final desktop sidebar sizing correction"));
+  assert.match(correction, /@media \(min-width: 821px\)/);
+  assert.match(correction, /width: fit-content !important/);
+  assert.match(correction, /align-self: flex-start !important/);
+  assert.match(correction, /min-height: 42px !important/);
+  assert.match(correction, /border-radius: 11px !important/);
+  assert.match(correction, /padding: 0 12px !important/);
+  assert.match(correction, /font: 750 12px\/1\.2 Inter, sans-serif !important/);
+  assert.match(correction, /linear-gradient\(110deg, #9b66a3, #75447f\)/);
+  assert.match(correction, /0 9px 19px rgba\(111, 68, 122, \.22\)/);
+  assert.doesNotMatch(correction, /width: 100% !important/);
+  assert.doesNotMatch(correction, /@media \(max-width:/);
+
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const mobileBarStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
   const mobileBarEnd = navigation.indexOf("</nav>", mobileBarStart);
