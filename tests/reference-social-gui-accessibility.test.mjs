@@ -741,10 +741,10 @@ test("desktop sidebar purple-glass source styles are not cancelled by later glob
     lightMode.indexOf("Harmonize recurring content surfaces")
   );
   const laterLightSidebar = lightMode.slice(
-    lightMode.indexOf("@media (max-width: 820px)", lightMode.indexOf("Stronger definition on the glass frame")),
+    lightMode.indexOf("@media (min-width: 541px) and (max-width: 820px)", lightMode.indexOf("Stronger definition on the glass frame")),
     lightMode.indexOf("More luminous, distinctly separated Liquid Glass content panels")
   );
-  assert.ok(firstLightSidebar.includes("@media (max-width: 820px)"));
+  assert.ok(firstLightSidebar.includes("@media (min-width: 541px) and (max-width: 820px)"));
   assert.ok(laterLightSidebar.includes(".tizibane-sidebar"));
   assert.ok(laterLightSidebar.includes(".tizibane-nav-link"));
   assert.ok(rootLayout.includes('import "./reference-layout.css";'));
