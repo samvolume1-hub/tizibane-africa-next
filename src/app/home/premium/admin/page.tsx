@@ -187,7 +187,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
             </article>;
           })}</div>}
       </section>
-      <section className={`premium-admin-list spotlight-moderation-admin ${styles.moderationSection}`} aria-labelledby="spotlight-moderation-title">
+      <section className={`spotlight-moderation-admin ${styles.moderationSection}`} aria-labelledby="spotlight-moderation-title">
         <div className={styles.sectionHeading}>
           <div>
             <span className="eyebrow">COMMUNITY MODERATION</span>
