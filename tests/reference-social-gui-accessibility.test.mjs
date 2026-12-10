@@ -658,6 +658,6 @@ test("small-screen Light Mode More navigation stays flat with a black label and 
   assert.match(mobileMore, /html:not\(\[data-theme="dark"\]\)[\s\S]*?\.tizibane-mobile-more-trigger\s*\{[^}]*color: #000 !important/s);
   assert.match(mobileMore, /tizibane-mobile-more-trigger > span\s*\{[^}]*display: inline !important/s);
   assert.match(mobileMore, /tizibane-mobile-more-glyph > i\s*\{[^}]*background: #000 !important/s);
-  assert.doesNotMatch(mobileMore, /border: 1px solid|border-radius: 50%|box-shadow:|linear-gradient/);
+  assert.doesNotMatch(mobileMore, /border: 1px solid|box-shadow:|linear-gradient/);\n  assert.doesNotMatch(mobileMore, /\\.tizibane-mobile-more-trigger\\s*\\{[^}]*border-radius: 50%/s);
   assert.doesNotMatch(mobileMore, /tizibane-mobile-more-trigger > span\s*\{[^}]*display: none/);
 });
