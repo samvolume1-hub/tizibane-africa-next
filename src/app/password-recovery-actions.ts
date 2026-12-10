@@ -7,7 +7,7 @@ const siteUrl = () =>
   (process.env.NEXT_PUBLIC_SITE_URL || "https://tizibane-africa-next.onrender.com").replace(/\/+$/, "");
 
 export async function requestPasswordReset(data: FormData) {
-  const email = String(data.get("email") ?? "").trim();
+  const email = String(data.get("email") ?? "").trim().toLowerCase();
 
   if (!email) {
     redirect("/auth/forgot-password?error=Enter%20the%20email%20address%20on%20your%20TIZIBANE%20account");
