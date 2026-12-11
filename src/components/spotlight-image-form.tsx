@@ -118,7 +118,7 @@ export function SpotlightImageForm({ children }: Props) {
     {children}
     <div className="premium-admin-actions premium-form-full" style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
       <button type="button" className="btn" onClick={() => formRef.current?.querySelector<HTMLInputElement>('input[type="file"][name="images"]')?.click()}>
-        Reupload four images
+        Choose images
       </button>
       <button type="submit" className="btn btn-primary" disabled={busy}>
         {busy ? "Uploading and submitting…" : "Submit official feature"}
