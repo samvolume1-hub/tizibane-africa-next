@@ -14,7 +14,7 @@
     "test:navigation": "node --experimental-strip-types --test tests/navigation-routes.test.mjs",
     "test:push-onboarding": "node --experimental-strip-types --test tests/push-onboarding.test.mjs",
     "test:notification-vibration": "node --experimental-strip-types --test tests/notification-vibration.test.mjs",
-    "test:discovery": "node --experimental-strip-types --test tests/member-discovery.test.mjs",
+    "test:discovery": "node --experimental-strip-types --test tests/member-discovery.test.mjs tests/home-discovery-rails.test.mjs",
     "test:reference-gui": "node --test tests/reference-social-gui-accessibility.test.mjs",
     "test:buttons": "node --experimental-strip-types --test tests/global-button-system.test.mjs tests/dropdown-menu-placement.test.mjs tests/content-button-system.test.mjs tests/call-controls-layout.test.mjs",
     "test:spotlight-security": "node --experimental-strip-types --test tests/spotlight-security.test.mjs",
