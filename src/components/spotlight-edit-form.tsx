@@ -84,7 +84,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
 
   function chooseAll(event: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(event.target.files ?? []);
-    setIndividualFiles([null, null, null, null]);
+    setIndividualFiles(Array.from({ length: review.imageUrls.length }, () => null));
     setAllFiles(files);
     setError("");
     setMessage(files.length >= 1 && files.length <= 4 ? `${files.length} replacement image${files.length === 1 ? "" : "s"} selected.` : `Choose 1–4 images (you selected ${files.length}).`);
@@ -150,7 +150,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
       setBaseline(nextBaseline);
       if (result.updatedAt) setSavedUpdatedAt(result.updatedAt);
       setMessage(result.warning || "Spotlight saved successfully. The latest content is now loaded.");
-      setIndividualFiles([null, null, null, null]); setAllFiles([]);
+      setIndividualFiles(Array.from({ length: review.imageUrls.length }, () => null)); setAllFiles([]);
       router.refresh();
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "The Spotlight could not be saved. Please try again.");
