@@ -7,7 +7,8 @@ const styles = await readFile(new URL("../src/app/home/bolt-dashboard.module.css
 
 test("Home Feed discovers the newest eligible members using existing profile visibility RLS", () => {
   assert.match(home, /\.gte\("created_at", new Date\(Date\.now\(\) - 14 \* 24 \* 60 \* 60 \* 1000\)/);
-  assert.match(home, /\.order\("created_at", \{ ascending: false \}\)/);
+  assert.match(home, /\.order\("created_at", \{ ascending: false \}\)\.limit\(60\)/);
+  assert.match(home, /\.slice\(0, 12\)/);
   assert.match(home, /\.neq\("id", user\.id\)/);
   assert.match(home, /filter\(\(member\) => !mutedMemberIds\.has\(member\.id\) && !blockedIds\.has\(member\.id\)\)/);
   assert.match(home, /createSignedUrls\(imagePaths, 60 \* 60\)/);
