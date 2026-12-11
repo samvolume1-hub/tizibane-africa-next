@@ -164,7 +164,41 @@ export function DropdownMenuPlacement() {
       frame = window.requestAnimationFrame(update);
     };
 
-    const observer = new MutationObserver(schedule);
+    const MENU_TRIGGER_SELECTOR = [
+      "button[aria-haspopup]",
+      "button[aria-expanded='true']",
+      "[role='button'][aria-expanded='true']",
+      "summary",
+    ].join(",");
+
+    const isMenuRelatedMutation = (mutation: MutationRecord): boolean => {
+      const target = mutation.target instanceof Element
+        ? mutation.target
+        : mutation.target.parentElement;
+
+      if (target && (
+        target.matches(MENU_SELECTOR) ||
+        target.closest(MENU_SELECTOR) ||
+        target.matches(MENU_TRIGGER_SELECTOR) ||
+        target.closest("details, .report-control, [data-dropdown-root], [data-menu-root], .person-more-actions")
+      )) return true;
+
+      if (mutation.type !== "childList") return false;
+
+      return [...mutation.addedNodes].some((node) => {
+        if (!(node instanceof Element)) return false;
+        return node.matches(MENU_SELECTOR) ||
+          node.querySelector(MENU_SELECTOR) !== null ||
+          node.matches(MENU_TRIGGER_SELECTOR) ||
+          node.querySelector(MENU_TRIGGER_SELECTOR) !== null;
+      });
+    };
+
+    // Ignore unrelated app-wide class and content mutations. The previous
+    // observer scheduled a full document menu scan for nearly every UI update.
+    const observer = new MutationObserver((mutations) => {
+      if (mutations.some(isMenuRelatedMutation)) schedule();
+    });
     observer.observe(document.body, {
       subtree: true,
       childList: true,
