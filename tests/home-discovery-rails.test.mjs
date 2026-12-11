@@ -23,7 +23,6 @@ test("Home Feed removes the Overview summary while preserving the hero and New t
   assert.ok(home.includes("NEW TO TIZIBANE"));
   assert.ok(home.includes("dashboardStyles.newFaces"));
 });
-});
 
 test("Discover More links to the five existing TIZIBANE destinations", () => {
   for (const route of ["/home/connect", "/home/people", "/home/premium", "/home/groups", "/home/events"]) {
