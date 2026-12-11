@@ -45,3 +45,23 @@ test("Light and Dark Mode styling is scoped to the moderation module", () => {
   assert.match(styles, /:global\(html\[data-theme="dark"\]\) \.moderationSection/);
   assert.match(styles, /:global\(html\[data-theme="dark"\]\) \.decisionPanel/);
 });
+
+test("artwork previews use separate padded canvases and never crop source images", () => {
+  assert.match(styles, /\.artworkGrid\{[^}]*grid-template-columns:repeat\(auto-fit/);
+  assert.match(styles, /\.artworkLink img\{[^}]*object-fit:contain/);
+  assert.match(styles, /\.artworkLink img\{[^}]*aspect-ratio:4\/3/);
+  assert.match(styles, /\.artworkLink\{[^}]*overflow:hidden/);
+  assert.match(styles, /\.embeddedPreview[^\n]*:global\(iframe\)/);
+  assert.match(styles, /:global\(html\[data-theme="dark"\]\) \.artworkLink/);
+  assert.match(styles, /\.artworkGrid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:16px/);
+  assert.match(styles, /\.artworkLink img\{display:block;width:100%;height:clamp\(160px,18vw,230px\)/);
+  assert.match(styles, /height:clamp\(118px,36vw,158px\)/);
+});
+
+test("moderation section follows the luminous Spotlight visual language in both themes", () => {
+  assert.match(styles, /radial-gradient\(ellipse at 8% 0%/);
+  assert.match(styles, /backdrop-filter:blur\(18px\)/);
+  assert.match(styles, /linear-gradient\(145deg,rgba\(255,255,255/);
+  assert.match(styles, /:global\(html\[data-theme="dark"\]\) \.moderationSection\{background:radial-gradient/);
+  assert.match(styles, /\.submissionCard\{[^}]*border-radius:21px/);
+});
