@@ -463,3 +463,85 @@
   cursor: pointer;
 }
 .spotlightUploadRemove:hover { background: #422252; }
+
+
+/* Spotlight showcase refinement — presentation only; existing carousel controls and motion stay untouched. */
+.spotlight{gap:clamp(26px,3.2vw,42px);padding:clamp(16px,2.4vw,30px);background:linear-gradient(145deg,#fff 0%,#fbf8ff 58%,#f4effa 100%);box-shadow:0 22px 64px rgba(50,15,65,.13)}
+.spotlight .feed{gap:clamp(18px,2.2vw,28px)}
+.spotlight .feedIntro{align-items:flex-end;padding:4px 2px 2px}
+.spotlight .feedIntro>div{max-width:780px}
+.spotlight .feedIntro h2{font-size:clamp(29px,3.7vw,42px);letter-spacing:-.045em}
+.spotlight .feedIntro p{max-width:680px;font-size:15px;line-height:1.75}
+.spotlight .cards{gap:clamp(18px,2vw,24px)}
+.spotlight .card{border-radius:23px;box-shadow:0 13px 32px rgba(65,31,91,.12)}
+.spotlight .imageFrame[data-carousel-style]{aspect-ratio:16/6.7}
+.spotlight .cardCopy{gap:11px;padding:clamp(18px,2.5vw,27px)}
+.spotlight .headline{font-size:clamp(19px,2.25vw,25px);line-height:1.38}
+.spotlight .expanded{padding:clamp(18px,2.4vw,26px)}
+.spotlight .topicActions{padding:14px 18px}
+.spotlight .companySpotlight,.spotlight .communitySpotlight{gap:clamp(16px,2vw,22px);padding:clamp(22px,3.2vw,38px);border-radius:26px;box-shadow:0 18px 46px rgba(57,27,75,.10)}
+.spotlight .companySpotlight{border-color:#c9addd;background:radial-gradient(ellipse at 92% 0%,rgba(220,198,241,.68),transparent 42%),linear-gradient(135deg,#f5ebfc 0%,#eee3f8 52%,#faf7fd 100%)}
+.spotlight .companyHeading h2,.spotlight .communitySpotlight h2{font-size:clamp(27px,3.5vw,38px);letter-spacing:-.04em}
+.spotlight .companyIntro{max-width:900px;font-size:15px;line-height:1.8}
+.spotlight .officialShowcase{gap:20px}
+.spotlight .officialFeature{grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);border-radius:24px;box-shadow:0 20px 48px rgba(49,24,65,.17)}
+.spotlight .officialFeatureArt{min-height:clamp(360px,36vw,520px)}
+.spotlight .officialFeatureCopy{gap:17px;padding:clamp(26px,3.6vw,48px)}
+.spotlight .officialFeatureCopy h3{font-size:clamp(28px,3.5vw,42px);line-height:1.12}
+.spotlight .officialFeatureCopy>p{font-size:15px;line-height:1.85}
+.spotlight .officialReviewGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.spotlight .officialReviewCard{border-radius:20px;box-shadow:0 10px 28px rgba(49,24,65,.10)}
+.spotlight .officialReviewArt{aspect-ratio:16/8;min-height:190px}
+.spotlight .officialReviewCopy{gap:12px;padding:clamp(18px,2vw,25px)}
+.spotlight .officialReviewCopy h3{font-size:20px}
+.spotlight .communitySpotlight{border-color:#d1bee0;background:radial-gradient(ellipse at 5% 0%,rgba(222,207,240,.65),transparent 45%),linear-gradient(145deg,#fbf8fe,#f4effa)}
+.spotlight .communityPicks{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(16px,2vw,22px)}
+.spotlight .communityPick{gap:13px;padding:clamp(17px,2vw,24px);border-radius:20px;box-shadow:0 10px 26px rgba(49,24,65,.08)}
+.spotlight .communityPick h3{font-size:clamp(19px,2vw,23px);line-height:1.32}
+.spotlight .communityPick p{font-size:14px;line-height:1.8}
+.spotlight .communityPickImages{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:5px 0 2px}
+.spotlight .communityPickImages img{aspect-ratio:4/3;object-fit:contain;padding:8px;border:1px solid #e5d9ed;background:#f8f5fb}
+.spotlight .communityPickImages img:only-child{grid-column:1/-1;aspect-ratio:16/9}
+.spotlight .communityPick .embeddedMedia{margin:2px 0 0}
+.spotlight .communityPick .embeddedMediaFrame{border-radius:16px;box-shadow:0 10px 25px rgba(18,10,28,.16)}
+.spotlight .reviewSection{padding:clamp(22px,3vw,34px);border-radius:24px;box-shadow:0 12px 32px rgba(49,24,65,.08)}
+.spotlight .sectionHeading h2{font-size:clamp(25px,3vw,32px)}
+.spotlight .sectionIntro{font-size:14px;line-height:1.8}
+.spotlight .spotlightUploadPreviews{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.spotlight .spotlightUploadPreview{position:relative;border-radius:14px;padding:9px}
+.spotlight .spotlightUploadPreview img{aspect-ratio:4/3;object-fit:contain;background:#f6f2fa}
+.spotlight .spotlightUploadRemove{justify-self:start;min-height:30px;padding:5px 9px;border:1px solid #b9a3c9;border-radius:999px;background:#f7f1fb;color:#59316f;font-size:10px;font-weight:850;cursor:pointer}
+.spotlight .spotlightUploadRemove:hover{background:#eadcf5}
+@media(max-width:980px){
+ .spotlight .officialFeature{grid-template-columns:minmax(0,1fr) minmax(280px,.9fr)}
+ .spotlight .officialFeatureArt{min-height:320px}
+}
+@media(max-width:760px){
+ .spotlight .officialFeature{grid-template-columns:1fr}
+ .spotlight .officialFeatureArt{min-height:clamp(230px,58vw,360px)}
+ .spotlight .officialFeatureCopy{padding:24px}
+ .spotlight .officialFeatureCopy h3{font-size:clamp(25px,6vw,34px)}
+ .spotlight .feedIntro{align-items:flex-start;flex-direction:column}
+ .spotlight .feedIntro .submitLink{width:auto}
+}
+@media(max-width:560px){
+ .spotlight{gap:22px;padding:11px;border-radius:18px}
+ .spotlight .companySpotlight,.spotlight .communitySpotlight{gap:15px;padding:16px;border-radius:18px}
+ .spotlight .companyHeading{align-items:flex-start;flex-direction:column}
+ .spotlight .officialFeature{border-radius:17px}
+ .spotlight .officialFeatureArt{min-height:220px}
+ .spotlight .officialFeatureCopy{padding:18px}
+ .spotlight .officialReviewGrid,.spotlight .communityPicks{grid-template-columns:1fr}
+ .spotlight .officialReviewArt{aspect-ratio:16/9;min-height:160px}
+ .spotlight .communityPick{padding:15px}
+ .spotlight .reviewSection{padding:17px;border-radius:18px}
+ .spotlight .spotlightUploadPreviews{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+:global(html[data-theme="dark"]) .spotlight{background:linear-gradient(145deg,#191321 0%,#21182b 60%,#251b31 100%);border:1px solid rgba(166,132,190,.3);color:#f7f1fb}
+:global(html[data-theme="dark"]) .spotlight .companySpotlight{background:radial-gradient(ellipse at 92% 0%,rgba(112,77,143,.25),transparent 44%),linear-gradient(135deg,#281d34,#21182b 65%,#251b31);border-color:#684d7b}
+:global(html[data-theme="dark"]) .spotlight .communitySpotlight{background:radial-gradient(ellipse at 5% 0%,rgba(112,77,143,.2),transparent 45%),linear-gradient(145deg,#241b2e,#201827);border-color:#60496f}
+:global(html[data-theme="dark"]) .spotlight .communityPick{background:#2b2135;border-color:#60496f;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+:global(html[data-theme="dark"]) .spotlight .communityPickImages img{background:#211a29;border-color:#5c476b}
+:global(html[data-theme="dark"]) .spotlight .spotlightUploadRemove{background:#493451;border-color:#806493;color:#f7edff}
+:global(html[data-theme="dark"]) .spotlight .spotlightUploadRemove:hover{background:#5a4168}
+@media(prefers-reduced-motion:reduce){.spotlight .cardTrigger:hover .imageFrame img{transform:none}}
