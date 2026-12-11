@@ -49,7 +49,7 @@ export async function PUT(request: Request) {
   const maxUpdateBytes = 4 * MAX_IMAGE_BYTES + 128 * 1024;
   const contentLength = request.headers.get("content-length");
   if (contentLength !== null && !isValidContentLengthHeader(contentLength, maxUpdateBytes)) {
-    return NextResponse.json({ error: "The update is too large. Four images of up to 1 MB each are supported." }, { status: 413 });
+    return NextResponse.json({ error: "The update is too large. Up to four images of 1 MB each are supported." }, { status: 413 });
   }
   if (!isTrustedRequestOrigin(request, process.env.NEXT_PUBLIC_SITE_URL)) {
     return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
@@ -118,7 +118,7 @@ export async function PUT(request: Request) {
   if (!Array.isArray(current.image_paths)) return NextResponse.json({ error: "This post has an invalid image list. No changes were made." }, { status: 409 });
   const oldPaths = current.image_paths as string[];
   const safePath = new RegExp(`^${id}/[A-Za-z0-9_-]+\\.(?:jpg|png|webp)$`, "i");
-  if (oldPaths.length !== 4 || oldPaths.some(path => typeof path !== "string" || !safePath.test(path)) || new Set(oldPaths).size !== 4) {
+  if ((oldPaths.length < 1 || oldPaths.length > 4) || oldPaths.some(path => typeof path !== "string" || !safePath.test(path)) || new Set(oldPaths).size !== oldPaths.length) {
     return NextResponse.json({ error: "This post does not have four safely managed images. No changes were made." }, { status: 409 });
   }
 
@@ -132,7 +132,7 @@ export async function PUT(request: Request) {
   if (replaceAll) {
     const entries = formData.getAll("images");
     const files = entries.filter((value): value is File => value instanceof File && value.size > 0);
-    if (entries.length !== 4 || files.length !== 4) return NextResponse.json({ error: "Select exactly four replacement images." }, { status: 400 });
+    if (entries.length !== files.length || files.length < 1 || files.length > 4) return NextResponse.json({ error: "Select between 1 and 4 replacement images." }, { status: 400 });
     files.forEach((file, index) => slots.push({ index, file }));
   } else {
     for (let index = 0; index < 4; index += 1) {
@@ -280,7 +280,7 @@ export async function POST(request: Request) {
   if (!expiresAt || !Number.isFinite(expiresAt.getTime()) || expiresAt.getTime() <= Date.now()) {
     return NextResponse.json({ error: "Choose a future expiry date." }, { status: 400 });
   }
-  if (imageEntries.length !== 4 || files.length !== 4) return NextResponse.json({ error: "Exactly four Spotlight images are required." }, { status: 400 });
+  if (imageEntries.length !== files.length || files.length < 1 || files.length > 4) return NextResponse.json({ error: "Add between 1 and 4 Spotlight images." }, { status: 400 });
   if (files.some(file => !extensions[file.type] || file.size > MAX_IMAGE_BYTES) || files.reduce((total, file) => total + file.size, 0) > 4 * MAX_IMAGE_BYTES) {
     return NextResponse.json({ error: "Use JPG, PNG or WebP images up to 1 MB each." }, { status: 400 });
   }
