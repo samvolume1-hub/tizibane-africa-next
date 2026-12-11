@@ -57,7 +57,7 @@ test("Spotlight admin editor supports editing, image previews, per-image and 1â€
   const admin = await readFile("src/app/home/premium/admin/page.tsx", "utf8");
   assert.match(admin, /SpotlightEditForm/);
   assert.match(editor, /Edit Spotlight/);
-  assert.match(editor, /imageUrls\[index\]/);
+  assert.match(editor, /review\.imageUrls\.map\(\(url, index\)/);
   assert.match(editor, /image_\$\{index\}/);
   assert.match(editor, /replace_all_images/);
   assert.match(editor, /Save Spotlight changes/);
