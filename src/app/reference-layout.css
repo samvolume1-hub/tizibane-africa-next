@@ -3663,9 +3663,9 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
   body .app-layout > .tizibane-sidebar .tizibane-nav-groups {
     display: flex !important;
     flex-direction: column !important;
-    justify-content: space-between !important;
+    justify-content: flex-start !important;
     align-items: flex-start !important;
-    gap: clamp(12px, 2.4vh, 24px) !important;
+    gap: 8px !important;
   }
 
   body .app-layout > .tizibane-sidebar .tizibane-nav-groups > * {
