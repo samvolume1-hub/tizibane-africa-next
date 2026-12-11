@@ -16,6 +16,14 @@ test("Home Feed discovers the newest eligible members using existing profile vis
   assert.match(home, /NEW TO TIZIBANE/);
 });
 
+test("Home Feed removes the Overview summary while preserving the hero and New to TIZIBANE discovery", () => {
+  assert.doesNotMatch(home, /<h2>Overview<\\/h2>/);
+  assert.doesNotMatch(home, /dashboardStyles\\.metrics/);
+  assert.match(home, /Connect and grow\\./);
+  assert.match(home, /NEW TO TIZIBANE/);
+  assert.match(home, /dashboardStyles\\.newFaces/);
+});
+
 test("Discover More links to the five existing TIZIBANE destinations", () => {
   for (const route of ["/home/connect", "/home/people", "/home/premium", "/home/groups", "/home/events"]) {
     assert.ok(home.includes('href: "' + route + '"'), "Missing existing route " + route);
