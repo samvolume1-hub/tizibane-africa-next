@@ -73,7 +73,7 @@ export async function PUT(request: Request) {
       totalBytes += value.byteLength;
       if (totalBytes > maxUpdateBytes) {
         await reader.cancel();
-        return NextResponse.json({ error: "The update is too large. Four images of up to 1 MB each are supported." }, { status: 413 });
+        return NextResponse.json({ error: "The update is too large. Up to four images of 1 MB each are supported." }, { status: 413 });
       }
       chunks.push(value.slice().buffer as ArrayBuffer);
     }
@@ -153,7 +153,7 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: "One or more replacement files are not valid JPG, PNG or WebP images." }, { status: 400 });
   }
 
-  const nextPaths = [...oldPaths];
+  const nextPaths = replaceAll ? [] : [...oldPaths];
   const uploadedPaths: string[] = [];
   for (const { index, file } of slots) {
     const newPath = `${id}/${crypto.randomUUID()}.${extensions[file.type]}`;
@@ -189,7 +189,7 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: "The Spotlight update could not be saved. The existing post and images remain unchanged." }, { status: 500 });
   }
 
-  const replacedOldPaths = slots.map(({ index }) => oldPaths[index]);
+  const replacedOldPaths = replaceAll ? oldPaths : slots.map(({ index }) => oldPaths[index]).filter((path): path is string => Boolean(path));
   let warning: string | undefined;
   if (replacedOldPaths.length) {
     const { error: cleanupError } = await removeSpotlightPathsWithRetry(supabase, replacedOldPaths);
@@ -211,7 +211,7 @@ export async function PUT(request: Request) {
 export async function POST(request: Request) {
   const contentLength = request.headers.get("content-length");
   if (contentLength !== null && (!/^\d+$/.test(contentLength) || Number(contentLength) > MAX_REQUEST_BYTES)) {
-    return NextResponse.json({ error: "The upload is too large. Four images of up to 1 MB each are supported." }, { status: 413 });
+    return NextResponse.json({ error: "The upload is too large. Up to four images of 1 MB each are supported." }, { status: 413 });
   }
   const origin = request.headers.get("origin");
   try {
