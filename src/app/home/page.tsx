@@ -41,6 +41,7 @@ type HomeEvent = { id: string; name: string; category: string; location: string;
 type HomeActivity = { id: number; actor_id: string | null; event_type: string; target_type: string; target_id: string; created_at: string };
 type HomeStory = { id: string; author_id: string; caption: string; photo_path: string | null; created_at: string; expires_at: string };
 type SuggestedPerson = { id: string; display_name: string; handle: string | null; bio: string | null; location: string | null; avatar_path: string | null; initials: string | null; avatar_color: string | null };
+type NewMember = { id: string; display_name: string | null; avatar_path: string | null; initials: string | null; avatar_color: string | null; created_at: string };
 
 export default async function Home({
   searchParams,
@@ -63,6 +64,7 @@ export default async function Home({
 
   const [
     { data: ownProfile },
+    newMembersResult,
     preferenceResult,
     discoveryPreferencesResult,
     groupPreviewResult,
@@ -77,6 +79,7 @@ export default async function Home({
     conversationMembershipResult,
   ] = await Promise.all([
     supabase.from("profiles").select("id,display_name,handle,avatar_path,avatar_color,initials,location,bio").eq("id", user.id).maybeSingle(),
+    supabase.from("profiles").select("id,display_name,avatar_path,initials,avatar_color,created_at").neq("id", user.id).gte("created_at", new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString()).order("created_at", { ascending: false }).limit(60),
     supabase.from("member_preferences").select("member_id").eq("owner_id", user.id).eq("muted", true),
     supabase.from("member_discovery_preferences").select("interests,country").eq("user_id", user.id).maybeSingle(),
     supabase.from("groups").select("id,name,category,description,visibility").eq("visibility", "public").order("created_at", { ascending: false }).limit(3),
@@ -97,6 +100,8 @@ export default async function Home({
   const mutedMemberIds = new Set((preferenceResult.data ?? []).map((row) => row.member_id as string));
   const featuredGroups = (groupPreviewResult.data ?? []) as HomeGroup[];
   const blockedIds = new Set((blockedPeopleResult.data ?? []).map((row) => row.blocked_id as string));
+  // The existing profile RLS enforces visibility and mutual block rules; honour mute and block lists too.
+  const newMembers = ((newMembersResult.data ?? []) as NewMember[]).filter((member) => !mutedMemberIds.has(member.id) && !blockedIds.has(member.id)).slice(0, 12);
   const discoverySignals = (discoverySignalsResult.data ?? []) as { member_id: string; mutual_connections: number; discoverable_interests: string[] }[];
   const mutualConnectionCounts = new Map(discoverySignals.map((row) => [row.member_id, row.mutual_connections]));
   const discoverableInterestByMember = new Map(discoverySignals.map((row) => [row.member_id, row.discoverable_interests ?? []]));
@@ -320,6 +325,7 @@ export default async function Home({
     ...comments.map((comment) => comment.author_id),
     ...activeStories.map((story) => story.author_id),
     ...suggestedPeople.map((person) => person.id),
+    ...newMembers.map((person) => person.id),
   ])];
   let profiles: Profile[] = [];
   if (profileIds.length) {
@@ -357,6 +363,7 @@ export default async function Home({
     ...posts.map((post) => post.photo_path),
     ...activeStories.map((story) => story.photo_path),
     ...suggestedPeople.map((person) => person.avatar_path),
+    ...newMembers.map((person) => person.avatar_path),
     ...profiles.map((profile) => profile.avatar_path),
   ].filter((path): path is string => Boolean(path)))];
   const { data: signedImages } = imagePaths.length
@@ -445,6 +452,23 @@ export default async function Home({
               <span className={dashboardStyles.metricValue}>{upcomingEvents.length.toLocaleString("en-ZM")}</span>
               <strong>Activities</strong>
             </Link>
+          </section>
+          <section className={dashboardStyles.newFaces} aria-labelledby="new-faces-title">
+            <div className={dashboardStyles.discoveryHeading}>
+              <div><span className={dashboardStyles.discoveryKicker}>WELCOME TO OUR COMMUNITY</span><h2 id="new-faces-title">NEW TO TIZIBANE</h2><p>Meet the newest members of our community.</p></div>
+              <Link href="/home/people" className={dashboardStyles.discoveryViewAll}>See all <span aria-hidden="true">→</span></Link>
+            </div>
+            {newMembers.length ? <div className={dashboardStyles.newFacesRail} aria-label="Newest TIZIBANE members">
+              {newMembers.map((member) => {
+                const avatarUrl = member.avatar_path ? signedUrlByPath.get(member.avatar_path) : undefined;
+                const memberName = member.display_name?.trim() || "TIZIBANE member";
+                const memberInitials = member.initials || initialsFromName(memberName);
+                return <Link className={dashboardStyles.newFace} href={"/home/member/" + member.id} key={member.id} aria-label={"View " + memberName + " profile"}>
+                  <span className={dashboardStyles.newFaceAvatar}>{avatarUrl ? <img src={avatarUrl} alt="" loading="lazy" decoding="async" /> : <span style={{ background: member.avatar_color || "#8064a2" }}>{memberInitials}</span>}</span>
+                  <span className={dashboardStyles.newFaceName}>{memberName}</span><span className={dashboardStyles.newFaceJoined}>NEW MEMBER</span>
+                </Link>;
+              })}
+            </div> : <p className={dashboardStyles.newFacesEmpty}>New community members will appear here as they join.</p>}
           </section>
           <div className="reference-home-columns">
             <div className="reference-feed-column">
@@ -600,6 +624,18 @@ export default async function Home({
               </section>
             </aside>
           </div>
+          <section className={dashboardStyles.discoverMore} aria-labelledby="discover-more-title">
+            <div className={dashboardStyles.discoveryHeading}><div><span className={dashboardStyles.discoveryKicker}>FIND YOUR NEXT COMMUNITY MOMENT</span><h2 id="discover-more-title">DISCOVER MORE</h2></div></div>
+            <nav className={dashboardStyles.discoverMoreRail} aria-label="Discover more TIZIBANE sections">
+              {[
+                { href: "/home/connect", label: "SPOTLIGHT", symbol: "✦", detail: "Stories & topics" },
+                { href: "/home/people", label: "EXPLORE", symbol: "⌕", detail: "People & ideas" },
+                { href: "/home/premium", label: "BUSINESS", symbol: "◇", detail: "Business hub" },
+                { href: "/home/groups", label: "GROUPS", symbol: "◎", detail: "Find your people" },
+                { href: "/home/events", label: "FUNZONE", symbol: "✧", detail: "Things to do" },
+              ].map((item) => <Link href={item.href} className={dashboardStyles.discoverMoreItem} key={item.label}><span className={dashboardStyles.discoverMoreIcon} aria-hidden="true">{item.symbol}</span><strong>{item.label}</strong><small>{item.detail}</small></Link>)}
+            </nav>
+          </section>
         </div>
       </section>
 

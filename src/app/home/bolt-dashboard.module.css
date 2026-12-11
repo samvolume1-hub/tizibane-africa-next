@@ -439,3 +439,34 @@
     transform: none;
   }
 }
+
+
+/* Home Feed discovery rails only. */
+.newFaces,.discoverMore{min-width:0;margin:0 0 24px;padding:17px 18px 15px;border:1px solid rgba(255,255,255,.78);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(242,237,250,.46) 58%,rgba(232,239,251,.42));box-shadow:0 12px 28px rgba(73,61,104,.08),0 1px 0 rgba(255,255,255,.92) inset;backdrop-filter:blur(16px) saturate(118%);-webkit-backdrop-filter:blur(16px) saturate(118%)}
+.discoveryHeading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.discoveryKicker{display:block;margin-bottom:4px;color:var(--tz-accent-strong,#75618f);font-size:9px;font-weight:800;letter-spacing:.15em}
+.discoveryHeading h2{margin:0;color:var(--tz-text);font-family:"Lora",Georgia,serif;font-size:17px;font-weight:700;letter-spacing:.015em;line-height:1.25}
+.discoveryHeading p{margin:4px 0 0;color:var(--tz-muted);font-size:11px;line-height:1.5}
+.discoveryViewAll{flex:0 0 auto;color:var(--tz-accent-strong,#75618f);font-size:11px;font-weight:750;text-decoration:none}
+.newFacesRail,.discoverMoreRail{display:flex;align-items:flex-start;gap:17px;overflow-x:auto;overscroll-behavior-inline:contain;padding:3px 2px 9px;scrollbar-width:thin;scrollbar-color:rgba(130,108,165,.38) transparent;-webkit-overflow-scrolling:touch}
+.newFace{display:flex;flex:0 0 82px;flex-direction:column;align-items:center;min-width:0;gap:5px;color:var(--tz-text);text-align:center;text-decoration:none}
+.newFaceAvatar{display:grid;width:66px;height:66px;padding:3px;place-items:center;border:1px solid rgba(160,137,197,.48);border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(216,202,239,.82),rgba(180,203,245,.78));box-shadow:0 5px 13px rgba(75,57,111,.14),0 1px 0 rgba(255,255,255,.95) inset;transition:transform .18s ease,box-shadow .18s ease}
+.newFace:hover .newFaceAvatar{transform:translateY(-2px);box-shadow:0 8px 17px rgba(75,57,111,.19),0 1px 0 rgba(255,255,255,.95) inset}
+.newFaceAvatar img,.newFaceAvatar>span{display:grid;width:100%;height:100%;place-items:center;overflow:hidden;border-radius:50%;color:#fff;font-size:18px;font-weight:750;object-fit:cover}
+.newFaceName{display:block;width:100%;overflow:hidden;color:var(--tz-text);font-size:10px;font-weight:750;text-overflow:ellipsis;white-space:nowrap}
+.newFaceJoined{color:var(--tz-accent-strong,#75618f);font-size:8px;font-weight:800;letter-spacing:.09em}
+.newFacesEmpty{margin:0;color:var(--tz-muted);font-size:12px}
+.discoverMore{margin-top:20px;margin-bottom:4px}
+.discoverMoreRail{gap:12px}
+.discoverMoreItem{display:flex;flex:1 0 112px;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:2px 5px 5px;color:var(--tz-text);text-align:center;text-decoration:none}
+.discoverMoreIcon{display:grid;width:54px;height:54px;place-items:center;border:1px solid rgba(159,137,194,.46);border-radius:50%;color:#75618f;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(226,218,241,.76) 56%,rgba(212,226,249,.72));box-shadow:0 6px 14px rgba(75,57,111,.12),0 1px 0 rgba(255,255,255,.96) inset;font-size:22px;font-weight:700;transition:transform .18s ease,box-shadow .18s ease}
+.discoverMoreItem:hover .discoverMoreIcon{transform:translateY(-2px);box-shadow:0 9px 18px rgba(75,57,111,.18),0 1px 0 rgba(255,255,255,.96) inset}
+.discoverMoreItem strong{color:var(--tz-text);font-size:10px;font-weight:800;letter-spacing:.04em}
+.discoverMoreItem small{color:var(--tz-muted);font-size:9px;line-height:1.35}
+.newFace:focus-visible,.discoveryViewAll:focus-visible,.discoverMoreItem:focus-visible{outline:3px solid var(--tz-accent,#a88bc8);outline-offset:4px;border-radius:12px}
+:global(html[data-theme="dark"]) .newFaces,:global(html[data-theme="dark"]) .discoverMore{border-color:rgba(164,184,255,.34);background:linear-gradient(145deg,rgba(185,207,255,.15),rgba(106,137,231,.08) 48%,rgba(57,67,132,.16)),rgba(23,32,78,.58);box-shadow:0 16px 30px rgba(0,0,0,.24),0 0 16px rgba(91,151,255,.08),0 1px 0 rgba(239,245,255,.24) inset}
+:global(html[data-theme="dark"]) .discoveryKicker,:global(html[data-theme="dark"]) .discoveryViewAll,:global(html[data-theme="dark"]) .newFaceJoined{color:#d4caff}
+:global(html[data-theme="dark"]) .newFaceAvatar{border-color:rgba(184,197,255,.54);background:linear-gradient(135deg,rgba(184,207,255,.88),rgba(112,110,191,.84),rgba(91,133,211,.82));box-shadow:0 6px 16px rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.22) inset}
+:global(html[data-theme="dark"]) .discoverMoreIcon{border-color:rgba(184,197,255,.44);color:#e0dcff;background:linear-gradient(145deg,rgba(137,157,235,.34),rgba(104,96,180,.32) 56%,rgba(69,116,190,.30));box-shadow:0 7px 17px rgba(0,0,0,.24),0 1px 0 rgba(255,255,255,.20) inset}
+@media(max-width:600px){.newFaces,.discoverMore{margin-right:0;margin-left:0;padding:14px 13px 12px;border-radius:17px}.newFacesRail{gap:13px}.newFace{flex-basis:76px}.newFaceAvatar{width:60px;height:60px}.discoverMoreRail{gap:8px}.discoverMoreItem{flex-basis:94px}.discoverMoreIcon{width:49px;height:49px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){.newFaceAvatar,.discoverMoreIcon{transition:none}.newFace:hover .newFaceAvatar,.discoverMoreItem:hover .discoverMoreIcon{transform:none}}
