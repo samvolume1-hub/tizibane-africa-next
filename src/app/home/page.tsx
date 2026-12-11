@@ -64,7 +64,7 @@ export default async function Home({
 
   const [
     { data: ownProfile },
-    { data: newMembersResult },
+    newMembersResult,
     preferenceResult,
     discoveryPreferencesResult,
     groupPreviewResult,
