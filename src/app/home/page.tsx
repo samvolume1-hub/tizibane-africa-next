@@ -79,7 +79,7 @@ export default async function Home({
     conversationMembershipResult,
   ] = await Promise.all([
     supabase.from("profiles").select("id,display_name,handle,avatar_path,avatar_color,initials,location,bio").eq("id", user.id).maybeSingle(),
-    supabase.from("profiles").select("id,display_name,avatar_path,initials,avatar_color,created_at").neq("id", user.id).gte("created_at", new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString()).order("created_at", { ascending: false }).limit(12),
+    supabase.from("profiles").select("id,display_name,avatar_path,initials,avatar_color,created_at").neq("id", user.id).gte("created_at", new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString()).order("created_at", { ascending: false }).limit(60),
     supabase.from("member_preferences").select("member_id").eq("owner_id", user.id).eq("muted", true),
     supabase.from("member_discovery_preferences").select("interests,country").eq("user_id", user.id).maybeSingle(),
     supabase.from("groups").select("id,name,category,description,visibility").eq("visibility", "public").order("created_at", { ascending: false }).limit(3),
