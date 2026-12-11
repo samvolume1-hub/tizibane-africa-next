@@ -151,7 +151,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
       </section>
 
       <section className="premium-admin-form" aria-labelledby="spotlight-company-admin-title">
-        <div className="feed-heading"><div><span className="eyebrow">PUBLIC SPOTLIGHT · ADMIN ONLY</span><h2 id="spotlight-company-admin-title">Publish a TIZIBANE original feature</h2></div><span className="muted">Four-image carousel · ADMIN ONLY</span></div>
+        <div className="feed-heading"><div><span className="eyebrow">PUBLIC SPOTLIGHT · ADMIN ONLY</span><h2 id="spotlight-company-admin-title">Publish a TIZIBANE original feature</h2></div><span className="muted">1–4 image carousel · ADMIN ONLY</span></div>
         <SpotlightImageForm>
           <label>Feature title<input name="title" required minLength={3} maxLength={140} placeholder="A strong headline for the official feature"/></label>
           <label>Company name<input name="company_name" defaultValue="TIZIBANE" required maxLength={100}/></label>
@@ -161,7 +161,7 @@ export default async function PremiumAdminPage({ searchParams }: { searchParams:
           <label>Expiry date<input name="expires_on" type="date" required min={new Date().toISOString().slice(0,10)} defaultValue={new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0,10)}/></label>
           <label>Publishing status<select name="status" defaultValue="draft"><option value="draft">Save as draft</option><option value="published">Publish now</option></select></label>
           <label><span>Featured placement</span><input type="checkbox" name="is_pinned"/> Pin this feature near the top</label>
-          <label className="premium-form-full">Four carousel images <span className="muted">(exactly 4 · JPG, PNG or WebP · 1 MB maximum each)</span><input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required/></label>
+          <label className="premium-form-full">Carousel images <span className="muted">(1–4 · JPG, PNG or WebP · 1 MB maximum each)</span><input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple required/></label>
           <p className="premium-form-full premium-form-hint">Images are optimized before upload. Each image is checked again by the server and Supabase Storage. Published features automatically leave public Spotlight after their expiry date.</p>
         </SpotlightImageForm>
       </section>

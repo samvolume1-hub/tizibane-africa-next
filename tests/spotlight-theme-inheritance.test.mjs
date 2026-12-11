@@ -110,3 +110,18 @@ test("Spotlight mobile carousel sizing and interaction code remain untouched", a
   assert.match(css, /\.imageFrame\{aspect-ratio:16\/10\}/);
   assert.match(css, /\.navButton,\.notificationsLink\{min-height:42px/);
 });
+
+
+test("Spotlight layout refinement improves official and community showcase hierarchy without changing feed carousel code", async () => {
+  const hub = await read("src/components/spotlight-hub.module.css");
+  const feed = await read("src/components/spotlight-vertical-feed.tsx");
+  assert.match(hub, /\.spotlight \.officialFeatureArt\{min-height:clamp\(360px,36vw,520px\)\}/);
+  assert.match(hub, /\.spotlight \.communityPicks\{grid-template-columns:repeat\(auto-fit/);
+  assert.match(hub, /\.spotlight \.communityPickImages img:only-child/);
+  assert.match(hub, /\.spotlight \.spotlightUploadRemove/);
+  assert.match(hub, /@media\(max-width:980px\)/);
+  assert.match(hub, /@media\(max-width:760px\)/);
+  assert.match(hub, /@media\(max-width:560px\)/);
+  assert.match(feed, /data-carousel-step/);
+  assert.equal((feed.match(/id: "(?:music-reviews|sports-feed|chipata-activities|zambian-politics|learn-trading|business-hub)"/g) ?? []).length, 6);
+});

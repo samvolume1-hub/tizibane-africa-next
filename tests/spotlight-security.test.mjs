@@ -9,20 +9,20 @@ test("public Spotlight community feed explicitly exposes approved submissions on
   assert.match(publicFeedQuery, /\.eq\("status", "approved"\)/);
 });
 
-test("official Spotlight uploads enforce origin, size, file count, MIME signature and admin authorization", async () => {
+test("official Spotlight uploads enforce origin, 1–4 file count, MIME signature and admin authorization", async () => {
   const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
   assert.match(route, /MAX_REQUEST_BYTES/);
   assert.match(route, /request\.body\?\.getReader\(\)/);
   assert.match(route, /totalBytes > MAX_REQUEST_BYTES/);
   assert.match(route, /isTrustedRequestOrigin\(request, process\.env\.NEXT_PUBLIC_SITE_URL\)/);
   assert.match(route, /is_current_platform_admin/);
-  assert.match(route, /imageEntries\.length !== 4 \|\| files\.length !== 4/);
+  assert.match(route, /imageEntries\.length !== files\.length \|\| files\.length < 1 \|\| files\.length > 4/);
   assert.match(route, /hasValidImageSignature/);
   assert.match(route, /Number\.isFinite\(Date\.parse\(\`\$\{expiryInput\}T00:00:00\.000Z\`\)\)/);
   assert.match(route, /file\.size > MAX_IMAGE_BYTES/);
 });
 
-test("official Spotlight upload keeps records draft until all four files are uploaded", async () => {
+test("official Spotlight upload keeps records draft until every selected image is uploaded", async () => {
   const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
   assert.match(route, /status: "draft", created_by: user\.id/);
   assert.match(route, /update\(\{ image_paths: uploadedPaths, status/);
@@ -43,7 +43,7 @@ test("official Spotlight edits are admin-only and preserve existing image files 
   assert.match(updateRoute, /maxUpdateBytes/);
   assert.match(updateRoute, /totalBytes > maxUpdateBytes/);
   assert.match(updateRoute, /request\.body\?\.getReader\(\)/);
-  assert.match(updateRoute, /oldPaths\.length !== 4/);
+  assert.match(updateRoute, /oldPaths\.length < 1 \|\| oldPaths\.length > 4/);
   assert.match(updateRoute, /safePath\.test\(path\)/);
   assert.match(updateRoute, /replace_all_images/);
   assert.match(updateRoute, /image_\$\{index\}/);
@@ -52,12 +52,12 @@ test("official Spotlight edits are admin-only and preserve existing image files 
   assert.match(updateRoute, /The existing post and images remain unchanged/);
 });
 
-test("Spotlight admin editor supports editing, four image previews, per-image and full-carousel replacement, save and refresh", async () => {
+test("Spotlight admin editor supports editing, image previews, per-image and 1–4 full-gallery replacement, save and refresh", async () => {
   const editor = await readFile("src/components/spotlight-edit-form.tsx", "utf8");
   const admin = await readFile("src/app/home/premium/admin/page.tsx", "utf8");
   assert.match(admin, /SpotlightEditForm/);
   assert.match(editor, /Edit Spotlight/);
-  assert.match(editor, /imageUrls\[index\]/);
+  assert.match(editor, /review\.imageUrls\.map\(\(url, index\)/);
   assert.match(editor, /image_\$\{index\}/);
   assert.match(editor, /replace_all_images/);
   assert.match(editor, /Save Spotlight changes/);
@@ -101,7 +101,7 @@ test("Spotlight edits use optimistic concurrency and canonical record and storag
   assert.match(updateRoute, /expected_updated_at/);
   assert.match(updateRoute, /\.eq\("updated_at", expectedUpdatedAt\)/);
   assert.match(updateRoute, /\[0-9a-f\]\{8\}-\[0-9a-f\]\{4\}/);
-  assert.match(updateRoute, /new Set\(oldPaths\)\.size !== 4/);
+  assert.match(updateRoute, /new Set\(oldPaths\)\.size !== oldPaths\.length/);
   assert.match(updateRoute, /safePath\.test\(path\)/);
   assert.match(updateRoute, /status: 409/);
 });
@@ -316,4 +316,31 @@ test("Spotlight deletion retry refuses to remove content whose title or status c
   assert.match(retry, /review\.title !== audit\.content_title/);
   assert.match(retry, /review\.status !== audit\.content_status/);
   assert.match(actions, /content_status: review\.status/);
+});
+
+
+test("official Spotlight creation accepts one to four images and exposes removable previews", async () => {
+  const form = await readFile("src/components/spotlight-image-form.tsx", "utf8");
+  const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
+  const admin = await readFile("src/app/home/premium/admin/page.tsx", "utf8");
+  assert.match(form, /files\.length < 1 \|\| files\.length > 4/);
+  assert.match(form, /Add 1–4 images/);
+  assert.match(form, /DataTransfer/);
+  assert.match(form, /spotlightUploadRemove/);
+  assert.match(route, /files\.length < 1 \|\| files\.length > 4/);
+  assert.match(route, /Add between 1 and 4 Spotlight images/);
+  assert.match(admin, /1–4 · JPG, PNG or WebP/);
+  assert.doesNotMatch(form, /exactly 4/i);
+  assert.doesNotMatch(route, /Exactly four Spotlight images are required/);
+});
+
+test("official Spotlight edit supports 1–4 full-gallery replacements without changing per-image replacement", async () => {
+  const editor = await readFile("src/components/spotlight-edit-form.tsx", "utf8");
+  const route = await readFile("src/app/api/spotlight-official/route.ts", "utf8");
+  const updateRoute = route.slice(route.indexOf("export async function PUT"), route.indexOf("export async function POST"));
+  assert.match(editor, /files\.length >= 1 && files\.length <= 4/);
+  assert.match(editor, /allFiles\.length > 0/);
+  assert.match(editor, /image_\$\{index\}/);
+  assert.match(updateRoute, /files\.length < 1 \|\| files\.length > 4/);
+  assert.match(updateRoute, /oldPaths\.length < 1 \|\| oldPaths\.length > 4/);
 });
