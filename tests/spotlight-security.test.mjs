@@ -15,6 +15,9 @@ test("official Spotlight uploads enforce origin, 1–4 file count, MIME signatur
   assert.match(route, /request\.body\?\.getReader\(\)/);
   assert.match(route, /totalBytes > MAX_REQUEST_BYTES/);
   assert.match(route, /isTrustedRequestOrigin\(request, process\.env\.NEXT_PUBLIC_SITE_URL\)/);
+  const createRoute = route.slice(route.indexOf("export async function POST"));
+  assert.match(createRoute, /isTrustedRequestOrigin\(request, process\.env\.NEXT_PUBLIC_SITE_URL\)/);
+  assert.doesNotMatch(createRoute, /new URL\(request\.url\)\.origin/);
   assert.match(route, /is_current_platform_admin/);
   assert.match(route, /imageEntries\.length !== files\.length \|\| files\.length < 1 \|\| files\.length > 4/);
   assert.match(route, /hasValidImageSignature/);
