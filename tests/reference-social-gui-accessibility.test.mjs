@@ -668,8 +668,8 @@ test("desktop sidebar navigation distributes destinations through the available 
   assert.match(spacingRule, /@media \(min-width: 821px\)/);
   assert.match(spacingRule, /\.tizibane-nav-groups\s*\{[^}]*display: flex !important/s);
   assert.match(spacingRule, /flex-direction: column !important/);
-  assert.match(spacingRule, /justify-content: space-between !important/);
-  assert.match(spacingRule, /gap: clamp\(12px, 2\.4vh, 24px\) !important/);
+  assert.match(spacingRule, /justify-content: flex-start !important/);
+  assert.match(spacingRule, /gap: 8px !important/);
   assert.match(spacingRule, /\.tizibane-nav-groups > \*\s*\{[^}]*flex: 0 0 auto !important/s);
   assert.doesNotMatch(spacingRule, /\.tizibane-sidebar-foot\s*\{/);
   assert.match(spacingRule, /Mobile navigation is intentionally untouched/);
