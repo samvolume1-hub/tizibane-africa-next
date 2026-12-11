@@ -56,7 +56,7 @@ async function prepareImage(file: File): Promise<File> {
 
 export function SpotlightImageForm({ children }: Props) {
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("Choose exactly 4 images. Each will be optimized to 1 MB or less.");
+  const [message, setMessage] = useState("Add 1–4 images. Each will be optimized to 1 MB or less.");
   const [previews, setPreviews] = useState<Preview[]>([]);
   const formRef = useRef<HTMLFormElement | null>(null);
 
@@ -67,10 +67,10 @@ export function SpotlightImageForm({ children }: Props) {
     if (!(target instanceof HTMLInputElement) || target.type !== "file") return;
     const files = Array.from(target.files ?? []);
     setPreviews(files.map(file => ({ url: URL.createObjectURL(file), name: file.name, size: file.size })));
-    if (!files.length) setMessage("Choose exactly 4 images. Each will be optimized to 1 MB or less.");
-    else if (files.length !== 4) setMessage(`You selected ${files.length} images. Exactly 4 are required.`);
+    if (!files.length) setMessage("Add 1–4 images. Each will be optimized to 1 MB or less.");
+    else if (files.length > 4) setMessage("Choose no more than four images.");
     else if (files.some(file => !MIME_TYPES.has(file.type))) setMessage("One or more files are not JPG, PNG or WebP.");
-    else setMessage("4 images selected. They will be optimized and checked before upload.");
+    else setMessage(`${files.length} image${files.length === 1 ? "" : "s"} selected. They will be optimized and checked before upload.`);
   }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -79,12 +79,12 @@ export function SpotlightImageForm({ children }: Props) {
     const form = event.currentTarget;
     const input = form.querySelector<HTMLInputElement>('input[type="file"][name="images"]');
     const files = Array.from(input?.files ?? []);
-    if (files.length !== 4) { setMessage("Please select exactly 4 images before saving this Spotlight."); return; }
+    if (files.length < 1 || files.length > 4) { setMessage("Please add between 1 and 4 images before saving this Spotlight."); return; }
     if (files.some(file => !MIME_TYPES.has(file.type))) { setMessage("Use JPG, PNG or WebP images only."); return; }
     setBusy(true);
     const submitButtons = Array.from(form.querySelectorAll<HTMLButtonElement>('button[type="submit"]'));
     submitButtons.forEach(button => { button.disabled = true; });
-    setMessage("Optimizing your four Spotlight images…");
+    setMessage(`Optimizing ${files.length} Spotlight image${files.length === 1 ? "" : "s"}…`);
     try {
       const optimized: File[] = [];
       for (const file of files) {
@@ -96,7 +96,7 @@ export function SpotlightImageForm({ children }: Props) {
       optimized.forEach(file => transfer.items.add(file));
       if (input) input.files = transfer.files;
       setPreviews(optimized.map(file => ({ url: URL.createObjectURL(file), name: file.name, size: file.size })));
-      setMessage("All 4 images are within the 1 MB limit. Saving your Spotlight…");
+      setMessage(`All ${optimized.length} image${optimized.length === 1 ? " is" : "s are"} within the 1 MB limit. Saving your Spotlight…`);
       const payload = new FormData(form);
       const expiryField = form.querySelector<HTMLInputElement>('input[name="expires_on"]');
       if (expiryField?.value) {
@@ -128,6 +128,15 @@ export function SpotlightImageForm({ children }: Props) {
       {previews.map((preview, index) => <div className={styles.spotlightUploadPreview} key={preview.url}>
         <img src={preview.url} alt={`Spotlight image ${index + 1} preview`}/>
         <span>Image {index + 1} · {formatSize(preview.size)}</span>
+        <button type="button" className={styles.spotlightUploadRemove} aria-label={`Remove image ${index + 1}`} onClick={() => {
+          const input = formRef.current?.querySelector<HTMLInputElement>('input[type="file"][name="images"]');
+          if (!input) return;
+          const transfer = new DataTransfer();
+          Array.from(input.files ?? []).forEach((file, fileIndex) => { if (fileIndex !== index) transfer.items.add(file); });
+          input.files = transfer.files;
+          setPreviews(current => current.filter((_, fileIndex) => fileIndex !== index));
+          setMessage(transfer.files.length ? `${transfer.files.length} image(s) selected.` : "Add 1–4 images. Each will be optimized to 1 MB or less.");
+        }}>Remove</button>
       </div>)}
     </div>}
     <p className={styles.spotlightUploadStatus} role="status" aria-live="polite">{message}</p>
