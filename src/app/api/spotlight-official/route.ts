@@ -119,7 +119,7 @@ export async function PUT(request: Request) {
   const oldPaths = current.image_paths as string[];
   const safePath = new RegExp(`^${id}/[A-Za-z0-9_-]+\\.(?:jpg|png|webp)$`, "i");
   if ((oldPaths.length < 1 || oldPaths.length > 4) || oldPaths.some(path => typeof path !== "string" || !safePath.test(path)) || new Set(oldPaths).size !== oldPaths.length) {
-    return NextResponse.json({ error: "This post does not have four safely managed images. No changes were made." }, { status: 409 });
+    return NextResponse.json({ error: "This post does not have a valid, safely managed image gallery. No changes were made." }, { status: 409 });
   }
 
   const expectedUpdatedAt = String(formData.get("expected_updated_at") ?? "");
@@ -327,7 +327,7 @@ export async function POST(request: Request) {
   if (saveError || !saved) {
     await supabase.storage.from("spotlight-official").remove(uploadedPaths);
     await supabase.from("spotlight_company_reviews").delete().eq("id", review.id);
-    return NextResponse.json({ error: "The four images could not be attached to the feature. Nothing was published; please try again." }, { status: 500 });
+    return NextResponse.json({ error: "The selected images could not be attached to the feature. Nothing was published; please try again." }, { status: 500 });
   }
 
   revalidatePath("/home");
