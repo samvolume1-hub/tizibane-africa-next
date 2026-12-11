@@ -213,12 +213,7 @@ export async function POST(request: Request) {
   if (contentLength !== null && (!/^\d+$/.test(contentLength) || Number(contentLength) > MAX_REQUEST_BYTES)) {
     return NextResponse.json({ error: "The upload is too large. Up to four images of 1 MB each are supported." }, { status: 413 });
   }
-  const origin = request.headers.get("origin");
-  try {
-    if (!origin || new URL(origin).origin !== new URL(request.url).origin) {
-      return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
-    }
-  } catch {
+  if (!isTrustedRequestOrigin(request, process.env.NEXT_PUBLIC_SITE_URL)) {
     return NextResponse.json({ error: "This request could not be verified." }, { status: 403 });
   }
 
