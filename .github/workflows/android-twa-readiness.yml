@@ -23,25 +23,64 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Run Bubblewrap TWA quality validation
         id: bubblewrap
         shell: bash
         run: |
-          set +e
-          output="$(docker run --rm ghcr.io/googlechromelabs/bubblewrap:latest validate --url=https://tizibane-africa-next.onrender.com 2>&1)"
-          result=$?
-          printf '%s\n' "$output"
-          if [ "$result" -eq 0 ]; then
-            echo "Bubblewrap TWA validation passed."
-            exit 0
-          fi
-          if printf '%s' "$output" | grep -qE 'status 429|status: 429'; then
-            echo "::warning::Google PageSpeed API rate-limited Bubblewrap validation (HTTP 429). Deterministic hosted manifest, icon and service-worker checks will still run."
-            exit 0
-          fi
-          exit "$result"
+          set -uo pipefail
+          max_attempts=3
+          for attempt in $(seq 1 "$max_attempts"); do
+            if output="$(docker run --rm ghcr.io/googlechromelabs/bubblewrap:latest validate --url=https://tizibane-africa-next.onrender.com 2>&1)"; then
+              result=0
+            else
+              result=$?
+            fi
+            printf '%s\n' "$output"
+
+            if [ "$result" -eq 0 ]; then
+              echo "status=passed" >> "$GITHUB_OUTPUT"
+              echo "Bubblewrap TWA validation passed."
+              exit 0
+            fi
+
+            if printf '%s' "$output" | grep -Eiq 'HTTP[^0-9]*429|status[ :]*429|429 Too Many Requests'; then
+              if [ "$attempt" -lt "$max_attempts" ]; then
+                delay=$((attempt * 20))
+                echo "::warning::Google PageSpeed API returned HTTP 429 (attempt $attempt/$max_attempts). Retrying in $delay seconds."
+                sleep "$delay"
+                continue
+              fi
+
+              echo "status=rate_limited" >> "$GITHUB_OUTPUT"
+              echo "::warning::Bubblewrap's PageSpeed-dependent validation remains inconclusive after $max_attempts attempts (HTTP 429). Deterministic hosted PWA checks will run; do not interpret this as a successful PageSpeed validation."
+              exit 0
+            fi
+
+            echo "::error::Bubblewrap validation failed for a reason other than a recognized PageSpeed rate limit."
+            exit "$result"
+          done
 
       - name: Run deterministic manifest, icon and service-worker checks
+        if: ${{ !cancelled() }}
+        id: pwa-readiness
         run: node scripts/check-pwa-readiness.mjs
+
+      - name: Report Android TWA validation coverage
+        if: always()
+        shell: bash
+        env:
+          BUBBLEWRAP_STATUS: ${{ steps.bubblewrap.outputs.status }}
+          DETERMINISTIC_STATUS: ${{ steps.pwa-readiness.outcome }}
+        run: |
+          {
+            echo "### Android TWA readiness coverage"
+            echo
+            echo "- Bubblewrap / PageSpeed validation: ${BUBBLEWRAP_STATUS:-not completed}"
+            echo "- Hosted manifest, icons and service worker: ${DETERMINISTIC_STATUS:-not completed}"
+            if [ "$BUBBLEWRAP_STATUS" = "rate_limited" ]; then
+              echo
+              echo "> **Warning:** Google PageSpeed rate-limited Bubblewrap validation after retries. The deterministic hosted PWA checks are independent and their result is reported separately."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
