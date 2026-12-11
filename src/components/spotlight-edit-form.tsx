@@ -87,7 +87,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
     setIndividualFiles([null, null, null, null]);
     setAllFiles(files);
     setError("");
-    setMessage(files.length === 4 ? "Four replacement images selected." : `Select exactly four images (you selected ${files.length}).`);
+    setMessage(files.length >= 1 && files.length <= 4 ? `${files.length} replacement image${files.length === 1 ? "" : "s"} selected.` : `Choose 1–4 images (you selected ${files.length}).`);
   }
 
   function reloadLatestSavedVersion() {
@@ -114,7 +114,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
     if (!title.trim() || title.trim().length < 3 || !body.trim() || body.trim().length < 20 || !expiresOn) {
       setError("Complete the title, feature text and expiry date before saving."); return;
     }
-    if (allFiles.length && allFiles.length !== 4) { setError("Choose exactly four images when replacing all images."); return; }
+    if (allFiles.length > 4) { setError("Choose no more than four images when replacing all images."); return; }
     const files = allFiles.length ? allFiles : individualFiles.filter((file): file is File => Boolean(file));
     if (files.some(file => !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size === 0 || file.size > MAX_BYTES)) {
       setError("Use JPG, PNG or WebP images up to 1 MB each."); return;
@@ -132,7 +132,7 @@ export function SpotlightEditForm({ review }: { review: Review }) {
       data.set("expires_on", expiresOn);
       data.set("status", status);
       data.set("is_pinned", isPinned ? "on" : "off");
-      if (allFiles.length === 4) {
+      if (allFiles.length > 0) {
         data.set("replace_all_images", "true");
         allFiles.forEach(file => data.append("images", file));
       } else {
@@ -179,11 +179,11 @@ export function SpotlightEditForm({ review }: { review: Review }) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(120px,1fr))", gap: 12, marginTop: 10 }}>
           {[0,1,2,3].map(index => <div key={index}>
             <img src={previewUrls[index] ?? allPreviewUrls[index] ?? review.imageUrls[index] ?? ""} alt={`Spotlight image ${index + 1} preview`} style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: 10, background: "var(--surface-secondary,#eee)" }}/>
-            <label>Replace image {index + 1}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={event => chooseIndividual(index, event)}/>{(individualFiles[index] || (allFiles.length === 4 && allFiles[index])) && <small role="status">Replacement selected · {(individualFiles[index] || allFiles[index]).name}</small>}</label>
+            <label>Replace image {index + 1}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={event => chooseIndividual(index, event)}/>{(individualFiles[index] || (allFiles[index])) && <small role="status">Replacement selected · {(individualFiles[index] || allFiles[index]).name}</small>}</label>
           </div>)}
         </div>
       </div>
-      <label className="premium-form-full">Or replace all four images together<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={chooseAll}/><small>Select exactly four JPG, PNG or WebP images. Each must be 1 MB or less.</small></label>
+      <label className="premium-form-full">Or replace all images together<input type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={chooseAll}/><small>Select 1–4 JPG, PNG or WebP images. Each must be 1 MB or less.</small></label>
       <div className="premium-admin-actions premium-form-full">
         <button type="submit" className="btn btn-primary" disabled={busy}>{busy ? "Saving…" : "Save Spotlight changes"}</button>
         <button type="button" className="btn" disabled={busy} onClick={reloadLatestSavedVersion}>Reload latest saved version</button>
