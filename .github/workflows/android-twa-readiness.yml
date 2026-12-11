@@ -32,8 +32,11 @@ jobs:
           set -uo pipefail
           max_attempts=3
           for attempt in $(seq 1 "$max_attempts"); do
-            output="$(docker run --rm ghcr.io/googlechromelabs/bubblewrap:latest validate --url=https://tizibane-africa-next.onrender.com 2>&1)"
-            result=$?
+            if output="$(docker run --rm ghcr.io/googlechromelabs/bubblewrap:latest validate --url=https://tizibane-africa-next.onrender.com 2>&1)"; then
+              result=0
+            else
+              result=$?
+            fi
             printf '%s\n' "$output"
 
             if [ "$result" -eq 0 ]; then
@@ -60,6 +63,7 @@ jobs:
           done
 
       - name: Run deterministic manifest, icon and service-worker checks
+        if: ${{ !cancelled() }}
         id: pwa-readiness
         run: node scripts/check-pwa-readiness.mjs
 
