@@ -17,11 +17,12 @@ test("Home Feed discovers the newest eligible members using existing profile vis
 });
 
 test("Home Feed removes the Overview summary while preserving the hero and New to TIZIBANE discovery", () => {
-  assert.doesNotMatch(home, /<h2>Overview<\\/h2>/);
-  assert.doesNotMatch(home, /dashboardStyles\\.metrics/);
-  assert.match(home, /Connect and grow\\./);
-  assert.match(home, /NEW TO TIZIBANE/);
-  assert.match(home, /dashboardStyles\\.newFaces/);
+  assert.equal(home.includes("<h2>Overview</h2>"), false);
+  assert.equal(home.includes("dashboardStyles.metrics"), false);
+  assert.ok(home.includes("Connect and grow."));
+  assert.ok(home.includes("NEW TO TIZIBANE"));
+  assert.ok(home.includes("dashboardStyles.newFaces"));
+});
 });
 
 test("Discover More links to the five existing TIZIBANE destinations", () => {
