@@ -537,7 +537,6 @@
  .spotlight .reviewSection{padding:17px;border-radius:18px}
  .spotlight .spotlightUploadPreviews{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-:global(html[data-theme="dark"]) .spotlight{background:linear-gradient(145deg,#191321 0%,#21182b 60%,#251b31 100%);border:1px solid rgba(166,132,190,.3);color:#f7f1fb}
 :global(html[data-theme="dark"]) .spotlight .companySpotlight{background:radial-gradient(ellipse at 92% 0%,rgba(112,77,143,.25),transparent 44%),linear-gradient(135deg,#281d34,#21182b 65%,#251b31);border-color:#684d7b}
 :global(html[data-theme="dark"]) .spotlight .communitySpotlight{background:radial-gradient(ellipse at 5% 0%,rgba(112,77,143,.2),transparent 45%),linear-gradient(145deg,#241b2e,#201827);border-color:#60496f}
 :global(html[data-theme="dark"]) .spotlight .communityPick{background:#2b2135;border-color:#60496f;box-shadow:0 12px 28px rgba(0,0,0,.22)}
