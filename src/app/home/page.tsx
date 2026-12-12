@@ -412,47 +412,6 @@ export default async function Home({
               <span className={`${dashboardStyles.sparkle} ${dashboardStyles.sparkleThree}`}>✦</span>
             </div>
           </section>
-          <div className="tizibane-section-heading">
-            <div>
-              <h2>Overview</h2>
-            </div>
-            <Link href="/home/people" className="tizibane-view-insights">View insights <span aria-hidden="true">→</span></Link>
-          </div>
-          <section className={dashboardStyles.metrics} aria-label="Your community overview">
-            <Link href="/home/people" className={dashboardStyles.metric}>
-              <span className={dashboardStyles.metricTop}>
-                <span className={dashboardStyles.metricIcon} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg></span>
-                <span className={dashboardStyles.metricArrow} aria-hidden="true">↗</span>
-              </span>
-              <span className={dashboardStyles.metricValue}>{acceptedConnectionIds.length.toLocaleString("en-ZM")}</span>
-              <strong>Connections</strong>
-            </Link>
-            <Link href="/home/groups" className={dashboardStyles.metric}>
-              <span className={dashboardStyles.metricTop}>
-                <span className={dashboardStyles.metricIcon} aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="8.5" r="2" /><circle cx="12" cy="6.5" r="2.5" /><circle cx="18" cy="8.5" r="2" /><path d="M2 19a4.2 4.2 0 0 1 7.2-2.9M7.5 20a4.5 4.5 0 0 1 9 0M14.8 16.1A4.2 4.2 0 0 1 22 19" /></svg></span>
-                <span className={dashboardStyles.metricArrow} aria-hidden="true">↗</span>
-              </span>
-              <span className={dashboardStyles.metricValue}>{groupJoinedCount.toLocaleString("en-ZM")}</span>
-              <strong>Groups joined</strong>
-            </Link>
-            <Link href="/home/messages" className={dashboardStyles.metric}>
-              <span className={dashboardStyles.metricTop}>
-                <span className={dashboardStyles.metricIcon} aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="15" rx="3" /><path d="m7 9 5 4 5-4M8 21h8" /></svg></span>
-                <span className={dashboardStyles.metricArrow} aria-hidden="true">↗</span>
-              </span>
-              <span className={dashboardStyles.metricValue}>{messageCount.toLocaleString("en-ZM")}</span>
-              <strong>Messages</strong>
-              <small>{unreadMessageCount.toLocaleString("en-ZM")} unread messages</small>
-            </Link>
-            <Link href="/home/events" className={dashboardStyles.metric}>
-              <span className={dashboardStyles.metricTop}>
-                <span className={dashboardStyles.metricIcon} aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18M8 14h3" /></svg></span>
-                <span className={dashboardStyles.metricArrow} aria-hidden="true">↗</span>
-              </span>
-              <span className={dashboardStyles.metricValue}>{upcomingEvents.length.toLocaleString("en-ZM")}</span>
-              <strong>Activities</strong>
-            </Link>
-          </section>
           <section className={dashboardStyles.newFaces} aria-labelledby="new-faces-title">
             <div className={dashboardStyles.discoveryHeading}>
               <div><span className={dashboardStyles.discoveryKicker}>WELCOME TO OUR COMMUNITY</span><h2 id="new-faces-title">NEW TO TIZIBANE</h2><p>Meet the newest members of our community.</p></div>
