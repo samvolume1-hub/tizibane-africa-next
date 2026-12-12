@@ -37,6 +37,7 @@ test("theme toggle keeps the active mode label visible on desktop, tablet and ph
   assert.match(responsive, /html\[data-theme="dark"\][\s\S]*?\.tizibane-shell-theme-label/);
   assert.doesNotMatch(responsive, /\.tizibane-shell-theme-label\s*\{\s*display: none/);
   assert.doesNotMatch(layout, /\.tizibane-shell-theme::after\s*\{\s*content:/);
+  assert.match(layout, /\.tizibane-shell-actions \.tizibane-shell-theme > svg\s*\{\s*color: #000 !important;\s*stroke: #000 !important;/);
 });
 
 test("navigation overflow is visibly named More while post overflow is named Post actions", () => {
