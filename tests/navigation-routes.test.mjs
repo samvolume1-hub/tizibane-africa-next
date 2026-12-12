@@ -17,6 +17,33 @@ function collectPageFiles(directory) {
   });
 }
 
+test("My Profile, Messages and Notifications are independent top-level sidebar links", () => {
+  const source = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  const start = source.indexOf("{([");
+  const end = source.indexOf("] satisfies NavigationItem[]).map(renderNavigationItem)", start);
+  assert.ok(start >= 0 && end > start, "The primary sidebar destination list must be present");
+  const primary = source.slice(start, end);
+  const profileIndex = primary.indexOf('href: "/home/profile"');
+  const messagesIndex = primary.indexOf('href: "/home/messages"');
+  const notificationsIndex = primary.indexOf('href: "/home/notifications"');
+  assert.ok(profileIndex >= 0 && messagesIndex > profileIndex && notificationsIndex > messagesIndex,
+    "Profile, Messages and Notifications must appear as separate destinations in order");
+  const profileBlock = primary.slice(profileIndex, primary.indexOf("},", profileIndex));
+  const messagesBlock = primary.slice(messagesIndex, primary.indexOf("},", messagesIndex));
+  const notificationsBlock = primary.slice(notificationsIndex, primary.indexOf("},", notificationsIndex));
+  assert.match(profileBlock, /label: "My Profile"/);
+  assert.match(profileBlock, /key: "profile"/);
+  assert.doesNotMatch(profileBlock, /children:|aria-haspopup|tizibane-nav-chevron/);
+  assert.match(messagesBlock, /label: "Messages"/);
+  assert.match(messagesBlock, /key: "messages"/);
+  assert.doesNotMatch(messagesBlock, /children:/);
+  assert.match(notificationsBlock, /label: "Notifications"/);
+  assert.match(notificationsBlock, /key: "notifications"/);
+  assert.doesNotMatch(notificationsBlock, /children:/);
+  assert.match(source, /if \(!item\.children\?\.length\)\s*\{\s*return \(\s*<Link[\s\S]*?href=\{item\.href\}/);
+  assert.match(source, /<Link href="\/home\/profile"[\s\S]*?<Link href="\/home\/messages"[\s\S]*?<Link href="\/home\/notifications"/);
+});
+
 test("navigation gives Activity, Discovery, Groups and Spotlight clear priority", () => {
   assert.deepEqual(navigationGroups.map((group) => group.label), ["MAIN DESTINATIONS", "ADMINISTRATION"]);
   assert.deepEqual(navigationGroups[0].items.map((item) => item.key), ["home", "people", "groups", "connect"]);
