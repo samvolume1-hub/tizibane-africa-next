@@ -3672,3 +3672,10 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
     flex: 0 0 auto !important;
   }
 }
+
+
+/* Theme switch icon only: keep the control surface and all other header controls unchanged. */
+body .app-layout .tizibane-shell-actions .tizibane-shell-theme > svg {
+  color: #000 !important;
+  stroke: #000 !important;
+}
