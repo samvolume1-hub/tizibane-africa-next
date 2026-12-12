@@ -214,10 +214,18 @@ export function CommunityNavigation({ active }: { active: string }) {
               label: "My Profile",
               key: "profile",
               icon: "profile",
-              children: [
-                { href: "/home/messages", label: "Messages", key: "messages", icon: "messages" },
-                { href: "/home/notifications", label: "Notifications", key: "notifications", icon: "notifications" },
-              ],
+            },
+            {
+              href: "/home/messages",
+              label: "Messages",
+              key: "messages",
+              icon: "messages",
+            },
+            {
+              href: "/home/notifications",
+              label: "Notifications",
+              key: "notifications",
+              icon: "notifications",
             },
             { href: "/home/people", label: "Find People", key: "people", icon: "people" },
             { href: "/home/groups", label: "Groups", key: "groups", icon: "groups" },
