@@ -224,6 +224,7 @@ test("reference theme remains scoped to authenticated app and excludes active Ji
 
 test("Home Feed removes the Overview metrics while retaining live community discovery and activity rails", () => {
   const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
+  const dashboard = readFileSync(resolve(root, "src/app/home/bolt-dashboard.module.css"), "utf8");
   assert.ok(home.includes("dashboardStyles.hero"));
   assert.ok(home.includes("Connect and grow."));
   assert.ok(home.includes("dashboardStyles.newFaces"));
@@ -232,8 +233,9 @@ test("Home Feed removes the Overview metrics while retaining live community disc
   assert.ok(home.includes('href="/home/people"'));
   assert.ok(home.includes('href="/home/groups"'));
   assert.ok(home.includes('href="/home/events"'));
-  assert.doesNotMatch(home, /acceptedConnectionIds\\.length/);
-  assert.doesNotMatch(home, /<h2>Overview<\\/h2>/);
+  assert.equal(home.includes("acceptedConnectionIds.length"), false);
+  assert.equal(home.includes("<h2>Overview</h2>"), false);
+  assert.ok(home.includes("upcomingEvents.length"));
   assert.ok(dashboard.includes(':global(html[data-theme="dark"])'));
   assert.ok(dashboard.includes("@media (max-width: 680px)"));
   assert.ok(dashboard.includes("prefers-reduced-motion: reduce"));
