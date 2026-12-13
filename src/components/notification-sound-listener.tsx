@@ -165,6 +165,10 @@ export function NotificationSoundListener() {
       })();
       try {
         await recoveryInFlight;
+      } catch (error) {
+        console.warn("[TIZIBANE calls] pending-invite recovery threw", {
+          detail: error instanceof Error ? error.message : String(error),
+        });
       } finally {
         recoveryInFlight = null;
       }
