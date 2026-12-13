@@ -137,22 +137,30 @@ export function NotificationSoundListener() {
       return true;
     };
 
+    let recoveryInFlight: Promise<void> | null = null;
     const recoverPendingCalls = async () => {
-      if (stopped) return;
-      const { data: pendingInvites, error } = await supabase.from("call_participants")
-        .select("call_id,conversation_id,invited_by,status,created_at")
-        .eq("user_id", userId)
-        .eq("status", "invited")
-        .neq("invited_by", userId)
-        .order("created_at", { ascending: false })
-        .limit(10);
-      if (error) {
-        console.warn("[TIZIBANE calls] pending-invite recovery failed", { code: error.code, message: error.message });
-        return;
-      }
-      for (const invite of pendingInvites ?? []) {
-        if (stopped) return;
-        await receiveIncomingCall(invite);
+      if (stopped || recoveryInFlight) return;
+      recoveryInFlight = (async () => {
+        const { data: pendingInvites, error } = await supabase.from("call_participants")
+          .select("call_id,conversation_id,invited_by,status,created_at")
+          .eq("user_id", userId)
+          .eq("status", "invited")
+          .neq("invited_by", userId)
+          .order("created_at", { ascending: false })
+          .limit(10);
+        if (error) {
+          console.warn("[TIZIBANE calls] pending-invite recovery failed", { code: error.code, message: error.message });
+          return;
+        }
+        for (const invite of pendingInvites ?? []) {
+          if (stopped) return;
+          await receiveIncomingCall(invite);
+        }
+      })();
+      try {
+        await recoveryInFlight;
+      } finally {
+        recoveryInFlight = null;
       }
     };
 
@@ -231,9 +239,14 @@ export function NotificationSoundListener() {
 
     void connect();
     const recoveryTimer = window.setInterval(() => { void recoverPendingCalls(); }, 12_000);
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") void recoverPendingCalls();
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
     return () => {
       stopped = true;
       window.clearInterval(recoveryTimer);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       if (inboxChannel) void supabase.removeChannel(inboxChannel);
       if (feedChannel) void supabase.removeChannel(feedChannel);
     };
