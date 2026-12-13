@@ -11,5 +11,5 @@
 :global(html[data-theme="dark"]) .avatar{border-color:rgba(184,197,255,.48);background:linear-gradient(135deg,rgba(184,207,255,.82),rgba(112,110,191,.78),rgba(91,133,211,.76));box-shadow:0 6px 16px rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.22) inset}
 :global(html[data-theme="dark"]) .arrow{border-color:rgba(184,197,255,.36);color:#e0dcff;background:rgba(74,86,151,.42);box-shadow:0 4px 12px rgba(0,0,0,.22)}
 @media(min-width:768px){.member{flex-basis:96px}.avatar{width:84px;height:84px}.rail{gap:20px}}
-@media(max-width:600px){.railFrame{gap:5px}.rail{gap:13px}.member{flex-basis:80px}.avatar{width:70px;height:70px}.arrow{flex-basis:27px;width:27px;height:27px;font-size:20px}}
+@media(max-width:600px){.railFrame{gap:5px}.rail{gap:13px}.member{flex-basis:84px}.avatar{width:76px;height:76px}.arrow{flex-basis:27px;width:27px;height:27px;font-size:20px}}
 @media(prefers-reduced-motion:reduce){.avatar{transition:none}.member:hover .avatar{transform:none}}
