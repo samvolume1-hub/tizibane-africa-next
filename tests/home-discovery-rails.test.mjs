@@ -38,7 +38,7 @@ test("Discover Members rail retains profile actions and supports touch and arrow
   assert.match(railStyles, /width:84px;height:84px/);
   assert.match(railStyles, /scroll-snap-type:x proximity/);
   assert.match(railStyles, /data-theme="dark"/);
-  assert.match(railStyles, /prefers-reduced-motion:reduce/);
+  assert.match(railStyles, /prefers-reduced-motion:reduce/);\n  assert.match(rail, /onError=\{\(\) => setImageFailed\(true\)\}/);\n  assert.match(rail, /<svg viewBox="0 0 48 48"/);\n  assert.match(railStyles, /object-fit:cover/);\n  assert.match(railStyles, /padding:0;place-items:center/);
 });
 
 test("Discover More retains all five existing TIZIBANE navigation destinations", () => {
@@ -52,5 +52,5 @@ test("Discover More retains all five existing TIZIBANE navigation destinations",
   assert.match(home, /<MemberDiscoveryRail members=\{/);
   assert.doesNotMatch(home, /className=\{dashboardStyles\.discoverMore\}/);
   assert.match(rail, /shortcuts\.map/);
-  assert.match(rail, /className=\{styles\.shortcut\}/);
+  assert.match(rail, /className=\{styles\.shortcut\}/);\n  assert.match(railStyles, /border:0;border-radius:12px/);\n  assert.doesNotMatch(railStyles, /\.shortcut\{[^}]*min-height:104px/);
 });
