@@ -3588,7 +3588,7 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
    leave a clear scroll end for feed content. Desktop positioning is unchanged. */
 @media (max-width: 820px) {
   body .tizibane-incoming-call-notification {
-    z-index: 2300 !important;
+    z-index: 2400 !important;
     right: 12px !important;
     bottom: calc(70px + max(8px, env(safe-area-inset-bottom, 0px))) !important;
     width: min(390px, calc(100vw - 24px)) !important;
