@@ -50,13 +50,13 @@ test("small-screen More control keeps a purple raised surface and high-contrast 
 });
 
 test("phone landscape keeps the incoming-call alert clear of the unchanged desktop sidebar", () => {
-  assert.match(layout, /@media \\(orientation: landscape\\) and \\(max-height: 500px\\) and \\(pointer: coarse\\) and \\(min-width: 821px\\)/);
+  assert.match(layout, /@media \(orientation: landscape\) and \(max-height: 500px\) and \(pointer: coarse\) and \(min-width: 821px\)/);
   const landscape = layout.slice(layout.lastIndexOf("@media (orientation: landscape) and (max-height: 500px)"));
-  assert.match(landscape, /body \\.tizibane-incoming-call-notification/);
-  assert.match(landscape, /right: max\\(12px, env\\(safe-area-inset-right, 0px\\)\\) !important/);
-  assert.match(landscape, /bottom: max\\(8px, env\\(safe-area-inset-bottom, 0px\\)\\) !important/);
-  assert.match(landscape, /width: min\\(360px, calc\\(100vw - 320px\\)\\) !important/);
-  assert.doesNotMatch(landscape, /tizibane-mobile-bar|tizibane-sidebar\\s*\\{/);
+  assert.match(landscape, /body \.tizibane-incoming-call-notification/);
+  assert.match(landscape, /right: max\(12px, env\(safe-area-inset-right, 0px\)\) !important/);
+  assert.match(landscape, /bottom: max\(8px, env\(safe-area-inset-bottom, 0px\)\) !important/);
+  assert.match(landscape, /width: min\(360px, calc\(100vw - 320px\)\) !important/);
+  assert.doesNotMatch(landscape, /tizibane-mobile-bar|tizibane-sidebar\s*\{/);
 });
 
 test("mobile incoming-call alert sits above the floating navigation and respects device safe areas", () => {
