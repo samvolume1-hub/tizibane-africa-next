@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type { AuthChangeEvent, Session, User } from "@supabase/supabase-js";
@@ -43,9 +44,14 @@ export function NotificationSoundListener() {
   const pathnameRef = useRef(pathname);
   const [userId, setUserId] = useState<string | null>(null);
   const [incomingCall, setIncomingCall] = useState<IncomingCall | null>(null);
+  const [portalReady, setPortalReady] = useState(false);
   const [callActionBusy, setCallActionBusy] = useState(false);
   const seenIncomingCallIds = useRef(new Set<string>());
   const seenMessageIds = useRef(new Set<string>());
+
+  useEffect(() => {
+    setPortalReady(true);
+  }, []);
 
   useEffect(() => {
     // Browsers require a real user gesture before background audio can play.
@@ -295,14 +301,14 @@ export function NotificationSoundListener() {
 
   return (
     <>
-      {incomingCall?.showOverlay && (
+      {portalReady && incomingCall?.showOverlay && createPortal((
         <aside
           className="tizibane-incoming-call-notification"
           role="alertdialog"
           aria-label="Incoming call"
           aria-live="assertive"
           style={{
-            position: "fixed", zIndex: 120, right: 18, bottom: 18,
+            position: "fixed", zIndex: 2400, right: 18, bottom: 18,
             width: "min(390px, calc(100vw - 36px))", padding: 19,
             borderRadius: 20, border: "1px solid rgba(222,180,245,.55)",
             background: "linear-gradient(145deg,#321b43,#171020)",
@@ -327,7 +333,7 @@ export function NotificationSoundListener() {
             </button>
           </div>
         </aside>
-      )}
+        ), document.body)}
     </>
   );
 }
