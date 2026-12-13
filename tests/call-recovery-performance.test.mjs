@@ -12,6 +12,8 @@ test("global incoming-call recovery is single-flight and refreshes on foreground
   assert.match(listener, /document\.visibilityState === "visible"\) void recoverPendingCalls\(\)/);
   assert.match(listener, /document\.removeEventListener\("visibilitychange", handleVisibilityChange\)/);
   assert.match(listener, /window\.setInterval\(\(\) => \{ void recoverPendingCalls\(\); \}, 12_000\)/);
+  assert.match(listener, /pending-invite recovery threw/);
+  assert.match(listener, /finally \{\s*recoveryInFlight = null/);
 });
 
 test("conversation call controls do not run a competing 10-second recovery poll", () => {
