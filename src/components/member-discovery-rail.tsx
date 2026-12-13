@@ -4,6 +4,8 @@ import { useRef } from "react";
 import Link from "next/link";
 import styles from "./member-discovery-rail.module.css";
 
+type DiscoveryShortcut = { href: string; label: string; symbol: string; detail: string };
+
 type DiscoveryMember = {
   id: string;
   name: string;
@@ -13,17 +15,13 @@ type DiscoveryMember = {
   kind: "new" | "suggested";
 };
 
-export function MemberDiscoveryRail({ members }: { members: DiscoveryMember[] }) {
+export function MemberDiscoveryRail({ members, shortcuts = [] }: { members: DiscoveryMember[]; shortcuts?: DiscoveryShortcut[] }) {
   const railRef = useRef<HTMLDivElement>(null);
   const scroll = (direction: -1 | 1) => {
     const rail = railRef.current;
     if (!rail) return;
     rail.scrollBy({ left: direction * Math.max(rail.clientWidth * 0.72, 220), behavior: "smooth" });
   };
-
-  if (!members.length) {
-    return <p className={styles.empty}>New community members and recommendations will appear here.</p>;
-  }
 
   return (
     <div className={styles.railFrame}>
@@ -37,6 +35,13 @@ export function MemberDiscoveryRail({ members }: { members: DiscoveryMember[] })
                 : <span className={styles.fallback} style={{ background: member.avatarColor }}>{member.initials}</span>}
             </span>
             <span className={styles.name}>{member.name}</span>
+          </Link>
+        ))}
+        {shortcuts.map((item) => (
+          <Link className={styles.shortcut} href={item.href} key={item.label} aria-label={item.label + ": " + item.detail}>
+            <span className={styles.shortcutIcon} aria-hidden="true">{item.symbol}</span>
+            <span className={styles.shortcutLabel}>{item.label}</span>
+            <span className={styles.shortcutDetail}>{item.detail}</span>
           </Link>
         ))}
       </div>
