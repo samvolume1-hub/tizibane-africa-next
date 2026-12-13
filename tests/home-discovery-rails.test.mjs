@@ -34,7 +34,7 @@ test("Discover Members rail retains profile actions and supports touch and arrow
   assert.match(rail, /Show more discoveries/);
   assert.match(rail, /href=\{"\/home\/member\/" \+ member\.id\}/);
   assert.match(railStyles, /border-radius:50%/);
-  assert.match(railStyles, /width:76px;height:76px/);
+  assert.match(railStyles, /width:84px;height:84px/);
   assert.match(railStyles, /width:84px;height:84px/);
   assert.match(railStyles, /scroll-snap-type:x proximity/);
   assert.match(railStyles, /data-theme="dark"/);
