@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 
 const home = await readFile(new URL("../src/app/home/page.tsx", import.meta.url), "utf8");
 const styles = await readFile(new URL("../src/app/home/bolt-dashboard.module.css", import.meta.url), "utf8");
+const rail = await readFile(new URL("../src/components/member-discovery-rail.tsx", import.meta.url), "utf8");
+const railStyles = await readFile(new URL("../src/components/member-discovery-rail.module.css", import.meta.url), "utf8");
 
 test("Home Feed discovers the newest eligible members using existing profile visibility RLS", () => {
   assert.match(home, /\.gte\("created_at", new Date\(Date\.now\(\) - 14 \* 24 \* 60 \* 60 \* 1000\)/);
@@ -12,19 +14,34 @@ test("Home Feed discovers the newest eligible members using existing profile vis
   assert.match(home, /\.neq\("id", user\.id\)/);
   assert.match(home, /filter\(\(member\) => !mutedMemberIds\.has\(member\.id\) && !blockedIds\.has\(member\.id\)\)/);
   assert.match(home, /createSignedUrls\(imagePaths, 60 \* 60\)/);
-  assert.match(home, /href=\{"\/home\/member\/" \+ member\.id\}/);
-  assert.match(home, /NEW TO TIZIBANE/);
+  assert.match(rail, /href=\{"\/home\/member\/" \+ member\.id\}/);
+  assert.match(home, /DISCOVER MEMBERS/);
 });
 
-test("Home Feed removes the Overview summary while preserving the hero and New to TIZIBANE discovery", () => {
-  assert.equal(home.includes("<h2>Overview</h2>"), false);
-  assert.equal(home.includes("dashboardStyles.metrics"), false);
-  assert.ok(home.includes("Connect and grow."));
-  assert.ok(home.includes("NEW TO TIZIBANE"));
-  assert.ok(home.includes("dashboardStyles.newFaces"));
+test("Home Feed places new members first, followed by existing personalised suggestions", () => {
+  assert.match(home, /\.slice\(0, 12\)\s*: \[\]/);
+  assert.match(home, /\.\.\.newMembers\.map/);
+  assert.match(home, /\.\.\.suggestedPeople\.filter\(\(person\) => !newMembers\.some/);
+  assert.match(home, /kind: "new" as const/);
+  assert.match(home, /kind: "suggested" as const/);
+  assert.match(home, /<MemberDiscoveryRail members=\{/);
 });
 
-test("Discover More links to the five existing TIZIBANE destinations", () => {
+test("Discover Members rail retains profile actions and supports touch and arrow navigation", () => {
+  assert.match(rail, /useRef<HTMLDivElement>/);
+  assert.match(rail, /scrollBy\(\{ left: direction \*/);
+  assert.match(rail, /Show previous members/);
+  assert.match(rail, /Show more members/);
+  assert.match(rail, /href=\{"\/home\/member\/" \+ member\.id\}/);
+  assert.match(railStyles, /border-radius:50%/);
+  assert.match(railStyles, /width:76px;height:76px/);
+  assert.match(railStyles, /width:84px;height:84px/);
+  assert.match(railStyles, /scroll-snap-type:x proximity/);
+  assert.match(railStyles, /data-theme="dark"/);
+  assert.match(railStyles, /prefers-reduced-motion:reduce/);
+});
+
+test("Discover More retains all five existing TIZIBANE navigation destinations", () => {
   for (const route of ["/home/connect", "/home/people", "/home/premium", "/home/groups", "/home/events"]) {
     assert.ok(home.includes('href: "' + route + '"'), "Missing existing route " + route);
   }
@@ -32,11 +49,4 @@ test("Discover More links to the five existing TIZIBANE destinations", () => {
     assert.ok(home.includes('label: "' + label + '"'), "Missing shortcut " + label);
   }
   assert.match(home, /DISCOVER MORE/);
-});
-
-test("Discovery rails scroll horizontally and retain responsive dark-theme styling", () => {
-  assert.match(styles, /\.newFacesRail,\.discoverMoreRail\s*\{[^}]*overflow-x:\s*auto/s);
-  assert.match(styles, /@media\(max-width:\s*600px\)/);
-  assert.match(styles, /data-theme="dark"/);
-  assert.match(styles, /prefers-reduced-motion:\s*reduce/);
 });
