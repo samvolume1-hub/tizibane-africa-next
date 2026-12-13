@@ -3590,9 +3590,11 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
   body .tizibane-incoming-call-notification {
     z-index: 2400 !important;
     right: 12px !important;
-    bottom: calc(70px + max(8px, env(safe-area-inset-bottom, 0px))) !important;
     width: min(390px, calc(100vw - 24px)) !important;
     max-width: calc(100vw - 24px) !important;
+    max-height: calc(100dvh - 96px) !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain !important;
   }
 
   body .app-layout,
