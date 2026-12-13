@@ -48,3 +48,13 @@ test("small-screen More control keeps a purple raised surface and high-contrast 
   assert.match(mobileMore, /\.tizibane-mobile-more-trigger\[aria-expanded="true"\]/);
   assert.doesNotMatch(mobileMore, /@media \(min-width: 821px\)/);
 });
+
+test("mobile incoming-call alert sits above the floating navigation and respects device safe areas", () => {
+  const listener = readFileSync(new URL("../src/components/notification-sound-listener.tsx", import.meta.url), "utf8");
+  assert.match(listener, /className="tizibane-incoming-call-notification"/);
+  assert.match(listener, /onClick={openIncomingCall}/);
+  assert.match(listener, /onClick={() => void declineIncomingCall\(\)}/);
+  assert.match(layout, /@media \(max-width: 820px\)\s*\{[\s\S]*?\.tizibane-incoming-call-notification\s*\{[\s\S]*?z-index: 2300 !important/);
+  assert.match(layout, /\.tizibane-incoming-call-notification\s*\{[\s\S]*?bottom: calc\(70px \+ max\(8px, env\(safe-area-inset-bottom, 0px\)\)\) !important/);
+  assert.match(layout, /padding-bottom: calc\(90px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
+});
