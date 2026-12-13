@@ -61,6 +61,9 @@ test("phone landscape keeps the incoming-call alert clear of the unchanged deskt
 
 test("mobile incoming-call alert sits above the floating navigation and respects device safe areas", () => {
   const listener = readFileSync(new URL("../src/components/notification-sound-listener.tsx", import.meta.url), "utf8");
+  assert.match(listener, /import \{ createPortal \} from "react-dom"/);
+  assert.match(listener, /portalReady && incomingCall\?\.showOverlay && createPortal\(/);
+  assert.match(listener, /\), document\.body\)\}/);
   assert.match(listener, /className="tizibane-incoming-call-notification"/);
   assert.match(listener, /onClick={openIncomingCall}/);
   assert.ok(listener.includes("onClick={() => void declineIncomingCall()}"));
