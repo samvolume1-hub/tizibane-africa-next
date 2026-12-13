@@ -30,8 +30,8 @@ test("Home Feed places new members first, followed by existing personalised sugg
 test("Discover Members rail retains profile actions and supports touch and arrow navigation", () => {
   assert.match(rail, /useRef<HTMLDivElement>/);
   assert.match(rail, /scrollBy\(\{ left: direction \*/);
-  assert.match(rail, /Show previous members/);
-  assert.match(rail, /Show more members/);
+  assert.match(rail, /Show previous discoveries/);
+  assert.match(rail, /Show more discoveries/);
   assert.match(rail, /href=\{"\/home\/member\/" \+ member\.id\}/);
   assert.match(railStyles, /border-radius:50%/);
   assert.match(railStyles, /width:76px;height:76px/);
