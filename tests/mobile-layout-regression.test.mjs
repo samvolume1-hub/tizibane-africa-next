@@ -27,13 +27,16 @@ test("narrow composer controls can wrap without forcing horizontal overflow", ()
   assert.match(layout, /\\.community-home-page \\.reference-activity-composer-form > \\*\\s*\\{\\s*min-width: 0 !important/);
 });
 
-test("mobile More keeps the approved flat icon-only treatment in both themes", () => {
-  const mobileMore = layout.slice(layout.lastIndexOf("/* Four-item mobile navigation: Home, Discover, Spotlight, More. */"));
+test("mobile More keeps the approved flat icon-only treatment without changing dark-theme contrast", () => {
+  const mobileMoreStart = layout.lastIndexOf("/* Four-item mobile navigation: Home, Discover, Spotlight, More. */");
+  const mobileMoreEnd = layout.indexOf("/* Desktop-only hierarchy", mobileMoreStart);
+  const mobileMore = layout.slice(mobileMoreStart, mobileMoreEnd);
   assert.match(mobileMore, /@media \\(max-width: 820px\\)/);
   assert.match(mobileMore, /html:not\\(\\[data-theme="dark"\\]\\) body \\.app-layout \\.tizibane-mobile-more-trigger/);
   assert.match(mobileMore, /-webkit-text-fill-color: #000 !important/);
   assert.match(mobileMore, /\\.tizibane-mobile-more-trigger > \\.tizibane-mobile-more-glyph/);
   assert.match(mobileMore, /background: #000 !important/);
+  assert.match(layout, /html\\[data-theme="dark"\\] body \\.app-layout \\.tizibane-mobile-more-trigger \\{ color: #c5b3d1; \\}/);
   assert.doesNotMatch(mobileMore, /background: linear-gradient\\(145deg, #9875bd, #694986\\)/);
   assert.doesNotMatch(mobileMore, /@media \\(min-width: 821px\\)/);
 });
