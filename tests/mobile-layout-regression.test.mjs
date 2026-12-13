@@ -57,6 +57,13 @@ test("mobile incoming-call alert is portaled to the viewport and preserves both 
   assert.match(listener, /portalReady && incomingCall\?\.showOverlay && createPortal\(/);
   assert.match(listener, /\), document\.body\)\}/);
   assert.match(listener, /className="tizibane-incoming-call-notification"/);
+  assert.match(listener, /getBoundingClientRect\\(\\)\\.top/);
+  assert.match(listener, /navigationHeight \\+ 12/);
+  assert.match(listener, /new ResizeObserver\\(updateCallPosition\\)/);
+  assert.match(listener, /orientationchange", updateCallPosition/);
+  assert.match(listener, /visualViewport\\?\\.addEventListener\\("resize", updateCallPosition\\)/);
+  assert.match(listener, /bottom: callOverlayBottom/);
+  assert.match(listener, /maxHeight: `calc\\(100dvh - \\${callOverlayBottom}px - 16px\\)`/);
   assert.match(listener, /onClick=\{openIncomingCall\}/);
   assert.ok(listener.includes("onClick={() => void declineIncomingCall()}"));
 });
