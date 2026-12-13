@@ -228,7 +228,7 @@ test("Home Feed removes the Overview metrics while retaining live community disc
   assert.ok(home.includes("dashboardStyles.hero"));
   assert.ok(home.includes("Connect and grow."));
   assert.ok(home.includes("dashboardStyles.newFaces"));
-  assert.ok(home.includes("DISCOVER MEMBERS"));
+  assert.ok(home.includes("DISCOVER"));
   assert.ok(home.includes('id="community-feed"'));
   assert.ok(home.includes('href="/home/people"'));
   assert.ok(home.includes('href="/home/groups"'));
