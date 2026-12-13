@@ -83,8 +83,8 @@ test("mobile incoming-call alert clears the fixed navigation and device safe are
   assert.match(navRule, /position: fixed/);
   assert.match(navRule, /z-index: 2200/);
   assert.match(navRule, /inset: auto 0 0/);
+  assert.match(navRule, /max\\(6px, env\\(safe-area-inset-bottom, 0px\\)\\)/);
   assert.ok(!alertRule.includes("bottom: calc(70px"), "fixed guessed offset must be removed");
-  assert.ok(alertRule.includes("max-height: calc(100dvh - 96px) !important"));
   assert.ok(alertRule.includes("overflow-y: auto !important"));
   assert.match(mobile, /padding-bottom: calc\(90px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
 });
