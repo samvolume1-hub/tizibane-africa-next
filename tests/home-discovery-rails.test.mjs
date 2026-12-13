@@ -57,6 +57,10 @@ test("Discover More retains all five existing TIZIBANE navigation destinations",
   assert.doesNotMatch(home, /className=\{dashboardStyles\.discoverMore\}/);
   assert.match(rail, /shortcuts\.map/);
   assert.match(rail, /className=\{styles\.shortcut\}/);
-  assert.match(railStyles, /border:0;border-radius:12px/);
+  assert.match(railStyles, /width:56px;height:56px/);
+  assert.match(railStyles, /width:64px;height:64px/);
+  assert.match(railStyles, /font-size:12px;font-weight:700/);
+  assert.match(railStyles, /flex-basis:102px;min-height:92px/);
+  assert.match(railStyles, /flex-basis:90px;min-height:84px/);
   assert.doesNotMatch(railStyles, /\.shortcut\{[^}]*min-height:104px/);
 });
