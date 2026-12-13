@@ -15,7 +15,7 @@ test("Home Feed discovers the newest eligible members using existing profile vis
   assert.match(home, /filter\(\(member\) => !mutedMemberIds\.has\(member\.id\) && !blockedIds\.has\(member\.id\)\)/);
   assert.match(home, /createSignedUrls\(imagePaths, 60 \* 60\)/);
   assert.match(rail, /href=\{"\/home\/member\/" \+ member\.id\}/);
-  assert.match(home, /DISCOVER MEMBERS/);
+  assert.match(home, /DISCOVER/);
 });
 
 test("Home Feed places new members first, followed by existing personalised suggestions", () => {
@@ -30,8 +30,8 @@ test("Home Feed places new members first, followed by existing personalised sugg
 test("Discover Members rail retains profile actions and supports touch and arrow navigation", () => {
   assert.match(rail, /useRef<HTMLDivElement>/);
   assert.match(rail, /scrollBy\(\{ left: direction \*/);
-  assert.match(rail, /Show previous members/);
-  assert.match(rail, /Show more members/);
+  assert.match(rail, /Show previous discoveries/);
+  assert.match(rail, /Show more discoveries/);
   assert.match(rail, /href=\{"\/home\/member\/" \+ member\.id\}/);
   assert.match(railStyles, /border-radius:50%/);
   assert.match(railStyles, /width:76px;height:76px/);
@@ -39,6 +39,10 @@ test("Discover Members rail retains profile actions and supports touch and arrow
   assert.match(railStyles, /scroll-snap-type:x proximity/);
   assert.match(railStyles, /data-theme="dark"/);
   assert.match(railStyles, /prefers-reduced-motion:reduce/);
+  assert.match(rail, /onError=\{\(\) => setImageFailed\(true\)\}/);
+  assert.match(rail, /<svg viewBox="0 0 48 48"/);
+  assert.match(railStyles, /object-fit:cover/);
+  assert.match(railStyles, /padding:0;place-items:center/);
 });
 
 test("Discover More retains all five existing TIZIBANE navigation destinations", () => {
@@ -48,5 +52,11 @@ test("Discover More retains all five existing TIZIBANE navigation destinations",
   for (const label of ["SPOTLIGHT", "EXPLORE", "BUSINESS", "GROUPS", "FUNZONE"]) {
     assert.ok(home.includes('label: "' + label + '"'), "Missing shortcut " + label);
   }
-  assert.match(home, /DISCOVER MORE/);
+  assert.match(home, /shortcuts=\{\[/);
+  assert.match(home, /<MemberDiscoveryRail members=\{/);
+  assert.doesNotMatch(home, /className=\{dashboardStyles\.discoverMore\}/);
+  assert.match(rail, /shortcuts\.map/);
+  assert.match(rail, /className=\{styles\.shortcut\}/);
+  assert.match(railStyles, /border:0;border-radius:12px/);
+  assert.doesNotMatch(railStyles, /\.shortcut\{[^}]*min-height:104px/);
 });
