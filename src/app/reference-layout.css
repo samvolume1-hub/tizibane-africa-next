@@ -3592,7 +3592,6 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
     right: 12px !important;
     width: min(390px, calc(100vw - 24px)) !important;
     max-width: calc(100vw - 24px) !important;
-    max-height: calc(100dvh - 96px) !important;
     overflow-y: auto !important;
     overscroll-behavior: contain !important;
   }
