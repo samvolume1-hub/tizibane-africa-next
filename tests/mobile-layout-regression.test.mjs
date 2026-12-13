@@ -77,8 +77,14 @@ test("mobile incoming-call alert clears the fixed navigation and device safe are
   const alertEnd = mobile.indexOf("}", alertStart);
   const alertRule = mobile.slice(alertStart, alertEnd);
   assert.match(alertRule, /z-index: 2400 !important/);
-  assert.doesNotMatch(alertRule, /bottom: calc\\(70px/);
-  assert.match(alertRule, /max-height: calc\\(100dvh - 96px\\) !important/);
-  assert.match(alertRule, /overflow-y: auto !important/);
+  const navStart = layout.indexOf("body .app-layout > .tizibane-sidebar {", layout.indexOf("@media (max-width: 820px)"));
+  const navEnd = layout.indexOf("}", navStart);
+  const navRule = layout.slice(navStart, navEnd);
+  assert.match(navRule, /position: fixed/);
+  assert.match(navRule, /z-index: 2200/);
+  assert.match(navRule, /inset: auto 0 0/);
+  assert.ok(!alertRule.includes("bottom: calc(70px"), "fixed guessed offset must be removed");
+  assert.ok(alertRule.includes("max-height: calc(100dvh - 96px) !important"));
+  assert.ok(alertRule.includes("overflow-y: auto !important"));
   assert.match(mobile, /padding-bottom: calc\(90px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
 });
