@@ -3601,6 +3601,20 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
   }
 }
 
+/* Phone landscape: retain the existing desktop sidebar on wider landscape phones,
+   and keep the incoming-call card inside the usable content column and safe area.
+   The mobile bottom navigation remains governed by its existing <=820px rules. */
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) and (min-width: 821px) {
+  body .tizibane-incoming-call-notification {
+    z-index: 2300 !important;
+    right: max(12px, env(safe-area-inset-right, 0px)) !important;
+    bottom: max(8px, env(safe-area-inset-bottom, 0px)) !important;
+    width: min(360px, calc(100vw - 320px)) !important;
+    max-width: calc(100vw - 320px) !important;
+    padding: 14px !important;
+  }
+}
+
 /* Final desktop sidebar sizing correction: match Create a Post exactly,
    but let every destination hug its own content instead of filling the rail.
    Kept above the mobile breakpoint; no mobile controls are selected here. */
