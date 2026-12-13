@@ -608,7 +608,7 @@ test("desktop sidebar follows the approved hierarchy and isolates all new stylin
 test("desktop sidebar destinations share the purple Create a Post button treatment without changing mobile navigation", () => {
   const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   const unifiedStart = styles.lastIndexOf("Purple sidebar button unification");
-  const unifiedEnd = styles.indexOf("Final desktop sidebar sizing correction", unifiedStart);
+  const unifiedEnd = styles.indexOf("/* Mobile incoming-call placement", unifiedStart);
   const unified = styles.slice(unifiedStart, unifiedEnd);
   assert.match(unified, /@media \(min-width: 821px\)/);
   assert.match(unified, /\.tizibane-nav-link,[\s\S]*?\.tizibane-nav-submenu > a/);
