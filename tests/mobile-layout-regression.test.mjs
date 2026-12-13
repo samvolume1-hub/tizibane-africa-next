@@ -10,54 +10,54 @@ test("mobile bottom navigation keeps its four-column layout and My Profile in Mo
   const bar = navigation.slice(navigation.indexOf('className="tizibane-mobile-bar"'), navigation.indexOf('id="tizibane-more-destinations"'));
   const more = navigation.slice(navigation.indexOf('id="tizibane-more-destinations"'));
   assert.match(bar, /tizibane-mobile-more-trigger/);
-  assert.doesNotMatch(bar, /href="\\/home\\/profile"|>Profile</);
-  assert.match(more, /href="\\/home\\/profile"/);
-  assert.match(layout, /\\.tizibane-mobile-bar[\\s\\S]*?grid-template-columns:\\s*repeat\\(4,/);
+  assert.doesNotMatch(bar, /href="\/home\/profile"|>Profile</);
+  assert.match(more, /href="\/home\/profile"/);
+  assert.match(layout, /\.tizibane-mobile-bar[\s\S]*?grid-template-columns:\s*repeat\(4,/);
 });
 
 test("image compression status occupies the full composer width and wraps normally on mobile", () => {
   assert.match(imageForm, /className="image-compression-status"/);
-  assert.match(layout, /\\.reference-activity-composer-form > \\.image-compression-status\\s*\\{[\\s\\S]*?grid-column: 1 \\/ -1 !important/);
-  assert.match(layout, /\\.reference-activity-composer-form > \\.image-compression-status\\s*\\{[\\s\\S]*?word-break: normal !important/);
+  assert.match(layout, /\.reference-activity-composer-form > \.image-compression-status\s*\{[\s\S]*?grid-column: 1 \/ -1 !important/);
+  assert.match(layout, /\.reference-activity-composer-form > \.image-compression-status\s*\{[\s\S]*?word-break: normal !important/);
 });
 
 test("narrow composer controls can wrap without forcing horizontal overflow", () => {
-  assert.match(layout, /\\.reference-activity-composer-form:focus-within \\.composer-bottom,[\\s\\S]*?flex-wrap: wrap !important/);
-  assert.match(layout, /\\.reference-activity-composer-form:focus-within \\.composer-options\\s*\\{[\\s\\S]*?flex-wrap: wrap !important/);
-  assert.match(layout, /\\.community-home-page \\.reference-activity-composer-form > \\*\\s*\\{\\s*min-width: 0 !important/);
+  assert.match(layout, /\.reference-activity-composer-form:focus-within \.composer-bottom,[\s\S]*?flex-wrap: wrap !important/);
+  assert.match(layout, /\.reference-activity-composer-form:focus-within \.composer-options\s*\{[\s\S]*?flex-wrap: wrap !important/);
+  assert.match(layout, /\.community-home-page \.reference-activity-composer-form > \*\s*\{\s*min-width: 0 !important/);
 });
 
 test("mobile More keeps the approved flat icon-only treatment without changing dark-theme contrast", () => {
   const mobileMoreStart = layout.lastIndexOf("/* Four-item mobile navigation: Home, Discover, Spotlight, More. */");
   const mobileMoreEnd = layout.indexOf("/* Desktop-only hierarchy", mobileMoreStart);
   const mobileMore = layout.slice(mobileMoreStart, mobileMoreEnd);
-  assert.match(mobileMore, /@media \\(max-width: 820px\\)/);
-  assert.match(mobileMore, /html:not\\(\\[data-theme="dark"\\]\\) body \\.app-layout \\.tizibane-mobile-more-trigger/);
+  assert.match(mobileMore, /@media \(max-width: 820px\)/);
+  assert.match(mobileMore, /html:not\(\[data-theme="dark"\]\) body \.app-layout \.tizibane-mobile-more-trigger/);
   assert.match(mobileMore, /-webkit-text-fill-color: #000 !important/);
-  assert.match(mobileMore, /\\.tizibane-mobile-more-trigger > \\.tizibane-mobile-more-glyph/);
+  assert.match(mobileMore, /\.tizibane-mobile-more-trigger > \.tizibane-mobile-more-glyph/);
   assert.match(mobileMore, /background: #000 !important/);
-  assert.match(layout, /html\\[data-theme="dark"\\] \\.tizibane-mobile-more-trigger \\{ color: #c5b3d1; \\}/);
-  assert.doesNotMatch(mobileMore, /background: linear-gradient\\(145deg, #9875bd, #694986\\)/);
-  assert.doesNotMatch(mobileMore, /@media \\(min-width: 821px\\)/);
+  assert.match(layout, /html\[data-theme="dark"\] \.tizibane-mobile-more-trigger \{ color: #c5b3d1; \}/);
+  assert.doesNotMatch(mobileMore, /background: linear-gradient\(145deg, #9875bd, #694986\)/);
+  assert.doesNotMatch(mobileMore, /@media \(min-width: 821px\)/);
 });
 
 test("phone landscape keeps the incoming-call alert clear of the unchanged desktop sidebar", () => {
-  assert.match(layout, /@media \\(orientation: landscape\\) and \\(max-height: 500px\\) and \\(pointer: coarse\\) and \\(min-width: 821px\\)/);
+  assert.match(layout, /@media \(orientation: landscape\) and \(max-height: 500px\) and \(pointer: coarse\) and \(min-width: 821px\)/);
   const landscape = layout.slice(layout.lastIndexOf("@media (orientation: landscape) and (max-height: 500px)"));
-  assert.match(landscape, /body \\.tizibane-incoming-call-notification/);
-  assert.match(landscape, /right: max\\(12px, env\\(safe-area-inset-right, 0px\\)\\) !important/);
-  assert.match(landscape, /bottom: max\\(8px, env\\(safe-area-inset-bottom, 0px\\)\\) !important/);
-  assert.match(landscape, /width: min\\(360px, calc\\(100vw - 320px\\)\\) !important/);
-  assert.doesNotMatch(landscape, /tizibane-mobile-bar|tizibane-sidebar\\s*\\{/);
+  assert.match(landscape, /body \.tizibane-incoming-call-notification/);
+  assert.match(landscape, /right: max\(12px, env\(safe-area-inset-right, 0px\)\) !important/);
+  assert.match(landscape, /bottom: max\(8px, env\(safe-area-inset-bottom, 0px\)\) !important/);
+  assert.match(landscape, /width: min\(360px, calc\(100vw - 320px\)\) !important/);
+  assert.doesNotMatch(landscape, /tizibane-mobile-bar|tizibane-sidebar\s*\{/);
 });
 
 test("mobile incoming-call alert is portaled to the viewport and preserves both call actions", () => {
   const listener = readFileSync(new URL("../src/components/notification-sound-listener.tsx", import.meta.url), "utf8");
-  assert.match(listener, /import \\{ createPortal \\} from "react-dom"/);
-  assert.match(listener, /portalReady && incomingCall\\?\\.showOverlay && createPortal\\(/);
-  assert.match(listener, /\\), document\\.body\\)\\}/);
+  assert.match(listener, /import \{ createPortal \} from "react-dom"/);
+  assert.match(listener, /portalReady && incomingCall\?\.showOverlay && createPortal\(/);
+  assert.match(listener, /\), document\.body\)\}/);
   assert.match(listener, /className="tizibane-incoming-call-notification"/);
-  assert.match(listener, /onClick=\\{openIncomingCall\\}/);
+  assert.match(listener, /onClick=\{openIncomingCall\}/);
   assert.ok(listener.includes("onClick={() => void declineIncomingCall()}"));
 });
 
@@ -70,6 +70,6 @@ test("mobile incoming-call alert clears the fixed navigation and device safe are
   const alertEnd = mobile.indexOf("}", alertStart);
   const alertRule = mobile.slice(alertStart, alertEnd);
   assert.match(alertRule, /z-index: 2400 !important/);
-  assert.match(alertRule, /bottom: calc\\(70px \\+ max\\(8px, env\\(safe-area-inset-bottom, 0px\\)\\)\\) !important/);
-  assert.match(mobile, /padding-bottom: calc\\(90px \\+ env\\(safe-area-inset-bottom, 0px\\)\\) !important/);
+  assert.match(alertRule, /bottom: calc\(70px \+ max\(8px, env\(safe-area-inset-bottom, 0px\)\)\) !important/);
+  assert.match(mobile, /padding-bottom: calc\(90px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
 });
