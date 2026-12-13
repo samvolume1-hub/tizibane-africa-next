@@ -297,6 +297,7 @@ export function NotificationSoundListener() {
     <>
       {incomingCall?.showOverlay && (
         <aside
+          className="tizibane-incoming-call-notification"
           role="alertdialog"
           aria-label="Incoming call"
           aria-live="assertive"
