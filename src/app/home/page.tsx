@@ -8,6 +8,7 @@ import { ContentMoreMenu } from "@/components/content-more-menu";
 import { ReportControl } from "./report-control";
 import { PendingIconButton } from "@/components/pending-icon-button";
 import { PostReactionPicker } from "@/components/post-reaction-picker";
+import { MemberDiscoveryRail } from "@/components/member-discovery-rail";
 import { CompressedImageForm } from "@/components/compressed-image-form";
 import styles from "./post-more-menu.module.css";
 import dashboardStyles from "./bolt-dashboard.module.css";
@@ -162,7 +163,7 @@ export default async function Home({
           bio: ownProfile?.bio,
           mutualConnections: mutualConnectionCounts,
         },
-      ).slice(0, 3)
+      ).slice(0, 12)
     : [];
   const upcomingEvents = (eventPreviewResult.data ?? []) as HomeEvent[];
   const recentActivity = ((activityPreviewResult.data ?? []) as HomeActivity[]).filter((item) => !item.actor_id || !mutedMemberIds.has(item.actor_id));
@@ -412,22 +413,29 @@ export default async function Home({
               <span className={`${dashboardStyles.sparkle} ${dashboardStyles.sparkleThree}`}>✦</span>
             </div>
           </section>
-          <section className={dashboardStyles.newFaces} aria-labelledby="new-faces-title">
+          <section className={dashboardStyles.newFaces} aria-labelledby="discover-members-title">
             <div className={dashboardStyles.discoveryHeading}>
-              <div><span className={dashboardStyles.discoveryKicker}>WELCOME TO OUR COMMUNITY</span><h2 id="new-faces-title">NEW TO TIZIBANE</h2><p>Meet the newest members of our community.</p></div>
+              <div><span className={dashboardStyles.discoveryKicker}>MEET PEOPLE & GROW YOUR COMMUNITY</span><h2 id="discover-members-title">DISCOVER MEMBERS</h2><p>Meet new faces and people you may know.</p></div>
               <Link href="/home/people" className={dashboardStyles.discoveryViewAll}>See all <span aria-hidden="true">→</span></Link>
             </div>
-            {newMembers.length ? <div className={dashboardStyles.newFacesRail} aria-label="Newest TIZIBANE members">
-              {newMembers.map((member) => {
-                const avatarUrl = member.avatar_path ? signedUrlByPath.get(member.avatar_path) : undefined;
-                const memberName = member.display_name?.trim() || "TIZIBANE member";
-                const memberInitials = member.initials || initialsFromName(memberName);
-                return <Link className={dashboardStyles.newFace} href={"/home/member/" + member.id} key={member.id} aria-label={"View " + memberName + " profile"}>
-                  <span className={dashboardStyles.newFaceAvatar}>{avatarUrl ? <img src={avatarUrl} alt="" loading="lazy" decoding="async" /> : <span style={{ background: member.avatar_color || "#8064a2" }}>{memberInitials}</span>}</span>
-                  <span className={dashboardStyles.newFaceName}>{memberName}</span><span className={dashboardStyles.newFaceJoined}>NEW MEMBER</span>
-                </Link>;
-              })}
-            </div> : <p className={dashboardStyles.newFacesEmpty}>New community members will appear here as they join.</p>}
+            <MemberDiscoveryRail members={[
+              ...newMembers.map((member) => ({
+                id: member.id,
+                name: member.display_name?.trim() || "TIZIBANE member",
+                avatarUrl: member.avatar_path ? signedUrlByPath.get(member.avatar_path) ?? null : null,
+                avatarColor: member.avatar_color || "#8064a2",
+                initials: member.initials || initialsFromName(member.display_name),
+                kind: "new" as const,
+              })),
+              ...suggestedPeople.filter((person) => !newMembers.some((member) => member.id === person.id)).map((person) => ({
+                id: person.id,
+                name: person.display_name?.trim() || "TIZIBANE member",
+                avatarUrl: person.avatar_path ? signedUrlByPath.get(person.avatar_path) ?? null : null,
+                avatarColor: person.avatar_color || "#8064a2",
+                initials: person.initials || initialsFromName(person.display_name),
+                kind: "suggested" as const,
+              })),
+            ]} /> 
           </section>
           <div className="reference-home-columns">
             <div className="reference-feed-column">
