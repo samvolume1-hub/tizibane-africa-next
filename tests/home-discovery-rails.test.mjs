@@ -15,7 +15,7 @@ test("Home Feed discovers the newest eligible members using existing profile vis
   assert.match(home, /filter\(\(member\) => !mutedMemberIds\.has\(member\.id\) && !blockedIds\.has\(member\.id\)\)/);
   assert.match(home, /createSignedUrls\(imagePaths, 60 \* 60\)/);
   assert.match(rail, /href=\{"\/home\/member\/" \+ member\.id\}/);
-  assert.match(home, /DISCOVER MEMBERS/);
+  assert.match(home, /DISCOVER/);
 });
 
 test("Home Feed places new members first, followed by existing personalised suggestions", () => {
@@ -48,5 +48,9 @@ test("Discover More retains all five existing TIZIBANE navigation destinations",
   for (const label of ["SPOTLIGHT", "EXPLORE", "BUSINESS", "GROUPS", "FUNZONE"]) {
     assert.ok(home.includes('label: "' + label + '"'), "Missing shortcut " + label);
   }
-  assert.match(home, /DISCOVER MORE/);
+  assert.match(home, /shortcuts=\{\[/);
+  assert.match(home, /<MemberDiscoveryRail members=\{/);
+  assert.doesNotMatch(home, /className=\{dashboardStyles\.discoverMore\}/);
+  assert.match(rail, /shortcuts\.map/);
+  assert.match(rail, /className=\{styles\.shortcut\}/);
 });
