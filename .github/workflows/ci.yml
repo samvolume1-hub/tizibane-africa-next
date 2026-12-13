@@ -62,6 +62,9 @@ jobs:
       - name: Test reference GUI accessibility and responsive contracts
         run: npm run test:reference-gui
 
+      - name: Test mobile navigation, safe-area and incoming-call layout regressions
+        run: npm run test:mobile-layout
+
       - name: Test app-wide tactile button coverage and theme states
         run: npm run test:buttons
 
