@@ -45,6 +45,7 @@ export function NotificationSoundListener() {
   const [userId, setUserId] = useState<string | null>(null);
   const [incomingCall, setIncomingCall] = useState<IncomingCall | null>(null);
   const [portalReady, setPortalReady] = useState(false);
+  const [callOverlayBottom, setCallOverlayBottom] = useState(78);
   const [callActionBusy, setCallActionBusy] = useState(false);
   const seenIncomingCallIds = useRef(new Set<string>());
   const seenMessageIds = useRef(new Set<string>());
@@ -52,6 +53,43 @@ export function NotificationSoundListener() {
   useEffect(() => {
     setPortalReady(true);
   }, []);
+
+  // Measure the real fixed navigation shell instead of guessing its height.
+  // This includes its padding and the device safe-area inset, and is recalculated
+  // after rotation, viewport changes, and navigation size changes.
+  useEffect(() => {
+    if (!portalReady || !incomingCall?.showOverlay) return;
+
+    const mobileNavigation = document.querySelector<HTMLElement>(".tizibane-mobile-bar");
+    const navigationShell = mobileNavigation?.closest<HTMLElement>(".tizibane-sidebar") ?? null;
+    const updateCallPosition = () => {
+      if (window.matchMedia("(max-width: 820px)").matches && navigationShell) {
+        const navigationTop = navigationShell.getBoundingClientRect().top;
+        const navigationHeight = Math.max(0, window.innerHeight - navigationTop);
+        setCallOverlayBottom(Math.ceil(navigationHeight + 12));
+      } else {
+        setCallOverlayBottom(18);
+      }
+    };
+
+    updateCallPosition();
+    const observer = navigationShell && typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(updateCallPosition)
+      : null;
+    if (navigationShell) observer?.observe(navigationShell);
+    window.addEventListener("resize", updateCallPosition);
+    window.addEventListener("orientationchange", updateCallPosition);
+    window.visualViewport?.addEventListener("resize", updateCallPosition);
+    window.visualViewport?.addEventListener("scroll", updateCallPosition);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", updateCallPosition);
+      window.removeEventListener("orientationchange", updateCallPosition);
+      window.visualViewport?.removeEventListener("resize", updateCallPosition);
+      window.visualViewport?.removeEventListener("scroll", updateCallPosition);
+    };
+  }, [portalReady, incomingCall?.id, incomingCall?.showOverlay]);
 
   useEffect(() => {
     // Browsers require a real user gesture before background audio can play.
@@ -312,7 +350,8 @@ export function NotificationSoundListener() {
           aria-label="Incoming call"
           aria-live="assertive"
           style={{
-            position: "fixed", zIndex: 2400, right: 18, bottom: 18,
+            position: "fixed", zIndex: 120, right: 18, bottom: callOverlayBottom,
+            maxHeight: `calc(100dvh - ${callOverlayBottom}px - 16px)`, overflowY: "auto",
             width: "min(390px, calc(100vw - 36px))", padding: 19,
             borderRadius: 20, border: "1px solid rgba(222,180,245,.55)",
             background: "linear-gradient(145deg,#321b43,#171020)",
