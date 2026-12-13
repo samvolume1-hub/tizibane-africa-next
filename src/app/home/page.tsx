@@ -415,7 +415,7 @@ export default async function Home({
           </section>
           <section className={dashboardStyles.newFaces} aria-labelledby="discover-members-title">
             <div className={dashboardStyles.discoveryHeading}>
-              <div><span className={dashboardStyles.discoveryKicker}>MEET PEOPLE & GROW YOUR COMMUNITY</span><h2 id="discover-members-title">DISCOVER MEMBERS</h2><p>Meet new faces and people you may know.</p></div>
+              <div><span className={dashboardStyles.discoveryKicker}>PEOPLE, PLACES & COMMUNITY</span><h2 id="discover-members-title">DISCOVER</h2><p>Meet members and explore everything happening on TIZIBANE.</p></div>
               <Link href="/home/people" className={dashboardStyles.discoveryViewAll}>See all <span aria-hidden="true">→</span></Link>
             </div>
             <MemberDiscoveryRail members={[
@@ -435,7 +435,13 @@ export default async function Home({
                 initials: person.initials || initialsFromName(person.display_name),
                 kind: "suggested" as const,
               })),
-            ]} /> 
+            ]} shortcuts={[
+              { href: "/home/connect", label: "SPOTLIGHT", symbol: "✦", detail: "Stories & topics" },
+              { href: "/home/people", label: "EXPLORE", symbol: "⌕", detail: "People & ideas" },
+              { href: "/home/premium", label: "BUSINESS", symbol: "◇", detail: "Business hub" },
+              { href: "/home/groups", label: "GROUPS", symbol: "◎", detail: "Find your people" },
+              { href: "/home/events", label: "FUNZONE", symbol: "✧", detail: "Things to do" },
+            ]} />
           </section>
           <div className="reference-home-columns">
             <div className="reference-feed-column">
@@ -591,18 +597,6 @@ export default async function Home({
               </section>
             </aside>
           </div>
-          <section className={dashboardStyles.discoverMore} aria-labelledby="discover-more-title">
-            <div className={dashboardStyles.discoveryHeading}><div><span className={dashboardStyles.discoveryKicker}>FIND YOUR NEXT COMMUNITY MOMENT</span><h2 id="discover-more-title">DISCOVER MORE</h2></div></div>
-            <nav className={dashboardStyles.discoverMoreRail} aria-label="Discover more TIZIBANE sections">
-              {[
-                { href: "/home/connect", label: "SPOTLIGHT", symbol: "✦", detail: "Stories & topics" },
-                { href: "/home/people", label: "EXPLORE", symbol: "⌕", detail: "People & ideas" },
-                { href: "/home/premium", label: "BUSINESS", symbol: "◇", detail: "Business hub" },
-                { href: "/home/groups", label: "GROUPS", symbol: "◎", detail: "Find your people" },
-                { href: "/home/events", label: "FUNZONE", symbol: "✧", detail: "Things to do" },
-              ].map((item) => <Link href={item.href} className={dashboardStyles.discoverMoreItem} key={item.label}><span className={dashboardStyles.discoverMoreIcon} aria-hidden="true">{item.symbol}</span><strong>{item.label}</strong><small>{item.detail}</small></Link>)}
-            </nav>
-          </section>
         </div>
       </section>
 
