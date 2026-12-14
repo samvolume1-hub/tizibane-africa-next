@@ -11,6 +11,7 @@ const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 const performanceCss = readFileSync(resolve(root, "src/app/performance-mode.css"), "utf8");
 const referenceCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
 const navigationIcons = readFileSync(resolve(root, "src/components/navigation-icon.tsx"), "utf8");
+const performanceModeSource = readFileSync(resolve(root, "src/lib/performance-mode.ts"), "utf8");
 
 test("a real button click updates the root DOM mode and selected React state contract", () => {
   const rootElement = { dataset: { theme: "dark", performance: "full" } };
@@ -88,5 +89,5 @@ test("the preference is restored before paint and remains separate from Light/Da
   assert.ok(layout.includes("dataset.performance = localStorage.getItem"));
   assert.match(layout, /tizibane-performance/);
   assert.match(navigation, /tizibane-theme/);
-  assert.match(navigation, /tizibane-performance/);
+  assert.match(performanceModeSource, /tizibane-performance/);
 });
