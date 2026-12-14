@@ -232,3 +232,166 @@
   outline: 3px solid var(--tz-accent) !important;
   outline-offset: 3px !important;
 }
+
+
+/* Editorial newsroom treatment — news list and reading surfaces only.
+   Intentionally does not target the protected Spotlight carousel or artwork. */
+.expanded{
+  padding:clamp(18px,2.2vw,28px);
+  border-top:1px solid #d9c9e5;
+  background:linear-gradient(145deg,#fff 0%,#fcf9fe 58%,#f7f1fb 100%);
+}
+.storyListHeading{
+  align-items:flex-end;
+  margin-bottom:18px;
+  padding-bottom:14px;
+  border-bottom:1px solid #e8deee;
+}
+.storyListHeading>div{gap:6px}
+.storyListHeading strong{
+  color:#24152f;
+  font-family:"Lora",Georgia,serif;
+  font-size:clamp(18px,1.7vw,22px);
+  font-weight:700;
+  letter-spacing:-.025em;
+  line-height:1.25;
+}
+.storyListHeading span{
+  color:#716579;
+  font-size:12px;
+  font-weight:500;
+  line-height:1.55;
+}
+.storyCount{
+  padding:6px 10px;
+  border:1px solid #e1d5e9;
+  background:#f8f3fb;
+  color:#65447b!important;
+  font-size:10px!important;
+  font-weight:750;
+  letter-spacing:.03em;
+}
+.storyList{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 28px;
+  border-top:1px solid #eee7f2;
+}
+.storyChoice{
+  grid-template-columns:30px minmax(0,1fr) auto;
+  align-items:start;
+  gap:11px;
+  min-width:0;
+  padding:15px 2px;
+  border:0;
+  border-bottom:1px solid #e9e1ee;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  transition:background-color .16s ease,color .16s ease;
+}
+.storyChoice:hover{
+  border-color:#e9e1ee;
+  background:rgba(117,77,145,.055);
+  box-shadow:none;
+  transform:none;
+}
+.storyChoiceNumber{
+  display:grid;
+  place-items:center;
+  width:27px;
+  height:27px;
+  border:1px solid #e4d8ec;
+  border-radius:8px;
+  background:#f5eef9;
+  color:#684583;
+  font-size:10px;
+  font-weight:800;
+}
+.storyChoiceCopy{gap:6px}
+.storyChoiceCopy strong{
+  color:#281a33;
+  font-family:"Lora",Georgia,serif;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.45;
+  letter-spacing:-.01em;
+}
+.storyChoiceCopy small{
+  color:#7a6c81;
+  font-size:10px;
+  font-weight:600;
+  line-height:1.4;
+  letter-spacing:.015em;
+}
+.storyChoiceArrow{
+  align-self:center;
+  padding-top:2px;
+  color:#76518d;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.055em;
+  text-transform:uppercase;
+}
+.topicFallback{
+  max-width:100%;
+  margin:20px 0 0!important;
+  padding:14px 0 0;
+  border-top:1px solid #e8deee;
+  color:#665a6e!important;
+  font-size:12px!important;
+  line-height:1.75!important;
+}
+:global(html[data-theme="dark"]) .feed .expanded{
+  background:linear-gradient(145deg,var(--tz-surface),var(--tz-surface-raised));
+  border-color:var(--tz-border);
+}
+:global(html[data-theme="dark"]) .feed .storyListHeading{
+  border-color:var(--tz-border);
+}
+:global(html[data-theme="dark"]) .feed .storyList{
+  border-color:var(--tz-border);
+}
+:global(html[data-theme="dark"]) .feed .storyChoice{
+  background:transparent!important;
+  border-color:var(--tz-border)!important;
+  box-shadow:none!important;
+}
+:global(html[data-theme="dark"]) .feed .storyChoice:hover{
+  background:rgba(190,155,220,.08)!important;
+}
+:global(html[data-theme="dark"]) .feed .storyChoiceNumber{
+  color:var(--tz-accent-strong)!important;
+  background:var(--tz-accent-soft)!important;
+  border-color:var(--tz-border)!important;
+}
+:global(html[data-theme="dark"]) .feed .storyChoiceCopy strong{
+  color:var(--tz-text)!important;
+  -webkit-text-fill-color:var(--tz-text)!important;
+}
+:global(html[data-theme="dark"]) .feed .storyChoiceCopy small,
+:global(html[data-theme="dark"]) .feed .storyChoiceArrow{
+  color:var(--tz-muted)!important;
+  -webkit-text-fill-color:var(--tz-muted)!important;
+}
+:global(html[data-theme="dark"]) .feed .topicFallback{
+  border-color:var(--tz-border);
+  color:var(--tz-muted)!important;
+  -webkit-text-fill-color:var(--tz-muted)!important;
+}
+@media(max-width:760px){
+  .storyList{grid-template-columns:minmax(0,1fr);gap:0}
+  .storyChoice{padding:14px 1px}
+  .storyChoiceCopy strong{font-size:14px}
+  .storyChoiceArrow{font-size:9px}
+}
+@media(max-width:640px){
+  .expanded{padding:16px}
+  .storyListHeading{align-items:flex-start;gap:9px}
+  .storyListHeading strong{font-size:18px}
+  .storyChoice{grid-template-columns:28px minmax(0,1fr) auto;gap:9px}
+  .storyChoiceNumber{width:26px;height:26px}
+  .storyChoiceArrow{grid-column:auto;justify-self:end;align-self:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .storyChoice{transition:none}
+}
