@@ -1081,7 +1081,7 @@ body .app-layout .reference-activity-composer-form:focus-within > .field-help {
   color: var(--tz-muted);
 }
 
-body .app-layout .reference-activity-composer-form:focus-within > .composer-guidance {
+body .app-layout .reference-activity-composer-form:focus-within > .composer-safety-note {
   grid-row: 3;
   padding: 8px 10px;
   border: 1px solid rgba(160, 137, 184, .24);
@@ -1098,7 +1098,7 @@ body .app-layout .reference-activity-composer-form:focus-within > .composer-phot
   line-height: 1.4;
 }
 
-html[data-theme="dark"] body .app-layout .reference-activity-composer-form:focus-within > .composer-guidance {
+html[data-theme="dark"] body .app-layout .reference-activity-composer-form:focus-within > .composer-safety-note {
   border-color: rgba(209, 190, 233, .2);
   background: rgba(27, 21, 39, .3);
   color: #d8cce5;
