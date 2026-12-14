@@ -65,6 +65,9 @@ jobs:
       - name: Test progressive Home opportunity loading
         run: node --test tests/home-progressive-loading.test.mjs
 
+      - name: Test progressive Home member discovery
+        run: npm run test:home-discovery-progressive
+
       - name: Test reference GUI accessibility and responsive contracts
         run: npm run test:reference-gui
 
