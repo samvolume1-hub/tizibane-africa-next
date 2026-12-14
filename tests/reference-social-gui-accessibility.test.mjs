@@ -264,11 +264,20 @@ test("My Profile remains reachable without a sidebar profile card", () => {
   assert.ok(navigation.includes("mobileNavigationItems.map"));
 });
 test("post composer contains no explanatory or safety helper copy and keeps native browser spellcheck", () => {
-  assert.match(home, /spellCheck=\{true\}/);
-  assert.doesNotMatch(home, /Spelling suggestions are available|never silently autocorrects|Keep personal information safe and report anything concerning|composer-guidance|post-caption-help/);
-  assert.match(home, /<textarea id="post-body" name="body"/);
-  assert.match(home, /className="field-help composer-photo-help"/);
-  assert.match(layoutCss, /composer-photo-help[\s\S]*?grid-row:\s*4/);
+  assert.doesNotMatch(home, /Spelling suggestions are available|never silently autocorrects|Keep personal information safe and report anything concerning|composer-guidance|post-caption-help|Aim for 1 MB per photo/);
+  assert.match(home, /<PostCaptionField\s*\/>/);
+  const captionField = readFileSync(resolve(root, "src/components/post-caption-field.tsx"), "utf8");
+  assert.match(captionField, /<textarea[\s\S]*?id="post-body"[\s\S]*?name="body"/);
+  assert.ok(captionField.includes("maxLength={4000}"));
+  assert.match(captionField, /value\.length >= 3500/);
+  assert.match(captionField, /value\.length >= 3800/);
+  assert.match(captionField, /is-near-limit/);
+  assert.match(captionField, /is-limit/);
+  assert.match(captionField, /\{value\.length\}\/4000/);
+  assert.match(captionField, /spellCheck=\{true\}/);
+  const uploadForm = readFileSync(resolve(root, "src/components/compressed-image-form.tsx"), "utf8");
+  assert.doesNotMatch(uploadForm, /Photos are checked and optimized before upload|selected ·/);
+  assert.match(uploadForm, /\{message && <p className="image-compression-status"/);
   assert.match(layoutCss, /reference-activity-composer-form[\s\S]*?gap:\s*8px 10px/);
 });
 

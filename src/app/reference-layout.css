@@ -1013,6 +1013,47 @@ body .app-layout .reference-activity-composer-form textarea::placeholder {
   opacity: 1;
 }
 
+body .app-layout .reference-activity-composer-form .post-caption-field {
+  display: contents;
+}
+
+body .app-layout .reference-activity-composer-form .post-character-count {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: end;
+  margin: -3px 5px 0 0;
+  color: var(--tz-muted);
+  font: 500 10px/1.2 Inter, sans-serif;
+  font-variant-numeric: tabular-nums;
+  transition: color .18s ease;
+}
+
+body .app-layout .reference-activity-composer-form .post-character-count.is-near-limit {
+  color: #956126;
+  font-weight: 650;
+}
+
+body .app-layout .reference-activity-composer-form .post-character-count.is-limit {
+  color: #a13c55;
+  font-weight: 750;
+}
+
+html[data-theme="dark"] body .app-layout .reference-activity-composer-form .post-character-count.is-near-limit {
+  color: #f0c27b;
+}
+
+html[data-theme="dark"] body .app-layout .reference-activity-composer-form .post-character-count.is-limit {
+  color: #ff9caf;
+}
+
+body .app-layout .reference-activity-composer-form:focus-within {
+  grid-template-rows: auto auto auto;
+}
+
+body .app-layout .reference-activity-composer-form:focus-within .post-character-count {
+  grid-row: 2;
+}
+
 body .app-layout .reference-activity-composer-form .composer-bottom {
   grid-column: 2;
   grid-row: 1;
@@ -1064,7 +1105,7 @@ body .app-layout .reference-activity-composer-form:focus-within textarea {
 
 body .app-layout .reference-activity-composer-form:focus-within .composer-bottom {
   grid-column: 1;
-  grid-row: 2;
+  grid-row: 3;
   justify-content: space-between;
 }
 
@@ -1081,12 +1122,6 @@ body .app-layout .reference-activity-composer-form:focus-within > .field-help {
   color: var(--tz-muted);
 }
 
-
-body .app-layout .reference-activity-composer-form:focus-within > .composer-photo-help {
-  grid-row: 4;
-  font-size: 9px;
-  line-height: 1.4;
-}
 
 
 html[data-theme="dark"] body .app-layout .community-home-page .home-composer {

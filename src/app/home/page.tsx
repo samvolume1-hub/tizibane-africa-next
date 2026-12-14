@@ -10,6 +10,7 @@ import { PendingIconButton } from "@/components/pending-icon-button";
 import { PostReactionPicker } from "@/components/post-reaction-picker";
 import { MemberDiscoveryRail } from "@/components/member-discovery-rail";
 import { CompressedImageForm } from "@/components/compressed-image-form";
+import { PostCaptionField } from "@/components/post-caption-field";
 import styles from "./post-more-menu.module.css";
 import dashboardStyles from "./bolt-dashboard.module.css";
 import { filterDiscoveryPeople, rankDiscoveryPeople, rankDiscoveryPosts } from "@/lib/member-discovery";
@@ -465,7 +466,7 @@ export default async function Home({
             </div>
             <CompressedImageForm action={createPost} className="reference-activity-composer-form">
               <label className="eyebrow post-caption-label" htmlFor="post-body">Caption</label>
-              <textarea id="post-body" name="body" placeholder="Share something with your community..." maxLength={3000} spellCheck={true} />
+              <PostCaptionField />
               <div className="composer-bottom">
                 <div className="composer-options">
                   <label className="photo-picker" htmlFor="post-photo" aria-label="Upload photo" title="Upload photo"><span aria-hidden="true">＋</span><span>Upload photo</span></label>
@@ -478,7 +479,6 @@ export default async function Home({
                 </div>
                 <button className="btn btn-primary" type="submit">Share update</button>
               </div>
-              <p className="field-help composer-photo-help">Aim for 1 MB per photo · 2 MB max.</p>
             </CompressedImageForm>
           </section>
           {params.posted && <div className="notice" role="status">{params.posted === "photo" ? "Your photo and post have been uploaded, saved and shared with your selected audience." : "Your post has been saved and shared with your selected audience."}</div>}

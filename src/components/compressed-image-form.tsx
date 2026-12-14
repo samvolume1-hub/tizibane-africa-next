@@ -88,7 +88,7 @@ function formatSize(bytes: number) {
 
 export function CompressedImageForm({ action, className, confirmMessage, children }: Props) {
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("Photos are checked and optimized before upload.");
+  const [message, setMessage] = useState("");
   const [previews, setPreviews] = useState<Preview[]>([]);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const pendingForm = useRef<HTMLFormElement | null>(null);
@@ -107,7 +107,7 @@ export function CompressedImageForm({ action, className, confirmMessage, childre
     const files = Array.from(target.files ?? []);
     if (!files.length) {
       setPreviews([]);
-      setMessage("Photos are checked and optimized before upload.");
+      setMessage("");
       return;
     }
 
@@ -117,19 +117,7 @@ export function CompressedImageForm({ action, className, confirmMessage, childre
       size: file.size,
     })));
 
-    const total = files.length;
-    const unsupported = files.find((file) => !ALLOWED_TYPES.has(file.type));
-    const overLimit = files.some((file) => file.size > MAX_BYTES);
-    const needsCompression = files.some((file) => file.size > TARGET_BYTES);
-    setMessage(
-      unsupported
-        ? "That file type is not supported. Choose a JPG, PNG or WebP image."
-        : overLimit
-          ? `${total} photo${total === 1 ? "" : "s"} selected. At least one file is over 2 MB. We’ll try to compress it; if it is still over 2 MB, the upload will be stopped and an error will be shown.`
-          : needsCompression
-            ? `${total} photo${total === 1 ? "" : "s"} selected. We’ll optimize them toward 1 MB each before upload.`
-            : `${total} photo${total === 1 ? "" : "s"} selected · ${files.map((file) => formatSize(file.size)).join(", ")}.`,
-    );
+    setMessage("");
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -238,7 +226,7 @@ export function CompressedImageForm({ action, className, confirmMessage, childre
           ))}
         </div>
       )}
-      <p className="image-compression-status" role="status" aria-live="polite">{message}</p>
+      {message && <p className="image-compression-status" role="status" aria-live="polite">{message}</p>}
     </form>
   );
 }
