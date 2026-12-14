@@ -267,8 +267,10 @@ test("post composer contains no explanatory or safety helper copy and keeps nati
   assert.match(home, /spellCheck=\{true\}/);
   assert.doesNotMatch(home, /Spelling suggestions are available|never silently autocorrects|Keep personal information safe and report anything concerning|composer-guidance|post-caption-help/);
   assert.match(home, /<textarea id="post-body" name="body"/);
-  assert.match(home, /className="field-help composer-photo-help"/);
-  assert.match(layoutCss, /composer-photo-help[\s\S]*?grid-row:\s*4/);
+  assert.doesNotMatch(home, /composer-photo-help|Aim for 1 MB per photo|0\s*\/\s*4,?000/);
+  const uploadForm = readFileSync(resolve(root, "src/components/compressed-image-form.tsx"), "utf8");
+  assert.doesNotMatch(uploadForm, /Photos are checked and optimized before upload|selected ·/);
+  assert.match(uploadForm, /\{message && <p className="image-compression-status"/);
   assert.match(layoutCss, /reference-activity-composer-form[\s\S]*?gap:\s*8px 10px/);
 });
 
