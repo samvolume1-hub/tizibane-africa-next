@@ -578,3 +578,23 @@
   .spotlight .officialReviewCard{grid-template-columns:1fr;grid-template-rows:auto 1fr}
   .spotlight .officialReviewArt{aspect-ratio:16/9;min-height:220px}
 }
+
+
+/* Desktop Originals refinement: let the external player lead; keep its editorial
+   details compact. The carousel column and all small-phone rules stay untouched. */
+@media(min-width:761px){
+  .spotlight .officialFeatureCopy{gap:8px;padding:15px clamp(14px,1.8vw,22px)}
+  .spotlight .originalsMediaPanel{gap:5px;margin-bottom:1px}
+  .spotlight .originalsMediaLabel{font-size:8px;letter-spacing:.11em}
+  .spotlight .originalsMediaFrame,
+  .spotlight .originalsArtworkFrame,
+  .spotlight .originalsMediaFallback{aspect-ratio:16/10;min-height:clamp(280px,28vw,360px);border-radius:12px}
+  .spotlight .officialFeatureMeta{gap:6px;font-size:8px;letter-spacing:.05em}
+  .spotlight .officialFeatureMeta b{padding:4px 7px;font-size:8px}
+  .spotlight .officialFeatureMeta time{font-size:9px}
+  .spotlight .officialFeatureCopy h3{font-size:clamp(21px,2.1vw,26px);line-height:1.12}
+  .spotlight .officialFeatureCopy>p{-webkit-line-clamp:3;font-size:11px;line-height:1.45}
+  .spotlight .spotlightShare{gap:6px;margin-top:2px}
+  .spotlight .spotlightShareTrigger{min-height:32px;padding:6px 11px;font-size:10px}
+  .spotlight .officialFeatureLink{min-height:32px;margin-top:0;padding:7px 12px;font-size:10px}
+}

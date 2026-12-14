@@ -373,6 +373,15 @@ test("TIZIBANE Originals uses a permanent adaptive media panel on the right with
   assert.ok(styles.includes("aspect-ratio:16/10;min-height:clamp(210px,24vw,300px)"));
   assert.ok(styles.includes("officialFeatureCopy>p{display:-webkit-box;overflow:hidden;margin:0;color:#3d3147;font-size:12px;font-weight:550;line-height:1.55;"));
   assert.ok(styles.includes("officialReviewCopy>p{display:-webkit-box;overflow:hidden;margin:0;color:#3d3147;font-size:12px;line-height:1.55;"));
+  assert.ok(styles.includes("Desktop Originals refinement: let the external player lead"));
+  assert.ok(styles.includes(".spotlight .officialFeatureCopy{gap:8px;padding:15px clamp(14px,1.8vw,22px)}"));
+  assert.ok(styles.includes(".spotlight .originalsMediaFrame,"));
+  assert.ok(styles.includes("min-height:clamp(280px,28vw,360px)"));
+  assert.ok(styles.includes(".spotlight .officialFeatureCopy>p{-webkit-line-clamp:3;font-size:11px;line-height:1.45}"));
+  assert.ok(styles.includes(".spotlight .spotlightShareTrigger{min-height:32px;padding:6px 11px;font-size:10px}"));
+  assert.match(styles, /@media\(min-width:761px\)[\s\S]*?\.spotlight \.officialFeatureCopy\{gap:8px/);
+  assert.match(styles, /@media\(min-width:761px\)[\s\S]*?\.spotlight \.originalsMediaFrame[\s\S]*?min-height:clamp\(280px,28vw,360px\)/);
+
   const carousel = publishing.slice(publishing.indexOf("function OfficialReviewArtwork"), publishing.indexOf("export function SpotlightCompanyReviews"));
   assert.match(carousel, /review\.image_urls/);
   assert.match(carousel, /officialCarouselTrack/);
