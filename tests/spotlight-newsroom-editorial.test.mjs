@@ -77,7 +77,7 @@ test("the in-app reader preserves editorial title, publisher/date and original-s
   assert.match(component, /reader\.item\.source \|\| "TIZIBANE Spotlight"/);
   assert.match(component, /reader\.item\.articleUrl && <a className=\{styles\.originalSource\}/);
   assert.match(component, /aria-expanded=\{readMore\}/);
-  assert.match(css, /\.readerBody h2\{font-family:"Lora"/);
+  assert.match(css, /\.readerBody h2\{[^}]*font-family:"Lora"/);
   assert.match(css, /\.readerParagraph\{max-width:72ch/);
   assert.match(css, /readerBody h2,.readerParagraph/);
 });
