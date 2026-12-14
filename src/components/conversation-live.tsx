@@ -347,7 +347,7 @@ export function ConversationLive({
           </button>
         )}
         {messages.length === 0 ? (
-          <div className="empty-state message-empty"><div className="empty-symbol">✉</div><h3>Say hello.</h3><p>This is the beginning of your private conversation.</p></div>
+          <div className="empty-state message-empty"><div className="empty-symbol" aria-hidden="true">✉</div><h3>Say hello.</h3><p>Start chatting.</p></div>
         ) : messages.map((message) => {
           const isOwnMessage = message.sender_id === userId;
           const isEditing = editingMessageId === message.id;
