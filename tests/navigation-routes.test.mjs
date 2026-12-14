@@ -186,3 +186,12 @@ test("FUNZONE remains nested under Activity and retains its real Events destinat
   assert.doesNotMatch(dashboard, /<strong>Activities<\/strong>/, "Overview activity summary must stay removed");
   assert.match(groupPage, /MEMBERS ONLY/);
 });
+
+test("Chats back navigation returns to the inbox without auto-selecting the first conversation", () => {
+  const source = readFileSync(resolve(root, "src/app/home/messages/page.tsx"), "utf8");
+  assert.match(source, /const requestedId = params\.conversation;/);
+  assert.match(source, /const activeConversation = requestedId \? conversations\.find\(\(item\) => item\.id === requestedId\) \?\? null : null;/);
+  assert.match(source, /<Link href="\/home\/messages" className="messages-back-to-chats" aria-label="Back to chats">/);
+  assert.match(source, /href=\{"\/home\/messages\?conversation=" \+ conversation\.id\}/);
+  assert.doesNotMatch(source, /conversations\.find\(\(item\) => item\.id === requestedId\) \?\? conversations\[0\]/);
+});

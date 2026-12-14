@@ -72,7 +72,8 @@ export default async function MessagesPage({ searchParams }: { searchParams: Pro
   }
 
   const requestedId = params.conversation;
-  const activeConversation = conversations.find((item) => item.id === requestedId) ?? conversations[0] ?? null;
+  // No conversation query means the inbox/list view. Open a chat only when its ID is explicit.
+  const activeConversation = requestedId ? conversations.find((item) => item.id === requestedId) ?? null : null;
   const activeOtherId = activeConversation ? otherByConversation.get(activeConversation.id) : undefined;
   const activeProfile = activeOtherId ? profileById.get(activeOtherId) : null;
   let activeMessages: Message[] = [];
