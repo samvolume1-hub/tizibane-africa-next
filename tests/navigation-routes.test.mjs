@@ -41,7 +41,7 @@ test("My Profile, Messages and Notifications are independent top-level sidebar l
   assert.match(notificationsBlock, /key: "notifications"/);
   assert.doesNotMatch(notificationsBlock, /children:/);
   assert.match(source, /if \(!item\.children\?\.length\)\s*\{\s*return \(\s*<Link[\s\S]*?href=\{item\.href\}/);
-  assert.match(source, /<Link href="\/home\/profile"[\s\S]*?<Link href="\/home\/messages"[\s\S]*?<Link href="\/home\/notifications"/);
+  assert.match(source, /<Link(?: prefetch=\{false\})? href="\/home\/profile"[\s\S]*?<Link(?: prefetch=\{false\})? href="\/home\/messages"[\s\S]*?<Link(?: prefetch=\{false\})? href="\/home\/notifications"/);
 });
 
 test("navigation gives Activity, Discovery, Groups and Spotlight clear priority", () => {
