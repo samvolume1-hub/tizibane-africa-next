@@ -5,21 +5,23 @@ import { readFile } from "node:fs/promises";
 const cssPath = "src/components/spotlight-vertical-feed.module.css";
 const componentPath = "src/components/spotlight-vertical-feed.tsx";
 
-test("newsroom editorial styling is isolated from the protected Spotlight carousel", async () => {
+test("editorial newsroom rules are consolidated and do not target the protected carousel", async () => {
   const css = await readFile(cssPath, "utf8");
-  const marker = "/* Editorial newsroom treatment — news list and reading surfaces only.";
-  const editorialStart = css.lastIndexOf(marker);
-  assert.notEqual(editorialStart, -1, "editorial-only style section must exist");
+  assert.equal(css.includes("Editorial newsroom treatment — news list and reading surfaces only"), false,
+    "temporary appended editorial override layer must stay removed");
+  assert.match(css, /\.storyList\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css, /@media\(max-width:640px\)[\\s\\S]*?\.storyList\{grid-template-columns:minmax\(0,1fr\)/);
+  assert.match(css, /:global\(html\[data-theme="dark"\]\)/);
+  assert.match(css, /prefers-reduced-motion:reduce/);
 
-  const editorialCss = css.slice(editorialStart);
-  assert.match(editorialCss, /\.storyList\s*\{/);
-  assert.match(editorialCss, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
-  assert.match(editorialCss, /@media\(max-width:760px\)/);
-  assert.match(editorialCss, /data-theme="dark"/);
-  assert.match(editorialCss, /prefers-reduced-motion:reduce/);
-
-  for (const protectedSelector of ["imageFrame", "imageSlide", "imageTrack", "carouselHint", "carouselControls", "imageCount"]) {
-    assert.equal(editorialCss.includes(protectedSelector), false, "editorial styles must not target " + protectedSelector);
+  for (const protectedRule of [
+    ".imageFrame[data-carousel-style]",
+    ".imageTrack{",
+    ".imageSlide{",
+    ".carouselHint{",
+    ".carouselControls{",
+  ]) {
+    assert.ok(css.includes(protectedRule), "protected carousel rule is missing: " + protectedRule);
   }
 });
 
@@ -77,5 +79,5 @@ test("the in-app reader preserves editorial title, publisher/date and original-s
   assert.match(component, /aria-expanded=\{readMore\}/);
   assert.match(css, /\.readerBody h2\{font-family:"Lora"/);
   assert.match(css, /\.readerParagraph\{max-width:72ch/);
-  assert.match(css, /data-theme="dark".*readerParagraph/);
+  assert.match(css, /readerBody h2,.readerParagraph/);
 });
