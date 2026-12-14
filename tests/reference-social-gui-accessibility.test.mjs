@@ -270,7 +270,7 @@ test("post composer keeps browser spellcheck enabled and shows only a concise sa
   assert.doesNotMatch(home, /Spelling suggestions are available|never silently autocorrects/);
   assert.match(home, /className="field-help composer-photo-help"/);
   assert.match(layoutCss, /:focus-within\s*\{[\s\S]*?grid-template-rows:\s*auto auto auto auto/);
-  assert.match(layoutCss, /composer-guidance[\s\S]*?grid-row:\s*3/);
+  assert.match(layoutCss, /composer-safety-note[\s\S]*?grid-row:\s*3/);
   assert.match(layoutCss, /composer-photo-help[\s\S]*?grid-row:\s*4/);
   assert.match(layoutCss, /reference-activity-composer-form[\s\S]*?gap:\s*8px 10px/);
 });
