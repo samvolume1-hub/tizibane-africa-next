@@ -1,0 +1,23 @@
+/* Settings-only text contrast: retain the existing panel surfaces and controls. */
+.settingsText :global(.theme-settings-card),
+.settingsText :global(section[class*="zone"]) {
+  color: #000 !important;
+}
+
+.settingsText :global(.theme-settings-card) :is(h2, h3, p, span, strong, small, label, a, button),
+.settingsText :global(section[class*="zone"]) :is(h2, h3, h4, p, span, strong, small, label, li, summary, details) {
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
+  text-shadow: none !important;
+}
+
+/* Keep the destructive action legible on its red safety button. */
+.settingsText :global(section[class*="zone"]) :global(button[class*="dangerButton"]) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+
+.settingsText :global(section[class*="zone"]) :global(input) {
+  color: #000 !important;
+  -webkit-text-fill-color: #000 !important;
+}
