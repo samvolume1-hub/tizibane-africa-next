@@ -22,6 +22,7 @@ export function CommunityNavigation({ active }: { active: string }) {
   const [memberInitials, setMemberInitials] = useState("TM");
   const [isPlatformAdmin, setIsPlatformAdmin] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [performanceMode, setPerformanceMode] = useState<"full" | "lite">("full");
   const navigationRef = useRef<HTMLElement>(null);
   const moreTriggerRef = useRef<HTMLButtonElement>(null);
 
@@ -32,6 +33,7 @@ export function CommunityNavigation({ active }: { active: string }) {
 
   useEffect(() => {
     setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    setPerformanceMode(document.documentElement.dataset.performance === "lite" ? "lite" : "full");
     let alive = true;
     try {
       const supabase = createClient();
@@ -96,6 +98,17 @@ export function CommunityNavigation({ active }: { active: string }) {
     document.documentElement.dataset.theme = nextTheme;
     window.localStorage.setItem("tizibane-theme", nextTheme);
     setTheme(nextTheme);
+  };
+
+  const togglePerformanceMode = () => {
+    const nextMode = performanceMode === "lite" ? "full" : "lite";
+    document.documentElement.dataset.performance = nextMode;
+    setPerformanceMode(nextMode);
+    try {
+      window.localStorage.setItem("tizibane-performance", nextMode);
+    } catch {
+      // The selection remains active for this visit if browser storage is restricted.
+    }
   };
 
   const isCurrent = (key: string) => {
@@ -178,6 +191,21 @@ export function CommunityNavigation({ active }: { active: string }) {
         </form>
         <div className="tizibane-shell-actions">
           <NotificationBell />
+          <div className="tizibane-shell-performance-control">
+            <button
+              type="button"
+              className="tizibane-shell-theme tizibane-shell-performance"
+              onClick={togglePerformanceMode}
+              aria-label={"Switch to " + (performanceMode === "lite" ? "Full" : "Lite") + " Mode"}
+              aria-pressed={performanceMode === "lite"}
+              title={"Currently using " + (performanceMode === "lite" ? "Lite" : "Full") + " Mode. Switch to " + (performanceMode === "lite" ? "Full" : "Lite") + " Mode"}
+            >
+              <NavigationIcon name={performanceMode === "lite" ? "activity" : "connect"} />
+            </button>
+            <span className="tizibane-shell-performance-label" aria-live="polite">
+              {performanceMode === "lite" ? "LITE MODE" : "FULL MODE"}
+            </span>
+          </div>
           <div className="tizibane-shell-theme-control">
             <button
               type="button"
