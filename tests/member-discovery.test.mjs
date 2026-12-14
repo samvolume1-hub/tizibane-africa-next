@@ -349,3 +349,64 @@ test("Find People styling is isolated in a responsive light/dark CSS module", as
   assert.doesNotMatch(globals, /FIND PEOPLE — focused rebuild/);
   assert.doesNotMatch(globals, /\.people-discovery-page\s*\{/);
 });
+
+
+test("Home-only ranked discovery RPC mirrors the complete JavaScript people score and returns profile data directly", async () => {
+  const migration = await readFile(resolve("supabase/migrations/20261214125000_home_ranked_member_discovery.sql"), "utf8");
+  const sharedMigration = await readFile(resolve("supabase/migrations/20261201142025_smart_discovery_relevance_and_engagement.sql"), "utf8");
+  assert.match(migration, /create or replace function private\\.get_home_member_discovery_ranked_candidates\\(\\)/i);
+  assert.match(migration, /create or replace function public\\.get_home_member_discovery_suggestions\\(\\)/i);
+  assert.match(migration, /security definer/i);
+  assert.match(migration, /security invoker/i);
+  assert.match(migration, /private\\.can_view_profile\\(p\\.id\\)/);
+  assert.match(migration, /private\\.is_blocked_between\\(c\\.id, p\\.id\\)/);
+  assert.match(migration, /f\\.status in \\('accepted'::public\\.friendship_status, 'pending'::public\\.friendship_status\\)/);
+  assert.match(migration, /f\\.follower_id = c\\.id and f\\.followed_id = p\\.id/);
+  assert.match(migration, /mp\\.owner_id = c\\.id and mp\\.member_id = p\\.id and mp\\.muted = true/);
+  assert.match(migration, /interests_discoverable/);
+  assert.match(migration, /mutual_connections \\* 8/);
+  assert.match(migration, /count\\(\\*\\)::numeric \\* 5/);
+  assert.match(migration, /count\\(\\*\\)::numeric \\* 2/);
+  assert.match(migration, /then 3 else 0/);
+  assert.match(migration, /least\\([\\s\\S]*?, 6\\) \\* 0\\.5/);
+  assert.match(migration, /display_name collate "en-US-x-icu" asc/i);
+  assert.match(migration, /limit 12/i);
+  assert.match(migration, /avatar_path/);
+  assert.match(migration, /relevance_score/);
+  assert.doesNotMatch(migration.slice(migration.indexOf("create or replace function private.get_home_member_discovery_ranked_candidates"), migration.indexOf("revoke all on function private.get_home_member_discovery_ranked_candidates")), /limit\\s+12/i);
+  assert.match(migration, /revoke all on function private\\.get_home_member_discovery_ranked_candidates\\(\\) from public, anon/i);
+  assert.match(migration, /grant execute on function public\\.get_home_member_discovery_suggestions\\(\\) to authenticated/i);
+  assert.match(sharedMigration, /create or replace function public\\.get_member_discovery_candidates\\(\\)/i);
+  assert.doesNotMatch(sharedMigration, /get_home_member_discovery_suggestions/);
+});
+
+test("people ranking formula handles empty preferences, hidden interests, keyword matches, repeated words, location and the top-12 boundary", () => {
+  const emptyContext = { interests: [], location: "", bio: "", mutualConnections: new Map() };
+  const emptyCandidate = { id: "empty", display_name: "Empty", bio: "", location: "", discoverable_interests: [] };
+  assert.equal(scoreDiscoveryPerson(emptyCandidate, emptyContext), 0);
+
+  const hiddenInterest = { id: "hidden", display_name: "Hidden", bio: "football football coaching", location: "Kitwe", discoverable_interests: [] };
+  const visibleInterest = { id: "visible", display_name: "Visible", bio: "football football coaching", location: "Kitwe", discoverable_interests: ["Sports"] };
+  const context = { interests: ["Sports"], location: "Kitwe", bio: "football football football coaching coaching coaching music music music", mutualConnections: new Map() };
+  assert.equal(scoreDiscoveryPerson(hiddenInterest, context), 2 + 3);
+  assert.equal(scoreDiscoveryPerson(visibleInterest, context), 5 + 2 + 3 + 3);
+  assert.equal(scoreDiscoveryPerson({ ...visibleInterest, bio: "football football football football football football football football" }, context), 5 + 2 + 3 + 3);
+
+  const equalNames = [
+    { id: "z", display_name: "Alex", bio: "" },
+    { id: "a", display_name: "ALEX", bio: "" },
+  ];
+  const sorted = rankDiscoveryPeople(equalNames, emptyContext);
+  assert.deepEqual(sorted.map((person) => person.id), equalNames.slice().sort((a, b) => a.display_name.localeCompare(b.display_name)).map((person) => person.id));
+
+  const candidates = Array.from({ length: 14 }, (_, index) => ({
+    id: String(index).padStart(2, "0"),
+    display_name: "Member " + index,
+    bio: index === 13 ? "football coach" : "",
+    discoverable_interests: [],
+  }));
+  const ranked = rankDiscoveryPeople(candidates, { interests: ["Sports"] }).slice(0, 12);
+  assert.equal(ranked.length, 12);
+  assert.equal(ranked[0].id, "13");
+  assert.ok(!ranked.some((person) => person.id === "12"));
+});
