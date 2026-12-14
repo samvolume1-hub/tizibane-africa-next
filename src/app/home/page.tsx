@@ -465,8 +465,7 @@ export default async function Home({
             </div>
             <CompressedImageForm action={createPost} className="reference-activity-composer-form">
               <label className="eyebrow post-caption-label" htmlFor="post-body">Caption</label>
-              <textarea id="post-body" name="body" placeholder="Share something with your community..." maxLength={3000} aria-describedby="post-caption-help" />
-              <p className="field-help composer-guidance" id="post-caption-help">Spelling suggestions are available from your browser’s spelling menu. Choose a suggestion when you want one — TIZIBANE never silently autocorrects your words. Keep personal information safe and report anything concerning.</p>
+              <textarea id="post-body" name="body" placeholder="Share something with your community..." maxLength={3000} spellCheck={true} />
               <div className="composer-bottom">
                 <div className="composer-options">
                   <label className="photo-picker" htmlFor="post-photo" aria-label="Upload photo" title="Upload photo"><span aria-hidden="true">＋</span><span>Upload photo</span></label>
