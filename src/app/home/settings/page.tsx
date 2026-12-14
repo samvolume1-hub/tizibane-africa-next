@@ -1,6 +1,7 @@
 import { CommunityNavigation } from "@/components/community-navigation";
 import { ThemeSettings } from "@/components/theme-settings";
 import { AccountDeletionPanel } from "@/components/account-deletion-panel";
+import styles from "./settings-text.module.css";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -18,7 +19,7 @@ export default async function SettingsPage() {
         <header className="topbar">
           <Link href="/home" className="back-link">← Community home</Link>
         </header>
-        <div className="app-content settings-page">
+        <div className={`app-content settings-page ${styles.settingsText}`}>
           <section className="welcome settings-welcome">
             <span className="eyebrow">MAKE TIZIBANE YOURS</span>
             <h1>Settings</h1>
