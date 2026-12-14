@@ -415,7 +415,7 @@ test("authenticated desktop sidebar uses the app theme surface while navigation 
   assert.match(surface, /\.tizibane-sidebar-foot[\s\S]*?border-color: var\(--tz-border\) !important/);
   assert.match(surface, /@media \(max-width: 820px\)[\s\S]*?background: transparent !important/);
   assert.match(styles.slice(styles.indexOf("Purple sidebar button unification")), /background: #402957 !important/);
-  assert.doesNotMatch(styles.slice(styles.indexOf("Purple sidebar button unification")), /linear-gradient\\(/);
+  assert.ok(!styles.slice(styles.indexOf("Purple sidebar button unification")).includes("linear-gradient("));
 });
 
 
