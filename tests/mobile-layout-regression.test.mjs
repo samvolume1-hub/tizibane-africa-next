@@ -43,7 +43,9 @@ test("mobile More keeps the approved flat icon-only treatment without changing d
 
 test("phone landscape keeps the incoming-call alert clear of the unchanged desktop sidebar", () => {
   assert.match(layout, /@media \(orientation: landscape\) and \(max-height: 500px\) and \(pointer: coarse\) and \(min-width: 821px\)/);
-  const landscape = layout.slice(layout.lastIndexOf("@media (orientation: landscape) and (max-height: 500px)"));
+  const landscapeStart = layout.lastIndexOf("@media (orientation: landscape) and (max-height: 500px)");
+  const nextSection = layout.indexOf("\n/*", landscapeStart);
+  const landscape = layout.slice(landscapeStart, nextSection < 0 ? undefined : nextSection);
   assert.match(landscape, /body \.tizibane-incoming-call-notification/);
   assert.match(landscape, /right: max\(12px, env\(safe-area-inset-right, 0px\)\) !important/);
   assert.match(landscape, /bottom: max\(8px, env\(safe-area-inset-bottom, 0px\)\) !important/);
@@ -87,4 +89,19 @@ test("mobile incoming-call alert clears the fixed navigation and device safe are
   assert.ok(!alertRule.includes("bottom: calc(70px"), "fixed guessed offset must be removed");
   assert.ok(alertRule.includes("overflow-y: auto !important"));
   assert.match(mobile, /padding-bottom: calc\(90px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
+});
+
+
+test("compact touch layouts cap glass backdrop blur without changing surface styling or desktop rendering", () => {
+  const start = layout.lastIndexOf("/* Mobile/tablet glass compositing guard.");
+  assert.ok(start >= 0, "mobile/tablet compositing guard must be present at the end of the stylesheet");
+  const guard = layout.slice(start);
+  assert.match(guard, /@media \(max-width: 1366px\) and \(pointer: coarse\)/);
+  assert.match(guard, /-webkit-backdrop-filter: blur\(7px\) saturate\(148%\) !important/);
+  assert.match(guard, /backdrop-filter: blur\(7px\) saturate\(148%\) !important/);
+  assert.match(guard, /html\[data-theme="dark"\][\s\S]*?backdrop-filter: blur\(8px\) saturate\(158%\) !important/);
+  assert.match(guard, /\.post-card[\s\S]*?\.tizibane-mobile-bar/);
+  assert.match(guard, /\.reference-topbar[\s\S]*?\.tizibane-sidebar/);
+  assert.doesNotMatch(guard, /background\s*:|box-shadow\s*:|border\s*:/, "glass fills, shadows and borders must remain unchanged");
+  assert.doesNotMatch(guard, /@media \(min-width: 1025px\)/, "desktop rendering must remain outside this guard");
 });
