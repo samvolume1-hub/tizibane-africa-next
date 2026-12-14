@@ -15,6 +15,7 @@ const paths: Record<string, ReactNode> = {
   stories: <><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></>,
   notifications: <><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></>,
   connect: <><path d="m12 2 2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3L12 2Z"/></>,
+  zap: <path d="m13 2-3 9h7l-6 11 2-9H6l7-11Z"/> ,
   announcements: <><path d="M4 13V8a2 2 0 0 1 2-2h2l10-3v17L8 17H6a2 2 0 0 1-2-2v-2Z"/><path d="m8 17 1.5 4M18 8h3M18 13h3"/></>,
   activity: <><path d="M3 12h4l3-8 4 16 3-8h4"/></>,
   blocked: <><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></>,
