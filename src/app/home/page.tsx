@@ -230,12 +230,6 @@ export default async function Home({
   let interactionHistoryPosts: { id: string; body: string; created_at: string }[] = [];
   if (postIds.length) {
     const interactionHistoryCutoff = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString();
-    const signalBatches = await Promise.all(
-      Array.from({ length: Math.ceil(postIds.length / 500) }, (_, batch) =>
-        supabase.rpc("get_post_discovery_signals", { p_post_ids: postIds.slice(batch * 500, (batch + 1) * 500) }),
-      ),
-    );
-    const signalRows = signalBatches.flatMap((batch) => batch.data ?? []);
     const loadOwnHistory = async (source: "reactions" | "comments") => {
       const rows: { post_id: string; created_at: string }[] = [];
       for (let offset = 0; ; offset += 500) {
@@ -250,10 +244,18 @@ export default async function Home({
         if (batch.length < 500) return { rows, error: false };
       }
     };
-    const [ownReactionHistory, ownCommentHistory] = await Promise.all([
+    // These three reads are independent: run them together rather than making
+    // the member's interaction history wait for aggregate post signals.
+    const [signalBatches, ownReactionHistory, ownCommentHistory] = await Promise.all([
+      Promise.all(
+        Array.from({ length: Math.ceil(postIds.length / 500) }, (_, batch) =>
+          supabase.rpc("get_post_discovery_signals", { p_post_ids: postIds.slice(batch * 500, (batch + 1) * 500) }),
+        ),
+      ),
       loadOwnHistory("reactions"),
       loadOwnHistory("comments"),
     ]);
+    const signalRows = signalBatches.flatMap((batch) => batch.data ?? []);
     if (signalBatches.some((batch) => batch.error) || ownReactionHistory.error || ownCommentHistory.error) {
       interactionLoadError = "Some recommendation activity could not be loaded. Please refresh and try again.";
     }
