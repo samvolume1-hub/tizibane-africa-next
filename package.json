@@ -31,7 +31,8 @@
     "test:spotlight-moderation-layout": "node --test tests/spotlight-moderation-layout.test.mjs",
     "test:mobile-layout": "node --test tests/mobile-layout-regression.test.mjs",
     "test:performance-mode": "node --test tests/performance-mode.test.mjs",
-    "test:spotlight-newsroom": "node --test tests/spotlight-newsroom-editorial.test.mjs"
+    "test:spotlight-newsroom": "node --test tests/spotlight-newsroom-editorial.test.mjs",
+    "test:settings-panel-text": "node --test tests/settings-panel-text.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
