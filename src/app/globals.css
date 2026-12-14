@@ -6458,7 +6458,7 @@ main > .hero .hero-actions > a.btn:not(.btn-primary) {
 .message-empty{padding:18px 8px;min-height:160px}
 .message-empty .empty-symbol{font-size:18px;line-height:1;margin-bottom:7px}
 .message-empty h3{font-size:12px;margin:5px 0 3px}
-.message-empty p{font-size:10px;line-height:1.35;margin:0}
+.message-empty p{font-size:11px;line-height:1.4;margin:0}
 .message-seen-status{margin:0 8px 8px;text-align:right;color:var(--muted);font-size:10px}
 .message-composer-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .message-composer-footer .btn:disabled{opacity:.55;cursor:not-allowed}
