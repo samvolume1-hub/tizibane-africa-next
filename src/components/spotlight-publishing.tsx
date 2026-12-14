@@ -118,6 +118,45 @@ export function SpotlightEmbeddedMedia({ url, title }: { url: string; title: str
   </div>;
 }
 
+
+/**
+ * Permanent media panel for every official TIZIBANE Originals feature.
+ * Uses only the feature's existing source URL and already-uploaded artwork.
+ * It never accepts or uploads audio/video files.
+ */
+export function SpotlightOriginalsMedia({ review }: { review: CompanyReview }) {
+  const source = review.source_url ? embeddedMediaSource(review.source_url) : null;
+  const image = review.image_urls?.[0] ?? null;
+
+  return <section className={styles.originalsMediaPanel} aria-label={`Media for ${review.title}`}>
+    <div className={styles.originalsMediaLabel}>
+      <span>{source?.src ? source.provider + " · IN-APP PLAYER" : image ? "FEATURE ARTWORK" : "TIZIBANE ORIGINALS"}</span>
+      <span aria-hidden="true">✦</span>
+    </div>
+    {source?.src ? <div className={styles.originalsMediaFrame}>
+      <iframe
+        src={source.src}
+        title={`${review.title} — ${source.provider} player`}
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+      />
+    </div> : image ? <div className={styles.originalsArtworkFrame}>
+      <img src={image} alt={`${review.title} — official feature artwork`} loading="lazy" decoding="async"/>
+      <span className={styles.originalsArtworkCaption}>ROYALTY STUDIOS · OFFICIAL</span>
+    </div> : <div className={styles.originalsMediaFallback} aria-label="TIZIBANE Originals artwork placeholder">
+      <span className={styles.originalsFallbackOrbit} aria-hidden="true"/>
+      <span className={styles.originalsFallbackSpark} aria-hidden="true">✦</span>
+      <strong>TIZIBANE</strong>
+      <b>ORIGINALS</b>
+      <small>{source ? "OPEN THE FEATURE LINK TO CONTINUE" : "ROYALTY STUDIOS · OFFICIAL FEATURE"}</small>
+    </div>}
+    {source?.src && <p className={styles.originalsMediaNote}>Playback is provided by {source.provider}. TIZIBANE does not host or upload the media.</p>}
+    {!source?.src && review.source_url && <a className={styles.originalsExternalLink} href={review.source_url} target="_blank" rel="noopener noreferrer">Open supported source ↗</a>}
+  </section>;
+}
+
 function OfficialReviewArtwork({ review, className }: { review: CompanyReview; className: string }) {
   const images = review.image_urls ?? [];
   const [activeIndex, setActiveIndex] = useState(0);
@@ -191,6 +230,7 @@ export function SpotlightCompanyReviews() {
         <article className={styles.officialFeature}>
           <OfficialReviewArtwork review={featured} className={styles.officialFeatureArt}/>
           <div className={styles.officialFeatureCopy}>
+            <SpotlightOriginalsMedia review={featured}/>
             <div className={styles.officialFeatureMeta}><span>{featured.category}</span>{featured.is_pinned && <b>✦ EDITOR'S PICK</b>}{featured.published_at && <time dateTime={featured.published_at}>{new Date(featured.published_at).toLocaleDateString("en-ZM", { day: "numeric", month: "short", year: "numeric" })}</time>}</div>
             <h3>{featured.title}</h3>
             <p>{featured.body}</p>
