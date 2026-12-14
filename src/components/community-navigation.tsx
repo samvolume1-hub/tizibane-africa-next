@@ -108,7 +108,7 @@ export function CommunityNavigation({ active }: { active: string }) {
   const renderNavigationItem = (item: NavigationItem) => {
     if (!item.children?.length) {
       return (
-        <Link
+        <Link prefetch={false}
           key={item.label}
           href={item.href}
           className="tizibane-nav-link"
@@ -145,7 +145,7 @@ export function CommunityNavigation({ active }: { active: string }) {
         {expanded && (
           <div className="tizibane-nav-submenu" id={menuId}>
             {item.children.map((child) => (
-              <Link
+              <Link prefetch={false}
                 key={child.label}
                 href={child.href}
                 aria-current={isCurrent(child.key) ? "page" : undefined}
@@ -164,7 +164,7 @@ export function CommunityNavigation({ active }: { active: string }) {
   return (
     <>
       <header className="tizibane-shell-topbar" aria-label="TIZIBANE toolbar">
-        <Link href="/home" className="tizibane-shell-brand" aria-label="TIZIBANE home">
+        <Link prefetch={false} href="/home" className="tizibane-shell-brand" aria-label="TIZIBANE home">
           <span className="tizibane-shell-brand-mark" aria-hidden="true">T</span>
           <span className="tizibane-shell-brand-copy">
             <strong>TIZIBANE</strong>
@@ -196,7 +196,7 @@ export function CommunityNavigation({ active }: { active: string }) {
       </header>
 
       <aside ref={navigationRef} className="tizibane-sidebar" aria-label="TIZIBANE navigation">
-        <Link href="/home#post-body" className="tizibane-create-post">
+        <Link prefetch={false} href="/home#post-body" className="tizibane-create-post">
           <span aria-hidden="true">＋</span>
           Create a Post
         </Link>
@@ -291,7 +291,7 @@ export function CommunityNavigation({ active }: { active: string }) {
               <span>{item.label}</span>
             </button>
           ) : (
-            <Link
+            <Link prefetch={false}
               key={item.key}
               href={item.href}
               className="tizibane-mobile-link"
@@ -311,12 +311,12 @@ export function CommunityNavigation({ active }: { active: string }) {
               <h2>{group.label}</h2>
               {group.items.map((item) => (
                 <div key={group.label + item.label}>
-                  <Link href={item.href} onClick={() => setMoreOpen(false)}>
+                  <Link prefetch={false} href={item.href} onClick={() => setMoreOpen(false)}>
                     <NavigationIcon name={item.icon} />
                     <span>{item.label}</span>
                   </Link>
                   {item.children?.map((child) => (
-                    <Link key={child.label} href={child.href} onClick={() => setMoreOpen(false)}>
+                    <Link prefetch={false} key={child.label} href={child.href} onClick={() => setMoreOpen(false)}>
                       <NavigationIcon name={child.icon} />
                       <span>{child.label}</span>
                     </Link>
@@ -327,11 +327,11 @@ export function CommunityNavigation({ active }: { active: string }) {
           ))}
           <section className="tizibane-mobile-account-group" aria-label="Account">
             <h2>ACCOUNT</h2>
-            <Link href="/home/profile" onClick={() => setMoreOpen(false)}><NavigationIcon name="profile" /><span>My Profile</span></Link>
-            <Link href="/home/messages" onClick={() => setMoreOpen(false)}><NavigationIcon name="messages" /><span>Messages</span></Link>
-            <Link href="/home/notifications" onClick={() => setMoreOpen(false)}><NavigationIcon name="notifications" /><span>Notifications</span></Link>
-            <Link href="/home/settings" onClick={() => setMoreOpen(false)}><NavigationIcon name="settings" /><span>Settings &amp; Privacy</span></Link>
-            <Link href="/home/blocked" onClick={() => setMoreOpen(false)}><NavigationIcon name="blocked" /><span>Blocked Members</span></Link>
+            <Link prefetch={false} href="/home/profile" onClick={() => setMoreOpen(false)}><NavigationIcon name="profile" /><span>My Profile</span></Link>
+            <Link prefetch={false} href="/home/messages" onClick={() => setMoreOpen(false)}><NavigationIcon name="messages" /><span>Messages</span></Link>
+            <Link prefetch={false} href="/home/notifications" onClick={() => setMoreOpen(false)}><NavigationIcon name="notifications" /><span>Notifications</span></Link>
+            <Link prefetch={false} href="/home/settings" onClick={() => setMoreOpen(false)}><NavigationIcon name="settings" /><span>Settings &amp; Privacy</span></Link>
+            <Link prefetch={false} href="/home/blocked" onClick={() => setMoreOpen(false)}><NavigationIcon name="blocked" /><span>Blocked Members</span></Link>
             <form action={signOut} className="tizibane-account-menu-signout">
               <button type="submit" className="tizibane-signout-button danger">
                 <span aria-hidden="true">↪</span><span>Log out</span>

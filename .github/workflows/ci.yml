@@ -47,6 +47,9 @@ jobs:
       - name: Test navigation destination contract
         run: npm run test:navigation
 
+      - name: Test controlled navigation prefetching
+        run: npm run test:navigation-prefetch
+
       - name: Test notification onboarding persistence and layering
         run: npm run test:push-onboarding
 
