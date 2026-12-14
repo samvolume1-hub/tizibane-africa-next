@@ -608,7 +608,11 @@ test("desktop sidebar destinations share the purple Create a Post button treatme
   const unified = styles.slice(styles.lastIndexOf("Purple sidebar button unification"));
   assert.match(unified, /@media \(min-width: 821px\)/);
   assert.match(unified, /\.tizibane-nav-link,[\s\S]*?\.tizibane-nav-submenu > a/);
-  assert.match(unified, /linear-gradient\(110deg, #9b66a3, #75447f\)/);
+  assert.match(unified, /\.tizibane-create-post\s*\{\s*background: #402957 !important;/);
+  assert.match(unified, /\.tizibane-nav-link,[\s\S]*?background: #402957 !important;/);
+  assert.match(unified, /\[aria-current="page"\][\s\S]*?background: #402957 !important;/);
+  assert.doesNotMatch(unified, /linear-gradient\(/);
+  assert.doesNotMatch(unified, /filter: brightness\(/);
   assert.match(unified, /min-height: 42px !important/);
   assert.match(unified, /border-radius: 12px !important/);
   assert.doesNotMatch(unified, /@media \(max-width:/);
