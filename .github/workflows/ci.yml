@@ -104,6 +104,9 @@ jobs:
       - name: Test cross-app Light Mode palette, typography and layout preservation
         run: npm run test:light-mode
 
+      - name: Test independent Full/Lite performance preference
+        run: npm run test:performance-mode
+
       - name: Set up Deno for the Supabase Edge Function
         uses: denoland/setup-deno@v2
         with:
