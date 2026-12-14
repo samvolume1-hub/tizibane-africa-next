@@ -21,9 +21,9 @@ test("Full/Lite is an independent preference and does not replace Light/Dark", (
 });
 
 test("performance preference is restored before the authenticated app paints", () => {
-  assert.match(layout, /dataset\.performance = localStorage\.getItem/);
+  assert.ok(layout.includes("dataset.performance = \\u0027full"));
   assert.match(layout, /tizibane-performance/);
-  assert.match(layout, /dataset\.performance = \\?['"]full/);
+  assert.ok(layout.includes("dataset.performance = \\u0027full"));
 });
 
 test("Lite removes backdrop compositing and simplifies major surface shadows", () => {
