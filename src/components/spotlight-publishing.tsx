@@ -64,13 +64,13 @@ function embeddedMediaSource(value: string): EmbeddedMediaSource | null {
       const parts = url.pathname.split("/").filter(Boolean);
       const videoIndex = parts.findIndex(part => part === "video");
       const id = videoIndex >= 0 ? parts[videoIndex + 1] : "";
-      if (id && /^\\d{10,25}$/.test(id)) {
+      if (id && /^\d{10,25}$/.test(id)) {
         return { provider: "TikTok", src: `https://www.tiktok.com/player/v1/${id}`, openUrl: url.toString() };
       }
     }
 
     if (isHost("facebook.com") || isHost("fb.watch")) {
-      const isVideoPath = /\\/(videos|reel|reels|watch)\\//i.test(url.pathname) || url.searchParams.has("v") || host === "fb.watch";
+      const isVideoPath = /\/(videos|reel|reels|watch)\//i.test(url.pathname) || url.searchParams.has("v") || host === "fb.watch";
       if (isVideoPath) {
         const embedUrl = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url.toString())}&show_text=0&width=560`;
         return { provider: "Facebook", src: embedUrl, openUrl: url.toString() };
@@ -325,7 +325,8 @@ function CommunitySpotlight({ items, loading, error, onRetry }: { items: Communi
         <span>{item.category}</span><h3>{item.title}</h3>
         {item.image_urls?.length ? <div className={styles.communityPickImages}>{item.image_urls.map((url,index)=><img key={url} src={url} alt={`${item.title} — artwork ${index+1}`} loading="lazy"/> )}</div> : null}
         {item.note && <p>{item.note}</p>}
-        {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <SpotlightEmbeddedMedia url={item.public_url} title={item.title}/>}\n        <ShareSpotlightButton id={item.id} title={item.title} note={item.note}/>
+        {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <SpotlightEmbeddedMedia url={item.public_url} title={item.title}/>}
+        <ShareSpotlightButton id={item.id} title={item.title} note={item.note}/>
       </article>)}</div>}
   </section>;
 }
