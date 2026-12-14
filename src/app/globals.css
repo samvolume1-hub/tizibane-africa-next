@@ -6555,8 +6555,8 @@ main > .hero .hero-actions > a.btn:not(.btn-primary) {
 .app-layout .messages-new-button,.app-layout .messages-start-link {
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   min-height:41px;padding:9px 16px;border:1px solid rgba(255,255,255,.5);
-  border-radius:999px;background:#e5deef;color:#fff!important;
-  -webkit-text-fill-color:#fff!important;font-size:13px;font-weight:800;
+  border-radius:999px;background:#e5deef;color:#111!important;
+  -webkit-text-fill-color:#111!important;font-size:13px;font-weight:800;
   text-decoration:none;box-shadow:0 5px 14px rgba(58,52,65,.18);
   transition:background .18s ease,transform .18s ease,box-shadow .18s ease;
 }
