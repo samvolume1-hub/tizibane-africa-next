@@ -129,9 +129,6 @@ export function SpotlightEmbeddedMedia({ url, title }: { url: string; title: str
           : <span className={styles.providerActionDisabled} aria-disabled="true" title="A channel link is required to subscribe">Subscribe unavailable</span>}
       </> : <a href={source.openUrl} target="_blank" rel="noopener noreferrer">Open on {source.provider} ↗</a>}
     </div>
-    <p className={styles.providerActionNote}>{source.provider === "YouTube"
-      ? "These links open YouTube. Sign in there and confirm the action yourself; TIZIBANE does not like or subscribe on your behalf."
-      : `TIZIBANE only provides the supported ${source.provider} playback and open action. Provider account actions are not available here.`}</p>
   </div>;
 }
 
@@ -315,8 +312,6 @@ export function ShareSpotlightButton({ id, title, note = "", sharePath }: { id: 
 
 function CommunitySpotlight({ items, loading, error, onRetry }: { items: CommunityPick[]; loading: boolean; error: string; onRetry: () => void }) {
   return <section className={styles.communitySpotlight} aria-labelledby="community-spotlight-title">
-    <div className={styles.companyHeading}><div><span className={styles.kicker}>MEMBER WORK · MODERATED</span><h2 id="community-spotlight-title">Community Spotlight</h2></div><span className={styles.companyPill}>Approved submissions</span></div>
-    <p className={styles.companyIntro}>Selected work shared by TIZIBANE members. Every item is checked by the review team before it appears here.</p>
     {loading ? <p className={styles.companyEmpty} role="status">Loading approved community work…</p> :
       error ? <div className={styles.embedUnavailable} role="alert"><strong>Community Spotlight could not be loaded.</strong><span>{error}</span><button type="button" onClick={onRetry}>Try again</button></div> :
       items.length === 0 ? <p className={styles.companyEmpty}>Approved member submissions will appear here.</p> :
