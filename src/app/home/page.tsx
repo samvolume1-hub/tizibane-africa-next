@@ -353,6 +353,7 @@ export default async function Home({
                 interests={discoveryPreferences?.interests ?? []}
                 location={ownProfile?.location ?? ""}
                 bio={ownProfile?.bio ?? ""}
+                mutedPreferencesAvailable={!preferenceResult.error}
               />
             </Suspense>
           </section>
