@@ -13,7 +13,7 @@ const referenceCss = readFileSync(resolve(root, "src/app/reference-layout.css"),
 const navigationIcons = readFileSync(resolve(root, "src/components/navigation-icon.tsx"), "utf8");
 const performanceModeSource = readFileSync(resolve(root, "src/lib/performance-mode.ts"), "utf8");
 
-test("a real button click updates the root DOM mode and selected React state contract", () => {
+test("the toggle handler updates the root DOM mode and selected state", () => {
   const rootElement = { dataset: { theme: "dark", performance: "full" } };
   const values = new Map();
   const storage = {
@@ -62,26 +62,26 @@ test("Full and Lite use distinct icons and expose the selected state accessibly"
 });
 
 test("Lite strips glass layers and visual effects while retaining flat theme surfaces", () => {
-  assert.match(performanceCss, /backdrop-filter:\\s*none !important/);
-  assert.match(performanceCss, /-webkit-backdrop-filter:\\s*none !important/);
-  assert.match(performanceCss, /box-shadow:\\s*none !important/);
-  assert.match(performanceCss, /filter:\\s*none !important/);
-  assert.match(performanceCss, /text-shadow:\\s*none !important/);
-  assert.match(performanceCss, /animation:\\s*none !important/);
-  assert.match(performanceCss, /transition:\\s*none !important/);
-  assert.match(performanceCss, /background-image:\\s*none !important/);
-  assert.match(performanceCss, /--tz-lite-surface:\\s*#fffafd/);
-  assert.match(performanceCss, /--tz-lite-surface:\\s*#192344/);
+  assert.match(performanceCss, /backdrop-filter:\s*none !important/);
+  assert.match(performanceCss, /-webkit-backdrop-filter:\s*none !important/);
+  assert.match(performanceCss, /box-shadow:\s*none !important/);
+  assert.match(performanceCss, /filter:\s*none !important/);
+  assert.match(performanceCss, /text-shadow:\s*none !important/);
+  assert.match(performanceCss, /animation:\s*none !important/);
+  assert.match(performanceCss, /transition:\s*none !important/);
+  assert.match(performanceCss, /background-image:\s*none !important/);
+  assert.match(performanceCss, /--tz-lite-surface:\s*#fffafd/);
+  assert.match(performanceCss, /--tz-lite-surface:\s*#192344/);
   assert.match(performanceCss, /reference-story-spotlight/);
   assert.match(performanceCss, /messages-workspace/);
 });
 
 test("both Light and Dark retain independent Full/Lite selected-state styling", () => {
-  assert.match(performanceCss, /data-theme="dark"[^\n]*data-performance="lite"|data-theme="dark"\]\[data-performance="lite"\]/);
+  assert.match(performanceCss, /data-theme="dark"[^\n]*data-performance="lite"/);
   assert.match(performanceCss, /data-performance-mode="full"/);
   assert.match(performanceCss, /data-performance-mode="lite"/);
-  assert.match(performanceCss, /@media \(max-width: 820px\)/);
-  assert.match(performanceCss, /@media \(max-width: 480px\)/);
+  assert.match(performanceCss, /@media\s*\(max-width:\s*820px\)/);
+  assert.match(performanceCss, /@media\s*\(max-width:\s*480px\)/);
   assert.match(referenceCss, /\.tizibane-shell-actions\s*\{[\s\S]*?display:\s*flex/);
 });
 
