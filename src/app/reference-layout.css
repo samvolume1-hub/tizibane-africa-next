@@ -3764,7 +3764,7 @@ body .app-layout .tizibane-shell-actions .tizibane-shell-theme > svg {
    Keep the approved translucent fills, gradients, borders and shadows; cap only
    backdrop sampling on compact touch devices to avoid repeatedly blurring large
    moving surfaces during scroll. Desktop rendering is deliberately unchanged. */
-@media (max-width: 1024px) and (pointer: coarse) {
+@media (max-width: 1366px) and (pointer: coarse) {
   body .app-layout :is(
     .post-card,.composer,.home-composer,.profile-editor,.person-card,.notification-card,
     .conversation-card,.conversation-heading,.group-card,.event-card,.empty-state,
