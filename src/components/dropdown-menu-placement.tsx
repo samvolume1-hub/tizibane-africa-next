@@ -71,10 +71,10 @@ function resetPlacement(menu: HTMLElement): void {
   delete menu.dataset.viewportPlacement;
 }
 
-function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
+function placeMenu(menu: HTMLElement, appRoot: HTMLElement): boolean {
   if (document.body.classList.contains("tizibane-call-active")) {
     if (ORIGINAL_MENU_STYLES.has(menu)) resetPlacement(menu);
-    return;
+    return false;
   }
 
   const trigger = findTrigger(menu);
@@ -82,11 +82,11 @@ function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
   const triggerOwnedByPortal = Boolean(
     trigger?.closest("[data-portal-menu-panel][data-portal-menu-app-owned=\"true\"]"),
   );
-  if (!appRoot.contains(menu) && (!trigger || (!appRoot.contains(trigger) && !triggerOwnedByPortal))) return;
+  if (!appRoot.contains(menu) && (!trigger || (!appRoot.contains(trigger) && !triggerOwnedByPortal))) return false;
 
   if (!isVisible(menu) || !trigger) {
     resetPlacement(menu);
-    return;
+    return false;
   }
 
   const triggerRect = trigger.getBoundingClientRect();
@@ -142,11 +142,35 @@ function placeMenu(menu: HTMLElement, appRoot: HTMLElement): void {
   menu.style.setProperty("transform", "none", "important");
   menu.style.setProperty("max-height", String(placement.maxHeight) + "px", "important");
   menu.dataset.viewportPlacement = placement.side;
+  return true;
 }
 
 export function DropdownMenuPlacement() {
   useEffect(() => {
     let frame = 0;
+    // Keep a small registry of menus that are actually open. Ordinary page
+    // scrolling should not query or scan the full document.
+    const activeMenus = new Set<HTMLElement>();
+    const refreshActiveMenus = () => {
+      const appRoot = document.querySelector<HTMLElement>(".app-layout");
+      for (const menu of activeMenus) {
+        if (!menu.isConnected) activeMenus.delete(menu);
+      }
+      if (!appRoot) {
+        activeMenus.clear();
+        return;
+      }
+      document.body.querySelectorAll<HTMLElement>(MENU_SELECTOR).forEach((menu) => {
+        const trigger = findTrigger(menu);
+        const triggerOwnedByPortal = Boolean(
+          trigger?.closest("[data-portal-menu-panel][data-portal-menu-app-owned=\\"true\\"]"),
+        );
+        const belongsToApp = appRoot.contains(menu) ||
+          Boolean(trigger && (appRoot.contains(trigger) || triggerOwnedByPortal));
+        if (belongsToApp && trigger && isVisible(menu)) activeMenus.add(menu);
+        else activeMenus.delete(menu);
+      });
+    };
     const update = () => {
       frame = 0;
       if (document.body.classList.contains("tizibane-call-active")) {
@@ -155,13 +179,19 @@ export function DropdownMenuPlacement() {
       const appRoot = document.querySelector<HTMLElement>(".app-layout");
       if (!appRoot) {
         document.body.querySelectorAll<HTMLElement>(".tz-menu-viewport-positioned").forEach(resetPlacement);
+        activeMenus.clear();
         return;
       }
-      document.body.querySelectorAll<HTMLElement>(MENU_SELECTOR).forEach((menu) => placeMenu(menu, appRoot));
+      for (const menu of activeMenus) {
+        if (!placeMenu(menu, appRoot)) activeMenus.delete(menu);
+      }
     };
     const schedule = () => {
       if (frame) return;
       frame = window.requestAnimationFrame(update);
+    };
+    const scheduleForActiveMenus = () => {
+      if (activeMenus.size > 0) schedule();
     };
 
     const MENU_TRIGGER_SELECTOR = [
@@ -197,7 +227,9 @@ export function DropdownMenuPlacement() {
     // Ignore unrelated app-wide class and content mutations. The previous
     // observer scheduled a full document menu scan for nearly every UI update.
     const observer = new MutationObserver((mutations) => {
-      if (mutations.some(isMenuRelatedMutation)) schedule();
+      if (!mutations.some(isMenuRelatedMutation)) return;
+      refreshActiveMenus();
+      schedule();
     });
     observer.observe(document.body, {
       subtree: true,
@@ -208,18 +240,19 @@ export function DropdownMenuPlacement() {
       ],
     });
 
-    document.addEventListener("scroll", schedule, true);
+    document.addEventListener("scroll", scheduleForActiveMenus, true);
     window.addEventListener("resize", schedule);
     window.visualViewport?.addEventListener("resize", schedule);
-    window.visualViewport?.addEventListener("scroll", schedule);
+    window.visualViewport?.addEventListener("scroll", scheduleForActiveMenus);
+    refreshActiveMenus();
     schedule();
 
     return () => {
       observer.disconnect();
-      document.removeEventListener("scroll", schedule, true);
+      document.removeEventListener("scroll", scheduleForActiveMenus, true);
       window.removeEventListener("resize", schedule);
       window.visualViewport?.removeEventListener("resize", schedule);
-      window.visualViewport?.removeEventListener("scroll", schedule);
+      window.visualViewport?.removeEventListener("scroll", scheduleForActiveMenus);
       if (frame) window.cancelAnimationFrame(frame);
       document.body.querySelectorAll<HTMLElement>(".tz-menu-viewport-positioned").forEach(resetPlacement);
     };
