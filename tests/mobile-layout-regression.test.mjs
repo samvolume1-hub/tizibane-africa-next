@@ -43,7 +43,9 @@ test("mobile More keeps the approved flat icon-only treatment without changing d
 
 test("phone landscape keeps the incoming-call alert clear of the unchanged desktop sidebar", () => {
   assert.match(layout, /@media \(orientation: landscape\) and \(max-height: 500px\) and \(pointer: coarse\) and \(min-width: 821px\)/);
-  const landscape = layout.slice(layout.lastIndexOf("@media (orientation: landscape) and (max-height: 500px)"));
+  const landscapeStart = layout.lastIndexOf("@media (orientation: landscape) and (max-height: 500px)");
+  const nextSection = layout.indexOf("\n/*", landscapeStart);
+  const landscape = layout.slice(landscapeStart, nextSection < 0 ? undefined : nextSection);
   assert.match(landscape, /body \.tizibane-incoming-call-notification/);
   assert.match(landscape, /right: max\(12px, env\(safe-area-inset-right, 0px\)\) !important/);
   assert.match(landscape, /bottom: max\(8px, env\(safe-area-inset-bottom, 0px\)\) !important/);
