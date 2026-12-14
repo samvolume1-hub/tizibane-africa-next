@@ -399,7 +399,7 @@ test("Profile cover keeps photography dominant and identity overlay compact acro
   assert.doesNotMatch(coverFix, /padding: 8px 13px !important|border-radius: 12px !important|rgba\(18, 22, 51, \.60\)/);
   assert.match(coverFix, /@media \(max-width: 820px\)[\s\S]*?height: 190px !important/);
   assert.match(coverFix, /@media \(max-width: 540px\)[\s\S]*?height: 176px !important/);
-  assert.match(coverFix, /rgba\(18, 22, 51, \.60\)/);
+  assert.match(coverFix, /background: rgba\(22, 25, 43, \.20\) !important/);
 });
 
 
