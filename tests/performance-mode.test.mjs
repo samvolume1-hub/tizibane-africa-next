@@ -21,7 +21,7 @@ test("Full/Lite is an independent preference and does not replace Light/Dark", (
 });
 
 test("performance preference is restored before the authenticated app paints", () => {
-  assert.ok(layout.includes("dataset.performance = \\u0027full"));
+  assert.ok(layout.includes("dataset.performance = localStorage.getItem"));
   assert.match(layout, /tizibane-performance/);
   assert.ok(layout.includes("dataset.performance = \\u0027full"));
 });
