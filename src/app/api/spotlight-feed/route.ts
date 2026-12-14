@@ -88,8 +88,9 @@ async function readTopic(topic: (typeof spotlightTopics)[number]) {
   ]);
   const primaryResults = [...directResults, googleResult];
   const primaryItems = primaryResults.flatMap((result) => result.items);
+  const diagnosticNow = Date.now();
   const primaryRelevant = primaryItems.filter((item) => isRelevantSpotlightStory(topic.id, item));
-  const primaryRecent = primaryRelevant.filter(isRecentSpotlightStory);
+  const primaryRecent = primaryRelevant.filter((item) => isRecentSpotlightStory(item, diagnosticNow));
   // Only contact the secondary search provider when primary publishers yield no usable current stories.
   const fallbackResults = primaryRecent.length === 0
     ? [await fetchProvider({ name: "Bing News", url: bingUrl })]
@@ -97,11 +98,22 @@ async function readTopic(topic: (typeof spotlightTopics)[number]) {
   const allResults = [...primaryResults, ...fallbackResults];
   const rawItems = [...primaryItems, ...fallbackResults.flatMap((result) => result.items)];
   const relevant = rawItems.filter((item) => isRelevantSpotlightStory(topic.id, item));
-  const recent = relevant.filter(isRecentSpotlightStory);
+  const recent = relevant.filter((item) => isRecentSpotlightStory(item, diagnosticNow));
   const items = deduplicateSpotlightStories(recent);
   const usableProviders = allResults.filter((result) => result.ok).length;
   console.info("[spotlight-feed] topic summary", {
     topic: topic.id,
+    serverNow: new Date(diagnosticNow).toISOString(),
+    dateCandidates: relevant.slice(0, 8).map((item) => {
+      const timestamp = item.publishedAt ? Date.parse(item.publishedAt) : Number.NaN;
+      return {
+        source: item.source,
+        publishedAt: item.publishedAt.slice(0, 100),
+        parsedAt: Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : null,
+        ageHours: Number.isFinite(timestamp) ? Math.round((diagnosticNow - timestamp) / 3_600_000) : null,
+        recent: isRecentSpotlightStory(item, diagnosticNow),
+      };
+    }),
     providersAttempted: allResults.length,
     providersWithStories: usableProviders,
     parsed: rawItems.length,
