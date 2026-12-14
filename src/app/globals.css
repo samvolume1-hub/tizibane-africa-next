@@ -8372,3 +8372,19 @@ body .app-layout.profile-page .social-profile-tabs a:focus-visible {
   padding: 0 6px;
   overflow: visible;
 }
+
+
+/* Messages: keep the soft grey glass controls, with crisp black iconography. */
+.app-layout .messages-workspace-live .message-call-button,
+.app-layout .messages-workspace-live .message-action-trigger {
+  color: #17151b !important;
+  -webkit-text-fill-color: #17151b !important;
+}
+.app-layout .messages-workspace-live .message-call-button svg {
+  fill: none !important;
+  stroke: #17151b !important;
+}
+.app-layout .messages-workspace-live .message-action-trigger span {
+  color: #17151b !important;
+  -webkit-text-fill-color: #17151b !important;
+}
