@@ -35,7 +35,7 @@
 @media (max-width: 600px) { .theme-settings-card { padding: 17px; } .theme-choice-group { grid-template-columns: 1fr; } }
 
 /* Keep the Light/Dark choices as selectable cards rather than inheriting the app's global action-button treatment. */
-.app-layout .app-content .theme-choice-button {
+.app-layout .app-content:not(.settings-page) .theme-choice-button {
   border: 1px solid #d9cfdf !important;
   background: #ffffff !important;
   color: #302d35 !important;
@@ -43,23 +43,23 @@
   box-shadow: none !important;
   transform: none !important;
 }
-.app-layout .app-content .theme-choice-button.is-selected {
+.app-layout .app-content:not(.settings-page) .theme-choice-button.is-selected {
   border: 2px solid #d9cfdf !important;
   background: #e5deef !important;
 }
-html[data-theme="dark"] .app-layout .app-content .theme-choice-button {
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) .theme-choice-button {
   border-color: #d9cfdf !important;
   background: #f4edf3 !important;
   color: #9581a7 !important;
 }
-html[data-theme="dark"] .app-layout .app-content .theme-choice-button.is-selected {
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) .theme-choice-button.is-selected {
   border-color: #d9cfdf !important;
   background: #f4edf3 !important;
 }
 
 
 /* Dark-mode contrast repair: inbox and community activity. */
-html[data-theme="dark"] .app-layout .app-content.messages-page {
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page).messages-page {
   color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .messages-titlebar,
@@ -158,7 +158,7 @@ html[data-theme="dark"] .app-layout .topbar :is(.muted,.back-link) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
 }
-html[data-theme="dark"] .app-layout .app-content :is(.field label,.field small,.field-help,
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) :is(.field label,.field small,.field-help,
 .image-compression-status,.composer-bottom small,.composer-options small,.post-meta,
 .post-date,.post-time,.notification-copy span,.message-composer small,.message-composer p) {
   color: #9581a7 !important;
@@ -339,49 +339,49 @@ html[data-theme="dark"] .app-layout .premium-content :is(.premium-pricing-note,.
    Light Mode remains the default. */
 
 /* Core hierarchy: primary copy, supporting copy, links and form guidance. */
-html[data-theme="dark"] .app-layout .app-content :is(h1,h2,h3,h4):not(:where(#tizibane-spotlight-page *)),
-html[data-theme="dark"] .app-layout .app-content :is(.post-author strong,.person-identity strong,.section-title-row strong):not(:where(#tizibane-spotlight-page *)) {
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) :is(h1,h2,h3,h4):not(:where(#tizibane-spotlight-page *)),
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) :is(.post-author strong,.person-identity strong,.section-title-row strong):not(:where(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
-html[data-theme="dark"] .app-layout .app-content :is(p,li,label,small,time,dt,dd,legend,.muted,.field-help,.eyebrow,.back-link,.form-hint,.helper-text,.empty-state p):not(:where(#tizibane-spotlight-page *)) {
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) :is(p,li,label,small,time,dt,dd,legend,.muted,.field-help,.eyebrow,.back-link,.form-hint,.helper-text,.empty-state p):not(:where(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
-html[data-theme="dark"] .app-layout .app-content :is(.muted,.field-help,.form-hint,.helper-text,.post-meta,.post-date,.post-time,.eyebrow,.event-meta,.event-kicker,.story-expiry,.conversation-time,.notification-copy span):not(:where(#tizibane-spotlight-page *)) {
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) :is(.muted,.field-help,.form-hint,.helper-text,.post-meta,.post-date,.post-time,.eyebrow,.event-meta,.event-kicker,.story-expiry,.conversation-time,.notification-copy span):not(:where(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
-html[data-theme="dark"] .app-layout .app-content a:not(.btn):not([class*="button"]):not(:where(#tizibane-spotlight-page *)) {
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) a:not(.btn):not([class*="button"]):not(:where(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-html[data-theme="dark"] .app-layout .app-content :is(input,select,textarea):not(:where(#tizibane-spotlight-page *)) {
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) :is(input,select,textarea):not(:where(#tizibane-spotlight-page *)) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   caret-color: #9581a7 !important;
   opacity: 1 !important;
 }
-html[data-theme="dark"] .app-layout .app-content :is(input,select,textarea):not(:where(#tizibane-spotlight-page *))::placeholder {
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) :is(input,select,textarea):not(:where(#tizibane-spotlight-page *))::placeholder {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
-html[data-theme="dark"] .app-layout .app-content :is(input,select,textarea):disabled:not(:where(#tizibane-spotlight-page *)) {
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) :is(input,select,textarea):disabled:not(:where(#tizibane-spotlight-page *)) {
   color: #d0c4da !important;
   -webkit-text-fill-color: #d0c4da !important;
   opacity: 1 !important;
 }
 
 /* HOME — composer guidance, audience labels, announcement and feed metadata. */
-html[data-theme="dark"] .app-layout .app-content.community-home-page :is(
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page).community-home-page :is(
   .home-composer-heading,.home-section-kicker,.post-caption-label,.composer-options,
   .composer-bottom,.photo-picker,.home-announcement-copy,.home-announcement-preview,
   .home-pinned-label,.post-author,.post-body,.post-interactions,.feed-heading
@@ -390,21 +390,21 @@ html[data-theme="dark"] .app-layout .app-content.community-home-page :is(
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
-html[data-theme="dark"] .app-layout .app-content.community-home-page .composer :is(
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page).community-home-page .composer :is(
   .field-help,.composer-options small,.composer-bottom small,.image-compression-status
 ) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
-html[data-theme="dark"] .app-layout .app-content.community-home-page .composer :is(input,textarea,select)::placeholder {
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page).community-home-page .composer :is(input,textarea,select)::placeholder {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
 
 /* MY PROFILE — identity copy, field labels, helper text and photo actions. */
-html[data-theme="dark"] .app-layout .app-content .profile-editor :is(
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) .profile-editor :is(
   h1,h2,h3,p,span,strong,label,small,.field-help,.muted,
   .profile-preview,.profile-form,.profile-image-controls
 ) {
@@ -412,13 +412,13 @@ html[data-theme="dark"] .app-layout .app-content .profile-editor :is(
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
-html[data-theme="dark"] .app-layout .app-content .profile-editor :is(
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) .profile-editor :is(
   .profile-preview span,.field-help,.profile-form .field small
 ) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
 }
-html[data-theme="dark"] .app-layout .app-content .profile-editor :is(
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) .profile-editor :is(
   .profile-remove-confirm,.profile-remove-confirm summary,.profile-remove-form button
 ) {
   color: #9581a7 !important;
@@ -442,7 +442,7 @@ html[data-theme="dark"] .app-layout.events-page .app-content :is(
 }
 
 /* STORIES — composer instructions, audience controls, captions and expiry details. */
-html[data-theme="dark"] .app-layout .app-content.community-stories-page :is(
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page).community-stories-page :is(
   .welcome,.story-composer,.story-create-form,.story-card,.story-card-heading,
   .story-author,.story-caption,.story-expiry,.feed-heading,.empty-state
 ) :is(h1,h2,h3,p,span,strong,small,label,time) {
@@ -450,7 +450,7 @@ html[data-theme="dark"] .app-layout .app-content.community-stories-page :is(
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
-html[data-theme="dark"] .app-layout .app-content.community-stories-page :is(
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page).community-stories-page :is(
   .field-help,.story-expiry,.composer-options small,.composer-bottom small
 ) {
   color: #9581a7 !important;
@@ -499,7 +499,7 @@ html[data-theme="dark"] .app-layout .messages-page .message-composer :is(input,t
 }
 
 /* GROUPS — category labels, group summaries, member states and create-form copy. */
-html[data-theme="dark"] .app-layout .app-content :is(
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) :is(
   .group-card,.request-row,.groups-discovery-toolbar,.groups-search-label,
   .groups-category-chips,.group-welcome,.group-composer,.empty-state,.feed-heading
 ) :is(h1,h2,h3,p,span,strong,small,label,time,li,a) {
@@ -507,7 +507,7 @@ html[data-theme="dark"] .app-layout .app-content :is(
   -webkit-text-fill-color: #9581a7 !important;
   opacity: 1 !important;
 }
-html[data-theme="dark"] .app-layout .app-content :is(
+html[data-theme="dark"] .app-layout .app-content:not(.settings-page) :is(
   .group-meta,.group-category,.group-privacy,.member-state,.request-row span,
   .groups-search-label,.group-composer .field-help
 ) {
