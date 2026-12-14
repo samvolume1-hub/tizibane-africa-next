@@ -1082,12 +1082,6 @@ body .app-layout .reference-activity-composer-form:focus-within > .field-help {
 }
 
 
-body .app-layout .reference-activity-composer-form:focus-within > .composer-photo-help {
-  grid-row: 4;
-  font-size: 9px;
-  line-height: 1.4;
-}
-
 
 html[data-theme="dark"] body .app-layout .community-home-page .home-composer {
   border-color: rgba(207,187,232,.22);
