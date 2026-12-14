@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
+import { readPerformanceMode, togglePerformanceMode } from "../src/lib/performance-mode.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
@@ -10,39 +11,89 @@ const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 const performanceCss = readFileSync(resolve(root, "src/app/performance-mode.css"), "utf8");
 const referenceCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
 const navigationIcons = readFileSync(resolve(root, "src/components/navigation-icon.tsx"), "utf8");
+const performanceModeSource = readFileSync(resolve(root, "src/lib/performance-mode.ts"), "utf8");
 
-test("Full/Lite is an independent preference and does not replace Light/Dark", () => {
-  assert.match(navigation, /useState<"full" \| "lite">\("full"\)/);
-  assert.match(navigation, /tizibane-shell-performance-control/);
-  assert.match(navigation, /tizibane-shell-theme-control/);
-  assert.match(navigation, /togglePerformanceMode/);
-  assert.match(navigation, /tizibane-performance/);
-  assert.match(navigation, /toggleTheme/);
-  assert.match(navigation, /tizibane-theme/);
+test("the toggle handler updates the root DOM mode and selected state", () => {
+  const rootElement = { dataset: { theme: "dark", performance: "full" } };
+  const values = new Map();
+  const storage = {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value),
+  };
+  let currentMode = readPerformanceMode(storage);
+  const button = {
+    listeners: new Map(),
+    addEventListener(type, callback) { this.listeners.set(type, callback); },
+    click() { this.listeners.get("click")?.(); },
+  };
+  button.addEventListener("click", () => {
+    currentMode = togglePerformanceMode(rootElement, storage, currentMode);
+  });
+
+  button.click();
+  assert.equal(rootElement.dataset.performance, "lite");
+  assert.equal(currentMode, "lite");
+  assert.equal(storage.getItem("tizibane-performance"), "lite");
+  assert.equal(rootElement.dataset.theme, "dark", "performance toggle must not change Light/Dark");
+
+  button.click();
+  assert.equal(rootElement.dataset.performance, "full");
+  assert.equal(currentMode, "full");
+  assert.equal(storage.getItem("tizibane-performance"), "full");
+  assert.equal(rootElement.dataset.theme, "dark");
 });
 
-test("performance preference is restored before the authenticated app paints", () => {
-  assert.ok(layout.includes("dataset.performance = localStorage.getItem"));
-  assert.match(layout, /tizibane-performance/);
+test("the selected mode survives a simulated page reload", () => {
+  const values = new Map([["tizibane-performance", "lite"]]);
+  const storage = { getItem: (key) => values.get(key) ?? null };
+  assert.equal(readPerformanceMode(storage), "lite");
+  values.set("tizibane-performance", "full");
+  assert.equal(readPerformanceMode(storage), "full");
+  assert.equal(readPerformanceMode({ getItem: () => null }), "full");
 });
 
-test("Lite removes backdrop compositing and simplifies major surface shadows", () => {
-  assert.match(performanceCss, /html\[data-performance="lite"\]/);
+test("Full and Lite use distinct icons and expose the selected state accessibly", () => {
+  assert.match(navigation, /name=\{performanceMode === "lite" \? "gauge" : "zap"\}/);
+  assert.match(navigation, /data-performance-mode=\{performanceMode\}/);
+  assert.match(navigation, /aria-pressed=\{performanceMode === "lite"\}/);
+  assert.match(navigation, /handlePerformanceModeToggle/);
+  assert.match(navigationIcons, /zap:\s*<path/);
+  assert.match(navigationIcons, /gauge:\s*<>/);
+});
+
+test("Lite strips glass layers and visual effects while retaining flat theme surfaces", () => {
   assert.match(performanceCss, /backdrop-filter:\s*none !important/);
   assert.match(performanceCss, /-webkit-backdrop-filter:\s*none !important/);
-  assert.match(performanceCss, /box-shadow:\s*0 3px 10px/);
+  assert.match(performanceCss, /box-shadow:\s*none !important/);
+  assert.match(performanceCss, /filter:\s*none !important/);
+  assert.match(performanceCss, /text-shadow:\s*none !important/);
+  assert.match(performanceCss, /animation:\s*none !important/);
+  assert.match(performanceCss, /transition:\s*none !important/);
+  assert.match(performanceCss, /background-image:\s*none !important/);
+  assert.match(performanceCss, /--tz-lite-surface:\s*#fffafd/);
+  assert.match(performanceCss, /--tz-lite-surface:\s*#192344/);
+  assert.match(performanceCss, /reference-story-spotlight/);
+  assert.match(performanceCss, /messages-workspace/);
 });
 
-test("Lite styling is scoped to the authenticated app and leaves active Jitsi calls untouched", () => {
+test("both Light and Dark retain independent Full/Lite selected-state styling", () => {
+  assert.match(performanceCss, /data-theme="dark"[^\n]*data-performance="lite"/);
+  assert.match(performanceCss, /data-performance-mode="full"/);
+  assert.match(performanceCss, /data-performance-mode="lite"/);
+  assert.match(performanceCss, /@media\s*\(max-width:\s*820px\)/);
+  assert.match(performanceCss, /@media\s*\(max-width:\s*480px\)/);
+  assert.match(referenceCss, /\.tizibane-shell-actions\s*\{[\s\S]*?display:\s*flex/);
+});
+
+test("the mode is authenticated-app-only and active Jitsi calls are excluded", () => {
   assert.match(performanceCss, /body:not\(\.tizibane-call-active\) \.app-layout/);
   assert.doesNotMatch(performanceCss, /\.tizibane-landing|\.login-page|\.auth-page/);
 });
 
-test("Full/Lite control remains compact and responsive without changing existing topbar geometry", () => {
-  assert.match(performanceCss, /@media \(max-width: 820px\)/);
-  assert.match(performanceCss, /@media \(max-width: 480px\)/);
-  assert.match(referenceCss, /\.tizibane-shell-actions\s*\{[\s\S]*?display:\s*flex/);
-  assert.match(navigation, /aria-pressed=\{performanceMode === "lite"\}/);
-  assert.match(navigation, /NavigationIcon name="zap"/);
-  assert.match(navigationIcons, /zap:\s*<path/);
+test("the preference is restored before paint and remains separate from Light/Dark", () => {
+  assert.ok(layout.includes("dataset.theme = localStorage.getItem"));
+  assert.ok(layout.includes("dataset.performance = localStorage.getItem"));
+  assert.match(layout, /tizibane-performance/);
+  assert.match(navigation, /tizibane-theme/);
+  assert.match(performanceModeSource, /tizibane-performance/);
 });
