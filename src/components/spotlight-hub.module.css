@@ -568,3 +568,15 @@
 :global(html[data-theme="dark"]) .originalsMediaLabel,:global(html[data-theme="dark"]) .originalsExternalLink{color:var(--tz-accent-strong)}
 :global(html[data-theme="dark"]) .originalsMediaNote{color:var(--tz-muted)}
 @media(max-width:560px){.originalsMediaFrame,.originalsArtworkFrame,.originalsMediaFallback{border-radius:11px;min-height:135px}}
+
+
+/* Apply the same left-carousel / right-smart-media structure to every
+   supporting Originals feature, not just the currently pinned feature. */
+.spotlight .officialReviewGrid{grid-template-columns:1fr}
+.spotlight .officialReviewCard{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:1fr}
+.spotlight .officialReviewArt{aspect-ratio:auto;min-height:280px}
+.spotlight .officialReviewCopy{align-content:center}
+@media(max-width:760px){
+  .spotlight .officialReviewCard{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .spotlight .officialReviewArt{aspect-ratio:16/9;min-height:220px}
+}
