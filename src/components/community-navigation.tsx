@@ -9,6 +9,7 @@ import { NavigationIcon } from "@/components/navigation-icon";
 import { NotificationBell } from "@/components/notification-bell";
 import { createClient } from "@/lib/supabase/client";
 import { navigationGroups, mobileNavigationItems, type NavigationItem } from "@/components/navigation-items";
+import { togglePerformanceMode } from "@/lib/performance-mode";
 
 function initialsFromName(name: string) {
   const parts = name.trim().split(/\\s+/).filter(Boolean);
@@ -100,15 +101,9 @@ export function CommunityNavigation({ active }: { active: string }) {
     setTheme(nextTheme);
   };
 
-  const togglePerformanceMode = () => {
-    const nextMode = performanceMode === "lite" ? "full" : "lite";
-    document.documentElement.dataset.performance = nextMode;
+  const handlePerformanceModeToggle = () => {
+    const nextMode = togglePerformanceMode(document.documentElement, window.localStorage, performanceMode);
     setPerformanceMode(nextMode);
-    try {
-      window.localStorage.setItem("tizibane-performance", nextMode);
-    } catch {
-      // The selection remains active for this visit if browser storage is restricted.
-    }
   };
 
   const isCurrent = (key: string) => {
@@ -195,12 +190,13 @@ export function CommunityNavigation({ active }: { active: string }) {
             <button
               type="button"
               className="tizibane-shell-theme tizibane-shell-performance"
-              onClick={togglePerformanceMode}
-              aria-label={"Switch to " + (performanceMode === "lite" ? "Full" : "Lite") + " Mode"}
+              onClick={handlePerformanceModeToggle}
+              aria-label={"Performance mode: " + (performanceMode === "lite" ? "Lite" : "Full") + ". Switch to " + (performanceMode === "lite" ? "Full" : "Lite") + " Mode"}
               aria-pressed={performanceMode === "lite"}
+              data-performance-mode={performanceMode}
               title={"Currently using " + (performanceMode === "lite" ? "Lite" : "Full") + " Mode. Switch to " + (performanceMode === "lite" ? "Full" : "Lite") + " Mode"}
             >
-              <NavigationIcon name="zap" />
+              <NavigationIcon name={performanceMode === "lite" ? "gauge" : "zap"} />
             </button>
             <span className="tizibane-shell-performance-label" aria-live="polite">
               {performanceMode === "lite" ? "LITE MODE" : "FULL MODE"}
