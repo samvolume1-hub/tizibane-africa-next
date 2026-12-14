@@ -532,7 +532,10 @@ test("dropdown placement flips above low triggers and escapes clipped card conta
   assert.ok(placement.includes("document.body.querySelectorAll"));
   assert.ok(placement.includes("appRoot.contains(trigger)"));
   assert.ok(placement.includes("observer.observe(document.body"));
-  assert.ok(placement.includes('addEventListener("scroll", schedule, true)'));
+  assert.ok(placement.includes('addEventListener("scroll", scheduleForActiveMenus, true)'));
+  assert.ok(placement.includes("const activeMenus = new Set<HTMLElement>()"));
+  assert.ok(placement.includes("if (activeMenus.size > 0) schedule()"));
+  assert.ok(placement.includes('visualViewport?.addEventListener("scroll", scheduleForActiveMenus)'));
   assert.ok(placement.includes('addEventListener("resize", schedule)'));
   assert.match(dropdown, /\.tz-menu-viewport-positioned[\s\S]*?position: fixed !important/);
   assert.match(dropdown, /overflow-y: auto !important/);
