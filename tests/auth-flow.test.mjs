@@ -88,7 +88,9 @@ test("login actions retain rich, high-contrast finishes outside authenticated-ap
   const globalStyles = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
   const buttonSystem = readFileSync(new URL("../src/app/global-button-system.css", import.meta.url), "utf8");
   const controlSizing = readFileSync(new URL("../src/app/global-control-sizing.css", import.meta.url), "utf8");
-  const loginFinish = globalStyles.slice(globalStyles.lastIndexOf("/* Login-only action finish"));
+  const loginFinishStart = globalStyles.lastIndexOf("/* Login-only action finish");
+  const messagesStylesStart = globalStyles.indexOf("/* Messages empty state:", loginFinishStart);
+  const loginFinish = globalStyles.slice(loginFinishStart, messagesStylesStart === -1 ? undefined : messagesStylesStart);
 
   assert.match(loginPage, /className="auth-wrap login-page"/);
   assert.match(loginPage, /className="btn btn-primary"[^>]*label="Sign in securely"/);
