@@ -8372,3 +8372,22 @@ body .app-layout.profile-page .social-profile-tabs a:focus-visible {
   padding: 0 6px;
   overflow: visible;
 }
+
+
+/* Messages — use crisp black glyphs on the light call and message-action controls. */
+.app-layout .message-call-button,
+.message-live-panel .message-call-button {
+  color: #111111 !important;
+}
+.app-layout .message-call-button svg,
+.message-live-panel .message-call-button svg {
+  color: #111111 !important;
+  stroke: #111111 !important;
+}
+.app-layout .message-action-trigger,
+.app-layout .message-action-trigger span,
+.message-live-panel .message-action-trigger,
+.message-live-panel .message-action-trigger span {
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+}
