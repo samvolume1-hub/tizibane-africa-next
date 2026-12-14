@@ -370,9 +370,9 @@ test("TIZIBANE Originals uses a permanent adaptive media panel on the right with
   assert.match(publishing, /referrerPolicy="strict-origin-when-cross-origin"/);
   assert.doesNotMatch(publishing, /Playback is provided by|TIZIBANE does not host or upload the media|originalsMediaNote/);
   const styles = await readFile("src/components/spotlight-hub.module.css", "utf8");
-  assert.match(styles, /aspect-ratio:16\\/10;min-height:clamp\\(210px,24vw,300px\\)/);
-  assert.match(styles, /officialFeatureCopy>p\\{[^}]*font-size:12px;[^}]*line-height:1\\.55/);
-  assert.match(styles, /officialReviewCopy>p\\{[^}]*font-size:12px;[^}]*line-height:1\\.55/);
+  assert.ok(styles.includes("aspect-ratio:16/10;min-height:clamp(210px,24vw,300px)"));
+  assert.ok(styles.includes("officialFeatureCopy>p{display:-webkit-box;overflow:hidden;margin:0;color:#3d3147;font-size:12px;font-weight:550;line-height:1.55;"));
+  assert.ok(styles.includes("officialReviewCopy>p{display:-webkit-box;overflow:hidden;margin:0;color:#3d3147;font-size:12px;line-height:1.55;"));
   const carousel = publishing.slice(publishing.indexOf("function OfficialReviewArtwork"), publishing.indexOf("export function SpotlightCompanyReviews"));
   assert.match(carousel, /review\.image_urls/);
   assert.match(carousel, /officialCarouselTrack/);
