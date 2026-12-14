@@ -5,7 +5,7 @@ type HomeGroup = { id: string; name: string; category: string };
 type HomeEvent = { id: string; name: string; category: string; location: string; starts_at: string };
 
 function initialsFromName(name: string | null | undefined): string {
-  const parts = (name ?? "").trim().split(/\\s+/).filter(Boolean);
+  const parts = (name ?? "").trim().split(/\s+/).filter(Boolean);
   return parts.slice(0, 2).map((part) => part[0] ?? "").join("").toUpperCase() || "M";
 }
 
