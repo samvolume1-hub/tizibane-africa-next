@@ -116,3 +116,23 @@ test("report confirmation overlays portal menus without leaking into active call
   assert.match(dropdown, /body:not\(\.tizibane-call-active\) \.report-dialog-backdrop\s*\{[\s\S]*?z-index:\s*13000 !important/);
   assert.match(dropdown, /body\.tizibane-call-active \.report-dialog-backdrop\s*\{[\s\S]*?display:\s*none !important/);
 });
+
+
+test("ordinary scrolling only schedules dropdown positioning when an open menu is tracked", () => {
+  const source = readFileSync(resolve(root, "src/components/dropdown-menu-placement.tsx"), "utf8");
+  assert.match(source, /const activeMenus = new Set<HTMLElement>\(\)/);
+  assert.match(source, /const scheduleForActiveMenus = \(\) => \{\s*if \(activeMenus\.size > 0\) schedule\(\);\s*\}/);
+  assert.match(source, /document\.addEventListener\("scroll", scheduleForActiveMenus, true\)/);
+  assert.match(source, /visualViewport\?\.addEventListener\("scroll", scheduleForActiveMenus\)/);
+  assert.doesNotMatch(source, /document\.addEventListener\("scroll", schedule, true\)/);
+  assert.doesNotMatch(source, /visualViewport\?\.addEventListener\("scroll", schedule\)/);
+});
+
+test("active dropdowns are refreshed on menu mutations and only tracked menus are repositioned", () => {
+  const source = readFileSync(resolve(root, "src/components/dropdown-menu-placement.tsx"), "utf8");
+  assert.match(source, /const refreshActiveMenus = \(\) => \{/);
+  assert.match(source, /if \(!mutations\.some\(isMenuRelatedMutation\)\) return;\s*refreshActiveMenus\(\);\s*schedule\(\);/);
+  assert.match(source, /for \(const menu of activeMenus\) \{\s*if \(!placeMenu\(menu, appRoot\)\) activeMenus\.delete\(menu\);\s*\}/);
+  assert.match(source, /window\.addEventListener\("resize", schedule\)/);
+  assert.match(source, /visualViewport\?\.addEventListener\("resize", schedule\)/);
+});
