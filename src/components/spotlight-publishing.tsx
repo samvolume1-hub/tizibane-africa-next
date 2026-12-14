@@ -60,6 +60,23 @@ function embeddedMediaSource(value: string): EmbeddedMediaSource | null {
       return null;
     }
 
+    if (isHost("tiktok.com")) {
+      const parts = url.pathname.split("/").filter(Boolean);
+      const videoIndex = parts.findIndex(part => part === "video");
+      const id = videoIndex >= 0 ? parts[videoIndex + 1] : "";
+      if (id && /^\\d{10,25}$/.test(id)) {
+        return { provider: "TikTok", src: `https://www.tiktok.com/player/v1/${id}`, openUrl: url.toString() };
+      }
+    }
+
+    if (isHost("facebook.com") || isHost("fb.watch")) {
+      const isVideoPath = /\\/(videos|reel|reels|watch)\\//i.test(url.pathname) || url.searchParams.has("v") || host === "fb.watch";
+      if (isVideoPath) {
+        const embedUrl = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url.toString())}&show_text=0&width=560`;
+        return { provider: "Facebook", src: embedUrl, openUrl: url.toString() };
+      }
+    }
+
     if (isHost("vimeo.com")) {
       const id = url.pathname.split("/").filter(Boolean).find(part => /^\d+$/.test(part));
       if (id) return { provider: "Vimeo", src: `https://player.vimeo.com/video/${id}`, openUrl: `https://vimeo.com/${id}` };
@@ -92,7 +109,7 @@ export function SpotlightEmbeddedMedia({ url, title }: { url: string; title: str
   const source = embeddedMediaSource(url);
   if (!source) return <div className={styles.embedUnavailable} role="note">
     <strong>In-app playback is not available for this link.</strong>
-    <span>For videos and audio, use a supported YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link. Other websites cannot always be displayed inside TIZIBANE.</span>
+    <span>For playback, use a supported YouTube, Facebook, TikTok, Vimeo, Dailymotion, SoundCloud or Spotify link. Snapchat public content requires its official embed code; private or unsupported links open on Snapchat.</span>
   </div>;
   return <div className={styles.embeddedMedia}>
     <div className={styles.embeddedMediaHeader}><span>{source.provider}</span><span>{source.src ? "Plays inside TIZIBANE" : "Open channel on YouTube"}</span></div>
