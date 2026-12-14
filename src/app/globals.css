@@ -8388,3 +8388,21 @@ body .app-layout.profile-page .social-profile-tabs a:focus-visible {
   color: #17151b !important;
   -webkit-text-fill-color: #17151b !important;
 }
+
+
+/* Mobile inbox: use the available viewport instead of stopping after three chat rows.
+   Keep the conversation list as the only scrollable region inside the expanded card. */
+@media (max-width: 760px) {
+  .app-layout .messages-workspace-live:has(.messages-start-hero) .messages-sidebar {
+    min-height: min(680px, max(340px, calc(100dvh - 360px)));
+    max-height: none;
+    overflow: hidden;
+  }
+  .app-layout .messages-workspace-live:has(.messages-start-hero) .conversation-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
