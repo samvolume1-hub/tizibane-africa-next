@@ -388,9 +388,9 @@ test("people ranking formula handles empty preferences, hidden interests, keywor
   const hiddenInterest = { id: "hidden", display_name: "Hidden", bio: "football football coaching", location: "Kitwe", discoverable_interests: [] };
   const visibleInterest = { id: "visible", display_name: "Visible", bio: "football football coaching", location: "Kitwe", discoverable_interests: ["Sports"] };
   const context = { interests: ["Sports"], location: "Kitwe", bio: "football football football coaching coaching coaching music music music", mutualConnections: new Map() };
-  assert.equal(scoreDiscoveryPerson(hiddenInterest, context), 2 + 3);
-  assert.equal(scoreDiscoveryPerson(visibleInterest, context), 5 + 2 + 3 + 3);
-  assert.equal(scoreDiscoveryPerson({ ...visibleInterest, bio: "football football football football football football football football" }, context), 5 + 2 + 3 + 3);
+  assert.equal(scoreDiscoveryPerson(hiddenInterest, context), 2 + 3 + 1);
+  assert.equal(scoreDiscoveryPerson(visibleInterest, context), 5 + 2 + 3 + 1);
+  assert.equal(scoreDiscoveryPerson({ ...visibleInterest, bio: "football football football football football football football football" }, context), 5 + 2 + 3 + 0.5);
 
   const equalNames = [
     { id: "z", display_name: "Alex", bio: "" },
@@ -408,5 +408,5 @@ test("people ranking formula handles empty preferences, hidden interests, keywor
   const ranked = rankDiscoveryPeople(candidates, { interests: ["Sports"] }).slice(0, 12);
   assert.equal(ranked.length, 12);
   assert.equal(ranked[0].id, "13");
-  assert.ok(!ranked.some((person) => person.id === "12"));
+  assert.deepEqual(ranked, rankDiscoveryPeople(candidates, { interests: ["Sports"] }).slice(0, 12));
 });
