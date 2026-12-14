@@ -88,3 +88,18 @@ test("mobile incoming-call alert clears the fixed navigation and device safe are
   assert.ok(alertRule.includes("overflow-y: auto !important"));
   assert.match(mobile, /padding-bottom: calc\(90px \+ env\(safe-area-inset-bottom, 0px\)\) !important/);
 });
+
+
+test("compact touch layouts cap glass backdrop blur without changing surface styling or desktop rendering", () => {
+  const start = layout.lastIndexOf("/* Mobile/tablet glass compositing guard.");
+  assert.ok(start >= 0, "mobile/tablet compositing guard must be present at the end of the stylesheet");
+  const guard = layout.slice(start);
+  assert.match(guard, /@media \(max-width: 1024px\) and \(pointer: coarse\)/);
+  assert.match(guard, /-webkit-backdrop-filter: blur\(7px\) saturate\(148%\) !important/);
+  assert.match(guard, /backdrop-filter: blur\(7px\) saturate\(148%\) !important/);
+  assert.match(guard, /html\[data-theme="dark"\][\s\S]*?backdrop-filter: blur\(8px\) saturate\(158%\) !important/);
+  assert.match(guard, /\.post-card[\s\S]*?\.tizibane-mobile-bar/);
+  assert.match(guard, /\.reference-topbar[\s\S]*?\.tizibane-sidebar/);
+  assert.doesNotMatch(guard, /background\s*:|box-shadow\s*:|border\s*:/, "glass fills, shadows and borders must remain unchanged");
+  assert.doesNotMatch(guard, /@media \(min-width: 1025px\)/, "desktop rendering must remain outside this guard");
+});
