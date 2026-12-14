@@ -8,6 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const css = readFileSync(resolve(root, "src/app/reference-social-gui.css"), "utf8");
 const layoutCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
 const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
+const homeOpportunityRail = readFileSync(resolve(root, "src/components/home-opportunity-rail.tsx"), "utf8");
 const stories = readFileSync(resolve(root, "src/app/home/stories/page.tsx"), "utf8");
 const navigationCss = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
 
@@ -155,11 +156,11 @@ test("landscape navigation changes are scoped to the reference Home layout", () 
 
 
 test("Activity discovery rail keeps concise group and upcoming headings", () => {
-  assert.match(home, /<h2>Groups<\/h2>/);
-  assert.match(home, /featuredGroups\.slice\(0, 3\)/);
-  assert.match(home, /href="\/home\/groups"/);
-  assert.match(home, /<h2>Upcoming<\/h2>/);
-  assert.match(home, /THE TIZIBANE SPIRIT/);
+  assert.match(homeOpportunityRail, /<h2>Groups<\/h2>/);
+  assert.match(homeOpportunityRail, /featuredGroups\.map\(/);
+  assert.match(homeOpportunityRail, /href="\/home\/groups"/);
+  assert.match(homeOpportunityRail, /<h2>Upcoming<\/h2>/);
+  assert.match(homeOpportunityRail, /THE TIZIBANE SPIRIT/);
   assert.doesNotMatch(home, /People you may know/);
 });
 
@@ -231,8 +232,8 @@ test("Home Feed removes the Overview metrics while retaining live community disc
   assert.ok(home.includes("DISCOVER"));
   assert.ok(home.includes('id="community-feed"'));
   assert.ok(home.includes('href="/home/people"'));
-  assert.ok(home.includes('href="/home/groups"'));
-  assert.ok(home.includes('href="/home/events"'));
+  assert.ok(homeOpportunityRail.includes('href="/home/groups"'));
+  assert.ok(homeOpportunityRail.includes('href="/home/events"'));
   assert.equal(home.includes("acceptedConnectionIds.length"), false);
   assert.equal(home.includes("<h2>Overview</h2>"), false);
   assert.ok(home.includes("upcomingEvents.length"));
