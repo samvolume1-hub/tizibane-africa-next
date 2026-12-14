@@ -98,6 +98,9 @@ jobs:
       - name: Test secure account deletion and administrator protections
         run: npm run test:account-deletion
 
+      - name: Test black text across Settings panels
+        run: npm run test:settings-panel-text
+
       - name: Test Member Account Management themes, phone protection and contrast
         run: npm run test:admin-accounts
 
