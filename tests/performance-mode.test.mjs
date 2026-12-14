@@ -9,6 +9,7 @@ const navigation = readFileSync(resolve(root, "src/components/community-navigati
 const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 const performanceCss = readFileSync(resolve(root, "src/app/performance-mode.css"), "utf8");
 const referenceCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+const navigationIcons = readFileSync(resolve(root, "src/components/navigation-icon.tsx"), "utf8");
 
 test("Full/Lite is an independent preference and does not replace Light/Dark", () => {
   assert.match(navigation, /useState<"full" \| "lite">\("full"\)/);
@@ -42,4 +43,6 @@ test("Full/Lite control remains compact and responsive without changing existing
   assert.match(performanceCss, /@media \(max-width: 480px\)/);
   assert.match(referenceCss, /\.tizibane-shell-actions\s*\{[\s\S]*?display:\s*flex/);
   assert.match(navigation, /aria-pressed=\{performanceMode === "lite"\}/);
+  assert.match(navigation, /NavigationIcon name="zap"/);
+  assert.match(navigationIcons, /zap:\s*<path/);
 });
