@@ -263,6 +263,18 @@ test("My Profile remains reachable without a sidebar profile card", () => {
   assert.match(navigation, /className="tizibane-mobile-account-group"/);
   assert.ok(navigation.includes("mobileNavigationItems.map"));
 });
+test("post composer presents concise spelling and safety guidance with an even expanded layout", () => {
+  assert.match(home, /Spelling suggestions are available from your browser’s spelling menu/);
+  assert.match(home, /TIZIBANE never silently autocorrects your words/);
+  assert.match(home, /Keep personal information safe and report anything concerning/);
+  assert.match(home, /className="field-help composer-guidance" id="post-caption-help"/);
+  assert.match(home, /className="field-help composer-photo-help"/);
+  assert.match(layoutCss, /:focus-within\s*\{[\s\S]*?grid-template-rows:\s*auto auto auto auto/);
+  assert.match(layoutCss, /composer-guidance[\s\S]*?grid-row:\s*3/);
+  assert.match(layoutCss, /composer-photo-help[\s\S]*?grid-row:\s*4/);
+  assert.match(layoutCss, /reference-activity-composer-form[\s\S]*?gap:\s*8px 10px/);
+});
+
 test("activity composer reserves enough width for its visible Share update action", () => {
   const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.match(layout, /reference-activity-composer-form\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\) auto !important/);
