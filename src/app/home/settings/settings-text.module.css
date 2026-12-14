@@ -1,23 +1,21 @@
-/* Settings-only text contrast: retain the existing panel surfaces and controls. */
-.settingsText :global(.theme-settings-card),
-.settingsText :global(section[class*="zone"]) {
-  color: #000 !important;
-}
-
-.settingsText :global(.theme-settings-card) :is(h2, h3, p, span, strong, small, label, a, button),
-.settingsText :global(section[class*="zone"]) :is(h2, h3, h4, p, span, strong, small, label, li, summary, details) {
-  color: #000 !important;
-  -webkit-text-fill-color: #000 !important;
+/* Every text-bearing element in the Settings content is pure black in both themes.
+   This intentionally includes nested controls, labels, status copy and notices. */
+.settingsText,
+.settingsText :global(*) {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
   text-shadow: none !important;
 }
 
-/* Keep the destructive action legible on its red safety button. */
-.settingsText :global(section[class*="zone"]) :global(button[class*="dangerButton"]) {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
+.settingsText :global(*)::before,
+.settingsText :global(*)::after {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
 }
 
-.settingsText :global(section[class*="zone"]) :global(input) {
-  color: #000 !important;
-  -webkit-text-fill-color: #000 !important;
+.settingsText :global(input)::placeholder,
+.settingsText :global(textarea)::placeholder {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  opacity: 1;
 }
