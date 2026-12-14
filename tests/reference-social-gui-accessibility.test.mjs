@@ -390,10 +390,13 @@ test("Profile cover keeps photography dominant and identity overlay compact acro
   assert.match(coverFix, /object-fit: cover !important/);
   assert.match(coverFix, /object-position: center 22% !important/);
   assert.match(coverFix, /width: fit-content !important/);
-  assert.match(coverFix, /padding: 8px 13px !important/);
-  assert.match(coverFix, /border-radius: 12px !important/);
-  assert.match(coverFix, /font: 750 clamp\(17px, 2vw, 23px\)\/1\.12 Manrope, sans-serif !important/);
-  assert.match(coverFix, /font: 600 11px\/1\.3 Inter, sans-serif !important/);
+  assert.match(coverFix, /padding: 3px 7px !important/);
+  assert.match(coverFix, /border-radius: 5px !important/);
+  assert.match(coverFix, /background: rgba\(22, 25, 43, \.20\) !important/);
+  assert.match(coverFix, /backdrop-filter: blur\(5px\) saturate\(125%\) !important/);
+  assert.match(coverFix, /font: 650 11\.5px\/1\.05 Inter, sans-serif !important/);
+  assert.match(coverFix, /font: 600 7\.5px\/1\.1 Inter, sans-serif !important/);
+  assert.doesNotMatch(coverFix, /padding: 8px 13px !important|border-radius: 12px !important|rgba\(18, 22, 51, \.60\)/);
   assert.match(coverFix, /@media \(max-width: 820px\)[\s\S]*?height: 190px !important/);
   assert.match(coverFix, /@media \(max-width: 540px\)[\s\S]*?height: 176px !important/);
   assert.match(coverFix, /rgba\(18, 22, 51, \.60\)/);
