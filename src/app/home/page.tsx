@@ -2,6 +2,7 @@ import { CommunityNavigation } from "@/components/community-navigation";
 import Link from "next/link";
 import { Suspense } from "react";
 import { HomeOpportunityRail } from "@/components/home-opportunity-rail";
+import { HomeMemberDiscovery } from "@/components/home-member-discovery";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createPost } from "../auth-actions";
@@ -10,12 +11,11 @@ import { ContentMoreMenu } from "@/components/content-more-menu";
 import { ReportControl } from "./report-control";
 import { PendingIconButton } from "@/components/pending-icon-button";
 import { PostReactionPicker } from "@/components/post-reaction-picker";
-import { MemberDiscoveryRail } from "@/components/member-discovery-rail";
 import { CompressedImageForm } from "@/components/compressed-image-form";
 import { PostCaptionField } from "@/components/post-caption-field";
 import styles from "./post-more-menu.module.css";
 import dashboardStyles from "./bolt-dashboard.module.css";
-import { filterDiscoveryPeople, rankDiscoveryPeople, rankDiscoveryPosts } from "@/lib/member-discovery";
+import { rankDiscoveryPosts } from "@/lib/member-discovery";
 
 type Post = {
   id: string;
@@ -42,8 +42,6 @@ type Reaction = { post_id: string; user_id: string; reaction: string };
 type Comment = { id: string; post_id: string; author_id: string; body: string; created_at: string };
 type HomeActivity = { id: number; actor_id: string | null; event_type: string; target_type: string; target_id: string; created_at: string };
 type HomeStory = { id: string; author_id: string; caption: string; photo_path: string | null; created_at: string; expires_at: string };
-type SuggestedPerson = { id: string; display_name: string; handle: string | null; bio: string | null; location: string | null; avatar_path: string | null; initials: string | null; avatar_color: string | null };
-type NewMember = { id: string; display_name: string | null; avatar_path: string | null; initials: string | null; avatar_color: string | null; created_at: string };
 
 export default async function Home({
   searchParams,
@@ -66,28 +64,18 @@ export default async function Home({
 
   const [
     { data: ownProfile },
-    newMembersResult,
     preferenceResult,
     discoveryPreferencesResult,
     activityPreviewResult,
     storyPreviewResult,
-    discoverySignalsResult,
-    friendshipResult,
-    followResult,
-    blockedPeopleResult,
     groupMembershipResult,
     conversationMembershipResult,
   ] = await Promise.all([
     supabase.from("profiles").select("id,display_name,handle,avatar_path,avatar_color,initials,location,bio").eq("id", user.id).maybeSingle(),
-    supabase.from("profiles").select("id,display_name,avatar_path,initials,avatar_color,created_at").neq("id", user.id).gte("created_at", new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString()).order("created_at", { ascending: false }).limit(60),
     supabase.from("member_preferences").select("member_id").eq("owner_id", user.id).eq("muted", true),
     supabase.from("member_discovery_preferences").select("interests,country").eq("user_id", user.id).maybeSingle(),
     supabase.from("community_activity").select("id,actor_id,event_type,target_type,target_id,created_at").order("created_at", { ascending: false }).limit(12),
     supabase.from("stories").select("id,author_id,caption,photo_path,created_at,expires_at").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(120),
-    supabase.rpc("get_member_discovery_candidates"),
-    supabase.from("friendships").select("requester_id,recipient_id,status").or("requester_id.eq." + user.id + ",recipient_id.eq." + user.id),
-    supabase.from("follows").select("followed_id").eq("follower_id", user.id),
-    supabase.from("blocked_users").select("blocked_id").eq("blocker_id", user.id),
     supabase.from("group_members").select("group_id").eq("user_id", user.id).eq("status", "active"),
     supabase.from("conversation_members").select("conversation_id").eq("user_id", user.id),
   ]);
@@ -96,33 +84,6 @@ export default async function Home({
     ownProfile?.display_name || user.user_metadata?.display_name || user.email?.split("@")[0] || "Member",
   );
   const mutedMemberIds = new Set((preferenceResult.data ?? []).map((row) => row.member_id as string));
-  const blockedIds = new Set((blockedPeopleResult.data ?? []).map((row) => row.blocked_id as string));
-  // The existing profile RLS enforces visibility and mutual block rules; honour mute and block lists too.
-  const newMembers = ((newMembersResult.data ?? []) as NewMember[]).filter((member) => !mutedMemberIds.has(member.id) && !blockedIds.has(member.id)).slice(0, 12);
-  const discoverySignals = (discoverySignalsResult.data ?? []) as { member_id: string; mutual_connections: number; discoverable_interests: string[] }[];
-  const mutualConnectionCounts = new Map(discoverySignals.map((row) => [row.member_id, row.mutual_connections]));
-  const discoverableInterestByMember = new Map(discoverySignals.map((row) => [row.member_id, row.discoverable_interests ?? []]));
-  const discoveryCandidateIds = discoverySignals.map((row) => row.member_id);
-  const candidateProfileBatches = [];
-  if (!discoverySignalsResult.error && discoveryCandidateIds.length) {
-    // Keep profile hydration bounded: four 200-member requests at a time.
-    for (let batchStart = 0; batchStart < discoveryCandidateIds.length; batchStart += 800) {
-      const batchCount = Math.min(4, Math.ceil((discoveryCandidateIds.length - batchStart) / 200));
-      const batchResults = await Promise.all(Array.from({ length: batchCount }, (_, batch) => {
-        const start = batchStart + batch * 200;
-        return supabase.from("profiles").select("id,display_name,handle,bio,location,avatar_path,initials,avatar_color")
-          .in("id", discoveryCandidateIds.slice(start, start + 200));
-      }));
-      candidateProfileBatches.push(...batchResults);
-    }
-  }
-  const candidateProfilesResult = {
-    data: candidateProfileBatches.flatMap((batch) => batch.data ?? []),
-    error: candidateProfileBatches.find((batch) => batch.error)?.error ?? null,
-  };
-  const friendshipRows = (friendshipResult.data ?? []) as { requester_id: string; recipient_id: string; status: string }[];
-  const acceptedConnectionIds = friendshipRows.filter((row) => row.status === "accepted")
-    .map((row) => row.requester_id === user.id ? row.recipient_id : row.requester_id);
   const groupJoinedCount = (groupMembershipResult.data ?? []).length;
   const conversationIds = [...new Set((conversationMembershipResult.data ?? []).map((row) => row.conversation_id as string))];
   let messageCount = 0;
@@ -135,32 +96,6 @@ export default async function Home({
     messageCount = messageCountResult.count ?? 0;
     unreadMessageCount = (unreadMessageResult.data ?? []).reduce((total, row) => total + Number(row.unread_count ?? 0), 0);
   }
-  const pendingConnectionIds = friendshipRows.filter((row) => row.status === "pending")
-    .map((row) => row.requester_id === user.id ? row.recipient_id : row.requester_id);
-  const followedIds = (followResult.data ?? []).map((row) => row.followed_id as string);
-  const excludedSuggestionIds = new Set([
-    ...acceptedConnectionIds, ...pendingConnectionIds, ...followedIds,
-    ...mutedMemberIds, ...blockedIds,
-  ]);
-  const suggestionsAvailable = !discoverySignalsResult.error && !candidateProfilesResult.error
-    && !friendshipResult.error && !followResult.error && !blockedPeopleResult.error && !preferenceResult.error;
-  const suggestedPeople = suggestionsAvailable
-    ? rankDiscoveryPeople(
-        filterDiscoveryPeople(
-          ((candidateProfilesResult.data ?? []) as SuggestedPerson[]).map((person) => ({
-            ...person,
-            discoverable_interests: discoverableInterestByMember.get(person.id) ?? [],
-          })),
-          excludedSuggestionIds,
-        ),
-        {
-          interests: discoveryPreferences?.interests,
-          location: ownProfile?.location,
-          bio: ownProfile?.bio,
-          mutualConnections: mutualConnectionCounts,
-        },
-      ).slice(0, 12)
-    : [];
   const recentActivity = ((activityPreviewResult.data ?? []) as HomeActivity[]).filter((item) => !item.actor_id || !mutedMemberIds.has(item.actor_id));
   // RLS applies the story audience rules; mirror the feed's mute preference here as well.
   const activeStories = ((storyPreviewResult.data ?? []) as HomeStory[])
@@ -322,8 +257,6 @@ export default async function Home({
     ...posts.map((post) => post.author_id),
     ...comments.map((comment) => comment.author_id),
     ...activeStories.map((story) => story.author_id),
-    ...suggestedPeople.map((person) => person.id),
-    ...newMembers.map((person) => person.id),
   ])];
   let profiles: Profile[] = [];
   if (profileIds.length) {
@@ -360,8 +293,6 @@ export default async function Home({
   const imagePaths = [...new Set([
     ...posts.map((post) => post.photo_path),
     ...activeStories.map((story) => story.photo_path),
-    ...suggestedPeople.map((person) => person.avatar_path),
-    ...newMembers.map((person) => person.avatar_path),
     ...profiles.map((profile) => profile.avatar_path),
   ].filter((path): path is string => Boolean(path)))];
   const { data: signedImages } = imagePaths.length
@@ -415,30 +346,16 @@ export default async function Home({
               <div><span className={dashboardStyles.discoveryKicker}>PEOPLE, PLACES & COMMUNITY</span><h2 id="discover-members-title">DISCOVER</h2><p>Meet members and explore everything happening on TIZIBANE.</p></div>
               <Link href="/home/people" className={dashboardStyles.discoveryViewAll}>See all <span aria-hidden="true">→</span></Link>
             </div>
-            <MemberDiscoveryRail members={[
-              ...newMembers.map((member) => ({
-                id: member.id,
-                name: member.display_name?.trim() || "TIZIBANE member",
-                avatarUrl: member.avatar_path ? signedUrlByPath.get(member.avatar_path) ?? null : null,
-                avatarColor: member.avatar_color || "#8064a2",
-                initials: member.initials || initialsFromName(member.display_name),
-                kind: "new" as const,
-              })),
-              ...suggestedPeople.filter((person) => !newMembers.some((member) => member.id === person.id)).map((person) => ({
-                id: person.id,
-                name: person.display_name?.trim() || "TIZIBANE member",
-                avatarUrl: person.avatar_path ? signedUrlByPath.get(person.avatar_path) ?? null : null,
-                avatarColor: person.avatar_color || "#8064a2",
-                initials: person.initials || initialsFromName(person.display_name),
-                kind: "suggested" as const,
-              })),
-            ]} shortcuts={[
-              { href: "/home/connect", label: "SPOTLIGHT", symbol: "✦", detail: "Stories & topics" },
-              { href: "/home/people", label: "EXPLORE", symbol: "⌕", detail: "People & ideas" },
-              { href: "/home/premium", label: "BUSINESS", symbol: "◇", detail: "Business hub" },
-              { href: "/home/groups", label: "GROUPS", symbol: "◎", detail: "Find your people" },
-              { href: "/home/events", label: "FUNZONE", symbol: "✧", detail: "Things to do" },
-            ]} />
+            <Suspense fallback={<div className="reference-rail-empty" role="status">Loading member discoveries…</div>}>
+              <HomeMemberDiscovery
+                userId={user.id}
+                mutedMemberIds={[...mutedMemberIds]}
+                interests={discoveryPreferences?.interests ?? []}
+                location={ownProfile?.location ?? ""}
+                bio={ownProfile?.bio ?? ""}
+                mutedPreferencesAvailable={!preferenceResult.error}
+              />
+            </Suspense>
           </section>
           <div className="reference-home-columns">
             <div className="reference-feed-column">
