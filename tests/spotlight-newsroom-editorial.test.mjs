@@ -10,7 +10,7 @@ test("editorial newsroom rules are consolidated and do not target the protected 
   assert.equal(css.includes("Editorial newsroom treatment — news list and reading surfaces only"), false,
     "temporary appended editorial override layer must stay removed");
   assert.match(css, /\.storyList\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
-  assert.match(css, /@media\(max-width:640px\)[\\s\\S]*?\.storyList\{grid-template-columns:minmax\(0,1fr\)/);
+  assert.match(css, /@media\(max-width:760px\)[\s\S]*?\.storyList\{grid-template-columns:minmax\(0,1fr\)/);
   assert.match(css, /:global\(html\[data-theme="dark"\]\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
 
