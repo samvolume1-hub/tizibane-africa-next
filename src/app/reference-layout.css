@@ -1081,16 +1081,6 @@ body .app-layout .reference-activity-composer-form:focus-within > .field-help {
   color: var(--tz-muted);
 }
 
-body .app-layout .reference-activity-composer-form:focus-within > .composer-guidance {
-  grid-row: 3;
-  padding: 8px 10px;
-  border: 1px solid rgba(160, 137, 184, .24);
-  border-radius: 10px;
-  background: rgba(235, 226, 244, .38);
-  color: #665a75;
-  font: 500 10px/1.5 Inter, sans-serif;
-  overflow-wrap: anywhere;
-}
 
 body .app-layout .reference-activity-composer-form:focus-within > .composer-photo-help {
   grid-row: 4;
@@ -1098,11 +1088,6 @@ body .app-layout .reference-activity-composer-form:focus-within > .composer-phot
   line-height: 1.4;
 }
 
-html[data-theme="dark"] body .app-layout .reference-activity-composer-form:focus-within > .composer-guidance {
-  border-color: rgba(209, 190, 233, .2);
-  background: rgba(27, 21, 39, .3);
-  color: #d8cce5;
-}
 
 html[data-theme="dark"] body .app-layout .community-home-page .home-composer {
   border-color: rgba(207,187,232,.22);
