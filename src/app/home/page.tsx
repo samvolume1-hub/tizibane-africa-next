@@ -1,5 +1,7 @@
 import { CommunityNavigation } from "@/components/community-navigation";
 import Link from "next/link";
+import { Suspense } from "react";
+import { HomeOpportunityRail } from "@/components/home-opportunity-rail";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createPost } from "../auth-actions";
@@ -38,8 +40,6 @@ function initialsFromName(name: string | null | undefined): string {
 
 type Reaction = { post_id: string; user_id: string; reaction: string };
 type Comment = { id: string; post_id: string; author_id: string; body: string; created_at: string };
-type HomeGroup = { id: string; name: string; category: string; description: string; visibility: string };
-type HomeEvent = { id: string; name: string; category: string; location: string; starts_at: string; is_public: boolean };
 type HomeActivity = { id: number; actor_id: string | null; event_type: string; target_type: string; target_id: string; created_at: string };
 type HomeStory = { id: string; author_id: string; caption: string; photo_path: string | null; created_at: string; expires_at: string };
 type SuggestedPerson = { id: string; display_name: string; handle: string | null; bio: string | null; location: string | null; avatar_path: string | null; initials: string | null; avatar_color: string | null };
@@ -69,8 +69,6 @@ export default async function Home({
     newMembersResult,
     preferenceResult,
     discoveryPreferencesResult,
-    groupPreviewResult,
-    eventPreviewResult,
     activityPreviewResult,
     storyPreviewResult,
     discoverySignalsResult,
@@ -84,8 +82,6 @@ export default async function Home({
     supabase.from("profiles").select("id,display_name,avatar_path,initials,avatar_color,created_at").neq("id", user.id).gte("created_at", new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString()).order("created_at", { ascending: false }).limit(60),
     supabase.from("member_preferences").select("member_id").eq("owner_id", user.id).eq("muted", true),
     supabase.from("member_discovery_preferences").select("interests,country").eq("user_id", user.id).maybeSingle(),
-    supabase.from("groups").select("id,name,category,description,visibility").eq("visibility", "public").order("created_at", { ascending: false }).limit(3),
-    supabase.from("events").select("id,name,category,location,starts_at,is_public").eq("is_public", true).gte("ends_at", new Date().toISOString()).order("starts_at", { ascending: true }).limit(2),
     supabase.from("community_activity").select("id,actor_id,event_type,target_type,target_id,created_at").order("created_at", { ascending: false }).limit(12),
     supabase.from("stories").select("id,author_id,caption,photo_path,created_at,expires_at").gt("expires_at", new Date().toISOString()).order("created_at", { ascending: false }).limit(120),
     supabase.rpc("get_member_discovery_candidates"),
@@ -100,7 +96,6 @@ export default async function Home({
     ownProfile?.display_name || user.user_metadata?.display_name || user.email?.split("@")[0] || "Member",
   );
   const mutedMemberIds = new Set((preferenceResult.data ?? []).map((row) => row.member_id as string));
-  const featuredGroups = (groupPreviewResult.data ?? []) as HomeGroup[];
   const blockedIds = new Set((blockedPeopleResult.data ?? []).map((row) => row.blocked_id as string));
   // The existing profile RLS enforces visibility and mutual block rules; honour mute and block lists too.
   const newMembers = ((newMembersResult.data ?? []) as NewMember[]).filter((member) => !mutedMemberIds.has(member.id) && !blockedIds.has(member.id)).slice(0, 12);
@@ -166,7 +161,6 @@ export default async function Home({
         },
       ).slice(0, 12)
     : [];
-  const upcomingEvents = (eventPreviewResult.data ?? []) as HomeEvent[];
   const recentActivity = ((activityPreviewResult.data ?? []) as HomeActivity[]).filter((item) => !item.actor_id || !mutedMemberIds.has(item.actor_id));
   // RLS applies the story audience rules; mirror the feed's mute preference here as well.
   const activeStories = ((storyPreviewResult.data ?? []) as HomeStory[])
@@ -561,42 +555,9 @@ export default async function Home({
 
             </div>
 
-            <aside className="reference-right-rail" aria-label="Discover community opportunities">
-              <section className="reference-rail-card">
-                <div className="reference-rail-heading">
-                  <div><h2>Groups</h2></div>
-                  <span aria-hidden="true" className="reference-rail-sparkle">✧</span>
-                </div>
-                {featuredGroups.length ? featuredGroups.slice(0, 3).map((group) => (
-                  <Link className="reference-suggestion-row" href={"/home/groups/" + group.id} key={group.id}>
-                    <span className="reference-suggestion-icon">{initialsFromName(group.name)}</span>
-                    <span><strong>{group.name}</strong><small>{group.category || "Community group"}</small></span>
-                    <span className="reference-suggestion-arrow" aria-hidden="true">＋</span>
-                  </Link>
-                )) : <p className="reference-rail-empty">No groups yet.</p>}
-                <Link href="/home/groups" className="reference-rail-action">Explore all groups <span aria-hidden="true">→</span></Link>
-              </section>
-              <section className="reference-rail-card">
-                <div className="reference-rail-heading">
-                  <div><h2>Upcoming</h2></div>
-                </div>
-                {upcomingEvents.length ? upcomingEvents.slice(0, 2).map((event) => (
-                  <Link className="reference-event-row" href={"/home/events#event-" + event.id} key={event.id}>
-                    <span className="reference-event-date">
-                      <strong>{new Date(event.starts_at).toLocaleDateString("en-ZM", { day: "2-digit" })}</strong>
-                      <small>{new Date(event.starts_at).toLocaleDateString("en-ZM", { month: "short" }).toUpperCase()}</small>
-                    </span>
-                    <span><strong>{event.name}</strong><small>{[event.category, event.location].filter(Boolean).join(" · ") || "Community opportunity"}</small></span>
-                  </Link>
-                )) : <p className="reference-rail-empty">No upcoming activities.</p>}
-                <Link href="/home/events" className="reference-rail-action">Explore Funzone <span aria-hidden="true">→</span></Link>
-              </section>
-              <section className="reference-community-cta">
-                <span aria-hidden="true">✧</span>
-                <blockquote>“Great communities are built by people who choose to grow together.”</blockquote>
-                <small>THE TIZIBANE SPIRIT</small>
-              </section>
-            </aside>
+            <Suspense fallback={<aside className="reference-right-rail" aria-label="Discover community opportunities"><section className="reference-rail-card"><div className="reference-rail-heading"><h2>Community opportunities</h2></div><p className="reference-rail-empty" role="status">Loading community opportunities…</p></section></aside>}>
+              <HomeOpportunityRail />
+            </Suspense>
           </div>
         </div>
       </section>
