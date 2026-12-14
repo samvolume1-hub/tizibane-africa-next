@@ -268,7 +268,11 @@ test("post composer contains no explanatory or safety helper copy and keeps nati
   assert.match(home, /<PostCaptionField\s*\/>/);
   const captionField = readFileSync(resolve(root, "src/components/post-caption-field.tsx"), "utf8");
   assert.match(captionField, /<textarea[\s\S]*?id="post-body"[\s\S]*?name="body"/);
-  assert.match(captionField, /maxLength=\\{4000\\}/);
+  assert.ok(captionField.includes("maxLength={4000}"));
+  assert.match(captionField, /value\.length >= 3500/);
+  assert.match(captionField, /value\.length >= 3800/);
+  assert.match(captionField, /is-near-limit/);
+  assert.match(captionField, /is-limit/);
   assert.match(captionField, /\{value\.length\}\/4000/);
   assert.match(captionField, /spellCheck=\{true\}/);
   const uploadForm = readFileSync(resolve(root, "src/components/compressed-image-form.tsx"), "utf8");
