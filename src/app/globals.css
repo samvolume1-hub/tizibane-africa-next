@@ -8330,3 +8330,33 @@ body .app-layout.profile-page .social-profile-tabs a:focus-visible {
   cursor: wait;
   filter: saturate(.82);
 }
+
+
+/* Messages empty state: slim, single-line invitation. */
+.app-layout .messages-workspace-live .message-empty {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 0;
+  padding: 8px 12px;
+  text-align: center;
+}
+.app-layout .messages-workspace-live .message-empty .empty-symbol {
+  display: none;
+}
+.app-layout .messages-workspace-live .message-empty h3,
+.app-layout .messages-workspace-live .message-empty p {
+  display: inline;
+  flex: 0 0 auto;
+  margin: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.app-layout .messages-workspace-live .message-empty h3 {
+  font-size: 12px;
+}
+.app-layout .messages-workspace-live .message-empty p {
+  font-size: 11px;
+}

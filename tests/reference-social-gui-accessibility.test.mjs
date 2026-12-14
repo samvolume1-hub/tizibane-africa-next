@@ -791,3 +791,11 @@ test("sidebar source repair leaves public authentication pages and mobile naviga
   assert.ok(layout.includes("@media (max-width: 820px)"));
   assert.ok(layout.includes(".tizibane-mobile-bar"));
 });
+
+test("private conversation empty state is a slim single-line invitation", () => {
+  const conversation = readFileSync(resolve(root, "src/components/conversation-live.tsx"), "utf8");
+  const globalCss = readFileSync(resolve(root, "src/app/globals.css"), "utf8");
+  assert.match(conversation, /<h3>Say hello\.<\/h3><p>Start chatting\.<\/p>/);
+  assert.match(globalCss, /\.app-layout \.messages-workspace-live \.message-empty \{[\s\S]*?flex-direction: row;[\s\S]*?min-height: 0;[\s\S]*?padding: 8px 12px;/);
+  assert.match(globalCss, /\.app-layout \.messages-workspace-live \.message-empty h3,[\s\S]*?white-space: nowrap;/);
+});
