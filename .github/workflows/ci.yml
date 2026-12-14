@@ -86,6 +86,9 @@ jobs:
       - name: Test live feed coverage, fallbacks, parsing and topic relevance for all six Spotlight sections
         run: npm run test:spotlight-feed
 
+      - name: Test editorial news presentation and protect Spotlight carousels
+        run: npm run test:spotlight-newsroom
+
       - name: Test Spotlight publication and upload security
         run: npm run test:spotlight-security
 
