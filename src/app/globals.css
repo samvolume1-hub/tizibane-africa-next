@@ -8360,3 +8360,15 @@ body .app-layout.profile-page .social-profile-tabs a:focus-visible {
 .app-layout .messages-workspace-live .message-empty p {
   font-size: 11px;
 }
+
+
+/* Messages: collapse the empty conversation canvas so the composer sits close below the slim invitation. */
+.app-layout .messages-workspace-live .message-thread:has(.message-empty) {
+  flex: 0 0 auto;
+  min-height: 0;
+  max-height: none;
+  height: auto;
+  margin: 2px 0 4px;
+  padding: 0 6px;
+  overflow: visible;
+}
