@@ -414,7 +414,8 @@ test("authenticated desktop sidebar uses the app theme surface while navigation 
   assert.doesNotMatch(styles, /tizibane-sidebar-profile|tizibane-profile-copy|tizibane-profile-destination|tizibane-profile-menu/);
   assert.match(surface, /\.tizibane-sidebar-foot[\s\S]*?border-color: var\(--tz-border\) !important/);
   assert.match(surface, /@media \(max-width: 820px\)[\s\S]*?background: transparent !important/);
-  assert.match(styles.slice(styles.indexOf("Purple sidebar button unification")), /linear-gradient\(110deg, #9b66a3, #75447f\)/);
+  assert.match(styles.slice(styles.indexOf("Purple sidebar button unification")), /background: #402957 !important/);
+  assert.doesNotMatch(styles.slice(styles.indexOf("Purple sidebar button unification")), /linear-gradient\\(/);
 });
 
 
@@ -749,7 +750,8 @@ test("desktop sidebar theme-surface styles and independent navigation controls s
   assert.ok(themeSidebar.includes("border-right: 1px solid var(--tz-border) !important"));
   assert.ok(themeSidebar.includes("backdrop-filter: blur(18px) saturate(115%) !important"));
   assert.ok(themeSidebar.includes('html[data-theme="dark"]'));
-  assert.ok(purpleButtons.includes("linear-gradient(110deg, #9b66a3, #75447f)"));
+  assert.ok(purpleButtons.includes("background: #402957 !important"));
+  assert.ok(!purpleButtons.includes("linear-gradient("));
   assert.ok(compactButtons.includes("width: fit-content !important"));
   assert.ok(compactButtons.includes(":hover"));
   assert.ok(compactButtons.includes('[aria-current="page"]'));
