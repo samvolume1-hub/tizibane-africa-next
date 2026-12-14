@@ -46,11 +46,11 @@ export async function HomeMemberDiscovery({
   interests: string[];
   location: string;
   bio: string;
+  mutedPreferencesAvailable: boolean;
 }) {
   const supabase = await createClient();
   const [
     newMembersResult,
-    discoveryPreferencesResult,
     discoverySignalsResult,
     friendshipResult,
     followResult,
@@ -60,7 +60,6 @@ export async function HomeMemberDiscovery({
       .neq("id", userId)
       .gte("created_at", new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString())
       .order("created_at", { ascending: false }).limit(60),
-    supabase.from("member_discovery_preferences").select("interests").eq("user_id", userId).maybeSingle(),
     supabase.rpc("get_member_discovery_candidates"),
     supabase.from("friendships").select("requester_id,recipient_id,status")
       .or("requester_id.eq." + userId + ",recipient_id.eq." + userId),
@@ -101,8 +100,9 @@ export async function HomeMemberDiscovery({
   const followedIds = (followResult.data ?? []).map((row) => row.followed_id as string);
   const excludedIds = new Set([...acceptedIds, ...pendingIds, ...followedIds, ...mutedIds, ...blockedIds]);
   const profiles = profileBatches.flatMap((batch) => batch.data ?? []);
-  const recommendationsAvailable = !discoverySignalsResult.error && !profileBatches.some((batch) => batch.error)
-    && !friendshipResult.error && !followResult.error && !blockedPeopleResult.error;
+  const recommendationsAvailable = mutedPreferencesAvailable && !discoverySignalsResult.error
+    && !profileBatches.some((batch) => batch.error) && !friendshipResult.error
+    && !followResult.error && !blockedPeopleResult.error;
   const recommendations = recommendationsAvailable
     ? rankDiscoveryPeople(
         filterDiscoveryPeople(profiles.map((profile) => ({
@@ -110,7 +110,7 @@ export async function HomeMemberDiscovery({
           discoverable_interests: interestsByMember.get(profile.id) ?? [],
         })), excludedIds),
         {
-          interests: discoveryPreferencesResult.data?.interests ?? interests,
+          interests,
           location,
           bio,
           mutualConnections,
