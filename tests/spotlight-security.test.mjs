@@ -368,7 +368,11 @@ test("TIZIBANE Originals uses a permanent adaptive media panel on the right with
   assert.match(publishing, /Snapchat public content requires its official embed code/);
   assert.match(publishing, /loading="lazy"/);
   assert.match(publishing, /referrerPolicy="strict-origin-when-cross-origin"/);
-  assert.match(publishing, /TIZIBANE does not host or upload the media/);
+  assert.doesNotMatch(publishing, /Playback is provided by|TIZIBANE does not host or upload the media|originalsMediaNote/);
+  const styles = await readFile("src/components/spotlight-hub.module.css", "utf8");
+  assert.match(styles, /aspect-ratio:16\\/10;min-height:clamp\\(210px,24vw,300px\\)/);
+  assert.match(styles, /officialFeatureCopy>p\\{[^}]*font-size:12px;[^}]*line-height:1\\.55/);
+  assert.match(styles, /officialReviewCopy>p\\{[^}]*font-size:12px;[^}]*line-height:1\\.55/);
   const carousel = publishing.slice(publishing.indexOf("function OfficialReviewArtwork"), publishing.indexOf("export function SpotlightCompanyReviews"));
   assert.match(carousel, /review\.image_urls/);
   assert.match(carousel, /officialCarouselTrack/);
