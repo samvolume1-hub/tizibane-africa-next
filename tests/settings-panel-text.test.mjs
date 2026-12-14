@@ -6,18 +6,19 @@ const page = readFileSync(new URL("../src/app/home/settings/page.tsx", import.me
 const styles = readFileSync(new URL("../src/app/home/settings/settings-text.module.css", import.meta.url), "utf8");
 const theme = readFileSync(new URL("../src/app/theme.css", import.meta.url), "utf8");
 
-test("the pure-black text treatment is scoped to the Settings content wrapper", () => {
-  assert.match(page, /import styles from "\.\/settings-text\.module\.css"/);
+test("the black text treatment is scoped to the Settings content wrapper", () => {
+  assert.match(page, /import styles from "\\.\/settings-text\\.module\\.css"/);
   assert.match(page, /settings-page \\?\$\{styles\.settingsText\}/);
-  assert.match(styles, /\.settingsText,\s*\.settingsText :global\(\*\)/);
 });
 
-test("all Settings text, including nested controls and pseudo-elements, is pure black", () => {
+test("only Dark Mode forces Settings text, nested controls and pseudo-elements to pure black", () => {
+  assert.match(styles, /html\[data-theme="dark"\] \.settingsText/);
+  assert.match(styles, /html\[data-theme="dark"\] \.settingsText :global\(\*\)/);
   assert.match(styles, /color: #000000 !important/);
   assert.match(styles, /-webkit-text-fill-color: #000000 !important/);
-  assert.match(styles, /\.settingsText :global\(\*\)::before/);
-  assert.match(styles, /\.settingsText :global\(input\)::placeholder/);
-  assert.doesNotMatch(styles, /#fff|#ffffff|white/i);
+  assert.match(styles, /html\[data-theme="dark"\] \.settingsText :global\(\*\)::before/);
+  assert.match(styles, /html\[data-theme="dark"\] \.settingsText :global\(input\)::placeholder/);
+  assert.doesNotMatch(styles, /(^|\n)(?!html\[data-theme="dark"\])[^\n]*\.settingsText/);
 });
 
 test("the text-only treatment does not change panel surfaces or geometry", () => {
