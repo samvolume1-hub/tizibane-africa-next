@@ -16,9 +16,14 @@ export function PostCaptionField() {
         value={value}
         onChange={(event) => setValue(event.target.value)}
       />
-      <span className="post-character-count" aria-live="polite">
-        {value.length}/4000
-      </span>
+      {value.length >= 3500 && (
+        <span
+          className={`post-character-count${value.length >= 4000 ? " is-limit" : value.length >= 3800 ? " is-near-limit" : ""}`}
+          aria-live="polite"
+        >
+          {value.length}/4000
+        </span>
+      )}
     </div>
   );
 }
