@@ -9,7 +9,7 @@ type DiscoverySignal = {
 };
 type DiscoveryProfile = {
   id: string;
-  display_name: string | null;
+  display_name: string;
   handle: string | null;
   bio: string | null;
   location: string | null;
@@ -40,6 +40,7 @@ export async function HomeMemberDiscovery({
   interests,
   location,
   bio,
+  mutedPreferencesAvailable,
 }: {
   userId: string;
   mutedMemberIds: string[];
