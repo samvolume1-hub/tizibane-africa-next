@@ -96,7 +96,7 @@ test("compact touch layouts cap glass backdrop blur without changing surface sty
   const start = layout.lastIndexOf("/* Mobile/tablet glass compositing guard.");
   assert.ok(start >= 0, "mobile/tablet compositing guard must be present at the end of the stylesheet");
   const guard = layout.slice(start);
-  assert.match(guard, /@media \(max-width: 1024px\) and \(pointer: coarse\)/);
+  assert.match(guard, /@media \(max-width: 1366px\) and \(pointer: coarse\)/);
   assert.match(guard, /-webkit-backdrop-filter: blur\(7px\) saturate\(148%\) !important/);
   assert.match(guard, /backdrop-filter: blur\(7px\) saturate\(148%\) !important/);
   assert.match(guard, /html\[data-theme="dark"\][\s\S]*?backdrop-filter: blur\(8px\) saturate\(158%\) !important/);
