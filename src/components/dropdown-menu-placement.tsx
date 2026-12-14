@@ -163,7 +163,7 @@ export function DropdownMenuPlacement() {
       document.body.querySelectorAll<HTMLElement>(MENU_SELECTOR).forEach((menu) => {
         const trigger = findTrigger(menu);
         const triggerOwnedByPortal = Boolean(
-          trigger?.closest("[data-portal-menu-panel][data-portal-menu-app-owned=\\"true\\"]"),
+          trigger?.closest("[data-portal-menu-panel][data-portal-menu-app-owned=\"true\"]"),
         );
         const belongsToApp = appRoot.contains(menu) ||
           Boolean(trigger && (appRoot.contains(trigger) || triggerOwnedByPortal));
