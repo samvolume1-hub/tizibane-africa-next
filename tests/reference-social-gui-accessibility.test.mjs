@@ -263,11 +263,11 @@ test("My Profile remains reachable without a sidebar profile card", () => {
   assert.match(navigation, /className="tizibane-mobile-account-group"/);
   assert.ok(navigation.includes("mobileNavigationItems.map"));
 });
-test("post composer presents concise spelling and safety guidance with an even expanded layout", () => {
-  assert.match(home, /Spelling suggestions are available from your browser’s spelling menu/);
-  assert.match(home, /TIZIBANE never silently autocorrects your words/);
-  assert.match(home, /Keep personal information safe and report anything concerning/);
-  assert.match(home, /className="field-help composer-guidance" id="post-caption-help"/);
+test("post composer keeps browser spellcheck enabled and shows only a concise safety reminder", () => {
+  assert.match(home, /spellCheck=\{true\}/);
+  assert.match(home, /Protect your personal information\. Report anything concerning\./);
+  assert.match(home, /className="field-help composer-safety-note" id="post-caption-help"/);
+  assert.doesNotMatch(home, /Spelling suggestions are available|never silently autocorrects/);
   assert.match(home, /className="field-help composer-photo-help"/);
   assert.match(layoutCss, /:focus-within\s*\{[\s\S]*?grid-template-rows:\s*auto auto auto auto/);
   assert.match(layoutCss, /composer-guidance[\s\S]*?grid-row:\s*3/);
