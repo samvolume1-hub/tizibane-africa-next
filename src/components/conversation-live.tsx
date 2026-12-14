@@ -413,13 +413,14 @@ export function ConversationLive({
             required
           />
           <div className="message-composer-footer">
-            <span className="field-help">{draft.length}/4000</span>
+            {draft.length >= 3500 && (
+              <span className="field-help" aria-live="polite">{draft.length}/4000</span>
+            )}
             <button className="btn btn-primary" type="submit" disabled={!draft.trim() || sending}>
               {sending ? "Sending…" : "Send message"}
             </button>
           </div>
         </form>
-        <p className="field-help">Spelling suggestions are available from your browser’s spelling menu. Choose a suggestion when you want one — TIZIBANE never silently autocorrects your words. Keep personal information safe and report anything concerning.</p>
       </section>
     </section>
   );
