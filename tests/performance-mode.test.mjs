@@ -61,11 +61,17 @@ test("Full and Lite use distinct icons and expose the selected state accessibly"
   assert.match(navigationIcons, /gauge:\s*<>/);
 });
 
-test("Lite removes backdrop compositing and reduces glass surface shadows", () => {
-  assert.match(performanceCss, /html\[data-performance="lite"\]/);
-  assert.match(performanceCss, /backdrop-filter:\s*none !important/);
-  assert.match(performanceCss, /-webkit-backdrop-filter:\s*none !important/);
-  assert.match(performanceCss, /box-shadow:\s*0 3px 10px/);
+test("Lite strips glass layers and visual effects while retaining flat theme surfaces", () => {
+  assert.match(performanceCss, /backdrop-filter:\\s*none !important/);
+  assert.match(performanceCss, /-webkit-backdrop-filter:\\s*none !important/);
+  assert.match(performanceCss, /box-shadow:\\s*none !important/);
+  assert.match(performanceCss, /filter:\\s*none !important/);
+  assert.match(performanceCss, /text-shadow:\\s*none !important/);
+  assert.match(performanceCss, /animation:\\s*none !important/);
+  assert.match(performanceCss, /transition:\\s*none !important/);
+  assert.match(performanceCss, /background-image:\\s*none !important/);
+  assert.match(performanceCss, /--tz-lite-surface:\\s*#fffafd/);
+  assert.match(performanceCss, /--tz-lite-surface:\\s*#192344/);
   assert.match(performanceCss, /reference-story-spotlight/);
   assert.match(performanceCss, /messages-workspace/);
 });
