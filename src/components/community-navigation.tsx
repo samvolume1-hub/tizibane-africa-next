@@ -200,7 +200,7 @@ export function CommunityNavigation({ active }: { active: string }) {
               aria-pressed={performanceMode === "lite"}
               title={"Currently using " + (performanceMode === "lite" ? "Lite" : "Full") + " Mode. Switch to " + (performanceMode === "lite" ? "Full" : "Lite") + " Mode"}
             >
-              <NavigationIcon name={performanceMode === "lite" ? "activity" : "connect"} />
+              <NavigationIcon name="zap" />
             </button>
             <span className="tizibane-shell-performance-label" aria-live="polite">
               {performanceMode === "lite" ? "LITE MODE" : "FULL MODE"}
