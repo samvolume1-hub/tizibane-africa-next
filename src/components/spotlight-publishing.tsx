@@ -169,7 +169,6 @@ export function SpotlightOriginalsMedia({ review }: { review: CompanyReview }) {
       <b>ORIGINALS</b>
       <small>{source ? "OPEN THE FEATURE LINK TO CONTINUE" : "ROYALTY STUDIOS · OFFICIAL FEATURE"}</small>
     </div>}
-    {source?.src && <p className={styles.originalsMediaNote}>Playback is provided by {source.provider}. TIZIBANE does not host or upload the media.</p>}
     {!source?.src && review.source_url && <a className={styles.originalsExternalLink} href={review.source_url} target="_blank" rel="noopener noreferrer">Open supported source ↗</a>}
   </section>;
 }
