@@ -54,7 +54,7 @@ The following completed Messages work is locked:
 - The private-conversation empty state remains a slim, single-line horizontal treatment: “Say hello.” and “Start chatting.”; do not restore the large envelope/vertical empty-state layout or the excessive vertical gap.
 - The composer remains clean: no idle spelling/personal-safety paragraphs and no permanently visible `0/4000` counter. Reveal the counter only near the limit; preserve sending, editing, spellcheck, and the 4,000-character limit.
 - The Choose a Friend action retains its accepted black text and plus glyph on the existing surface.
-- Voice, video, and message-action icons retain their accepted crisp black treatment while preserving button surfaces, dimensions, and behaviour.
+- Messages action-icon colour work is not yet included in the lock: corrective PR #445 is still open and requires its own checks and visual acceptance before it can be marked complete.
 - The mobile inbox/list card uses the available viewport space, with the conversation list independently scrollable when needed (PR #449).
 - Do not alter message delivery, editing, conversation data, privacy, calls, or Realtime behaviour during visual-only changes.
 
@@ -121,7 +121,7 @@ Do not replace real functionality or real member data with mock values, dummy co
 - PR #441 — independent Home interaction-history reads.
 - PR #442 — private Messages composer cleanup and counter behaviour.
 - PR #443 — Chats back navigation to the inbox.
-- PR #444 — Messages action icon treatment.
+- PR #444 — initial Messages action-icon styling; the follow-up correction in open PR #445 is not yet locked or considered complete.
 - PR #447 — Choose a Friend button text contrast.
 - PR #448 — progressive Home opportunity panels.
 - PR #449 — mobile Messages inbox viewport fill.
