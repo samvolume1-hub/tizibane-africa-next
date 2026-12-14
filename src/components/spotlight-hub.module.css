@@ -544,3 +544,39 @@
 :global(html[data-theme="dark"]) .spotlight .spotlightUploadRemove{background:var(--tz-accent-soft);border-color:var(--tz-border);color:var(--tz-text)}
 :global(html[data-theme="dark"]) .spotlight .spotlightUploadRemove:hover{background:var(--tz-surface-raised)}
 @media(prefers-reduced-motion:reduce){.spotlight .cardTrigger:hover .imageFrame img{transform:none}}
+
+
+/* TIZIBANE Originals adaptive media panel — right column only.
+   The left official artwork carousel remains deliberately untouched. */
+.originalsMediaPanel{display:grid;gap:8px;width:100%;min-width:0;margin:0 0 3px}
+.originalsMediaLabel{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#65407e;font-size:9px;font-weight:950;letter-spacing:.13em}
+.originalsMediaLabel>span:last-child{color:#a47b45;font-size:14px}
+.originalsMediaFrame,.originalsArtworkFrame{position:relative;width:100%;aspect-ratio:16/9;min-height:150px;overflow:hidden;border:1px solid #d7c6e2;border-radius:14px;background:#171020;isolation:isolate}
+.originalsMediaFrame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.originalsArtworkFrame img{display:block;width:100%;height:100%;object-fit:cover}
+.originalsArtworkCaption{position:absolute;left:10px;bottom:10px;padding:6px 9px;border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(25,15,34,.72);color:#fff;font-size:8px;font-weight:900;letter-spacing:.12em;backdrop-filter:blur(8px)}
+.originalsMediaFallback{position:relative;display:grid;place-content:center;justify-items:center;gap:7px;aspect-ratio:16/9;min-height:150px;overflow:hidden;padding:18px;border:1px solid #775d8a;border-radius:14px;background:radial-gradient(ellipse at 50% 42%,#765091 0%,#382346 54%,#1d1427 100%);color:#fff;text-align:center}
+.originalsFallbackOrbit{position:absolute;width:58%;aspect-ratio:1;border:1px solid rgba(255,255,255,.22);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 38px rgba(255,255,255,.025)}
+.originalsFallbackSpark{z-index:1;color:#f2d8a2;font-size:27px}
+.originalsMediaFallback strong,.originalsMediaFallback b,.originalsMediaFallback small{position:relative;z-index:1}
+.originalsMediaFallback strong{font-size:clamp(17px,2vw,24px);font-weight:950;letter-spacing:.2em}
+.originalsMediaFallback b{color:#f2d8a2;font-size:11px;letter-spacing:.28em}
+.originalsMediaFallback small{margin-top:5px;color:#f3eaf8;font-size:8px;font-weight:850;letter-spacing:.1em}
+.originalsMediaNote{margin:0;color:#716579;font-size:10px;line-height:1.5}
+.originalsExternalLink{justify-self:start;color:#65407e;font-size:10px;font-weight:850;text-decoration:none}
+.originalsExternalLink:hover{text-decoration:underline}
+:global(html[data-theme="dark"]) .originalsMediaLabel,:global(html[data-theme="dark"]) .originalsExternalLink{color:var(--tz-accent-strong)}
+:global(html[data-theme="dark"]) .originalsMediaNote{color:var(--tz-muted)}
+@media(max-width:560px){.originalsMediaFrame,.originalsArtworkFrame,.originalsMediaFallback{border-radius:11px;min-height:135px}}
+
+
+/* Apply the same left-carousel / right-smart-media structure to every
+   supporting Originals feature, not just the currently pinned feature. */
+.spotlight .officialReviewGrid{grid-template-columns:1fr}
+.spotlight .officialReviewCard{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:1fr}
+.spotlight .officialReviewArt{aspect-ratio:auto;min-height:280px}
+.spotlight .officialReviewCopy{align-content:center}
+@media(max-width:760px){
+  .spotlight .officialReviewCard{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .spotlight .officialReviewArt{aspect-ratio:16/9;min-height:220px}
+}

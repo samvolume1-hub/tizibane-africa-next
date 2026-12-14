@@ -60,6 +60,23 @@ function embeddedMediaSource(value: string): EmbeddedMediaSource | null {
       return null;
     }
 
+    if (isHost("tiktok.com")) {
+      const parts = url.pathname.split("/").filter(Boolean);
+      const videoIndex = parts.findIndex(part => part === "video");
+      const id = videoIndex >= 0 ? parts[videoIndex + 1] : "";
+      if (id && /^\d{10,25}$/.test(id)) {
+        return { provider: "TikTok", src: `https://www.tiktok.com/player/v1/${id}`, openUrl: url.toString() };
+      }
+    }
+
+    if (isHost("facebook.com") || isHost("fb.watch")) {
+      const isVideoPath = /\/(videos|reel|reels|watch)\//i.test(url.pathname) || url.searchParams.has("v") || host === "fb.watch";
+      if (isVideoPath) {
+        const embedUrl = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url.toString())}&show_text=0&width=560`;
+        return { provider: "Facebook", src: embedUrl, openUrl: url.toString() };
+      }
+    }
+
     if (isHost("vimeo.com")) {
       const id = url.pathname.split("/").filter(Boolean).find(part => /^\d+$/.test(part));
       if (id) return { provider: "Vimeo", src: `https://player.vimeo.com/video/${id}`, openUrl: `https://vimeo.com/${id}` };
@@ -92,7 +109,7 @@ export function SpotlightEmbeddedMedia({ url, title }: { url: string; title: str
   const source = embeddedMediaSource(url);
   if (!source) return <div className={styles.embedUnavailable} role="note">
     <strong>In-app playback is not available for this link.</strong>
-    <span>For videos and audio, use a supported YouTube, Vimeo, Dailymotion, SoundCloud or Spotify link. Other websites cannot always be displayed inside TIZIBANE.</span>
+    <span>For playback, use a supported YouTube, Facebook, TikTok, Vimeo, Dailymotion, SoundCloud or Spotify link. Snapchat public content requires its official embed code; private or unsupported links open on Snapchat.</span>
   </div>;
   return <div className={styles.embeddedMedia}>
     <div className={styles.embeddedMediaHeader}><span>{source.provider}</span><span>{source.src ? "Plays inside TIZIBANE" : "Open channel on YouTube"}</span></div>
@@ -116,6 +133,45 @@ export function SpotlightEmbeddedMedia({ url, title }: { url: string; title: str
       ? "These links open YouTube. Sign in there and confirm the action yourself; TIZIBANE does not like or subscribe on your behalf."
       : `TIZIBANE only provides the supported ${source.provider} playback and open action. Provider account actions are not available here.`}</p>
   </div>;
+}
+
+
+/**
+ * Permanent media panel for every official TIZIBANE Originals feature.
+ * Uses only the feature's existing source URL and already-uploaded artwork.
+ * It never accepts or uploads audio/video files.
+ */
+export function SpotlightOriginalsMedia({ review }: { review: CompanyReview }) {
+  const source = review.source_url ? embeddedMediaSource(review.source_url) : null;
+  const image = review.image_urls?.[0] ?? null;
+
+  return <section className={styles.originalsMediaPanel} aria-label={`Media for ${review.title}`}>
+    <div className={styles.originalsMediaLabel}>
+      <span>{source?.src ? source.provider + " · IN-APP PLAYER" : image ? "FEATURE ARTWORK" : "TIZIBANE ORIGINALS"}</span>
+      <span aria-hidden="true">✦</span>
+    </div>
+    {source?.src ? <div className={styles.originalsMediaFrame}>
+      <iframe
+        src={source.src}
+        title={`${review.title} — ${source.provider} player`}
+        loading="lazy"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+      />
+    </div> : image ? <div className={styles.originalsArtworkFrame}>
+      <img src={image} alt={`${review.title} — official feature artwork`} loading="lazy" decoding="async"/>
+      <span className={styles.originalsArtworkCaption}>ROYALTY STUDIOS · OFFICIAL</span>
+    </div> : <div className={styles.originalsMediaFallback} aria-label="TIZIBANE Originals artwork placeholder">
+      <span className={styles.originalsFallbackOrbit} aria-hidden="true"/>
+      <span className={styles.originalsFallbackSpark} aria-hidden="true">✦</span>
+      <strong>TIZIBANE</strong>
+      <b>ORIGINALS</b>
+      <small>{source ? "OPEN THE FEATURE LINK TO CONTINUE" : "ROYALTY STUDIOS · OFFICIAL FEATURE"}</small>
+    </div>}
+    {source?.src && <p className={styles.originalsMediaNote}>Playback is provided by {source.provider}. TIZIBANE does not host or upload the media.</p>}
+    {!source?.src && review.source_url && <a className={styles.originalsExternalLink} href={review.source_url} target="_blank" rel="noopener noreferrer">Open supported source ↗</a>}
+  </section>;
 }
 
 function OfficialReviewArtwork({ review, className }: { review: CompanyReview; className: string }) {
@@ -191,6 +247,7 @@ export function SpotlightCompanyReviews() {
         <article className={styles.officialFeature}>
           <OfficialReviewArtwork review={featured} className={styles.officialFeatureArt}/>
           <div className={styles.officialFeatureCopy}>
+            <SpotlightOriginalsMedia review={featured}/>
             <div className={styles.officialFeatureMeta}><span>{featured.category}</span>{featured.is_pinned && <b>✦ EDITOR'S PICK</b>}{featured.published_at && <time dateTime={featured.published_at}>{new Date(featured.published_at).toLocaleDateString("en-ZM", { day: "numeric", month: "short", year: "numeric" })}</time>}</div>
             <h3>{featured.title}</h3>
             <p>{featured.body}</p>
@@ -202,6 +259,7 @@ export function SpotlightCompanyReviews() {
           {supporting.map(review => <article className={styles.officialReviewCard} key={review.id}>
             <OfficialReviewArtwork review={review} className={styles.officialReviewArt}/>
             <div className={styles.officialReviewCopy}>
+              <SpotlightOriginalsMedia review={review}/>
               <div className={styles.officialFeatureMeta}><span>{review.category}</span>{review.is_pinned && <b>FEATURED</b>}</div>
               <h3>{review.title}</h3>
               <p>{review.body}</p>
@@ -267,7 +325,8 @@ function CommunitySpotlight({ items, loading, error, onRetry }: { items: Communi
         <span>{item.category}</span><h3>{item.title}</h3>
         {item.image_urls?.length ? <div className={styles.communityPickImages}>{item.image_urls.map((url,index)=><img key={url} src={url} alt={`${item.title} — artwork ${index+1}`} loading="lazy"/> )}</div> : null}
         {item.note && <p>{item.note}</p>}
-        {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <SpotlightEmbeddedMedia url={item.public_url} title={item.title}/>}\n        <ShareSpotlightButton id={item.id} title={item.title} note={item.note}/>
+        {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <SpotlightEmbeddedMedia url={item.public_url} title={item.title}/>}
+        <ShareSpotlightButton id={item.id} title={item.title} note={item.note}/>
       </article>)}</div>}
   </section>;
 }

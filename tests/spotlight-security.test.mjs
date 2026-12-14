@@ -347,3 +347,41 @@ test("official Spotlight edit supports 1–4 full-gallery replacements without c
   assert.match(updateRoute, /files\.length < 1 \|\| files\.length > 4/);
   assert.match(updateRoute, /oldPaths\.length < 1 \|\| oldPaths\.length > 4/);
 });
+
+
+test("TIZIBANE Originals uses a permanent adaptive media panel on the right without changing the left image carousel", async () => {
+  const publishing = await readFile("src/components/spotlight-publishing.tsx", "utf8");
+  assert.match(publishing, /export function SpotlightOriginalsMedia\(\{ review \}/);
+  assert.match(publishing, /<SpotlightOriginalsMedia review=\{featured\}\/?>/);
+  assert.match(publishing, /<SpotlightOriginalsMedia review=\{review\}\/?>/);
+  assert.match(publishing, /supporting\.map\(review =>/);
+  assert.match(publishing, /const source = review\.source_url \? embeddedMediaSource\(review\.source_url\) : null/);
+  assert.match(publishing, /const image = review\.image_urls\?\.\[0\]/);
+  assert.match(publishing, /source\?\.src \?/);
+  assert.match(publishing, /originalsArtworkFrame/);
+  assert.match(publishing, /originalsMediaFallback/);
+  assert.match(publishing, /youtube-nocookie\.com/);
+  assert.match(publishing, /www\.tiktok\.com\/player\/v1/);
+  assert.match(publishing, /www\.facebook\.com\/plugins\/video\.php/);
+  assert.match(publishing, /TikTok/);
+  assert.match(publishing, /Facebook/);
+  assert.match(publishing, /Snapchat public content requires its official embed code/);
+  assert.match(publishing, /loading="lazy"/);
+  assert.match(publishing, /referrerPolicy="strict-origin-when-cross-origin"/);
+  assert.match(publishing, /TIZIBANE does not host or upload the media/);
+  const carousel = publishing.slice(publishing.indexOf("function OfficialReviewArtwork"), publishing.indexOf("export function SpotlightCompanyReviews"));
+  assert.match(carousel, /review\.image_urls/);
+  assert.match(carousel, /officialCarouselTrack/);
+  assert.match(carousel, /officialCarouselControls/);
+  assert.doesNotMatch(carousel, /SpotlightOriginalsMedia/);
+  const officialFeature = publishing.slice(publishing.indexOf("<article className=\{styles\.officialFeature\}>"), publishing.indexOf("{supporting.length"));
+  assert.ok(officialFeature.indexOf("<OfficialReviewArtwork") < officialFeature.indexOf("<SpotlightOriginalsMedia"), "the existing left carousel remains first and unchanged");
+});
+
+test("TIZIBANE Originals media panel introduces no audio or video upload controls or storage", async () => {
+  const publishing = await readFile("src/components/spotlight-publishing.tsx", "utf8");
+  const mediaPanel = publishing.slice(publishing.indexOf("export function SpotlightOriginalsMedia"), publishing.indexOf("function OfficialReviewArtwork"));
+  assert.doesNotMatch(mediaPanel, /type="file"|storage\.from|FormData|upload\(/);
+  assert.match(mediaPanel, /review\.source_url/);
+  assert.match(mediaPanel, /review\.image_urls/);
+});
