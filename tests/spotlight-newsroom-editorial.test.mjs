@@ -46,3 +46,36 @@ test("news headlines retain accessible in-app story selection and publisher meta
   assert.match(component, /published\(story\.publishedAt\)/);
   assert.match(component, /className=\{styles\.reader\}/);
 });
+
+
+test("all six Spotlight topics remain represented and carousel hooks stay singular and intact", async () => {
+  const component = await readFile(componentPath, "utf8");
+  for (const id of ["music-reviews", "sports-feed", "chipata-activities", "zambian-politics", "learn-trading", "business-hub"]) {
+    assert.ok(component.includes('id: "' + id + '"'), "missing Spotlight topic: " + id);
+  }
+  assert.equal((component.match(/data-carousel-style=\{topic\.motion\}/g) || []).length, 1);
+  assert.equal((component.match(/data-carousel-step=/g) || []).length, 2);
+});
+
+test("empty feeds, missing dates and long headlines have safe presentation and native keyboard access", async () => {
+  const component = await readFile(componentPath, "utf8");
+  const css = await readFile(cssPath, "utf8");
+  assert.match(component, /There are no current publisher stories in this topic yet/);
+  assert.match(component, /story\.publishedAt \?/);
+  assert.match(component, /<button type="button" className=\{styles\.storyChoice\}/);
+  assert.match(css, /overflow-wrap:anywhere/);
+  assert.match(css, /grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css, /@media\(max-width:760px\)/);
+});
+
+test("the in-app reader preserves editorial title, publisher/date and original-source hierarchy", async () => {
+  const component = await readFile(componentPath, "utf8");
+  const css = await readFile(cssPath, "utf8");
+  assert.match(component, /aria-labelledby="spotlight-reader-title"/);
+  assert.match(component, /reader\.item\.source \|\| "TIZIBANE Spotlight"/);
+  assert.match(component, /reader\.item\.articleUrl && <a className=\{styles\.originalSource\}/);
+  assert.match(component, /aria-expanded=\{readMore\}/);
+  assert.match(css, /\.readerBody h2\{font-family:"Lora"/);
+  assert.match(css, /\.readerParagraph\{max-width:72ch/);
+  assert.match(css, /data-theme="dark".*readerParagraph/);
+});
