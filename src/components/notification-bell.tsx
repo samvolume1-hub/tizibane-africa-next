@@ -93,7 +93,7 @@ export function NotificationBell({ userId }: { userId?: string }) {
   const isReminding = unreadCount > 0 && !openedSinceNew;
 
   return (
-    <Link
+    <Link prefetch={false}
       href="/home/notifications"
       className={`tizibane-notification-bell${isReminding ? " is-reminding" : ""}`}
       aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
