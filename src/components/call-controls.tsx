@@ -194,11 +194,12 @@ export function CallControls({ conversationId, userId }: { conversationId: strin
       }
       if (alive) setIncoming(null);
     };
+    // The root NotificationSoundListener owns periodic missed-invite recovery.
+    // Keep this conversation-scoped lookup for initial route entry; Realtime handles
+    // subsequent changes without a competing 10-second polling loop.
     void recoverPendingCalls();
-    const recoveryTimer = window.setInterval(() => { void recoverPendingCalls(); }, 10_000);
     return () => {
       alive = false;
-      window.clearInterval(recoveryTimer);
       void supabase.removeChannel(channel);
     };
   }, [conversationId, supabase, userId]);

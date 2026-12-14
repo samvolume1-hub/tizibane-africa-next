@@ -53,11 +53,17 @@ jobs:
       - name: Test six-pulse notification vibration defaults and opt-out
         run: npm run test:notification-vibration
 
+      - name: Test deduplicated incoming call recovery and foreground resync
+        run: npm run test:call-recovery
+
       - name: Test profile-driven discovery, profile saving and Spotlight carousels
         run: npm run test:discovery
 
       - name: Test reference GUI accessibility and responsive contracts
         run: npm run test:reference-gui
+
+      - name: Test mobile navigation, safe-area and incoming-call layout regressions
+        run: npm run test:mobile-layout
 
       - name: Test app-wide tactile button coverage and theme states
         run: npm run test:buttons

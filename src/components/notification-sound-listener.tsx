@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import type { AuthChangeEvent, Session, User } from "@supabase/supabase-js";
@@ -43,9 +44,52 @@ export function NotificationSoundListener() {
   const pathnameRef = useRef(pathname);
   const [userId, setUserId] = useState<string | null>(null);
   const [incomingCall, setIncomingCall] = useState<IncomingCall | null>(null);
+  const [portalReady, setPortalReady] = useState(false);
+  const [callOverlayBottom, setCallOverlayBottom] = useState(78);
   const [callActionBusy, setCallActionBusy] = useState(false);
   const seenIncomingCallIds = useRef(new Set<string>());
   const seenMessageIds = useRef(new Set<string>());
+
+  useEffect(() => {
+    setPortalReady(true);
+  }, []);
+
+  // Measure the real fixed navigation shell instead of guessing its height.
+  // This includes its padding and the device safe-area inset, and is recalculated
+  // after rotation, viewport changes, and navigation size changes.
+  useEffect(() => {
+    if (!portalReady || !incomingCall?.showOverlay) return;
+
+    const mobileNavigation = document.querySelector<HTMLElement>(".tizibane-mobile-bar");
+    const navigationShell = mobileNavigation?.closest<HTMLElement>(".tizibane-sidebar") ?? null;
+    const updateCallPosition = () => {
+      if (window.matchMedia("(max-width: 820px)").matches && navigationShell) {
+        const navigationTop = navigationShell.getBoundingClientRect().top;
+        const navigationHeight = Math.max(0, window.innerHeight - navigationTop);
+        setCallOverlayBottom(Math.ceil(navigationHeight + 12));
+      } else {
+        setCallOverlayBottom(18);
+      }
+    };
+
+    updateCallPosition();
+    const observer = navigationShell && typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(updateCallPosition)
+      : null;
+    if (navigationShell) observer?.observe(navigationShell);
+    window.addEventListener("resize", updateCallPosition);
+    window.addEventListener("orientationchange", updateCallPosition);
+    window.visualViewport?.addEventListener("resize", updateCallPosition);
+    window.visualViewport?.addEventListener("scroll", updateCallPosition);
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", updateCallPosition);
+      window.removeEventListener("orientationchange", updateCallPosition);
+      window.visualViewport?.removeEventListener("resize", updateCallPosition);
+      window.visualViewport?.removeEventListener("scroll", updateCallPosition);
+    };
+  }, [portalReady, incomingCall?.id, incomingCall?.showOverlay]);
 
   useEffect(() => {
     // Browsers require a real user gesture before background audio can play.
@@ -137,22 +181,34 @@ export function NotificationSoundListener() {
       return true;
     };
 
+    let recoveryInFlight: Promise<void> | null = null;
     const recoverPendingCalls = async () => {
-      if (stopped) return;
-      const { data: pendingInvites, error } = await supabase.from("call_participants")
-        .select("call_id,conversation_id,invited_by,status,created_at")
-        .eq("user_id", userId)
-        .eq("status", "invited")
-        .neq("invited_by", userId)
-        .order("created_at", { ascending: false })
-        .limit(10);
-      if (error) {
-        console.warn("[TIZIBANE calls] pending-invite recovery failed", { code: error.code, message: error.message });
-        return;
-      }
-      for (const invite of pendingInvites ?? []) {
-        if (stopped) return;
-        await receiveIncomingCall(invite);
+      if (stopped || recoveryInFlight) return;
+      recoveryInFlight = (async () => {
+        const { data: pendingInvites, error } = await supabase.from("call_participants")
+          .select("call_id,conversation_id,invited_by,status,created_at")
+          .eq("user_id", userId)
+          .eq("status", "invited")
+          .neq("invited_by", userId)
+          .order("created_at", { ascending: false })
+          .limit(10);
+        if (error) {
+          console.warn("[TIZIBANE calls] pending-invite recovery failed", { code: error.code, message: error.message });
+          return;
+        }
+        for (const invite of pendingInvites ?? []) {
+          if (stopped) return;
+          await receiveIncomingCall(invite);
+        }
+      })();
+      try {
+        await recoveryInFlight;
+      } catch (error) {
+        console.warn("[TIZIBANE calls] pending-invite recovery threw", {
+          detail: error instanceof Error ? error.message : String(error),
+        });
+      } finally {
+        recoveryInFlight = null;
       }
     };
 
@@ -231,9 +287,14 @@ export function NotificationSoundListener() {
 
     void connect();
     const recoveryTimer = window.setInterval(() => { void recoverPendingCalls(); }, 12_000);
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") void recoverPendingCalls();
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
     return () => {
       stopped = true;
       window.clearInterval(recoveryTimer);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       if (inboxChannel) void supabase.removeChannel(inboxChannel);
       if (feedChannel) void supabase.removeChannel(feedChannel);
     };
@@ -282,13 +343,15 @@ export function NotificationSoundListener() {
 
   return (
     <>
-      {incomingCall?.showOverlay && (
+      {portalReady && incomingCall?.showOverlay && createPortal((
         <aside
+          className="tizibane-incoming-call-notification"
           role="alertdialog"
           aria-label="Incoming call"
           aria-live="assertive"
           style={{
-            position: "fixed", zIndex: 120, right: 18, bottom: 18,
+            position: "fixed", zIndex: 120, right: 18, bottom: callOverlayBottom,
+            maxHeight: `calc(100dvh - ${callOverlayBottom}px - 16px)`, overflowY: "auto",
             width: "min(390px, calc(100vw - 36px))", padding: 19,
             borderRadius: 20, border: "1px solid rgba(222,180,245,.55)",
             background: "linear-gradient(145deg,#321b43,#171020)",
@@ -313,7 +376,7 @@ export function NotificationSoundListener() {
             </button>
           </div>
         </aside>
-      )}
+        ), document.body)}
     </>
   );
 }
