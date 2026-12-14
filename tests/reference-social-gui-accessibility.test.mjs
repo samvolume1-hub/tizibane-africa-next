@@ -236,7 +236,7 @@ test("Home Feed removes the Overview metrics while retaining live community disc
   assert.ok(homeOpportunityRail.includes('href="/home/events"'));
   assert.equal(home.includes("acceptedConnectionIds.length"), false);
   assert.equal(home.includes("<h2>Overview</h2>"), false);
-  assert.ok(home.includes("upcomingEvents.length"));
+  assert.ok(homeOpportunityRail.includes("upcomingEvents.length"));
   assert.ok(dashboard.includes(':global(html[data-theme="dark"])'));
   assert.ok(dashboard.includes("@media (max-width: 680px)"));
   assert.ok(dashboard.includes("prefers-reduced-motion: reduce"));
