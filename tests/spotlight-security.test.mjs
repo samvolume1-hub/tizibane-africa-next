@@ -353,6 +353,8 @@ test("TIZIBANE Originals uses a permanent adaptive media panel on the right with
   const publishing = await readFile("src/components/spotlight-publishing.tsx", "utf8");
   assert.match(publishing, /export function SpotlightOriginalsMedia\(\{ review \}/);
   assert.match(publishing, /<SpotlightOriginalsMedia review=\{featured\}\/?>/);
+  assert.match(publishing, /<SpotlightOriginalsMedia review=\{review\}\/?>/);
+  assert.match(publishing, /supporting\.map\(review =>/);
   assert.match(publishing, /const source = review\.source_url \? embeddedMediaSource\(review\.source_url\) : null/);
   assert.match(publishing, /const image = review\.image_urls\?\.\[0\]/);
   assert.match(publishing, /source\?\.src \?/);
