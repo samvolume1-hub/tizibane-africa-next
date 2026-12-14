@@ -361,6 +361,11 @@ test("TIZIBANE Originals uses a permanent adaptive media panel on the right with
   assert.match(publishing, /originalsArtworkFrame/);
   assert.match(publishing, /originalsMediaFallback/);
   assert.match(publishing, /youtube-nocookie\.com/);
+  assert.match(publishing, /www\\.tiktok\\.com\\/player\\/v1/);
+  assert.match(publishing, /www\\.facebook\\.com\\/plugins\\/video\\.php/);
+  assert.match(publishing, /TikTok/);
+  assert.match(publishing, /Facebook/);
+  assert.match(publishing, /Snapchat public content requires its official embed code/);
   assert.match(publishing, /loading="lazy"/);
   assert.match(publishing, /referrerPolicy="strict-origin-when-cross-origin"/);
   assert.match(publishing, /TIZIBANE does not host or upload the media/);
