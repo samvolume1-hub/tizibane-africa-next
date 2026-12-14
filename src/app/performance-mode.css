@@ -1,0 +1,74 @@
+/* TIZIBANE Full / Lite performance preference.
+   Lite keeps the same theme, surfaces, layout and controls while avoiding
+   backdrop-filter compositing across the authenticated application only. */
+html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout,
+html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout :is(
+  .tizibane-shell-topbar,.tizibane-sidebar,.tizibane-mobile-more-panel,
+  .post-card,.composer,.home-composer,.profile-editor,.person-card,
+  .notification-card,.conversation-card,.conversation-heading,.group-card,
+  .event-card,.empty-state,.module-section,.theme-settings-card,
+  .reference-right-rail,.reference-rail-card,.social-profile-editor,
+  .stories-intro,.stories-create-panel,.immersive-story-card,
+  .social-profile-stats,.messages-titlebar,.messages-workspace,
+  .messages-sidebar,.messages-chat-pane,.premium-hero,
+  .premium-audience-card,.premium-individual-card,.premium-package,
+  .premium-process,.premium-bottom-cta,.premium-product-card,
+  .reference-profile-card,.reference-community-cta,.reference-story-empty
+) {
+  box-shadow: 0 3px 10px rgba(35, 24, 55, .08) !important;
+}
+
+body .app-layout .tizibane-shell-performance-control {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 58px;
+  align-self: center;
+}
+
+body .app-layout .tizibane-shell-performance {
+  width: 42px;
+  min-width: 42px;
+  height: 42px;
+  padding: 0;
+}
+
+body .app-layout .tizibane-shell-performance svg {
+  width: 19px;
+  height: 19px;
+}
+
+body .app-layout .tizibane-shell-performance-label {
+  display: block;
+  color: #6e5d7b;
+  font: 700 8px/1.1 Inter, sans-serif;
+  letter-spacing: .055em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+html[data-theme="dark"] body .app-layout .tizibane-shell-performance-label { color: #e0d4f0; }
+html[data-theme="dark"] body .app-layout .tizibane-shell-performance { color: #e7dced; }
+
+@media (max-width: 820px) {
+  body .app-layout .tizibane-shell-performance-control { display: contents; }
+  body .app-layout .tizibane-shell-performance-label { display: none; }
+  body .app-layout .tizibane-shell-performance {
+    width: 32px;
+    min-width: 32px;
+    height: 36px;
+    padding: 0 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  body .app-layout .tizibane-shell-performance { padding-inline: 3px; }
+}
