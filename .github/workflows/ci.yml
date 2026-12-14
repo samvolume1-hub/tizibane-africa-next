@@ -59,6 +59,9 @@ jobs:
       - name: Test profile-driven discovery, profile saving and Spotlight carousels
         run: npm run test:discovery
 
+      - name: Test Home independent query concurrency and preserved ranking behavior
+        run: node --test tests/home-query-concurrency.test.mjs
+
       - name: Test reference GUI accessibility and responsive contracts
         run: npm run test:reference-gui
 
