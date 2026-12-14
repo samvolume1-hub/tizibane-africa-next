@@ -242,6 +242,7 @@ export function SpotlightCompanyReviews() {
           {supporting.map(review => <article className={styles.officialReviewCard} key={review.id}>
             <OfficialReviewArtwork review={review} className={styles.officialReviewArt}/>
             <div className={styles.officialReviewCopy}>
+              <SpotlightOriginalsMedia review={review}/>
               <div className={styles.officialFeatureMeta}><span>{review.category}</span>{review.is_pinned && <b>FEATURED</b>}</div>
               <h3>{review.title}</h3>
               <p>{review.body}</p>
