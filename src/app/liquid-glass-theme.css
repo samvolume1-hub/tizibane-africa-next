@@ -129,7 +129,11 @@ body:not(.tizibane-call-active) .app-layout .reference-topbar {
   box-shadow:0 3px 14px rgba(76,63,105,.06);
   backdrop-filter:blur(20px);
 }
-body:not(.tizibane-call-active) .app-layout .reference-topbar :is(h1,a,button) { color:var(--tz-text); }
+body:not(.tizibane-call-active) .app-layout .reference-topbar :is(h1,a) { color:var(--tz-text); }
+body:not(.tizibane-call-active) .app-layout .reference-topbar button {
+  color: var(--tz-button-icon-text);
+  -webkit-text-fill-color: var(--tz-button-icon-text);
+}
 body:not(.tizibane-call-active) .app-layout .reference-search { background:rgba(255,255,255,.8); }
 body:not(.tizibane-call-active) .app-layout :is(.avatar,.person-avatar-fallback,.profile-avatar-fallback) {
   border-color:rgba(255,255,255,.82);
