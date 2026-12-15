@@ -27,11 +27,11 @@
   justify-content: center;
   padding: 0 11px;
   gap: 8px;
-  border: 1px solid #b78be8 !important;
+  border: 1px solid var(--tz-button-primary-border) !important;
   border-radius: 999px;
-  background: linear-gradient(135deg, #713bb0 0%, #4b247b 100%) !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  background: linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom)) !important;
+  color: var(--tz-button-primary-text) !important;
+  -webkit-text-fill-color: var(--tz-button-primary-text) !important;
   font: 750 11px/1 Inter, sans-serif !important;
   white-space: nowrap;
   box-shadow: 0 3px 12px rgba(20, 7, 34, .24);
@@ -40,16 +40,16 @@
 
 .homePostCard :global(.content-more-trigger:hover),
 .homePostCard :global(.content-more-menu[data-open="true"] > .content-more-trigger) {
-  border-color: #e0c5ff !important;
-  background: linear-gradient(135deg, #8750c7 0%, #5d2d91 100%) !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  border-color: var(--tz-button-primary-border) !important;
+  background: linear-gradient(145deg, var(--tz-button-primary-hover-top), var(--tz-button-primary-hover-bottom)) !important;
+  color: var(--tz-button-primary-text) !important;
+  -webkit-text-fill-color: var(--tz-button-primary-text) !important;
 }
 
 .homePostCard :global(.content-more-trigger .content-more-label),
 .homePostCard :global(.content-more-trigger .content-more-icon) {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+  color: var(--tz-button-primary-text) !important;
+  -webkit-text-fill-color: var(--tz-button-primary-text) !important;
 }
 
 .homePostCard :global(.content-more-trigger .content-more-icon) {
