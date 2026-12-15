@@ -163,25 +163,3 @@ test("the large background remains the final app-shell layer after theme and per
   assert.match(africaWatermarkCss, /@media \(max-width: 820px\)/);
   assert.doesNotMatch(performanceCss, /Keep the single static TIZIBANE T artwork watermark/);
 });
-
-
-
-test("TIZIBANE T artwork remains the final app-shell background layer before scoped Appearance controls", () => {
-  const watermarkImport = layout.lastIndexOf('import "./africa-watermark.css"');
-  const appearanceImport = layout.lastIndexOf('import "./appearance-control-polish.css"');
-  assert.ok(watermarkImport > layout.lastIndexOf('import "./performance-mode.css"'));
-  assert.ok(watermarkImport > layout.lastIndexOf('import "./light-mode-consistency.css"'));
-  assert.ok(watermarkImport > layout.lastIndexOf('import "./content-button-system.css"'));
-  assert.ok(appearanceImport > watermarkImport);
-  assert.equal(layout.indexOf('import "./africa-watermark.css"'), watermarkImport,
-    "the watermark stylesheet must be imported only once after theme and performance background layers");
-
-  assert.match(africaWatermarkCss, /html:is\(\[data-performance="full"\],\[data-performance="lite"\]\) body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/background2\.jpg"\) !important/);
-  assert.match(africaWatermarkCss, /html\[data-theme="dark"\]:is\(\[data-performance="full"\],\[data-performance="lite"\]\) body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/background2\.jpg"\) !important/);
-  assert.match(africaWatermarkCss, /rgba\(248, 238, 244, \.80\)/);
-  assert.match(africaWatermarkCss, /rgba\(12, 18, 43, \.80\)/);
-  assert.match(africaWatermarkCss, /@media \(max-width: 820px\)/);
-  assert.doesNotMatch(africaWatermarkCss, /filter:|backdrop-filter:|animation:/);
-  assert.match(performanceCss, /background-image:\s*none !important/);
-  assert.ok(africaWatermarkCss.lastIndexOf("Final app-shell watermark layer") > africaWatermarkCss.indexOf("TIZIBANE identity artwork watermark"));
-});
