@@ -58,6 +58,20 @@ html[data-theme="dark"] .app-layout .app-content:not(.settings-page) .theme-choi
 }
 
 
+/* Theme previews retain their own named Light/Dark swatches in either app theme. */
+.app-layout .theme-choice-button:nth-child(2) {
+  border-color: var(--tz-button-theme-dark-border) !important;
+  background: var(--tz-button-theme-dark-bg) !important;
+  color: var(--tz-button-theme-dark-text) !important;
+  -webkit-text-fill-color: var(--tz-button-theme-dark-text) !important;
+}
+.app-layout .theme-choice-button:nth-child(2).is-selected {
+  border: 2px solid var(--tz-button-theme-dark-selected-border) !important;
+  background: var(--tz-button-theme-dark-selected-bg) !important;
+  color: var(--tz-button-theme-dark-text) !important;
+  -webkit-text-fill-color: var(--tz-button-theme-dark-text) !important;
+}
+
 /* Dark-mode contrast repair: inbox and community activity. */
 html[data-theme="dark"] .app-layout .app-content:not(.settings-page).messages-page {
   color: #9581a7 !important;
