@@ -954,7 +954,7 @@ body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboardi
 }
 body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] button[aria-label] {
   color: var(--tz-button-icon-text) !important;
-  -webkit-text-fill-color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-button-icon-text) !important;
 }
 body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] p[role="status"] {
   color: var(--tz-status) !important;
@@ -1038,9 +1038,9 @@ body:not(.tizibane-call-active) .app-layout .app-content :is(
 }
 
 body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats {
-  border-color: var(--tz-field-border) !important;
+  border-color: var(--tz-button-secondary-border) !important;
   border-radius: 16px !important;
-  background: var(--tz-surface) !important;
+  background: var(--tz-button-secondary-bg) !important;
 }
 
 
