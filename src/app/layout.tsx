@@ -31,10 +31,10 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
-      { url: "/images/tizibane-africa-community.webp", sizes: "256x261", type: "image/webp" },
+      { url: "/images/tizibane-africa-community.webp", type: "image/webp" },
       { url: "/images/tizibane-app-icon.svg", type: "image/svg+xml" },
     ],
-    apple: [{ url: "/images/tizibane-app-icon-180.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/images/tizibane-africa-community.webp", type: "image/webp" }],
   },
   appleWebApp: { capable: true, title: "TIZIBANE", statusBarStyle: "black-translucent" },
   title: "TIZIBANE Africa — Connect. Belong. Grow.",
