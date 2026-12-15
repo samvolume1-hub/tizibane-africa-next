@@ -25,6 +25,22 @@
     0 1px 0 rgba(255,255,255,.68) inset,
     0 -2px 0 rgba(69,43,91,.10) inset;
   --tz-button-focus: #583477;
+  --tz-button-danger-top: #cf6675;
+  --tz-button-danger-bottom: #963244;
+  --tz-button-danger-hover-top: #b84d5e;
+  --tz-button-danger-hover-bottom: #81283b;
+  --tz-button-danger-border: #a93648;
+  --tz-button-danger-text: #ffffff;
+  --tz-button-menu-bg: rgba(232, 223, 241, .48);
+  --tz-button-menu-border: rgba(146, 119, 169, .18);
+  --tz-button-menu-text: #40334d;
+  --tz-button-menu-hover-bg: rgba(218, 202, 235, .72);
+  --tz-button-menu-hover-text: #352344;
+  --tz-button-menu-danger-text: #9c3045;
+  --tz-button-overlay-bg: rgba(35,22,52,.92);
+  --tz-button-overlay-border: rgba(255,255,255,.72);
+  --tz-button-nav-signout-hover-bg: rgba(255,255,255,.12);
+  --tz-button-icon-text: #49335f;
 }
 
 html[data-theme="dark"] {
@@ -47,6 +63,15 @@ html[data-theme="dark"] {
     0 1px 0 rgba(255,255,255,.24) inset,
     0 -2px 0 rgba(0,0,0,.18) inset;
   --tz-button-focus: #e1c4f7;
+  --tz-button-menu-bg: rgba(79, 62, 101, .42);
+  --tz-button-menu-border: rgba(183, 157, 216, .18);
+  --tz-button-menu-text: #f4edf9;
+  --tz-button-menu-hover-bg: rgba(111, 83, 143, .72);
+  --tz-button-menu-hover-text: #ffffff;
+  --tz-button-menu-danger-text: #ff9cab;
+  --tz-button-icon-text: #fbf8ff;
+  --tz-button-overlay-bg: rgba(35,22,52,.92);
+  --tz-button-overlay-border: rgba(255,255,255,.72);
 }
 
 /* Primary actions: native buttons, explicit button links and known app CTAs.
@@ -175,6 +200,7 @@ body .app-layout :is(
   button.reject,
   button.delete,
   button.remove,
+  .profile-remove-button,
   .danger-button,
   .feature-danger-button,
   [data-variant="danger"],
@@ -186,8 +212,8 @@ body .app-layout :is(
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,0) 52%),
     linear-gradient(145deg, #cf6675, #963244);
-  color: #fff;
-  -webkit-text-fill-color: #fff;
+  color: var(--tz-button-primary-text);
+  -webkit-text-fill-color: var(--tz-button-primary-text);
   text-shadow: 0 1px 1px rgba(50,10,20,.2);
   box-shadow:
     0 5px 0 rgba(117,31,49,.18),
@@ -295,8 +321,8 @@ body .app-layout :is(
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 50%),
     linear-gradient(145deg, var(--tz-button-primary-top), var(--tz-button-primary-bottom));
-  color: #fff;
-  -webkit-text-fill-color: #fff;
+  color: var(--tz-button-primary-text);
+  -webkit-text-fill-color: var(--tz-button-primary-text);
   box-shadow: var(--tz-button-shadow);
 }
 
@@ -337,10 +363,10 @@ body .app-layout :is(
 
 /* Destructive hover remains red while receiving the same gentle lift. */
 body .app-layout :is(button, .btn, a[role="button"], [role="button"], [role="menuitem"], [data-variant="danger"], [data-destructive="true"]):is(.danger, .reject, .delete, .remove, .danger-button, .feature-danger-button, [data-variant="danger"], [data-destructive="true"]):hover:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]) {
-  background-color: #81283b;
+  background-color: var(--tz-button-danger-hover-bottom);
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 52%),
-    linear-gradient(145deg, #b84d5e, #81283b);
+    linear-gradient(145deg, var(--tz-button-danger-hover-top), var(--tz-button-danger-hover-bottom));
   box-shadow: 0 6px 0 rgba(117,31,49,.18), 0 10px 16px rgba(117,31,49,.22);
   transform: translateY(-1px);
 }
@@ -373,7 +399,8 @@ body .app-layout :is(
   transform: translateY(1px);
 }
 
-body .app-layout :is(button.danger, button.reject, button.delete, button.remove, .danger-button, .feature-danger-button, [role="menuitem"].danger, [role="menuitem"][data-destructive="true"], [data-variant="danger"], [data-destructive="true"]):active:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]) {
+body .app-layout :is(button.danger, button.reject, button.delete, button.remove,
+  .profile-remove-button, .danger-button, .feature-danger-button, [role="menuitem"].danger, [role="menuitem"][data-destructive="true"], [data-variant="danger"], [data-destructive="true"]):active:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]) {
   box-shadow: 0 2px 4px rgba(75,15,28,.32) inset, 0 1px 0 rgba(255,255,255,.12) inset;
   transform: translateY(1px);
 }
@@ -431,14 +458,14 @@ html:not([data-theme="dark"]) .app-layout .mobile-more-panel > a {
 /* Immersive story actions keep their photo-safe dark face inside the app shell. */
 body .app-layout .reference-stories-page .immersive-story-heading button,
 body .app-layout .reference-stories-page .immersive-story-heading summary {
-  border: 1px solid rgba(255,255,255,.72);
+  border: 1px solid var(--tz-button-overlay-border);
   border-radius: 999px;
-  background-color: rgba(35,22,52,.92);
+  background-color: var(--tz-button-overlay-bg);
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,0) 48%),
-    linear-gradient(145deg, rgba(73,48,98,.92), rgba(35,22,52,.92));
-  color: #fff;
-  -webkit-text-fill-color: #fff;
+    linear-gradient(145deg, var(--tz-button-overlay-bg), var(--tz-button-overlay-bg));
+  color: var(--tz-button-primary-text);
+  -webkit-text-fill-color: var(--tz-button-primary-text);
   box-shadow: 0 5px 0 rgba(0,0,0,.22), 0 8px 15px rgba(0,0,0,.30),
     0 1px 0 rgba(255,255,255,.22) inset;
 }
