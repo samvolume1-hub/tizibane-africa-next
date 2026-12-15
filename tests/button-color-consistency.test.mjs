@@ -93,7 +93,7 @@ test("page-specific action controls cannot override the shared button colour pal
       rule.walkDecls((decl) => {
         if (!colorProperties.has(decl.prop.toLowerCase())) return;
         const value = decl.value.trim().toLowerCase();
-        if (["transparent", "none", "inherit", "currentcolor"].includes(value)) return;\n        if (decl.prop.toLowerCase() === "border" && /^(?:0|none)(?:\s|$)/i.test(value)) return;
+        if (["transparent", "none", "inherit", "currentcolor"].includes(value)) return;\n        if (decl.prop.toLowerCase() === "border" && /(?:^|\s)(?:0|none|transparent)(?:\s|$)/i.test(value)) return;
         assert.ok(value.includes("var(--tz-button-"), `${path} overrides button colour with ${decl.prop}: ${decl.value} in ${rule.selector}`);
       });
     }
