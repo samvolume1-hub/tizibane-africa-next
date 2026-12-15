@@ -12,9 +12,10 @@ const cssPath = "src/app/light-mode-consistency.css";
 const css = readFileSync(resolve(root, cssPath), "utf8");
 const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 
-test("Light Mode layer remains in the shared theme stack and the content button layer is the final content override", () => {
+test("Light Mode and content button layers remain in the shared stack before the final Africa watermark layer", () => {
   const imports = [...layout.matchAll(/import ["']\.\/([^"']+\.css)["'];/g)].map((match) => match[1]);
-  assert.equal(imports.at(-1), "content-button-system.css");
+  assert.equal(imports.at(-1), "africa-watermark.css");
+  assert.ok(imports.indexOf("africa-watermark.css") > imports.indexOf("content-button-system.css"));
   assert.ok(imports.indexOf("content-button-system.css") > imports.indexOf("responsive-navigation-actions.css"));
   assert.ok(imports.indexOf("content-button-system.css") > imports.indexOf("light-mode-consistency.css"));
   assert.ok(imports.indexOf("light-mode-consistency.css") > imports.indexOf("admin-accounts-page.css"));

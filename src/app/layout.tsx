@@ -10,7 +10,6 @@ import "./global-button-system.css";
 import "./middle-content-button-sculpting.css";
 import "./liquid-glass-theme.css";
 import "./reference-layout.css";
-import "./africa-watermark.css";
 import "./performance-mode.css";
 import "./admin-accounts-page.css";
 import "./global-control-sizing.css";
@@ -20,6 +19,9 @@ import "./responsive-navigation-actions.css";
 import "./auth-readability.css";
 import "./legacy-webview-layout.css";
 import "./content-button-system.css";
+
+// Load last: the shared app-shell watermark must survive theme and performance backgrounds.
+import "./africa-watermark.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
 import { DropdownMenuPlacement } from "@/components/dropdown-menu-placement";
 
