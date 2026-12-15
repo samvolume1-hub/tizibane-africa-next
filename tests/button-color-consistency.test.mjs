@@ -9,6 +9,8 @@ const root = process.cwd();
 const buttonCss = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
 const legacySheets = [
   "src/app/middle-content-button-sculpting.css",
+  "src/app/global-control-sizing.css",
+  "src/app/content-button-system.css",
   "src/app/liquid-glass-theme.css",
   "src/app/reference-layout.css",
   "src/app/dropdown-menu-refinement.css",
