@@ -24,7 +24,7 @@ const legacySheets = [
 ];
 
 function targetsControl(selector) {
-  if (/\\.tizibane-shell-theme-label/i.test(selector)) return false;
+  if (/\.tizibane-shell-theme-label/i.test(selector)) return false;
   if (/(officialCarouselControls|officialCarouselDots|carouselControls|storyChoice|cardTrigger)/i.test(selector)) return false;
   if (/\.filter(?:Active)?\s+span/i.test(selector)) return false;
   if (/(officialCarouselDots|officialCarouselDot)/i.test(selector)) return false;
