@@ -120,16 +120,16 @@ test("the preference is restored before paint, migrates existing users to Full o
 test("Africa community identity replaces the authenticated T mark and remains in both performance tiers", () => {
   assert.ok(navigation.includes("tizibane-africa-community.webp"));
   assert.doesNotMatch(navigation, /tizibane-shell-brand-mark[^>]*>T</);
-  assert.ok(africaWatermarkCss.includes("Africa community watermark"));
+  assert.ok(africaWatermarkCss.includes("TIZIBANE identity artwork watermark"));
   assert.ok(africaWatermarkCss.includes("min(54vw, 560px) auto"));
   assert.ok(africaWatermarkCss.includes('html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout'));
   assert.ok(africaWatermarkCss.includes("body:not(.tizibane-call-active) .app-layout"));
   assert.doesNotMatch(africaWatermarkCss, /filter:|backdrop-filter:|animation:/);
   assert.ok(layout.includes('import "./africa-watermark.css"'));
-  assert.ok(performanceCss.includes("Keep the single static Africa watermark in both performance tiers"));
+  assert.ok(performanceCss.includes("Keep the single static TIZIBANE T artwork watermark in both performance tiers"));
   assert.ok(performanceCss.includes('data-performance="lite"'));
   assert.ok(performanceCss.includes('html[data-theme="dark"][data-performance="lite"]'));
-  assert.ok(performanceCss.includes("tizibane-africa-community.webp"));
+  assert.ok(performanceCss.includes("background2.jpg"));
   assert.ok(layout.includes("tizibane-africa-community.webp"));
   assert.ok(layout.includes('apple: [{ url: "/images/tizibane-africa-community.webp"'));
   assert.ok(!layout.includes("tizibane-app-icon-180.png"));
@@ -147,7 +147,7 @@ test("Africa community identity replaces the authenticated T mark and remains in
 });
 
 
-test("Africa watermark remains the final app-shell background layer before scoped Appearance controls", () => {
+test("TIZIBANE T artwork remains the final app-shell background layer before scoped Appearance controls", () => {
   const watermarkImport = layout.lastIndexOf('import "./africa-watermark.css"');
   const appearanceImport = layout.lastIndexOf('import "./appearance-control-polish.css"');
   assert.ok(watermarkImport > layout.lastIndexOf('import "./performance-mode.css"'));
@@ -157,12 +157,12 @@ test("Africa watermark remains the final app-shell background layer before scope
   assert.equal(layout.indexOf('import "./africa-watermark.css"'), watermarkImport,
     "the watermark stylesheet must be imported only once after theme and performance background layers");
 
-  assert.match(africaWatermarkCss, /html:is\(\[data-performance="full"\],\[data-performance="lite"\]\) body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/tizibane-africa-community\.webp"\) !important/);
-  assert.match(africaWatermarkCss, /html\[data-theme="dark"\]:is\(\[data-performance="full"\],\[data-performance="lite"\]\) body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/tizibane-africa-community\.webp"\) !important/);
+  assert.match(africaWatermarkCss, /html:is\(\[data-performance="full"\],\[data-performance="lite"\]\) body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/background2\.jpg"\) !important/);
+  assert.match(africaWatermarkCss, /html\[data-theme="dark"\]:is\(\[data-performance="full"\],\[data-performance="lite"\]\) body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/background2\.jpg"\) !important/);
   assert.match(africaWatermarkCss, /rgba\(248, 238, 244, \.80\)/);
   assert.match(africaWatermarkCss, /rgba\(12, 18, 43, \.80\)/);
   assert.match(africaWatermarkCss, /@media \(max-width: 820px\)/);
   assert.doesNotMatch(africaWatermarkCss, /filter:|backdrop-filter:|animation:/);
   assert.match(performanceCss, /background-image:\s*none !important/);
-  assert.ok(africaWatermarkCss.lastIndexOf("Final app-shell watermark layer") > africaWatermarkCss.indexOf("Africa community watermark"));
+  assert.ok(africaWatermarkCss.lastIndexOf("Final app-shell watermark layer") > africaWatermarkCss.indexOf("TIZIBANE identity artwork watermark"));
 });
