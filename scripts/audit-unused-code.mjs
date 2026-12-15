@@ -112,7 +112,10 @@ const cssMetrics = stylesheets.map((source) => {
 
 console.log("[unused-code-audit] Import-graph candidates require manual review; no code is deleted by this report.");
 const cssUrlReferences = stylesheets.flatMap((source) =>
-  [...source.content.matchAll(/url\\(\\s*([^)]*?)\\s*\\)/gi)].map((match) => ({ file: source.path, url: match[1].trim() }))
+  source.content.split("url(").slice(1).map((segment) => ({
+    file: source.path,
+    url: segment.split(")")[0].trim().replace(/^['"]|['"]$/g, ""),
+  }))
 );
 console.log(JSON.stringify({
   scannedSourceFiles: sources.length,
