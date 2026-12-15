@@ -134,5 +134,5 @@ test("every shared button token referenced by page controls is defined centrally
 
 test("the approved phone Dark Mode More glyph keeps pure black dots", () => {
   const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
-  assert.match(layout, /html\\[data-theme="dark"\\] body \\.app-layout \\.tizibane-mobile-more-trigger > \\.tizibane-mobile-more-glyph > i \\{[\\s\\S]*?background: #000 !important/);
+  assert.match(layout, /html\[data-theme="dark"\] body \.app-layout \.tizibane-mobile-more-trigger > \.tizibane-mobile-more-glyph > i \{[\s\S]*?background: #000 !important/);
 });
