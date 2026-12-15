@@ -175,14 +175,6 @@
   background: var(--tz-surface) !important;
 }
 :global(html[data-theme="dark"]) .feed :is(.topicLabel,.storyCount,.storyChoiceNumber) {}
-:global(html[data-theme="dark"]) .feed :is(
-  .submitLink,.readStory,.navButton,.notificationsLink,.readerClose,
-  .backToStories,.readMoreButton,.premiumButton
-) {}
-:global(html[data-theme="dark"]) .feed :is(
-  .submitLink:hover,.readStory:hover,.navButton:hover,.notificationsLink:hover,
-  .readerClose:hover,.backToStories:hover,.readMoreButton:hover,.premiumButton:hover
-) {}
 :global(html[data-theme="dark"]) .feed :is(.unavailableStory a,.originalSource) {
   color: var(--tz-accent-strong) !important;
   -webkit-text-fill-color: var(--tz-accent-strong) !important;
