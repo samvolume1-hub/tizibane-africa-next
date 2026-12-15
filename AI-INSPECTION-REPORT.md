@@ -583,3 +583,15 @@ Copy and complete this section after each work session.
 - The largest active stylesheet remains `globals.css` at 324,264 bytes / 8,409 lines / 2,080 `!important` declarations; `reference-layout.css` is 134,754 bytes / 1,100 `!important` declarations; `middle-content-button-sculpting.css` is 72,000 bytes / 486 `!important` declarations.
 - Repeated selectors are not treated as dead code automatically: theme, responsive, and performance-mode overrides can intentionally repeat selectors. These active cascade layers remain unchanged pending rule-level proof and visual regression checks.
 - Final validation after this deletion: pending CI. No runtime component, route, CSS import, or visual behavior was changed.
+
+
+## 2026-12-15 — Final verification of forensic cleanup (PR #488)
+
+- Production build passed on code commit `e0292deb8d783c9203a8f43b87ce037bd2b87a1f` (GitHub Actions run `49592392557`).
+- Android TWA quality, manifest, icon and service-worker checks passed on the same commit (run `49592392522`).
+- Final public-image audit: 38 assets / 8,133,402 bytes (7.76 MiB); all 38 are referenced by runtime code. Zero unreferenced candidates, zero unused generated WebP outputs, and zero references to retired filenames in Supabase migrations/functions.
+- The CSS URL inventory contains only the current TIZIBANE watermark, protected Welcome/Login artwork, announcement artwork, Stories artwork and Events artwork. None of the removed social-media stock or promotional images appears in active CSS image URLs.
+- Final import-graph audit: 213 source files scanned; zero unreferenced stylesheets, component files or library modules. The previously unreferenced `community-navigation.module.css` was removed.
+- CSS baseline after removal: 38 stylesheets, 1,105,721 bytes, 6,250 `!important` declarations, 338 media queries and 63 pseudo-element occurrences. The remaining large stylesheets and repeated selectors are active cascade layers; no broad purge was performed because responsive, theme, accessibility and performance overrides must be preserved until individually proven redundant and visually regression-tested.
+- The 10 approved TZ-LM design screenshots remain archived under `docs/design-references/tizibane/`, outside the public app asset directory.
+- No app page markup, runtime component logic, database content, user data, navigation, theme, responsive layout, Full/Ultra Lite behavior or Jitsi behavior was changed. This PR has not been merged or deployed to Render, and no production visual verification is claimed.
