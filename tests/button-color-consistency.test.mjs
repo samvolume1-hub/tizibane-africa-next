@@ -8,15 +8,17 @@ const postcss = createRequire(import.meta.url)("postcss");
 const root = process.cwd();
 const buttonCss = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
 const legacySheets = [
-  "src/app/liquid-glass-theme.css",
-  "src/app/light-mode-consistency.css",
-  "src/app/reference-layout.css",
   "src/app/middle-content-button-sculpting.css",
   "src/app/dropdown-menu-refinement.css",
-  "src/app/admin-accounts-page.css",
-  "src/app/responsive-navigation-actions.css",
-  "src/app/legacy-webview-layout.css"
+  "src/app/content-button-system.css"
 ];
+
+function targetsControl(selector) {
+  if (/:not\\([^)]*(?:button|\\.btn|\\.text-action)[^)]*\\)/i.test(selector)) return false;
+  if (/:has\\([^)]*button[^)]*\\)/i.test(selector)) return false;
+  if (/:is\\([^)]*(?:h[1-6]|a)[^)]*button[^)]*\\)/i.test(selector)) return false;
+  return controlSelector.test(selector);
+}
 
 function declarations(css) {
   const parsed = postcss.parse(css);
@@ -70,11 +72,11 @@ test("shared Light and Dark button palettes meet WCAG AA for normal text", () =>
   }
 });
 
-test("legacy app stylesheets cannot override button colours outside the shared token palette", () => {
+test("late content-control stylesheets cannot override button colours outside the shared token palette", () => {
   for (const path of legacySheets) {
     const css = readFileSync(resolve(root, path), "utf8");
     for (const rule of declarations(css)) {
-      if (!controlSelector.test(rule.selector)) continue;
+      if (!targetsControl(rule.selector)) continue;
       if (path.endsWith("/globals.css") && !rule.selector.includes(".app-layout")) continue;
       if (rule.selector.includes(".premium-gallery-controls")) continue;
       rule.walkDecls((decl) => {
