@@ -122,7 +122,7 @@ test("primary, secondary, destructive and menu actions have explicit shared sema
 test("every shared button token referenced by page controls is defined centrally", () => {
   for (const path of legacySheets) {
     const css = readFileSync(resolve(root, path), "utf8");
-    for (const match of css.matchAll(/var\\((--tz-button-[\\w-]+)/g)) {
+    for (const match of css.matchAll(/var\((--tz-button-[\w-]+)/g)) {
       assert.ok(buttonCss.includes(`${match[1]}:`), `${path} uses undefined token ${match[1]}`);
     }
   }
