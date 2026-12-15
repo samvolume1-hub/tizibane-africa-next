@@ -3672,8 +3672,8 @@ main > .landing-contacts .landing-contact-panel a {
   text-shadow: none !important;
 }
 .app-layout .community-feature-page .feature-announcement-card *{
-  color: var(--tz-button-primary-text) !important;
-  -webkit-text-fill-color: var(--tz-button-primary-text) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
   text-shadow: none !important;
 }
 .app-layout .community-home-page .home-announcement-link {
