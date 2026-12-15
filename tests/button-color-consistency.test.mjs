@@ -96,7 +96,11 @@ test("shared Light and Dark button palettes meet WCAG AA for normal text", () =>
     ["Dark primary", dark["--tz-button-primary-text"], dark["--tz-button-primary-bottom"]],
     ["Light secondary", light["--tz-button-secondary-text"], light["--tz-button-secondary-bg"]],
     ["Dark secondary", dark["--tz-button-secondary-text"], dark["--tz-button-secondary-bg"]],
-    ["Destructive", light["--tz-button-danger-text"], light["--tz-button-danger-bottom"]]
+    ["Destructive", light["--tz-button-danger-text"], light["--tz-button-danger-bottom"]],
+    ["Soft destructive", light["--tz-button-danger-soft-text"], light["--tz-button-danger-soft-bg"]],
+    ["Light theme preview", light["--tz-button-theme-light-text"], light["--tz-button-theme-light-bg"]],
+    ["Dark theme preview", light["--tz-button-theme-dark-text"], light["--tz-button-theme-dark-bg"]],
+    ["Pale action label", light["--tz-button-light-surface-text"], "#ffffff"]
   ];
   for (const [label, foreground, background] of pairs) {
     assert.ok(foreground && background, `${label} palette tokens must be defined`);
@@ -134,7 +138,16 @@ test("primary, secondary, destructive and menu actions have explicit shared sema
     "--tz-button-disabled-bg", "--tz-button-disabled-border", "--tz-button-disabled-text",
     "--tz-button-nav-text", "--tz-button-nav-hover-bg", "--tz-button-nav-hover-text",
     "--tz-button-nav-active-bg", "--tz-button-nav-active-text", "--tz-button-nav-border",
-    "--tz-button-overlay-bg", "--tz-button-overlay-border", "--tz-button-icon-text"
+    "--tz-button-overlay-bg", "--tz-button-overlay-border", "--tz-button-icon-text",
+    "--tz-button-light-surface-text", "--tz-button-theme-light-bg", "--tz-button-theme-light-selected-bg",
+    "--tz-button-theme-light-border", "--tz-button-theme-light-selected-border", "--tz-button-theme-light-text",
+    "--tz-button-theme-dark-bg", "--tz-button-theme-dark-selected-bg", "--tz-button-theme-dark-border",
+    "--tz-button-theme-dark-selected-border", "--tz-button-theme-dark-text",
+    "--tz-button-mobile-nav-text", "--tz-button-mobile-nav-active-text", "--tz-button-mobile-nav-active-bg",
+    "--tz-button-mobile-nav-active-border", "--tz-button-mobile-more-trigger-text",
+    "--tz-button-mobile-more-active-text", "--tz-button-mobile-more-active-bg",
+    "--tz-button-mobile-more-dot", "--tz-button-mobile-panel-bg", "--tz-button-mobile-panel-text",
+    "--tz-button-mobile-panel-border"
   ]) {
     assert.ok(buttonCss.includes(token), `Missing shared token: ${token}`);
   }
@@ -153,5 +166,7 @@ test("every shared button token referenced by page controls is defined centrally
 
 test("the approved phone Dark Mode More glyph keeps pure black dots", () => {
   const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
-  assert.match(layout, /html\[data-theme="dark"\] body \.app-layout \.tizibane-mobile-more-trigger > \.tizibane-mobile-more-glyph > i \{[\s\S]*?display: block !important;[\s\S]*?width: 4px !important;[\s\S]*?height: 4px !important;[\s\S]*?border-radius: 50% !important;[\s\S]*?background: #000 !important/);
+  const dark = variableBlock(buttonCss, 'html[data-theme="dark"]');
+  assert.equal(dark["--tz-button-mobile-more-dot"], "#000000");
+  assert.match(layout, /html\[data-theme="dark"\] body \.app-layout \.tizibane-mobile-more-trigger > \.tizibane-mobile-more-glyph > i \{[\s\S]*?display: block !important;[\s\S]*?width: 4px !important;[\s\S]*?height: 4px !important;[\s\S]*?border-radius: 50% !important;[\s\S]*?background: var\(--tz-button-mobile-more-dot\) !important/);
 });
