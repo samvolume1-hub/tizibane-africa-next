@@ -72,7 +72,7 @@ function contrast(foreground, background) {
 }
 
 function compositeRgba(value, underlay) {
-  const match = value.match(/rgba\\(\\s*(\\d+)\\s*,\\s*(\\d+)\\s*,\\s*(\\d+)\\s*,\\s*([\\d.]+)\\s*\\)/i);
+  const match = value.match(/rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)/i);
   assert.ok(match, "Expected an rgba() palette value: " + value);
   const alpha = Number(match[4]);
   const base = [0, 2, 4].map((index) => parseInt(underlay.slice(index + 1, index + 3), 16));
