@@ -3178,7 +3178,7 @@ body .app-layout :is(.tizibane-sidebar-signout,.tizibane-mobile-signout) .tiziba
   border-radius: 9px !important; -webkit-text-fill-color: #f8f4ff !important; box-shadow: none !important;
   font: 650 11px/1 Inter, sans-serif !important;
 }
-body .app-layout :is(.tizibane-sidebar-signout,.tizibane-mobile-signout) .tizibane-signout-button:hover { background: rgba(255,255,255,.12) !important; transform: none !important;
+body .app-layout :is(.tizibane-sidebar-signout,.tizibane-mobile-signout) .tizibane-signout-button:hover { background: var(--tz-button-danger-hover-bottom) !important; transform: none !important;
 }
 body .app-layout .tizibane-mobile-signout { display: none !important; }
 @media (max-width: 820px) {
