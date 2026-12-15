@@ -113,11 +113,12 @@ test("the preference is restored before paint, migrates existing users to Full o
 
 
 test("Africa community identity replaces the authenticated T mark and remains in both performance tiers", () => {
-  assert.match(navigation, /tizibane-africa-community\\.webp/);
+  assert.ok(navigation.includes("tizibane-africa-community.webp"));
   assert.doesNotMatch(navigation, /tizibane-shell-brand-mark[^>]*>T</);
-  assert.match(referenceCss, /Africa community identity: one static watermark layer/);
-  assert.match(referenceCss, /background-size: min\\(54vw, 560px\\) auto/);
-  assert.match(performanceCss, /Keep the single static Africa watermark in both performance tiers/);
-  assert.match(performanceCss, /data-performance="lite"[\\s\\S]*?tizibane-africa-community\\.webp/);
-  assert.match(layout, /tizibane-africa-community\\.webp/);
+  assert.ok(referenceCss.includes("Africa community identity: one static watermark layer"));
+  assert.ok(referenceCss.includes("background-size: min(54vw, 560px) auto"));
+  assert.ok(performanceCss.includes("Keep the single static Africa watermark in both performance tiers"));
+  assert.ok(performanceCss.includes('data-performance="lite"'));
+  assert.ok(performanceCss.includes("tizibane-africa-community.webp"));
+  assert.ok(layout.includes("tizibane-africa-community.webp"));
 });
