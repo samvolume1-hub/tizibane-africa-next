@@ -2996,8 +2996,8 @@ body .app-layout .tizibane-nav-disclosure .tizibane-nav-chevron {
   font-size: 15px !important;
 }
 body .app-layout .tizibane-nav-disclosure[aria-expanded="true"] {
-  border-color: rgba(255,255,255,.28) !important;
-  background: rgba(255,255,255,.18) !important;
+  border-color: var(--tz-button-primary-border) !important;
+  background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important;
 }
 body .app-layout .tizibane-nav-submenu {
   display: grid !important;
@@ -3014,7 +3014,7 @@ body .app-layout .tizibane-nav-submenu a {
   padding: 6px 9px !important;
   border: 1px solid transparent !important;
   border-radius: 8px !important;
-  color: rgba(255,255,255,.94) !important;
+  color: var(--tz-button-nav-text) !important;
   font: 600 11px/1.3 Inter, sans-serif !important;
   text-decoration: none !important;
 }
@@ -3025,9 +3025,9 @@ body .app-layout .tizibane-nav-submenu a svg {
 }
 body .app-layout .tizibane-nav-submenu a:hover,
 body .app-layout .tizibane-nav-submenu a[aria-current="page"] {
-  border-color: rgba(255,255,255,.24) !important;
-  color: #fff !important;
-  background: rgba(255,255,255,.16) !important;
+  border-color: var(--tz-button-primary-border) !important;
+  color: var(--tz-button-nav-active-text) !important;
+  background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important;
 }
 body .app-layout .tizibane-mobile-profile-wrap {
   position: relative !important;
