@@ -30,6 +30,8 @@ const legacySheets = [
 ];
 
 function targetsControl(selector) {
+  // The approved small-phone bottom navigation keeps its existing treatment.
+  if (/\.mobile-bottom-nav\s*[> ]\s*a\b/i.test(selector)) return false;
   if (/\.tizibane-shell-theme-label/i.test(selector)) return false;
   if (/(officialCarouselControls|officialCarouselDots|carouselControls|storyChoice|cardTrigger)/i.test(selector)) return false;
   if (/\.filter(?:Active)?\s+span/i.test(selector)) return false;
