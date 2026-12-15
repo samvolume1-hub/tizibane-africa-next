@@ -15,13 +15,12 @@
 .theme-settings-copy p { max-width: 650px; margin: 0; color: #302d35; font-size: 13px; line-height: 1.7; }
 .theme-choice-group { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .theme-choice-button {
-  display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 78px; padding: 12px 14px;
-  border: 1px solid #d9cfdf; border-radius: 14px; background: #fff; color: #302d35; text-align: left; cursor: pointer;
+  display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 78px; padding: 12px 14px; border-radius: 14px; color: #302d35; text-align: left; cursor: pointer;
 }
-.theme-choice-button.is-selected { border: 2px solid #d9cfdf; padding: 11px 13px; background: #e5deef; }
+.theme-choice-button.is-selected { padding: 11px 13px; }
 .theme-choice-button > span:nth-child(2) { display: grid; gap: 4px; min-width: 0; }
 .theme-choice-button strong { font-size: 13px; }
-.theme-choice-button small { color: #756b75; font-size: 11px; }
+.theme-choice-button small { font-size: 11px; }
 .theme-choice-preview { display: grid; flex: 0 0 48px; gap: 4px; width: 48px; height: 48px; padding: 8px; border: 1px solid #d7cbdc; border-radius: 9px; }
 .theme-choice-preview i { display: block; height: 5px; border-radius: 4px; }
 .theme-choice-preview-light { background: #eedce8; }
@@ -36,25 +35,21 @@
 
 /* Keep the Light/Dark choices as selectable cards rather than inheriting the app's global action-button treatment. */
 .app-layout .app-content:not(.settings-page) .theme-choice-button {
-  border: 1px solid #d9cfdf !important;
-  background: #ffffff !important;
-  color: #302d35 !important;
+
+
   text-shadow: none !important;
   box-shadow: none !important;
   transform: none !important;
 }
 .app-layout .app-content:not(.settings-page) .theme-choice-button.is-selected {
-  border: 2px solid #d9cfdf !important;
-  background: #e5deef !important;
+
 }
 html[data-theme="dark"] .app-layout .app-content:not(.settings-page) .theme-choice-button {
-  border-color: #d9cfdf !important;
-  background: #f4edf3 !important;
-  color: #9581a7 !important;
+
+
 }
 html[data-theme="dark"] .app-layout .app-content:not(.settings-page) .theme-choice-button.is-selected {
-  border-color: #d9cfdf !important;
-  background: #f4edf3 !important;
+
 }
 
 
@@ -109,12 +104,10 @@ html[data-theme="dark"] .app-layout .messages-sidebar-heading > span {
 }
 html[data-theme="dark"] .app-layout .messages-open-full,
 html[data-theme="dark"] .app-layout .messages-back-to-chats {
-  border-color: #72558a !important;
-  color: #9581a7 !important;
-  -webkit-text-fill-color: #9581a7 !important;
+
+
 }
 html[data-theme="dark"] .app-layout .messages-open-full:hover {
-  background: #f4edf3 !important;
 }
 html[data-theme="dark"] .app-layout .conversation-card-copy p,
 html[data-theme="dark"] .app-layout .messages-titlebar p,
@@ -213,25 +206,21 @@ html[data-theme="dark"] .app-layout .profile-editor :is(.profile-preview span,.f
   -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout .profile-editor :is(.profile-remove-confirm,.profile-remove-form button) {
-  color: #9581a7 !important;
-  -webkit-text-fill-color: #9581a7 !important;
-  border-color: #d9cfdf !important;
+
+
 }
 
 /* Official announcements: admin editor and published announcement cards. */
 html[data-theme="dark"] .app-layout .community-feature-page :is(.feature-announcement-card,.feature-admin-form-card,.feature-admin-list) {
-  background: linear-gradient(145deg, #f4edf3, #f4edf3 70%, #f4edf3) !important;
-  border-color: #d9cfdf !important;
-  color: #9581a7 !important;
+
+
   box-shadow: 0 8px 22px rgba(0,0,0,.22) !important;
 }
 html[data-theme="dark"] .app-layout .community-feature-page :is(.feature-admin-form-card,.feature-admin-list) :is(h1,h2,h3,h4,p,span,strong,small,label,time,summary) {
-  color: #9581a7 !important;
-  -webkit-text-fill-color: #9581a7 !important;
+
 }
 html[data-theme="dark"] .app-layout .community-feature-page :is(.feature-admin-form-card,.feature-admin-list) :is(p,.muted,.eyebrow,.feature-admin-item-copy p) {
-  color: #9581a7 !important;
-  -webkit-text-fill-color: #9581a7 !important;
+
 }
 html[data-theme="dark"] .app-layout .community-feature-page .feature-announcement-reactions,
 html[data-theme="dark"] .app-layout .community-feature-page .feature-announcement-comments,
@@ -358,8 +347,7 @@ html[data-theme="dark"] .app-layout .app-content:not(.settings-page) :is(.muted,
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .app-content:not(.settings-page) a:not(.btn):not([class*="button"]):not(:where(#tizibane-spotlight-page *)) {
-  color: #9581a7 !important;
-  -webkit-text-fill-color: #9581a7 !important;
+
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
@@ -386,8 +374,7 @@ html[data-theme="dark"] .app-layout .app-content:not(.settings-page).community-h
   .composer-bottom,.photo-picker,.home-announcement-copy,.home-announcement-preview,
   .home-pinned-label,.post-author,.post-body,.post-interactions,.feed-heading
 ) :is(h1,h2,h3,p,span,strong,small,label,time) {
-  color: #9581a7 !important;
-  -webkit-text-fill-color: #9581a7 !important;
+
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .app-content:not(.settings-page).community-home-page .composer :is(
@@ -421,8 +408,7 @@ html[data-theme="dark"] .app-layout .app-content:not(.settings-page) .profile-ed
 html[data-theme="dark"] .app-layout .app-content:not(.settings-page) .profile-editor :is(
   .profile-remove-confirm,.profile-remove-confirm summary,.profile-remove-form button
 ) {
-  color: #9581a7 !important;
-  -webkit-text-fill-color: #9581a7 !important;
+
   opacity: 1 !important;
 }
 
@@ -470,8 +456,7 @@ html[data-theme="dark"] .app-layout.notifications-page .app-content .notificatio
   -webkit-text-fill-color: #9581a7 !important;
 }
 html[data-theme="dark"] .app-layout.notifications-page .app-content .notification-action-button {
-  color: #9581a7 !important;
-  -webkit-text-fill-color: #9581a7 !important;
+
 }
 
 /* MESSAGES — conversation names, preview copy, timestamps and composer guidance. */
@@ -541,22 +526,19 @@ html[data-theme="dark"] .app-layout .community-feature-page :is(
   .feature-announcement-meta,.feature-announcement-author,.feature-announcement-body,
   .feature-announcement-comments,.feature-announcement-comment
 ) :is(h1,h2,h3,h4,p,span,strong,small,label,time,summary) {
-  color: #9581a7 !important;
-  -webkit-text-fill-color: #9581a7 !important;
+
   opacity: 1 !important;
 }
 html[data-theme="dark"] .app-layout .community-feature-page :is(
   .feature-admin-form-card p,.feature-admin-list p,.feature-announcement-meta,
   .feature-announcement-author,.feature-announcement-comment
 ) {
-  color: #9581a7 !important;
-  -webkit-text-fill-color: #9581a7 !important;
+
 }
 html[data-theme="dark"] .app-layout .community-feature-page :is(
   .feature-admin-form-card,.feature-admin-list
 ) :is(input,textarea,select)::placeholder {
-  color: #9581a7 !important;
-  -webkit-text-fill-color: #9581a7 !important;
+
   opacity: 1 !important;
 }
 
@@ -589,20 +571,18 @@ html[data-theme="dark"] .app-layout .premium-content :is(
 html[data-theme="dark"] body :is(#tz-contrast-priority#tz-contrast-priority, *) .app-layout .community-feature-page :is(
   .feature-admin-link,.feature-admin-form-card,.feature-admin-item-actions
 ) :is(button,.btn) {
-  background: linear-gradient(110deg,#f4edf3,#eedce8) !important;
-  border: 1px solid #d9cfdf !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
+
+
+
   font-weight: 800 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] body :is(#tz-contrast-priority#tz-contrast-priority, *) .app-layout .community-feature-page :is(
   .feature-admin-link,.feature-admin-form-card,.feature-admin-item-actions
 ) :is(button,.btn) :is(svg,[role="img"],i) {
-  color: #fff !important;
-  fill: #fff !important;
-  stroke: #fff !important;
-  -webkit-text-fill-color: #fff !important;
+
+
+
 }
 
 
@@ -664,10 +644,9 @@ html[data-theme="dark"] .app-layout.blocked-members-page .app-content > .empty-s
 
 /* LIGHT MODE: crisp white labels/icons on the existing purple actions. */
 html[data-theme="light"] body .app-layout .community-home-page .home-composer :is(.photo-picker, .btn.btn-primary) {
-  background: linear-gradient(145deg, #e5deef 0%, #f4edf3 100%) !important;
-  border: 1px solid #8d69a2 !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+
+
+
   font-weight: 800 !important;
   opacity: 1 !important;
   text-shadow: none !important;
@@ -679,10 +658,9 @@ html[data-theme="light"] body .app-layout .community-home-page .home-feed-headin
   opacity: 1 !important;
 }
 html[data-theme="light"] body .app-layout .community-home-page .comment-form .comment-submit-icon {
-  background: linear-gradient(145deg, #e5deef 0%, #f4edf3 100%) !important;
-  border: 1px solid #8d69a2 !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+
+
+
   font-weight: 900 !important;
   opacity: 1 !important;
   text-shadow: none !important;
@@ -690,10 +668,9 @@ html[data-theme="light"] body .app-layout .community-home-page .comment-form .co
 
 /* DARK MODE: bright white labels/icons with a distinct plum action surface. */
 html[data-theme="dark"] body .app-layout .community-home-page .home-composer :is(.photo-picker, .btn.btn-primary) {
-  background: linear-gradient(145deg, #e5deef 0%, #f4edf3 100%) !important;
-  border: 1px solid #d9cfdf !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+
+
+
   font-weight: 900 !important;
   opacity: 1 !important;
   text-shadow: none !important;
@@ -707,10 +684,9 @@ html[data-theme="dark"] body .app-layout .community-home-page .home-feed-heading
   text-shadow: none !important;
 }
 html[data-theme="dark"] body .app-layout .community-home-page .comment-form .comment-submit-icon {
-  background: linear-gradient(145deg, #e5deef 0%, #f4edf3 100%) !important;
-  border: 1px solid #d9cfdf !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+
+
+
   font-weight: 900 !important;
   opacity: 1 !important;
   text-shadow: none !important;
