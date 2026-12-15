@@ -404,7 +404,7 @@ html[data-theme="dark"] .app-layout .app-content:not(.settings-page) :is(input,s
 /* HOME — composer guidance, audience labels, announcement and feed metadata. */
 html[data-theme="dark"] .app-layout .app-content:not(.settings-page).community-home-page :is(
   .home-composer-heading,.home-section-kicker,.post-caption-label,.composer-options,
-  .composer-bottom,.photo-picker,.home-announcement-copy,.home-announcement-preview,
+  .composer-bottom,.home-announcement-copy,.home-announcement-preview,
   .home-pinned-label,.post-author,.post-body,.post-interactions,.feed-heading
 ) :is(h1,h2,h3,p,span,strong,small,label,time) {
   color: #9581a7 !important;
