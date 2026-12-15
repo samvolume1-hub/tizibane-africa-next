@@ -7,11 +7,11 @@
 .submitLink:hover{background: linear-gradient(145deg,var(--tz-button-primary-hover-top),var(--tz-button-primary-hover-bottom));}
 .cards{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .card{overflow:hidden;border:1px solid #cbb4e3;border-radius:20px;background:#eadcf7;box-shadow:0 8px 24px rgba(65,31,91,.10)}
-.cardTrigger{}
-.cardTrigger:focus-visible{}
+.cardTrigger{display:flex;flex-direction:column;width:100%;padding:0;border:0;background:#eadcf7;color:#21152c!important;text-align:left;cursor:pointer;font:inherit;-webkit-appearance:none;appearance:none}
+.cardTrigger:focus-visible{outline:4px solid #8050a2;outline-offset:-5px}
 .imageFrame{position:relative;display:block;width:100%;aspect-ratio:16/7;overflow:hidden;background:#d9c2ed}
 .imageFrame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
-.cardTrigger:hover .imageFrame img{}
+.cardTrigger:hover .imageFrame img{transform:none}
 .imageCount{position:absolute;right:14px;top:14px;padding:7px 10px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(39,20,52,.78);color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:10px;font-weight:850;letter-spacing:.08em}
 .cardCopy{display:grid;gap:9px;padding:19px 22px 20px;background:linear-gradient(110deg,#f0e6fa,#e6d8f4);color:#21152c!important}
 .topicLabel{display:block;color:#684083!important;-webkit-text-fill-color:#684083!important;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
@@ -33,7 +33,7 @@
 .unavailableStory a{flex:none;color:#59316f!important;font-size:12px;font-weight:900;text-decoration:underline;text-underline-offset:3px}
 .afterTopicsAction{display:flex;justify-content:flex-start;padding:5px 0 2px}
 @media(max-width:640px){.feedIntro{align-items:flex-start;flex-direction:column}.submitLink{width:100%}.card{border-radius:16px}.imageFrame{aspect-ratio:16/10}.cardCopy{padding:15px}.headline{font-size:16px}.expanded{padding:15px}.expanded>p{font-size:14px}.topicActions{gap:7px;padding:11px}.navButton,.notificationsLink{min-height:42px;padding:9px 12px}.notificationsLink{margin-left:0}.unavailableStory{align-items:flex-start;flex-direction:column}.unavailableStory a{width:100%}}
-@media(prefers-reduced-motion:reduce){.imageFrame img{transition:none}.cardTrigger:hover .imageFrame img{}}
+@media(prefers-reduced-motion:reduce){.imageFrame img{transition:none}.cardTrigger:hover .imageFrame img{transform:none}}
 
 
 /* In-app Spotlight story discovery and reading */
@@ -43,14 +43,14 @@
 .storyListHeading span{color:#716579;font-family:Inter,Arial,sans-serif;font-size:12px;font-weight:500;line-height:1.55}
 .storyCount{flex:none;padding:6px 10px;border:1px solid #e1d5e9;border-radius:999px;background:#f8f3fb;color:#65447b!important;font-size:10px!important;font-weight:750;letter-spacing:.03em}
 .storyList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:1px solid #eee7f2}
-.storyChoice{}
-.storyChoice:hover{}
-.storyChoice:focus-visible,.readMoreButton:focus-visible,.readerClose:focus-visible,.backToStories:focus-visible{}
-.storyChoiceNumber{}
-.storyChoiceCopy{}
-.storyChoiceCopy strong{}
-.storyChoiceCopy small{}
-.storyChoiceArrow{}
+.storyChoice{grid-template-columns:28px minmax(0,1fr) auto;gap:9px;padding:14px 1px}
+.storyChoice:hover{border-color:#e9e1ee;background:rgba(117,77,145,.055);box-shadow:none;transform:none}
+.storyChoice:focus-visible,.readMoreButton:focus-visible,.readerClose:focus-visible,.backToStories:focus-visible{outline:3px solid #8b5eaa;outline-offset:3px}
+.storyChoiceNumber{width:26px;height:26px}
+.storyChoiceCopy{display:grid;gap:6px;min-width:0}
+.storyChoiceCopy strong{color:#281a33;font-family:"Lora",Georgia,serif;font-size:14px;font-weight:700;line-height:1.45;letter-spacing:-.01em;overflow-wrap:anywhere}
+.storyChoiceCopy small{color:#7a6c81;font-family:Inter,Arial,sans-serif;font-size:10px;font-weight:600;line-height:1.4;letter-spacing:.015em}
+.storyChoiceArrow{grid-column:auto;justify-self:end;align-self:center}
 .topicFallback{max-width:100%;margin:20px 0 0!important;padding:14px 0 0;border-top:1px solid #e8deee;color:#665a6e!important;font-family:Inter,Arial,sans-serif;font-size:12px!important;line-height:1.75!important}
 .reader{overflow:hidden;border:1px solid #ded0e8;border-radius:22px;background:linear-gradient(145deg,#fff 0%,#fcf9fe 62%,#f5eef9 100%);box-shadow:0 14px 36px rgba(48,29,62,.10);scroll-margin-top:18px}
 .readerTopline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;background:linear-gradient(100deg,#f5eef9,#eee5f6);border-bottom:1px solid #e4d8eb}
@@ -76,9 +76,9 @@
 @media(max-width:760px){
  .storyList{grid-template-columns:minmax(0,1fr);gap:0}
  .storyListHeading{align-items:flex-start;gap:9px}
- .storyChoice{}
- .storyChoiceNumber{}
- .storyChoiceArrow{}
+ .storyChoice{grid-template-columns:28px minmax(0,1fr) auto;gap:9px;padding:14px 1px}
+ .storyChoiceNumber{width:26px;height:26px}
+ .storyChoiceArrow{grid-column:auto;justify-self:end;align-self:center}
  .reader{border-radius:17px}
  .readerTopline{align-items:flex-start;flex-direction:column;padding:13px 15px}
  .readerClose{width:100%}
@@ -90,7 +90,7 @@
  .backToStories,.originalSource{width:100%;text-align:center}
  .premiumButton{width:100%}
 }
-@media(prefers-reduced-motion:reduce){.storyChoice,.readMoreButton{}.storyChoice:hover,.readMoreButton:hover{}}
+@media(prefers-reduced-motion:reduce){.storyChoice,.readMoreButton{transition:none}.storyChoice:hover,.readMoreButton:hover{transform:none}}
 
 
 /* Calm, paced Spotlight carousels: hold, transition, hold. */
@@ -110,7 +110,7 @@
   display:block;width:100%;height:100%;object-fit:contain;object-position:center;
   background:#d9c2ed;transform:none!important;transition:none!important;
 }
-.cardTrigger:hover .imageFrame .imageSlide img{}
+.cardTrigger:hover .imageFrame .imageSlide img{transform:none!important}
 
 /* Each topic has a distinct but deliberately restrained transition character. */
 .imageFrame[data-carousel-style="fade"] .imageSlide{transform:scale(1.012)}
@@ -135,14 +135,14 @@
   background:rgba(20,12,28,.72);color:#fff;font-size:10px;font-weight:800;pointer-events:none;
 }
 .carouselControls{position:absolute;right:12px;bottom:12px;z-index:4;display:flex;gap:7px}
-.carouselControls button{}
-.carouselControls button:hover{}
-.carouselControls button:focus-visible{}
+.carouselControls button{width:32px;height:32px}
+.carouselControls button:hover{background:rgba(70,42,91,.94)}
+.carouselControls button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .imageFrame:focus-visible{outline:3px solid #8b5caf;outline-offset:-3px}
 @media(max-width:640px){
   .imageFrame[data-carousel-style]{aspect-ratio:16/10}
   .carouselHint{max-width:calc(100% - 112px);font-size:9px}
-  .carouselControls button{}
+  .carouselControls button{width:32px;height:32px}
 }
 @media(prefers-reduced-motion:reduce){
   .imageSlide{transition:none!important;will-change:auto}
@@ -158,23 +158,39 @@
   .card,.cardTrigger,.cardCopy,.expanded,.storyChoice,.reader,.readerTopline,
   .readerBody,.readerNote,.premiumInvitation,.topicActions,.storyCount,
   .storyChoiceNumber,.sourcePending,.unavailableStory
-) {}
+) {
+  color: var(--tz-text) !important;
+  background: var(--tz-surface-raised) !important;
+  border-color: var(--tz-border) !important;
+  box-shadow: var(--tz-shadow);
+}
 :global(html[data-theme="dark"]) .feed :is(
   .feedIntro h2,.storyListHeading strong,.storyChoiceCopy strong,.readerBody h2,.readerParagraph,
   .premiumInvitation strong,.unavailableStory strong,.headline
-) {}
+) {
+  color: var(--tz-text) !important;
+  -webkit-text-fill-color: var(--tz-text) !important;
+}
 :global(html[data-theme="dark"]) .feed :is(
   .eyebrow,.feedIntro p,.storyListHeading span,.storyChoiceCopy small,
   .storyChoiceArrow,.storyMeta,.storyMeta time,.expanded>p,.readerEyebrow,
   .readerTopic,.readerNote,.premiumInvitation p,
   .unavailableStory span,.topicFallback
-) {}
+) {
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+}
 :global(html[data-theme="dark"]) .feed :is(
   .cardCopy,.expanded,.topicActions,.readerTopline,.readerBody,.premiumInvitation
 ) {
   background: var(--tz-surface) !important;
 }
-:global(html[data-theme="dark"]) .feed :is(.topicLabel,.storyCount,.storyChoiceNumber) {}
+:global(html[data-theme="dark"]) .feed :is(.topicLabel,.storyCount,.storyChoiceNumber) {
+  color: var(--tz-accent-strong) !important;
+  -webkit-text-fill-color: var(--tz-accent-strong) !important;
+  background: var(--tz-accent-soft) !important;
+  border-color: var(--tz-border) !important;
+}
 :global(html[data-theme="dark"]) .feed :is(.unavailableStory a,.originalSource) {
   color: var(--tz-accent-strong) !important;
   -webkit-text-fill-color: var(--tz-accent-strong) !important;
