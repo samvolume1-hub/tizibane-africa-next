@@ -12,7 +12,7 @@
 .imageFrame{position:relative;display:block;width:100%;aspect-ratio:16/7;overflow:hidden;background:#d9c2ed}
 .imageFrame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
 .cardTrigger:hover .imageFrame img{transform:none}
-.imageCount{position:absolute;right:14px;top:14px;padding:7px 10px;border:1px solid var(--tz-button-overlay-border);border-radius:999px;background:rgba(39,20,52,.78);color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:10px;font-weight:850;letter-spacing:.08em}
+.imageCount{position:absolute;right:14px;top:14px;padding:7px 10px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(39,20,52,.78);color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:10px;font-weight:850;letter-spacing:.08em}
 .cardCopy{display:grid;gap:9px;padding:19px 22px 20px;background:linear-gradient(110deg,#f0e6fa,#e6d8f4);color:#21152c!important}
 .topicLabel{display:block;color:#684083!important;-webkit-text-fill-color:#684083!important;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
 .headline{display:block;color:#21152c!important;-webkit-text-fill-color:#21152c!important;font-family:"Lora",Georgia,serif;font-size:clamp(18px,2vw,22px);font-weight:700;line-height:1.4;letter-spacing:-.02em}
