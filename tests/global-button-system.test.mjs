@@ -471,7 +471,7 @@ test("dropdown menus use compact Liquid Glass panels with readable theme-specifi
   assert.match(dropdownCss, /\.content-more-panel/);
   assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 20px\)\)/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
-  assert.match(dropdownCss, /color: #f4edf9 !important/);
+  assert.match(dropdownCss, /color: var(--tz-button-menu-text) !important/);
   assert.match(dropdownCss, /color: #c9bbd8 !important/);
   assert.match(dropdownCss, /min-height: 30px !important/);
   assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 820px\)/);
@@ -485,7 +485,7 @@ test("dropdown refinement loads after theme rules and keeps menus compact, reada
   assert.match(dropdownCss, /\.content-more-panel/);
   assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 20px\)\)/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
-  assert.match(dropdownCss, /color: #f4edf9 !important/);
+  assert.match(dropdownCss, /color: var(--tz-button-menu-text) !important/);
   assert.match(dropdownCss, /color: #c9bbd8 !important/);
   assert.match(dropdownCss, /min-height: 30px !important/);
   assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 820px\)/);
@@ -549,9 +549,9 @@ test("dropdown panels and action rows remain compact and readable in both themes
   assert.match(dropdown, /min-height: 30px !important/);
   assert.ok(dropdown.includes("font: 600 11.5px/1.25 Inter, sans-serif !important"));
   assert.ok(dropdown.includes('html[data-theme="dark"]'));
-  assert.ok(dropdown.includes("color: #f4edf9 !important"));
+  assert.ok(dropdown.includes("color: var(--tz-button-menu-text) !important"));
   assert.match(dropdown, /report-menu-trigger[\s\S]*?min-height: 34px !important/);
-  assert.match(dropdown, /html\[data-theme="dark"\][\s\S]*?report-menu-trigger[\s\S]*?color: #f4edf9 !important/);
+  assert.match(dropdown, /html\[data-theme="dark"\][\s\S]*?report-menu-trigger[\s\S]*?color: var(--tz-button-menu-text) !important/);
   assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?report-menu-trigger[\s\S]*?min-height: 44px !important/);
   assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?min-height: 44px !important/);
   assert.match(dropdown, /content-menu-form > label[\s\S]*?display: grid/);
