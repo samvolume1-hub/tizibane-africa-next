@@ -295,14 +295,15 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
                 {topic.images.length > 1 && <>
                   <span className={styles.carouselHint}>Swipe or use arrows to explore</span>
                   <div className={styles.carouselControls}>
-                    <button type="button" data-carousel-step="-1" aria-label={"Previous " + topic.label + " photo"}>‹</button>
-                    <button type="button" data-carousel-step="1" aria-label={"Next " + topic.label + " photo"}>›</button>
+                    <button type="button" data-control-appearance="overlay-icon" data-carousel-step="-1" aria-label={"Previous " + topic.label + " photo"}>‹</button>
+                    <button type="button" data-control-appearance="overlay-icon" data-carousel-step="1" aria-label={"Next " + topic.label + " photo"}>›</button>
                   </div>
                 </>}
               </div>
               <button
                 type="button"
                 className={styles.cardTrigger}
+                data-control-appearance="content-card"
                 aria-expanded={isOpen}
                 aria-controls={"spotlight-expanded-" + topic.id}
                 onClick={() => openTopic(topic.id)}
@@ -323,7 +324,7 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
                   {(feedById.get(topic.id)?.items || []).length > 0 ? (
                     <div className={styles.storyList}>
                       {(feedById.get(topic.id)?.items || []).map((story, storyIndex) => (
-                        <button type="button" className={styles.storyChoice} key={story.articleUrl || story.title} onClick={() => openReader(topic.id, story)}>
+                        <button type="button" className={styles.storyChoice} data-control-appearance="content-row" key={story.articleUrl || story.title} onClick={() => openReader(topic.id, story)}>
                           <span className={styles.storyChoiceNumber}>{String(storyIndex + 1).padStart(2, "0")}</span>
                           <span className={styles.storyChoiceCopy}><strong>{story.title}</strong><small>{story.source}{story.publishedAt ? " · " + published(story.publishedAt) : ""}</small></span>
                           <span className={styles.storyChoiceArrow} aria-hidden="true">Read ↗</span>
