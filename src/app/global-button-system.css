@@ -58,6 +58,9 @@
   --tz-button-icon-text: #000000;
   --tz-button-theme-icon-text: #000000;
   --tz-button-light-surface-text: #171019;
+  --tz-button-light-surface-bg: #f4edf3;
+  --tz-button-light-surface-hover-bg: #f6edf7;
+  --tz-button-light-surface-border: #e6d8e8;
   --tz-button-theme-light-bg: #ffffff;
   --tz-button-theme-light-selected-bg: #e5deef;
   --tz-button-theme-light-border: #d9cfdf;
@@ -128,6 +131,9 @@ html[data-theme="dark"] {
   --tz-button-icon-text: #fbf8ff;
   --tz-button-theme-icon-text: #000000;
   --tz-button-light-surface-text: #171019;
+  --tz-button-light-surface-bg: #f4edf3;
+  --tz-button-light-surface-hover-bg: #f6edf7;
+  --tz-button-light-surface-border: #e6d8e8;
   --tz-button-theme-dark-bg: #382044;
   --tz-button-theme-dark-selected-bg: #2e1a3d;
   --tz-button-theme-dark-border: #77518c;
