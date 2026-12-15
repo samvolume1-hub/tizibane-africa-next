@@ -173,7 +173,7 @@ export function CommunityNavigation({ active }: { active: string }) {
     <>
       <header className="tizibane-shell-topbar" aria-label="TIZIBANE toolbar">
         <Link href="/home" className="tizibane-shell-brand" aria-label="TIZIBANE home">
-          <span className="tizibane-shell-brand-mark" aria-hidden="true"><img src="/images/tizibane-africa-community.webp" alt="" width="46" height="46" /></span>
+          <span className="tizibane-shell-brand-mark" aria-hidden="true"><img src="/images/tizibane-app-icon-192.png" alt="" width="46" height="46" /></span>
           <span className="tizibane-shell-brand-copy">
             <strong>TIZIBANE</strong>
             <small>AFRICA <i>•</i> CONNECT <i>•</i> GROW</small>
