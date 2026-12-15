@@ -433,8 +433,13 @@ test("authenticated desktop sidebar uses the app theme surface while navigation 
   assert.doesNotMatch(styles, /tizibane-sidebar-profile|tizibane-profile-copy|tizibane-profile-destination|tizibane-profile-menu/);
   assert.match(surface, /\.tizibane-sidebar-foot[\s\S]*?border-color: var\(--tz-border\) !important/);
   assert.match(surface, /@media \(max-width: 820px\)[\s\S]*?background: transparent !important/);
-  assert.match(styles.slice(styles.indexOf("Purple sidebar button unification")), /background: #402957 !important/);
-  assert.ok(!styles.slice(styles.indexOf("Purple sidebar button unification")).includes("linear-gradient("));
+  const navGroupStart = styles.indexOf("body .app-layout .tizibane-nav-groups > .tizibane-nav-disclosure-wrap > .tizibane-nav-link");
+  const navGroupRules = styles.slice(navGroupStart, styles.indexOf("/* Mobile incoming-call", navGroupStart));
+  assert.ok(navGroupStart >= 0, "Desktop navigation actions must be styled at their source");
+  assert.match(navGroupRules, /border: 1px solid var\(--tz-button-primary-border\) !important/);
+  assert.match(navGroupRules, /background: linear-gradient\(145deg,var\(--tz-button-primary-top\),var\(--tz-button-primary-bottom\)\) !important/);
+  assert.match(navGroupRules, /color: var\(--tz-button-primary-text\) !important/);
+  assert.doesNotMatch(styles, /Purple sidebar button unification/);
 });
 
 
