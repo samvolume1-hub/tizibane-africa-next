@@ -1,8 +1,8 @@
-/* Africa community watermark — isolated from sidebar component rules. */
+/* TIZIBANE identity artwork watermark — isolated from sidebar component rules. */
 body:not(.tizibane-call-active) .app-layout {
   background-image:
     linear-gradient(rgba(248,238,244,.94),rgba(248,238,244,.94)),
-    url("/images/tizibane-africa-community.webp"),
+    url("/images/background2.jpg"),
     radial-gradient(ellipse at 12% 8%, rgba(255,196,211,.52), transparent 37%),
     radial-gradient(ellipse at 88% 12%, rgba(222,196,237,.44), transparent 39%),
     radial-gradient(ellipse at 58% 92%, rgba(255,218,226,.48), transparent 42%),
@@ -14,7 +14,7 @@ body:not(.tizibane-call-active) .app-layout {
 html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
   background-image:
     linear-gradient(rgba(23,19,33,.94),rgba(23,19,33,.94)),
-    url("/images/tizibane-africa-community.webp"),
+    url("/images/background2.jpg"),
     linear-gradient(rgba(201,183,228,.045) 1px, transparent 1px),
     linear-gradient(90deg, rgba(201,183,228,.045) 1px, transparent 1px),
     radial-gradient(ellipse at 70% 10%, rgba(105,75,142,.17), transparent 46%),
@@ -23,19 +23,19 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
   background-position: center, center 58%, 0 0, 0 0, center, center;
   background-size: auto, min(54vw, 560px) auto, 48px 48px, 48px 48px, auto, auto;
 }
-/* The translucent first background layer keeps the watermark deliberately faint without filters. */
+/* The translucent first background layer keeps the identity artwork deliberately faint without filters. */
 .tizibane-shell-brand-mark { overflow:hidden; padding:0; border:0; background:transparent; box-shadow:none; }
 .tizibane-shell-brand-mark img { display:block; width:46px; height:46px; object-fit:contain; }
 
 
 /* Final app-shell watermark layer.
    This file is imported after every theme and performance stylesheet so their
-   background shorthands / background-image resets cannot erase the Africa mark.
-   The static image remains a single lightweight background layer in Full and Lite. */
+   background shorthands / background-image resets cannot erase the identity mark.
+   The static image remains a single background layer in Full and Lite. */
 html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout {
   background-image:
     linear-gradient(rgba(248, 238, 244, .80), rgba(248, 238, 244, .80)),
-    url("/images/tizibane-africa-community.webp") !important;
+    url("/images/background2.jpg") !important;
   background-repeat: no-repeat !important;
   background-position: center, center 54% !important;
   background-size: auto, min(66vw, 720px) auto !important;
@@ -43,7 +43,7 @@ html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-
 html[data-theme="dark"]:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout {
   background-image:
     linear-gradient(rgba(12, 18, 43, .80), rgba(12, 18, 43, .80)),
-    url("/images/tizibane-africa-community.webp") !important;
+    url("/images/background2.jpg") !important;
   background-repeat: no-repeat !important;
   background-position: center, center 54% !important;
   background-size: auto, min(66vw, 720px) auto !important;
