@@ -155,8 +155,8 @@ test("Africa watermark is the final app-shell background layer in both themes an
   assert.equal(layout.indexOf('import "./africa-watermark.css"'), watermarkImport,
     "the watermark stylesheet must be imported only once, at the end of the stylesheet list");
 
-  assert.match(africaWatermarkCss, /body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/tizibane-africa-community\.webp"\) !important/);
-  assert.match(africaWatermarkCss, /html\[data-theme="dark"\] body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/tizibane-africa-community\.webp"\) !important/);
+  assert.match(africaWatermarkCss, /html:is\(\[data-performance="full"\],\[data-performance="lite"\]\) body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/tizibane-africa-community\.webp"\) !important/);
+  assert.match(africaWatermarkCss, /html\[data-theme="dark"\]:is\(\[data-performance="full"\],\[data-performance="lite"\]\) body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/tizibane-africa-community\.webp"\) !important/);
   assert.match(africaWatermarkCss, /rgba\(248, 238, 244, \.80\)/);
   assert.match(africaWatermarkCss, /rgba\(12, 18, 43, \.80\)/);
   assert.match(africaWatermarkCss, /@media \(max-width: 820px\)/);
