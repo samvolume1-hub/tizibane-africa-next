@@ -118,7 +118,7 @@ test("the preference is restored before paint, migrates existing users to Full o
 
 
 test("Africa community identity replaces the authenticated T mark and remains in both performance tiers", () => {
-  assert.ok(navigation.includes("background2.jpg"));
+  assert.ok(navigation.includes("tizibane-africa-community.webp"));
   assert.doesNotMatch(navigation, /tizibane-shell-brand-mark[^>]*>T</);
   assert.ok(africaWatermarkCss.includes("TIZIBANE identity artwork watermark"));
   assert.ok(africaWatermarkCss.includes("min(54vw, 560px) auto"));
@@ -130,8 +130,8 @@ test("Africa community identity replaces the authenticated T mark and remains in
   assert.ok(performanceCss.includes('data-performance="lite"'));
   assert.ok(performanceCss.includes('html[data-theme="dark"][data-performance="lite"]'));
   assert.ok(performanceCss.includes("background2.jpg"));
-  assert.ok(layout.includes("background2.jpg"));
-  assert.ok(layout.includes('apple: [{ url: "/images/background2.jpg"'));
+  assert.ok(layout.includes("tizibane-africa-community.webp"));
+  assert.ok(layout.includes('apple: [{ url: "/images/tizibane-africa-community.webp"'));
   assert.ok(!layout.includes("tizibane-app-icon-180.png"));
   assert.ok(manifestIcons.includes('"sizes": "192x192"'));
   assert.ok(manifestIcons.includes('"sizes": "512x512"'));
@@ -139,11 +139,11 @@ test("Africa community identity replaces the authenticated T mark and remains in
   assert.ok(manifestIcons.includes("tizibane-africa-icon-512.svg"));
   assert.ok(!manifestIcons.includes("tizibane-app-icon-192.png"));
   assert.ok(!manifestIcons.includes("tizibane-app-icon-512.png"));
-  assert.ok(twaManifest.includes("background2.jpg"));
+  assert.ok(twaManifest.includes("tizibane-africa-community.webp"));
   assert.ok(icon192.includes('viewBox="0 0 192 192"'));
   assert.ok(icon512.includes('viewBox="0 0 512 512"'));
-  assert.ok(icon192.includes("background2.jpg"));
-  assert.ok(icon512.includes("background2.jpg"));
+  assert.ok(icon192.includes("tizibane-africa-community.webp"));
+  assert.ok(icon512.includes("tizibane-africa-community.webp"));
 });
 
 
@@ -157,12 +157,12 @@ test("TIZIBANE T artwork remains the final app-shell background layer before sco
   assert.equal(layout.indexOf('import "./africa-watermark.css"'), watermarkImport,
     "the watermark stylesheet must be imported only once after theme and performance background layers");
 
-  assert.match(africaWatermarkCss, /html:is\(\[data-performance="full"\],\[data-performance="lite"\]\) body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/tizibane-africa-community\.webp"\) !important/);
-  assert.match(africaWatermarkCss, /html\[data-theme="dark"\]:is\(\[data-performance="full"\],\[data-performance="lite"\]\) body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/tizibane-africa-community\.webp"\) !important/);
+  assert.match(africaWatermarkCss, /html:is\(\[data-performance="full"\],\[data-performance="lite"\]\) body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/background2\.jpg"\) !important/);
+  assert.match(africaWatermarkCss, /html\[data-theme="dark"\]:is\(\[data-performance="full"\],\[data-performance="lite"\]\) body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/background2\.jpg"\) !important/);
   assert.match(africaWatermarkCss, /rgba\(248, 238, 244, \.80\)/);
   assert.match(africaWatermarkCss, /rgba\(12, 18, 43, \.80\)/);
   assert.match(africaWatermarkCss, /@media \(max-width: 820px\)/);
   assert.doesNotMatch(africaWatermarkCss, /filter:|backdrop-filter:|animation:/);
   assert.match(performanceCss, /background-image:\s*none !important/);
-  assert.ok(africaWatermarkCss.lastIndexOf("Final app-shell watermark layer") > africaWatermarkCss.indexOf("Africa community watermark"));
+  assert.ok(africaWatermarkCss.lastIndexOf("Final app-shell watermark layer") > africaWatermarkCss.indexOf("TIZIBANE identity artwork watermark"));
 });
