@@ -190,6 +190,9 @@ test("generic CTA styling covers semantic actions and delegates navigation to it
   assert.match(reference, /\.tizibane-mobile-link[\s\S]*?var\(--tz-button-mobile-nav-text\)/);
   assert.match(reference, /\.tizibane-mobile-more-trigger[\s\S]*?var\(--tz-button-mobile-more-trigger-text\)/);
   assert.match(navigation, /data-control-appearance="mobile-nav"/);
+  const portalMenu = readFileSync(resolve(root, "src/components/portal-disclosure-menu.tsx"), "utf8");
+  assert.match(portalMenu, /data-control-appearance="menu-trigger"/);
+  assert.match(css, /button:not\\(\\[role="switch"\\]\\):not\\(\\[data-control-appearance\\]\\)/);
 });
 
 test("light and dark palettes define separate primary and secondary tokens", () => {
