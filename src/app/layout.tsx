@@ -20,8 +20,9 @@ import "./auth-readability.css";
 import "./legacy-webview-layout.css";
 import "./content-button-system.css";
 
-// Load last: the shared app-shell watermark must survive theme and performance backgrounds.
+// Keep the static watermark above theme/performance background layers.
 import "./africa-watermark.css";
+// Final, narrowly scoped layer for the authenticated Settings Appearance selector only.
 import "./appearance-control-polish.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
 import { DropdownMenuPlacement } from "@/components/dropdown-menu-placement";
