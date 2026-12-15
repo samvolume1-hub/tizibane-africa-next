@@ -1,20 +1,20 @@
-/* Every text-bearing element in the Settings content is pure black in both themes.
-   This intentionally includes nested controls, labels, status copy and notices. */
-.settingsText,
-.settingsText :global(*) {
+/* In Dark Mode only, replace white Settings copy with accessible pure black text.
+   Light Mode keeps its existing theme colors unchanged. */
+html[data-theme="dark"] .settingsText,
+html[data-theme="dark"] .settingsText :global(*) {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
   text-shadow: none !important;
 }
 
-.settingsText :global(*)::before,
-.settingsText :global(*)::after {
+html[data-theme="dark"] .settingsText :global(*)::before,
+html[data-theme="dark"] .settingsText :global(*)::after {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
 }
 
-.settingsText :global(input)::placeholder,
-.settingsText :global(textarea)::placeholder {
+html[data-theme="dark"] .settingsText :global(input)::placeholder,
+html[data-theme="dark"] .settingsText :global(textarea)::placeholder {
   color: #000000 !important;
   -webkit-text-fill-color: #000000 !important;
   opacity: 1;
