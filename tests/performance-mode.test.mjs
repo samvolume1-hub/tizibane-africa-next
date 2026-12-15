@@ -61,7 +61,7 @@ test("Full and Lite use distinct icons and expose the selected state accessibly"
   assert.match(navigationIcons, /gauge:\s*<>/);
 });
 
-test("Lite strips glass layers and visual effects while retaining flat theme surfaces", () => {
+test("Full uses the former Lite flat baseline and Lite removes additional card decoration", () => {
   assert.match(performanceCss, /backdrop-filter:\s*none !important/);
   assert.match(performanceCss, /-webkit-backdrop-filter:\s*none !important/);
   assert.match(performanceCss, /box-shadow:\s*none !important/);
@@ -72,6 +72,9 @@ test("Lite strips glass layers and visual effects while retaining flat theme sur
   assert.match(performanceCss, /background-image:\s*none !important/);
   assert.match(performanceCss, /--tz-lite-surface:\s*#fffafd/);
   assert.match(performanceCss, /--tz-lite-surface:\s*#192344/);
+  assert.match(performanceCss, /html:is\\(\\[data-performance="full"\\],\\[data-performance="lite"\\]\\)/);
+  assert.match(performanceCss, /html\\[data-performance="lite"\\][\\s\\S]*?background:\\s*transparent !important/);
+  assert.match(performanceCss, /border-color:\\s*transparent !important/);
   assert.match(performanceCss, /reference-story-spotlight/);
   assert.match(performanceCss, /messages-workspace/);
 });
