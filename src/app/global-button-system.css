@@ -40,6 +40,7 @@
   --tz-button-overlay-bg: rgba(35,22,52,.92);
   --tz-button-overlay-border: rgba(255,255,255,.72);
   --tz-button-nav-signout-hover-bg: rgba(255,255,255,.12);
+  --tz-button-icon-text: #49335f;
 }
 
 html[data-theme="dark"] {
@@ -68,6 +69,7 @@ html[data-theme="dark"] {
   --tz-button-menu-hover-bg: rgba(111, 83, 143, .72);
   --tz-button-menu-hover-text: #ffffff;
   --tz-button-menu-danger-text: #ff9cab;
+  --tz-button-icon-text: #fbf8ff;
   --tz-button-overlay-bg: rgba(35,22,52,.92);
   --tz-button-overlay-border: rgba(255,255,255,.72);
 }
