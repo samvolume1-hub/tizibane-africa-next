@@ -316,10 +316,9 @@ html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
   .btn-primary,.btn.primary,.home-composer button[type="submit"],
   .reference-top-actions>a,.reference-top-actions>button,.tizibane-create-post
 ) {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-  background: linear-gradient(135deg,#9560bd 0%,#75449f 52%,#603887 100%) !important;
-  border-color: rgba(255,255,255,.86) !important;
+
+
+
   box-shadow: 0 8px 18px rgba(88,49,128,.25),0 1px 0 rgba(255,255,255,.42) inset !important;
 }
 html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
@@ -327,7 +326,6 @@ html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
   .report-menu-trigger,.profile-image-picker,.messages-open-full,
   .messages-back-to-chats,.feature-secondary-button
 ) {
-  border-color: rgba(139,101,180,.42) !important;
   box-shadow: 0 6px 14px rgba(82,58,119,.13),0 1px 0 #fff inset !important;
 }
 html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
