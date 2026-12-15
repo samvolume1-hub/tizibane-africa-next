@@ -8,6 +8,7 @@ const postcss = createRequire(import.meta.url)("postcss");
 const root = process.cwd();
 const buttonCss = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
 const legacySheets = [
+  "src/app/global-button-system.css",
   "src/app/globals.css",
   "src/app/theme.css",
   "src/app/app-polish.css",
@@ -21,6 +22,8 @@ const legacySheets = [
   "src/app/admin-accounts-page.css",
   "src/app/light-mode-consistency.css",
   "src/app/responsive-navigation-actions.css",
+  "src/app/africa-watermark.css",
+  "src/app/performance-mode.css",
   "src/app/legacy-webview-layout.css",
   "src/app/liquid-glass-theme.css",
   "src/app/reference-layout.css",
@@ -87,6 +90,18 @@ function contrast(foreground, background) {
 
 const controlSelector = /(?:\bbutton\b|\.btn\b|\.photo-picker\b|\.theme-choice-button\b|\.text-action\b|\.comment-submit-icon\b|\.report-menu-trigger\b|\.profile-image-picker\b|\.messages-open-full\b|\.messages-back-to-chats\b|\.notification-action-button\b|\.feature-admin-link\b|\.premium-wide-button\b|\.premium-contact-seller\b|\.social-profile-tabs\s+a\b|\.tizibane-signout-button\b|\.tizibane-nav-link\b|\.tizibane-nav-submenu\s*>?\s*a\b|\.tizibane-nav-disclosure\b|\.tizibane-create-post\b|\.tizibane-shell-icon\b|\.tizibane-shell-theme\b|\.tizibane-shell-more\b|\.side-nav\s+a\b|\.mobile-bottom-nav\s*[> ]\s*a\b|\.mobile-more-panel\s*>?\s*a\b|\.mobile-more-menu\s*>?\s*summary\b|\.reference-top-actions\s*>\s*a\b|\.reference-story-open\b|\.reference-add-story\b|\.reference-community-cta\s+a\b|\.notification-copy\s+\.text-action\b|\.heroAction\b|\.fileInput::file-selector-button\b|\.createAction\b|\.exploreAction\b|\.group-card-actions\s+\.btn\b|\.group-card-actions\s+button\b|\.groups-search-row\s+\.btn\b|\.group-composer\s+\.btn\b|\.groups-category-chips\s+a\b|\.create-group-section[^{}]*\.submit\b|\.submit\b|\.markAll\b|\.filterActive\b|\.filter\b|\.openLink\b|\.readButton\b|\.people-search\s+\.btn\b|\.person-actions\s+\.text-action\b|\.person-actions\s+\.btn-primary\b|\.dangerButton\b|\.dangerSmall\b|\.secondaryButton\b|\.primaryLink\b|\.utilityButton\b|\.logoutConfirm\s+button\b|\.moreLink\b|\.sidebarAction\b|\.sidebarLogoutConfirm\s+button\b|\.mobileMoreFooter\s+button\b|\.submitButton\b|\.officialFeatureLink\b|\.refreshStatus\b|\.embedUnavailable\s+button\b|\.spotlightShareTrigger\b|\.spotlightSharePanel\s+a\b|\.spotlightSharePanel\s+button\b|\.providerActions\s+a\b|\.providerActionDisabled\b|\.submitLink\b|\.readStory\b|\.navButton\b|\.notificationsLink\b|\.readMoreButton\b|\.premiumButton\b|\.readerClose\b|\.backToStories\b|\.storyDetails\s+summary\b|\bsummary\b|\[role="(?:button|tab|menuitem)"\]|\.tizibane-nav-icon\b|\.tizibane-nav-disclosure-wrap\b)/i;
 const colorProperties = new Set(["color", "-webkit-text-fill-color", "background", "background-color", "background-image", "border", "border-color", "fill", "stroke"]);
+
+
+test("the button audit covers every authenticated application stylesheet imported by the root layout", () => {
+  const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
+  const imports = [...layout.matchAll(/import\s+["']([^"']+\.css)["']/g)]
+    .map((match) => `src/app/${match[1].replace(/^\.\//, "")}`)
+    .filter((path) => path !== "src/app/auth-readability.css");
+  const covered = new Set(legacySheets);
+  for (const path of imports) {
+    assert.ok(covered.has(path), `Button audit is missing imported stylesheet: ${path}`);
+  }
+});
 
 test("shared Light and Dark button palettes meet WCAG AA for normal text", () => {
   const light = variableBlock(buttonCss, ":root");
