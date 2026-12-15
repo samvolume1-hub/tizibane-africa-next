@@ -251,16 +251,15 @@ html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-set
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-copy p,
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button,
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button strong,
-html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button.is-selected:hover {
-  border-color: #625083 !important;
-  background: linear-gradient(145deg, #e7e0f4, #d6d5ef 58%, #cbd7f0) !important;
-  box-shadow:
-    0 7px 0 rgba(68, 59, 112, .16),
-    0 13px 24px rgba(30, 35, 76, .16),
-    0 1px 0 rgba(255,255,255,.94) inset !important;
-  transform: translateY(-1px);
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-copy h2,
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-copy p,
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button,
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button strong,
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button small,
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-note {
+  color: #171321 !important;
+  -webkit-text-fill-color: #171321 !important;
 }
-
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button small,
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-note {
   color: #171321 !important;
@@ -279,6 +278,16 @@ html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-set
     0 7px 0 rgba(68, 59, 112, .16),
     0 13px 24px rgba(30, 35, 76, .16),
     0 1px 0 rgba(255,255,255,.94) inset !important;
+}
+
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button.is-selected:hover {
+  border-color: #625083 !important;
+  background: linear-gradient(145deg, #e7e0f4, #d6d5ef 58%, #cbd7f0) !important;
+  box-shadow:
+    0 7px 0 rgba(68, 59, 112, .16),
+    0 13px 24px rgba(30, 35, 76, .16),
+    0 1px 0 rgba(255,255,255,.94) inset !important;
+  transform: translateY(-1px);
 }
 
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button small,
