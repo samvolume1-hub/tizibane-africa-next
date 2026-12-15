@@ -217,6 +217,11 @@ test("Spotlight card, story-row and carousel-arrow controls keep their component
   assert.match(feed, /\.storyChoice\{[^}]*background:transparent;color:#21152c/);
   assert.match(feed, /\.carouselControls button\{[^}]*background:var\(--tz-button-overlay-bg\);color:var\(--tz-button-primary-text\)/);
   assert.match(feed, /var\(--tz-button-overlay-border\)/);
+  assert.match(feed, /\.imageCount\{[^}]*border:1px solid rgba\(255,255,255,\.65\)/);
+  const rail = readFileSync(resolve(root, "src/components/member-discovery-rail.tsx"), "utf8");
+  const railCss = readFileSync(resolve(root, "src/components/member-discovery-rail.module.css"), "utf8");
+  assert.match(rail, /data-control-appearance="icon"/);
+  assert.match(railCss, /\.arrow\{[^}]*var\(--tz-button-secondary-bg\)[^}]*var\(--tz-button-icon-text\)/);
 });
 
 test("the approved phone Dark Mode More glyph keeps pure black dots", () => {
