@@ -52,3 +52,23 @@ test("shared theme selectors explicitly exclude the Settings page", () => {
   assert.match(theme, /\.app-content:not\(\.settings-page\) \.theme-choice-button/);
   assert.match(theme, /\.app-content:not\(\.settings-page\) :is\(h1,h2,h3,h4\)/);
 });
+
+
+test("Settings heading has enough vertical room and cannot crop its eyebrow", () => {
+  assert.match(styles, /settingsText :global\(\.settings-welcome\)[\s\S]*?min-height: 112px/);
+  assert.match(styles, /settingsText :global\(\.settings-welcome\)[\s\S]*?overflow: visible/);
+  assert.match(styles, /settingsText :global\(\.settings-welcome > h1\)[\s\S]*?line-height: 1\.12/);
+});
+
+test("Account Control reuses the same card surface as Appearance and Account management", () => {
+  assert.match(panel, /theme-settings-card/);
+  assert.match(accountDeletionStyles, /\.zone,\s*\.manager\s*\{[\s\S]*?display: grid[\s\S]*?padding: 20px/);
+  assert.doesNotMatch(accountDeletionStyles, /\.zone,\s*\.manager\s*\{[^}]*background:/);
+});
+
+test("Dark Mode gives every Settings card one matching pale glass surface for pure-black copy", () => {
+  assert.match(styles, /html\[data-theme="dark"\] \.settingsText :global\(\.theme-settings-card\)/);
+  assert.match(styles, /background: linear-gradient\(135deg, rgba\(194, 205, 235, \.96\), rgba\(177, 190, 226, \.94\)\) !important/);
+  assert.match(styles, /border-color: rgba\(167, 184, 229, \.72\)/);
+  assert.match(styles, /color: #000000 !important/);
+});
