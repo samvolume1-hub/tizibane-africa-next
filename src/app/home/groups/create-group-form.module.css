@@ -194,7 +194,7 @@
 .shell .footerHint,
 .shell .fileInput,
 .shell :global(.image-compression-status) {
-  color: #000 !important;
+  color: var(--tz-button-secondary-text) !important;
   font-weight: 800 !important;
 }
 
@@ -220,7 +220,7 @@
 /* Keep the primary action intentionally white on plum for clear contrast. */
 .shell .submit,
 .shell .submit :global(*) {
-  color: #fff !important;
+  color: var(--tz-button-primary-text) !important;
 }
 
 
