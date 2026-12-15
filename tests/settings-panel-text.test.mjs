@@ -31,7 +31,12 @@ test("Dark Mode keeps the Account Control heading, Delete my account heading and
   assert.match(accountDeletionStyles, /-webkit-text-fill-color: #000000 !important/);
 });
 
-test("the global Dark Mode white-text rule excludes Settings so its black text treatment can win", () => {\n  assert.match(contrastOverrides, /html\\[data-theme="dark"\\] body \\.app-layout \\.app-content:not\\(\\.settings-page\\) :is\\(h1,h2,h3,h4,h5,p,span,strong,b,small,label,time,li,summary,legend\\)/);\n  assert.doesNotMatch(contrastOverrides, /html\\[data-theme="dark"\\] body \\.app-layout \\.app-content :is\\(h1,h2,h3,h4,h5,p,span,strong,b,small,label,time,li,summary,legend\\)/);\n});\n\ntest("the text-only treatment does not change panel surfaces or geometry", () => {
+test("the global Dark Mode white-text rule excludes Settings so its black text treatment can win", () => {
+  assert.match(contrastOverrides, /html\\[data-theme="dark"\\] body \\.app-layout \\.app-content:not\\(\\.settings-page\\) :is\\(h1,h2,h3,h4,h5,p,span,strong,b,small,label,time,li,summary,legend\\)/);
+  assert.doesNotMatch(contrastOverrides, /html\\[data-theme="dark"\\] body \\.app-layout \\.app-content :is\\(h1,h2,h3,h4,h5,p,span,strong,b,small,label,time,li,summary,legend\\)/);
+});
+
+test("the text-only treatment does not change panel surfaces or geometry", () => {
   assert.doesNotMatch(styles, /background\s*:/);
   assert.doesNotMatch(styles, /border\s*:/);
   assert.doesNotMatch(styles, /padding\s*:/);
