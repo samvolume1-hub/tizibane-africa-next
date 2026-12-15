@@ -88,3 +88,15 @@
 :global(html[data-theme="dark"]) .storyDetails { border-color:rgba(176,187,235,.22); }
 :global(html[data-theme="dark"]) .storyDetails li { background:rgba(24,34,82,.48); }
 :global(html[data-theme="dark"]) .readButton { color:#d5cdea !important; }
+
+.filter:focus-visible,.filterActive:focus-visible,.markAll:focus-visible,.openLink:focus-visible,.storyDetails summary:focus-visible,.storyDetails li a:focus-visible,.readButton:focus-visible {
+  outline:3px solid #8063aa;
+  outline-offset:3px;
+}
+:global(html[data-theme="dark"]) .filter:focus-visible,
+:global(html[data-theme="dark"]) .filterActive:focus-visible,
+:global(html[data-theme="dark"]) .markAll:focus-visible,
+:global(html[data-theme="dark"]) .openLink:focus-visible,
+:global(html[data-theme="dark"]) .storyDetails summary:focus-visible,
+:global(html[data-theme="dark"]) .storyDetails li a:focus-visible,
+:global(html[data-theme="dark"]) .readButton:focus-visible { outline-color:#c6b1f3; }
