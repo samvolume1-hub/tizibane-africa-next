@@ -78,6 +78,13 @@ test("Full uses the former Lite flat baseline and Lite removes additional card d
   assert.ok(performanceCss.includes('border-color: transparent !important'));
   assert.match(performanceCss, /reference-story-spotlight/);
   assert.match(performanceCss, /messages-workspace/);
+  assert.match(performanceCss, /Ultra Lite 2 — remove decorative paint/);
+  assert.match(performanceCss, /html\\[data-performance="lite"\\][\\s\\S]*?background-image: none !important/);
+  assert.match(performanceCss, /\\[class\\*="card"\\]/);
+  assert.match(performanceCss, /\\[class\\*="status"\\]/);
+  assert.match(performanceCss, /pre,pre code,\\.code-block,\\[data-code-block\\]/);
+  assert.match(performanceCss, /overflow-x: auto/);
+  assert.match(performanceCss, /Full Mode is untouched/);
 });
 
 test("both Light and Dark retain independent Full/Lite selected-state styling", () => {
