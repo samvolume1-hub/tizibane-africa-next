@@ -94,10 +94,12 @@ test("the mode is authenticated-app-only and active Jitsi calls are excluded", (
   assert.doesNotMatch(performanceCss, /\.tizibane-landing|\.login-page|\.auth-page/);
 });
 
-test("the preference is restored before paint and remains separate from Light/Dark", () => {
+test("the preference is restored before paint, migrates existing users to Full once, and remains separate from Light/Dark", () => {
   assert.ok(layout.includes("dataset.theme = localStorage.getItem"));
   assert.ok(layout.includes("dataset.performance = localStorage.getItem"));
   assert.match(layout, /tizibane-performance/);
+  assert.match(layout, /tizibane-performance-version/);
+  assert.match(layout, /localStorage\.setItem\([^)]*tizibane-performance[^)]*full/);
   assert.match(navigation, /tizibane-theme/);
   assert.match(performanceModeSource, /tizibane-performance/);
 });
