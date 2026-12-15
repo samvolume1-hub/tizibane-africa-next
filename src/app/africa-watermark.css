@@ -26,3 +26,32 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
 /* The translucent first background layer keeps the watermark deliberately faint without filters. */
 .tizibane-shell-brand-mark { overflow:hidden; padding:0; border:0; background:transparent; box-shadow:none; }
 .tizibane-shell-brand-mark img { display:block; width:46px; height:46px; object-fit:contain; }
+
+
+/* Final app-shell watermark layer.
+   This file is imported after every theme and performance stylesheet so their
+   background shorthands / background-image resets cannot erase the Africa mark.
+   The static image remains a single lightweight background layer in Full and Lite. */
+body:not(.tizibane-call-active) .app-layout {
+  background-image:
+    linear-gradient(rgba(248, 238, 244, .80), rgba(248, 238, 244, .80)),
+    url("/images/tizibane-africa-community.webp") !important;
+  background-repeat: no-repeat !important;
+  background-position: center, center 54% !important;
+  background-size: auto, min(66vw, 720px) auto !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
+  background-image:
+    linear-gradient(rgba(12, 18, 43, .80), rgba(12, 18, 43, .80)),
+    url("/images/tizibane-africa-community.webp") !important;
+  background-repeat: no-repeat !important;
+  background-position: center, center 54% !important;
+  background-size: auto, min(66vw, 720px) auto !important;
+}
+@media (max-width: 820px) {
+  body:not(.tizibane-call-active) .app-layout,
+  html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
+    background-size: auto, min(78vw, 540px) auto !important;
+    background-position: center, center 50% !important;
+  }
+}
