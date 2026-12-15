@@ -559,3 +559,16 @@ Copy and complete this section after each work session.
 - The previous CI run for the earlier PR head completed successfully for the production build and Android TWA readiness workflows. That result does not verify this latest full-app redesign commit.
 - New CI checks must complete against the latest commit.
 - Desktop, tablet, and phone rendered visual QA is still required in both themes. Do not merge or deploy until the updated checks and visual review are complete.
+
+
+## 2026-12-15 — Forensic background and unused-image cleanup (PR #488)
+
+- Audited the current `main` source tree at `470b2fe54710121c4bb304aa7774e2377255b898`, not an older cleanup branch.
+- Inventory found 64 public image assets totalling 19.30 MiB: 38 had runtime references, 25 had no code/build/test/documentation references, and one additional image was used only as an input to the image-optimization script.
+- Preserved all 10 approved TZ-LM design-reference screenshots, moving them from `public/images/` to `docs/design-references/tizibane/` so they remain available to the project without being shipped as public app assets.
+- Removed 16 unreferenced image assets totalling 11,581,597 bytes (11.05 MiB): superseded Africa-map artwork, old background images, unused marketing/community images, generic social-media stock artwork, an unused watermarked Zambian map, an unused Royalty emblem, and the image-optimizer-only source image.
+- Removed `scripts/optimize-static-images.mjs` and its `predev`/`prebuild` hooks. CI confirmed all five generated WebP outputs had no runtime references; the source JPEGs still used by the app remain untouched.
+- Kept the active African-pattern watermark, app icon, Welcome/Login artwork, announcement artwork, Stories artwork, Events artwork, Spotlight images, and all other images with runtime references.
+- No page markup, component behavior, database logic, user data, navigation, themes, responsive rules, Full/Ultra Lite behavior, or Jitsi-call behavior was changed.
+- Added a conservative static-image reference audit to CI. Initial validation exposed and corrected a scanner traversal issue before accepting its 64-file inventory.
+- Validation for the cleanup commit: pending final CI run. No merge, Render deployment, or production visual verification is implied by this report.
