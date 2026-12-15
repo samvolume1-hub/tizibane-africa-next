@@ -31,6 +31,8 @@
   --tz-button-danger-hover-bottom: #81283b;
   --tz-button-danger-border: #a93648;
   --tz-button-danger-text: #ffffff;
+  --tz-button-danger-soft-bg: #fbe9ed;
+  --tz-button-danger-soft-text: #9c3045;
   --tz-button-menu-bg: rgba(232, 223, 241, .48);
   --tz-button-menu-border: rgba(146, 119, 169, .18);
   --tz-button-menu-text: #40334d;
@@ -82,6 +84,8 @@ html[data-theme="dark"] {
   --tz-button-menu-hover-bg: rgba(111, 83, 143, .72);
   --tz-button-menu-hover-text: #ffffff;
   --tz-button-menu-danger-text: #ff9cab;
+  --tz-button-danger-soft-bg: rgba(185, 57, 82, .20);
+  --tz-button-danger-soft-text: #ff9cab;
   --tz-button-primary-hover-top: #a27fc0;
   --tz-button-primary-hover-bottom: #6f4b8c;
   --tz-button-secondary-hover-bg: #493657;
