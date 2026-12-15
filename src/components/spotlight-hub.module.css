@@ -328,7 +328,12 @@
   .submissionRow,.communitySpotlight,.communityPick,.officialFeature,.officialFeatureCopy,
   .officialReviewCard,.officialEmpty,.spotlightSharePanel,.embedUnavailable,
   .spotlightUploadPreview
-) {}
+) {
+  color: var(--tz-text) !important;
+  background: var(--tz-surface-raised) !important;
+  border-color: var(--tz-border) !important;
+  box-shadow: var(--tz-shadow) !important;
+}
 :global(html[data-theme="dark"]) .spotlight :is(
   .sectionHeading h2,.companyHeading h2,.companyReview h3,.companyEmpty strong,
   .communitySpotlight h2,.communityPick h3,.submissionRow strong,.submissionPreview b,
@@ -346,7 +351,10 @@
   .officialFeatureCopy>p,.officialReviewCopy>p,.officialEmpty p,.providerActionNote,
   .officialFeatureMeta,.officialFeatureMeta time,.spotlightUploadStatus,
   .embeddedMediaHeader,.embedUnavailable span
-) {}
+) {
+  color: var(--tz-muted) !important;
+  -webkit-text-fill-color: var(--tz-muted) !important;
+}
 :global(html[data-theme="dark"]) .spotlight :is(
   .kicker,.toggle,.companySource,.directContact a,.communityPick a,
   .submissionPreview a,.embeddedMediaHeader a
