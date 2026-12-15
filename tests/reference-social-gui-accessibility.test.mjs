@@ -436,13 +436,14 @@ test("authenticated desktop sidebar uses the app theme surface while navigation 
   assert.doesNotMatch(styles, /tizibane-sidebar-profile|tizibane-profile-copy|tizibane-profile-destination|tizibane-profile-menu/);
   assert.match(surface, /\.tizibane-sidebar-foot[\s\S]*?border-color: var\(--tz-border\) !important/);
   assert.match(surface, /@media \(max-width: 820px\)[\s\S]*?background: transparent !important/);
-  const navGroupStart = styles.indexOf("body .app-layout .tizibane-nav-groups > .tizibane-nav-disclosure-wrap > .tizibane-nav-link");
-  const navGroupRules = styles.slice(navGroupStart, styles.indexOf("/* Mobile incoming-call", navGroupStart));
-  assert.ok(navGroupStart >= 0, "Desktop navigation actions must be styled at their source");
+  const navGroupStart = styles.indexOf("Purple sidebar button unification");
+  const navGroupEnd = styles.indexOf("/* Mobile incoming-call placement", navGroupStart);
+  const navGroupRules = styles.slice(navGroupStart, navGroupEnd);
+  assert.ok(navGroupStart >= 0 && navGroupEnd > navGroupStart, "Desktop navigation actions must have one source of truth");
   assert.match(navGroupRules, /border: 1px solid var\(--tz-button-primary-border\) !important/);
   assert.match(navGroupRules, /background: linear-gradient\(145deg,var\(--tz-button-primary-top\),var\(--tz-button-primary-bottom\)\) !important/);
   assert.match(navGroupRules, /color: var\(--tz-button-primary-text\) !important/);
-  assert.doesNotMatch(styles, /Purple sidebar button unification/);
+  assert.doesNotMatch(styles, /tizibane-nav-group-links/);
 });
 
 
@@ -692,10 +693,11 @@ test("small-screen Light Mode More navigation shows only three horizontal black 
   const mobileMore = layoutCss.slice(layoutCss.indexOf("/* Four-item mobile navigation"), layoutCss.indexOf("/* Desktop-only hierarchy"));
   assert.match(navigation, /className="tizibane-mobile-more-glyph" aria-hidden="true"[\s\S]*?<i \/>[\s\S]*?<i \/>[\s\S]*?<i \/>/);
   assert.match(mobileMore, /@media \(max-width: 820px\)/);
-  assert.match(mobileMore, /html:not\(\[data-theme="dark"\]\)[\s\S]*?\.tizibane-mobile-more-trigger\s*\{[^}]*color: #000 !important/s);
+  assert.match(mobileMore, /html:not\(\[data-theme="dark"\]\)[\s\S]*?\.tizibane-mobile-more-trigger\s*\{[^}]*color: var\(--tz-button-mobile-more-trigger-text\) !important/s);
   assert.match(mobileMore, /tizibane-mobile-more-trigger > span:not\(\.tizibane-mobile-more-glyph\)\s*\{[^}]*display: none !important/s);
   assert.match(mobileMore, /\.tizibane-mobile-more-glyph\s*\{[^}]*flex-direction: row !important/s);
   assert.match(mobileMore, /tizibane-mobile-more-glyph > i\s*\{[^}]*background: #000 !important/s);
+  assert.match(globalButtonCss, /--tz-button-mobile-more-trigger-text:\s*#000/);
   assert.doesNotMatch(mobileMore, /border: 1px solid|box-shadow:|linear-gradient/);
 });
 
@@ -754,19 +756,19 @@ test("desktop sidebar theme-surface styles and independent navigation controls s
   const rootLayout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 
   const themeSidebar = layout.slice(layout.indexOf("Authenticated desktop sidebar surface"));
-  const purpleButtons = layout.slice(layout.indexOf("Purple sidebar button unification"));
-  const compactButtons = layout.slice(layout.indexOf("Final desktop sidebar sizing correction"));
+  const purpleStart = layout.indexOf("Purple sidebar button unification");
+  const purpleEnd = layout.indexOf("/* Mobile incoming-call placement", purpleStart);
+  const purpleButtons = layout.slice(purpleStart, purpleEnd);
 
   assert.ok(themeSidebar.includes("@media (min-width: 821px)"));
   assert.ok(themeSidebar.includes("background: var(--tz-surface) !important"));
   assert.ok(themeSidebar.includes("border-right: 1px solid var(--tz-border) !important"));
   assert.ok(themeSidebar.includes("backdrop-filter: blur(18px) saturate(115%) !important"));
   assert.ok(themeSidebar.includes('html[data-theme="dark"]'));
-  assert.ok(purpleButtons.includes("background: #402957 !important"));
-  assert.ok(!purpleButtons.includes("linear-gradient("));
-  assert.ok(compactButtons.includes("width: fit-content !important"));
-  assert.ok(compactButtons.includes(":hover"));
-  assert.ok(compactButtons.includes('[aria-current="page"]'));
+  assert.ok(purpleButtons.includes("background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important"));
+  assert.ok(purpleButtons.includes("width: fit-content !important"));
+  assert.ok(purpleButtons.includes(":hover"));
+  assert.ok(purpleButtons.includes('[aria-current="page"]'));
 
   assert.ok(!sizing.includes(".tizibane-nav-link"), "Global sizing must not own sidebar destination visuals");
   const darkLegacyBridge = globalButtons.slice(
@@ -775,7 +777,7 @@ test("desktop sidebar theme-surface styles and independent navigation controls s
   );
   assert.ok(darkLegacyBridge.includes('nav[aria-label="Main navigation"]:not(.tizibane-nav-groups) a'));
   assert.ok(darkLegacyBridge.includes('nav[aria-label="Main navigation"]:not(.tizibane-nav-groups) a[aria-current="page"]'));
-  assert.ok(darkLegacyBridge.includes('nav[aria-label="Mobile navigation"] a'));
+  assert.ok(!darkLegacyBridge.includes('nav[aria-label="Mobile navigation"] a'), "Generic CTA styles must not override mobile navigation");
 
   const firstLightSidebar = lightMode.slice(
     lightMode.indexOf("The mobile bottom rail keeps its established pale Light Mode surface"),
