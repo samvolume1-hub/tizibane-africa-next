@@ -572,3 +572,14 @@ Copy and complete this section after each work session.
 - No page markup, component behavior, database logic, user data, navigation, themes, responsive rules, Full/Ultra Lite behavior, or Jitsi-call behavior was changed.
 - Added a conservative static-image reference audit to CI. Initial validation exposed and corrected a scanner traversal issue before accepting its 64-file inventory.
 - Validation for the cleanup commit: pending final CI run. No merge, Render deployment, or production visual verification is implied by this report.
+
+
+## 2026-12-15 — Unused source and stylesheet audit (PR #488)
+
+- Import-graph audit scanned 214 source files and 39 stylesheets. It found no unreferenced component files and no unreferenced library modules.
+- It identified one genuinely unreferenced CSS Module: `src/components/community-navigation.module.css` (43,531 bytes, 1,422 lines, 142 `!important` declarations, 33 media queries). `community-navigation.tsx` does not import it and contains no `styles.*` references. The stylesheet was removed; because it was never imported, it was not part of the app's CSS bundle.
+- The audit now fails CI if unreferenced stylesheets, component files, or library modules remain. It also reports all CSS `url()` references for review of background artwork and decorative images.
+- CSS complexity baseline before removing the orphan module: 39 stylesheets, 1,149,252 bytes, 6,392 `!important` declarations, 371 media queries, and 63 pseudo-element occurrences.
+- The largest active stylesheet remains `globals.css` at 324,264 bytes / 8,409 lines / 2,080 `!important` declarations; `reference-layout.css` is 134,754 bytes / 1,100 `!important` declarations; `middle-content-button-sculpting.css` is 72,000 bytes / 486 `!important` declarations.
+- Repeated selectors are not treated as dead code automatically: theme, responsive, and performance-mode overrides can intentionally repeat selectors. These active cascade layers remain unchanged pending rule-level proof and visual regression checks.
+- Final validation after this deletion: pending CI. No runtime component, route, CSS import, or visual behavior was changed.

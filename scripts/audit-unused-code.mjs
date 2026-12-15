@@ -111,12 +111,16 @@ const cssMetrics = stylesheets.map((source) => {
 });
 
 console.log("[unused-code-audit] Import-graph candidates require manual review; no code is deleted by this report.");
+const cssUrlReferences = stylesheets.flatMap((source) =>
+  [...source.content.matchAll(/url\\(\\s*([^)]*?)\\s*\\)/gi)].map((match) => ({ file: source.path, url: match[1].trim() }))
+);
 console.log(JSON.stringify({
   scannedSourceFiles: sources.length,
   importedModuleTargets: importedTargets.size,
   unreferencedStylesheets,
   unreferencedComponentCandidates: unreferencedComponents,
   unreferencedLibraryCandidates: unreferencedLibraries,
+  cssUrlReferences,
   cssSummary: {
     stylesheetCount: cssMetrics.length,
     totalBytes: cssMetrics.reduce((sum, item) => sum + item.bytes, 0),
@@ -127,3 +131,8 @@ console.log(JSON.stringify({
     mostRepeatedSelectors: cssMetrics.slice().sort((a, b) => b.repeatedSelectorOccurrences - a.repeatedSelectorOccurrences).slice(0, 10),
   },
 }, null, 2));
+
+if (unreferencedStylesheets.length || unreferencedComponents.length || unreferencedLibraries.length) {
+  console.error("[unused-code-audit] Unreferenced source modules remain; review and remove or explicitly account for them.");
+  process.exitCode = 1;
+}
