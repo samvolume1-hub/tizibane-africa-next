@@ -125,8 +125,8 @@ html[data-theme="dark"] body .app-layout .community-feature-page :is(
 html[data-theme="dark"] body .app-layout .messages-page .messages-selected-heading :is(
   .messages-open-full,.messages-back-to-chats
 ) {
-  color: #171019 !important;
-  -webkit-text-fill-color: #171019 !important;
+  color: var(--tz-button-light-surface-text) !important;
+  -webkit-text-fill-color: var(--tz-button-light-surface-text) !important;
   font-weight: 900 !important;
   opacity: 1 !important;
 }
