@@ -8,6 +8,13 @@ const postcss = createRequire(import.meta.url)("postcss");
 const root = process.cwd();
 const buttonCss = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
 const legacySheets = [
+  "src/app/globals.css",
+  "src/app/theme.css",
+  "src/app/app-polish.css",
+  "src/app/calling.css",
+  "src/app/text-contrast-overrides.css",
+  "src/app/wcag-contrast.css",
+  "src/app/reference-social-gui.css",
   "src/app/middle-content-button-sculpting.css",
   "src/app/global-control-sizing.css",
   "src/app/content-button-system.css",
@@ -29,17 +36,20 @@ const legacySheets = [
   "src/components/spotlight-vertical-feed.module.css"
 ];
 
+function stripNegatedBranches(selector) {
+  return selector.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, " ");
+}
+
 function targetsControl(selector) {
-  // The approved small-phone bottom navigation keeps its existing treatment.
-  if (/\.mobile-bottom-nav\s*[> ]\s*a\b/i.test(selector)) return false;
-  if (/\.tizibane-shell-theme-label/i.test(selector)) return false;
-  if (/(officialCarouselControls|officialCarouselDots|carouselControls|storyChoice|cardTrigger)/i.test(selector)) return false;
-  if (/\.filter(?:Active)?\s+span/i.test(selector)) return false;
-  if (/(officialCarouselDots|officialCarouselDot)/i.test(selector)) return false;
-  if (/:not\([^)]*(?:button|\.btn|\.text-action)[^)]*\)/i.test(selector)) return false;
+  const positiveSelector = stripNegatedBranches(selector);
+  // Preserve the approved small-phone navigation and More-panel treatment.
+  if (/(mobile-bottom-nav|mobile-more-panel|mobile-more-menu|mobile-more-signout|tizibane-mobile-link|tizibane-mobile-more-trigger)/i.test(positiveSelector)) return false;
+  if (/\.tizibane-shell-theme-label/i.test(positiveSelector)) return false;
+  if (/(officialCarouselControls|officialCarouselDots|carouselControls|storyChoice|cardTrigger)/i.test(positiveSelector)) return false;
+  if (/\.filter(?:Active)?\s+span/i.test(positiveSelector)) return false;
   if (/:has\([^)]*button[^)]*\)/i.test(selector)) return false;
-  if (/:is\([^)]*(?:h[1-6]|a)[^)]*button[^)]*\)/i.test(selector)) return false;
-  return controlSelector.test(selector);
+  if (/:not\(\s*button\s*\*\s*\)/i.test(selector)) return false;
+  return controlSelector.test(positiveSelector);
 }
 
 function declarations(css) {
