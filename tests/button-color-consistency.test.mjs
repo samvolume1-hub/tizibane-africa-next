@@ -106,8 +106,24 @@ test("primary, secondary, destructive and menu actions have explicit shared sema
     "--tz-button-secondary-bg", "--tz-button-secondary-border", "--tz-button-secondary-text",
     "--tz-button-danger-top", "--tz-button-danger-bottom", "--tz-button-danger-border", "--tz-button-danger-text",
     "--tz-button-menu-bg", "--tz-button-menu-border", "--tz-button-menu-text",
-    "--tz-button-menu-hover-bg", "--tz-button-menu-hover-text"
+    "--tz-button-menu-hover-bg", "--tz-button-menu-hover-text",
+    "--tz-button-primary-hover-top", "--tz-button-primary-hover-bottom",
+    "--tz-button-secondary-hover-bg", "--tz-button-secondary-hover-text",
+    "--tz-button-disabled-bg", "--tz-button-disabled-border", "--tz-button-disabled-text",
+    "--tz-button-nav-text", "--tz-button-nav-hover-bg", "--tz-button-nav-hover-text",
+    "--tz-button-nav-active-bg", "--tz-button-nav-active-text", "--tz-button-nav-border",
+    "--tz-button-overlay-bg", "--tz-button-overlay-border", "--tz-button-icon-text"
   ]) {
     assert.ok(buttonCss.includes(token), `Missing shared token: ${token}`);
+  }
+});
+
+
+test("every shared button token referenced by page controls is defined centrally", () => {
+  for (const path of legacySheets) {
+    const css = readFileSync(resolve(root, path), "utf8");
+    for (const match of css.matchAll(/var\\((--tz-button-[\\w-]+)/g)) {
+      assert.ok(buttonCss.includes(`${match[1]}:`), `${path} uses undefined token ${match[1]}`);
+    }
   }
 });
