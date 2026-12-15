@@ -207,14 +207,14 @@
     border: 1px solid transparent;
     border-radius: var(--tizibane-nav-radius);
     background: transparent;
-    color: var(--tizibane-nav-text);
+    color: var(--tz-button-nav-text);
     font: 700 14.6px/1.25 "DM Sans",sans-serif;
     text-align: left;
   }
   .desktopMoreTrigger:hover,.desktopMoreTrigger:focus-visible,.desktopMoreTrigger[aria-expanded="true"] {
-    border-color: var(--tizibane-nav-active-border);
-    background: var(--tizibane-nav-active);
-    color: var(--tizibane-nav-active-text);
+    border-color: var(--tz-button-nav-border);
+    background: var(--tz-button-nav-active-bg);
+    color: var(--tz-button-nav-active-text);
   }
   .mobileMorePanel {
     position: fixed;
