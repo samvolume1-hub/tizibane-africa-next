@@ -224,7 +224,7 @@ html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-set
   box-shadow:
     0 7px 0 rgba(68, 59, 112, .16),
     0 13px 24px rgba(30, 35, 76, .16),
-    0 1px 0 rgba(255,255,255,.94) inset;
+    0 1px 0 rgba(255,255,255,.94) inset !important;
 }
 
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button small,
