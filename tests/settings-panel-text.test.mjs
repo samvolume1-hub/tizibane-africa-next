@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 const page = readFileSync(new URL("../src/app/home/settings/page.tsx", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../src/app/home/settings/settings-text.module.css", import.meta.url), "utf8");
 const theme = readFileSync(new URL("../src/app/theme.css", import.meta.url), "utf8");
+const accountDeletionStyles = readFileSync(new URL("../src/components/account-deletion.module.css", import.meta.url), "utf8");
 
 test("the black text treatment is scoped to the Settings content wrapper", () => {
   assert.match(page, /import styles from "\.\/settings-text\.module\.css"/);
@@ -19,6 +20,14 @@ test("only Dark Mode forces Settings text, nested controls and pseudo-elements t
   assert.match(styles, /html\[data-theme="dark"\] \.settingsText :global\(\*\)::before/);
   assert.match(styles, /html\[data-theme="dark"\] \.settingsText :global\(input\)::placeholder/);
   assert.doesNotMatch(styles, /(^|\n)(?!html\[data-theme="dark"\])[^\n]*\.settingsText/);
+});
+
+test("Dark Mode keeps the Account Control heading, Delete my account heading and admin protection copy black", () => {
+  assert.match(accountDeletionStyles, /:global\\(html\\[data-theme="dark"\\]\\) \.zone > \.eyebrow/);
+  assert.match(accountDeletionStyles, /:global\\(html\\[data-theme="dark"\\]\\) \.zone > h2/);
+  assert.match(accountDeletionStyles, /:global\\(html\\[data-theme="dark"\\]\\) \.zone > \.protected/);
+  assert.match(accountDeletionStyles, /color: #000000 !important/);
+  assert.match(accountDeletionStyles, /-webkit-text-fill-color: #000000 !important/);
 });
 
 test("the text-only treatment does not change panel surfaces or geometry", () => {
