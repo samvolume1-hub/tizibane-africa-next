@@ -75,7 +75,7 @@ const rootLayout = readFileSync(new URL("../src/app/layout.tsx", import.meta.url
 const themeSettings = readFileSync(new URL("../src/components/theme-settings.tsx", import.meta.url), "utf8");
 
 test("premium Appearance styling is loaded last and scoped to the authenticated Appearance card", () => {
-  assert.match(rootLayout, /import "\.\/africa-watermark\.css";\\s*import "\.\/appearance-control-polish\.css";/);
+  assert.match(rootLayout, /import "\.\/africa-watermark\.css";\s*import "\.\/appearance-control-polish\.css";/);
   assert.match(appearancePolish, /body \.app-layout \.app-content\.settings-page > \.theme-settings-card\[aria-labelledby="theme-settings-title"\]/);
   assert.doesNotMatch(appearancePolish, /body\s*\{[\s\S]*?background:/);
   assert.doesNotMatch(appearancePolish, /\.welcome|\.settings-welcome|\.app-layout\.app-content:not\(\.settings-page\)/);
