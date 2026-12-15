@@ -71,6 +71,16 @@ function contrast(foreground, background) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
+function compositeRgba(value, underlay) {
+  const match = value.match(/rgba\\(\\s*(\\d+)\\s*,\\s*(\\d+)\\s*,\\s*(\\d+)\\s*,\\s*([\\d.]+)\\s*\\)/i);
+  assert.ok(match, "Expected an rgba() palette value: " + value);
+  const alpha = Number(match[4]);
+  const base = [0, 2, 4].map((index) => parseInt(underlay.slice(index + 1, index + 3), 16));
+  const foreground = [Number(match[1]), Number(match[2]), Number(match[3])];
+  const channels = foreground.map((channel, index) => Math.round(channel * alpha + base[index] * (1 - alpha)));
+  return "#" + channels.map((channel) => channel.toString(16).padStart(2, "0")).join("");
+}
+
 const controlSelector = /(?:\bbutton\b|\.button\b|\.btn\b|\.content-more-trigger\b|\.arrow\b|\.androidButton\b|\.photo-picker\b|\.theme-choice-button\b|\.text-action\b|\.comment-submit-icon\b|\.report-menu-trigger\b|\.profile-image-picker\b|\.messages-open-full\b|\.messages-back-to-chats\b|\.notification-action-button\b|\.feature-admin-link\b|\.premium-wide-button\b|\.premium-contact-seller\b|\.social-profile-tabs\s+a\b|\.tizibane-signout-button\b|\.tizibane-nav-link\b|\.tizibane-nav-submenu\s*>?\s*a\b|\.tizibane-nav-disclosure\b|\.tizibane-create-post\b|\.tizibane-shell-icon\b|\.tizibane-shell-theme\b|\.tizibane-shell-more\b|\.side-nav\s+a\b|\.mobile-bottom-nav\s*[> ]\s*a\b|\.mobile-more-panel\s*>?\s*a\b|\.mobile-more-menu\s*>?\s*summary\b|\.reference-top-actions\s*>\s*a\b|\.reference-story-open\b|\.reference-add-story\b|\.reference-community-cta\s+a\b|\.notification-copy\s+\.text-action\b|\.heroAction\b|\.fileInput::file-selector-button\b|\.createAction\b|\.exploreAction\b|\.group-card-actions\s+\.btn\b|\.group-card-actions\s+button\b|\.groups-search-row\s+\.btn\b|\.group-composer\s+\.btn\b|\.groups-category-chips\s+a\b|\.create-group-section[^{}]*\.submit\b|\.submit\b|\.markAll\b|\.filterActive\b|\.filter\b|\.openLink\b|\.readButton\b|\.people-search\s+\.btn\b|\.person-actions\s+\.text-action\b|\.person-actions\s+\.btn-primary\b|\.dangerButton\b|\.dangerSmall\b|\.secondaryButton\b|\.primaryLink\b|\.utilityButton\b|\.logoutConfirm\s+button\b|\.moreLink\b|\.sidebarAction\b|\.sidebarLogoutConfirm\s+button\b|\.mobileMoreFooter\s+button\b|\.submitButton\b|\.officialFeatureLink\b|\.refreshStatus\b|\.embedUnavailable\s+button\b|\.spotlightShareTrigger\b|\.spotlightSharePanel\s+a\b|\.spotlightSharePanel\s+button\b|\.providerActions\s+a\b|\.providerActionDisabled\b|\.submitLink\b|\.readStory\b|\.navButton\b|\.notificationsLink\b|\.readMoreButton\b|\.premiumButton\b|\.readerClose\b|\.backToStories\b|\.storyDetails\s+summary\b|\bsummary\b|\[role="(?:button|tab|menuitem)"\]|\.tizibane-nav-icon\b|\.tizibane-nav-disclosure-wrap\b|\\.mobileLink\\b|\\.moreTrigger\\b|\\.desktopMoreTrigger\\b|\\.mobileMorePanel\\s+a\\b)/i;
 const colorProperties = new Set(["color", "-webkit-text-fill-color", "background", "background-color", "background-image", "border", "border-color", "fill", "stroke"]);
 
@@ -98,7 +108,21 @@ test("shared Light and Dark button palettes meet WCAG AA for normal text", () =>
     ["Soft destructive", light["--tz-button-danger-soft-text"], light["--tz-button-danger-soft-bg"]],
     ["Light theme preview", light["--tz-button-theme-light-text"], light["--tz-button-theme-light-bg"]],
     ["Dark theme preview", light["--tz-button-theme-dark-text"], light["--tz-button-theme-dark-bg"]],
-    ["Pale action label", light["--tz-button-light-surface-text"], "#ffffff"]
+    ["Pale action label", light["--tz-button-light-surface-text"], "#ffffff"],
+    ["Light menu", light["--tz-button-menu-text"], compositeRgba(light["--tz-button-menu-bg"], "#ffffff")],
+    ["Light menu hover", light["--tz-button-menu-hover-text"], compositeRgba(light["--tz-button-menu-hover-bg"], "#ffffff")],
+    ["Dark menu", dark["--tz-button-menu-text"], compositeRgba(dark["--tz-button-menu-bg"], "#21192e")],
+    ["Dark menu hover", dark["--tz-button-menu-hover-text"], compositeRgba(dark["--tz-button-menu-hover-bg"], "#21192e")],
+    ["Light mobile nav", light["--tz-button-mobile-nav-text"], "#ffffff"],
+    ["Dark mobile nav", dark["--tz-button-mobile-nav-text"], "#21192e"],
+    ["Light mobile selected nav", light["--tz-button-mobile-nav-active-text"], "#694986"],
+    ["Dark mobile selected nav", dark["--tz-button-mobile-nav-active-text"], "#705294"],
+    ["Light mobile More active", light["--tz-button-mobile-more-active-text"], light["--tz-button-mobile-more-active-bg"]],
+    ["Dark mobile More active", dark["--tz-button-mobile-more-active-text"], compositeRgba(dark["--tz-button-mobile-more-active-bg"], "#21192e")],
+    ["Light mobile panel", light["--tz-button-mobile-panel-text"], light["--tz-button-mobile-panel-bg"]],
+    ["Dark mobile panel", dark["--tz-button-mobile-panel-text"], dark["--tz-button-mobile-panel-bg"]],
+    ["Light compact nav", light["--tz-button-mobile-component-active-text"], light["--tz-button-mobile-component-active-bg"]],
+    ["Dark compact nav", dark["--tz-button-mobile-component-active-text"], dark["--tz-button-mobile-component-active-bg"]]
   ];
   for (const [label, foreground, background] of pairs) {
     assert.ok(foreground && background, `${label} palette tokens must be defined`);
