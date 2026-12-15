@@ -20,9 +20,9 @@ import "./auth-readability.css";
 import "./legacy-webview-layout.css";
 import "./content-button-system.css";
 
-// Keep the static watermark above theme/performance background layers.
+// Keep the static watermark above theme/performance backgrounds, then load the final
+// narrowly scoped Appearance selector layer without touching the shared app shell.
 import "./africa-watermark.css";
-// Final, narrowly scoped layer for the authenticated Settings Appearance selector only.
 import "./appearance-control-polish.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
 import { DropdownMenuPlacement } from "@/components/dropdown-menu-placement";
