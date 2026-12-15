@@ -7,16 +7,16 @@
 */
 
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-  button:not([role="switch"]):not([data-control-appearance]):not([data-control-appearance]):not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
+  button:not([role="switch"]):not([data-control-appearance]):not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
   .btn:not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
   a[role="button"]:not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
   [role="button"]:not([role="switch"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
   input:is([type="button"],[type="submit"],[type="reset"]),
   .profile-image-picker,
   .content-menu-file,
-  a[class*="Action"],
+  a[class*="Action"]:not(.notification-action-button):not([data-control-appearance]),
   a[class*="action"]:not(.notification-action-button),
-  a[class*="Button"],
+  a[class*="Button"]:not(.notification-action-button):not([data-control-appearance]),
   a[class*="button"]:not(.notification-action-button),
   [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
   .groups-category-chips a,
@@ -231,7 +231,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]:not([data-control-appearance]), [role="tab"], [role="menuitem"],
   input:is([type="button"],[type="submit"],[type="reset"]),
-  a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+  a[class*="Action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="Button"]:not(.notification-action-button):not([data-control-appearance]), a[class*="button"]:not(.notification-action-button):not([data-control-appearance]),
   [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
   .photo-picker, .profile-image-picker, .content-menu-file
 ):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.feature-danger-button)
@@ -251,7 +251,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]:not([data-control-appearance]), [role="tab"], [role="menuitem"],
   input:is([type="button"],[type="submit"],[type="reset"]),
-  a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+  a[class*="Action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="Button"]:not(.notification-action-button):not([data-control-appearance]), a[class*="button"]:not(.notification-action-button):not([data-control-appearance]),
   [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
   .photo-picker, .profile-image-picker, .content-menu-file,
   .text-action, .btn-secondary, .button-secondary, .feature-secondary-button:not([data-control-appearance]),
@@ -269,7 +269,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]:not([data-control-appearance]), [role="tab"], [role="menuitem"],
   input:is([type="button"],[type="submit"],[type="reset"]),
-  a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+  a[class*="Action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="Button"]:not(.notification-action-button):not([data-control-appearance]), a[class*="button"]:not(.notification-action-button):not([data-control-appearance]),
   [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
   .photo-picker, .profile-image-picker, .content-menu-file,
   .text-action, .btn-secondary, .button-secondary, .feature-secondary-button:not([data-control-appearance]),
@@ -385,7 +385,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]:not([data-control-appearance]), [role="tab"], [role="menuitem"],
   input:is([type="button"],[type="submit"],[type="reset"]),
-  a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+  a[class*="Action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="Button"]:not(.notification-action-button):not([data-control-appearance]), a[class*="button"]:not(.notification-action-button):not([data-control-appearance]),
   [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
   .photo-picker, .profile-image-picker, .content-menu-file,
   .text-action, .btn-secondary, .button-secondary, .feature-secondary-button:not([data-control-appearance]),
@@ -402,7 +402,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
     button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]:not([data-control-appearance]), [role="tab"], [role="menuitem"],
     input:is([type="button"],[type="submit"],[type="reset"]),
-    a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+    a[class*="Action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="Button"]:not(.notification-action-button):not([data-control-appearance]), a[class*="button"]:not(.notification-action-button):not([data-control-appearance]),
   [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
     .photo-picker, .profile-image-picker, .content-menu-file, [class*="submitLink"]
   ) {
@@ -422,7 +422,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
     button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]:not([data-control-appearance]), [role="tab"], [role="menuitem"],
     input:is([type="button"],[type="submit"],[type="reset"]),
-    a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+    a[class*="Action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="Button"]:not(.notification-action-button):not([data-control-appearance]), a[class*="button"]:not(.notification-action-button):not([data-control-appearance]),
   [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
     .photo-picker, .profile-image-picker, .content-menu-file, [class*="submitLink"], details > summary
   ) {
@@ -440,7 +440,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
     button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]:not([data-control-appearance]), [role="tab"], [role="menuitem"],
     input:is([type="button"],[type="submit"],[type="reset"]),
-    a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+    a[class*="Action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="Button"]:not(.notification-action-button):not([data-control-appearance]), a[class*="button"]:not(.notification-action-button):not([data-control-appearance]),
   [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
     .photo-picker, .profile-image-picker, .content-menu-file, [class*="submitLink"],
     details > summary
@@ -623,7 +623,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   /* Long action labels wrap cleanly rather than push the content sideways. */
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
     button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]:not([data-control-appearance]), [role="tab"], [role="menuitem"],
-    a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+    a[class*="Action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="Button"]:not(.notification-action-button):not([data-control-appearance]), a[class*="button"]:not(.notification-action-button):not([data-control-appearance]),
   [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
     .photo-picker, .profile-image-picker, .content-menu-file, [class*="submitLink"],
     details > summary
@@ -669,14 +669,14 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
    Width remains content-led except where existing mobile layout rules stack
    primary actions; labels may wrap rather than clip or force overflow. */
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-  button:not([role="switch"]):not([data-control-appearance]):not([data-control-appearance]),
+  button:not([role="switch"]):not([data-control-appearance]),
   .btn,
   a[role="button"]:not([data-control-appearance]),
   [role="button"]:not([role="switch"]),
   [role="tab"],
   [role="menuitem"],
   input:is([type="button"],[type="submit"],[type="reset"]),
-  a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+  a[class*="Action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="Button"]:not(.notification-action-button):not([data-control-appearance]), a[class*="button"]:not(.notification-action-button):not([data-control-appearance]),
   [class*="navButton"], [class*="notificationsLink"], [class*="premiumButton"], [class*="readStory"],
   .photo-picker, .profile-image-picker, .content-menu-file,
   .text-action, .btn-secondary, .button-secondary, .feature-secondary-button:not([data-control-appearance]),
