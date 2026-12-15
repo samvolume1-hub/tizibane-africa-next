@@ -3568,7 +3568,7 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
     justify-content: flex-start !important;
     gap: 10px !important;
     padding: 0 12px !important;
-    border: 1px solid rgba(255,255,255,.5) !important;
+    border: 1px solid var(--tz-button-nav-border) !important;
     border-radius: 12px !important;
     color: #fff !important;
     -webkit-text-fill-color: #fff !important;
@@ -3665,7 +3665,7 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
     justify-content: flex-start !important;
     gap: 7px !important;
     padding: 0 12px !important;
-    border: 1px solid rgba(255,255,255,.5) !important;
+    border: 1px solid var(--tz-button-nav-border) !important;
     border-radius: 11px !important;
     color: #fff !important;
     -webkit-text-fill-color: #fff !important;
