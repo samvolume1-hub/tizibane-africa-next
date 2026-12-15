@@ -3245,19 +3245,13 @@ main > .landing-contacts .landing-contact-panel a {
 .community-feature-page .feature-announcement-list { display:grid; gap:16px; }
 .community-feature-page .feature-announcement-card,
 .community-feature-page .feature-admin-form-card,
-.community-feature-page .feature-admin-list {
-  padding:22px; border:1px solid #d9cfdf; border-radius:18px;
-  background:linear-gradient(145deg,#eedce8 0%,#eedce8 62%,#e5deef 100%);
-  box-shadow:0 7px 20px rgba(58,52,65,.06);
-}
+.community-feature-page .feature-admin-list { padding:16px 13px; }
 .community-feature-page .feature-announcement-meta {
   display:flex; justify-content:space-between; align-items:center; gap:12px;
   color:#302d35; font-size:10px; font-weight:800; letter-spacing:.08em;
 }
 .community-feature-page .feature-announcement-meta time { color:#77677b; letter-spacing:0; font-weight:600; }
-.community-feature-page .feature-announcement-card h2 {
-  margin:12px 0 5px; color:#302d35; font:800 clamp(20px,2.5vw,26px) Manrope,sans-serif;
-}
+.community-feature-page .feature-announcement-card h2 { font-size: 22px; }
 .community-feature-page .feature-announcement-author { margin:0 0 16px; color:#796b7d !important; font-size:11px; }
 .community-feature-page .feature-announcement-body {
   color:#302d35; font-size:14px; line-height:1.8; white-space:pre-wrap; overflow-wrap:anywhere;
@@ -3557,14 +3551,7 @@ main > .landing-contacts .landing-contact-panel a {
   font-size: 9px;
   letter-spacing: .11em;
 }
-.community-feature-page .feature-announcement-card h2 {
-  max-width: 850px;
-  margin: 13px 0 8px;
-  color: #302d35;
-  font-size: clamp(23px, 3vw, 31px);
-  line-height: 1.2;
-  letter-spacing: -.025em;
-}
+.community-feature-page .feature-announcement-card h2 { font-size: 22px; }
 .community-feature-page .feature-announcement-author {
   margin: 0 0 19px;
   padding-bottom: 13px;
@@ -3634,16 +3621,16 @@ main > .landing-contacts .landing-contact-panel a {
 /* Announcement card: clean, solid sci-fi purple-blue with bright white type.
    No gradients, glow, image layers, shadows or animation. */
 .app-layout .community-feature-page .feature-announcement-card{
-  background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important;
-  background-image: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important;
-  border: 1px solid var(--tz-button-primary-border) !important;
+  background: #f4edf3 !important;
+  background-image: none !important;
+  border: 1px solid #7774a8 !important;
   border-left: 5px solid #d9cfdf !important;
   box-shadow: none !important;
-  color: var(--tz-button-primary-text) !important;
+  color: #ffffff !important;
 }.app-layout .community-feature-page .feature-announcement-card::before{
-  background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important;
-  border: 1px solid var(--tz-button-primary-border) !important;
-  color: var(--tz-button-primary-text) !important;
+  background: #f4edf3 !important;
+  border: 1px solid #d9cfdf !important;
+  color: #ffffff !important;
   box-shadow: none !important;
 }.app-layout .community-feature-page .feature-announcement-card, .app-layout .community-feature-page .feature-announcement-card h1, .app-layout .community-feature-page .feature-announcement-card h2, .app-layout .community-feature-page .feature-announcement-card h3, .app-layout .community-feature-page .feature-announcement-card p, .app-layout .community-feature-page .feature-announcement-card time, .app-layout .community-feature-page .feature-announcement-card span, .app-layout .community-feature-page .feature-announcement-card strong, .app-layout .community-feature-page .feature-announcement-card label, .app-layout .community-feature-page .feature-announcement-card .eyebrow, .app-layout .community-feature-page .feature-announcement-card .feature-announcement-author, .app-layout .community-feature-page .feature-announcement-card .feature-announcement-body, .app-layout .community-feature-page .feature-announcement-card .feature-announcement-reactions{
   color: var(--tz-button-primary-text) !important;
@@ -3652,8 +3639,8 @@ main > .landing-contacts .landing-contact-panel a {
 }.app-layout .community-feature-page .feature-announcement-card .feature-announcement-author, .app-layout .community-feature-page .feature-announcement-card .feature-announcement-reactions{
   border-color: var(--tz-button-primary-border) !important;
 }.app-layout .community-feature-page .feature-announcement-card .feature-announcement-meta .eyebrow{
-  background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important;
-  border: 1px solid var(--tz-button-primary-border) !important;
+  background: #e5deef !important;
+  border: 1px solid #d9cfdf !important;
 }.app-layout .community-feature-page .feature-announcement-card button, .app-layout .community-feature-page .feature-announcement-card .btn{
   color: var(--tz-button-primary-text) !important;
   -webkit-text-fill-color: var(--tz-button-primary-text) !important;
@@ -3686,9 +3673,9 @@ main > .landing-contacts .landing-contact-panel a {
   box-shadow: none !important;
 }
 .app-layout .community-feature-page .feature-announcement-card::before{
-  background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important;
-  border: 1px solid var(--tz-button-primary-border) !important;
-  color: var(--tz-button-primary-text) !important;
+  background: #f4edf3 !important;
+  border: 1px solid #d9cfdf !important;
+  color: #ffffff !important;
   box-shadow: none !important;
 }.app-layout .community-home-page .home-announcement-strip *, .app-layout .community-home-page .home-announcement-link *, .app-layout .community-feature-page .feature-admin-item-copy, .app-layout .community-feature-page .feature-admin-item-copy *, .app-layout .community-feature-page .feature-admin-item .feature-admin-edit summary{
   color: #ffffff !important;
@@ -5986,20 +5973,7 @@ main > .hero .hero-actions > a.btn:not(.btn-primary) {
   margin-inline: auto;
   padding: clamp(18px, 2.4vw, 30px);
   box-sizing: border-box;
-}.app-layout .people-directory > .people-hero-search{
-  display: grid !important;
-  grid-template-columns: minmax(0, .95fr) minmax(320px, 1.05fr);
-  align-items: center;
-  gap: clamp(22px, 3vw, 42px);
-  width: 100%;
-  max-width: 100%;
-  margin: 0 auto clamp(26px, 3vw, 38px) !important;
-  padding: clamp(26px, 3.2vw, 42px) !important;
-  border: 1px solid var(--tz-button-primary-border) !important;
-  border-radius: 26px !important;
-  background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important;
-  box-shadow: 0 18px 42px rgba(58,52,65, .20), inset 0 1px 0 rgba(255,255,255,.55) !important;
-}
+}.app-layout .people-directory > .people-hero-search{ padding: 20px 15px !important; }
 .app-layout .people-hero-copy { min-width: 0; }
 .app-layout .people-hero-kicker {
   display: block;
@@ -6086,20 +6060,15 @@ main > .hero .hero-actions > a.btn:not(.btn-primary) {
   margin: 0 0 16px !important;
   align-items: end;
 }.app-layout .people-directory > .feed-heading h2, .app-layout .people-directory > .module-section h2{
-  color: var(--tz-button-secondary-text) !important;
+  color: #fff !important;
   font-size: clamp(21px, 2.4vw, 28px) !important;
   font-weight: 900 !important;
-}.app-layout .people-directory > .people-list{
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 20px !important;
-}.app-layout .people-directory .person-card{
+}.app-layout .people-directory > .people-list{ grid-template-columns: minmax(0, 1fr); }.app-layout .people-directory .person-card{
   box-sizing: border-box;
   min-width: 0;
-  border: 1px solid var(--tz-button-secondary-border) !important;
+  border: 1px solid rgba(217,207,223, .34) !important;
   border-radius: 22px !important;
-  background: linear-gradient(145deg,var(--tz-button-secondary-top),var(--tz-button-secondary-bg)) !important;
+  background: linear-gradient(145deg, #eedce8 0%, #eedce8 58%, #e5deef 100%) !important;
   box-shadow: 0 12px 28px rgba(58,52,65, .17), inset 0 1px 0 rgba(255,255,255,.82) !important;
 }.app-layout .people-directory .person-card-with-cover{
   display: flex !important;
@@ -6110,18 +6079,14 @@ main > .hero .hero-actions > a.btn:not(.btn-primary) {
   padding: 0 !important;
   overflow: visible;
 }.app-layout .people-directory .person-cover-image, .app-layout .people-directory .person-cover-placeholder{
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  height: 190px !important;
-  min-height: 190px !important;
-  border-radius: 21px 21px 0 0;
-}.app-layout .people-directory .person-cover-image{
+    height: 160px !important;
+    min-height: 160px !important;
+  }.app-layout .people-directory .person-cover-image{
   object-fit: cover !important;
   object-position: center 35% !important;
-  background: linear-gradient(145deg,var(--tz-button-secondary-top),var(--tz-button-secondary-bg)) !important;
+  background: linear-gradient(135deg, #f4edf3, #f4edf3) !important;
 }.app-layout .people-directory .person-cover-placeholder{
-  background: linear-gradient(145deg,var(--tz-button-secondary-top),var(--tz-button-secondary-bg)) !important;
+  background: linear-gradient(120deg, #e5deef 0%, #eedce8 55%, #eedce8 100%) !important;
 }.app-layout .people-directory .module-section .people-list{
   grid-template-columns: minmax(0, 1fr);
   gap: 12px !important;
@@ -6137,35 +6102,29 @@ main > .hero .hero-actions > a.btn:not(.btn-primary) {
   align-items: center;
   gap: 12px;
   min-width: 0;
-}.app-layout .people-directory .person-card-with-cover .person-identity{
-  display: flex;
-  align-items: center !important;
-  gap: 15px;
-  min-width: 0;
-  padding: 0 20px 12px !important;
-}.app-layout .people-directory .person-card-with-cover .person-avatar{
+}.app-layout .people-directory .person-card-with-cover .person-identity{ padding-inline: 14px !important; }.app-layout .people-directory .person-card-with-cover .person-avatar{
   box-sizing: border-box;
   width: 78px !important;
   height: 78px !important;
   min-width: 78px !important;
   min-height: 78px !important;
   margin-top: -36px !important;
-  border: 4px solid var(--tz-button-secondary-border) !important;
+  border: 4px solid #d9cfdf !important;
   box-shadow: 0 4px 14px rgba(58,52,65,.20);
 }.app-layout .people-directory .person-copy{ min-width: 0; padding-top: 12px; }.app-layout .people-directory .person-copy strong, .app-layout .people-directory .person-identity strong{
-  color: var(--tz-button-secondary-text) !important;
+  color: #302d35 !important;
   font-size: 17px !important;
   font-weight: 900 !important;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }.app-layout .people-directory .person-copy span, .app-layout .people-directory .person-identity span{
-  color: var(--tz-button-secondary-text) !important;
+  color: #76546d !important;
   font-size: 13px !important;
   font-weight: 650 !important;
   line-height: 1.4;
   overflow-wrap: anywhere;
 }.app-layout .people-directory .person-copy p{
-  color: var(--tz-button-secondary-text) !important;
+  color: #302d35 !important;
   font-size: 14px !important;
   line-height: 1.5;
 }.app-layout .people-directory .person-actions{
@@ -6220,7 +6179,7 @@ main > .hero .hero-actions > a.btn:not(.btn-primary) {
   transform: none;
   box-shadow: none;
 }.app-layout .people-directory .member-state{
-  color: var(--tz-button-secondary-text) !important;
+  color: #302d35 !important;
   font-size: 13px !important;
   font-weight: 900 !important;
 }.app-layout .people-directory .report-member-form{
@@ -6232,26 +6191,20 @@ main > .hero .hero-actions > a.btn:not(.btn-primary) {
   min-height: 42px;
   max-width: 150px;
   border-radius: 12px;
-  color: var(--tz-button-secondary-text) !important;
+  color: #302d35 !important;
   font-size: 13px !important;
 }.app-layout .people-directory .empty-state, .app-layout .people-directory > .module{
   max-width: 100%;
   border-radius: 20px;
 }
-@container people-directory (max-width: 760px) {.app-layout .people-directory > .people-hero-search{
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-  }.app-layout .people-directory > .people-list{ grid-template-columns: minmax(0, 1fr); }.app-layout .people-directory .person-cover-image, .app-layout .people-directory .person-cover-placeholder{
-    height: 175px !important;
-    min-height: 175px !important;
+@container people-directory (max-width: 760px) {.app-layout .people-directory > .people-hero-search{ padding: 20px 15px !important; }.app-layout .people-directory > .people-list{ grid-template-columns: minmax(0, 1fr); }.app-layout .people-directory .person-cover-image, .app-layout .people-directory .person-cover-placeholder{
+    height: 160px !important;
+    min-height: 160px !important;
   }
 }
-@media (max-width: 900px) {.app-layout .people-directory{ padding: 18px; }
+@media (max-width: 900px) {.app-layout .people-directory{ padding: 14px 12px 24px; }
 }
-@media (max-width: 600px) {.app-layout .people-directory{ padding: 14px 12px 24px; }.app-layout .people-directory > .people-hero-search{
-    padding: 22px 18px !important;
-    border-radius: 20px !important;
-  }.app-layout .people-hero-search h1{ font-size: clamp(32px, 9vw, 42px) !important; }.app-layout .people-hero-search h2{ font-size: clamp(18px, 5vw, 22px) !important; }.app-layout .people-directory .person-cover-image, .app-layout .people-directory .person-cover-placeholder{
+@media (max-width: 600px) {.app-layout .people-directory{ padding: 14px 12px 24px; }.app-layout .people-directory > .people-hero-search{ padding: 20px 15px !important; }.app-layout .people-hero-search h1{ font-size: clamp(32px, 9vw, 42px) !important; }.app-layout .people-hero-search h2{ font-size: clamp(18px, 5vw, 22px) !important; }.app-layout .people-directory .person-cover-image, .app-layout .people-directory .person-cover-placeholder{
     height: 160px !important;
     min-height: 160px !important;
   }.app-layout .people-directory .person-avatar{
@@ -6289,18 +6242,10 @@ main > .hero .hero-actions > a.btn:not(.btn-primary) {
   font-weight: 900 !important;
   line-height: 1.02 !important;
   letter-spacing: -.045em;
-}.app-layout .people-directory > .people-search-bottom{
-  display: block !important;
-  width: 100%;
-  max-width: 760px;
-  margin: clamp(30px, 4vw, 48px) auto 8px !important;
-  padding: clamp(20px, 2.5vw, 30px) !important;
-  border: 1px solid var(--tz-button-primary-border) !important;
-  border-radius: 22px !important;
-  background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important;
-  box-shadow: 0 18px 42px rgba(58,52,65, .20), inset 0 1px 0 rgba(255,255,255,.55) !important;
-}.app-layout .people-search-bottom .people-search{ display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:12px !important; width:100% !important; margin:0 !important; }.app-layout .people-search-bottom .field{ width:100% !important; min-width:0 !important; margin:0 !important; }.app-layout .people-search-bottom .field label{ display:block; margin-bottom:8px; color: var(--tz-button-primary-text) !important; font-size:14px !important; font-weight:800 !important; }.app-layout .people-search-bottom input{ box-sizing:border-box !important; width:100% !important; min-height:52px !important; padding:13px 16px !important; border: 1px solid var(--tz-button-primary-border) !important; border-radius:14px !important; background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important; color: var(--tz-button-primary-text) !important; font-size:16px !important; }.app-layout .people-search-bottom .btn{ width:100% !important; min-height:50px !important; border: 1px solid var(--tz-button-primary-border) !important; border-radius:14px !important; background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important; color: var(--tz-button-primary-text) !important; -webkit-text-fill-color: var(--tz-button-primary-text) !important; font-size:15px !important; font-weight:850 !important; }.app-layout .people-search-bottom .text-action{ justify-self:start; min-height:40px; padding:10px 4px; color: var(--tz-button-secondary-text) !important; font-size:14px !important; font-weight:800 !important; }.app-layout .people-directory .person-more-actions{ position:relative; display:inline-block; }
-@media (max-width:600px) {.app-layout .people-directory > .people-title-panel{ padding:22px 18px !important; }.app-layout .people-directory > .people-search-bottom{ padding:18px 15px !important; }
+}.app-layout .people-directory > .people-search-bottom{ padding:18px 15px !important; }.app-layout .people-search-bottom .people-search{ display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:12px !important; width:100% !important; margin:0 !important; }.app-layout .people-search-bottom .field{ width:100% !important; min-width:0 !important; margin:0 !important; }.app-layout .people-search-bottom .field label{ display:block; margin-bottom:8px; color: var(--tz-button-primary-text) !important; font-size:14px !important; font-weight:800 !important; }.app-layout .people-search-bottom input{ box-sizing:border-box !important; width:100% !important; min-height:52px !important; padding:13px 16px !important; border: 1px solid var(--tz-button-primary-border) !important; border-radius:14px !important; background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important; color: var(--tz-button-primary-text) !important; font-size:16px !important; }.app-layout .people-search-bottom .btn{ width:100% !important; min-height:50px !important; border: 1px solid var(--tz-button-primary-border) !important; border-radius:14px !important; background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important; color: var(--tz-button-primary-text) !important; -webkit-text-fill-color: var(--tz-button-primary-text) !important; font-size:15px !important; font-weight:850 !important; }.app-layout .people-search-bottom .text-action{ justify-self:start; min-height:40px; padding:10px 4px; color: var(--tz-button-secondary-text) !important; font-size:14px !important; font-weight:800 !important; }.app-layout .people-directory .person-more-actions{ position:relative; display:inline-block; }
+@media (max-width:600px) {.app-layout .people-directory > .people-title-panel{
+    padding: 10px 16px !important;
+  }.app-layout .people-directory > .people-search-bottom{ padding:18px 15px !important; }
 }
 
 
@@ -6308,9 +6253,8 @@ main > .hero .hero-actions > a.btn:not(.btn-primary) {
 .app-layout .people-directory > .people-title-panel{
   padding: 12px 22px !important;
 }.app-layout .people-directory .people-title-panel .people-hero-copy h1{
-  font-size: clamp(24px, 2.8vw, 34px) !important;
-  line-height: 1.05 !important;
-}.app-layout .people-directory .person-card-with-cover .person-cover-image{
+    font-size: clamp(23px, 6.3vw, 29px) !important;
+  }.app-layout .people-directory .person-card-with-cover .person-cover-image{
   object-position: center 18% !important;
 }
 @media (max-width: 600px) {.app-layout .people-directory > .people-title-panel{
