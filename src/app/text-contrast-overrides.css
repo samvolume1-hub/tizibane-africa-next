@@ -42,8 +42,7 @@ html[data-theme="light"] body .app-layout :is(
 ),
 html[data-theme="light"] body .app-layout :is(.btn-primary,.premium-wide-button,.premium-contact-seller)
 :is(#tz-contrast-priority#tz-contrast-priority, *) {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
+
   font-weight: 700 !important;
 }
 
@@ -65,32 +64,28 @@ html[data-theme="light"] body .auth-wrap .auth-card :is(#tz-contrast-priority#tz
    Correctly scoped beneath the app layout; the prior selector accidentally
    required a second nested .app-layout and therefore matched nothing. */
 html[data-theme="dark"] body .app-layout .community-feature-page .feature-admin-link {
-  background: linear-gradient(145deg,#2b1c36,#211529) !important;
-  border: 1px solid #60496f !important;
-  color: #fff !important;
+
+
 }
 html[data-theme="dark"] body .app-layout .community-feature-page .feature-admin-link :is(span,a) {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
+
   font-weight: 800 !important;
 }
 html[data-theme="dark"] body .app-layout .community-feature-page .feature-admin-link a,
 html[data-theme="dark"] body .app-layout .community-feature-page .feature-admin-form-card :is(a,button,.btn),
 html[data-theme="dark"] body .app-layout .community-feature-page .feature-admin-item-actions :is(a,button,.btn) {
-  background: linear-gradient(110deg,#76265f,#9b397e) !important;
-  border: 1px solid #d28abd !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
+
+
+
   font-weight: 800 !important;
   opacity: 1 !important;
 }
 html[data-theme="dark"] body .app-layout .community-feature-page :is(
   .feature-admin-link,.feature-admin-form-card,.feature-admin-item-actions
 ) :is(a,button,.btn) :is(svg,[role="img"],i) {
-  color: #fff !important;
-  fill: #fff !important;
-  stroke: #fff !important;
-  -webkit-text-fill-color: #fff !important;
+
+
+
 }
 
 
@@ -125,8 +120,7 @@ html[data-theme="dark"] body .app-layout .community-feature-page :is(
 html[data-theme="dark"] body .app-layout .messages-page .messages-selected-heading :is(
   .messages-open-full,.messages-back-to-chats
 ) {
-  color: #171019 !important;
-  -webkit-text-fill-color: #171019 !important;
+
   font-weight: 900 !important;
   opacity: 1 !important;
 }
@@ -209,30 +203,25 @@ html[data-theme="light"] body .app-layout .app-content.settings-page .settings-w
   -webkit-text-fill-color: #34263d !important;
 }
 html[data-theme="light"] body .app-layout .app-content.settings-page .theme-choice-button:nth-child(2) {
-  background: linear-gradient(135deg, #382044, #24142f) !important;
-  border-color: #77518c !important;
-  color: #fffaff !important;
+
+
 }
 html[data-theme="light"] body .app-layout .app-content.settings-page .theme-choice-button:nth-child(2) :is(strong,small) {
-  color: #fffaff !important;
-  -webkit-text-fill-color: #fffaff !important;
+
 }
 html[data-theme="light"] body .app-layout .app-content.settings-page .theme-choice-button:nth-child(2).is-selected {
-  border: 2px solid #b78bd2 !important;
-  background: linear-gradient(135deg, #4a2a5b, #2e1a3d) !important;
+
 }
 
 
 /* STORIES PAGE ONLY — white labels on the two purple photo/share actions in light mode. */
 html[data-theme="light"] body .app-layout .app-content.community-stories-page .story-create-form .photo-picker {
-  background: linear-gradient(120deg, #70408a, #4a285f) !important;
-  border-color: #8b64a2 !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
+
+
+
 }
 html[data-theme="light"] body .app-layout .app-content.community-stories-page .story-create-form .btn.btn-primary {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
+
   font-weight: 800 !important;
 }
 
@@ -265,10 +254,9 @@ html[data-theme="light"] body .app-layout.profile-page .app-content .profile-edi
 html[data-theme="light"] body .app-layout.profile-page .app-content .profile-editor .profile-image-picker,
 html[data-theme="light"] body .app-layout.profile-page .app-content .profile-editor .profile-direct-upload .btn-primary,
 html[data-theme="light"] body .app-layout.profile-page .app-content .profile-editor .profile-form .btn {
-  background: linear-gradient(120deg, #70408a, #4a285f) !important;
-  border-color: #8b64a2 !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
+
+
+
   font-weight: 800 !important;
 }
 
@@ -704,17 +692,15 @@ html[data-theme="dark"] body .app-layout.blocked-members-page .app-content > .em
 
 /* LIGHT MODE: crisp white labels/icons on the existing purple actions. */
 html[data-theme="light"] body .app-layout .community-home-page .home-composer :is(.photo-picker, .btn.btn-primary) {
-  background: linear-gradient(145deg, #75458f 0%, #59316f 100%) !important;
-  border: 1px solid #8d69a2 !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+
+
+
   font-weight: 800 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
 html[data-theme="light"] body .app-layout .community-home-page .home-composer :is(.photo-picker, .btn.btn-primary) * {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+
   font-weight: 800 !important;
 }
 html[data-theme="light"] body .app-layout .community-home-page .home-feed-heading > div > .eyebrow {
@@ -724,35 +710,31 @@ html[data-theme="light"] body .app-layout .community-home-page .home-feed-headin
   opacity: 1 !important;
 }
 html[data-theme="light"] body .app-layout .community-home-page .comment-form .comment-submit-icon {
-  background: linear-gradient(145deg, #75458f 0%, #59316f 100%) !important;
-  border: 1px solid #8d69a2 !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+
+
+
   font-weight: 900 !important;
   opacity: 1 !important;
   text-shadow: none !important;
 }
 html[data-theme="light"] body .app-layout .community-home-page .comment-form .comment-submit-icon :is(svg,span,i) {
-  color: #ffffff !important;
-  fill: #ffffff !important;
-  stroke: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+
+
+
 }
 
 /* DARK MODE: bright white labels/icons with a distinct plum action surface. */
 html[data-theme="dark"] body .app-layout .community-home-page .home-composer :is(.photo-picker, .btn.btn-primary) {
-  background: linear-gradient(145deg, #75458f 0%, #59316f 100%) !important;
-  border: 1px solid #bd9bd0 !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+
+
+
   font-weight: 900 !important;
   opacity: 1 !important;
   text-shadow: none !important;
   box-shadow: 0 3px 10px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.16) !important;
 }
 html[data-theme="dark"] body .app-layout .community-home-page .home-composer :is(.photo-picker, .btn.btn-primary) * {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+
   font-weight: 900 !important;
 }
 html[data-theme="dark"] body .app-layout .community-home-page .home-feed-heading > div > .eyebrow {
@@ -763,20 +745,18 @@ html[data-theme="dark"] body .app-layout .community-home-page .home-feed-heading
   text-shadow: none !important;
 }
 html[data-theme="dark"] body .app-layout .community-home-page .comment-form .comment-submit-icon {
-  background: linear-gradient(145deg, #75458f 0%, #59316f 100%) !important;
-  border: 1px solid #bd9bd0 !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+
+
+
   font-weight: 900 !important;
   opacity: 1 !important;
   text-shadow: none !important;
   box-shadow: 0 3px 10px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.16) !important;
 }
 html[data-theme="dark"] body .app-layout .community-home-page .comment-form .comment-submit-icon :is(svg,span,i) {
-  color: #ffffff !important;
-  fill: #ffffff !important;
-  stroke: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+
+
+
 }
 
 /* Visible keyboard focus for both themes; no geometry or layout changes. */
@@ -792,8 +772,7 @@ html[data-theme="dark"] body .app-layout .community-home-page .home-composer :is
 /* DARK MODE — primary content copy is crisp white. Keep secondary metadata,
    links, status chips and text inside controls on their established treatments. */
 html[data-theme="dark"] body .app-layout .app-content :is(h1,h2,h3,h4,h5,p,span,strong,b,small,label,time,li,summary,legend):not(:is(button,a) *):not([class*="status"]):not([class*="status"] *):not([class*="Status"]):not([class*="Status"] *):not([class*="pill"]):not([class*="pill"] *):not([class*="Pill"]):not([class*="Pill"] *):not([class*="meta"]):not([class*="meta"] *):not([class*="Meta"]):not([class*="Meta"] *):not(.badge):not(.badge *):not(.chip):not(.chip *):not(.tag):not(.tag *):not(:is(.muted,.field-help,.theme-settings-note,.conversation-time,.group-meta,.event-meta,.comment-count,.post-meta,.post-date,.post-time,.notification-copy > span,.notification-copy li span,.story-expiry,.field-description,.privacy-note)):not(:is(.muted,.field-help,.theme-settings-note,.conversation-time,.group-meta,.event-meta,.comment-count,.post-meta,.post-date,.post-time,.notification-copy > span,.notification-copy li span,.story-expiry,.field-description,.privacy-note) *):not(:where(#tizibane-spotlight-page *)) {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
+
   opacity: 1 !important;
 }
 
@@ -830,10 +809,9 @@ html[data-theme="dark"] body .app-layout .app-content :is(h1,h2,h3,h4,h5,p,span,
 }
 .app-layout .spotlight-moderation-admin .premium-admin-actions textarea,
 .app-layout .spotlight-moderation-admin .content-menu-form textarea {
-  background: #ffffff !important;
-  color: #211a29 !important;
-  -webkit-text-fill-color: #211a29 !important;
-  border: 1px solid #9d89ad !important;
+
+
+
   border-radius: 10px !important;
   min-height: 76px;
 }
@@ -842,16 +820,14 @@ html[data-theme="dark"] body .app-layout .app-content :is(h1,h2,h3,h4,h5,p,span,
   opacity: 1 !important;
 }
 .app-layout .spotlight-moderation-admin .premium-admin-actions .btn-primary {
-  background: #56327b !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  border: 1px solid #56327b !important;
+
+
+
 }
 .app-layout .spotlight-moderation-admin .premium-admin-actions .btn:not(.btn-primary) {
-  background: #ffffff !important;
-  color: #342044 !important;
-  -webkit-text-fill-color: #342044 !important;
-  border: 1px solid #8d789e !important;
+
+
+
 }
 html[data-theme="dark"] .app-layout .spotlight-moderation-admin {
   background: #f5f1f8 !important;
