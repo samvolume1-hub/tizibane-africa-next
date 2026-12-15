@@ -25,6 +25,18 @@
     0 1px 0 rgba(255,255,255,.68) inset,
     0 -2px 0 rgba(69,43,91,.10) inset;
   --tz-button-focus: #583477;
+  --tz-button-danger-top: #cf6675;
+  --tz-button-danger-bottom: #963244;
+  --tz-button-danger-hover-top: #b84d5e;
+  --tz-button-danger-hover-bottom: #81283b;
+  --tz-button-danger-border: #a93648;
+  --tz-button-danger-text: #ffffff;
+  --tz-button-menu-bg: rgba(232, 223, 241, .48);
+  --tz-button-menu-border: rgba(146, 119, 169, .18);
+  --tz-button-menu-text: #40334d;
+  --tz-button-menu-hover-bg: rgba(218, 202, 235, .72);
+  --tz-button-menu-hover-text: #352344;
+  --tz-button-menu-danger-text: #9c3045;
 }
 
 html[data-theme="dark"] {
@@ -47,6 +59,12 @@ html[data-theme="dark"] {
     0 1px 0 rgba(255,255,255,.24) inset,
     0 -2px 0 rgba(0,0,0,.18) inset;
   --tz-button-focus: #e1c4f7;
+  --tz-button-menu-bg: rgba(79, 62, 101, .42);
+  --tz-button-menu-border: rgba(183, 157, 216, .18);
+  --tz-button-menu-text: #f4edf9;
+  --tz-button-menu-hover-bg: rgba(111, 83, 143, .72);
+  --tz-button-menu-hover-text: #ffffff;
+  --tz-button-menu-danger-text: #ff9cab;
 }
 
 /* Primary actions: native buttons, explicit button links and known app CTAs.
@@ -337,10 +355,10 @@ body .app-layout :is(
 
 /* Destructive hover remains red while receiving the same gentle lift. */
 body .app-layout :is(button, .btn, a[role="button"], [role="button"], [role="menuitem"], [data-variant="danger"], [data-destructive="true"]):is(.danger, .reject, .delete, .remove, .danger-button, .feature-danger-button, [data-variant="danger"], [data-destructive="true"]):hover:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]) {
-  background-color: #81283b;
+  background-color: var(--tz-button-danger-hover-bottom);
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 52%),
-    linear-gradient(145deg, #b84d5e, #81283b);
+    linear-gradient(145deg, var(--tz-button-danger-hover-top), var(--tz-button-danger-hover-bottom));
   box-shadow: 0 6px 0 rgba(117,31,49,.18), 0 10px 16px rgba(117,31,49,.22);
   transform: translateY(-1px);
 }
