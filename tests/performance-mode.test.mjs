@@ -13,6 +13,8 @@ const referenceCss = readFileSync(resolve(root, "src/app/reference-layout.css"),
 const africaWatermarkCss = readFileSync(resolve(root, "src/app/africa-watermark.css"), "utf8");
 const manifestIcons = readFileSync(resolve(root, "public/manifest.webmanifest"), "utf8");
 const twaManifest = readFileSync(resolve(root, "android/twa-manifest.json"), "utf8");
+const icon192 = readFileSync(resolve(root, "public/images/tizibane-africa-icon-192.svg"), "utf8");
+const icon512 = readFileSync(resolve(root, "public/images/tizibane-africa-icon-512.svg"), "utf8");
 const navigationIcons = readFileSync(resolve(root, "src/components/navigation-icon.tsx"), "utf8");
 const performanceModeSource = readFileSync(resolve(root, "src/lib/performance-mode.ts"), "utf8");
 
@@ -120,9 +122,13 @@ test("Africa community identity replaces the authenticated T mark and remains in
   assert.doesNotMatch(navigation, /tizibane-shell-brand-mark[^>]*>T</);
   assert.ok(africaWatermarkCss.includes("Africa community watermark"));
   assert.ok(africaWatermarkCss.includes("min(54vw, 560px) auto"));
+  assert.ok(africaWatermarkCss.includes('html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout'));
+  assert.ok(africaWatermarkCss.includes("body:not(.tizibane-call-active) .app-layout"));
+  assert.doesNotMatch(africaWatermarkCss, /filter:|backdrop-filter:|animation:/);
   assert.ok(layout.includes('import "./africa-watermark.css"'));
   assert.ok(performanceCss.includes("Keep the single static Africa watermark in both performance tiers"));
   assert.ok(performanceCss.includes('data-performance="lite"'));
+  assert.ok(performanceCss.includes('html[data-theme="dark"][data-performance="lite"]'));
   assert.ok(performanceCss.includes("tizibane-africa-community.webp"));
   assert.ok(layout.includes("tizibane-africa-community.webp"));
   assert.ok(layout.includes('apple: [{ url: "/images/tizibane-africa-community.webp"'));
@@ -134,4 +140,8 @@ test("Africa community identity replaces the authenticated T mark and remains in
   assert.ok(!manifestIcons.includes("tizibane-app-icon-192.png"));
   assert.ok(!manifestIcons.includes("tizibane-app-icon-512.png"));
   assert.ok(twaManifest.includes("tizibane-africa-community.webp"));
+  assert.ok(icon192.includes('viewBox="0 0 192 192"'));
+  assert.ok(icon512.includes('viewBox="0 0 512 512"'));
+  assert.ok(icon192.includes("tizibane-africa-community.webp"));
+  assert.ok(icon512.includes("tizibane-africa-community.webp"));
 });
