@@ -12,9 +12,10 @@ const cssPath = "src/app/light-mode-consistency.css";
 const css = readFileSync(resolve(root, cssPath), "utf8");
 const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 
-test("Light Mode and content button layers remain in the shared stack before the final Africa watermark layer", () => {
+test("Light Mode, watermark and final scoped Appearance layers retain their intended cascade order", () => {
   const imports = [...layout.matchAll(/import ["']\.\/([^"']+\.css)["'];/g)].map((match) => match[1]);
-  assert.equal(imports.at(-1), "africa-watermark.css");
+  assert.equal(imports.at(-2), "africa-watermark.css");
+  assert.equal(imports.at(-1), "appearance-control-polish.css");
   assert.ok(imports.indexOf("africa-watermark.css") > imports.indexOf("content-button-system.css"));
   assert.ok(imports.indexOf("content-button-system.css") > imports.indexOf("responsive-navigation-actions.css"));
   assert.ok(imports.indexOf("content-button-system.css") > imports.indexOf("light-mode-consistency.css"));
