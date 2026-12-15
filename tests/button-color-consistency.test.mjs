@@ -213,6 +213,10 @@ test("Spotlight card, story-row and carousel-arrow controls keep their component
   assert.match(markup, /data-control-appearance="overlay-icon"/);
   assert.match(buttonCss, /button:not\(\[role="switch"\]\):not\(\[data-control-appearance\]\)/);
   assert.match(buttonCss, /button:not\(\[data-control-appearance\]\)/);
+  for (const path of ["src/app/content-button-system.css", "src/app/middle-content-button-sculpting.css", "src/app/global-control-sizing.css"]) {
+    const layer = readFileSync(resolve(root, path), "utf8");
+    assert.match(layer, /button:not\(\[role="switch"\]\):not\(\[data-control-appearance\]\)/, path + " must respect component-owned appearances");
+  }
   assert.match(feed, /\.cardTrigger\{[^}]*background:#eadcf7;color:#21152c/);
   assert.match(feed, /\.storyChoice\{[^}]*background:transparent;color:#21152c/);
   assert.match(feed, /\.carouselControls button\{[^}]*background:var\(--tz-button-overlay-bg\);color:var\(--tz-button-primary-text\)/);
