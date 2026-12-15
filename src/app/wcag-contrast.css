@@ -17,7 +17,7 @@ html[data-theme="dark"] .app-layout :is(
 }
 
 html:not([data-theme="dark"]) .app-layout :is(
-  button,.btn,a[role="button],.photo-picker,.comment-submit-icon,
+  button,.btn,a[role="button"],.photo-picker,.comment-submit-icon,
   .report-menu-trigger,.profile-image-picker,.theme-choice-button,
   .messages-open-full,.messages-back-to-chats,[role="tab"],
   .community-nav-section .side-nav a,
@@ -32,7 +32,7 @@ html:not([data-theme="dark"]) .app-layout :is(
   border-color: var(--tz-button-secondary-border);
 }
 html[data-theme="dark"] .app-layout :is(
-  button,.btn,a[role="button],.photo-picker,.comment-submit-icon,
+  button,.btn,a[role="button"],.photo-picker,.comment-submit-icon,
   .report-menu-trigger,.profile-image-picker,.theme-choice-button,
   .messages-open-full,.messages-back-to-chats,[role="tab"],
   .community-nav-section .side-nav a,
