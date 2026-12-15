@@ -110,3 +110,14 @@ test("the preference is restored before paint, migrates existing users to Full o
   assert.match(navigation, /tizibane-theme/);
   assert.match(performanceModeSource, /tizibane-performance/);
 });
+
+
+test("Africa community identity replaces the authenticated T mark and remains in both performance tiers", () => {
+  assert.match(navigation, /tizibane-africa-community\\.webp/);
+  assert.doesNotMatch(navigation, /tizibane-shell-brand-mark[^>]*>T</);
+  assert.match(referenceCss, /Africa community identity: one static watermark layer/);
+  assert.match(referenceCss, /background-size: min\\(54vw, 560px\\) auto/);
+  assert.match(performanceCss, /Keep the single static Africa watermark in both performance tiers/);
+  assert.match(performanceCss, /data-performance="lite"[\\s\\S]*?tizibane-africa-community\\.webp/);
+  assert.match(layout, /tizibane-africa-community\\.webp/);
+});
