@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 const page = readFileSync(new URL("../src/app/home/settings/page.tsx", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../src/app/home/settings/settings-text.module.css", import.meta.url), "utf8");
 const theme = readFileSync(new URL("../src/app/theme.css", import.meta.url), "utf8");
+const contrastOverrides = readFileSync(new URL("../src/app/text-contrast-overrides.css", import.meta.url), "utf8");
 const accountDeletionStyles = readFileSync(new URL("../src/components/account-deletion.module.css", import.meta.url), "utf8");
 const panel = readFileSync(new URL("../src/components/account-deletion-panel.tsx", import.meta.url), "utf8");
 
@@ -59,4 +60,11 @@ test("Account Control shares the same Dark Mode glass surface as other Settings 
   assert.match(styles, /background: linear-gradient\(135deg, rgba\(194, 205, 235, \.96\), rgba\(177, 190, 226, \.94\)\) !important/);
   assert.match(styles, /border-color: rgba\(167, 184, 229, \.72\)/);
   assert.match(styles, /color: #000000 !important/);
+});
+
+test("global Dark Mode white-text override excludes Settings while remaining active on other app pages", () => {
+  const globalWhiteTextRule = contrastOverrides.slice(contrastOverrides.indexOf("DARK MODE — primary content copy"));
+  assert.ok(globalWhiteTextRule.includes('html[data-theme="dark"] body .app-layout .app-content:not(.settings-page) :is('));
+  assert.ok(globalWhiteTextRule.includes("color: #ffffff !important"));
+  assert.ok(globalWhiteTextRule.includes("-webkit-text-fill-color: #ffffff !important"));
 });
