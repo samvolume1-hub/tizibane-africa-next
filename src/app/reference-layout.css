@@ -3442,6 +3442,10 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
     background: #000 !important;
   }
   html[data-theme="dark"] body .app-layout .tizibane-mobile-more-trigger > .tizibane-mobile-more-glyph > i {
+    display: block !important;
+    width: 4px !important;
+    height: 4px !important;
+    border-radius: 50% !important;
     background: #000 !important;
   }
 
