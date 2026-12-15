@@ -697,7 +697,8 @@ test("small-screen Light Mode More navigation shows only three horizontal black 
   assert.match(mobileMore, /html:not\(\[data-theme="dark"\]\)[\s\S]*?\.tizibane-mobile-more-trigger\s*\{[^}]*color: var\(--tz-button-mobile-more-trigger-text\) !important/s);
   assert.match(mobileMore, /tizibane-mobile-more-trigger > span:not\(\.tizibane-mobile-more-glyph\)\s*\{[^}]*display: none !important/s);
   assert.match(mobileMore, /\.tizibane-mobile-more-glyph\s*\{[^}]*flex-direction: row !important/s);
-  assert.match(mobileMore, /tizibane-mobile-more-glyph > i\s*\{[^}]*background: #000 !important/s);
+  assert.match(mobileMore, /tizibane-mobile-more-trigger > \.tizibane-mobile-more-glyph > i\s*\{[^}]*background: var\(--tz-button-mobile-more-dot\) !important/s);
+  assert.match(globalButtonCss, /--tz-button-mobile-more-dot:\s*#000(?:000)?/);
   assert.match(globalButtonCss, /--tz-button-mobile-more-trigger-text:\s*#000/);
   assert.doesNotMatch(mobileMore, /border: 1px solid|box-shadow:|linear-gradient/);
 });
