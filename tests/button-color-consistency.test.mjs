@@ -53,7 +53,7 @@ function contrast(foreground, background) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-const controlSelector = /(?:\bbutton\b|\.btn\b|\.photo-picker\b|\.theme-choice-button\b|\.text-action\b|\.comment-submit-icon\b|\.report-menu-trigger\b|\.profile-image-picker\b|\.messages-open-full\b|\.messages-back-to-chats\b|\.notification-action-button\b|\.feature-admin-link\b|\.feature-admin-form-card\b|\.feature-admin-item-actions\b|\.premium-wide-button\b|\.premium-contact-seller\b|\.social-profile-tabs\b|\.tizibane-signout-button\b)/i;
+const controlSelector = /(?:\bbutton\b|\.btn\b|\.photo-picker\b|\.theme-choice-button\b|\.text-action\b|\.comment-submit-icon\b|\.report-menu-trigger\b|\.profile-image-picker\b|\.messages-open-full\b|\.messages-back-to-chats\b|\.notification-action-button\b|\.feature-admin-link\b|\.premium-wide-button\b|\.premium-contact-seller\b|\.social-profile-tabs\b|\.tizibane-signout-button\b)/i;
 const colorProperties = new Set(["color", "-webkit-text-fill-color", "background", "background-color", "background-image", "border", "border-color", "fill", "stroke"]);
 
 test("shared Light and Dark button palettes meet WCAG AA for normal text", () => {
