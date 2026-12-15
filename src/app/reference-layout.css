@@ -387,7 +387,7 @@ html[data-theme="dark"] body .app-layout > .tizibane-sidebar {
   flex: 0 0 17px;
   width: 17px;
   height: 17px;
-  color: #9a879e;
+  color: var(--tz-button-nav-text);
 }
 
 .tizibane-nav-link:hover,
@@ -408,7 +408,7 @@ html[data-theme="dark"] body .app-layout > .tizibane-sidebar {
 
 html[data-theme="dark"] .tizibane-nav-group-title { color: #b7a4c3; }
 html[data-theme="dark"] .tizibane-nav-link { color: var(--tz-button-secondary-text); }
-html[data-theme="dark"] .tizibane-nav-icon { color: #b6a3c2; }
+html[data-theme="dark"] .tizibane-nav-icon { color: var(--tz-button-nav-text); }
 html[data-theme="dark"] .tizibane-nav-link:hover,
 html[data-theme="dark"] .tizibane-nav-link:focus-visible {
   color: var(--tz-button-secondary-text);
