@@ -480,7 +480,7 @@ body:not(.tizibane-call-active) .app-layout :is(
   button.text-action,
   .text-action
 ):hover:not(:disabled):not([aria-disabled="true"]) {
-  background: var(--tz-accent-soft) !important;
+  background: var(--tz-button-secondary-hover-bg) !important;
   background-image: none !important;
   box-shadow: none !important;
   transform: none !important;
@@ -559,7 +559,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   button.text-action,
   .text-action
 ):hover:not(:disabled):not([aria-disabled="true"]) {
-  background: var(--tz-accent-soft) !important;
+  background: var(--tz-button-secondary-hover-bg) !important;
   background-image: none !important;
   box-shadow: none !important;
   transform: none !important;
