@@ -57,6 +57,7 @@
   --tz-button-nav-signout-hover-bg: rgba(255,255,255,.12);
   --tz-button-icon-text: #000000;
   --tz-button-theme-icon-text: #000000;
+  --tz-button-light-surface-text: #171019;
   --tz-button-theme-light-bg: #ffffff;
   --tz-button-theme-light-selected-bg: #e5deef;
   --tz-button-theme-light-border: #d9cfdf;
@@ -115,6 +116,7 @@ html[data-theme="dark"] {
   --tz-button-nav-border: var(--tz-button-secondary-border);
   --tz-button-icon-text: #fbf8ff;
   --tz-button-theme-icon-text: #000000;
+  --tz-button-light-surface-text: #171019;
   --tz-button-theme-dark-bg: #382044;
   --tz-button-theme-dark-selected-bg: #2e1a3d;
   --tz-button-theme-dark-border: #77518c;
