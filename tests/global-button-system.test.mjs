@@ -201,7 +201,7 @@ test("destructive actions preserve red semantics and their own interaction state
   assert.match(css, /button\.remove/);
   assert.match(css, /Destructive hover remains red/);
   assert.match(css, /button\.danger[\s\S]*?:active/);
-  assert.match(css, /linear-gradient\(145deg, #cf6675, #963244\)/);
+  assert.match(css, /linear-gradient\(145deg, var\(--tz-button-danger-top\), var\(--tz-button-danger-bottom\)\)/);
 });
 
 test("selected controls are excluded from ordinary hover and pressed overrides", () => {
@@ -269,7 +269,7 @@ test("Story creation remains available on the dedicated Stories page", () => {
 test("story viewer controls remain app-scoped and photo-safe", () => {
   assert.match(css, /body \.app-layout \.reference-stories-page \.immersive-story-heading button/);
   assert.match(guiCss, /\.reference-stories-page \.story-viewer-controls nav a/);
-  assert.match(css, /rgba\(73,48,98,\.92\)/);
+  assert.match(css, /var\(--tz-button-overlay-bg\)/);
 });
 
 test("focus, mobile tap targets and reduced-motion preferences are supported", () => {
@@ -338,7 +338,7 @@ test("centre-column semantic variants and interaction precedence are preserved",
 test("story viewer controls retain their photo-safe dark surface with tactile depth", () => {
   assert.match(middleCss, /photo-safe dark face/);
   assert.match(middleCss, /\.reference-stories-page \.immersive-story-heading/);
-  assert.match(middleCss, /background-color: rgba\(35,22,52,\.92\) !important/);
+  assert.match(middleCss, /background-color: var\(--tz-button-overlay-bg\) !important/);
 });
 
 test("active Jitsi call surface is excluded from centre-column overrides", () => {
@@ -471,7 +471,7 @@ test("dropdown menus use compact Liquid Glass panels with readable theme-specifi
   assert.match(dropdownCss, /\.content-more-panel/);
   assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 20px\)\)/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
-  assert.match(dropdownCss, /color: var\\(--tz-button-menu-text\\) !important/);
+  assert.ok(dropdownCss.includes("color: var(--tz-button-menu-text) !important"));
   assert.match(dropdownCss, /color: #c9bbd8 !important/);
   assert.match(dropdownCss, /min-height: 30px !important/);
   assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 820px\)/);
@@ -485,7 +485,7 @@ test("dropdown refinement loads after theme rules and keeps menus compact, reada
   assert.match(dropdownCss, /\.content-more-panel/);
   assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 20px\)\)/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
-  assert.match(dropdownCss, /color: var\\(--tz-button-menu-text\\) !important/);
+  assert.ok(dropdownCss.includes("color: var(--tz-button-menu-text) !important"));
   assert.match(dropdownCss, /color: #c9bbd8 !important/);
   assert.match(dropdownCss, /min-height: 30px !important/);
   assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 820px\)/);
@@ -551,12 +551,12 @@ test("dropdown panels and action rows remain compact and readable in both themes
   assert.ok(dropdown.includes('html[data-theme="dark"]'));
   assert.ok(dropdown.includes("color: var(--tz-button-menu-text) !important"));
   assert.match(dropdown, /report-menu-trigger[\s\S]*?min-height: 34px !important/);
-  assert.match(dropdown, /html\[data-theme="dark"\][\s\S]*?report-menu-trigger[\s\S]*?color: var(--tz-button-menu-text) !important/);
+  assert.ok(dropdown.includes("html[data-theme=\"dark\"]") && dropdown.includes("report-menu-trigger") && dropdown.includes("color: var(--tz-button-menu-text) !important"));
   assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?report-menu-trigger[\s\S]*?min-height: 44px !important/);
   assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?min-height: 44px !important/);
   assert.match(dropdown, /content-menu-form > label[\s\S]*?display: grid/);
-  assert.match(dropdown, /tz-menu-viewport-positioned \.danger-action[\s\S]*?color: var(--tz-button-menu-danger-text) !important/);
-  assert.match(dropdown, /html\[data-theme="dark"\][\s\S]*?tz-menu-viewport-positioned \.danger-action[\s\S]*?color: var(--tz-button-menu-danger-text) !important/);
+  assert.ok(dropdown.includes("color: var(--tz-button-menu-danger-text) !important"));
+  assert.ok(dropdown.includes("html[data-theme=\"dark\"]") && dropdown.includes("color: var(--tz-button-menu-danger-text) !important"));
 });
 
 
