@@ -183,7 +183,13 @@ test("generic CTA styling covers semantic actions and delegates navigation to it
   }
   assert.match(css, /button:not\(\[role="switch"\]\):not\(\[data-control-appearance\]\)/);
   assert.match(css, /a\[role="button"\]:not\(\.reference-top-avatar\)/);
-  assert.match(css, /\[role="menuitem"\]:not\(\.danger\)/);
+  assert.match(css, /\[role="menuitem"\]:not\(\[data-control-appearance\]\):not\(\.danger\)/);
+  for (const selector of [".photo-picker", ".messages-back-to-chats", ".notification-action-button"]) assert.ok(secondary.includes(selector), "Missing secondary variant: " + selector);
+  const middle = readFileSync(resolve(root, "src/app/middle-content-button-sculpting.css"), "utf8");
+  const middlePrimary = middle.slice(0, middle.indexOf("Secondary actions share"));
+  const middleSecondary = middle.slice(middle.indexOf("Secondary actions share"), middle.indexOf("Destructive actions"));
+  assert.doesNotMatch(middlePrimary, /\.photo-picker|\.notification-action-button/);
+  for (const selector of [".photo-picker", ".messages-back-to-chats", ".notification-action-button"]) assert.ok(middleSecondary.includes(selector));
 
   const reference = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
