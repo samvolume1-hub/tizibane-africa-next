@@ -417,8 +417,8 @@ test("destructive anchor actions retain red semantics, including CSS-module clas
   assert.match(middleCss, /:not\(\.danger\):not\(\.reject\):not\(\.delete\):not\(\.remove\)/);
   assert.match(middleCss, /:not\(\[data-variant="danger"\]\):not\(\[data-destructive="true"\]\)/);
   assert.ok(middleCss.includes(':is(button, .btn, a, [role="button"])[class*="danger"]'));
-  assert.match(middleCss, /background-color: #963244 !important/);
-  assert.match(middleCss, /background-color: #81283b !important/);
+  assert.match(middleCss, /background-color: var(--tz-button-danger-bottom) !important/);
+  assert.match(middleCss, /background-color: var(--tz-button-danger-hover-bottom) !important/);
 });
 
 
@@ -471,7 +471,7 @@ test("dropdown menus use compact Liquid Glass panels with readable theme-specifi
   assert.match(dropdownCss, /\.content-more-panel/);
   assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 20px\)\)/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
-  assert.match(dropdownCss, /color: var(--tz-button-menu-text) !important/);
+  assert.match(dropdownCss, /color: var\\(--tz-button-menu-text\\) !important/);
   assert.match(dropdownCss, /color: #c9bbd8 !important/);
   assert.match(dropdownCss, /min-height: 30px !important/);
   assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 820px\)/);
@@ -485,7 +485,7 @@ test("dropdown refinement loads after theme rules and keeps menus compact, reada
   assert.match(dropdownCss, /\.content-more-panel/);
   assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 20px\)\)/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
-  assert.match(dropdownCss, /color: var(--tz-button-menu-text) !important/);
+  assert.match(dropdownCss, /color: var\\(--tz-button-menu-text\\) !important/);
   assert.match(dropdownCss, /color: #c9bbd8 !important/);
   assert.match(dropdownCss, /min-height: 30px !important/);
   assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 820px\)/);
@@ -555,8 +555,8 @@ test("dropdown panels and action rows remain compact and readable in both themes
   assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?report-menu-trigger[\s\S]*?min-height: 44px !important/);
   assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?min-height: 44px !important/);
   assert.match(dropdown, /content-menu-form > label[\s\S]*?display: grid/);
-  assert.match(dropdown, /tz-menu-viewport-positioned \.danger-action[\s\S]*?color: #9c3045 !important/);
-  assert.match(dropdown, /html\[data-theme="dark"\][\s\S]*?tz-menu-viewport-positioned \.danger-action[\s\S]*?color: #ff9cab !important/);
+  assert.match(dropdown, /tz-menu-viewport-positioned \.danger-action[\s\S]*?color: var(--tz-button-menu-danger-text) !important/);
+  assert.match(dropdown, /html\[data-theme="dark"\][\s\S]*?tz-menu-viewport-positioned \.danger-action[\s\S]*?color: var(--tz-button-menu-danger-text) !important/);
 });
 
 
