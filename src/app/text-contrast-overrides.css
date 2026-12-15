@@ -102,10 +102,10 @@ html[data-theme="dark"] body .app-layout .community-feature-page :is(
     align-items: center !important;
     justify-content: center !important;
     flex: 0 0 auto !important;
-    background: rgba(255,255,255,.78) !important;
-    border: 1px solid #e6d8e8 !important;
-    color: #704184 !important;
-    -webkit-text-fill-color: #704184 !important;
+    background: var(--tz-button-light-surface-bg) !important;
+    border: 1px solid var(--tz-button-light-surface-border) !important;
+    color: var(--tz-button-light-surface-text) !important;
+    -webkit-text-fill-color: var(--tz-button-light-surface-text) !important;
     font-weight: 800 !important;
     opacity: 1 !important;
     box-shadow: none !important;
@@ -113,9 +113,9 @@ html[data-theme="dark"] body .app-layout .community-feature-page :is(
   }
   html[data-theme="dark"] body .app-layout .messages-page .messages-selected-heading .messages-open-full:hover,
   html[data-theme="dark"] body .app-layout .messages-page .messages-selected-heading .messages-open-full:focus-visible {
-    background: #f6edf7 !important;
-    color: #704184 !important;
-    -webkit-text-fill-color: #704184 !important;
+    background: var(--tz-button-light-surface-hover-bg) !important;
+    color: var(--tz-button-light-surface-text) !important;
+    -webkit-text-fill-color: var(--tz-button-light-surface-text) !important;
   }
 }
 
