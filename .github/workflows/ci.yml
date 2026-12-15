@@ -50,6 +50,9 @@ jobs:
       - name: Test notification onboarding persistence and layering
         run: npm run test:push-onboarding
 
+      - name: Test notification feed hierarchy, digest summaries and responsive themes
+        run: npm run test:notifications-feed
+
       - name: Test six-pulse notification vibration defaults and opt-out
         run: npm run test:notification-vibration
 
