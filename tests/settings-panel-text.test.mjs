@@ -7,7 +7,7 @@ const styles = readFileSync(new URL("../src/app/home/settings/settings-text.modu
 const theme = readFileSync(new URL("../src/app/theme.css", import.meta.url), "utf8");
 
 test("the black text treatment is scoped to the Settings content wrapper", () => {
-  assert.match(page, /import styles from "\\.\/settings-text\\.module\\.css"/);
+  assert.match(page, /import styles from "\.\/settings-text\.module\.css"/);
   assert.match(page, /settings-page \\?\$\{styles\.settingsText\}/);
 });
 
