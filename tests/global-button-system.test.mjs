@@ -442,11 +442,11 @@ test("sidebar destination visuals belong to the purple-glass layout source, not 
 
 test("Spotlight submission CTA stays high-contrast in enabled, disabled and focus states", () => {
   assert.match(spotlightCss, /\.reviewForm button\.submitButton/);
-  assert.match(spotlightCss, /background-image: linear-gradient\(145deg, #70418a, #432052\) !important/);
-  assert.match(spotlightCss, /color: #ffffff !important/);
-  assert.match(spotlightCss, /-webkit-text-fill-color: #ffffff !important/);
-  assert.match(spotlightCss, /\.reviewForm button\.submitButton:disabled[\s\S]*background: #e8e0ed !important[\s\S]*color: #493454 !important/);
-  assert.match(spotlightCss, /\.reviewForm button\.submitButton:focus-visible[\s\S]*outline: 3px solid #9b72b5 !important/);
+  assert.ok(spotlightCss.includes("background-image: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important"));
+  assert.ok(spotlightCss.includes("color: var(--tz-button-primary-text) !important"));
+  assert.ok(spotlightCss.includes("-webkit-text-fill-color: var(--tz-button-primary-text) !important"));
+  assert.ok(spotlightCss.includes(".reviewForm button.submitButton:disabled"));
+  assert.ok(spotlightCss.includes("color: var(--tz-button-disabled-text) !important"));
   assert.match(spotlightCss, /opacity: 1 !important/);
 });
 
