@@ -158,8 +158,8 @@ test("the large background remains the final app-shell layer after theme and per
   assert.equal(layout.indexOf('import "./africa-watermark.css"'), watermarkImport);
   assert.match(africaWatermarkCss, /background-size: cover, cover !important/);
   assert.match(africaWatermarkCss, /url\("\/images\/TIZIBANE%20mian%20background\.jpg"\) !important/);
-  assert.match(africaWatermarkCss, /rgba\(255, 248, 250, \.32\)/);
-  assert.match(africaWatermarkCss, /rgba\(12, 10, 18, \.36\)/);
+  assert.match(africaWatermarkCss, /rgba\(255, 248, 250, \.70\)/);
+  assert.match(africaWatermarkCss, /rgba\(12, 10, 18, \.70\)/);
   assert.match(africaWatermarkCss, /@media \(max-width: 820px\)/);
   assert.doesNotMatch(performanceCss, /Keep the single static TIZIBANE T artwork watermark/);
 });
