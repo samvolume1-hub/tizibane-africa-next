@@ -54,7 +54,7 @@ function contrast(foreground, background) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-const controlSelector = /(?:\\bbutton\\b|\\.btn\\b|\\.photo-picker\\b|\\.theme-choice-button\\b|\\.text-action\\b|\\.comment-submit-icon\\b|\\.report-menu-trigger\\b|\\.profile-image-picker\\b|\\.messages-open-full\\b|\\.messages-back-to-chats\\b|\\.notification-action-button\\b|\\.feature-admin-link\\b|\\.feature-admin-form-card\\b|\\.feature-admin-item-actions\\b|\\.premium-wide-button\\b|\\.premium-contact-seller\\b|\\.social-profile-tabs\\b|\\.tizibane-signout-button\\b)/i;
+const controlSelector = /(?:\bbutton\b|\.btn\b|\.photo-picker\b|\.theme-choice-button\b|\.text-action\b|\.comment-submit-icon\b|\.report-menu-trigger\b|\.profile-image-picker\b|\.messages-open-full\b|\.messages-back-to-chats\b|\.notification-action-button\b|\.feature-admin-link\b|\.feature-admin-form-card\b|\.feature-admin-item-actions\b|\.premium-wide-button\b|\.premium-contact-seller\b|\.social-profile-tabs\b|\.tizibane-signout-button\b)/i;
 const colorProperties = new Set(["color", "-webkit-text-fill-color", "background", "background-color", "background-image", "border", "border-color", "fill", "stroke"]);
 
 test("shared Light and Dark button palettes meet WCAG AA for normal text", () => {
@@ -84,11 +84,7 @@ test("legacy app stylesheets cannot override button colours outside the shared t
         if (!colorProperties.has(decl.prop.toLowerCase())) return;
         const value = decl.value.trim().toLowerCase();
         if (["transparent", "none", "inherit", "currentcolor"].includes(value)) return;
-        assert.match(
-          value,
-          /var\\(--tz-button-/,
-          `${path} overrides button colour with ${decl.prop}: ${decl.value} in ${rule.selector}`
-        );
+        assert.ok(value.includes("var(--tz-button-"), `${path} overrides button colour with ${decl.prop}: ${decl.value} in ${rule.selector}`);
       });
     }
   }
@@ -102,6 +98,6 @@ test("primary, secondary, destructive and menu actions have explicit shared sema
     "--tz-button-menu-bg", "--tz-button-menu-border", "--tz-button-menu-text",
     "--tz-button-menu-hover-bg", "--tz-button-menu-hover-text"
   ]) {
-    assert.match(buttonCss, new RegExp(token.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\$&")));
+    assert.ok(buttonCss.includes(token), `Missing shared token: ${token}`);
   }
 });
