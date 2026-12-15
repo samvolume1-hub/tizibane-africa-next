@@ -207,3 +207,14 @@
     min-width: 0;
   }
 }
+
+
+/* The account-deletion panel has more-specific component rules than the page wrapper.
+   Keep its three administrator-facing labels readable on the pale panel in Dark Mode. */
+:global(html[data-theme="dark"]) .zone > .eyebrow,
+:global(html[data-theme="dark"]) .zone > h2,
+:global(html[data-theme="dark"]) .zone > .protected {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  text-shadow: none !important;
+}
