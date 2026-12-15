@@ -417,8 +417,8 @@ test("destructive anchor actions retain red semantics, including CSS-module clas
   assert.match(middleCss, /:not\(\.danger\):not\(\.reject\):not\(\.delete\):not\(\.remove\)/);
   assert.match(middleCss, /:not\(\[data-variant="danger"\]\):not\(\[data-destructive="true"\]\)/);
   assert.ok(middleCss.includes(':is(button, .btn, a, [role="button"])[class*="danger"]'));
-  assert.match(middleCss, /background-color: var(--tz-button-danger-bottom) !important/);
-  assert.match(middleCss, /background-color: var(--tz-button-danger-hover-bottom) !important/);
+  assert.ok(middleCss.includes("background-color: var(--tz-button-danger-bottom) !important"));
+  assert.ok(middleCss.includes("background-color: var(--tz-button-danger-hover-bottom) !important"));
 });
 
 
