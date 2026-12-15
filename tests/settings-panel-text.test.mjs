@@ -38,6 +38,15 @@ test("the text-only treatment does not change panel surfaces or geometry", () =>
   assert.doesNotMatch(styles, /height\s*:/);
 });
 
+test("Dark Mode gives Account Control a cool glass surface without changing its geometry", () => {
+  assert.match(accountDeletionStyles, /:global\(html\[data-theme="dark"\]\) \.zone\s*\{/);
+  assert.match(accountDeletionStyles, /background: linear-gradient\(135deg, rgba\(194, 205, 235, \.94\), rgba\(177, 190, 226, \.90\)\) !important/);
+  assert.match(accountDeletionStyles, /border-color: rgba\(167, 184, 229, \.72\)/);
+  assert.match(accountDeletionStyles, /box-shadow: 0 10px 28px rgba\(8, 16, 42, \.22\)/);
+  assert.match(accountDeletionStyles, /:global\(html\[data-theme="dark"\]\) \.zone\.zone > h2/);
+  assert.match(accountDeletionStyles, /color: #000000 !important/);
+});
+
 test("shared theme selectors explicitly exclude the Settings page", () => {
   assert.doesNotMatch(theme, /\.app-layout \.app-content(?!:not\(\.settings-page\))/);
   assert.match(theme, /\.app-content:not\(\.settings-page\) \.theme-choice-button/);
