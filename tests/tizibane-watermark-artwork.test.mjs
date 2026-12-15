@@ -7,8 +7,8 @@ const css = await readFile(new URL("../src/app/africa-watermark.css", import.met
 test("authenticated app uses one canonical African-pattern image in both themes and performance modes", () => {
   assert.equal((css.match(/url\("\/images\/TIZIBANE%20mian%20background\.jpg"\)/g) ?? []).length, 2);
   assert.doesNotMatch(css, /background2\.jpg|tizibane-africa-community\.webp/);
-  assert.match(css, /linear-gradient\(rgba\(255, 248, 250, \.92\), rgba\(255, 248, 250, \.92\)\)/);
-  assert.match(css, /linear-gradient\(rgba\(12, 10, 18, \.92\), rgba\(12, 10, 18, \.92\)\)/);
+  assert.match(css, /linear-gradient\(rgba\(255, 248, 250, \.95\), rgba\(255, 248, 250, \.95\)\)/);
+  assert.match(css, /linear-gradient\(rgba\(12, 10, 18, \.95\), rgba\(12, 10, 18, \.95\)\)/);
   assert.match(css, /data-performance="full"/);
   assert.match(css, /data-performance="lite"/);
   assert.match(css, /data-theme="dark"/);
