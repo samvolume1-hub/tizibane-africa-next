@@ -298,11 +298,11 @@
   transform: translateY(-1px);
 }
 :global(body .app-layout) .reviewForm button.submitButton:disabled {
-  border-color: var(--tz-button-primary-border) !important;
-  background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important;
-  background-image: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important;
-  color: var(--tz-button-primary-text) !important;
-  -webkit-text-fill-color: var(--tz-button-primary-text) !important;
+  border-color: var(--tz-button-disabled-border) !important;
+  background: var(--tz-button-disabled-bg) !important;
+  background-image: none !important;
+  color: var(--tz-button-disabled-text) !important;
+  -webkit-text-fill-color: var(--tz-button-disabled-text) !important;
   text-shadow: none !important;
   box-shadow: inset 0 1px 2px rgba(45, 23, 59, .08) !important;
   opacity: 1 !important;
@@ -328,12 +328,7 @@
   .submissionRow,.communitySpotlight,.communityPick,.officialFeature,.officialFeatureCopy,
   .officialReviewCard,.officialEmpty,.spotlightSharePanel,.embedUnavailable,
   .spotlightUploadPreview
-) {
-  color: var(--tz-text) !important;
-  background: var(--tz-surface-raised) !important;
-  border-color: var(--tz-border) !important;
-  box-shadow: var(--tz-shadow) !important;
-}
+) {}
 :global(html[data-theme="dark"]) .spotlight :is(
   .sectionHeading h2,.companyHeading h2,.companyReview h3,.companyEmpty strong,
   .communitySpotlight h2,.communityPick h3,.submissionRow strong,.submissionPreview b,
@@ -351,10 +346,7 @@
   .officialFeatureCopy>p,.officialReviewCopy>p,.officialEmpty p,.providerActionNote,
   .officialFeatureMeta,.officialFeatureMeta time,.spotlightUploadStatus,
   .embeddedMediaHeader,.embedUnavailable span
-) {
-  color: var(--tz-muted) !important;
-  -webkit-text-fill-color: var(--tz-muted) !important;
-}
+) {}
 :global(html[data-theme="dark"]) .spotlight :is(
   .kicker,.toggle,.companySource,.directContact a,.communityPick a,
   .submissionPreview a,.embeddedMediaHeader a
