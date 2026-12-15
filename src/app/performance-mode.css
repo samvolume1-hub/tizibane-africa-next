@@ -213,11 +213,15 @@ html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout :is(
 /* Keep the single static Africa watermark in both performance tiers.
    This restores only the app-layout background image removed by Ultra Lite 2. */
 html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout {
-  background-image: url("/images/tizibane-africa-community.webp") !important;
+  background-image:
+    linear-gradient(rgba(248,238,244,.94),rgba(248,238,244,.94)),
+    url("/images/tizibane-africa-community.webp") !important;
   background-repeat: no-repeat !important;
   background-position: center 58% !important;
   background-size: min(54vw, 560px) auto !important;
 }
 html[data-theme="dark"][data-performance="lite"] body:not(.tizibane-call-active) .app-layout {
-  background-image: url("/images/tizibane-africa-community.webp") !important;
+  background-image:
+    linear-gradient(rgba(23,19,33,.94),rgba(23,19,33,.94)),
+    url("/images/tizibane-africa-community.webp") !important;
 }
