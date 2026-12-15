@@ -33,7 +33,8 @@
     "test:performance-mode": "node --experimental-strip-types --test tests/performance-mode.test.mjs",
     "test:spotlight-newsroom": "node --test tests/spotlight-newsroom-editorial.test.mjs",
     "test:settings-panel-text": "node --test tests/settings-panel-text.test.mjs",
-    "test:notifications-feed": "node --test tests/notifications-feed-redesign.test.mjs"
+    "test:notifications-feed": "node --test tests/notifications-feed-redesign.test.mjs",
+    "audit:static-assets": "node scripts/audit-static-assets.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
