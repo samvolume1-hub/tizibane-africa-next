@@ -298,6 +298,7 @@ export function CommunityNavigation({ active }: { active: string }) {
               type="button"
               ref={moreTriggerRef}
               className="tizibane-mobile-link tizibane-mobile-more-trigger"
+              data-control-appearance="mobile-nav"
               aria-label="More destinations"
               aria-haspopup="true"
               aria-expanded={moreOpen}
