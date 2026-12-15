@@ -163,3 +163,48 @@ html[data-theme="dark"] body .app-layout .tizibane-shell-performance[data-perfor
 @media (max-width:480px) {
   body .app-layout .tizibane-shell-performance { padding-inline:3px; }
 }
+
+
+/* Ultra Lite 2 — remove decorative paint across the authenticated workspace.
+   Keep semantic states, controls, media, and content legible. Full Mode is untouched. */
+html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout,
+html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout *,
+html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout *::before,
+html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout *::after {
+  background-image: none !important;
+}
+
+/* Remove remaining decorative fills from named surface-like containers.
+   Explicitly exclude controls, semantic state markers, and media elements. */
+html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout :is(
+  [class*="card"],[class*="panel"],[class*="section"],[class*="hero"],
+  [class*="rail"],[class*="tile"],[class*="surface"],[class*="backdrop"]
+):not(
+  [class*="status"],[class*="badge"],[class*="alert"],[class*="notice"],
+  [class*="unread"],[class*="selected"],[class*="active"],[class*="button"],
+  [class*="input"],[class*="field"],[class*="image"],[class*="photo"],
+  [class*="story"],[class*="avatar"],[class*="video"],[class*="media"]
+) {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+/* Pseudo-elements may provide ornamental glows, patterns, and gradients.
+   Remove their paint without suppressing content or functional indicators. */
+html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout *::before,
+html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout *::after {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Code and preformatted content gets one flat theme-aware reading surface.
+   Preserve syntax colours, selectable text, copy controls, and horizontal scrolling. */
+html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout :is(
+  pre,pre code,.code-block,[data-code-block],.markdown pre,.prose pre
+) {
+  background: var(--tz-performance-surface) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  overflow-x: auto;
+}
