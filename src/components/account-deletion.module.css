@@ -3,10 +3,12 @@
   display: grid;
   gap: 14px;
   padding: 20px;
-  border: 1px solid rgba(130, 75, 85, .28);
+}
+.manager {
+  border: 1px solid rgba(130, 105, 155, .28);
   border-radius: 18px;
-  background: var(--surface, rgba(255, 255, 255, .94));
-  color: var(--text, #241c2b);
+  background: #fff;
+  color: #302638;
   box-shadow: 0 8px 24px rgba(30, 18, 38, .07);
 }
 
@@ -209,13 +211,6 @@
 }
 
 
-/* Dark Mode: replace the stark white Account Control slab with a soft, cool glass surface.
-   Keep the existing geometry and pure-black Settings copy for readable contrast. */
-:global(html[data-theme="dark"]) .zone {
-  background: linear-gradient(135deg, rgba(194, 205, 235, .94), rgba(177, 190, 226, .90)) !important;
-  border-color: rgba(167, 184, 229, .72);
-  box-shadow: 0 10px 28px rgba(8, 16, 42, .22), 0 1px 0 rgba(255, 255, 255, .52) inset;
-}
 
 /* The account-deletion panel has more-specific component rules than the page wrapper.
    Keep its three administrator-facing labels readable on the pale panel in Dark Mode. */

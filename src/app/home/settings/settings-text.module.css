@@ -19,3 +19,34 @@ html[data-theme="dark"] .settingsText :global(textarea)::placeholder {
   -webkit-text-fill-color: #000000 !important;
   opacity: 1;
 }
+
+
+/* Settings heading: reserve vertical room for both lines and never crop the eyebrow. */
+.settingsText :global(.settings-welcome) {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 5px;
+  min-height: 112px;
+  height: auto;
+  padding: 22px 28px 20px;
+  overflow: visible;
+}
+.settingsText :global(.settings-welcome > .eyebrow) {
+  display: block;
+  max-width: 100%;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.settingsText :global(.settings-welcome > h1) {
+  margin: 0;
+  line-height: 1.12;
+}
+
+/* One shared cool-glass surface across Settings cards in Dark Mode. */
+html[data-theme="dark"] .settingsText :global(.theme-settings-card) {
+  border-color: rgba(167, 184, 229, .72);
+  background: linear-gradient(135deg, rgba(194, 205, 235, .96), rgba(177, 190, 226, .94)) !important;
+  color: #000000 !important;
+  box-shadow: 0 10px 28px rgba(8, 16, 42, .22), 0 1px 0 rgba(255, 255, 255, .52) inset;
+}
