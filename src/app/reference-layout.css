@@ -328,7 +328,7 @@ html[data-theme="dark"] body .app-layout > .tizibane-sidebar {
   min-height: 48px;
   margin: 18px 0 19px;
   padding: 0 13px;
-  border: 1px solid rgba(255,255,255,.5);
+  border: 1px solid var(--tz-button-nav-border);
   border-radius: 12px;
   color: #fff !important;
   background: linear-gradient(110deg, #9b66a3, #75447f);
