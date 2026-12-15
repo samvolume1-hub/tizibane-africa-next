@@ -134,3 +134,7 @@ const summary = {
 };
 console.log("[static-asset-audit] Conservative inventory; candidates are not automatically safe to delete.");
 console.log(JSON.stringify(summary, null, 2));
+if (summary.candidates.length > 0 || summary.generatedOutputsNotReferencedAtRuntime.length > 0) {
+  console.error("[static-asset-audit] Unreferenced public assets or unused generated image outputs remain.");
+  process.exitCode = 1;
+}

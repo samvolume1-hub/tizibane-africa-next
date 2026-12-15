@@ -32,7 +32,8 @@
     "test:spotlight-newsroom": "node --test tests/spotlight-newsroom-editorial.test.mjs",
     "test:settings-panel-text": "node --test tests/settings-panel-text.test.mjs",
     "test:notifications-feed": "node --test tests/notifications-feed-redesign.test.mjs",
-    "audit:static-assets": "node scripts/audit-static-assets.mjs"
+    "audit:static-assets": "node scripts/audit-static-assets.mjs",
+    "audit:unused-code": "node scripts/audit-unused-code.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
