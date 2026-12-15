@@ -214,10 +214,8 @@ body .app-layout-home > .app-main .reference-search input {
 }
 .community-home-page .home-composer textarea::placeholder { color: #77708e; opacity: 1; }
 .community-home-page .home-composer .photo-picker {
-  border: 1px solid #d9cfdf;
   border-radius: 10px;
-  background: #e1ebf4;
-  color: #9581a7;
+
 }
 .community-home-page .home-composer .field-help { color: #716984; }
 .community-home-page .feed-heading { margin: 18px 0 12px; }
@@ -857,9 +855,8 @@ html[data-theme="dark"] .community-home-page .comment-form input::placeholder {
   opacity: 1;
 }
 html[data-theme="dark"] .community-home-page .home-composer .photo-picker {
-  border-color: #d9cfdf;
-  background: #f4edf3;
-  color: #9581a7;
+
+
 }
 html[data-theme="dark"] .community-home-page .post-interactions { border-color: #d9cfdf; }
 html[data-theme="dark"] .reference-strip-heading .eyebrow,
@@ -926,7 +923,6 @@ html:not([data-theme="dark"]) body .app-layout-home :is(
   .profile-page .field select,
   .reference-stories-page textarea, .reference-stories-page select
 ) {
-  border-color: #8b7899;
 }
 html:not([data-theme="dark"]) body .app-layout-home :is(
   .reference-trend-row, .reference-suggestion-row, .reference-event-row,
@@ -955,7 +951,6 @@ html[data-theme="dark"] body .app-layout-home :is(
   .profile-page .field select,
   .reference-stories-page textarea, .reference-stories-page select
 ) {
-  border-color: #d9cfdf;
 }
 html[data-theme="dark"] body .app-layout-home :is(
   .reference-trend-row, .reference-suggestion-row, .reference-event-row,
@@ -1189,14 +1184,12 @@ html:not([data-theme="dark"]) body .app-layout-home .community-home-page .commen
 .profile-page .social-profile-tabs a {
   padding: 8px 15px;
   border-radius: 999px;
-  color: #9581a7;
   font-size: 12px;
   font-weight: 800;
   text-decoration: none;
 }
 .profile-page .social-profile-tabs a:hover,
 .profile-page .social-profile-tabs a:focus-visible {
-  background: #e5deef;
   outline-offset: 3px;
 }
 .profile-page .social-profile-about,
@@ -1278,7 +1271,7 @@ html[data-theme="dark"] .profile-page .social-profile-content {
   color: #9581a7;
 }
 html[data-theme="dark"] .profile-page .social-profile-edit-details > summary,
-html[data-theme="dark"] .profile-page .social-profile-tabs a { color: #9581a7; }
+html[data-theme="dark"] .profile-page .social-profile-tabs a { }
 html[data-theme="dark"] .profile-page .social-profile-about p,
 html[data-theme="dark"] .profile-page .social-profile-post-text,
 html[data-theme="dark"] .profile-page .social-profile-story { color: #fff; }
@@ -1364,7 +1357,7 @@ html[data-theme="dark"] .profile-page .social-profile-about small { color: #9581
 .reference-stories-page .immersive-story-heading small { color: #fff; }
 .reference-stories-page .immersive-story-heading .content-more-menu,
 .reference-stories-page .immersive-story-heading button,
-.reference-stories-page .immersive-story-heading summary { color: #fff; }
+.reference-stories-page .immersive-story-heading summary { }
 .reference-stories-page .immersive-story-caption {
   margin: 0 0 16px;
   color: #fff;
