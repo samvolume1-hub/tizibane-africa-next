@@ -3732,7 +3732,7 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
 /* Theme switch icon only: keep the control surface and all other header controls unchanged. */
 body .app-layout .tizibane-shell-actions .tizibane-shell-theme > svg {
   color: var(--tz-button-icon-text) !important;
-  stroke: var(--tz-button-icon-text) !important;
+  stroke: var(--tz-button-theme-icon-text) !important;
 }
 
 
