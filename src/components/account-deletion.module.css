@@ -53,7 +53,7 @@
   cursor: pointer;
 }
 .dangerButton,
-.dangerSmall { border: 1px solid var(--tz-button-disabled-border); background: #8c2638; color: var(--tz-button-disabled-text); }
+.dangerSmall { border: 1px solid var(--tz-button-danger-border); background: #8c2638; color: var(--tz-button-danger-text); }
 .dangerButton:disabled,
 .dangerSmall:disabled { opacity: .45; cursor: not-allowed; }
 .dangerButton { justify-self: start; }
@@ -176,18 +176,18 @@
 }
 :global(body .app-layout) .manager .dangerSmall {
   min-height: 34px !important;
-  border: 1px solid var(--tz-button-disabled-border) !important;
-  background: var(--tz-button-disabled-bg) !important;
-  color: var(--tz-button-disabled-text) !important;
-  -webkit-text-fill-color: var(--tz-button-disabled-text) !important;
+  border: 1px solid var(--tz-button-danger-border) !important;
+  background: linear-gradient(145deg,var(--tz-button-danger-top),var(--tz-button-danger-bottom)) !important;
+  color: var(--tz-button-danger-text) !important;
+  -webkit-text-fill-color: var(--tz-button-danger-text) !important;
 }
 :global(body .app-layout) .manager .dangerButton {
   min-height: 42px !important;
   padding-inline: 12px !important;
-  border: 1px solid var(--tz-button-disabled-border) !important;
-  background: var(--tz-button-disabled-bg) !important;
-  color: var(--tz-button-disabled-text) !important;
-  -webkit-text-fill-color: var(--tz-button-disabled-text) !important;
+  border: 1px solid var(--tz-button-danger-border) !important;
+  background: linear-gradient(145deg,var(--tz-button-danger-top),var(--tz-button-danger-bottom)) !important;
+  color: var(--tz-button-danger-text) !important;
+  -webkit-text-fill-color: var(--tz-button-danger-text) !important;
   font-size: 12px !important;
 }
 :global(body .app-layout) .manager :is(.dangerButton, .dangerSmall, .secondaryButton):disabled {
