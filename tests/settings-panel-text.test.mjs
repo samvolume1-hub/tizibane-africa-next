@@ -99,6 +99,7 @@ test("Light and Dark choices retain accessible selection, saved preference and r
   assert.match(themeSettings, /document\.documentElement\.dataset\.theme = nextTheme/);
   assert.match(themeSettings, /theme-choice-preview-light" aria-hidden="true"><i \/><i \/><i \/><i \/><\/span>/);
   assert.match(themeSettings, /theme-choice-preview-dark" aria-hidden="true"><i \/><i \/><i \/><i \/><\/span>/);
+  assert.match(themeSettings, /<small>Luminous blue-violet glass<\/small>/);
   assert.match(appearancePolish, /:focus-visible/);
   assert.match(appearancePolish, /theme-choice-preview-dark i:nth-child\(2\)[\s\S]*?linear-gradient\(100deg, #597db2, #7e79b0 62%, #987b9d\)/);
 });
