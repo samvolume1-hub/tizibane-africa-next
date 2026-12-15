@@ -10,7 +10,7 @@ const panel = readFileSync(new URL("../src/components/account-deletion-panel.tsx
 
 test("the black text treatment is scoped to the Settings content wrapper", () => {
   assert.match(page, /import styles from "\.\/settings-text\.module\.css"/);
-  assert.match(page, /settings-page \\$\{styles\.settingsText\}/);
+  assert.match(page, /app-content settings-page \$\{styles\.settingsText\}/);
 });
 
 test("only Dark Mode forces Settings text, nested controls and pseudo-elements to pure black", () => {
