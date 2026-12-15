@@ -515,7 +515,7 @@ test("approved desktop hierarchy nests account, Spotlight, More and admin destin
     desktopRulesClose += 1;
   }
   const desktopRules = layoutCss.slice(desktopRulesStart, desktopRulesClose);
-  assert.doesNotMatch(desktopRules, /@media \\(max-width:/);
+  assert.doesNotMatch(desktopRules, /@media \(max-width:/);
   const mobileBar = navigation.slice(navigation.indexOf('<nav className="tizibane-mobile-bar"'), navigation.indexOf('id="tizibane-more-destinations"'));
   const mobileMore = navigation.slice(navigation.indexOf('id="tizibane-more-destinations"'));
   assert.match(mobileBar, /mobileNavigationItems\.map/);
