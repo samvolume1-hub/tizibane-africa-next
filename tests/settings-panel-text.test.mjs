@@ -74,22 +74,45 @@ const appearancePolish = readFileSync(new URL("../src/app/appearance-control-pol
 const rootLayout = readFileSync(new URL("../src/app/layout.tsx", import.meta.url), "utf8");
 const themeSettings = readFileSync(new URL("../src/components/theme-settings.tsx", import.meta.url), "utf8");
 
-test("premium Appearance styling is loaded last and scoped to the authenticated Appearance card", () => {
+test("premium Appearance styling is loaded after the watermark and every selector stays inside the Appearance card", () => {
   assert.match(rootLayout, /import "\.\/africa-watermark\.css";\s*import "\.\/appearance-control-polish\.css";/);
-  assert.match(appearancePolish, /body \.app-layout \.app-content\.settings-page > \.theme-settings-card\[aria-labelledby="theme-settings-title"\]/);
-  assert.doesNotMatch(appearancePolish, /body\s*\{[\s\S]*?background:/);
+  const scope = '.app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"]';
+  const rules = appearancePolish.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{/g);
+  const selectors = [...rules].map((match) => match[1].trim()).filter((selector) => !selector.startsWith("@"));
+  assert.ok(selectors.length > 0);
+  for (const selectorGroup of selectors) {
+    for (const selector of selectorGroup.split(",")) {
+      assert.ok(selector.trim().includes(scope), `Unexpected selector outside the Appearance card: ${selector.trim()}`);
+    }
+  }
   assert.doesNotMatch(appearancePolish, /\.welcome|\.settings-welcome|\.app-layout\.app-content:not\(\.settings-page\)/);
 });
 
-test("Light and Dark selection cards keep their accessible, persistent theme behaviour", () => {
+test("Light and Dark choices retain accessible selection, saved preference and richer miniature previews", () => {
   assert.match(themeSettings, /aria-pressed=\{theme === "light"\}/);
   assert.match(themeSettings, /aria-pressed=\{theme === "dark"\}/);
   assert.match(themeSettings, /chooseTheme\("light"\)/);
   assert.match(themeSettings, /chooseTheme\("dark"\)/);
-  assert.match(themeSettings, /localStorage\.setItem\(STORAGE_KEY, nextTheme\)/);
+  assert.match(themeSettings, /window\.localStorage\.getItem\(STORAGE_KEY\)/);
+  assert.match(themeSettings, /window\.localStorage\.setItem\(STORAGE_KEY, nextTheme\)/);
+  assert.match(themeSettings, /document\.documentElement\.dataset\.theme = saved/);
+  assert.match(themeSettings, /document\.documentElement\.dataset\.theme = nextTheme/);
+  assert.match(themeSettings, /theme-choice-preview-light" aria-hidden="true"><i \/><i \/><i \/><i \/><\/span>/);
+  assert.match(themeSettings, /theme-choice-preview-dark" aria-hidden="true"><i \/><i \/><i \/><i \/><\/span>/);
+  assert.match(themeSettings, /<small>Luminous blue-violet glass<\/small>/);
   assert.match(appearancePolish, /:focus-visible/);
-  assert.match(appearancePolish, /prefers-reduced-motion: reduce/);
-  assert.match(appearancePolish, /theme-choice-preview-dark[\s\S]*?background: linear-gradient\(145deg, #30243f 0%, #211a32 58%, #171a31 100%\)/);
+  assert.match(appearancePolish, /theme-choice-preview-dark i:nth-child\(2\)[\s\S]*?linear-gradient\(100deg, #597db2, #7e79b0 62%, #987b9d\)/);
+});
+
+test("selected cards retain their selected border and depth on hover", () => {
+  assert.match(appearancePolish, /\.theme-choice-button\.is-selected:hover[\s\S]*?border-color:/);
+  assert.match(appearancePolish, /\.theme-choice-button\.is-selected:hover[\s\S]*?box-shadow:/);
+});
+
+test("reduced-motion preference removes both transitions and card movement", () => {
+  const reducedMotion = appearancePolish.slice(appearancePolish.indexOf("@media (prefers-reduced-motion: reduce)"));
+  assert.match(reducedMotion, /transition: none !important/);
+  assert.match(reducedMotion, /transform: none !important/);
 });
 
 test("Dark Mode Appearance card retains the established cool-glass panel and dark readable ink", () => {
