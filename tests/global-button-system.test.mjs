@@ -160,24 +160,36 @@ test("every presentation selector is scoped to the authenticated app shell", () 
   assert.doesNotMatch(css, /\.tizibane-landing|\.login-page|\.auth-page/);
 });
 
-test("primary actions, navigation, menu items and known app CTAs are covered", () => {
+test("generic CTA styling covers semantic actions and delegates navigation to its component styles", () => {
   for (const selector of [
-    'button:not([role="switch"]):not(.text-action)', '.btn:not([role="switch"]):not(.text-action)', 'a[role="button"]',
-    '[role="button"]', '[role="menuitem"]',
-    'nav[aria-label="Main navigation"] a',
-    'nav[aria-label="Mobile navigation"] a',
-    'nav[aria-label="More community destinations"] a',
+    'button:not([role="switch"]):not([data-control-appearance])',
+    '.btn:not([role="switch"]):not(.text-action)',
+    'a[role="button"]',
+    '[role="button"]',
+    '[role="menuitem"]',
     ".reference-top-actions > a:not(.reference-top-avatar)",
     ".photo-picker", ".messages-open-full", ".messages-back-to-chats",
     ".reference-story-open", ".reference-community-cta a", ".reference-add-story",
     ".mobile-bottom-nav .mobile-more-menu > summary",
     'input:is([type="button"], [type="submit"], [type="reset"])'
-  ]) assert.ok(css.includes(selector), "Missing control coverage: " + selector);
-  assert.match(css, /--tz-button-shadow:/);
-  assert.match(css, /--tz-button-shadow-hover:/);
-  assert.match(css, /button:not\(\[role="switch"\]\)/);
-  assert.match(css, /a\[role="button"\]:not\(\.reference-top-avatar\)/);
-  assert.match(css, /\[role="menuitem"\]:not\(\.danger\)/);
+  ]) assert.ok(css.includes(selector), "Missing semantic control coverage: " + selector);
+
+  const primary = css.slice(css.indexOf("Primary actions:"), css.indexOf("Secondary actions keep"));
+  const selected = css.slice(css.indexOf("Selected/current states take priority"), css.indexOf("Hover: lift only"));
+  const hover = css.slice(css.indexOf("Hover: lift only"), css.indexOf("Destructive hover remains red"));
+  for (const section of [primary, selected, hover]) {
+    assert.doesNotMatch(section, /nav\\[aria-label="(?:Main navigation|Mobile navigation|More community destinations)"\\]/);
+  }
+  assert.match(css, /button:not\\(\\[role="switch"\\]\\):not\\(\\[data-control-appearance\\]\\)/);
+  assert.match(css, /a\\[role="button"\\]:not\\(\\.reference-top-avatar\\)/);
+  assert.match(css, /\\[role="menuitem"\\]:not\\(\\.danger\\)/);
+
+  const reference = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  assert.match(reference, /Purple sidebar button unification[\\s\\S]*?--tz-button-primary-top/);
+  assert.match(reference, /\\.tizibane-mobile-link[\\s\\S]*?var\\(--tz-button-mobile-nav-text\\)/);
+  assert.match(reference, /\\.tizibane-mobile-more-trigger[\\s\\S]*?var\\(--tz-button-mobile-more-trigger-text\\)/);
+  assert.match(navigation, /data-control-appearance="mobile-nav"/);
 });
 
 test("light and dark palettes define separate primary and secondary tokens", () => {
