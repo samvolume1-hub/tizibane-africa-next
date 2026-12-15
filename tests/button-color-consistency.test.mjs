@@ -14,9 +14,9 @@ const legacySheets = [
 ];
 
 function targetsControl(selector) {
-  if (/:not\\([^)]*(?:button|\\.btn|\\.text-action)[^)]*\\)/i.test(selector)) return false;
-  if (/:has\\([^)]*button[^)]*\\)/i.test(selector)) return false;
-  if (/:is\\([^)]*(?:h[1-6]|a)[^)]*button[^)]*\\)/i.test(selector)) return false;
+  if (/:not\([^)]*(?:button|\.btn|\.text-action)[^)]*\)/i.test(selector)) return false;
+  if (/:has\([^)]*button[^)]*\)/i.test(selector)) return false;
+  if (/:is\([^)]*(?:h[1-6]|a)[^)]*button[^)]*\)/i.test(selector)) return false;
   return controlSelector.test(selector);
 }
 
