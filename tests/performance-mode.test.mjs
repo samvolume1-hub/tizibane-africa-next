@@ -13,8 +13,10 @@ const referenceCss = readFileSync(resolve(root, "src/app/reference-layout.css"),
 const africaWatermarkCss = readFileSync(resolve(root, "src/app/africa-watermark.css"), "utf8");
 const manifestIcons = readFileSync(resolve(root, "public/manifest.webmanifest"), "utf8");
 const twaManifest = readFileSync(resolve(root, "android/twa-manifest.json"), "utf8");
-const icon192 = readFileSync(resolve(root, "public/images/tizibane-africa-icon-192.svg"), "utf8");
-const icon512 = readFileSync(resolve(root, "public/images/tizibane-africa-icon-512.svg"), "utf8");
+const icon192 = readFileSync(resolve(root, "public/images/tizibane-app-icon-192.png"));
+const icon512 = readFileSync(resolve(root, "public/images/tizibane-app-icon-512.png"));
+const icon180 = readFileSync(resolve(root, "public/images/tizibane-app-icon-180.png"));
+const mainBackground = readFileSync(resolve(root, "public/images/TIZIBANE mian background.jpg"));
 const navigationIcons = readFileSync(resolve(root, "src/components/navigation-icon.tsx"), "utf8");
 const performanceModeSource = readFileSync(resolve(root, "src/lib/performance-mode.ts"), "utf8");
 
@@ -117,34 +119,51 @@ test("the preference is restored before paint, migrates existing users to Full o
 });
 
 
-test("Africa community identity replaces the authenticated T mark and remains in both performance tiers", () => {
-  assert.ok(navigation.includes("tizibane-africa-community.webp"));
-  assert.doesNotMatch(navigation, /tizibane-shell-brand-mark[^>]*>T</);
-  assert.ok(africaWatermarkCss.includes("TIZIBANE identity artwork watermark"));
-  assert.ok(africaWatermarkCss.includes("min(54vw, 560px) auto"));
-  assert.ok(africaWatermarkCss.includes('html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout'));
+test("the large African-pattern background and purple T identity are used throughout the authenticated app", () => {
+  assert.ok(navigation.includes("/images/tizibane-app-icon-192.png"));
+  assert.doesNotMatch(navigation, /tizibane-africa-community\.webp/);
+  assert.ok(africaWatermarkCss.includes("/images/TIZIBANE%20mian%20background.jpg"));
+  assert.ok(africaWatermarkCss.includes("background-size: cover, cover"));
+  assert.ok(africaWatermarkCss.includes("background-position: center center, center center"));
+  assert.ok(africaWatermarkCss.includes('html[data-theme="dark"]'));
+  assert.ok(africaWatermarkCss.includes('data-performance="full"'));
+  assert.ok(africaWatermarkCss.includes('data-performance="lite"'));
   assert.ok(africaWatermarkCss.includes("body:not(.tizibane-call-active) .app-layout"));
-  assert.doesNotMatch(africaWatermarkCss, /filter:|backdrop-filter:|animation:/);
+  assert.doesNotMatch(africaWatermarkCss, /background-size:[^;]*(?:54vw|66vw|78vw)/);
+  assert.doesNotMatch(africaWatermarkCss, /animation:|@keyframes/);
   assert.ok(layout.includes('import "./africa-watermark.css"'));
-  assert.ok(performanceCss.includes("Keep the single static TIZIBANE T artwork watermark in both performance tiers"));
-  assert.ok(performanceCss.includes('data-performance="lite"'));
-  assert.ok(performanceCss.includes('html[data-theme="dark"][data-performance="lite"]'));
-  assert.ok(performanceCss.includes("background2.jpg"));
-  assert.ok(layout.includes("tizibane-africa-community.webp"));
-  assert.ok(layout.includes('apple: [{ url: "/images/tizibane-africa-community.webp"'));
-  assert.ok(!layout.includes("tizibane-app-icon-180.png"));
-  assert.ok(manifestIcons.includes('"sizes": "192x192"'));
-  assert.ok(manifestIcons.includes('"sizes": "512x512"'));
-  assert.ok(manifestIcons.includes("tizibane-africa-icon-192.svg"));
-  assert.ok(manifestIcons.includes("tizibane-africa-icon-512.svg"));
-  assert.ok(!manifestIcons.includes("tizibane-app-icon-192.png"));
-  assert.ok(!manifestIcons.includes("tizibane-app-icon-512.png"));
-  assert.ok(twaManifest.includes("tizibane-africa-community.webp"));
-  assert.ok(icon192.includes('viewBox="0 0 192 192"'));
-  assert.ok(icon512.includes('viewBox="0 0 512 512"'));
-  assert.ok(icon192.includes("tizibane-africa-community.webp"));
-  assert.ok(icon512.includes("tizibane-africa-community.webp"));
+  assert.ok(layout.includes("tizibane-app-icon-512.png"));
+  assert.ok(layout.includes("tizibane-app-icon-192.png"));
+  assert.ok(layout.includes("tizibane-app-icon-180.png"));
+  assert.doesNotMatch(layout, /tizibane-africa-(?:icon|community)/);
+  assert.ok(manifestIcons.includes("tizibane-app-icon-192.png"));
+  assert.ok(manifestIcons.includes("tizibane-app-icon-512.png"));
+  assert.ok(manifestIcons.includes('"type": "image/png"'));
+  assert.doesNotMatch(manifestIcons, /tizibane-africa-(?:icon|community)/);
+  assert.ok(twaManifest.includes("tizibane-app-icon-512.png"));
+  assert.doesNotMatch(twaManifest, /tizibane-africa-community/);
+  assert.ok(icon192.length > 1000);
+  assert.ok(icon512.length > 1000);
+  assert.ok(icon180.length > 1000);
+  assert.ok(mainBackground.length > 30000);
 });
+
+test("the large background remains the final app-shell layer after theme and performance styles", () => {
+  const watermarkImport = layout.lastIndexOf('import "./africa-watermark.css"');
+  const appearanceImport = layout.lastIndexOf('import "./appearance-control-polish.css"');
+  assert.ok(watermarkImport > layout.lastIndexOf('import "./performance-mode.css"'));
+  assert.ok(watermarkImport > layout.lastIndexOf('import "./light-mode-consistency.css"'));
+  assert.ok(watermarkImport > layout.lastIndexOf('import "./content-button-system.css"'));
+  assert.ok(appearanceImport > watermarkImport);
+  assert.equal(layout.indexOf('import "./africa-watermark.css"'), watermarkImport);
+  assert.match(africaWatermarkCss, /background-size: cover, cover !important/);
+  assert.match(africaWatermarkCss, /url\("\/images\/TIZIBANE%20mian%20background\.jpg"\) !important/);
+  assert.match(africaWatermarkCss, /rgba\(255, 248, 250, \.32\)/);
+  assert.match(africaWatermarkCss, /rgba\(12, 10, 18, \.36\)/);
+  assert.match(africaWatermarkCss, /@media \(max-width: 820px\)/);
+  assert.doesNotMatch(performanceCss, /Keep the single static TIZIBANE T artwork watermark/);
+});
+
 
 
 test("TIZIBANE T artwork remains the final app-shell background layer before scoped Appearance controls", () => {
