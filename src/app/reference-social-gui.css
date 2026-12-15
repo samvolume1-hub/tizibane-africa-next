@@ -922,7 +922,6 @@ html:not([data-theme="dark"]) body .app-layout-home :is(
 }
 html:not([data-theme="dark"]) body .app-layout-home :is(
   .community-home-page .home-composer textarea,
-  .community-home-page .home-composer .photo-picker,
   .community-home-page .comment-form input,
   .profile-page .field input, .profile-page .field textarea,
   .profile-page .field select,
@@ -1191,7 +1190,7 @@ html:not([data-theme="dark"]) body .app-layout-home .community-home-page .commen
 .profile-page .social-profile-tabs a {
   padding: 8px 15px;
   border-radius: 999px;
-  color: #9581a7;
+  color: var(--tz-button-secondary-text);
   font-size: 12px;
   font-weight: 800;
   text-decoration: none;
