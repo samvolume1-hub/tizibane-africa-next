@@ -16,8 +16,8 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body,
-      icon: "/images/tizibane-map-icon.svg",
-      badge: "/images/tizibane-map-icon.svg",
+      icon: "/images/tizibane-app-icon-192.png",
+      badge: "/images/tizibane-app-icon-192.png",
       tag,
       renotify: false,
       data: { url: target },
