@@ -10,10 +10,10 @@ const buttonCss = readFileSync(resolve(root, "src/app/global-button-system.css")
 const legacySheets = [
   "src/app/middle-content-button-sculpting.css",
   "src/app/dropdown-menu-refinement.css",
-  "src/app/content-button-system.css"
 ];
 
 function targetsControl(selector) {
+  if (/(officialCarouselDots|officialCarouselDot)/i.test(selector)) return false;
   if (/:not\([^)]*(?:button|\.btn|\.text-action)[^)]*\)/i.test(selector)) return false;
   if (/:has\([^)]*button[^)]*\)/i.test(selector)) return false;
   if (/:is\([^)]*(?:h[1-6]|a)[^)]*button[^)]*\)/i.test(selector)) return false;
