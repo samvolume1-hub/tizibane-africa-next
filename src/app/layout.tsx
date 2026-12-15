@@ -36,9 +36,9 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/images/tizibane-africa-icon-512.svg", sizes: "512x512", type: "image/svg+xml" },
-      { url: "/images/tizibane-africa-community.webp", type: "image/webp" },
+      { url: "/images/background2.jpg", type: "image/webp" },
     ],
-    apple: [{ url: "/images/tizibane-africa-community.webp", type: "image/webp" }],
+    apple: [{ url: "/images/background2.jpg", type: "image/webp" }],
   },
   appleWebApp: { capable: true, title: "TIZIBANE", statusBarStyle: "black-translucent" },
   title: "TIZIBANE Africa — Connect. Belong. Grow.",
