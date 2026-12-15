@@ -1135,7 +1135,12 @@ html[data-theme="dark"] body .app-layout .reference-activity-composer-form texta
   background: rgba(27,21,39,.42);
 }
 html[data-theme="dark"] body .app-layout .reference-activity-composer-form textarea::placeholder { color: #c0afce; }
-html[data-theme="dark"] body .app-layout .reference-activity-composer-form .composer-options :is(.photo-picker, select) {
+html[data-theme="dark"] body .app-layout .reference-activity-composer-form .composer-options .photo-picker {
+  border-color: var(--tz-button-secondary-border);
+  color: var(--tz-button-secondary-text);
+  background: var(--tz-button-secondary-bg);
+}
+html[data-theme="dark"] body .app-layout .reference-activity-composer-form .composer-options select {
   border-color: rgba(209,190,233,.22);
   color: #eee5f6;
   background: rgba(27,21,39,.48);
@@ -1722,8 +1727,8 @@ html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-set
 }
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card .btn,
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card a[role="button"] {
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
+  color: var(--tz-button-primary-text) !important;
+  -webkit-text-fill-color: var(--tz-button-primary-text) !important;
 }
 
 /* The Profile control now leads the action row and sizes to its own contents. */
@@ -3727,7 +3732,7 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
 /* Theme switch icon only: keep the control surface and all other header controls unchanged. */
 body .app-layout .tizibane-shell-actions .tizibane-shell-theme > svg {
   color: var(--tz-button-icon-text) !important;
-  stroke: #000 !important;
+  stroke: var(--tz-button-icon-text) !important;
 }
 
 
