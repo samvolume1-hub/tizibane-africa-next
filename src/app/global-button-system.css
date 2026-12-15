@@ -175,9 +175,7 @@ body .app-layout :is(
   a[class*="Button"]:not(.reference-top-avatar):not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.danger-action):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
   a[class*="button"]:not(.reference-top-avatar):not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.danger-action):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
   a[class*="action"]:not(.reference-top-avatar):not(.text-action):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.danger-action):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(.btn-secondary):not(.button-secondary):not(.feature-secondary-button):not([data-variant="secondary"]):not([data-appearance="soft"]),
-  .photo-picker,
   .messages-open-full,
-  .messages-back-to-chats,
   .reference-top-actions > a:not(.reference-top-avatar),
   .reference-story-open,
   .reference-community-cta a,
@@ -237,6 +235,9 @@ body .app-layout :is(
   .feature-secondary-button,
   button.text-action,
   .text-action,
+  .photo-picker,
+  .messages-back-to-chats,
+  .notification-action-button,
   [data-variant="secondary"],
   [data-appearance="soft"]
 ) {
@@ -394,7 +395,7 @@ body .app-layout :is(
   [role="tab"],
   [role="menuitem"],
   a[class*="Button"],
-  a[class*="button"],
+  a[class*="button"]:not(.notification-action-button),
 ):not([class*="remove"])
 :is([aria-pressed="true"], [aria-current="page"], [aria-selected="true"]):not([aria-busy="true"]):not(.danger):not(.reject):not(.delete):not(.remove):not(.danger-button):not(.danger-action):not(.feature-danger-button):not([data-variant="danger"]):not([data-destructive="true"]):not(:disabled):not([aria-disabled="true"]) {
   border-color: var(--tz-button-primary-border);
@@ -417,7 +418,7 @@ body .app-layout :is(
   [role="menuitem"],
   a[class*="Button"],
   a[class*="button"],
-  a[class*="action"],
+  a[class*="action"]:not(.notification-action-button),
   input:is([type="button"], [type="submit"], [type="reset"]),
   .photo-picker,
   .messages-open-full,
