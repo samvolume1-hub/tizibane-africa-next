@@ -61,9 +61,9 @@ export function AccountDeletionPanel({ email, isPlatformAdmin }: { email: string
     }
   }
 
-  if (report) return <section className={styles.zone}><Report report={report}/></section>;
+  if (report) return <section className={"theme-settings-card " + styles.zone}><Report report={report}/></section>;
 
-  return <section className={styles.zone} aria-labelledby="delete-account-heading">
+  return <section className={"theme-settings-card " + styles.zone} aria-labelledby="delete-account-heading">
     <span className={styles.eyebrow}>ACCOUNT CONTROL</span>
     <h2 id="delete-account-heading">Delete my account</h2>
     {isPlatformAdmin ? <p className={styles.protected}>Platform administrator accounts are protected from account deletion.</p> : <>
