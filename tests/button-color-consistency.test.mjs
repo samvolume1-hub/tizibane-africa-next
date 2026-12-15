@@ -10,9 +10,20 @@ const buttonCss = readFileSync(resolve(root, "src/app/global-button-system.css")
 const legacySheets = [
   "src/app/middle-content-button-sculpting.css",
   "src/app/dropdown-menu-refinement.css",
+  "src/app/home/bolt-dashboard.module.css",
+  "src/app/home/groups/create-group-form.module.css",
+  "src/app/home/groups/groups-editorial.module.css",
+  "src/app/home/notifications/notifications.module.css",
+  "src/app/home/people/people.module.css",
+  "src/components/account-deletion.module.css",
+  "src/components/community-navigation.module.css",
+  "src/components/spotlight-hub.module.css",
+  "src/components/spotlight-vertical-feed.module.css"
 ];
 
 function targetsControl(selector) {
+  if (/(officialCarouselControls|officialCarouselDots|carouselControls|storyChoice|cardTrigger)/i.test(selector)) return false;
+  if (/\\.filter(?:Active)?\\s+span/i.test(selector)) return false;
   if (/(officialCarouselDots|officialCarouselDot)/i.test(selector)) return false;
   if (/:not\([^)]*(?:button|\.btn|\.text-action)[^)]*\)/i.test(selector)) return false;
   if (/:has\([^)]*button[^)]*\)/i.test(selector)) return false;
@@ -53,7 +64,7 @@ function contrast(foreground, background) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-const controlSelector = /(?:\bbutton\b|\.btn\b|\.photo-picker\b|\.theme-choice-button\b|\.text-action\b|\.comment-submit-icon\b|\.report-menu-trigger\b|\.profile-image-picker\b|\.messages-open-full\b|\.messages-back-to-chats\b|\.notification-action-button\b|\.feature-admin-link\b|\.premium-wide-button\b|\.premium-contact-seller\b|\.social-profile-tabs\b|\.tizibane-signout-button\b)/i;
+const controlSelector = /(?:\bbutton\b|\.btn\b|\.photo-picker\b|\.theme-choice-button\b|\.text-action\b|\.comment-submit-icon\b|\.report-menu-trigger\b|\.profile-image-picker\b|\.messages-open-full\b|\.messages-back-to-chats\b|\.notification-action-button\b|\.feature-admin-link\b|\.premium-wide-button\b|\.premium-contact-seller\b|\.social-profile-tabs\s+a\b|\.tizibane-signout-button\b|\.heroAction\b|\.fileInput::file-selector-button\b|\.createAction\b|\.exploreAction\b|\.group-card-actions\s+\.btn\b|\.group-card-actions\s+button\b|\.groups-search-row\s+\.btn\b|\.group-composer\s+\.btn\b|\.groups-category-chips\s+a\b|\.create-group-section[^{}]*\.submit\b|\.submit\b|\.markAll\b|\.filterActive\b|\.filter\b|\.openLink\b|\.readButton\b|\.people-search\s+\.btn\b|\.person-actions\s+\.text-action\b|\.person-actions\s+\.btn-primary\b|\.dangerButton\b|\.dangerSmall\b|\.secondaryButton\b|\.primaryLink\b|\.utilityButton\b|\.logoutConfirm\s+button\b|\.moreLink\b|\.sidebarAction\b|\.sidebarLogoutConfirm\s+button\b|\.mobileMoreFooter\s+button\b|\.submitButton\b|\.officialFeatureLink\b|\.refreshStatus\b|\.embedUnavailable\s+button\b|\.spotlightShareTrigger\b|\.spotlightSharePanel\s+a\b|\.spotlightSharePanel\s+button\b|\.providerActions\s+a\b|\.providerActionDisabled\b|\.submitLink\b|\.readStory\b|\.navButton\b|\.notificationsLink\b|\.readMoreButton\b|\.premiumButton\b|\.readerClose\b|\.backToStories\b|\.storyDetails\s+summary\b)/i;
 const colorProperties = new Set(["color", "-webkit-text-fill-color", "background", "background-color", "background-image", "border", "border-color", "fill", "stroke"]);
 
 test("shared Light and Dark button palettes meet WCAG AA for normal text", () => {
@@ -72,7 +83,7 @@ test("shared Light and Dark button palettes meet WCAG AA for normal text", () =>
   }
 });
 
-test("late content-control stylesheets cannot override button colours outside the shared token palette", () => {
+test("page-specific action controls cannot override the shared button colour palette", () => {
   for (const path of legacySheets) {
     const css = readFileSync(resolve(root, path), "utf8");
     for (const rule of declarations(css)) {
@@ -82,7 +93,7 @@ test("late content-control stylesheets cannot override button colours outside th
       rule.walkDecls((decl) => {
         if (!colorProperties.has(decl.prop.toLowerCase())) return;
         const value = decl.value.trim().toLowerCase();
-        if (["transparent", "none", "inherit", "currentcolor"].includes(value)) return;
+        if (["transparent", "none", "inherit", "currentcolor"].includes(value)) return;\n        if (decl.prop.toLowerCase() === "border" && /^(?:0|none)(?:\\s|$)/i.test(value)) return;
         assert.ok(value.includes("var(--tz-button-"), `${path} overrides button colour with ${decl.prop}: ${decl.value} in ${rule.selector}`);
       });
     }
