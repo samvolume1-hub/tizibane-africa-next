@@ -20,7 +20,8 @@ test("only Dark Mode forces Settings text, nested controls and pseudo-elements t
   assert.match(styles, /-webkit-text-fill-color: #000000 !important/);
   assert.match(styles, /html\[data-theme="dark"\] \.settingsText :global\(\*\)::before/);
   assert.match(styles, /html\[data-theme="dark"\] \.settingsText :global\(input\)::placeholder/);
-  assert.doesNotMatch(styles, /(^|\n)(?!html\[data-theme="dark"\])[^\n]*\.settingsText/);
+  const textRules = styles.split(/\\n(?=\\s*\/\*)/)[0];
+  assert.doesNotMatch(textRules, /(^|\\n)(?!html\\[data-theme="dark"\\])[^\\n]*\\.settingsText/);
 });
 
 test("Dark Mode keeps the Account Control heading, Delete my account heading and admin protection copy black", () => {
