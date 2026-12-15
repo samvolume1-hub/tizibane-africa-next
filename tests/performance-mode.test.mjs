@@ -10,6 +10,7 @@ const navigation = readFileSync(resolve(root, "src/components/community-navigati
 const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 const performanceCss = readFileSync(resolve(root, "src/app/performance-mode.css"), "utf8");
 const referenceCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+const africaWatermarkCss = readFileSync(resolve(root, "src/app/africa-watermark.css"), "utf8");
 const navigationIcons = readFileSync(resolve(root, "src/components/navigation-icon.tsx"), "utf8");
 const performanceModeSource = readFileSync(resolve(root, "src/lib/performance-mode.ts"), "utf8");
 
@@ -109,4 +110,17 @@ test("the preference is restored before paint, migrates existing users to Full o
   assert.match(layout, /localStorage\.setItem\([^)]*tizibane-performance[^)]*full/);
   assert.match(navigation, /tizibane-theme/);
   assert.match(performanceModeSource, /tizibane-performance/);
+});
+
+
+test("Africa community identity replaces the authenticated T mark and remains in both performance tiers", () => {
+  assert.ok(navigation.includes("tizibane-africa-community.webp"));
+  assert.doesNotMatch(navigation, /tizibane-shell-brand-mark[^>]*>T</);
+  assert.ok(africaWatermarkCss.includes("Africa community watermark"));
+  assert.ok(africaWatermarkCss.includes("min(54vw, 560px) auto"));
+  assert.ok(layout.includes('import "./africa-watermark.css"'));
+  assert.ok(performanceCss.includes("Keep the single static Africa watermark in both performance tiers"));
+  assert.ok(performanceCss.includes('data-performance="lite"'));
+  assert.ok(performanceCss.includes("tizibane-africa-community.webp"));
+  assert.ok(layout.includes("tizibane-africa-community.webp"));
 });
