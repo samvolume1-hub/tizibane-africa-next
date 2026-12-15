@@ -70,8 +70,8 @@ test("Full uses the former Lite flat baseline and Lite removes additional card d
   assert.match(performanceCss, /animation:\s*none !important/);
   assert.match(performanceCss, /transition:\s*none !important/);
   assert.match(performanceCss, /background-image:\s*none !important/);
-  assert.match(performanceCss, /--tz-lite-surface:\s*#fffafd/);
-  assert.match(performanceCss, /--tz-lite-surface:\s*#192344/);
+  assert.match(performanceCss, /--tz-performance-surface:\s*#fffafd/);
+  assert.match(performanceCss, /--tz-performance-surface:\s*#192344/);
   assert.match(performanceCss, /html:is\\(\\[data-performance="full"\\],\\[data-performance="lite"\\]\\)/);
   assert.match(performanceCss, /html\\[data-performance="lite"\\][\\s\\S]*?background:\\s*transparent !important/);
   assert.match(performanceCss, /border-color:\\s*transparent !important/);
