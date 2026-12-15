@@ -8,17 +8,14 @@ const postcss = createRequire(import.meta.url)("postcss");
 const root = process.cwd();
 const buttonCss = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
 const legacySheets = [
-  "src/app/globals.css",
-  "src/app/app-polish.css",
-  "src/app/theme.css",
-  "src/app/text-contrast-overrides.css",
-  "src/app/wcag-contrast.css",
-  "src/app/reference-social-gui.css",
   "src/app/liquid-glass-theme.css",
   "src/app/light-mode-consistency.css",
   "src/app/reference-layout.css",
   "src/app/middle-content-button-sculpting.css",
-  "src/app/dropdown-menu-refinement.css"
+  "src/app/dropdown-menu-refinement.css",
+  "src/app/admin-accounts-page.css",
+  "src/app/responsive-navigation-actions.css",
+  "src/app/legacy-webview-layout.css"
 ];
 
 function declarations(css) {
