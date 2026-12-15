@@ -3,7 +3,7 @@
 html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout {
   background-color: #f3e8ed !important;
   background-image:
-    linear-gradient(rgba(255, 248, 250, .70), rgba(255, 248, 250, .70)),
+    linear-gradient(rgba(255, 248, 250, .92), rgba(255, 248, 250, .92)),
     url("/images/TIZIBANE%20mian%20background.jpg") !important;
   background-repeat: no-repeat, no-repeat !important;
   background-position: center center, center center !important;
@@ -13,7 +13,7 @@ html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-
 html[data-theme="dark"]:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout {
   background-color: #110d17 !important;
   background-image:
-    linear-gradient(rgba(12, 10, 18, .70), rgba(12, 10, 18, .70)),
+    linear-gradient(rgba(12, 10, 18, .92), rgba(12, 10, 18, .92)),
     url("/images/TIZIBANE%20mian%20background.jpg") !important;
 }
 @media (max-width: 820px) {
