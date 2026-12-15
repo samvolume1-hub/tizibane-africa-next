@@ -42,11 +42,16 @@ html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
   backdrop-filter: blur(20px) saturate(155%);
 }
 html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
-  .topbar .back-link,.topbar .muted,.reference-topbar :is(a,button,span),
-  .tizibane-shell-icon,.tizibane-shell-theme,.tizibane-shell-more
+  .topbar .back-link,.topbar .muted,.reference-topbar :is(a,span)
 ) {
   color: #40364f !important;
   -webkit-text-fill-color: #40364f !important;
+}
+html:not([data-theme="dark"]) body:not(.tizibane-call-active) .app-layout :is(
+  .reference-topbar button,.tizibane-shell-icon,.tizibane-shell-theme,.tizibane-shell-more
+) {
+  color: var(--tz-button-icon-text) !important;
+  -webkit-text-fill-color: var(--tz-button-icon-text) !important;
 }
 
 /* The mobile bottom rail keeps its established pale Light Mode surface. Desktop
