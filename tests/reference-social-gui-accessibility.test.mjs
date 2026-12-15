@@ -10,7 +10,6 @@ const layoutCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "u
 const home = readFileSync(resolve(root, "src/app/home/page.tsx"), "utf8");
 const homeOpportunityRail = readFileSync(resolve(root, "src/components/home-opportunity-rail.tsx"), "utf8");
 const stories = readFileSync(resolve(root, "src/app/home/stories/page.tsx"), "utf8");
-const navigationCss = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
 
 function luminance(hex) {
   const value = hex.replace("#", "");
@@ -150,7 +149,7 @@ test("reference GUI preserves the locked shared application canvas in both theme
 
 
 test("landscape navigation changes are scoped to the reference Home layout", () => {
-  assert.doesNotMatch(navigationCss, /@media\s*\(orientation:\s*landscape\)[\s\S]*:global\(\.app-layout\):has\(> \.sidebar\)/);
+  assert.equal(existsSync(resolve(root, "src/components/community-navigation.module.css")), false);
   assert.match(css, /@media\s*\(orientation:\s*landscape\)[\s\S]*body \.app-layout-home/);
 });
 
