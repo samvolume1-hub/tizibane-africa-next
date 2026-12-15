@@ -13,7 +13,7 @@
   --tz-button-secondary-top: #ffffff;
   --tz-button-secondary-bg: #eee7f5;
   --tz-button-secondary-border: #cdbbdc;
-  --tz-button-secondary-text: #49335f;
+  --tz-button-secondary-text: #000000;
   --tz-button-shadow:
     0 5px 0 rgba(78, 53, 101, .16),
     0 8px 15px rgba(62, 39, 83, .16),
@@ -37,12 +37,12 @@
   --tz-button-menu-border: rgba(146, 119, 169, .18);
   --tz-button-menu-text: #40334d;
   --tz-button-menu-hover-bg: rgba(218, 202, 235, .72);
-  --tz-button-menu-hover-text: #352344;
+  --tz-button-menu-hover-text: #000000;
   --tz-button-menu-danger-text: #9c3045;
   --tz-button-primary-hover-top: #a88bc1;
   --tz-button-primary-hover-bottom: #7d5b9b;
   --tz-button-secondary-hover-bg: #e3d8ed;
-  --tz-button-secondary-hover-text: #352344;
+  --tz-button-secondary-hover-text: #000000;
   --tz-button-disabled-bg: #e8e0ed;
   --tz-button-disabled-border: #cdbfd9;
   --tz-button-disabled-text: #776b83;
@@ -55,7 +55,7 @@
   --tz-button-overlay-bg: rgba(35,22,52,.92);
   --tz-button-overlay-border: rgba(255,255,255,.72);
   --tz-button-nav-signout-hover-bg: rgba(255,255,255,.12);
-  --tz-button-icon-text: #49335f;
+  --tz-button-icon-text: #000000;
   --tz-button-theme-icon-text: #000000;
 }
 
