@@ -14,7 +14,7 @@
   "enableNotifications": true,
   "enableSiteSettingsShortcut": true,
   "startUrl": "/home",
-  "iconUrl": "https://tizibane-africa-next.onrender.com/images/tizibane-app-icon-512.png",
+  "iconUrl": "https://tizibane-africa-next.onrender.com/images/tizibane-africa-community.webp",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "./tizibane-release.keystore",
