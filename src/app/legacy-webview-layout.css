@@ -162,11 +162,11 @@
     .tizibane-mobile-more-panel {
       display: block; position: fixed; z-index: 5000; right: 12px; bottom: 76px; left: 12px;
       max-height: 65vh; overflow-x: hidden; overflow-y: auto; padding: 12px;
-      border: 1px solid rgba(174, 149, 191, .32); border-radius: 16px; background: #fbf8fd;
+      border: 1px solid var(--tz-button-mobile-panel-border); border-radius: 16px; background: var(--tz-button-mobile-panel-bg);
       box-shadow: 0 12px 36px rgba(34, 23, 45, .24);
     }
     .tizibane-mobile-more-panel[hidden] { display: none !important; }
-    html[data-theme="dark"] .tizibane-mobile-more-panel { border-color: rgba(207, 181, 226, .28); background: #21192e; }
+    html[data-theme="dark"] .tizibane-mobile-more-panel { border-color: var(--tz-button-mobile-panel-border); background: var(--tz-button-mobile-panel-bg); }
     body .app-layout > .app-main { width: 100%; min-width: 0; }
     body .app-layout > .reference-right-rail { display: none !important; }
     .app-content, .app-content.community-home-page { padding: 18px 13px 30px; }
