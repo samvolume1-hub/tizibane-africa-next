@@ -43,7 +43,7 @@ export function ThemeSettings() {
           aria-pressed={theme === "light"}
           onClick={() => chooseTheme("light")}
         >
-          <span className="theme-choice-preview theme-choice-preview-light" aria-hidden="true"><i /><i /><i /></span>
+          <span className="theme-choice-preview theme-choice-preview-light" aria-hidden="true"><i /><i /><i /><i /></span>
           <span><strong>Light mode</strong><small>Default appearance</small></span>
           {theme === "light" && <span className="theme-choice-check" aria-hidden="true">✓</span>}
         </button>
@@ -53,7 +53,7 @@ export function ThemeSettings() {
           aria-pressed={theme === "dark"}
           onClick={() => chooseTheme("dark")}
         >
-          <span className="theme-choice-preview theme-choice-preview-dark" aria-hidden="true"><i /><i /><i /></span>
+          <span className="theme-choice-preview theme-choice-preview-dark" aria-hidden="true"><i /><i /><i /><i /></span>
           <span><strong>Dark mode</strong><small>15% darker</small></span>
           {theme === "dark" && <span className="theme-choice-check" aria-hidden="true">✓</span>}
         </button>
