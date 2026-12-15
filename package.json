@@ -3,9 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "predev": "node scripts/optimize-static-images.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/optimize-static-images.mjs",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0 --port ${PORT:-10000}",
     "typecheck": "tsc --noEmit",
@@ -33,7 +31,9 @@
     "test:performance-mode": "node --experimental-strip-types --test tests/performance-mode.test.mjs",
     "test:spotlight-newsroom": "node --test tests/spotlight-newsroom-editorial.test.mjs",
     "test:settings-panel-text": "node --test tests/settings-panel-text.test.mjs",
-    "test:notifications-feed": "node --test tests/notifications-feed-redesign.test.mjs"
+    "test:notifications-feed": "node --test tests/notifications-feed-redesign.test.mjs",
+    "audit:static-assets": "node scripts/audit-static-assets.mjs",
+    "audit:unused-code": "node scripts/audit-unused-code.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

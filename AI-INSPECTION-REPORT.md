@@ -559,3 +559,39 @@ Copy and complete this section after each work session.
 - The previous CI run for the earlier PR head completed successfully for the production build and Android TWA readiness workflows. That result does not verify this latest full-app redesign commit.
 - New CI checks must complete against the latest commit.
 - Desktop, tablet, and phone rendered visual QA is still required in both themes. Do not merge or deploy until the updated checks and visual review are complete.
+
+
+## 2026-12-15 — Forensic background and unused-image cleanup (PR #488)
+
+- Audited the current `main` source tree at `470b2fe54710121c4bb304aa7774e2377255b898`, not an older cleanup branch.
+- Inventory found 64 public image assets totalling 19.30 MiB: 38 had runtime references, 25 had no code/build/test/documentation references, and one additional image was used only as an input to the image-optimization script.
+- Preserved all 10 approved TZ-LM design-reference screenshots, moving them from `public/images/` to `docs/design-references/tizibane/` so they remain available to the project without being shipped as public app assets.
+- Removed 16 unreferenced image assets totalling 11,581,597 bytes (11.05 MiB): superseded Africa-map artwork, old background images, unused marketing/community images, generic social-media stock artwork, an unused watermarked Zambian map, an unused Royalty emblem, and the image-optimizer-only source image.
+- Removed `scripts/optimize-static-images.mjs` and its `predev`/`prebuild` hooks. CI confirmed all five generated WebP outputs had no runtime references; the source JPEGs still used by the app remain untouched.
+- Kept the active African-pattern watermark, app icon, Welcome/Login artwork, announcement artwork, Stories artwork, Events artwork, Spotlight images, and all other images with runtime references.
+- No page markup, component behavior, database logic, user data, navigation, themes, responsive rules, Full/Ultra Lite behavior, or Jitsi-call behavior was changed.
+- Added a conservative static-image reference audit to CI. Initial validation exposed and corrected a scanner traversal issue before accepting its 64-file inventory.
+- Validation for the cleanup commit: pending final CI run. No merge, Render deployment, or production visual verification is implied by this report.
+
+
+## 2026-12-15 — Unused source and stylesheet audit (PR #488)
+
+- Import-graph audit scanned 214 source files and 39 stylesheets. It found no unreferenced component files and no unreferenced library modules.
+- It identified one genuinely unreferenced CSS Module: `src/components/community-navigation.module.css` (43,531 bytes, 1,422 lines, 142 `!important` declarations, 33 media queries). `community-navigation.tsx` does not import it and contains no `styles.*` references. The stylesheet was removed; because it was never imported, it was not part of the app's CSS bundle.
+- The audit now fails CI if unreferenced stylesheets, component files, or library modules remain. It also reports all CSS `url()` references for review of background artwork and decorative images.
+- CSS complexity baseline before removing the orphan module: 39 stylesheets, 1,149,252 bytes, 6,392 `!important` declarations, 371 media queries, and 63 pseudo-element occurrences.
+- The largest active stylesheet remains `globals.css` at 324,264 bytes / 8,409 lines / 2,080 `!important` declarations; `reference-layout.css` is 134,754 bytes / 1,100 `!important` declarations; `middle-content-button-sculpting.css` is 72,000 bytes / 486 `!important` declarations.
+- Repeated selectors are not treated as dead code automatically: theme, responsive, and performance-mode overrides can intentionally repeat selectors. These active cascade layers remain unchanged pending rule-level proof and visual regression checks.
+- Final validation after this deletion: pending CI. No runtime component, route, CSS import, or visual behavior was changed.
+
+
+## 2026-12-15 — Final verification of forensic cleanup (PR #488)
+
+- Production build passed on code commit `e0292deb8d783c9203a8f43b87ce037bd2b87a1f` (GitHub Actions run `49592392557`).
+- Android TWA quality, manifest, icon and service-worker checks passed on the same commit (run `49592392522`).
+- Final public-image audit: 38 assets / 8,133,402 bytes (7.76 MiB); all 38 are referenced by runtime code. Zero unreferenced candidates, zero unused generated WebP outputs, and zero references to retired filenames in Supabase migrations/functions.
+- The CSS URL inventory contains only the current TIZIBANE watermark, protected Welcome/Login artwork, announcement artwork, Stories artwork and Events artwork. None of the removed social-media stock or promotional images appears in active CSS image URLs.
+- Final import-graph audit: 213 source files scanned; zero unreferenced stylesheets, component files or library modules. The previously unreferenced `community-navigation.module.css` was removed.
+- CSS baseline after removal: 38 stylesheets, 1,105,721 bytes, 6,250 `!important` declarations, 338 media queries and 63 pseudo-element occurrences. The remaining large stylesheets and repeated selectors are active cascade layers; no broad purge was performed because responsive, theme, accessibility and performance overrides must be preserved until individually proven redundant and visually regression-tested.
+- The 10 approved TZ-LM design screenshots remain archived under `docs/design-references/tizibane/`, outside the public app asset directory.
+- No app page markup, runtime component logic, database content, user data, navigation, theme, responsive layout, Full/Ultra Lite behavior or Jitsi behavior was changed. This PR has not been merged or deployed to Render, and no production visual verification is claimed.
