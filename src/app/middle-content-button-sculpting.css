@@ -126,8 +126,8 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,0) 52%),
     linear-gradient(145deg, var(--tz-button-danger-top), var(--tz-button-danger-bottom)) !important;
-  color: var(--tz-button-primary-text) !important;
-  -webkit-text-fill-color: var(--tz-button-primary-text) !important;
+  color: var(--tz-button-danger-text) !important;
+  -webkit-text-fill-color: var(--tz-button-danger-text) !important;
   text-shadow: 0 1px 1px rgba(50,10,20,.2) !important;
   box-shadow:
     0 5px 0 rgba(117,31,49,.18),
@@ -336,12 +336,12 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
    same raised edge, hover lift and pressed depth as every centre control. */
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .reference-stories-page .immersive-story-heading :is(button, summary),
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content .reference-stories-page .story-viewer-footer nav a {
-  border: 1px solid rgba(255,255,255,.72) !important;
+  border: 1px solid var(--tz-button-overlay-border) !important;
   border-radius: 999px !important;
-  background-color: rgba(35,22,52,.92) !important;
+  background-color: var(--tz-button-overlay-bg) !important;
   background-image:
     linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,0) 48%),
-    linear-gradient(145deg, rgba(73,48,98,.92), rgba(35,22,52,.92)) !important;
+    linear-gradient(145deg, var(--tz-button-overlay-bg), var(--tz-button-overlay-bg)) !important;
   color: var(--tz-button-primary-text) !important;
   -webkit-text-fill-color: var(--tz-button-primary-text) !important;
   text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
@@ -953,7 +953,7 @@ body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboardi
   box-shadow: 0 3px 8px rgba(55, 47, 63, .14) !important;
 }
 body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] button[aria-label] {
-  color: var(--tz-muted) !important;
+  color: var(--tz-button-icon-text) !important;
   -webkit-text-fill-color: var(--tz-muted) !important;
 }
 body:has(.app-layout):not(.tizibane-call-active) [aria-labelledby="push-onboarding-title"] p[role="status"] {
@@ -1049,7 +1049,7 @@ body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button {
   border-color: var(--tz-field-border) !important;
   border-radius: 16px !important;
   background: var(--tz-surface) !important;
-  color: var(--tz-text) !important;
+  color: var(--tz-button-secondary-text) !important;
 }
 body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button.is-selected {
   border-color: var(--tz-field-border) !important;
