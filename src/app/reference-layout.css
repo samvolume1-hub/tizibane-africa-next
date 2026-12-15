@@ -265,14 +265,15 @@ html[data-theme="dark"] .tizibane-shell-avatar{
   place-items: center;
   border: 1px solid transparent;
   border-radius: 12px;
-  color: #4c3d51;
+  color: var(--tz-button-icon-text);
   background: transparent;
   box-shadow: none;
 }
 
 .tizibane-shell-topbar .tizibane-notification-bell:hover {
-  border-color: rgba(145,104,151,.15);
-  background: rgba(228,211,231,.36);
+  border-color: var(--tz-button-secondary-border);
+  color: var(--tz-button-icon-text);
+  background: var(--tz-button-secondary-hover-bg);
 }
 .tizibane-shell-topbar .tizibane-notification-bell > svg { width: 20px; height: 20px; }
 .tizibane-shell-topbar .tizibane-notification-count {
@@ -285,7 +286,6 @@ html[data-theme="dark"] .tizibane-shell-avatar{
   background: #b56d9d;
   font-size: 8px;
 }
-html[data-theme="dark"] .tizibane-shell-topbar .tizibane-notification-bell { color: #e7dced; }
 html[data-theme="dark"] .tizibane-shell-topbar .tizibane-notification-count { border-color: #21192c; }
 
 body .app-layout > .tizibane-sidebar {
