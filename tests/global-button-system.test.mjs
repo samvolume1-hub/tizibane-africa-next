@@ -188,7 +188,9 @@ test("generic CTA styling covers semantic actions and delegates navigation to it
   const middle = readFileSync(resolve(root, "src/app/middle-content-button-sculpting.css"), "utf8");
   const middlePrimary = middle.slice(0, middle.indexOf("Secondary actions share"));
   const middleSecondary = middle.slice(middle.indexOf("Secondary actions share"), middle.indexOf("Destructive actions"));
-  assert.doesNotMatch(middlePrimary, /\.photo-picker|\.notification-action-button/);
+  assert.doesNotMatch(middlePrimary, /\.photo-picker/);
+  assert.match(middlePrimary, /a\[class\*="action"\]:not\(\.notification-action-button\)/);
+  assert.match(middlePrimary, /a\[class\*="button"\]:not\(\.notification-action-button\)/);
   for (const selector of [".photo-picker", ".messages-back-to-chats", ".notification-action-button"]) assert.ok(middleSecondary.includes(selector));
 
   const reference = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
