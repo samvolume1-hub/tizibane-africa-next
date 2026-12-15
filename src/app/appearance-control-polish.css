@@ -5,15 +5,15 @@ body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelled
   isolation: isolate;
   gap: 22px;
   padding: clamp(22px, 3vw, 30px);
-  border: 1px solid rgba(178, 157, 203, .48);
+  border: 1px solid rgba(178, 157, 203, .48) !important;
   border-radius: 22px;
   background:
-    linear-gradient(145deg, rgba(255,255,255,.97), rgba(250,247,253,.93) 52%, rgba(239,242,252,.88));
+    linear-gradient(145deg, rgba(255,255,255,.97), rgba(250,247,253,.93) 52%, rgba(239,242,252,.88)) !important;
   box-shadow:
     0 18px 42px rgba(78, 57, 105, .12),
     0 2px 5px rgba(78, 57, 105, .05),
     0 1px 0 rgba(255,255,255,.98) inset,
-    0 -1px 0 rgba(179,157,204,.12) inset;
+    0 -1px 0 rgba(179,157,204,.12) inset !important;
 }
 
 body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-copy {
@@ -53,14 +53,14 @@ body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelled
   gap: 14px;
   min-height: 94px;
   padding: 15px 16px;
-  border: 1px solid rgba(172, 153, 195, .48);
+  border: 1px solid rgba(172, 153, 195, .48) !important;
   border-radius: 18px;
   color: #30243a;
-  background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(245,240,250,.92));
+  background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(245,240,250,.92)) !important;
   box-shadow:
     0 7px 17px rgba(70, 48, 94, .09),
     0 1px 0 rgba(255,255,255,.98) inset,
-    0 -1px 0 rgba(158,132,184,.10) inset;
+    0 -1px 0 rgba(158,132,184,.10) inset !important;
   text-align: left;
   cursor: pointer;
   transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
@@ -86,20 +86,20 @@ body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelled
 
 body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button.is-selected {
   padding: 14px 15px;
-  border: 2px solid #9674b4;
-  background: linear-gradient(145deg, #f5effb, #e9e0f3 58%, #e4e8f7);
+  border: 2px solid #9674b4 !important;
+  background: linear-gradient(145deg, #f5effb, #e9e0f3 58%, #e4e8f7) !important;
   box-shadow:
     0 7px 0 rgba(106, 77, 133, .13),
     0 13px 24px rgba(75, 49, 103, .14),
     0 1px 0 rgba(255,255,255,.98) inset,
-    0 -1px 0 rgba(126,91,157,.12) inset;
+    0 -1px 0 rgba(126,91,157,.12) inset !important;
 }
 
 body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button:hover {
-  border-color: rgba(128, 94, 159, .78);
+  border-color: rgba(128, 94, 159, .78) !important;
   box-shadow:
     0 10px 22px rgba(75, 49, 103, .14),
-    0 1px 0 rgba(255,255,255,.98) inset;
+    0 1px 0 rgba(255,255,255,.98) inset !important;
   transform: translateY(-1px);
 }
 
@@ -190,13 +190,13 @@ body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelled
 
 /* Dark Mode keeps the established pale cool-glass Settings surface and black ink. */
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] {
-  border-color: rgba(150, 166, 214, .76);
-  background: linear-gradient(135deg, rgba(218,225,245,.98), rgba(194,205,235,.96) 55%, rgba(183,195,229,.94));
+  border-color: rgba(150, 166, 214, .76) !important;
+  background: linear-gradient(135deg, rgba(218,225,245,.98), rgba(194,205,235,.96) 55%, rgba(183,195,229,.94)) !important;
   box-shadow:
     0 18px 42px rgba(8, 16, 42, .24),
     0 2px 5px rgba(8, 16, 42, .10),
     0 1px 0 rgba(255,255,255,.72) inset,
-    0 -1px 0 rgba(111,129,181,.16) inset;
+    0 -1px 0 rgba(111,129,181,.16) inset !important;
 }
 
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-copy > .eyebrow {
@@ -214,13 +214,13 @@ html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-set
 }
 
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button {
-  border-color: rgba(112, 126, 177, .52);
-  background: linear-gradient(145deg, rgba(246,248,255,.98), rgba(224,230,247,.94));
+  border-color: rgba(112, 126, 177, .52) !important;
+  background: linear-gradient(145deg, rgba(246,248,255,.98), rgba(224,230,247,.94)) !important;
 }
 
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button.is-selected {
-  border-color: #625083;
-  background: linear-gradient(145deg, #e7e0f4, #d6d5ef 58%, #cbd7f0);
+  border-color: #625083 !important;
+  background: linear-gradient(145deg, #e7e0f4, #d6d5ef 58%, #cbd7f0) !important;
   box-shadow:
     0 7px 0 rgba(68, 59, 112, .16),
     0 13px 24px rgba(30, 35, 76, .16),
