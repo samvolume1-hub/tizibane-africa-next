@@ -3534,7 +3534,7 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
     padding: 6px 9px !important;
     border: 1px solid transparent !important;
     border-radius: 9px !important;
-    color: rgba(255,255,255,.91) !important;
+    color: var(--tz-button-nav-text) !important;
     background: transparent !important;
     font: 600 11px/1.25 Inter, sans-serif !important;
     text-decoration: none !important;
