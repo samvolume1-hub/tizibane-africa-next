@@ -6,6 +6,7 @@ const page = readFileSync(new URL("../src/app/home/settings/page.tsx", import.me
 const styles = readFileSync(new URL("../src/app/home/settings/settings-text.module.css", import.meta.url), "utf8");
 const theme = readFileSync(new URL("../src/app/theme.css", import.meta.url), "utf8");
 const accountDeletionStyles = readFileSync(new URL("../src/components/account-deletion.module.css", import.meta.url), "utf8");
+const panel = readFileSync(new URL("../src/components/account-deletion-panel.tsx", import.meta.url), "utf8");
 
 test("the black text treatment is scoped to the Settings content wrapper", () => {
   assert.match(page, /import styles from "\.\/settings-text\.module\.css"/);
