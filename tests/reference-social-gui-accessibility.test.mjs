@@ -246,9 +246,9 @@ test("notifications use readable high-contrast text and actions in both themes",
   const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.match(layout, /\.app-layout\.notifications-page \.notification-copy p[\s\S]*?color:\s*#30243a !important/);
   assert.match(layout, /\.app-layout\.notifications-page \.notification-copy span[\s\S]*?color:\s*#62536d/);
-  assert.match(layout, /\.app-layout\.notifications-page \.notification-copy \.text-action[\s\S]*?background:\s*#604078/);
+  assert.match(layout, /\.app-layout\.notifications-page \.notification-copy \.text-action[\s\S]*?background:\s*linear-gradient\(145deg,var\(--tz-button-secondary-top\),var\(--tz-button-secondary-bg\)\)/);
   assert.match(layout, /html\[data-theme="dark"\][\s\S]*\.app-layout\.notifications-page \.notification-copy p[\s\S]*?color:\s*#f7f0fb !important/);
-  assert.match(layout, /html\[data-theme="dark"\][\s\S]*\.app-layout\.notifications-page \.notification-copy \.text-action[\s\S]*?background:\s*#e5d4f1/);
+  assert.match(layout, /html\[data-theme="dark"\][\s\S]*\.app-layout\.notifications-page \.notification-copy \.text-action[\s\S]*?background:\s*linear-gradient\(145deg,var\(--tz-button-secondary-top\),var\(--tz-button-secondary-bg\)\)/);
   assert.match(layout, /html\[data-theme="dark"\] body \.app-layout\.notifications-page \.notification-card[\s\S]*?background:\s*linear-gradient\(145deg,[^;]+\) !important/);
   assert.match(layout, /html\[data-theme="dark"\] body \.app-layout\.notifications-page \.notification-card\.notification-unread[\s\S]*?background:\s*linear-gradient\(145deg,[^;]+\) !important/);
   assert.match(layout, /\.app-layout \.app-content \.notification-card[\s\S]*?background:[^;]+!important/);
@@ -369,7 +369,7 @@ test("profile repair pass 1 centres desktop search and gives theme switching a h
   assert.match(toolbar, /\.tizibane-shell-search[\s\S]*?justify-self: center/);
   assert.match(toolbar, /\.tizibane-shell-theme[\s\S]*?border-radius: 50% !important/);
   assert.match(toolbar, /\.tizibane-shell-theme svg[\s\S]*?stroke-width: 2\.15 !important/);
-  assert.match(toolbar, /html\[data-theme="dark"\][\s\S]*\.tizibane-shell-theme[\s\S]*?linear-gradient\(145deg, #a68bcf, #755b9f 58%, #594579\)/);
+  assert.match(toolbar, /html\[data-theme="dark"\][\s\S]*\.tizibane-shell-theme[\s\S]*?linear-gradient\(145deg,var\(--tz-button-secondary-top\),var\(--tz-button-secondary-bg\)\)/);
   assert.match(toolbar, /@media \(max-width: 820px\)[\s\S]*\.tizibane-shell-theme/);
   assert.match(toolbar, /@media \(min-width: 821px\) and \(max-width: 980px\)/);
 });
