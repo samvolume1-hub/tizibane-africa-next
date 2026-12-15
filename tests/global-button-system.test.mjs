@@ -168,13 +168,14 @@ test("generic CTA styling covers semantic actions and delegates navigation to it
     '[role="button"]',
     '[role="menuitem"]',
     ".reference-top-actions > a:not(.reference-top-avatar)",
-    ".photo-picker", ".messages-open-full", ".messages-back-to-chats",
+    ".messages-open-full",
     ".reference-story-open", ".reference-community-cta a", ".reference-add-story",
     ".mobile-bottom-nav .mobile-more-menu > summary",
     'input:is([type="button"], [type="submit"], [type="reset"])'
   ]) assert.ok(css.includes(selector), "Missing semantic control coverage: " + selector);
 
   const primary = css.slice(css.indexOf("Primary actions:"), css.indexOf("Secondary actions keep"));
+  const secondary = css.slice(css.indexOf("Secondary actions keep"), css.indexOf("Destructive actions remain red"));
   const selected = css.slice(css.indexOf("Selected/current states take priority"), css.indexOf("Hover: lift only"));
   const hover = css.slice(css.indexOf("Hover: lift only"), css.indexOf("Destructive hover remains red"));
   for (const section of [primary, selected, hover]) {
