@@ -147,13 +147,15 @@ test("Africa community identity replaces the authenticated T mark and remains in
 });
 
 
-test("Africa watermark is the final app-shell background layer in both themes and performance modes", () => {
+test("Africa watermark remains the final app-shell background layer before scoped Appearance controls", () => {
   const watermarkImport = layout.lastIndexOf('import "./africa-watermark.css"');
+  const appearanceImport = layout.lastIndexOf('import "./appearance-control-polish.css"');
   assert.ok(watermarkImport > layout.lastIndexOf('import "./performance-mode.css"'));
   assert.ok(watermarkImport > layout.lastIndexOf('import "./light-mode-consistency.css"'));
   assert.ok(watermarkImport > layout.lastIndexOf('import "./content-button-system.css"'));
+  assert.ok(appearanceImport > watermarkImport);
   assert.equal(layout.indexOf('import "./africa-watermark.css"'), watermarkImport,
-    "the watermark stylesheet must be imported only once, at the end of the stylesheet list");
+    "the watermark stylesheet must be imported only once after theme and performance background layers");
 
   assert.match(africaWatermarkCss, /html:is\(\[data-performance="full"\],\[data-performance="lite"\]\) body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/tizibane-africa-community\.webp"\) !important/);
   assert.match(africaWatermarkCss, /html\[data-theme="dark"\]:is\(\[data-performance="full"\],\[data-performance="lite"\]\) body:not\(\.tizibane-call-active\) \.app-layout\s*\{[\s\S]*?url\("\/images\/tizibane-africa-community\.webp"\) !important/);

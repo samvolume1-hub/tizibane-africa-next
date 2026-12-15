@@ -1,0 +1,264 @@
+/* Premium Appearance controls — authenticated Settings panel only.
+   Keep theme selection behaviour, saved preference, app backgrounds and auth pages untouched. */
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] {
+  position: relative;
+  isolation: isolate;
+  gap: 22px;
+  padding: clamp(22px, 3vw, 30px);
+  border: 1px solid rgba(178, 157, 203, .48) !important;
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.97), rgba(250,247,253,.93) 52%, rgba(239,242,252,.88)) !important;
+  box-shadow:
+    0 18px 42px rgba(78, 57, 105, .12),
+    0 2px 5px rgba(78, 57, 105, .05),
+    0 1px 0 rgba(255,255,255,.98) inset,
+    0 -1px 0 rgba(179,157,204,.12) inset !important;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-copy {
+  display: grid;
+  gap: 7px;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-copy > .eyebrow {
+  color: #775b91;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .17em;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-copy h2 {
+  margin: 0;
+  color: #2b2037;
+  font: 750 clamp(22px, 2.4vw, 26px)/1.15 Manrope, Inter, sans-serif;
+  letter-spacing: -.025em;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-copy p {
+  max-width: 620px;
+  color: #65586f;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-group {
+  gap: 14px;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 94px;
+  padding: 15px 16px;
+  border: 1px solid rgba(172, 153, 195, .48) !important;
+  border-radius: 18px;
+  color: #30243a;
+  background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(245,240,250,.92)) !important;
+  box-shadow:
+    0 7px 17px rgba(70, 48, 94, .09),
+    0 1px 0 rgba(255,255,255,.98) inset,
+    0 -1px 0 rgba(158,132,184,.10) inset !important;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button > span:nth-child(2) {
+  display: grid;
+  gap: 5px;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button strong {
+  color: #30243a;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button small {
+  color: #766982;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button.is-selected {
+  padding: 14px 15px;
+  border: 2px solid #9674b4 !important;
+  background: linear-gradient(145deg, #f5effb, #e9e0f3 58%, #e4e8f7) !important;
+  box-shadow:
+    0 7px 0 rgba(106, 77, 133, .13),
+    0 13px 24px rgba(75, 49, 103, .14),
+    0 1px 0 rgba(255,255,255,.98) inset,
+    0 -1px 0 rgba(126,91,157,.12) inset !important;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button:hover {
+  border-color: rgba(128, 94, 159, .78) !important;
+  box-shadow:
+    0 10px 22px rgba(75, 49, 103, .14),
+    0 1px 0 rgba(255,255,255,.98) inset !important;
+  transform: translateY(-1px);
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button:active {
+  transform: translateY(1px);
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview {
+  display: grid;
+  flex: 0 0 54px;
+  gap: 5px;
+  width: 54px;
+  height: 54px;
+  padding: 9px;
+  border-radius: 13px;
+  box-shadow: 0 4px 10px rgba(42, 29, 57, .10), 0 1px 0 rgba(255,255,255,.38) inset;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview i {
+  height: 5px;
+  border-radius: 5px;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview-light {
+  border: 1px solid #d9cde8;
+  background: linear-gradient(145deg, #fff 0%, #f8f2fa 54%, #e6eafa 100%);
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview-light i {
+  background: #d8cbe7;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview-light i:first-child {
+  background: #a98ac5;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview-dark {
+  border: 1px solid #74618e;
+  background: linear-gradient(145deg, #30243f 0%, #211a32 58%, #171a31 100%);
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview-dark i {
+  background: #8e7ba9;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview-dark i:first-child {
+  background: #d1b8ed;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-check {
+  display: grid;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  margin-left: auto;
+  border: 1px solid rgba(117, 83, 151, .32);
+  border-radius: 50%;
+  color: #49305f;
+  background: linear-gradient(145deg, #fff, #e6d9f2);
+  box-shadow: 0 3px 8px rgba(72, 48, 96, .12), 0 1px 0 #fff inset;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #65576f;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-note::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7caa8d;
+  box-shadow: 0 0 0 3px rgba(124,170,141,.14);
+  content: "";
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button:focus-visible {
+  outline: 3px solid #79569b;
+  outline-offset: 3px;
+}
+
+/* Dark Mode keeps the established pale cool-glass Settings surface and black ink. */
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] {
+  border-color: rgba(150, 166, 214, .76) !important;
+  background: linear-gradient(135deg, rgba(218,225,245,.98), rgba(194,205,235,.96) 55%, rgba(183,195,229,.94)) !important;
+  box-shadow:
+    0 18px 42px rgba(8, 16, 42, .24),
+    0 2px 5px rgba(8, 16, 42, .10),
+    0 1px 0 rgba(255,255,255,.72) inset,
+    0 -1px 0 rgba(111,129,181,.16) inset !important;
+}
+
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-copy > .eyebrow {
+  color: #51406b;
+}
+
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-copy h2,
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-copy p,
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button,
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button strong,
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button small,
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-note {
+  color: #171321 !important;
+  -webkit-text-fill-color: #171321 !important;
+}
+
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button {
+  border-color: rgba(112, 126, 177, .52) !important;
+  background: linear-gradient(145deg, rgba(246,248,255,.98), rgba(224,230,247,.94)) !important;
+}
+
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button.is-selected {
+  border-color: #625083 !important;
+  background: linear-gradient(145deg, #e7e0f4, #d6d5ef 58%, #cbd7f0) !important;
+  box-shadow:
+    0 7px 0 rgba(68, 59, 112, .16),
+    0 13px 24px rgba(30, 35, 76, .16),
+    0 1px 0 rgba(255,255,255,.94) inset !important;
+}
+
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button small,
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-note {
+  color: #4e4561 !important;
+  -webkit-text-fill-color: #4e4561 !important;
+}
+
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-check {
+  border-color: rgba(87, 68, 128, .42);
+  color: #302043;
+  background: linear-gradient(145deg, #fff, #d8d1ed);
+}
+
+@media (max-width: 600px) {
+  body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] {
+    gap: 18px;
+    padding: 18px;
+    border-radius: 19px;
+  }
+
+  body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-group {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button {
+    min-height: 86px;
+    padding: 13px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button {
+    transition: none;
+  }
+}
