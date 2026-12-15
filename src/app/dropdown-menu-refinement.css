@@ -369,11 +369,11 @@ body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .repor
   align-items: center;
   justify-content: center;
   padding: 0 !important;
-  border: 1px solid #8b7899 !important;
+  border: 1px solid var(--tz-button-menu-border) !important;
   border-radius: 50% !important;
-  color: #59436b !important;
-  -webkit-text-fill-color: #59436b !important;
-  background: rgba(232, 223, 241, .58) !important;
+  color: var(--tz-button-menu-text) !important;
+  -webkit-text-fill-color: var(--tz-button-menu-text) !important;
+  background: var(--tz-button-menu-bg) !important;
   font: 750 12px/1 Inter, sans-serif !important;
   letter-spacing: 1px;
   cursor: pointer;
@@ -381,25 +381,25 @@ body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .repor
 
 body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .report-menu-trigger:is(:hover, :focus-visible),
 body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .report-menu-wrap[data-open="true"] > .report-menu-trigger {
-  border-color: rgba(157, 119, 193, .58) !important;
+  border-color: var(--tz-button-menu-border) !important;
   color: var(--tz-button-menu-hover-text) !important;
   -webkit-text-fill-color: var(--tz-button-menu-hover-text) !important;
-  background: rgba(218, 202, 235, .82) !important;
+  background: var(--tz-button-menu-hover-bg) !important;
 }
 
 html[data-theme="dark"] body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .report-menu-trigger {
-  border-color: #a98cbb !important;
+  border-color: var(--tz-button-menu-border) !important;
   color: var(--tz-button-menu-text) !important;
   -webkit-text-fill-color: var(--tz-button-menu-text) !important;
-  background: rgba(79, 62, 101, .52) !important;
+  background: var(--tz-button-menu-bg) !important;
 }
 
 html[data-theme="dark"] body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .report-menu-trigger:is(:hover, :focus-visible),
 html[data-theme="dark"] body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .report-menu-wrap[data-open="true"] > .report-menu-trigger {
-  border-color: rgba(193, 155, 229, .65) !important;
+  border-color: var(--tz-button-menu-border) !important;
   color: var(--tz-button-menu-hover-text) !important;
   -webkit-text-fill-color: var(--tz-button-menu-hover-text) !important;
-  background: rgba(111, 83, 143, .76) !important;
+  background: var(--tz-button-menu-hover-bg) !important;
 }
 
 body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .report-menu-trigger:focus-visible {
