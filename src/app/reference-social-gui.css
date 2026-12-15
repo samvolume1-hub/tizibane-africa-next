@@ -950,7 +950,6 @@ html[data-theme="dark"] body .app-layout-home :is(
 }
 html[data-theme="dark"] body .app-layout-home :is(
   .community-home-page .home-composer textarea,
-  .community-home-page .home-composer .photo-picker,
   .community-home-page .comment-form input,
   .profile-page .field input, .profile-page .field textarea,
   .profile-page .field select,
