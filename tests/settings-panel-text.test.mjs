@@ -63,8 +63,8 @@ test("Account Control shares the same Dark Mode glass surface as other Settings 
 });
 
 test("global Dark Mode white-text override excludes Settings while remaining active on other app pages", () => {
-  const globalWhiteTextRule = contrastOverrides.match(/html\\[data-theme="dark"\\] body \\.app-layout \\.app-content[^\\{]*\\{/s)?.[0] ?? "";
-  assert.match(globalWhiteTextRule, /\\.app-content:not\\(\\.settings-page\\)/);
-  assert.match(globalWhiteTextRule, /color: #ffffff !important/);
-  assert.match(globalWhiteTextRule, /-webkit-text-fill-color: #ffffff !important/);
+  const globalWhiteTextRule = contrastOverrides.slice(contrastOverrides.indexOf("DARK MODE — primary content copy"));
+  assert.ok(globalWhiteTextRule.includes('html[data-theme="dark"] body .app-layout .app-content:not(.settings-page) :is('));
+  assert.ok(globalWhiteTextRule.includes("color: #ffffff !important"));
+  assert.ok(globalWhiteTextRule.includes("-webkit-text-fill-color: #ffffff !important"));
 });
