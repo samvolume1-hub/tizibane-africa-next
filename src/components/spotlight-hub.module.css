@@ -380,14 +380,6 @@
   -webkit-text-fill-color: var(--tz-muted) !important;
   opacity: 1;
 }
-:global(html[data-theme="dark"]) .spotlight :is(
-  .submitButton,.refreshStatus,.spotlightShareTrigger,.officialFeatureLink,.providerActions a,
-  .spotlightSharePanel a,.spotlightSharePanel button,.embedUnavailable button
-) {}
-:global(html[data-theme="dark"]) .spotlight :is(
-  .submitButton:hover,.refreshStatus:hover,.spotlightShareTrigger:hover,
-  .spotlightSharePanel a:hover,.spotlightSharePanel button:hover,.embedUnavailable button:hover
-) {}
 :global(html[data-theme="dark"]) .spotlight :is(.directContact,.submissionStatus) {
   border-color: var(--tz-border) !important;
 }
