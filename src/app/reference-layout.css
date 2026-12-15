@@ -2002,16 +2002,16 @@ html[data-theme="dark"] body .app-layout > .tizibane-sidebar .tizibane-nav-group
   }
   body .app-layout > .tizibane-sidebar .tizibane-nav-link,
   body .app-layout > .tizibane-sidebar .tizibane-nav-icon {
-    color: #fbf9ff !important;
-    -webkit-text-fill-color: #fbf9ff !important;
+    color: var(--tz-button-nav-text) !important;
+    -webkit-text-fill-color: var(--tz-button-nav-text) !important;
     text-shadow: 0 1px 2px rgba(42, 29, 76, .22);
   }
   body .app-layout > .tizibane-sidebar .tizibane-nav-link:hover,
   body .app-layout > .tizibane-sidebar .tizibane-nav-link:focus-visible,
   body .app-layout > .tizibane-sidebar .tizibane-nav-link[aria-current="page"] {
-    border-color: rgba(255,255,255,.34) !important;
-    color: #fff !important;
-    background: linear-gradient(120deg, rgba(255,255,255,.25), rgba(255,255,255,.11)) !important;
+    border-color: var(--tz-button-primary-border) !important;
+    color: var(--tz-button-nav-active-text) !important;
+    background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important;
     box-shadow: 0 4px 14px rgba(48, 31, 92, .14), 0 1px 0 rgba(255,255,255,.20) inset !important;
   }
   body .app-layout > .tizibane-sidebar .tizibane-sidebar-foot {
