@@ -11,6 +11,8 @@ const layout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 const performanceCss = readFileSync(resolve(root, "src/app/performance-mode.css"), "utf8");
 const referenceCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
 const africaWatermarkCss = readFileSync(resolve(root, "src/app/africa-watermark.css"), "utf8");
+const manifestIcons = readFileSync(resolve(root, "public/manifest.webmanifest"), "utf8");
+const twaManifest = readFileSync(resolve(root, "android/twa-manifest.json"), "utf8");
 const navigationIcons = readFileSync(resolve(root, "src/components/navigation-icon.tsx"), "utf8");
 const performanceModeSource = readFileSync(resolve(root, "src/lib/performance-mode.ts"), "utf8");
 
@@ -123,4 +125,10 @@ test("Africa community identity replaces the authenticated T mark and remains in
   assert.ok(performanceCss.includes('data-performance="lite"'));
   assert.ok(performanceCss.includes("tizibane-africa-community.webp"));
   assert.ok(layout.includes("tizibane-africa-community.webp"));
+  assert.ok(layout.includes('apple: [{ url: "/images/tizibane-africa-community.webp"'));
+  assert.ok(!layout.includes("tizibane-app-icon-180.png"));
+  assert.ok(manifestIcons.includes("tizibane-africa-community.webp"));
+  assert.ok(!manifestIcons.includes("tizibane-app-icon-192.png"));
+  assert.ok(!manifestIcons.includes("tizibane-app-icon-512.png"));
+  assert.ok(twaManifest.includes("tizibane-africa-community.webp"));
 });
