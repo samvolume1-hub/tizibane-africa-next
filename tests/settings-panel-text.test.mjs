@@ -6,6 +6,7 @@ const page = readFileSync(new URL("../src/app/home/settings/page.tsx", import.me
 const styles = readFileSync(new URL("../src/app/home/settings/settings-text.module.css", import.meta.url), "utf8");
 const theme = readFileSync(new URL("../src/app/theme.css", import.meta.url), "utf8");
 const accountDeletionStyles = readFileSync(new URL("../src/components/account-deletion.module.css", import.meta.url), "utf8");
+const contrastOverrides = readFileSync(new URL("../src/app/text-contrast-overrides.css", import.meta.url), "utf8");
 
 test("the black text treatment is scoped to the Settings content wrapper", () => {
   assert.match(page, /import styles from "\.\/settings-text\.module\.css"/);
@@ -28,6 +29,11 @@ test("Dark Mode keeps the Account Control heading, Delete my account heading and
   assert.match(accountDeletionStyles, /:global\(html\[data-theme="dark"\]\) \.zone > \.protected/);
   assert.match(accountDeletionStyles, /color: #000000 !important/);
   assert.match(accountDeletionStyles, /-webkit-text-fill-color: #000000 !important/);
+});
+
+test("the global Dark Mode white-text rule excludes Settings so its black text treatment can win", () => {
+  assert.match(contrastOverrides, /html\\[data-theme="dark"\\] body \\.app-layout \\.app-content:not\\(\\.settings-page\\) :is\\(h1,h2,h3,h4,h5,p,span,strong,b,small,label,time,li,summary,legend\\)/);
+  assert.doesNotMatch(contrastOverrides, /html\\[data-theme="dark"\\] body \\.app-layout \\.app-content :is\\(h1,h2,h3,h4,h5,p,span,strong,b,small,label,time,li,summary,legend\\)/);
 });
 
 test("the text-only treatment does not change panel surfaces or geometry", () => {
