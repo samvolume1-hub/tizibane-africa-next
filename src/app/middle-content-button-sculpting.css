@@ -1046,9 +1046,9 @@ body:not(.tizibane-call-active) .app-layout .app-content .social-profile-stats {
 
 /* Theme previews now show the softer palette instead of the older pink-purple. */
 body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button {
-  border-color: var(--tz-field-border) !important;
+  border-color: var(--tz-button-secondary-border) !important;
   border-radius: 16px !important;
-  background: var(--tz-surface) !important;
+  background: var(--tz-button-secondary-bg) !important;
   color: var(--tz-button-secondary-text) !important;
 }
 body:not(.tizibane-call-active) .app-layout .app-content .theme-choice-button.is-selected {
@@ -1204,8 +1204,8 @@ body:not(.tizibane-call-active) .app-layout .app-content .notification-card .not
 }
 body:not(.tizibane-call-active) .app-layout .app-content .notification-card .notification-copy a.text-action,
 body:not(.tizibane-call-active) .app-layout .app-content .notification-card .notification-action-button {
-  color: var(--tz-accent-strong) !important;
-  -webkit-text-fill-color: var(--tz-accent-strong) !important;
+  color: var(--tz-button-secondary-text) !important;
+  -webkit-text-fill-color: var(--tz-button-secondary-text) !important;
 }
 
 /* ANNOUNCEMENTS — keep headings, copy, labels and dates legible on the shared
