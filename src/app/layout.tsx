@@ -31,8 +31,8 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
+      { url: "/images/tizibane-africa-icon-512.svg", sizes: "512x512", type: "image/svg+xml" },
       { url: "/images/tizibane-africa-community.webp", type: "image/webp" },
-      { url: "/images/tizibane-app-icon.svg", type: "image/svg+xml" },
     ],
     apple: [{ url: "/images/tizibane-africa-community.webp", type: "image/webp" }],
   },
