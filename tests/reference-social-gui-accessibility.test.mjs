@@ -246,9 +246,9 @@ test("notifications use readable high-contrast text and actions in both themes",
   const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.match(layout, /\.app-layout\.notifications-page \.notification-copy p[\s\S]*?color:\s*#30243a !important/);
   assert.match(layout, /\.app-layout\.notifications-page \.notification-copy span[\s\S]*?color:\s*#62536d/);
-  assert.match(layout, /\.app-layout\.notifications-page \.notification-copy \.text-action[\s\S]*?background:\s*#604078/);
+  assert.match(layout, /\.app-layout\.notifications-page \.notification-copy \.text-action[\s\S]*?background:\s*linear-gradient\(145deg,var\(--tz-button-secondary-top\),var\(--tz-button-secondary-bg\)\)/);
   assert.match(layout, /html\[data-theme="dark"\][\s\S]*\.app-layout\.notifications-page \.notification-copy p[\s\S]*?color:\s*#f7f0fb !important/);
-  assert.match(layout, /html\[data-theme="dark"\][\s\S]*\.app-layout\.notifications-page \.notification-copy \.text-action[\s\S]*?background:\s*#e5d4f1/);
+  assert.match(layout, /html\[data-theme="dark"\][\s\S]*\.app-layout\.notifications-page \.notification-copy \.text-action[\s\S]*?background:\s*linear-gradient\(145deg,var\(--tz-button-secondary-top\),var\(--tz-button-secondary-bg\)\)/);
   assert.match(layout, /html\[data-theme="dark"\] body \.app-layout\.notifications-page \.notification-card[\s\S]*?background:\s*linear-gradient\(145deg,[^;]+\) !important/);
   assert.match(layout, /html\[data-theme="dark"\] body \.app-layout\.notifications-page \.notification-card\.notification-unread[\s\S]*?background:\s*linear-gradient\(145deg,[^;]+\) !important/);
   assert.match(layout, /\.app-layout \.app-content \.notification-card[\s\S]*?background:[^;]+!important/);
@@ -294,7 +294,10 @@ test("Find People member More trigger and portal panel retain readable theme-awa
   const portal = readFileSync(resolve(root, "src/components/portal-disclosure-menu.tsx"), "utf8");
   assert.match(layout, /person-more-actions > \.person-more-trigger[\s\S]*?color:\s*#302d35 !important/);
   assert.match(layout, /html\[data-theme="dark"\] \.app-layout \.people-directory \.person-more-actions > \.person-more-trigger[\s\S]*?color:\s*#f8f1fb !important/);
-  assert.match(dropdownCss, /html\[data-theme="dark"\][\s\S]*?tz-menu-viewport-positioned[\s\S]*?background:\s*rgba\(35, 27, 49, \.98\)/);
+  const buttonPalette = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
+  assert.match(dropdownCss, /html\[data-theme="dark"\][\s\S]*?tz-menu-viewport-positioned[\s\S]*?background:\s*var\(--tz-button-menu-bg\)/);
+  assert.match(buttonPalette, /html\[data-theme="dark"\]\s*\{[^}]*--tz-button-menu-bg:\s*rgba\(79, 62, 101, \.42\)/);
+  assert.match(buttonPalette, /html\[data-theme="dark"\]\s*\{[^}]*--tz-button-menu-text:\s*#f4edf9/);
   assert.match(portal, /data-portal-menu-app-owned/);
   assert.match(layout, /people-title-panel \.people-hero-copy :is\([\s\S]*?color:\s*#302d35 !important/);
 });
@@ -369,7 +372,7 @@ test("profile repair pass 1 centres desktop search and gives theme switching a h
   assert.match(toolbar, /\.tizibane-shell-search[\s\S]*?justify-self: center/);
   assert.match(toolbar, /\.tizibane-shell-theme[\s\S]*?border-radius: 50% !important/);
   assert.match(toolbar, /\.tizibane-shell-theme svg[\s\S]*?stroke-width: 2\.15 !important/);
-  assert.match(toolbar, /html\[data-theme="dark"\][\s\S]*\.tizibane-shell-theme[\s\S]*?linear-gradient\(145deg, #a68bcf, #755b9f 58%, #594579\)/);
+  assert.match(toolbar, /html\[data-theme="dark"\][\s\S]*\.tizibane-shell-theme[\s\S]*?linear-gradient\(145deg,var\(--tz-button-secondary-top\),var\(--tz-button-secondary-bg\)\)/);
   assert.match(toolbar, /@media \(max-width: 820px\)[\s\S]*\.tizibane-shell-theme/);
   assert.match(toolbar, /@media \(min-width: 821px\) and \(max-width: 980px\)/);
 });
@@ -433,8 +436,14 @@ test("authenticated desktop sidebar uses the app theme surface while navigation 
   assert.doesNotMatch(styles, /tizibane-sidebar-profile|tizibane-profile-copy|tizibane-profile-destination|tizibane-profile-menu/);
   assert.match(surface, /\.tizibane-sidebar-foot[\s\S]*?border-color: var\(--tz-border\) !important/);
   assert.match(surface, /@media \(max-width: 820px\)[\s\S]*?background: transparent !important/);
-  assert.match(styles.slice(styles.indexOf("Purple sidebar button unification")), /background: #402957 !important/);
-  assert.ok(!styles.slice(styles.indexOf("Purple sidebar button unification")).includes("linear-gradient("));
+  const navGroupStart = styles.indexOf("Purple sidebar button unification");
+  const navGroupEnd = styles.indexOf("/* Mobile incoming-call placement", navGroupStart);
+  const navGroupRules = styles.slice(navGroupStart, navGroupEnd);
+  assert.ok(navGroupStart >= 0 && navGroupEnd > navGroupStart, "Desktop navigation actions must have one source of truth");
+  assert.match(navGroupRules, /border: 1px solid var\(--tz-button-primary-border\) !important/);
+  assert.match(navGroupRules, /background: linear-gradient\(145deg,var\(--tz-button-primary-top\),var\(--tz-button-primary-bottom\)\) !important/);
+  assert.match(navGroupRules, /color: var\(--tz-button-primary-text\) !important/);
+  assert.doesNotMatch(styles, /tizibane-nav-group-links/);
 });
 
 
@@ -497,9 +506,16 @@ test("approved desktop hierarchy nests account, Spotlight, More and admin destin
   assert.match(desktop, /\.\.\.\(isPlatformAdmin \?/);
   assert.doesNotMatch(desktop, /label: "Stories"|label: "Events"|label: "Business & Advertising"/);
   assert.match(layoutCss, /@media \(min-width: 821px\)[\s\S]*?\.tizibane-nav-submenu/);
-  const desktopRulesStart = layoutCss.lastIndexOf("Desktop-only hierarchy");
-  const desktopRulesEnd = layoutCss.indexOf("Purple sidebar button unification", desktopRulesStart);
-  const desktopRules = layoutCss.slice(desktopRulesStart, desktopRulesEnd);
+  const desktopRulesStart = layoutCss.indexOf("@media (min-width: 821px)", layoutCss.lastIndexOf("Desktop-only hierarchy"));
+  const desktopRulesOpen = layoutCss.indexOf("{", desktopRulesStart);
+  let desktopRulesDepth = 1;
+  let desktopRulesClose = desktopRulesOpen + 1;
+  while (desktopRulesClose < layoutCss.length && desktopRulesDepth > 0) {
+    if (layoutCss[desktopRulesClose] === "{") desktopRulesDepth += 1;
+    if (layoutCss[desktopRulesClose] === "}") desktopRulesDepth -= 1;
+    desktopRulesClose += 1;
+  }
+  const desktopRules = layoutCss.slice(desktopRulesStart, desktopRulesClose);
   assert.doesNotMatch(desktopRules, /@media \(max-width:/);
   const mobileBar = navigation.slice(navigation.indexOf('<nav className="tizibane-mobile-bar"'), navigation.indexOf('id="tizibane-more-destinations"'));
   const mobileMore = navigation.slice(navigation.indexOf('id="tizibane-more-destinations"'));
@@ -628,21 +644,22 @@ test("desktop sidebar follows the approved hierarchy and isolates all new stylin
 });
 
 
-test("desktop sidebar destinations share the purple Create a Post button treatment without changing mobile navigation", () => {
+test("desktop sidebar destinations share the tokenized primary treatment without changing mobile navigation", () => {
   const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   const unifiedStart = styles.lastIndexOf("Purple sidebar button unification");
   const unifiedEnd = styles.indexOf("/* Mobile incoming-call placement", unifiedStart);
+  assert.ok(unifiedStart >= 0 && unifiedEnd > unifiedStart);
   const unified = styles.slice(unifiedStart, unifiedEnd);
+  const primaryFace = /background: linear-gradient\(145deg,\s*var\(--tz-button-primary-top\),\s*var\(--tz-button-primary-bottom\)\) !important/;
   assert.match(unified, /@media \(min-width: 821px\)/);
   assert.match(unified, /\.tizibane-nav-link,[\s\S]*?\.tizibane-nav-submenu > a/);
-  assert.match(unified, /\.tizibane-create-post \{\s*background: #402957 !important;/);
-  assert.match(unified, /\.tizibane-nav-link,[\s\S]*?background: #402957 !important;/);
-  assert.match(unified, /\[aria-current="page"\][\s\S]*?background: #402957 !important;/);
-  assert.doesNotMatch(unified, /linear-gradient\(/);
-  assert.doesNotMatch(unified, /filter: brightness\(/);
+  assert.match(unified, /\.tizibane-create-post \{[\s\S]*?background: linear-gradient\(145deg,var\(--tz-button-primary-top\),var\(--tz-button-primary-bottom\)\) !important/);
+  assert.match(unified, primaryFace);
+  assert.match(unified, /color: var\(--tz-button-primary-text\)/);
   assert.match(unified, /min-height: 42px !important/);
-  assert.match(unified, /border-radius: 12px !important/);
-  assert.doesNotMatch(unified, /@media \(max-width:/);
+  assert.match(unified, /border-radius: 11px !important/);
+  assert.match(unified, /width: fit-content !important/);
+  assert.doesNotMatch(unified, /#402957|@media \(max-width:/);
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const mobileBarStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
   const mobileBarEnd = navigation.indexOf("</nav>", mobileBarStart);
@@ -654,55 +671,35 @@ test("desktop sidebar destinations share the purple Create a Post button treatme
   assert.match(mobileMore, /className="tizibane-account-menu-signout"/);
 });
 
-
-test("desktop purple sidebar destinations hug content and exactly match the Create a Post control without changing mobile", () => {
+test("desktop sidebar button colours have one authoritative source with no legacy overrides", () => {
   const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
-  const unificationStart = styles.lastIndexOf("Purple sidebar button unification");
-  const sizingStart = styles.lastIndexOf("Final desktop sidebar sizing correction");
-  const breathingStart = styles.indexOf("/* Desktop sidebar breathing room", sizingStart);
-  const unification = styles.slice(unificationStart, sizingStart);
-  const correction = styles.slice(sizingStart, breathingStart);
-  assert.ok(unificationStart >= 0 && sizingStart > unificationStart && breathingStart > sizingStart);
-  assert.match(unification, /@media \(min-width: 821px\)/);
-  assert.match(unification, /\.tizibane-create-post \{\s*background: #402957 !important;/);
-  assert.match(unification, /background: #402957 !important/);
-  assert.doesNotMatch(unification, /background: linear-gradient|html\[data-theme="dark"\]/);
-  assert.match(correction, /@media \(min-width: 821px\)/);
-  assert.match(correction, /width: fit-content !important/);
-  assert.match(correction, /align-self: flex-start !important/);
-  assert.match(correction, /min-height: 42px !important/);
-  assert.match(correction, /border-radius: 11px !important/);
-  assert.match(correction, /padding: 0 12px !important/);
-  assert.match(correction, /font: 750 12px\/1\.2 Inter, sans-serif !important/);
-  assert.match(correction, /background: #402957 !important/);
-  assert.equal((correction.match(/background: #402957 !important/g) || []).length, 2);
-  assert.doesNotMatch(correction, /background: linear-gradient|html\[data-theme="dark"\]/);
-  assert.match(correction, /filter: none !important/);
-  assert.match(correction, /0 9px 19px rgba\(111, 68, 122, \.22\)/);
-  assert.doesNotMatch(correction, /\.app-main|\.app-content|tizibane-shell-topbar \{/);
-  assert.doesNotMatch(correction, /width: 100% !important/);
-  assert.doesNotMatch(correction, /@media \(max-width:/);
-
-  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  const mobileBarStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
-  const mobileBarEnd = navigation.indexOf("</nav>", mobileBarStart);
-  const mobileMoreStart = navigation.indexOf('id="tizibane-more-destinations"');
-  const mobileBar = navigation.slice(mobileBarStart, mobileBarEnd);
-  const mobileMore = navigation.slice(mobileMoreStart);
-  assert.match(mobileBar, /mobileNavigationItems\.map/);
-  assert.match(mobileMore, /className="tizibane-mobile-account-group"/);
-  assert.match(mobileMore, /className="tizibane-account-menu-signout"/);
+  const start = styles.lastIndexOf("Purple sidebar button unification");
+  const end = styles.indexOf("/* Mobile incoming-call placement", start);
+  assert.ok(start >= 0 && end > start);
+  const authoritative = styles.slice(start, end);
+  const preceding = styles.slice(0, start);
+  assert.match(authoritative, /@media \(min-width: 821px\)/);
+  assert.match(authoritative, /\.tizibane-nav-link,[\s\S]*?\.tizibane-nav-submenu > a/);
+  assert.match(authoritative, /--tz-button-primary-(?:top|bottom|text|border)/);
+  assert.doesNotMatch(authoritative, /#402957|@media \(max-width:/);
+  assert.doesNotMatch(preceding, /Compact, quiet sidebar navigation follows/);
+  assert.doesNotMatch(preceding, /Sidebar group destination buttons only/);
+  assert.doesNotMatch(preceding, /\.tizibane-nav-group-links \.tizibane-nav-link/);
+  assert.match(styles, /Desktop sidebar breathing room/);
 });
 
 test("small-screen Light Mode More navigation shows only three horizontal black dots", () => {
+  const globalButtonCss = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const mobileMore = layoutCss.slice(layoutCss.indexOf("/* Four-item mobile navigation"), layoutCss.indexOf("/* Desktop-only hierarchy"));
   assert.match(navigation, /className="tizibane-mobile-more-glyph" aria-hidden="true"[\s\S]*?<i \/>[\s\S]*?<i \/>[\s\S]*?<i \/>/);
   assert.match(mobileMore, /@media \(max-width: 820px\)/);
-  assert.match(mobileMore, /html:not\(\[data-theme="dark"\]\)[\s\S]*?\.tizibane-mobile-more-trigger\s*\{[^}]*color: #000 !important/s);
+  assert.match(mobileMore, /html:not\(\[data-theme="dark"\]\)[\s\S]*?\.tizibane-mobile-more-trigger\s*\{[^}]*color: var\(--tz-button-mobile-more-trigger-text\) !important/s);
   assert.match(mobileMore, /tizibane-mobile-more-trigger > span:not\(\.tizibane-mobile-more-glyph\)\s*\{[^}]*display: none !important/s);
   assert.match(mobileMore, /\.tizibane-mobile-more-glyph\s*\{[^}]*flex-direction: row !important/s);
-  assert.match(mobileMore, /tizibane-mobile-more-glyph > i\s*\{[^}]*background: #000 !important/s);
+  assert.match(mobileMore, /tizibane-mobile-more-trigger > \.tizibane-mobile-more-glyph > i\s*\{[^}]*background: var\(--tz-button-mobile-more-dot\) !important/s);
+  assert.match(globalButtonCss, /--tz-button-mobile-more-dot:\s*#000(?:000)?/);
+  assert.match(globalButtonCss, /--tz-button-mobile-more-trigger-text:\s*#000/);
   assert.doesNotMatch(mobileMore, /border: 1px solid|box-shadow:|linear-gradient/);
 });
 
@@ -761,19 +758,19 @@ test("desktop sidebar theme-surface styles and independent navigation controls s
   const rootLayout = readFileSync(resolve(root, "src/app/layout.tsx"), "utf8");
 
   const themeSidebar = layout.slice(layout.indexOf("Authenticated desktop sidebar surface"));
-  const purpleButtons = layout.slice(layout.indexOf("Purple sidebar button unification"));
-  const compactButtons = layout.slice(layout.indexOf("Final desktop sidebar sizing correction"));
+  const purpleStart = layout.indexOf("Purple sidebar button unification");
+  const purpleEnd = layout.indexOf("/* Mobile incoming-call placement", purpleStart);
+  const purpleButtons = layout.slice(purpleStart, purpleEnd);
 
   assert.ok(themeSidebar.includes("@media (min-width: 821px)"));
   assert.ok(themeSidebar.includes("background: var(--tz-surface) !important"));
   assert.ok(themeSidebar.includes("border-right: 1px solid var(--tz-border) !important"));
   assert.ok(themeSidebar.includes("backdrop-filter: blur(18px) saturate(115%) !important"));
   assert.ok(themeSidebar.includes('html[data-theme="dark"]'));
-  assert.ok(purpleButtons.includes("background: #402957 !important"));
-  assert.ok(!purpleButtons.includes("linear-gradient("));
-  assert.ok(compactButtons.includes("width: fit-content !important"));
-  assert.ok(compactButtons.includes(":hover"));
-  assert.ok(compactButtons.includes('[aria-current="page"]'));
+  assert.ok(purpleButtons.includes("background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important"));
+  assert.ok(purpleButtons.includes("width: fit-content !important"));
+  assert.ok(purpleButtons.includes(":hover"));
+  assert.ok(purpleButtons.includes('[aria-current="page"]'));
 
   assert.ok(!sizing.includes(".tizibane-nav-link"), "Global sizing must not own sidebar destination visuals");
   const darkLegacyBridge = globalButtons.slice(
@@ -782,7 +779,7 @@ test("desktop sidebar theme-surface styles and independent navigation controls s
   );
   assert.ok(darkLegacyBridge.includes('nav[aria-label="Main navigation"]:not(.tizibane-nav-groups) a'));
   assert.ok(darkLegacyBridge.includes('nav[aria-label="Main navigation"]:not(.tizibane-nav-groups) a[aria-current="page"]'));
-  assert.ok(darkLegacyBridge.includes('nav[aria-label="Mobile navigation"] a'));
+  assert.ok(!darkLegacyBridge.includes('nav[aria-label="Mobile navigation"] a'), "Generic CTA styles must not override mobile navigation");
 
   const firstLightSidebar = lightMode.slice(
     lightMode.indexOf("The mobile bottom rail keeps its established pale Light Mode surface"),

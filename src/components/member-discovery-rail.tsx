@@ -51,7 +51,7 @@ export function MemberDiscoveryRail({ members, shortcuts = [] }: { members: Disc
 
   return (
     <div className={styles.railFrame}>
-      <button className={styles.arrow} type="button" onClick={() => scroll(-1)} aria-label="Show previous discoveries">‹</button>
+      <button className={styles.arrow} data-control-appearance="icon" type="button" onClick={() => scroll(-1)} aria-label="Show previous discoveries">‹</button>
       <div className={styles.rail} ref={railRef} aria-label="Discover TIZIBANE members and sections" tabIndex={0}>
         {members.map((member) => (
           <Link className={styles.member} href={"/home/member/" + member.id} key={member.id} aria-label={"View " + member.name + " profile"}>
@@ -66,7 +66,7 @@ export function MemberDiscoveryRail({ members, shortcuts = [] }: { members: Disc
           </Link>
         ))}
       </div>
-      <button className={styles.arrow} type="button" onClick={() => scroll(1)} aria-label="Show more discoveries">›</button>
+      <button className={styles.arrow} data-control-appearance="icon" type="button" onClick={() => scroll(1)} aria-label="Show more discoveries">›</button>
     </div>
   );
 }

@@ -92,11 +92,14 @@
       border-right: 1px solid rgba(226, 215, 239, .42) !important;
       box-shadow: 7px 0 22px rgba(55, 39, 76, .12), 0 1px 0 rgba(255,255,255,.20) inset !important;
     }
-    body .app-layout.admin-accounts-layout > .tizibane-sidebar .tizibane-nav-group-title,
-    body .app-layout.admin-accounts-layout > .tizibane-sidebar .tizibane-nav-link,
-    body .app-layout.admin-accounts-layout > .tizibane-sidebar .tizibane-nav-icon {
+    body .app-layout.admin-accounts-layout > .tizibane-sidebar .tizibane-nav-group-title {
       color: #fbf8ff !important;
       -webkit-text-fill-color: #fbf8ff !important;
+    }
+    body .app-layout.admin-accounts-layout > .tizibane-sidebar .tizibane-nav-link,
+    body .app-layout.admin-accounts-layout > .tizibane-sidebar .tizibane-nav-icon {
+      color: var(--tz-button-nav-text) !important;
+      -webkit-text-fill-color: var(--tz-button-nav-text) !important;
     }
     html[data-theme="dark"] body .app-layout.admin-accounts-layout > .tizibane-sidebar {
       color: #f8f3ff !important;

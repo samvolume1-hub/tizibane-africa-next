@@ -94,10 +94,10 @@
   min-height: 42px;
   margin-top: 19px;
   padding: 0 17px;
-  border: 1px solid rgba(255, 255, 255, .46);
+  border: 1px solid var(--tz-button-primary-border);
   border-radius: 13px;
-  color: #fff !important;
-  background: linear-gradient(135deg, #7a6696, #675184);
+  color: var(--tz-button-primary-text) !important;
+  background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom));
   box-shadow: 0 9px 19px rgba(70, 54, 103, .20), 0 1px 0 rgba(255, 255, 255, .30) inset;
   font-size: 12px;
   font-weight: 700;
@@ -310,7 +310,7 @@
 }
 
 :global(html[data-theme="dark"]) .heroAction {
-  background: linear-gradient(135deg, #4e64b1, #6756a0);
+  background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom));
   box-shadow: 0 10px 22px rgba(0, 0, 0, .30), 0 0 18px rgba(104, 139, 255, .18), 0 1px 0 rgba(255, 255, 255, .42) inset;
 }
 

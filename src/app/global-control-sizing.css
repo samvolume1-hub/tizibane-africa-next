@@ -17,9 +17,9 @@
 }
 
 body:not(.tizibane-call-active) .app-layout :is(
-  button:not([role="switch"]),
+  button:not([role="switch"]):not([data-control-appearance]),
   .btn,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]:not([role="switch"]),
   [role="menuitem"],
   details > summary,
@@ -48,9 +48,9 @@ body:not(.tizibane-call-active) .app-layout :is(
 }
 
 body:not(.tizibane-call-active) .app-layout :is(
-  button:not([role="switch"]),
+  button:not([role="switch"]):not([data-control-appearance]),
   .btn,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]:not([role="switch"]),
   input:is([type="button"], [type="submit"], [type="reset"])
 ):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]):not(.btn-block):not(.button-block):not([data-full-width="true"]) {
@@ -61,7 +61,7 @@ body:not(.tizibane-call-active) .app-layout :is(
 body:not(.tizibane-call-active) .app-layout :is(
   .btn-secondary,
   .button-secondary,
-  .feature-secondary-button,
+  .feature-secondary-button:not([data-control-appearance]),
   button.text-action,
   .text-action,
   [data-variant="secondary"],
@@ -77,8 +77,8 @@ body:not(.tizibane-call-active) .app-layout :is(
 body:not(.tizibane-call-active) .app-layout :is(
   .btn-primary,
   .button-primary,
-  .primary-button,
-  .feature-primary-button,
+  .primary-button:not([data-control-appearance]),
+  .feature-primary-button:not([data-control-appearance]),
   [data-variant="primary"],
   [data-prominent="true"],
   [data-size="large"],
@@ -93,11 +93,11 @@ body:not(.tizibane-call-active) .app-layout :is(
 
 /* Icon controls keep a compact visual shape and a predictable glyph size. */
 body:not(.tizibane-call-active) .app-layout :is(
-  button,
+  button:not([data-control-appearance]),
   .btn,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]
-):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
+):is(.icon-button:not([data-control-appearance]), .icon-btn, .btn-icon, [data-icon-button="true"]) {
   box-sizing: border-box;
   width: var(--tz-control-standard-height) !important;
   min-width: var(--tz-control-standard-height) !important;
@@ -108,20 +108,20 @@ body:not(.tizibane-call-active) .app-layout :is(
 }
 
 body:not(.tizibane-call-active) .app-layout :is(
-  button,
+  button:not([data-control-appearance]),
   .btn,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]
-):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) svg {
+):is(.icon-button:not([data-control-appearance]), .icon-btn, .btn-icon, [data-icon-button="true"]) svg {
   width: 18px !important;
   height: 18px !important;
 }
 
 /* Full-width actions are opt-in, never inferred from their page container. */
 body:not(.tizibane-call-active) .app-layout :is(
-  button,
+  button:not([data-control-appearance]),
   .btn,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]
 )[data-full-width="true"],
 body:not(.tizibane-call-active) .app-layout :is(.btn-block, .button-block) {
@@ -131,9 +131,9 @@ body:not(.tizibane-call-active) .app-layout :is(.btn-block, .button-block) {
 /* Touch devices retain accessible hit areas without changing desktop sizing. */
 @media (pointer: coarse), (max-width: 600px) {
   body:not(.tizibane-call-active) .app-layout :is(
-    button:not([role="switch"]),
+    button:not([role="switch"]):not([data-control-appearance]),
     .btn,
-    a[role="button"],
+    a[role="button"]:not([data-control-appearance]),
     [role="button"]:not([role="switch"]),
     [role="menuitem"],
     details > summary,
@@ -151,11 +151,11 @@ body:not(.tizibane-call-active) .app-layout :is(.btn-block, .button-block) {
   }
 
   body:not(.tizibane-call-active) .app-layout :is(
-    button,
+    button:not([data-control-appearance]),
     .btn,
-    a[role="button"],
+    a[role="button"]:not([data-control-appearance]),
     [role="button"]
-  ):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
+  ):is(.icon-button:not([data-control-appearance]), .icon-btn, .btn-icon, [data-icon-button="true"]) {
     width: 44px !important;
     min-width: 44px !important;
     height: 44px !important;
@@ -165,7 +165,7 @@ body:not(.tizibane-call-active) .app-layout :is(.btn-block, .button-block) {
 
 @media (prefers-reduced-motion: reduce) {
   body:not(.tizibane-call-active) .app-layout :is(
-    button, .btn, a[role="button"], [role="button"], [role="menuitem"]
+    button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]:not([data-control-appearance]), [role="menuitem"]
   ) {
     transition-duration: 0.01ms !important;
   }
@@ -175,9 +175,9 @@ body:not(.tizibane-call-active) .app-layout :is(.btn-block, .button-block) {
 /* Centre-column bridge: match the legacy sculpting selector's specificity so
    this final contract actually wins over its older 44px declarations. */
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-  button:not([role="switch"]),
+  button:not([role="switch"]):not([data-control-appearance]),
   .btn,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]:not([role="switch"]),
   [role="menuitem"],
   details > summary,
@@ -204,7 +204,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   .btn-secondary,
   .button-secondary,
-  .feature-secondary-button,
+  .feature-secondary-button:not([data-control-appearance]),
   button.text-action,
   .text-action,
   [data-variant="secondary"],
@@ -219,8 +219,8 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   .btn-primary,
   .button-primary,
-  .primary-button,
-  .feature-primary-button,
+  .primary-button:not([data-control-appearance]),
+  .feature-primary-button:not([data-control-appearance]),
   [data-variant="primary"],
   [data-prominent="true"],
   [data-size="large"],
@@ -234,11 +234,11 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 }
 
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-  button,
+  button:not([data-control-appearance]),
   .btn,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]
-):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
+):is(.icon-button:not([data-control-appearance]), .icon-btn, .btn-icon, [data-icon-button="true"]) {
   width: var(--tz-control-standard-height) !important;
   min-width: var(--tz-control-standard-height) !important;
   height: var(--tz-control-standard-height) !important;
@@ -248,9 +248,9 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 
 @media (pointer: coarse), (max-width: 600px) {
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-    button:not([role="switch"]),
+    button:not([role="switch"]):not([data-control-appearance]),
     .btn,
-    a[role="button"],
+    a[role="button"]:not([data-control-appearance]),
     [role="button"]:not([role="switch"]),
     [role="menuitem"],
     details > summary,
@@ -268,11 +268,11 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   }
 
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-    button,
+    button:not([data-control-appearance]),
     .btn,
-    a[role="button"],
+    a[role="button"]:not([data-control-appearance]),
     [role="button"]
-  ):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
+  ):is(.icon-button:not([data-control-appearance]), .icon-btn, .btn-icon, [data-icon-button="true"]) {
     width: 44px !important;
     min-width: 44px !important;
     height: 44px !important;
@@ -480,7 +480,7 @@ body:not(.tizibane-call-active) .app-layout :is(
   button.text-action,
   .text-action
 ):hover:not(:disabled):not([aria-disabled="true"]) {
-  background: var(--tz-accent-soft) !important;
+  background: var(--tz-button-secondary-hover-bg) !important;
   background-image: none !important;
   box-shadow: none !important;
   transform: none !important;
@@ -490,12 +490,12 @@ body:not(.tizibane-call-active) .app-layout :is(
 
 /* Explicit icon classes and labelled SVG-only controls share one geometry. */
 body:not(.tizibane-call-active) .app-layout :is(
-  button,
+  button:not([data-control-appearance]),
   .btn,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]
 ):is(
-  .icon-button,
+  .icon-button:not([data-control-appearance]),
   .icon-btn,
   .btn-icon,
   [data-icon-button="true"],
@@ -512,12 +512,12 @@ body:not(.tizibane-call-active) .app-layout :is(
 }
 
 body:not(.tizibane-call-active) .app-layout :is(
-  button,
+  button:not([data-control-appearance]),
   .btn,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]
 ):is(
-  .icon-button,
+  .icon-button:not([data-control-appearance]),
   .icon-btn,
   .btn-icon,
   [data-icon-button="true"],
@@ -536,12 +536,12 @@ body:not(.tizibane-call-active) .app-layout :is(
   }
 
   body:not(.tizibane-call-active) .app-layout :is(
-    button,
+    button:not([data-control-appearance]),
     .btn,
-    a[role="button"],
+    a[role="button"]:not([data-control-appearance]),
     [role="button"]
   ):is(
-    .icon-button,
+    .icon-button:not([data-control-appearance]),
     .icon-btn,
     .btn-icon,
     [data-icon-button="true"],
@@ -559,7 +559,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   button.text-action,
   .text-action
 ):hover:not(:disabled):not([aria-disabled="true"]) {
-  background: var(--tz-accent-soft) !important;
+  background: var(--tz-button-secondary-hover-bg) !important;
   background-image: none !important;
   box-shadow: none !important;
   transform: none !important;
@@ -572,12 +572,12 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
    These rules match the centre-column selector weight so touch targets and
    intentional full-width actions are not defeated by legacy per-page rules. */
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-  button,
+  button:not([data-control-appearance]),
   .btn,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]
 ):is(
-  .icon-button,
+  .icon-button:not([data-control-appearance]),
   .icon-btn,
   .btn-icon,
   [data-icon-button="true"],
@@ -593,9 +593,9 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 }
 
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-  button,
+  button:not([data-control-appearance]),
   .btn,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]
 )[data-full-width="true"],
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
@@ -614,12 +614,12 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   }
 
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-    button,
+    button:not([data-control-appearance]),
     .btn,
-    a[role="button"],
+    a[role="button"]:not([data-control-appearance]),
     [role="button"]
   ):is(
-    .icon-button,
+    .icon-button:not([data-control-appearance]),
     .icon-btn,
     .btn-icon,
     [data-icon-button="true"],
@@ -655,9 +655,9 @@ body .app-layout .tizibane-sidebar .tizibane-create-post {
    a 30/34/36 hierarchy: nested actions, standard controls, then primary CTAs.
    Mobile keeps 44px hit areas while retaining the compact type and spacing. */
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-  button:not([role="switch"]),
+  button:not([role="switch"]):not([data-control-appearance]),
   .btn,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]:not([role="switch"]),
   [role="menuitem"],
   details > summary,
@@ -671,7 +671,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   gap: 5px !important;
 }
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-  .btn-primary, .button-primary, .primary-button, .feature-primary-button,
+  .btn-primary, .button-primary, .primary-button:not([data-control-appearance]), .feature-primary-button:not([data-control-appearance]),
   [data-variant="primary"], [data-prominent="true"], [data-size="large"],
   button[type="submit"]:not(.btn-secondary):not(.button-secondary):not(.text-action):not([data-variant="secondary"]):not([data-appearance="soft"]),
   input[type="submit"]:not(.btn-secondary):not(.button-secondary):not([data-variant="secondary"]):not([data-appearance="soft"])
@@ -691,7 +691,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
   [role="menu"], [role="group"], [class*="dropdown-menu"], [class*="DropdownMenu"],
   [class*="menu-panel"], [class*="MenuPanel"]
-) :is(button, .btn, a[role="button"], [role="button"], [role="menuitem"]) {
+) :is(button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]:not([data-control-appearance]), [role="menuitem"]) {
   min-height: 30px !important;
   padding: 5px 8px !important;
   border-radius: 7px !important;
@@ -708,7 +708,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
 }
 @media (pointer: coarse), (max-width: 600px) {
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
-    button:not([role="switch"]), .btn, a[role="button"],
+    button:not([role="switch"]):not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]),
     [role="button"]:not([role="switch"]), [role="menuitem"], details > summary,
     input:is([type="button"], [type="submit"], [type="reset"])
   ):not(.icon-button):not(.icon-btn):not(.btn-icon):not([data-icon-button="true"]) {
@@ -725,7 +725,7 @@ body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .a
   body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content :is(
     [role="menu"], [role="group"], [class*="dropdown-menu"], [class*="DropdownMenu"],
     [class*="menu-panel"], [class*="MenuPanel"]
-  ) :is(button, .btn, a[role="button"], [role="button"], [role="menuitem"]) {
+  ) :is(button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]:not([data-control-appearance]), [role="menuitem"]) {
     min-height: 44px !important;
   }
 }

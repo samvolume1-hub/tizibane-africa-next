@@ -160,24 +160,48 @@ test("every presentation selector is scoped to the authenticated app shell", () 
   assert.doesNotMatch(css, /\.tizibane-landing|\.login-page|\.auth-page/);
 });
 
-test("primary actions, navigation, menu items and known app CTAs are covered", () => {
+test("generic CTA styling covers semantic actions and delegates navigation to its component styles", () => {
   for (const selector of [
-    'button:not([role="switch"]):not(.text-action)', '.btn:not([role="switch"]):not(.text-action)', 'a[role="button"]',
-    '[role="button"]', '[role="menuitem"]',
-    'nav[aria-label="Main navigation"] a',
-    'nav[aria-label="Mobile navigation"] a',
-    'nav[aria-label="More community destinations"] a',
+    'button:not([role="switch"]):not([data-control-appearance])',
+    '.btn:not([role="switch"]):not(.text-action)',
+    'a[role="button"]',
+    '[role="button"]',
+    '[role="menuitem"]',
     ".reference-top-actions > a:not(.reference-top-avatar)",
-    ".photo-picker", ".messages-open-full", ".messages-back-to-chats",
+    ".messages-open-full",
     ".reference-story-open", ".reference-community-cta a", ".reference-add-story",
     ".mobile-bottom-nav .mobile-more-menu > summary",
     'input:is([type="button"], [type="submit"], [type="reset"])'
-  ]) assert.ok(css.includes(selector), "Missing control coverage: " + selector);
-  assert.match(css, /--tz-button-shadow:/);
-  assert.match(css, /--tz-button-shadow-hover:/);
-  assert.match(css, /button:not\(\[role="switch"\]\)/);
+  ]) assert.ok(css.includes(selector), "Missing semantic control coverage: " + selector);
+
+  const primary = css.slice(css.indexOf("Primary actions:"), css.indexOf("Secondary actions keep"));
+  const secondary = css.slice(css.indexOf("Secondary actions keep"), css.indexOf("Destructive actions remain red"));
+  const selected = css.slice(css.indexOf("Selected/current states take priority"), css.indexOf("Hover: lift only"));
+  const hover = css.slice(css.indexOf("Hover: lift only"), css.indexOf("Destructive hover remains red"));
+  for (const section of [primary, selected, hover]) {
+    assert.doesNotMatch(section, /nav\[aria-label="(?:Main navigation|Mobile navigation|More community destinations)"\]/);
+  }
+  assert.match(css, /button:not\(\[role="switch"\]\):not\(\[data-control-appearance\]\)/);
   assert.match(css, /a\[role="button"\]:not\(\.reference-top-avatar\)/);
-  assert.match(css, /\[role="menuitem"\]:not\(\.danger\)/);
+  assert.match(css, /\[role="menuitem"\]:not\(\[data-control-appearance\]\):not\(\.danger\)/);
+  for (const selector of [".photo-picker", ".messages-back-to-chats", ".notification-action-button"]) assert.ok(secondary.includes(selector), "Missing secondary variant: " + selector);
+  const middle = readFileSync(resolve(root, "src/app/middle-content-button-sculpting.css"), "utf8");
+  const middlePrimary = middle.slice(0, middle.indexOf("Secondary actions share"));
+  const middleSecondary = middle.slice(middle.indexOf("Secondary actions share"), middle.indexOf("Destructive actions"));
+  assert.doesNotMatch(middlePrimary, /\.photo-picker/);
+  assert.match(middlePrimary, /a\[class\*="action"\]:not\(\.notification-action-button\)/);
+  assert.match(middlePrimary, /a\[class\*="button"\]:not\(\.notification-action-button\)/);
+  for (const selector of [".photo-picker", ".messages-back-to-chats", ".notification-action-button"]) assert.ok(middleSecondary.includes(selector));
+
+  const reference = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
+  assert.match(reference, /Purple sidebar button unification[\s\S]*?--tz-button-primary-top/);
+  assert.match(reference, /\.tizibane-mobile-link[\s\S]*?var\(--tz-button-mobile-nav-text\)/);
+  assert.match(reference, /\.tizibane-mobile-more-trigger[\s\S]*?var\(--tz-button-mobile-more-trigger-text\)/);
+  assert.match(navigation, /data-control-appearance="mobile-nav"/);
+  const portalMenu = readFileSync(resolve(root, "src/components/portal-disclosure-menu.tsx"), "utf8");
+  assert.match(portalMenu, /data-control-appearance="menu-trigger"/);
+  assert.match(css, /button:not\\(\\[role="switch"\\]\\):not\\(\\[data-control-appearance\\]\\)/);
 });
 
 test("light and dark palettes define separate primary and secondary tokens", () => {
@@ -201,7 +225,7 @@ test("destructive actions preserve red semantics and their own interaction state
   assert.match(css, /button\.remove/);
   assert.match(css, /Destructive hover remains red/);
   assert.match(css, /button\.danger[\s\S]*?:active/);
-  assert.match(css, /linear-gradient\(145deg, #cf6675, #963244\)/);
+  assert.match(css, /linear-gradient\(145deg, var\(--tz-button-danger-top\), var\(--tz-button-danger-bottom\)\)/);
 });
 
 test("selected controls are excluded from ordinary hover and pressed overrides", () => {
@@ -269,7 +293,7 @@ test("Story creation remains available on the dedicated Stories page", () => {
 test("story viewer controls remain app-scoped and photo-safe", () => {
   assert.match(css, /body \.app-layout \.reference-stories-page \.immersive-story-heading button/);
   assert.match(guiCss, /\.reference-stories-page \.story-viewer-controls nav a/);
-  assert.match(css, /rgba\(73,48,98,\.92\)/);
+  assert.match(css, /var\(--tz-button-overlay-bg\)/);
 });
 
 test("focus, mobile tap targets and reduced-motion preferences are supported", () => {
@@ -338,7 +362,7 @@ test("centre-column semantic variants and interaction precedence are preserved",
 test("story viewer controls retain their photo-safe dark surface with tactile depth", () => {
   assert.match(middleCss, /photo-safe dark face/);
   assert.match(middleCss, /\.reference-stories-page \.immersive-story-heading/);
-  assert.match(middleCss, /background-color: rgba\(35,22,52,\.92\) !important/);
+  assert.match(middleCss, /background-color: var\(--tz-button-overlay-bg\) !important/);
 });
 
 test("active Jitsi call surface is excluded from centre-column overrides", () => {
@@ -417,8 +441,8 @@ test("destructive anchor actions retain red semantics, including CSS-module clas
   assert.match(middleCss, /:not\(\.danger\):not\(\.reject\):not\(\.delete\):not\(\.remove\)/);
   assert.match(middleCss, /:not\(\[data-variant="danger"\]\):not\(\[data-destructive="true"\]\)/);
   assert.ok(middleCss.includes(':is(button, .btn, a, [role="button"])[class*="danger"]'));
-  assert.match(middleCss, /background-color: #963244 !important/);
-  assert.match(middleCss, /background-color: #81283b !important/);
+  assert.ok(middleCss.includes("background-color: var(--tz-button-danger-bottom) !important"));
+  assert.ok(middleCss.includes("background-color: var(--tz-button-danger-hover-bottom) !important"));
 });
 
 
@@ -442,11 +466,11 @@ test("sidebar destination visuals belong to the purple-glass layout source, not 
 
 test("Spotlight submission CTA stays high-contrast in enabled, disabled and focus states", () => {
   assert.match(spotlightCss, /\.reviewForm button\.submitButton/);
-  assert.match(spotlightCss, /background-image: linear-gradient\(145deg, #70418a, #432052\) !important/);
-  assert.match(spotlightCss, /color: #ffffff !important/);
-  assert.match(spotlightCss, /-webkit-text-fill-color: #ffffff !important/);
-  assert.match(spotlightCss, /\.reviewForm button\.submitButton:disabled[\s\S]*background: #e8e0ed !important[\s\S]*color: #493454 !important/);
-  assert.match(spotlightCss, /\.reviewForm button\.submitButton:focus-visible[\s\S]*outline: 3px solid #9b72b5 !important/);
+  assert.ok(spotlightCss.includes("background-image: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important"));
+  assert.ok(spotlightCss.includes("color: var(--tz-button-primary-text) !important"));
+  assert.ok(spotlightCss.includes("-webkit-text-fill-color: var(--tz-button-primary-text) !important"));
+  assert.ok(spotlightCss.includes(".reviewForm button.submitButton:disabled"));
+  assert.ok(spotlightCss.includes("color: var(--tz-button-disabled-text) !important"));
   assert.match(spotlightCss, /opacity: 1 !important/);
 });
 
@@ -471,7 +495,7 @@ test("dropdown menus use compact Liquid Glass panels with readable theme-specifi
   assert.match(dropdownCss, /\.content-more-panel/);
   assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 20px\)\)/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
-  assert.match(dropdownCss, /color: #f4edf9 !important/);
+  assert.ok(dropdownCss.includes("color: var(--tz-button-menu-text) !important"));
   assert.match(dropdownCss, /color: #c9bbd8 !important/);
   assert.match(dropdownCss, /min-height: 30px !important/);
   assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 820px\)/);
@@ -485,7 +509,7 @@ test("dropdown refinement loads after theme rules and keeps menus compact, reada
   assert.match(dropdownCss, /\.content-more-panel/);
   assert.match(dropdownCss, /max-width: min\(260px, calc\(100vw - 20px\)\)/);
   assert.match(dropdownCss, /html\[data-theme="dark"\]/);
-  assert.match(dropdownCss, /color: #f4edf9 !important/);
+  assert.ok(dropdownCss.includes("color: var(--tz-button-menu-text) !important"));
   assert.match(dropdownCss, /color: #c9bbd8 !important/);
   assert.match(dropdownCss, /min-height: 30px !important/);
   assert.match(dropdownCss, /@media \(pointer: coarse\), \(max-width: 820px\)/);
@@ -549,14 +573,14 @@ test("dropdown panels and action rows remain compact and readable in both themes
   assert.match(dropdown, /min-height: 30px !important/);
   assert.ok(dropdown.includes("font: 600 11.5px/1.25 Inter, sans-serif !important"));
   assert.ok(dropdown.includes('html[data-theme="dark"]'));
-  assert.ok(dropdown.includes("color: #f4edf9 !important"));
+  assert.ok(dropdown.includes("color: var(--tz-button-menu-text) !important"));
   assert.match(dropdown, /report-menu-trigger[\s\S]*?min-height: 34px !important/);
-  assert.match(dropdown, /html\[data-theme="dark"\][\s\S]*?report-menu-trigger[\s\S]*?color: #f4edf9 !important/);
+  assert.ok(dropdown.includes("html[data-theme=\"dark\"]") && dropdown.includes("report-menu-trigger") && dropdown.includes("color: var(--tz-button-menu-text) !important"));
   assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?report-menu-trigger[\s\S]*?min-height: 44px !important/);
   assert.match(dropdown, /@media \(pointer: coarse\), \(max-width: 820px\)[\s\S]*?min-height: 44px !important/);
   assert.match(dropdown, /content-menu-form > label[\s\S]*?display: grid/);
-  assert.match(dropdown, /tz-menu-viewport-positioned \.danger-action[\s\S]*?color: #9c3045 !important/);
-  assert.match(dropdown, /html\[data-theme="dark"\][\s\S]*?tz-menu-viewport-positioned \.danger-action[\s\S]*?color: #ff9cab !important/);
+  assert.ok(dropdown.includes("color: var(--tz-button-menu-danger-text) !important"));
+  assert.ok(dropdown.includes("html[data-theme=\"dark\"]") && dropdown.includes("color: var(--tz-button-menu-danger-text) !important"));
 });
 
 

@@ -33,10 +33,10 @@ test("mobile More keeps the approved flat icon-only treatment without changing d
   const mobileMore = layout.slice(mobileMoreStart, mobileMoreEnd);
   assert.match(mobileMore, /@media \(max-width: 820px\)/);
   assert.match(mobileMore, /html:not\(\[data-theme="dark"\]\) body \.app-layout \.tizibane-mobile-more-trigger/);
-  assert.match(mobileMore, /-webkit-text-fill-color: #000 !important/);
+  assert.match(mobileMore, /-webkit-text-fill-color: var\(--tz-button-mobile-more-trigger-text\) !important/);
   assert.match(mobileMore, /\.tizibane-mobile-more-trigger > \.tizibane-mobile-more-glyph/);
-  assert.match(mobileMore, /background: #000 !important/);
-  assert.match(layout, /html\[data-theme="dark"\] \.tizibane-mobile-more-trigger \{ color: #c5b3d1; \}/);
+  assert.match(mobileMore, /background: var\(--tz-button-mobile-more-dot\) !important/);
+  assert.match(layout, /html\[data-theme="dark"\] \.tizibane-mobile-more-trigger \{ color: var\(--tz-button-mobile-more-trigger-text\); \}/);
   assert.doesNotMatch(mobileMore, /background: linear-gradient\(145deg, #9875bd, #694986\)/);
   assert.doesNotMatch(mobileMore, /@media \(min-width: 821px\)/);
 });

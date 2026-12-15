@@ -17,18 +17,18 @@
 
 /* One predictable, content-hugging base for labelled controls. */
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
-  button:not([role="switch"]),
+  button:not([role="switch"]):not([data-control-appearance]),
   .btn,
   .text-action,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]:not([role="switch"]),
   [role="menuitem"],
   details > summary,
   input:is([type="button"], [type="submit"], [type="reset"]),
-  a[class*="Action"],
-  a[class*="action"],
-  a[class*="Button"],
-  a[class*="button"],
+  a[class*="Action"]:not(.notification-action-button):not([data-control-appearance]),
+  a[class*="action"]:not(.notification-action-button),
+  a[class*="Button"]:not(.notification-action-button):not([data-control-appearance]),
+  a[class*="button"]:not(.notification-action-button),
   [class*="navButton"],
   [class*="notificationsLink"],
   .tizibane-page-create,
@@ -36,7 +36,7 @@
   .messages-back-to-chats,
   .messages-start-link,
   .messages-open-full,
-  .messages-new-button,
+  .messages-new-button:not([data-control-appearance]),
   [class*="premiumButton"],
   [class*="readStory"],
   [class*="submitLink"],
@@ -71,8 +71,8 @@
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   .btn-primary,
   .button-primary,
-  .primary-button,
-  .feature-primary-button,
+  .primary-button:not([data-control-appearance]),
+  .feature-primary-button:not([data-control-appearance]),
   .messages-start-primary,
   [data-variant="primary"],
   [data-prominent="true"],
@@ -91,7 +91,7 @@
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   .btn-secondary,
   .button-secondary,
-  .feature-secondary-button,
+  .feature-secondary-button:not([data-control-appearance]),
   [class*="secondaryButton"],
   [data-variant="secondary"],
   [data-appearance="soft"]
@@ -141,7 +141,7 @@
   [class*="menu-panel"],
   [class*="MenuPanel"],
   [class*="content-more-submenu"]
-) :is(button, .btn, a[role="button"], [role="button"], [role="menuitem"], details > summary) {
+) :is(button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]:not([data-control-appearance]), [role="menuitem"], details > summary) {
   width: 100% !important;
   min-height: var(--tz-content-nested-height) !important;
   padding: 3px 7px !important;
@@ -158,8 +158,8 @@
   .nested-action,
   [class*="nestedAction"],
   .danger-action,
-  .danger-button,
-  .feature-danger-button,
+  .danger-button:not([data-control-appearance]),
+  .feature-danger-button:not([data-control-appearance]),
   [data-variant="danger"],
   [data-destructive="true"]
 ) {
@@ -172,14 +172,14 @@
 
 /* Icon-only controls retain their compact square silhouette. */
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
-  button,
+  button:not([data-control-appearance]),
   .btn,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]
 ):is(
-  .icon-button, .icon-btn, .btn-icon, .comment-submit-icon, .report-menu-trigger, [data-icon-button="true"], [aria-label]:has(svg),
-  .report-dialog-close, .premium-gallery-controls button,
-  [class*="officialCarouselControls"] button, [class*="carouselControls"] button
+  .icon-button:not([data-control-appearance]), .icon-btn, .btn-icon, .comment-submit-icon, .report-menu-trigger, [data-icon-button="true"], [aria-label]:has(svg),
+  .report-dialog-close, .premium-gallery-controls button:not([data-control-appearance]),
+  [class*="officialCarouselControls"] button:not([data-control-appearance]), [class*="carouselControls"] button
 ) {
   box-sizing: border-box !important;
   width: 30px !important;
@@ -193,11 +193,11 @@
   line-height: 1 !important;
 }
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
-  button,
+  button:not([data-control-appearance]),
   .btn,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]
-):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) svg {
+):is(.icon-button:not([data-control-appearance]), .icon-btn, .btn-icon, [data-icon-button="true"]) svg {
   width: 17px !important;
   height: 17px !important;
 }
@@ -232,16 +232,16 @@
 
 /* Full-width actions remain full-width only when explicitly requested. */
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
-  button,
+  button:not([data-control-appearance]),
   .btn,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]
 )[data-full-width="true"],
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
   .btn-block,
   .button-block,
   button[class*="submit"]:not([class*="submitButton"]),
-  .premium-wide-button,
+  .premium-wide-button:not([data-control-appearance]),
   .premium-contact-seller,
   .reference-rail-action
 ) {
@@ -282,10 +282,10 @@
 
 /* Restrained feedback; semantic colours and selected/disabled styling survive. */
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
-  button,
+  button:not([data-control-appearance]),
   .btn,
-  a[role="button"],
-  [role="button"],
+  a[role="button"]:not([data-control-appearance]),
+  [role="button"]:not([data-control-appearance]),
   [role="tab"],
   [role="menuitem"],
   details > summary
@@ -293,10 +293,10 @@
   filter: brightness(1.025);
 }
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
-  button,
+  button:not([data-control-appearance]),
   .btn,
-  a[role="button"],
-  [role="button"],
+  a[role="button"]:not([data-control-appearance]),
+  [role="button"]:not([data-control-appearance]),
   [role="tab"],
   [role="menuitem"],
   details > summary
@@ -305,10 +305,10 @@
   outline-offset: 2px !important;
 }
 :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
-  button,
+  button:not([data-control-appearance]),
   .btn,
-  a[role="button"],
-  [role="button"],
+  a[role="button"]:not([data-control-appearance]),
+  [role="button"]:not([data-control-appearance]),
   [role="tab"],
   [role="menuitem"],
   details > summary
@@ -320,17 +320,17 @@
 /* Touch target enlargement is independent of the compact visual language. */
 @media (pointer: coarse), (max-width: 600px) {
   :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
-    button:not([role="switch"]),
+    button:not([role="switch"]):not([data-control-appearance]),
     .btn,
-    a[role="button"],
+    a[role="button"]:not([data-control-appearance]),
     [role="button"]:not([role="switch"]),
     [role="menuitem"],
     details > summary,
     input:is([type="button"], [type="submit"], [type="reset"]),
-    a[class*="Action"],
-    a[class*="action"],
-    a[class*="Button"],
-    a[class*="button"],
+    a[class*="Action"]:not(.notification-action-button):not([data-control-appearance]),
+    a[class*="action"]:not(.notification-action-button):not([data-control-appearance]),
+    a[class*="Button"]:not(.notification-action-button):not([data-control-appearance]),
+    a[class*="button"]:not(.notification-action-button):not([data-control-appearance]),
     a[class*="officialFeatureLink"],
     a[class*="spotlightShareTrigger"],
     a[class*="refreshStatus"],
@@ -340,7 +340,7 @@
     .messages-back-to-chats,
     .messages-start-link,
     .messages-open-full,
-    .messages-new-button,
+    .messages-new-button:not([data-control-appearance]),
     a[class*="providerActionDisabled"],
     [class*="providerActions"] a,
     [class*="platformLinks"] a,
@@ -354,8 +354,8 @@
     min-height: 44px !important;
   }
   :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
-    button, .btn, a[role="button"], [role="button"]
-  ):is(.icon-button, .icon-btn, .btn-icon, .comment-submit-icon, .report-menu-trigger, [data-icon-button="true"], [aria-label]:has(svg), .report-dialog-close, .premium-gallery-controls button, [class*="officialCarouselControls"] button, [class*="carouselControls"] button) {
+    button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]
+  ):is(.icon-button:not([data-control-appearance]), .icon-btn, .btn-icon, .comment-submit-icon, .report-menu-trigger, [data-icon-button="true"], [aria-label]:has(svg), .report-dialog-close, .premium-gallery-controls button:not([data-control-appearance]), [class*="officialCarouselControls"] button:not([data-control-appearance]), [class*="carouselControls"] button) {
     width: 44px !important;
     min-width: 44px !important;
     height: 44px !important;
@@ -368,7 +368,7 @@
 /* Portal dialogs are rendered outside .app-content, but their controls still
    belong to the page action system. Keep shell navigation and Jitsi isolated. */
 body:not(.tizibane-call-active) :is(.report-dialog, .tiz-confirm-dialog) :is(
-  button, .btn, a[role="button"], [role="button"]
+  button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]
 ) {
   box-sizing: border-box !important;
   min-height: 30px !important;
@@ -383,7 +383,7 @@ body:not(.tizibane-call-active) :is(.report-dialog, .tiz-confirm-dialog) :is(
   font-weight: 650 !important;
 }
 body:not(.tizibane-call-active) :is(.report-dialog, .tiz-confirm-dialog) :is(
-  button, .btn, a[role="button"], [role="button"]
+  button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]
 ):focus-visible {
   outline: 2px solid var(--tz-focus-ring, #8c6bb1) !important;
   outline-offset: 2px !important;
@@ -402,7 +402,7 @@ body:not(.tizibane-call-active) .report-dialog-close {
 }
 @media (pointer: coarse), (max-width: 600px) {
   body:not(.tizibane-call-active) :is(.report-dialog, .tiz-confirm-dialog) :is(
-    button, .btn, a[role="button"], [role="button"]
+    button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]
   ) { min-height: 44px !important; }
   body:not(.tizibane-call-active) .report-dialog-close {
     width: 44px !important;
@@ -431,7 +431,7 @@ body:not(.tizibane-call-active) .report-dialog-close {
 /* Keep the app's motion accessible. */
 @media (prefers-reduced-motion: reduce) {
   :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
-    button, .btn, a[role="button"], [role="button"], [role="tab"], [role="menuitem"]
+    button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]:not([data-control-appearance]), [role="tab"], [role="menuitem"]
   ) {
     transition-duration: 0.01ms !important;
   }
@@ -449,7 +449,7 @@ body:not(.tizibane-call-active) .report-dialog-close {
     [class*="menu-panel"],
     [class*="MenuPanel"],
     [class*="content-more-submenu"]
-  ) :is(button, .btn, a[role="button"], [role="button"], [role="menuitem"], details > summary) {
+  ) :is(button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]:not([data-control-appearance]), [role="menuitem"], details > summary) {
     min-height: 44px !important;
     padding: 8px 10px !important;
     font-size: 12px !important;
@@ -461,10 +461,10 @@ body:not(.tizibane-call-active) .report-dialog-close {
    Transparent vertical padding is hit area, not visible button chrome. */
 @media (pointer: coarse), (max-width: 600px) {
   :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
-    button:not([role="switch"]), .btn, a[role="button"],
+    button:not([role="switch"]):not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]),
     [role="button"]:not([role="switch"]), [role="tab"], [role="menuitem"],
     details > summary, input:is([type="button"], [type="submit"], [type="reset"]),
-    a[class*="Action"], a[class*="action"], a[class*="Button"], a[class*="button"],
+    a[class*="Action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="action"]:not(.notification-action-button):not([data-control-appearance]), a[class*="Button"]:not(.notification-action-button):not([data-control-appearance]), a[class*="button"]:not(.notification-action-button):not([data-control-appearance]),
     .text-action, .btn-secondary, .button-secondary,
     [data-variant="secondary"], [data-appearance="soft"],
     .photo-picker, .profile-image-picker, .content-menu-file,
@@ -480,8 +480,8 @@ body:not(.tizibane-call-active) .report-dialog-close {
     box-shadow: none !important;
   }
   :is(body:not(.tizibane-call-active) .app-layout.app-layout > .app-main.app-main > .app-content.app-content, body:not(.tizibane-call-active) main[class*="publicSpotlightPage"]) :is(
-    button, .btn, a[role="button"], [role="button"]
-  ):is(.icon-button, .icon-btn, .btn-icon, [data-icon-button="true"]) {
+    button:not([data-control-appearance]), .btn, a[role="button"]:not([data-control-appearance]), [role="button"]
+  ):is(.icon-button:not([data-control-appearance]), .icon-btn, .btn-icon, [data-icon-button="true"]) {
     width: 44px !important;
     min-width: 44px !important;
     height: 44px !important;
@@ -500,11 +500,11 @@ body:not(.tizibane-call-active) .report-dialog-close {
    retain their original colours. Active Jitsi calls and public/auth screens
    remain outside this rule. */
 body:not(.tizibane-call-active) .app-layout :is(
-  button:not([role="switch"]),
+  button:not([role="switch"]):not([data-control-appearance]),
   input:is([type="button"], [type="submit"], [type="reset"]),
   .btn,
   .text-action,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]:not([role="switch"]),
   [role="tab"],
   .tab,
@@ -512,10 +512,10 @@ body:not(.tizibane-call-active) .app-layout :is(
   [class*="TabButton"],
   [role="menuitem"],
   details > summary,
-  a[class*="Action"],
-  a[class*="action"],
-  a[class*="Button"],
-  a[class*="button"],
+  a[class*="Action"]:not(.notification-action-button):not([data-control-appearance]),
+  a[class*="action"]:not(.notification-action-button):not([data-control-appearance]),
+  a[class*="Button"]:not(.notification-action-button):not([data-control-appearance]),
+  a[class*="button"]:not(.notification-action-button):not([data-control-appearance]),
   [class*="navButton"],
   [class*="notificationsLink"],
   .photo-picker,
@@ -526,7 +526,7 @@ body:not(.tizibane-call-active) .app-layout :is(
   .messages-back-to-chats,
   .messages-start-link,
   .messages-open-full,
-  .messages-new-button,
+  .messages-new-button:not([data-control-appearance]),
   [class*="premiumButton"],
   [class*="readStory"],
   [class*="submitLink"],
@@ -540,7 +540,7 @@ body:not(.tizibane-call-active) .app-layout :is(
   .mobile-bottom-nav > a,
   .mobile-bottom-nav .mobile-more-menu > summary,
   .mobile-more-panel > a,
-  .mobile-more-signout button,
+  .mobile-more-signout button:not([data-control-appearance]),
   .tizibane-nav-link,
   .tizibane-nav-submenu > a,
   .reference-top-actions > a:not(.reference-top-avatar)
@@ -549,11 +549,11 @@ body:not(.tizibane-call-active) .app-layout :is(
   isolation: isolate;
 }
 body:not(.tizibane-call-active) .app-layout :is(
-  button:not([role="switch"]),
+  button:not([role="switch"]):not([data-control-appearance]),
   input:is([type="button"], [type="submit"], [type="reset"]),
   .btn,
   .text-action,
-  a[role="button"],
+  a[role="button"]:not([data-control-appearance]),
   [role="button"]:not([role="switch"]),
   [role="tab"],
   .tab,
@@ -561,10 +561,10 @@ body:not(.tizibane-call-active) .app-layout :is(
   [class*="TabButton"],
   [role="menuitem"],
   details > summary,
-  a[class*="Action"],
-  a[class*="action"],
-  a[class*="Button"],
-  a[class*="button"],
+  a[class*="Action"]:not(.notification-action-button):not([data-control-appearance]),
+  a[class*="action"]:not(.notification-action-button):not([data-control-appearance]),
+  a[class*="Button"]:not(.notification-action-button):not([data-control-appearance]),
+  a[class*="button"]:not(.notification-action-button):not([data-control-appearance]),
   [class*="navButton"],
   [class*="notificationsLink"],
   .photo-picker,
@@ -575,7 +575,7 @@ body:not(.tizibane-call-active) .app-layout :is(
   .messages-back-to-chats,
   .messages-start-link,
   .messages-open-full,
-  .messages-new-button,
+  .messages-new-button:not([data-control-appearance]),
   [class*="premiumButton"],
   [class*="readStory"],
   [class*="submitLink"],
@@ -589,7 +589,7 @@ body:not(.tizibane-call-active) .app-layout :is(
   .mobile-bottom-nav > a,
   .mobile-bottom-nav .mobile-more-menu > summary,
   .mobile-more-panel > a,
-  .mobile-more-signout button,
+  .mobile-more-signout button:not([data-control-appearance]),
   .tizibane-nav-link,
   .tizibane-nav-submenu > a,
   .reference-top-actions > a:not(.reference-top-avatar)

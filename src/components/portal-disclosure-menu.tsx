@@ -144,6 +144,7 @@ export function PortalDisclosureMenu({
         id={triggerId}
         type="button"
         className={triggerClassName}
+        data-control-appearance="menu-trigger"
         aria-label={triggerLabel}
         title={triggerTitle}
         aria-expanded={open}
