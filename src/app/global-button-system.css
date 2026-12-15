@@ -57,6 +57,11 @@
   --tz-button-nav-signout-hover-bg: rgba(255,255,255,.12);
   --tz-button-icon-text: #000000;
   --tz-button-theme-icon-text: #000000;
+  --tz-button-theme-light-bg: #ffffff;
+  --tz-button-theme-light-selected-bg: #e5deef;
+  --tz-button-theme-light-border: #d9cfdf;
+  --tz-button-theme-light-selected-border: #d9cfdf;
+  --tz-button-theme-light-text: #302d35;
   --tz-button-theme-dark-bg: #382044;
   --tz-button-theme-dark-selected-bg: #4a2a5b;
   --tz-button-theme-dark-border: #77518c;
