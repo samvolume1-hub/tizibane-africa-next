@@ -129,12 +129,14 @@ html[data-theme="dark"] .app-layout .messages-sidebar-heading > span {
 }
 html[data-theme="dark"] .app-layout .messages-open-full,
 html[data-theme="dark"] .app-layout .messages-back-to-chats {
-  border-color: #72558a !important;
-  color: #9581a7 !important;
-  -webkit-text-fill-color: #9581a7 !important;
+  border-color: var(--tz-button-light-surface-border) !important;
+  background: var(--tz-button-light-surface-bg) !important;
+  color: var(--tz-button-light-surface-text) !important;
+  -webkit-text-fill-color: var(--tz-button-light-surface-text) !important;
 }
-html[data-theme="dark"] .app-layout .messages-open-full:hover {
-  background: #f4edf3 !important;
+html[data-theme="dark"] .app-layout .messages-open-full:hover,
+html[data-theme="dark"] .app-layout .messages-back-to-chats:hover {
+  background: var(--tz-button-light-surface-hover-bg) !important;
 }
 html[data-theme="dark"] .app-layout .conversation-card-copy p,
 html[data-theme="dark"] .app-layout .messages-titlebar p,
@@ -246,7 +248,7 @@ html[data-theme="dark"] .app-layout .community-feature-page :is(.feature-announc
   color: #9581a7 !important;
   box-shadow: 0 8px 22px rgba(0,0,0,.22) !important;
 }
-html[data-theme="dark"] .app-layout .community-feature-page :is(.feature-admin-form-card,.feature-admin-list) :is(h1,h2,h3,h4,p,span,strong,small,label,time,summary) {
+html[data-theme="dark"] .app-layout .community-feature-page :is(.feature-admin-form-card,.feature-admin-list) :is(h1,h2,h3,h4,p,span,strong,small,label,time) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
 }
@@ -277,7 +279,7 @@ html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="s
   border-color: #d9cfdf !important;
   color: #9581a7 !important;
 }
-html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="shell"] :is(h1,h2,h3,p,span,strong,small,label,summary) {
+html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="shell"] :is(h1,h2,h3,p,span,strong,small,label) {
   color: #9581a7 !important;
   -webkit-text-fill-color: #9581a7 !important;
 }
@@ -445,6 +447,15 @@ html[data-theme="dark"] .app-layout .app-content:not(.settings-page) .profile-ed
   color: var(--tz-button-danger-soft-text) !important;
   -webkit-text-fill-color: var(--tz-button-danger-soft-text) !important;
   opacity: 1 !important;
+}
+
+/* Details summaries inside admin and group cards are disclosure controls,
+   not editorial copy; keep their foreground on the shared secondary palette. */
+html[data-theme="dark"] .app-layout .community-feature-page :is(.feature-admin-form-card,.feature-admin-list) summary,
+html[data-theme="dark"] .app-layout.groups-page .create-group-section [class*="shell"] summary,
+html[data-theme="dark"] .app-layout.groups-page :is(.group-card,.module-section,.module,.groups-discovery-toolbar,.request-row) summary {
+  color: var(--tz-button-secondary-text) !important;
+  -webkit-text-fill-color: var(--tz-button-secondary-text) !important;
 }
 
 /* EVENTS — descriptions, dates, RSVP state and empty-state explanations. */
