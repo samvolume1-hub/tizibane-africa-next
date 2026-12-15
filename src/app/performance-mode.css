@@ -3,23 +3,20 @@
    glass, blur, gradients, shadows, filters or motion effects.
    Lite takes a further step by removing card surface fills and borders.
    Theme colours, typography, dimensions, layout and functionality remain intact.
-   Authenticated workspace only; active Jitsi calls are intentionally excluded. */
+   Authenticated workspace only; active Jitsi calls are intentionally excluded.
+   The shared African-pattern page background is owned by africa-watermark.css. */
 
 html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout {
   --tz-performance-page: #fcedf4;
   --tz-performance-surface: #fffafd;
   --tz-performance-surface-raised: #ffffff;
   --tz-performance-border: #e7d8e2;
-  background: var(--tz-performance-page) !important;
-  background-image: none !important;
 }
 html[data-theme="dark"]:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout {
   --tz-performance-page: #10172f;
   --tz-performance-surface: #192344;
   --tz-performance-surface-raised: #202c50;
   --tz-performance-border: #34436c;
-  background: var(--tz-performance-page) !important;
-  background-image: none !important;
 }
 
 /* Strip effects throughout the authenticated workspace. */
