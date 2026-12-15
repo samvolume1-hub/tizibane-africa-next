@@ -68,3 +68,32 @@ test("global Dark Mode white-text override excludes Settings while remaining act
   assert.ok(globalWhiteTextRule.includes("color: #ffffff !important"));
   assert.ok(globalWhiteTextRule.includes("-webkit-text-fill-color: #ffffff !important"));
 });
+
+
+const appearancePolish = readFileSync(new URL("../src/app/appearance-control-polish.css", import.meta.url), "utf8");
+const rootLayout = readFileSync(new URL("../src/app/layout.tsx", import.meta.url), "utf8");
+const themeSettings = readFileSync(new URL("../src/components/theme-settings.tsx", import.meta.url), "utf8");
+
+test("premium Appearance styling is loaded last and scoped to the authenticated Appearance card", () => {
+  assert.match(rootLayout, /import "\.\/africa-watermark\.css";\\s*import "\.\/appearance-control-polish\.css";/);
+  assert.match(appearancePolish, /body \.app-layout \.app-content\.settings-page > \.theme-settings-card\[aria-labelledby="theme-settings-title"\]/);
+  assert.doesNotMatch(appearancePolish, /body\s*\{[\s\S]*?background:/);
+  assert.doesNotMatch(appearancePolish, /\.welcome|\.settings-welcome|\.app-layout\.app-content:not\(\.settings-page\)/);
+});
+
+test("Light and Dark selection cards keep their accessible, persistent theme behaviour", () => {
+  assert.match(themeSettings, /aria-pressed=\{theme === "light"\}/);
+  assert.match(themeSettings, /aria-pressed=\{theme === "dark"\}/);
+  assert.match(themeSettings, /chooseTheme\("light"\)/);
+  assert.match(themeSettings, /chooseTheme\("dark"\)/);
+  assert.match(themeSettings, /localStorage\.setItem\(STORAGE_KEY, nextTheme\)/);
+  assert.match(appearancePolish, /:focus-visible/);
+  assert.match(appearancePolish, /prefers-reduced-motion: reduce/);
+  assert.match(appearancePolish, /theme-choice-preview-dark[\s\S]*?background: linear-gradient\(145deg, #30243f 0%, #211a32 58%, #171a31 100%\)/);
+});
+
+test("Dark Mode Appearance card retains the established cool-glass panel and dark readable ink", () => {
+  assert.match(appearancePolish, /html\[data-theme="dark"\] body \.app-layout \.app-content\.settings-page > \.theme-settings-card/);
+  assert.match(appearancePolish, /rgba\(218,225,245,\.98\), rgba\(194,205,235,\.96\)/);
+  assert.match(appearancePolish, /color: #171321 !important/);
+});
