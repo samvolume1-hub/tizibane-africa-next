@@ -30,7 +30,7 @@
 .coverHeader{display:flex;align-items:center;gap:10px;color:#302a26;font-size:13px;font-weight:800}
 .coverIcon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#f1e4eb;color:#8b176c;font-size:17px}
 .fileInput{display:block;width:100%;color:#6f655e;font-size:12px}
-.fileInput::file-selector-button{margin-right:12px;padding:9px 13px;border:1px solid #ddcbd5;border-radius:999px;background:#f3e9ee;color:#71345c;font:700 11px 'DM Sans',sans-serif;cursor:pointer}
+.fileInput::file-selector-button{margin-right:12px;padding:9px 13px;border: 1px solid var(--tz-button-secondary-border);border-radius:999px;background: var(--tz-button-secondary-bg);color:#71345c;font:700 11px 'DM Sans',sans-serif;cursor:pointer}
 .details{border-top:1px solid #e7dfe1;padding-top:15px}
 .details summary{color:#8b176c;font-size:12px;font-weight:800;cursor:pointer}
 .rules{margin-top:13px}
@@ -194,7 +194,7 @@
 .shell .footerHint,
 .shell .fileInput,
 .shell :global(.image-compression-status) {
-  color: var(--tz-button-secondary-text) !important;
+  color: #000 !important;
   font-weight: 800 !important;
 }
 
@@ -213,7 +213,7 @@
 }
 
 .shell .fileInput::file-selector-button {
-  color: #000 !important;
+  color: var(--tz-button-secondary-text) !important;
   font-weight: 900 !important;
 }
 
@@ -291,9 +291,9 @@
   border-color: #60496f !important;
 }
 :global(html[data-theme="dark"]) .fileInput::file-selector-button {
-  border-color: #806493 !important;
-  background: #3a2948 !important;
-  color: #fff !important;
+  border-color: var(--tz-button-secondary-border) !important;
+  background: var(--tz-button-secondary-bg) !important;
+  color: var(--tz-button-secondary-text) !important;
 }
 :global(html[data-theme="dark"]) .submit {
   border-color: #d28abd !important;
