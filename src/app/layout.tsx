@@ -10,6 +10,7 @@ import "./global-button-system.css";
 import "./middle-content-button-sculpting.css";
 import "./liquid-glass-theme.css";
 import "./reference-layout.css";
+import "./africa-watermark.css";
 import "./performance-mode.css";
 import "./admin-accounts-page.css";
 import "./global-control-sizing.css";
