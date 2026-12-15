@@ -21,7 +21,7 @@
 .theme-choice-button.is-selected { border: 2px solid var(--tz-button-theme-light-selected-border); padding: 11px 13px; background: var(--tz-button-theme-light-selected-bg); color: var(--tz-button-theme-light-text); }
 .theme-choice-button > span:nth-child(2) { display: grid; gap: 4px; min-width: 0; }
 .theme-choice-button strong { font-size: 13px; }
-.theme-choice-button small { color: #756b75; font-size: 11px; }
+.theme-choice-button small { color: var(--tz-button-theme-light-text); font-size: 11px; }
 .theme-choice-preview { display: grid; flex: 0 0 48px; gap: 4px; width: 48px; height: 48px; padding: 8px; border: 1px solid #d7cbdc; border-radius: 9px; }
 .theme-choice-preview i { display: block; height: 5px; border-radius: 4px; }
 .theme-choice-preview-light { background: #eedce8; }
@@ -57,6 +57,12 @@ html[data-theme="dark"] .app-layout .app-content:not(.settings-page) .theme-choi
   background: var(--tz-button-theme-light-selected-bg) !important;
 }
 
+
+.app-layout .theme-choice-button:nth-child(2) small,
+.app-layout .theme-choice-button:nth-child(2) .theme-choice-check {
+  color: var(--tz-button-theme-dark-text) !important;
+  -webkit-text-fill-color: var(--tz-button-theme-dark-text) !important;
+}
 
 /* Theme previews retain their own named Light/Dark swatches in either app theme. */
 .app-layout .theme-choice-button:nth-child(2) {
