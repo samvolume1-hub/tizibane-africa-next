@@ -137,6 +137,7 @@ export function CommunityNavigation({ active }: { active: string }) {
         <button
           type="button"
           className="tizibane-nav-link tizibane-nav-disclosure"
+          data-control-appearance="navigation"
           aria-haspopup="true"
           aria-expanded={expanded}
           aria-controls={menuId}
@@ -190,6 +191,7 @@ export function CommunityNavigation({ active }: { active: string }) {
             <button
               type="button"
               className="tizibane-shell-theme tizibane-shell-performance"
+              data-control-appearance="icon"
               onClick={handlePerformanceModeToggle}
               aria-label={"Performance mode: " + (performanceMode === "lite" ? "Lite" : "Full") + ". Switch to " + (performanceMode === "lite" ? "Full" : "Lite") + " Mode"}
               aria-pressed={performanceMode === "lite"}
@@ -206,6 +208,7 @@ export function CommunityNavigation({ active }: { active: string }) {
             <button
               type="button"
               className="tizibane-shell-theme"
+              data-control-appearance="icon"
               onClick={toggleTheme}
               aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"}
               title={"Currently using " + (theme === "dark" ? "dark" : "light") + " mode. Switch to " + (theme === "dark" ? "light" : "dark") + " mode"}
