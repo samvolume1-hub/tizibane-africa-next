@@ -294,7 +294,10 @@ test("Find People member More trigger and portal panel retain readable theme-awa
   const portal = readFileSync(resolve(root, "src/components/portal-disclosure-menu.tsx"), "utf8");
   assert.match(layout, /person-more-actions > \.person-more-trigger[\s\S]*?color:\s*#302d35 !important/);
   assert.match(layout, /html\[data-theme="dark"\] \.app-layout \.people-directory \.person-more-actions > \.person-more-trigger[\s\S]*?color:\s*#f8f1fb !important/);
-  assert.match(dropdownCss, /html\[data-theme="dark"\][\s\S]*?tz-menu-viewport-positioned[\s\S]*?background:\s*rgba\(35, 27, 49, \.98\)/);
+  const buttonPalette = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
+  assert.match(dropdownCss, /html\[data-theme="dark"\][\s\S]*?tz-menu-viewport-positioned[\s\S]*?background:\s*var\(--tz-button-menu-bg\)/);
+  assert.match(buttonPalette, /html\[data-theme="dark"\]\s*\{[^}]*--tz-button-menu-bg:\s*rgba\(79, 62, 101, \.42\)/);
+  assert.match(buttonPalette, /html\[data-theme="dark"\]\s*\{[^}]*--tz-button-menu-text:\s*#f4edf9/);
   assert.match(portal, /data-portal-menu-app-owned/);
   assert.match(layout, /people-title-panel \.people-hero-copy :is\([\s\S]*?color:\s*#302d35 !important/);
 });
