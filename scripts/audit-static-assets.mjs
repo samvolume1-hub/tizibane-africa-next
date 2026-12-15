@@ -9,7 +9,7 @@ const textExtensions = new Set([
   ".md", ".yml", ".yaml", ".html", ".webmanifest",
 ]);
 
-async function walk(directory, { skipImages = false } = {}) {
+async function walk(directory, { skipImages = false, includeAllFiles = false } = {}) {
   let entries;
   try {
     entries = await readdir(directory, { withFileTypes: true });
@@ -24,8 +24,8 @@ async function walk(directory, { skipImages = false } = {}) {
     if (entry.isDirectory()) {
       if (skipImages && absolute === imageRoot) continue;
       if (["node_modules", ".next", ".git", "coverage"].includes(entry.name)) continue;
-      files.push(...await walk(absolute, { skipImages }));
-    } else if (entry.isFile() && textExtensions.has(path.extname(entry.name).toLowerCase())) {
+      files.push(...await walk(absolute, { skipImages, includeAllFiles }));
+    } else if (entry.isFile() && (includeAllFiles || textExtensions.has(path.extname(entry.name).toLowerCase()))) {
       files.push(absolute);
     }
   }
@@ -42,6 +42,7 @@ async function readSources(paths) {
 const runtimePaths = [
   ...await walk(path.join(root, "src"), { skipImages: true }),
   ...await walk(path.join(root, "public"), { skipImages: true }),
+  ...await walk(path.join(root, "android"), { skipImages: true }),
   ...["package.json", "next.config.ts", "middleware.ts"]
     .map((file) => path.join(root, file)),
 ];
@@ -49,7 +50,7 @@ const buildPaths = await walk(path.join(root, "scripts"));
 const testPaths = await walk(path.join(root, "tests"));
 const documentationPaths = [
   ...await walk(path.join(root, "docs")),
-  ...["README.md", "AI-HANDOVER.md", "PRODUCT-AND-ARCHITECTURE.md"]
+  ...["README.md", "AI-HANDOVER.md", "AI-INSPECTION-REPORT.md", "PRODUCT-AND-ARCHITECTURE.md"]
     .map((file) => path.join(root, file)),
 ];
 const [runtime, build, tests, documentation] = await Promise.all([
@@ -58,7 +59,7 @@ const [runtime, build, tests, documentation] = await Promise.all([
   readSources(testPaths),
   readSources(documentationPaths),
 ]);
-const imageFiles = (await walk(imageRoot))
+const imageFiles = (await walk(imageRoot, { includeAllFiles: true }))
   .filter((file) => imageExtensions.has(path.extname(file).toLowerCase()));
 
 function references(asset, sources) {
@@ -97,6 +98,10 @@ for (const file of imageFiles) {
     testRefs,
     documentationRefs: docRefs,
   });
+}
+
+if (imageFiles.length === 0) {
+  throw new Error("Static asset audit found no public image files; refusing to report an empty inventory.");
 }
 
 const optimizerPath = path.join(root, "scripts", "optimize-static-images.mjs");
