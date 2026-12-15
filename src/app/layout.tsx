@@ -22,6 +22,7 @@ import "./content-button-system.css";
 
 // Load last: the shared app-shell watermark must survive theme and performance backgrounds.
 import "./africa-watermark.css";
+import "./appearance-control-polish.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
 import { DropdownMenuPlacement } from "@/components/dropdown-menu-placement";
 
