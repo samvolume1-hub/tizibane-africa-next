@@ -858,9 +858,10 @@ html[data-theme="dark"] .community-home-page .comment-form input::placeholder {
   opacity: 1;
 }
 html[data-theme="dark"] .community-home-page .home-composer .photo-picker {
-  border-color: #d9cfdf;
-  background: #f4edf3;
-  color: #9581a7;
+  border-color: var(--tz-button-primary-border);
+  background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom));
+  color: var(--tz-button-primary-text);
+  -webkit-text-fill-color: var(--tz-button-primary-text);
 }
 html[data-theme="dark"] .community-home-page .post-interactions { border-color: #d9cfdf; }
 html[data-theme="dark"] .reference-strip-heading .eyebrow,
