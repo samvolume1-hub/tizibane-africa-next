@@ -3509,19 +3509,7 @@ main > .landing-contacts .landing-contact-panel a {
 }
 /* Official announcements should read like important community moments,
    not plain text panels. Keep the treatment within announcement surfaces. */
-.community-feature-page .feature-announcement-card {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  padding: 26px;
-  border: 1px solid #d9cfdf;
-  border-left: 5px solid #d9cfdf;
-  border-radius: 19px;
-  background:
-    radial-gradient(ellipse at 100% 0%, rgba(58,52,65,.24), transparent 42%),
-    linear-gradient(135deg, #fff 0%, #eedce8 52%, #e5deef 100%);
-  box-shadow: 0 12px 30px rgba(58,52,65,.12), inset 0 1px 0 rgba(255,255,255,.95);
-}
+.community-feature-page .feature-announcement-card { padding: 19px 15px; }
 .community-feature-page .feature-announcement-card::before {
   content: "✦  OFFICIAL COMMUNITY MESSAGE";
   display: inline-flex;
@@ -3633,17 +3621,17 @@ main > .landing-contacts .landing-contact-panel a {
   color: #ffffff !important;
   box-shadow: none !important;
 }.app-layout .community-feature-page .feature-announcement-card, .app-layout .community-feature-page .feature-announcement-card h1, .app-layout .community-feature-page .feature-announcement-card h2, .app-layout .community-feature-page .feature-announcement-card h3, .app-layout .community-feature-page .feature-announcement-card p, .app-layout .community-feature-page .feature-announcement-card time, .app-layout .community-feature-page .feature-announcement-card span, .app-layout .community-feature-page .feature-announcement-card strong, .app-layout .community-feature-page .feature-announcement-card label, .app-layout .community-feature-page .feature-announcement-card .eyebrow, .app-layout .community-feature-page .feature-announcement-card .feature-announcement-author, .app-layout .community-feature-page .feature-announcement-card .feature-announcement-body, .app-layout .community-feature-page .feature-announcement-card .feature-announcement-reactions{
-  color: var(--tz-button-primary-text) !important;
-  -webkit-text-fill-color: var(--tz-button-primary-text) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
   text-shadow: none !important;
 }.app-layout .community-feature-page .feature-announcement-card .feature-announcement-author, .app-layout .community-feature-page .feature-announcement-card .feature-announcement-reactions{
-  border-color: var(--tz-button-primary-border) !important;
+  border-color: #7774a8 !important;
 }.app-layout .community-feature-page .feature-announcement-card .feature-announcement-meta .eyebrow{
   background: #e5deef !important;
   border: 1px solid #d9cfdf !important;
 }.app-layout .community-feature-page .feature-announcement-card button, .app-layout .community-feature-page .feature-announcement-card .btn{
-  color: var(--tz-button-primary-text) !important;
-  -webkit-text-fill-color: var(--tz-button-primary-text) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
 
 
@@ -3658,11 +3646,12 @@ main > .landing-contacts .landing-contact-panel a {
   color: #ffffff !important;
 }
 .app-layout .community-feature-page .feature-announcement-card{
-  background: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important;
-  background-image: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important;
-  border: 1px solid var(--tz-button-primary-border) !important;
+  background: #f4edf3 !important;
+  background-image: none !important;
+  border: 1px solid #7774a8 !important;
+  border-left: 5px solid #d9cfdf !important;
   box-shadow: none !important;
-  color: var(--tz-button-primary-text) !important;
+  color: #ffffff !important;
 }
 .app-layout .community-home-page .home-announcement-strip {
   border-left: 5px solid #d9cfdf !important;
@@ -3700,7 +3689,7 @@ main > .landing-contacts .landing-contact-panel a {
 .app-layout .community-home-page .home-announcement-content > .home-view-all:hover {
   background: #e5deef !important;
 }.app-layout .community-feature-page .feature-announcement-card .feature-announcement-author, .app-layout .community-feature-page .feature-announcement-card .feature-announcement-reactions{
-  border-color: var(--tz-button-primary-border) !important;
+  border-color: #7774a8 !important;
 }
 .app-layout .community-feature-page .feature-admin-item{
   border-color: #7774a8 !important;
@@ -3731,13 +3720,12 @@ main > .landing-contacts .landing-contact-panel a {
 
 /* Use the EVENTS photograph on announcement content cards, matching the announcement hero. */
 .app-layout .community-feature-page .feature-announcement-card{
-  background-color: var(--tz-button-primary-bottom) !important;
-  background-image: linear-gradient(145deg,var(--tz-button-primary-top),var(--tz-button-primary-bottom)) !important;
-  background-position:center;
-  background-size:cover;
-  background-repeat:no-repeat;
-  color: var(--tz-button-primary-text) !important;
-  -webkit-text-fill-color: var(--tz-button-primary-text);
+  background: #f4edf3 !important;
+  background-image: none !important;
+  border: 1px solid #7774a8 !important;
+  border-left: 5px solid #d9cfdf !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
 }
 .app-layout .community-feature-page .feature-admin-item, .app-layout .community-home-page .home-announcement-strip, .app-layout .community-home-page .home-announcement-link{
   background-color:#f4edf3 !important;
