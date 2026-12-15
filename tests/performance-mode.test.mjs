@@ -127,7 +127,10 @@ test("Africa community identity replaces the authenticated T mark and remains in
   assert.ok(layout.includes("tizibane-africa-community.webp"));
   assert.ok(layout.includes('apple: [{ url: "/images/tizibane-africa-community.webp"'));
   assert.ok(!layout.includes("tizibane-app-icon-180.png"));
-  assert.ok(manifestIcons.includes("tizibane-africa-community.webp"));
+  assert.ok(manifestIcons.includes('"sizes": "192x192"'));
+  assert.ok(manifestIcons.includes('"sizes": "512x512"'));
+  assert.ok(manifestIcons.includes("tizibane-africa-icon-192.svg"));
+  assert.ok(manifestIcons.includes("tizibane-africa-icon-512.svg"));
   assert.ok(!manifestIcons.includes("tizibane-app-icon-192.png"));
   assert.ok(!manifestIcons.includes("tizibane-app-icon-512.png"));
   assert.ok(twaManifest.includes("tizibane-africa-community.webp"));
