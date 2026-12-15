@@ -1,0 +1,100 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { createRequire } from "node:module";
+
+const postcss = createRequire(import.meta.url)("postcss");
+const root = process.cwd();
+const buttonCss = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
+const legacySheets = [
+  "src/app/liquid-glass-theme.css",
+  "src/app/light-mode-consistency.css",
+  "src/app/reference-layout.css",
+  "src/app/middle-content-button-sculpting.css",
+  "src/app/dropdown-menu-refinement.css",
+  "src/app/admin-accounts-page.css",
+  "src/app/responsive-navigation-actions.css",
+  "src/app/legacy-webview-layout.css"
+];
+
+function declarations(css) {
+  const parsed = postcss.parse(css);
+  const rules = [];
+  parsed.walkRules((rule) => rules.push(rule));
+  return rules;
+}
+
+function variableBlock(css, selector) {
+  const parsed = postcss.parse(css);
+  let found = null;
+  parsed.walkRules((rule) => {
+    if (rule.selector === selector) {
+      found = {};
+      rule.walkDecls((decl) => { found[decl.prop] = decl.value; });
+    }
+  });
+  assert.ok(found, `Missing token block: ${selector}`);
+  return found;
+}
+
+function rgb(hex) {
+  const value = hex.replace("#", "");
+  return [0, 2, 4].map((index) => parseInt(value.slice(index, index + 2), 16) / 255)
+    .map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+}
+
+function contrast(foreground, background) {
+  const a = rgb(foreground), b = rgb(background);
+  const luminance = (channels) => 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  const [lighter, darker] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+const controlSelector = /(?:\bbutton\b|\.btn\b|\.photo-picker\b|\.theme-choice-button\b|\.text-action\b|\.comment-submit-icon\b|\.report-menu-trigger\b|\.profile-image-picker\b|\.messages-open-full\b|\.messages-back-to-chats\b|\.notification-action-button\b|\.feature-admin-link\b|\.feature-admin-form-card\b|\.feature-admin-item-actions\b|\.premium-wide-button\b|\.premium-contact-seller\b|\.social-profile-tabs\b|\.tizibane-signout-button\b)/i;
+const colorProperties = new Set(["color", "-webkit-text-fill-color", "background", "background-color", "background-image", "border", "border-color", "fill", "stroke"]);
+
+test("shared Light and Dark button palettes meet WCAG AA for normal text", () => {
+  const light = variableBlock(buttonCss, ":root");
+  const dark = variableBlock(buttonCss, 'html[data-theme="dark"]');
+  const pairs = [
+    ["Light primary", light["--tz-button-primary-text"], light["--tz-button-primary-bottom"]],
+    ["Dark primary", dark["--tz-button-primary-text"], dark["--tz-button-primary-bottom"]],
+    ["Light secondary", light["--tz-button-secondary-text"], light["--tz-button-secondary-bg"]],
+    ["Dark secondary", dark["--tz-button-secondary-text"], dark["--tz-button-secondary-bg"]],
+    ["Destructive", light["--tz-button-danger-text"], light["--tz-button-danger-bottom"]]
+  ];
+  for (const [label, foreground, background] of pairs) {
+    assert.ok(foreground && background, `${label} palette tokens must be defined`);
+    assert.ok(contrast(foreground, background) >= 4.5, `${label} contrast is below 4.5:1`);
+  }
+});
+
+test("legacy app stylesheets cannot override button colours outside the shared token palette", () => {
+  for (const path of legacySheets) {
+    const css = readFileSync(resolve(root, path), "utf8");
+    for (const rule of declarations(css)) {
+      if (!controlSelector.test(rule.selector)) continue;
+      if (path.endsWith("/globals.css") && !rule.selector.includes(".app-layout")) continue;
+      if (rule.selector.includes(".premium-gallery-controls")) continue;
+      rule.walkDecls((decl) => {
+        if (!colorProperties.has(decl.prop.toLowerCase())) return;
+        const value = decl.value.trim().toLowerCase();
+        if (["transparent", "none", "inherit", "currentcolor"].includes(value)) return;
+        assert.ok(value.includes("var(--tz-button-"), `${path} overrides button colour with ${decl.prop}: ${decl.value} in ${rule.selector}`);
+      });
+    }
+  }
+});
+
+test("primary, secondary, destructive and menu actions have explicit shared semantic tokens", () => {
+  for (const token of [
+    "--tz-button-primary-top", "--tz-button-primary-bottom", "--tz-button-primary-border", "--tz-button-primary-text",
+    "--tz-button-secondary-bg", "--tz-button-secondary-border", "--tz-button-secondary-text",
+    "--tz-button-danger-top", "--tz-button-danger-bottom", "--tz-button-danger-border", "--tz-button-danger-text",
+    "--tz-button-menu-bg", "--tz-button-menu-border", "--tz-button-menu-text",
+    "--tz-button-menu-hover-bg", "--tz-button-menu-hover-text"
+  ]) {
+    assert.ok(buttonCss.includes(token), `Missing shared token: ${token}`);
+  }
+});
