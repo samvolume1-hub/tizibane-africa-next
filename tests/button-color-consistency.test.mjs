@@ -23,7 +23,7 @@ const legacySheets = [
 
 function targetsControl(selector) {
   if (/(officialCarouselControls|officialCarouselDots|carouselControls|storyChoice|cardTrigger)/i.test(selector)) return false;
-  if (/\\.filter(?:Active)?\\s+span/i.test(selector)) return false;
+  if (/\.filter(?:Active)?\s+span/i.test(selector)) return false;
   if (/(officialCarouselDots|officialCarouselDot)/i.test(selector)) return false;
   if (/:not\([^)]*(?:button|\.btn|\.text-action)[^)]*\)/i.test(selector)) return false;
   if (/:has\([^)]*button[^)]*\)/i.test(selector)) return false;
@@ -93,7 +93,7 @@ test("page-specific action controls cannot override the shared button colour pal
       rule.walkDecls((decl) => {
         if (!colorProperties.has(decl.prop.toLowerCase())) return;
         const value = decl.value.trim().toLowerCase();
-        if (["transparent", "none", "inherit", "currentcolor"].includes(value)) return;\n        if (decl.prop.toLowerCase() === "border" && /^(?:0|none)(?:\\s|$)/i.test(value)) return;
+        if (["transparent", "none", "inherit", "currentcolor"].includes(value)) return;\n        if (decl.prop.toLowerCase() === "border" && /^(?:0|none)(?:\s|$)/i.test(value)) return;
         assert.ok(value.includes("var(--tz-button-"), `${path} overrides button colour with ${decl.prop}: ${decl.value} in ${rule.selector}`);
       });
     }
