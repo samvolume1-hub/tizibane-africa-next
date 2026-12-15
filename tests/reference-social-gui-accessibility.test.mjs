@@ -689,6 +689,7 @@ test("desktop sidebar button colours have one authoritative source with no legac
 });
 
 test("small-screen Light Mode More navigation shows only three horizontal black dots", () => {
+  const globalButtonCss = readFileSync(resolve(root, "src/app/global-button-system.css"), "utf8");
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const mobileMore = layoutCss.slice(layoutCss.indexOf("/* Four-item mobile navigation"), layoutCss.indexOf("/* Desktop-only hierarchy"));
   assert.match(navigation, /className="tizibane-mobile-more-glyph" aria-hidden="true"[\s\S]*?<i \/>[\s\S]*?<i \/>[\s\S]*?<i \/>/);
