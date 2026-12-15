@@ -61,7 +61,7 @@ test("Full and Lite use distinct icons and expose the selected state accessibly"
   assert.match(navigationIcons, /gauge:\s*<>/);
 });
 
-test("Lite strips glass layers and visual effects while retaining flat theme surfaces", () => {
+test("Full uses the former Lite flat baseline and Lite removes additional card decoration", () => {
   assert.match(performanceCss, /backdrop-filter:\s*none !important/);
   assert.match(performanceCss, /-webkit-backdrop-filter:\s*none !important/);
   assert.match(performanceCss, /box-shadow:\s*none !important/);
@@ -70,8 +70,12 @@ test("Lite strips glass layers and visual effects while retaining flat theme sur
   assert.match(performanceCss, /animation:\s*none !important/);
   assert.match(performanceCss, /transition:\s*none !important/);
   assert.match(performanceCss, /background-image:\s*none !important/);
-  assert.match(performanceCss, /--tz-lite-surface:\s*#fffafd/);
-  assert.match(performanceCss, /--tz-lite-surface:\s*#192344/);
+  assert.match(performanceCss, /--tz-performance-surface:\s*#fffafd/);
+  assert.match(performanceCss, /--tz-performance-surface:\s*#192344/);
+  assert.ok(performanceCss.includes('html:is([data-performance="full"],[data-performance="lite"])'));
+  assert.ok(performanceCss.includes('html[data-performance="lite"]'));
+  assert.ok(performanceCss.includes('background: transparent !important'));
+  assert.ok(performanceCss.includes('border-color: transparent !important'));
   assert.match(performanceCss, /reference-story-spotlight/);
   assert.match(performanceCss, /messages-workspace/);
 });
@@ -90,10 +94,12 @@ test("the mode is authenticated-app-only and active Jitsi calls are excluded", (
   assert.doesNotMatch(performanceCss, /\.tizibane-landing|\.login-page|\.auth-page/);
 });
 
-test("the preference is restored before paint and remains separate from Light/Dark", () => {
+test("the preference is restored before paint, migrates existing users to Full once, and remains separate from Light/Dark", () => {
   assert.ok(layout.includes("dataset.theme = localStorage.getItem"));
   assert.ok(layout.includes("dataset.performance = localStorage.getItem"));
   assert.match(layout, /tizibane-performance/);
+  assert.match(layout, /tizibane-performance-version/);
+  assert.match(layout, /localStorage\.setItem\([^)]*tizibane-performance[^)]*full/);
   assert.match(navigation, /tizibane-theme/);
   assert.match(performanceModeSource, /tizibane-performance/);
 });

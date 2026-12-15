@@ -1,31 +1,32 @@
 /* TIZIBANE Full / Lite performance preference.
-   Lite is a genuinely flat rendering mode: no glass, translucency, blur,
-   gradients, shadows, filters, motion effects or decorative lighting.
+   Full uses the former Lite visual baseline: flat opaque surfaces without
+   glass, blur, gradients, shadows, filters or motion effects.
+   Lite takes a further step by removing card surface fills and borders.
    Theme colours, typography, dimensions, layout and functionality remain intact.
    Authenticated workspace only; active Jitsi calls are intentionally excluded. */
 
-html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout {
-  --tz-lite-page: #fcedf4;
-  --tz-lite-surface: #fffafd;
-  --tz-lite-surface-raised: #ffffff;
-  --tz-lite-border: #e7d8e2;
-  background: var(--tz-lite-page) !important;
+html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout {
+  --tz-performance-page: #fcedf4;
+  --tz-performance-surface: #fffafd;
+  --tz-performance-surface-raised: #ffffff;
+  --tz-performance-border: #e7d8e2;
+  background: var(--tz-performance-page) !important;
   background-image: none !important;
 }
-html[data-theme="dark"][data-performance="lite"] body:not(.tizibane-call-active) .app-layout {
-  --tz-lite-page: #10172f;
-  --tz-lite-surface: #192344;
-  --tz-lite-surface-raised: #202c50;
-  --tz-lite-border: #34436c;
-  background: var(--tz-lite-page) !important;
+html[data-theme="dark"]:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout {
+  --tz-performance-page: #10172f;
+  --tz-performance-surface: #192344;
+  --tz-performance-surface-raised: #202c50;
+  --tz-performance-border: #34436c;
+  background: var(--tz-performance-page) !important;
   background-image: none !important;
 }
 
 /* Strip effects throughout the authenticated workspace. */
-html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout,
-html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout *,
-html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout *::before,
-html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout *::after {
+html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout,
+html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout *,
+html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout *::before,
+html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout *::after {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   box-shadow: none !important;
@@ -36,7 +37,7 @@ html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout *::aft
 }
 
 /* Replace glass panels with opaque, flat theme surfaces. */
-html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout :is(
+html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout :is(
   .tizibane-shell-topbar,.tizibane-sidebar,.tizibane-mobile-bar,
   .tizibane-mobile-more-panel,.reference-topbar,.reference-search,
   .post-card,.composer,.home-composer,.profile-editor,.person-card,
@@ -56,11 +57,11 @@ html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout :is(
   .reference-community-cta,.reference-story-empty,.reference-story-spotlight,
   .profile-preview,.member-profile-bio
 ) {
-  background: var(--tz-lite-surface) !important;
+  background: var(--tz-performance-surface) !important;
   background-image: none !important;
-  border-color: var(--tz-lite-border) !important;
+  border-color: var(--tz-performance-border) !important;
 }
-html[data-theme="dark"][data-performance="lite"] body:not(.tizibane-call-active) .app-layout :is(
+html[data-theme="dark"]:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout :is(
   .tizibane-shell-topbar,.tizibane-sidebar,.tizibane-mobile-bar,
   .tizibane-mobile-more-panel,.reference-topbar,.reference-search,
   .post-card,.composer,.home-composer,.profile-editor,.person-card,
@@ -80,21 +81,46 @@ html[data-theme="dark"][data-performance="lite"] body:not(.tizibane-call-active)
   .reference-community-cta,.reference-story-empty,.reference-story-spotlight,
   .profile-preview,.member-profile-bio
 ) {
-  background: var(--tz-lite-surface) !important;
+  background: var(--tz-performance-surface) !important;
   background-image: none !important;
-  border-color: var(--tz-lite-border) !important;
+  border-color: var(--tz-performance-border) !important;
 }
 
 /* Flat controls stay legible and retain their existing hit areas. */
-html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout :is(
+html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout :is(
   button,.btn,a[role="button"],.photo-picker,.theme-choice-button,
   .text-action,.comment-submit-icon,.report-menu-trigger,.profile-image-picker,
   .messages-open-full,.messages-back-to-chats,.feature-secondary-button,
   .mobile-more-menu>summary,.tizibane-shell-theme,.tizibane-shell-performance
 ) {
-  background: var(--tz-lite-surface-raised) !important;
+  background: var(--tz-performance-surface-raised) !important;
   background-image: none !important;
   transform: none !important;
+}
+
+/* Ultra Lite: remove the remaining decorative card layers.
+   Keep shell navigation, controls, focus outlines, images and readable content. */
+html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout :is(
+  .post-card,.composer,.home-composer,.profile-editor,.person-card,
+  .notification-card,.conversation-card,.conversation-heading,.group-card,
+  .event-card,.empty-state,.module-section,.module,.theme-settings-card,
+  .people-search-panel,.request-row,.spotlight-audit-card,.feature-admin-item,
+  .reference-stories-strip,.reference-right-rail,.reference-rail-card,
+  .social-profile-editor,.stories-intro,.stories-create-panel,
+  .immersive-story-card,.social-profile-stats,.messages-titlebar,
+  .messages-workspace,.messages-sidebar,.messages-chat-pane,
+  .messages-selected-heading,.messages-chat-placeholder,.messages-start-hero,
+  .messages-list-empty,.premium-hero,.premium-audience-card,
+  .premium-individual-card,.premium-package,.premium-process,
+  .premium-bottom-cta,.premium-product-card,.premium-empty-market,
+  .premium-admin-heading,.premium-admin-form,.premium-admin-list,
+  .premium-admin-item,.premium-admin-shortcut,.reference-profile-card,
+  .reference-community-cta,.reference-story-empty,.reference-story-spotlight,
+  .profile-preview,.member-profile-bio
+) {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
 }
 
 /* Performance toggle layout and unmistakable selected state. */
