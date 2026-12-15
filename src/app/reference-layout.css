@@ -3608,7 +3608,7 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
 
   body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-chevron {
     margin-left: auto !important;
-    color: #fff !important;
+    color: inherit !important;
     opacity: .95 !important;
   }
 }
