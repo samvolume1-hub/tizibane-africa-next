@@ -103,24 +103,58 @@ body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelled
   transform: translateY(-1px);
 }
 
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button.is-selected:hover {
+  border-color: #8663a7 !important;
+  box-shadow:
+    0 7px 0 rgba(106, 77, 133, .13),
+    0 13px 24px rgba(75, 49, 103, .14),
+    0 1px 0 rgba(255,255,255,.98) inset,
+    0 -1px 0 rgba(126,91,157,.12) inset !important;
+  transform: translateY(-1px);
+}
+
 body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button:active {
   transform: translateY(1px);
 }
 
 body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview {
   display: grid;
-  flex: 0 0 54px;
-  gap: 5px;
-  width: 54px;
-  height: 54px;
-  padding: 9px;
+  flex: 0 0 58px;
+  grid-template-rows: 5px 16px 4px 4px;
+  align-content: center;
+  gap: 4px;
+  width: 58px;
+  height: 58px;
+  padding: 8px;
+  overflow: hidden;
   border-radius: 13px;
   box-shadow: 0 4px 10px rgba(42, 29, 57, .10), 0 1px 0 rgba(255,255,255,.38) inset;
 }
 
 body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview i {
-  height: 5px;
+  display: block;
+  min-width: 0;
+  height: 4px;
   border-radius: 5px;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview i:nth-child(1) {
+  width: 68%;
+  height: 5px;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview i:nth-child(2) {
+  width: 100%;
+  height: 16px;
+  border-radius: 5px;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview i:nth-child(3) {
+  width: 78%;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview i:nth-child(4) {
+  width: 58%;
 }
 
 body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview-light {
@@ -132,21 +166,31 @@ body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelled
   background: #d8cbe7;
 }
 
-body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview-light i:first-child {
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview-light i:nth-child(1) {
   background: #a98ac5;
 }
 
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview-light i:nth-child(2) {
+  background: linear-gradient(100deg, #e8d9f0, #e2eafb);
+  box-shadow: 0 1px 3px rgba(88, 67, 117, .14);
+}
+
 body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview-dark {
-  border: 1px solid #74618e;
-  background: linear-gradient(145deg, #30243f 0%, #211a32 58%, #171a31 100%);
+  border: 1px solid #687eaa;
+  background: linear-gradient(145deg, #172a46 0%, #243a64 56%, #34405f 100%);
 }
 
 body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview-dark i {
-  background: #8e7ba9;
+  background: #8299c5;
 }
 
-body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview-dark i:first-child {
-  background: #d1b8ed;
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview-dark i:nth-child(1) {
+  background: #b7d0f2;
+}
+
+body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-preview-dark i:nth-child(2) {
+  background: linear-gradient(100deg, #597db2, #7e79b0 62%, #987b9d);
+  box-shadow: 0 1px 4px rgba(7, 13, 31, .32);
 }
 
 body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-check {
@@ -207,6 +251,16 @@ html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-set
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-copy p,
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button,
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button strong,
+html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button.is-selected:hover {
+  border-color: #625083 !important;
+  background: linear-gradient(145deg, #e7e0f4, #d6d5ef 58%, #cbd7f0) !important;
+  box-shadow:
+    0 7px 0 rgba(68, 59, 112, .16),
+    0 13px 24px rgba(30, 35, 76, .16),
+    0 1px 0 rgba(255,255,255,.94) inset !important;
+  transform: translateY(-1px);
+}
+
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button small,
 html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-settings-note {
   color: #171321 !important;
@@ -258,7 +312,10 @@ html[data-theme="dark"] body .app-layout .app-content.settings-page > .theme-set
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button {
-    transition: none;
+  body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button,
+  body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button:hover,
+  body .app-layout .app-content.settings-page > .theme-settings-card[aria-labelledby="theme-settings-title"] .theme-choice-button:active {
+    transition: none !important;
+    transform: none !important;
   }
 }
