@@ -162,6 +162,39 @@ test("every shared button token referenced by page controls is defined centrally
 });
 
 
+test("compact community navigation keeps its approved Light and Dark colour states tokenized", () => {
+  const navigation = readFileSync(resolve(root, "src/components/community-navigation.module.css"), "utf8");
+  const reference = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
+  const light = variableBlock(buttonCss, ":root");
+  const dark = variableBlock(buttonCss, 'html[data-theme="dark"]');
+  assert.equal(light["--tz-button-mobile-component-nav-text"], "#766a80");
+  assert.equal(light["--tz-button-mobile-component-active-bg"], "#f1eaf7");
+  assert.equal(light["--tz-button-mobile-component-active-text"], "#563477");
+  assert.equal(dark["--tz-button-mobile-component-nav-text"], "#c8b9d3");
+  assert.equal(dark["--tz-button-mobile-component-active-bg"], "#3b2949");
+  assert.equal(dark["--tz-button-mobile-component-active-text"], "#ffffff");
+  assert.match(navigation, /\.mobileLink,\.moreTrigger\s*\{[^}]*color:\s*var\(--tz-button-mobile-component-nav-text\)/);
+  assert.match(navigation, /\.mobileLink\[aria-current="page"\][^{]*\{[^}]*background:\s*var\(--tz-button-mobile-component-active-bg\)[^}]*color:\s*var\(--tz-button-mobile-component-active-text\)/);
+  assert.match(navigation, /html\[data-theme="dark"\][\s\S]*?\.mobileLink,.*?\.moreTrigger\s*\{[^}]*color:\s*var\(--tz-button-mobile-component-nav-text\)/);
+  assert.match(reference, /\.tizibane-mobile-link\s*\{\s*color:\s*var\(--tz-button-mobile-nav-text\)/);
+  assert.match(reference, /\.tizibane-mobile-more-trigger\s*\{\s*color:\s*var\(--tz-button-mobile-more-trigger-text\)/);
+  assert.match(reference, /\.tizibane-mobile-more-panel[\s\S]*?color:\s*var\(--tz-button-mobile-panel-text\)/);
+});
+
+test("Spotlight card, story-row and carousel-arrow controls keep their component roles", () => {
+  const feed = readFileSync(resolve(root, "src/components/spotlight-vertical-feed.module.css"), "utf8");
+  const markup = readFileSync(resolve(root, "src/components/spotlight-vertical-feed.tsx"), "utf8");
+  assert.match(markup, /data-control-appearance="content-card"/);
+  assert.match(markup, /data-control-appearance="content-row"/);
+  assert.match(markup, /data-control-appearance="overlay-icon"/);
+  assert.match(buttonCss, /button:not\(\[role="switch"\]\):not\(\[data-control-appearance\]\)/);
+  assert.match(buttonCss, /button:not\(\[data-control-appearance\]\)/);
+  assert.match(feed, /\.cardTrigger\{[^}]*background:#eadcf7;color:#21152c/);
+  assert.match(feed, /\.storyChoice\{[^}]*background:transparent;color:#21152c/);
+  assert.match(feed, /\.carouselControls button\{[^}]*background:var\(--tz-button-overlay-bg\);color:var\(--tz-button-primary-text\)/);
+  assert.match(feed, /var\(--tz-button-overlay-border\)/);
+});
+
 test("the approved phone Dark Mode More glyph keeps pure black dots", () => {
   const layout = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   const dark = variableBlock(buttonCss, 'html[data-theme="dark"]');
