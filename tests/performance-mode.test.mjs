@@ -118,20 +118,20 @@ test("the preference is restored before paint, migrates existing users to Full o
 
 
 test("Africa community identity replaces the authenticated T mark and remains in both performance tiers", () => {
-  assert.ok(navigation.includes("tizibane-africa-community.webp"));
+  assert.ok(navigation.includes("background2.jpg"));
   assert.doesNotMatch(navigation, /tizibane-shell-brand-mark[^>]*>T</);
-  assert.ok(africaWatermarkCss.includes("Africa community watermark"));
+  assert.ok(africaWatermarkCss.includes("TIZIBANE identity artwork watermark"));
   assert.ok(africaWatermarkCss.includes("min(54vw, 560px) auto"));
   assert.ok(africaWatermarkCss.includes('html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout'));
   assert.ok(africaWatermarkCss.includes("body:not(.tizibane-call-active) .app-layout"));
   assert.doesNotMatch(africaWatermarkCss, /filter:|backdrop-filter:|animation:/);
   assert.ok(layout.includes('import "./africa-watermark.css"'));
-  assert.ok(performanceCss.includes("Keep the single static Africa watermark in both performance tiers"));
+  assert.ok(performanceCss.includes("Keep the single static TIZIBANE T artwork watermark in both performance tiers"));
   assert.ok(performanceCss.includes('data-performance="lite"'));
   assert.ok(performanceCss.includes('html[data-theme="dark"][data-performance="lite"]'));
-  assert.ok(performanceCss.includes("tizibane-africa-community.webp"));
-  assert.ok(layout.includes("tizibane-africa-community.webp"));
-  assert.ok(layout.includes('apple: [{ url: "/images/tizibane-africa-community.webp"'));
+  assert.ok(performanceCss.includes("background2.jpg"));
+  assert.ok(layout.includes("background2.jpg"));
+  assert.ok(layout.includes('apple: [{ url: "/images/background2.jpg"'));
   assert.ok(!layout.includes("tizibane-app-icon-180.png"));
   assert.ok(manifestIcons.includes('"sizes": "192x192"'));
   assert.ok(manifestIcons.includes('"sizes": "512x512"'));
@@ -139,15 +139,15 @@ test("Africa community identity replaces the authenticated T mark and remains in
   assert.ok(manifestIcons.includes("tizibane-africa-icon-512.svg"));
   assert.ok(!manifestIcons.includes("tizibane-app-icon-192.png"));
   assert.ok(!manifestIcons.includes("tizibane-app-icon-512.png"));
-  assert.ok(twaManifest.includes("tizibane-africa-community.webp"));
+  assert.ok(twaManifest.includes("background2.jpg"));
   assert.ok(icon192.includes('viewBox="0 0 192 192"'));
   assert.ok(icon512.includes('viewBox="0 0 512 512"'));
-  assert.ok(icon192.includes("tizibane-africa-community.webp"));
-  assert.ok(icon512.includes("tizibane-africa-community.webp"));
+  assert.ok(icon192.includes("background2.jpg"));
+  assert.ok(icon512.includes("background2.jpg"));
 });
 
 
-test("Africa watermark remains the final app-shell background layer before scoped Appearance controls", () => {
+test("TIZIBANE T artwork remains the final app-shell background layer before scoped Appearance controls", () => {
   const watermarkImport = layout.lastIndexOf('import "./africa-watermark.css"');
   const appearanceImport = layout.lastIndexOf('import "./appearance-control-polish.css"');
   assert.ok(watermarkImport > layout.lastIndexOf('import "./performance-mode.css"'));
