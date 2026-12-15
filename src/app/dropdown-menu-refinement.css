@@ -67,10 +67,10 @@ body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
   min-width: 0 !important;
   min-height: 30px !important;
   padding: 5px 8px !important;
-  border: 1px solid rgba(146, 119, 169, .18) !important;
+  border: 1px solid var(--tz-button-menu-border) !important;
   border-radius: 7px !important;
-  color: #40334d !important;
-  background: rgba(232, 223, 241, .48) !important;
+  color: var(--tz-button-menu-text) !important;
+  background: var(--tz-button-menu-bg) !important;
   font: 600 11.5px/1.25 Inter, sans-serif !important;
   text-align: left;
   text-shadow: none !important;
@@ -91,10 +91,10 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .tz-menu-viewport-positi
 ) :is(
   button, a, [role="menuitem"], .content-menu-file, label
 ) {
-  border-color: rgba(183, 157, 216, .18) !important;
-  color: #f4edf9 !important;
-  -webkit-text-fill-color: #f4edf9 !important;
-  background: rgba(79, 62, 101, .42) !important;
+  border-color: var(--tz-button-menu-border) !important;
+  color: var(--tz-button-menu-text) !important;
+  -webkit-text-fill-color: var(--tz-button-menu-text) !important;
+  background: var(--tz-button-menu-bg) !important;
 }
 
 body:not(.tizibane-call-active) .app-layout .app-content :is(
@@ -110,9 +110,9 @@ body:not(.tizibane-call-active) .tz-menu-viewport-positioned:not(
 ) :is(
   button, a, [role="menuitem"], .content-menu-file, label
 ):is(:hover, :focus-visible) {
-  border-color: rgba(157, 119, 193, .48) !important;
-  color: #352344 !important;
-  background: rgba(218, 202, 235, .72) !important;
+  border-color: var(--tz-button-menu-border) !important;
+  color: var(--tz-button-menu-hover-text) !important;
+  background: var(--tz-button-menu-hover-bg) !important;
   outline-offset: 1px;
 }
 
@@ -129,10 +129,10 @@ html[data-theme="dark"] body:not(.tizibane-call-active) .tz-menu-viewport-positi
 ) :is(
   button, a, [role="menuitem"], .content-menu-file, label
 ):is(:hover, :focus-visible) {
-  border-color: rgba(193, 155, 229, .58) !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
-  background: rgba(111, 83, 143, .72) !important;
+  border-color: var(--tz-button-menu-border) !important;
+  color: var(--tz-button-menu-hover-text) !important;
+  -webkit-text-fill-color: var(--tz-button-menu-hover-text) !important;
+  background: var(--tz-button-menu-hover-bg) !important;
 }
 
 body:not(.tizibane-call-active) .app-layout .app-content :is(
@@ -250,13 +250,13 @@ html[data-theme="dark"] body:has(.app-layout > .tizibane-shell-topbar):not(.tizi
 body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .content-more-panel .content-more-submenu > summary {
   min-height: 30px !important;
   padding: 7px 3px !important;
-  color: #594467 !important;
+  color: var(--tz-button-menu-text) !important;
   font: 650 11.5px/1.3 Inter, sans-serif !important;
   cursor: pointer;
 }
 
 html[data-theme="dark"] body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .content-more-panel .content-more-submenu > summary {
-  color: #e5d5ef !important;
+  color: var(--tz-button-menu-text) !important;
 }
 
 body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .content-more-panel .content-menu-form {
@@ -298,7 +298,7 @@ body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .conte
   padding: 7px 9px;
   border: 1px solid rgba(146, 119, 169, .38) !important;
   border-radius: 8px;
-  background: #fff !important;
+  background: var(--tz-button-menu-hover-text) !important;
   color: #30233a !important;
   -webkit-text-fill-color: #30233a !important;
   font: 500 12px/1.4 Inter, sans-serif !important;
@@ -317,8 +317,8 @@ body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .conte
 }
 
 body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .content-more-panel .content-menu-form .danger-action {
-  color: #9c3045 !important;
-  -webkit-text-fill-color: #9c3045 !important;
+  color: var(--tz-button-menu-danger-text) !important;
+  -webkit-text-fill-color: var(--tz-button-menu-danger-text) !important;
 }
 
 body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .content-more-panel :is(p, .content-menu-file) {
@@ -382,23 +382,23 @@ body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .repor
 body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .report-menu-trigger:is(:hover, :focus-visible),
 body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .report-menu-wrap[data-open="true"] > .report-menu-trigger {
   border-color: rgba(157, 119, 193, .58) !important;
-  color: #352344 !important;
-  -webkit-text-fill-color: #352344 !important;
+  color: var(--tz-button-menu-hover-text) !important;
+  -webkit-text-fill-color: var(--tz-button-menu-hover-text) !important;
   background: rgba(218, 202, 235, .82) !important;
 }
 
 html[data-theme="dark"] body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .report-menu-trigger {
   border-color: #a98cbb !important;
-  color: #f4edf9 !important;
-  -webkit-text-fill-color: #f4edf9 !important;
+  color: var(--tz-button-menu-text) !important;
+  -webkit-text-fill-color: var(--tz-button-menu-text) !important;
   background: rgba(79, 62, 101, .52) !important;
 }
 
 html[data-theme="dark"] body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .report-menu-trigger:is(:hover, :focus-visible),
 html[data-theme="dark"] body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .report-menu-wrap[data-open="true"] > .report-menu-trigger {
   border-color: rgba(193, 155, 229, .65) !important;
-  color: #fff !important;
-  -webkit-text-fill-color: #fff !important;
+  color: var(--tz-button-menu-hover-text) !important;
+  -webkit-text-fill-color: var(--tz-button-menu-hover-text) !important;
   background: rgba(111, 83, 143, .76) !important;
 }
 
@@ -419,11 +419,11 @@ body:has(.app-layout > .tizibane-shell-topbar):not(.tizibane-call-active) .repor
 
 /* Destructive member and post actions remain visibly distinct in both themes. */
 body:not(.tizibane-call-active) .tz-menu-viewport-positioned .danger-action {
-  color: #9c3045 !important;
-  -webkit-text-fill-color: #9c3045 !important;
+  color: var(--tz-button-menu-danger-text) !important;
+  -webkit-text-fill-color: var(--tz-button-menu-danger-text) !important;
 }
 
 html[data-theme="dark"] body:not(.tizibane-call-active) .tz-menu-viewport-positioned .danger-action {
-  color: #ff9cab !important;
-  -webkit-text-fill-color: #ff9cab !important;
+  color: var(--tz-button-menu-danger-text) !important;
+  -webkit-text-fill-color: var(--tz-button-menu-danger-text) !important;
 }
