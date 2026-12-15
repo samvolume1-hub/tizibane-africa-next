@@ -178,17 +178,17 @@ test("generic CTA styling covers semantic actions and delegates navigation to it
   const selected = css.slice(css.indexOf("Selected/current states take priority"), css.indexOf("Hover: lift only"));
   const hover = css.slice(css.indexOf("Hover: lift only"), css.indexOf("Destructive hover remains red"));
   for (const section of [primary, selected, hover]) {
-    assert.doesNotMatch(section, /nav\\[aria-label="(?:Main navigation|Mobile navigation|More community destinations)"\\]/);
+    assert.doesNotMatch(section, /nav\[aria-label="(?:Main navigation|Mobile navigation|More community destinations)"\]/);
   }
-  assert.match(css, /button:not\\(\\[role="switch"\\]\\):not\\(\\[data-control-appearance\\]\\)/);
-  assert.match(css, /a\\[role="button"\\]:not\\(\\.reference-top-avatar\\)/);
-  assert.match(css, /\\[role="menuitem"\\]:not\\(\\.danger\\)/);
+  assert.match(css, /button:not\(\[role="switch"\]\):not\(\[data-control-appearance\]\)/);
+  assert.match(css, /a\[role="button"\]:not\(\.reference-top-avatar\)/);
+  assert.match(css, /\[role="menuitem"\]:not\(\.danger\)/);
 
   const reference = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  assert.match(reference, /Purple sidebar button unification[\\s\\S]*?--tz-button-primary-top/);
-  assert.match(reference, /\\.tizibane-mobile-link[\\s\\S]*?var\\(--tz-button-mobile-nav-text\\)/);
-  assert.match(reference, /\\.tizibane-mobile-more-trigger[\\s\\S]*?var\\(--tz-button-mobile-more-trigger-text\\)/);
+  assert.match(reference, /Purple sidebar button unification[\s\S]*?--tz-button-primary-top/);
+  assert.match(reference, /\.tizibane-mobile-link[\s\S]*?var\(--tz-button-mobile-nav-text\)/);
+  assert.match(reference, /\.tizibane-mobile-more-trigger[\s\S]*?var\(--tz-button-mobile-more-trigger-text\)/);
   assert.match(navigation, /data-control-appearance="mobile-nav"/);
 });
 
