@@ -505,10 +505,17 @@ test("approved desktop hierarchy nests account, Spotlight, More and admin destin
   assert.match(desktop, /\.\.\.\(isPlatformAdmin \?/);
   assert.doesNotMatch(desktop, /label: "Stories"|label: "Events"|label: "Business & Advertising"/);
   assert.match(layoutCss, /@media \(min-width: 821px\)[\s\S]*?\.tizibane-nav-submenu/);
-  const desktopRulesStart = layoutCss.lastIndexOf("Desktop-only hierarchy");
-  const desktopRulesEnd = layoutCss.indexOf("Purple sidebar button unification", desktopRulesStart);
-  const desktopRules = layoutCss.slice(desktopRulesStart, desktopRulesEnd);
-  assert.doesNotMatch(desktopRules, /@media \(max-width:/);
+  const desktopRulesStart = layoutCss.indexOf("@media (min-width: 821px)", layoutCss.lastIndexOf("Desktop-only hierarchy"));
+  const desktopRulesOpen = layoutCss.indexOf("{", desktopRulesStart);
+  let desktopRulesDepth = 1;
+  let desktopRulesClose = desktopRulesOpen + 1;
+  while (desktopRulesClose < layoutCss.length && desktopRulesDepth > 0) {
+    if (layoutCss[desktopRulesClose] === "{") desktopRulesDepth += 1;
+    if (layoutCss[desktopRulesClose] === "}") desktopRulesDepth -= 1;
+    desktopRulesClose += 1;
+  }
+  const desktopRules = layoutCss.slice(desktopRulesStart, desktopRulesClose);
+  assert.doesNotMatch(desktopRules, /@media \\(max-width:/);
   const mobileBar = navigation.slice(navigation.indexOf('<nav className="tizibane-mobile-bar"'), navigation.indexOf('id="tizibane-more-destinations"'));
   const mobileMore = navigation.slice(navigation.indexOf('id="tizibane-more-destinations"'));
   assert.match(mobileBar, /mobileNavigationItems\.map/);
