@@ -32,6 +32,8 @@ test("notification history, unread actions and original destinations remain conn
 test("notification feed has responsive Light and Dark glass treatments", () => {
   assert.match(css, /@media \(max-width:600px\)/);
   assert.match(css, /data-theme="dark"/);
+  assert.match(css, /\.storyDetails summary \{[^}]*color:#000000/);
+  assert.doesNotMatch(css, /data-theme="dark"\) \.storyDetails summary \{ color:#e4d6ff/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /:focus-visible|focus-visible/);
 });
