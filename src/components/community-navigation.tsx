@@ -196,7 +196,7 @@ export function CommunityNavigation({ active }: { active: string }) {
               data-performance-mode={performanceMode}
               title={"Currently using " + (performanceMode === "lite" ? "Lite" : "Full") + " Mode. Switch to " + (performanceMode === "lite" ? "Full" : "Lite") + " Mode"}
             >
-              <NavigationIcon name={performanceMode === "lite" ? "gauge" : "zap"} />
+              <NavigationIcon name={performanceMode === "lite" ? "gauge" : "zap"} className="tizibane-shell-performance-icon" />
             </button>
             <span className="tizibane-shell-performance-label" aria-live="polite">
               {performanceMode === "lite" ? "LITE MODE" : "FULL MODE"}
@@ -210,7 +210,7 @@ export function CommunityNavigation({ active }: { active: string }) {
               aria-label={"Switch to " + (theme === "dark" ? "light" : "dark") + " mode"}
               title={"Currently using " + (theme === "dark" ? "dark" : "light") + " mode. Switch to " + (theme === "dark" ? "light" : "dark") + " mode"}
             >
-              <NavigationIcon name={theme === "dark" ? "sun" : "moon"} />
+              <NavigationIcon name={theme === "dark" ? "sun" : "moon"} className="tizibane-shell-theme-icon" />
             </button>
             <span className="tizibane-shell-theme-label" aria-live="polite">
               {theme === "dark" ? "DARK MODE" : "LIGHT MODE"}
