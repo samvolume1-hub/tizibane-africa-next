@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const home = await readFile(new URL("../src/app/home/page.tsx", import.meta.url), "utf8");
-const styles = await readFile(new URL("../src/app/home/bolt-dashboard.module.css", import.meta.url), "utf8");
 const rail = await readFile(new URL("../src/components/member-discovery-rail.tsx", import.meta.url), "utf8");
 const railStyles = await readFile(new URL("../src/components/member-discovery-rail.module.css", import.meta.url), "utf8");
 
@@ -35,7 +34,6 @@ test("Discover Members rail retains profile actions and supports touch and arrow
   assert.match(rail, /href=\{"\/home\/member\/" \+ member\.id\}/);
   assert.match(railStyles, /border-radius:50%/);
   assert.match(railStyles, /width:84px;height:84px/);
-  assert.match(railStyles, /width:84px;height:84px/);
   assert.match(railStyles, /scroll-snap-type:x proximity/);
   assert.match(railStyles, /data-theme="dark"/);
   assert.match(railStyles, /prefers-reduced-motion:reduce/);
@@ -45,7 +43,7 @@ test("Discover Members rail retains profile actions and supports touch and arrow
   assert.match(railStyles, /padding:0;place-items:center/);
 });
 
-test("Discover More retains all five existing TIZIBANE navigation destinations", () => {
+test("Discover More retains all five routes and uses matching profile-avatar dimensions", () => {
   for (const route of ["/home/connect", "/home/people", "/home/premium", "/home/groups", "/home/events"]) {
     assert.ok(home.includes('href: "' + route + '"'), "Missing existing route " + route);
   }
@@ -53,12 +51,13 @@ test("Discover More retains all five existing TIZIBANE navigation destinations",
     assert.ok(home.includes('label: "' + label + '"'), "Missing shortcut " + label);
   }
   assert.match(home, /shortcuts=\{\[/);
-  assert.match(home, /<MemberDiscoveryRail members=\{/);
-  assert.doesNotMatch(home, /className=\{dashboardStyles\.discoverMore\}/);
   assert.match(rail, /shortcuts\.map/);
-  assert.match(rail, /className=\{styles\.shortcut\}/);
-  assert.match(railStyles, /width:56px;height:56px/);
-  assert.match(railStyles, /width:64px;height:64px/);
+  assert.match(rail, /<ShortcutIcon name=\{item\.icon\}/);
+  for (const icon of ["spotlight", "explore", "business", "groups", "funzone"]) {
+    assert.ok(rail.includes('name === "' + icon + '"'), "Missing icon " + icon);
+  }
+  assert.match(railStyles, /\.shortcutIcon\{[^}]*width:84px;height:84px/);
+  assert.match(railStyles, /\.shortcutIcon\{width:92px;height:92px\}/);
   assert.match(railStyles, /font-size:12px;font-weight:700/);
   assert.match(railStyles, /flex-basis:102px;min-height:92px/);
   assert.match(railStyles, /flex-basis:90px;min-height:84px/);
