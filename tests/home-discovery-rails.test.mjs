@@ -34,6 +34,10 @@ test("Discover Members rail retains profile actions and supports touch and arrow
   assert.match(rail, /href=\{\"\/home\/member\/\" \+ member\.id\}/);
   assert.match(railStyles, /border-radius:50%/);
   assert.match(railStyles, /\.avatar\{[^}]*width:84px;height:84px/);
+  assert.match(railStyles, /\.avatar\{[^}]*box-shadow:0 8px 18px/);
+  assert.match(railStyles, /\.member:hover \.avatar\{[^}]*box-shadow:0 11px 23px/);
+  assert.match(railStyles, /data-theme="dark"\]\) \.avatar\{[^}]*box-shadow:0 9px 21px/);
+  assert.match(railStyles, /data-theme="dark"\]\) \.member:hover \.avatar\{[^}]*box-shadow:0 12px 26px/);
   assert.match(railStyles, /scroll-snap-type:x proximity/);
   assert.match(railStyles, /data-theme=\"dark\"/);
   assert.match(railStyles, /prefers-reduced-motion:reduce/);
