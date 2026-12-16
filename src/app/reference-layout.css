@@ -3455,7 +3455,7 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
     width: 22px !important;
     height: 22px !important;
   }
-  html:not([data-theme="dark"]) body .app-layout .tizibane-mobile-more-trigger > .tizibane-mobile-more-glyph > i {
+  body .app-layout .tizibane-mobile-more-trigger > .tizibane-mobile-more-glyph > i {
     display: block !important;
     width: 4px !important;
     height: 4px !important;
