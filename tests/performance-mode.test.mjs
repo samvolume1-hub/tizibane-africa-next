@@ -73,6 +73,10 @@ test("Full uses the former Lite flat baseline and Lite removes additional card d
   assert.match(performanceCss, /-webkit-backdrop-filter:\s*none !important/);
   assert.match(performanceCss, /box-shadow:\s*none !important/);
   assert.match(performanceCss, /filter:\s*none !important/);
+  assert.match(performanceCss, /\.app-layout \*:not\(\.tizibane-shell-performance-icon\):not\(\.tizibane-shell-theme-icon\)/);
+  assert.match(performanceCss, /\.app-layout \*:not\(\.tz-discover-shadow\):not\(\.tizibane-shell-theme\)/);
+  assert.match(performanceCss, /\.app-layout \*::before/);
+  assert.match(performanceCss, /\.app-layout \*::after/);
   assert.match(performanceCss, /text-shadow:\s*none !important/);
   assert.match(performanceCss, /animation:\s*none !important/);
   assert.match(performanceCss, /transition:\s*none !important/);
@@ -169,8 +173,11 @@ test("the large background remains the final app-shell layer after theme and per
 
 test("Light and Dark toolbar button source styles own the separated black 3D backing", () => {
   const toolbarActionsCss = readFileSync(resolve(root, "src/app/responsive-navigation-actions.css"), "utf8");
-  assert.match(referenceCss, /body \.app-layout \.tizibane-shell-theme\s*\{[^}]*box-shadow:\s*3px 8px 0 -3px #050507,\s*0 10px 12px rgba\(0,0,0,\.32\),\s*0 1px 0 rgba\(255,255,255,\.86\) inset !important/s);
-  assert.match(referenceCss, /html\[data-theme="dark"\] body \.app-layout \.tizibane-shell-theme\s*\{[^}]*box-shadow:\s*3px 8px 0 -3px #050507,\s*0 10px 12px rgba\(0,0,0,\.38\),\s*0 1px 0 rgba\(255,255,255,\.18\) inset !important/s);
+  assert.match(referenceCss, /body \.app-layout \.tizibane-shell-topbar \.tizibane-shell-theme\s*\{[^}]*box-shadow:\s*3px 8px 0 -3px #050507,\s*0 10px 12px rgba\(0,0,0,\.32\),\s*0 1px 0 rgba\(255,255,255,\.86\) inset !important/s);
+  assert.match(referenceCss, /html\[data-theme="dark"\] body \.app-layout \.tizibane-shell-topbar \.tizibane-shell-theme\s*\{[^}]*box-shadow:\s*3px 8px 0 -3px #050507,\s*0 10px 12px rgba\(0,0,0,\.38\),\s*0 1px 0 rgba\(255,255,255,\.18\) inset !important/s);
+  assert.match(performanceCss, /body \.app-layout \.tizibane-shell-performance\[data-performance-mode="lite"\][\s\S]*?box-shadow:\s*3px 8px 0 -3px #050507/);
+  assert.match(performanceCss, /html\[data-theme="dark"\] body \.app-layout \.tizibane-shell-performance\[data-performance-mode="lite"\][\s\S]*?box-shadow:\s*3px 8px 0 -3px #050507/);
+  assert.doesNotMatch(performanceCss, /tizibane-shell-performance\[data-performance-mode="lite"\][^}]*box-shadow:\s*none\s*!important/);
   assert.doesNotMatch(toolbarActionsCss, /\.tizibane-shell-performance, \.tizibane-shell-theme\).*box-shadow/s);
   assert.doesNotMatch(toolbarActionsCss, /Separated black 3D backing/);
 });
