@@ -50,7 +50,8 @@ test("desktop sidebar has one explicit shared geometry token contract", () => {
 
 test("desktop sidebar geometry is identical and independent of interaction states", () => {
   const parsed = postcss.parse(ownershipCss);
-  const sharedRule = parsed.nodes[0].nodes.find((node) => node.type === "rule" && node.selector.includes(".tizibane-create-post") && node.selector.includes(".tizibane-nav-submenu > a"));
+  const desktop = parsed.nodes.find((node) => node.type === "atrule" && node.params === "(min-width: 821px)");
+  const sharedRule = desktop?.nodes.find((node) => node.type === "rule" && node.selector.includes(".tizibane-create-post") && node.selector.includes(".tizibane-nav-submenu > a"));
   assert.ok(sharedRule, "one shared selector group must own all desktop destinations");
   const values = Object.fromEntries(sharedRule.nodes.filter((node) => node.type === "decl").map((node) => [node.prop, node.value]));
   for (const prop of ["height", "min-height", "max-height", "width", "border-radius", "padding", "gap", "font", "background", "box-shadow"]) {
