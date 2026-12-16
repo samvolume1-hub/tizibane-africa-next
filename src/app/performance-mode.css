@@ -205,3 +205,21 @@ html[data-performance="lite"] body:not(.tizibane-call-active) .app-layout :is(
   box-shadow: none !important;
   overflow-x: auto;
 }
+
+
+/* Dark Full: let the independent African artwork register through the main
+   authenticated content surfaces. This changes only paint alpha; dimensions,
+   spacing, borders, text and interaction states are preserved. */
+html[data-theme="dark"][data-performance="full"] body:not(.tizibane-call-active) .app-layout {
+  --tz-performance-surface: rgba(25, 35, 68, .72);
+  --tz-performance-surface-raised: rgba(32, 44, 80, .80);
+}
+html[data-theme="dark"][data-performance="full"] body:not(.tizibane-call-active) .app-layout :is(
+  .welcome,.story-card,.story-card-heading,.story-viewer-heading,
+  .feed-heading,.feature-activity-feed,.feature-activity-row,
+  .feature-activity-icon,.reference-community-cta,.reference-story-empty
+) {
+  background: rgba(25, 35, 68, .72) !important;
+  background-image: none !important;
+  border-color: rgba(166, 179, 235, .28) !important;
+}
