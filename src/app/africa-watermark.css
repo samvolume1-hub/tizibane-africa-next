@@ -1,38 +1,37 @@
 /* Large, static TIZIBANE African-pattern artwork across authenticated app surfaces.
    Welcome/Login have no .app-layout; active Jitsi calls are explicitly excluded. */
 html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout {
-  background-color: #f3e8ed !important;
-  background-image:
-    linear-gradient(rgba(255, 248, 250, .95), rgba(255, 248, 250, .95)),
-    url("/images/TIZIBANE%20mian%20background.jpg") !important;
-  background-repeat: no-repeat, no-repeat !important;
-  background-position: center center, center center !important;
-  background-size: cover, cover !important;
-  background-attachment: fixed, fixed !important;
+  position: relative;
+  isolation: isolate;
+  background-color: #fff8fa !important;
 }
 html[data-theme="dark"]:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout {
-  background-color: #110d17 !important;
-  background-image:
-    linear-gradient(rgba(12, 10, 18, .95), rgba(12, 10, 18, .95)),
-    url("/images/TIZIBANE%20mian%20background.jpg") !important;
+  background-color: #0c0a12 !important;
 }
 
-/* Dark Full only: the previous 90% tint left too little contrast for the
-   African pattern to register against the navy page. Reveal 18% of the
-   existing artwork while retaining a dark glass-like base. Ultra Lite stays
-   at its established 95% tint; compact-screen layout and call exclusions remain. */
-html[data-theme="dark"][data-performance="full"] body:not(.tizibane-call-active) .app-layout {
-  background-image:
-    linear-gradient(rgba(12, 10, 18, .82), rgba(12, 10, 18, .82)),
-    url("/images/TIZIBANE%20mian%20background.jpg") !important;
+/* Independent artwork layer: it is not part of the page tint/gradient stack.
+   The layer sits behind page content, never intercepts input, and scrolls with
+   the authenticated workspace so compact-phone positioning remains unchanged. */
+html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  min-height: 100%;
+  pointer-events: none;
+  background: url("/images/TIZIBANE%20mian%20background.jpg") center center / cover no-repeat;
+  opacity: .05;
 }
+html[data-theme="dark"][data-performance="full"] body:not(.tizibane-call-active) .app-layout::before {
+  opacity: .32;
+}
+
+/* Keep the image treatment independent from page surfaces. The Dark Full
+   visibility level is applied to the dedicated artwork layer above; this rule
+   is intentionally not repeated as a gradient over the image. */
 @media (max-width: 820px) {
-  html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout {
-    background-attachment: scroll, scroll !important;
-    background-position: center center, center center !important;
-  }
-  html[data-theme="dark"]:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout {
-    background-attachment: scroll, scroll !important;
+  html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout::before {
+    background-position: center center;
   }
 }
 .tizibane-shell-brand-mark {

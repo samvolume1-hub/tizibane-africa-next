@@ -100,3 +100,20 @@
 :global(html[data-theme="dark"]) .storyDetails summary:focus-visible,
 :global(html[data-theme="dark"]) .storyDetails li a:focus-visible,
 :global(html[data-theme="dark"]) .readButton:focus-visible { outline-color:#c6b1f3; }
+
+
+/* Dark Full only: translucent feed surfaces let the independent app watermark
+   remain visible without changing card geometry, type, or interaction styling. */
+:global(html[data-theme="dark"][data-performance="full"]) .page {
+  --notice-surface: linear-gradient(145deg,rgba(54,68,132,.70),rgba(35,48,105,.72) 58%,rgba(49,39,105,.72));
+}
+:global(html[data-theme="dark"][data-performance="full"]) .filters {
+  background: rgba(26,37,88,.52);
+}
+:global(html[data-theme="dark"][data-performance="full"]) .digest {
+  background: linear-gradient(135deg,rgba(58,72,139,.54),rgba(45,54,121,.58));
+}
+:global(html[data-theme="dark"][data-performance="full"]) .topicChips span,
+:global(html[data-theme="dark"][data-performance="full"]) .storyDetails li {
+  background: rgba(24,34,82,.38);
+}
