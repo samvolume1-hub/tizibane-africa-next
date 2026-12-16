@@ -123,8 +123,10 @@ test("the large African-pattern background and purple T identity are used throug
   assert.ok(navigation.includes("/images/tizibane-app-icon-192.png"));
   assert.doesNotMatch(navigation, /tizibane-africa-community\.webp/);
   assert.ok(africaWatermarkCss.includes("/images/TIZIBANE%20mian%20background.jpg"));
-  assert.ok(africaWatermarkCss.includes("background-size: cover, cover"));
-  assert.ok(africaWatermarkCss.includes("background-position: center center, center center"));
+  assert.match(africaWatermarkCss, /\.app-layout::before\s*\{[\s\S]*?background:\s*url\(["']\/images\/TIZIBANE%20mian%20background\.jpg["']\)\s+center center\s*\/\s*cover\s+no-repeat/);
+  assert.match(africaWatermarkCss, /\.app-layout::before\s*\{[\s\S]*?pointer-events:\s*none/);
+  assert.match(africaWatermarkCss, /\.app-layout::before\s*\{[\s\S]*?opacity:\s*\.05/);
+  assert.match(africaWatermarkCss, /html\[data-theme="dark"\]\[data-performance="full"\][\s\S]*?\.app-layout::before\s*\{[^}]*opacity:\s*\.32/);
   assert.ok(africaWatermarkCss.includes('html[data-theme="dark"]'));
   assert.ok(africaWatermarkCss.includes('data-performance="full"'));
   assert.ok(africaWatermarkCss.includes('data-performance="lite"'));
@@ -156,10 +158,11 @@ test("the large background remains the final app-shell layer after theme and per
   assert.ok(watermarkImport > layout.lastIndexOf('import "./content-button-system.css"'));
   assert.ok(appearanceImport > watermarkImport);
   assert.equal(layout.indexOf('import "./africa-watermark.css"'), watermarkImport);
-  assert.match(africaWatermarkCss, /background-size: cover, cover !important/);
-  assert.match(africaWatermarkCss, /url\("\/images\/TIZIBANE%20mian%20background\.jpg"\) !important/);
-  assert.match(africaWatermarkCss, /rgba\(255, 248, 250, \.95\)/);
-  assert.match(africaWatermarkCss, /rgba\(12, 10, 18, \.95\)/);
+  assert.match(africaWatermarkCss, /\.app-layout\s*\{[^}]*position:\s*relative/);
+  assert.match(africaWatermarkCss, /\.app-layout\s*\{[^}]*isolation:\s*isolate/);
+  assert.match(africaWatermarkCss, /\.app-layout::before\s*\{[\s\S]*?background:[^;]*\/\s*cover\s+no-repeat/);
+  assert.match(africaWatermarkCss, /\.app-layout::before\s*\{[\s\S]*?z-index:\s*-1/);
+  assert.match(africaWatermarkCss, /\.app-layout::before\s*\{[\s\S]*?pointer-events:\s*none/);
   assert.match(africaWatermarkCss, /@media \(max-width: 820px\)/);
   assert.doesNotMatch(performanceCss, /Keep the single static TIZIBANE T artwork watermark/);
 });
