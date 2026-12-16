@@ -117,10 +117,3 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
   filter: drop-shadow(0 0 3px rgba(255, 203, 91, .52));
 }
 
-
-/* Separated black 3D backing: the negative spread leaves a visible gap,
-   while the 2px lateral and 7px downward offset exposes the lower plate. */
-body .app-layout:has(> .tizibane-shell-topbar) :is(.tizibane-shell-performance, .tizibane-shell-theme) {
-  filter: none;
-  box-shadow: 2px 7px 0 -2px #050507, 0 8px 8px rgba(0, 0, 0, .32) !important;
-}
