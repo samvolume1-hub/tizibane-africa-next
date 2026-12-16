@@ -16,6 +16,14 @@ html[data-theme="dark"]:is([data-performance="full"],[data-performance="lite"]) 
     linear-gradient(rgba(12, 10, 18, .95), rgba(12, 10, 18, .95)),
     url("/images/TIZIBANE%20mian%20background.jpg") !important;
 }
+
+/* Full Performance only: ease the dark tint slightly so the Africa watermark
+   remains visible without changing the established Ultra Lite treatment. */
+html[data-theme="dark"][data-performance="full"] body:not(.tizibane-call-active) .app-layout {
+  background-image:
+    linear-gradient(rgba(12, 10, 18, .90), rgba(12, 10, 18, .90)),
+    url("/images/TIZIBANE%20mian%20background.jpg") !important;
+}
 @media (max-width: 820px) {
   html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout {
     background-attachment: scroll, scroll !important;
