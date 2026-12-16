@@ -644,9 +644,12 @@ body .app-layout .tizibane-sidebar .tizibane-profile-destination {
   border-radius: 12px !important;
 }
 body .app-layout .tizibane-sidebar .tizibane-create-post {
-  min-height: 44px !important;
-  border-radius: 12px !important;
-  font: 750 13px/1.2 Inter, sans-serif !important;
+  width: 100% !important;
+  height: 42px !important;
+  min-height: 42px !important;
+  max-height: 42px !important;
+  border-radius: 11px !important;
+  font: 750 12px/1.2 Inter, sans-serif !important;
 }
 
 
