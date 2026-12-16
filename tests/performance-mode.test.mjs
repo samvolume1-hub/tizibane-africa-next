@@ -167,10 +167,11 @@ test("the large background remains the final app-shell layer after theme and per
   assert.doesNotMatch(performanceCss, /Keep the single static TIZIBANE T artwork watermark/);
 });
 
-test("top toolbar switches render the black 3D backing below the button face", () => {
+test("top toolbar switches render a separated black 3D backing below and to the side of each button", () => {
   const toolbarActionsCss = readFileSync(resolve(root, "src/app/responsive-navigation-actions.css"), "utf8");
-  assert.match(toolbarActionsCss, /:is\(\.tizibane-shell-performance, \.tizibane-shell-theme\)\s*\{[\s\S]*?box-shadow:\s*3px 3px 0 #050507/);
-  assert.match(toolbarActionsCss, /box-shadow:\s*3px 3px 0 #050507,\s*0 3px 5px rgba\(0, 0, 0, \.28\) !important/);
+  assert.match(toolbarActionsCss, /:is\(\.tizibane-shell-performance, \.tizibane-shell-theme\)\s*\{[\s\S]*?box-shadow:\s*2px 7px 0 -2px #050507/);
+  assert.match(toolbarActionsCss, /box-shadow:\s*2px 7px 0 -2px #050507,\s*0 8px 8px rgba\(0, 0, 0, \.32\) !important/);
   assert.match(toolbarActionsCss, /filter:\s*none/);
+  assert.match(toolbarActionsCss, /negative spread leaves a visible gap/);
   assert.doesNotMatch(toolbarActionsCss, /\.tizibane-shell-performance, \.tizibane-shell-theme\)::before/);
 });
