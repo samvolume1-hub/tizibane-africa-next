@@ -16,7 +16,7 @@ html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: -1;
   min-height: 100%;
   pointer-events: none;
   background: url("/images/TIZIBANE%20mian%20background.jpg") center center / cover no-repeat;
@@ -24,10 +24,6 @@ html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-
 }
 html[data-theme="dark"][data-performance="full"] body:not(.tizibane-call-active) .app-layout::before {
   opacity: .32;
-}
-html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout > * {
-  position: relative;
-  z-index: 1;
 }
 
 /* Keep the image treatment independent from page surfaces. The Dark Full
