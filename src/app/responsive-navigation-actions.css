@@ -100,3 +100,19 @@ body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-more-label {
     transition: none !important;
   }
 }
+
+
+/* Lightweight colour accents for the two persistent toolbar controls.
+   SVG strokes use fixed colours; the glow is a small static shadow, not animation. */
+body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-performance-icon {
+  filter: drop-shadow(0 0 2px rgba(65, 155, 246, .38));
+}
+body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-theme-icon {
+  filter: drop-shadow(0 0 2px rgba(244, 181, 62, .42));
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-performance-icon {
+  filter: drop-shadow(0 0 3px rgba(91, 177, 255, .48));
+}
+html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-theme-icon {
+  filter: drop-shadow(0 0 3px rgba(255, 203, 91, .52));
+}
