@@ -3728,3 +3728,57 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
     align-self: stretch !important;
   }
 }
+
+/* Theme switch icon only: keep the control surface and all other header controls unchanged. */
+body .app-layout .tizibane-shell-actions .tizibane-shell-theme > svg {
+  color: #000 !important;
+  stroke: #000 !important;
+}
+
+
+
+/* Mobile/tablet glass compositing guard.
+   Keep the approved translucent fills, gradients, borders and shadows; cap only
+   backdrop sampling on compact touch devices to avoid repeatedly blurring large
+   moving surfaces during scroll. Desktop rendering is deliberately unchanged. */
+@media (max-width: 1366px) and (pointer: coarse) {
+  body .app-layout :is(
+    .post-card,.composer,.home-composer,.profile-editor,.person-card,.notification-card,
+    .conversation-card,.conversation-heading,.group-card,.event-card,.empty-state,
+    .module-section,.module,.theme-settings-card,.people-search-panel,.request-row,
+    .spotlight-audit-card,.feature-admin-item,.reference-stories-strip,.reference-right-rail,
+    .reference-rail-card,.social-profile-editor,.stories-intro,.stories-create-panel,
+    .immersive-story-card,.social-profile-stats,.messages-titlebar,.messages-workspace,
+    .messages-sidebar,.messages-chat-pane,.messages-selected-heading,.messages-chat-placeholder,
+    .messages-start-hero,.messages-list-empty,.premium-hero,.premium-audience-card,
+    .premium-individual-card,.premium-package,.premium-process,.premium-bottom-cta,
+    .premium-product-card,.premium-empty-market,.premium-admin-heading,.premium-admin-form,
+    .premium-admin-list,.premium-admin-item,.premium-admin-shortcut,.reference-profile-card,
+    .reference-community-cta,.reference-story-empty,.reference-topbar,.reference-search,
+    .tizibane-shell-topbar,.tizibane-sidebar,.tizibane-mobile-bar,.tizibane-mobile-more-panel,
+    aside[aria-label="TIZIBANE navigation"],.sidebar
+  ) {
+    -webkit-backdrop-filter: blur(7px) saturate(148%) !important;
+    backdrop-filter: blur(7px) saturate(148%) !important;
+  }
+
+  html[data-theme="dark"] body .app-layout :is(
+    .post-card,.composer,.home-composer,.profile-editor,.person-card,.notification-card,
+    .conversation-card,.conversation-heading,.group-card,.event-card,.empty-state,
+    .module-section,.module,.theme-settings-card,.people-search-panel,.request-row,
+    .spotlight-audit-card,.feature-admin-item,.reference-stories-strip,.reference-right-rail,
+    .reference-rail-card,.social-profile-editor,.stories-intro,.stories-create-panel,
+    .immersive-story-card,.social-profile-stats,.messages-titlebar,.messages-workspace,
+    .messages-sidebar,.messages-chat-pane,.messages-selected-heading,.messages-chat-placeholder,
+    .messages-start-hero,.messages-list-empty,.premium-hero,.premium-audience-card,
+    .premium-individual-card,.premium-package,.premium-process,.premium-bottom-cta,
+    .premium-product-card,.premium-empty-market,.premium-admin-heading,.premium-admin-form,
+    .premium-admin-list,.premium-admin-item,.premium-admin-shortcut,.reference-profile-card,
+    .reference-community-cta,.reference-story-empty,.reference-topbar,.reference-search,
+    .tizibane-shell-topbar,.tizibane-sidebar,.tizibane-mobile-bar,.tizibane-mobile-more-panel,
+    aside[aria-label="TIZIBANE navigation"],.sidebar
+  ) {
+    -webkit-backdrop-filter: blur(8px) saturate(158%) !important;
+    backdrop-filter: blur(8px) saturate(158%) !important;
+  }
+}
