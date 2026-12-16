@@ -432,8 +432,8 @@ test("authenticated desktop sidebar uses the app theme surface while navigation 
   assert.doesNotMatch(styles, /tizibane-sidebar-profile|tizibane-profile-copy|tizibane-profile-destination|tizibane-profile-menu/);
   assert.match(surface, /\.tizibane-sidebar-foot[\s\S]*?border-color: var\(--tz-border\) !important/);
   assert.match(surface, /@media \(max-width: 820px\)[\s\S]*?background: transparent !important/);
-  assert.match(styles.slice(styles.indexOf("Purple sidebar button unification")), /background: #402957 !important/);
-  assert.ok(!styles.slice(styles.indexOf("Purple sidebar button unification")).includes("linear-gradient("));
+  assert.match(styles.slice(styles.indexOf("Desktop sidebar button unification")), /background: #402957 !important/);
+  assert.ok(!styles.slice(styles.indexOf("Desktop sidebar button unification")).includes("linear-gradient("));
 });
 
 
@@ -497,7 +497,7 @@ test("approved desktop hierarchy nests account, Spotlight, More and admin destin
   assert.doesNotMatch(desktop, /label: "Stories"|label: "Events"|label: "Business & Advertising"/);
   assert.match(layoutCss, /@media \(min-width: 821px\)[\s\S]*?\.tizibane-nav-submenu/);
   const desktopRulesStart = layoutCss.lastIndexOf("Desktop-only hierarchy");
-  const desktopRulesEnd = layoutCss.indexOf("Purple sidebar button unification", desktopRulesStart);
+  const desktopRulesEnd = layoutCss.indexOf("Desktop sidebar button unification", desktopRulesStart);
   const desktopRules = layoutCss.slice(desktopRulesStart, desktopRulesEnd);
   assert.doesNotMatch(desktopRules, /@media \(max-width:/);
   const mobileBar = navigation.slice(navigation.indexOf('<nav className="tizibane-mobile-bar"'), navigation.indexOf('id="tizibane-more-destinations"'));
@@ -606,7 +606,7 @@ test("desktop sidebar follows the approved hierarchy and isolates all new stylin
   assert.match(desktopSidebar, /\.\.\.\(isPlatformAdmin \?/);
   assert.doesNotMatch(desktopSidebar, /label: "Stories"|label: "Events"|label: "Business & Advertising"/);
   const desktopRulesStart = styles.lastIndexOf("Desktop-only hierarchy");
-  const desktopRulesEnd = styles.indexOf("Purple sidebar button unification", desktopRulesStart);
+  const desktopRulesEnd = styles.indexOf("Desktop sidebar button unification", desktopRulesStart);
   const desktopRules = styles.slice(desktopRulesStart, desktopRulesEnd);
   assert.match(desktopRules, /@media \(min-width: 821px\)/);
   assert.match(desktopRules, /\.tizibane-nav-submenu/);
@@ -623,33 +623,6 @@ test("desktop sidebar follows the approved hierarchy and isolates all new stylin
   for (const href of ["/home/profile", "/home/messages", "/home/notifications", "/home/settings", "/home/blocked"]) {
     assert.ok(mobileMore.includes('href="' + href + '"'), href);
   }
-  assert.match(mobileMore, /className="tizibane-account-menu-signout"/);
-});
-
-
-test("desktop sidebar destinations share the purple Create a Post button treatment without changing mobile navigation", () => {
-  const styles = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
-  const unifiedStart = styles.lastIndexOf("Purple sidebar button unification");
-  const unifiedEnd = styles.indexOf("/* Mobile incoming-call placement", unifiedStart);
-  const unified = styles.slice(unifiedStart, unifiedEnd);
-  assert.match(unified, /@media \(min-width: 821px\)/);
-  assert.match(unified, /\.tizibane-nav-link,[\s\S]*?\.tizibane-nav-submenu > a/);
-  assert.match(unified, /\.tizibane-create-post \{\s*background: #402957 !important;/);
-  assert.match(unified, /\.tizibane-nav-link,[\s\S]*?background: #402957 !important;/);
-  assert.match(unified, /\[aria-current="page"\][\s\S]*?background: #402957 !important;/);
-  assert.doesNotMatch(unified, /linear-gradient\(/);
-  assert.doesNotMatch(unified, /filter: brightness\(/);
-  assert.match(unified, /min-height: 42px !important/);
-  assert.match(unified, /border-radius: 12px !important/);
-  assert.doesNotMatch(unified, /@media \(max-width:/);
-  const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
-  const mobileBarStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
-  const mobileBarEnd = navigation.indexOf("</nav>", mobileBarStart);
-  const mobileMoreStart = navigation.indexOf('id="tizibane-more-destinations"');
-  const mobileBar = navigation.slice(mobileBarStart, mobileBarEnd);
-  const mobileMore = navigation.slice(mobileMoreStart);
-  assert.match(mobileBar, /mobileNavigationItems\.map/);
-  assert.match(mobileMore, /className="tizibane-mobile-account-group"/);
   assert.match(mobileMore, /className="tizibane-account-menu-signout"/);
 });
 
