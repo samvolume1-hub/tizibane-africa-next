@@ -3566,26 +3566,32 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
 }
 
 
-/* Purple sidebar button unification — desktop only.
-   Match every destination to the existing Create a Post action; mobile navigation
-   and the mobile More panel intentionally retain their original treatment. */
+/* Desktop sidebar button unification.
+   Every left-rail action, including Create a Post and disclosure triggers, shares
+   one width, height, spacing, typography, icon alignment and raised treatment.
+   Active/hover states change emphasis only; they never change geometry.
+   Mobile navigation is intentionally untouched. */
 @media (min-width: 821px) {
-  body .app-layout > .tizibane-sidebar .tizibane-create-post {
-    background: #402957 !important;
-  }
-
+  body .app-layout > .tizibane-sidebar .tizibane-create-post,
   body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link,
   body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a {
+    box-sizing: border-box !important;
     display: flex !important;
+    flex: 0 0 42px !important;
+    align-self: stretch !important;
     width: 100% !important;
+    max-width: 100% !important;
     min-width: 0 !important;
+    height: 42px !important;
     min-height: 42px !important;
+    max-height: 42px !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    gap: 10px !important;
+    gap: 9px !important;
+    margin: 0 !important;
     padding: 0 12px !important;
     border: 1px solid rgba(255,255,255,.5) !important;
-    border-radius: 12px !important;
+    border-radius: 11px !important;
     color: #fff !important;
     -webkit-text-fill-color: #fff !important;
     background: #402957 !important;
@@ -3594,38 +3600,80 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
     text-align: left !important;
     text-decoration: none !important;
     text-shadow: none !important;
-    transition: transform .16s ease, box-shadow .16s ease, filter .16s ease !important;
+    white-space: nowrap !important;
+    transition: transform .16s ease, box-shadow .16s ease !important;
   }
 
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link .tizibane-nav-icon,
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a svg {
+  body .app-layout > .tizibane-sidebar .tizibane-create-post {
+    margin-bottom: 8px !important;
+  }
+
+  body .app-layout > .tizibane-sidebar .tizibane-nav-groups {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+  }
+
+  body .app-layout > .tizibane-sidebar .tizibane-nav-groups > .tizibane-nav-disclosure-wrap {
+    flex: 0 0 auto !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  body .app-layout > .tizibane-sidebar .tizibane-nav-disclosure-wrap,
+  body .app-layout > .tizibane-sidebar .tizibane-nav-submenu {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  body .app-layout > .tizibane-sidebar .tizibane-nav-link .tizibane-nav-icon,
+  body .app-layout > .tizibane-sidebar .tizibane-nav-submenu > a svg {
+    flex: 0 0 16px !important;
+    width: 16px !important;
+    height: 16px !important;
     color: #fff !important;
     stroke: currentColor !important;
   }
 
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link:hover,
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link:focus-visible,
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a:hover,
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a:focus-visible {
+  body .app-layout > .tizibane-sidebar .tizibane-nav-link > span:not(.tizibane-nav-chevron),
+  body .app-layout > .tizibane-sidebar .tizibane-nav-submenu > a > span {
+    min-width: 0 !important;
     color: #fff !important;
     -webkit-text-fill-color: #fff !important;
-    filter: none !important;
+  }
+
+  body .app-layout > .tizibane-sidebar .tizibane-nav-chevron {
+    margin-left: auto !important;
+    color: #fff !important;
+    opacity: .95 !important;
+  }
+
+  body .app-layout > .tizibane-sidebar .tizibane-create-post:hover,
+  body .app-layout > .tizibane-sidebar .tizibane-nav-link:hover,
+  body .app-layout > .tizibane-sidebar .tizibane-nav-link:focus-visible,
+  body .app-layout > .tizibane-sidebar .tizibane-nav-submenu > a:hover,
+  body .app-layout > .tizibane-sidebar .tizibane-nav-submenu > a:focus-visible {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
     transform: translateY(-1px) !important;
     box-shadow: 0 8px 16px rgba(111, 68, 122, .25), 0 1px 0 rgba(255,255,255,.28) inset !important;
     outline-offset: 2px !important;
   }
 
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link[aria-current="page"],
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a[aria-current="page"] {
+  body .app-layout > .tizibane-sidebar .tizibane-nav-link[aria-current="page"],
+  body .app-layout > .tizibane-sidebar .tizibane-nav-submenu > a[aria-current="page"] {
     border-color: rgba(255,255,255,.82) !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
     background: #402957 !important;
     box-shadow: 0 6px 15px rgba(92, 48, 105, .30), 0 1px 0 rgba(255,255,255,.24) inset !important;
-  }
-
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-chevron {
-    margin-left: auto !important;
-    color: #fff !important;
-    opacity: .95 !important;
   }
 }
 
@@ -3662,146 +3710,21 @@ html[data-theme="dark"] body .app-layout .tizibane-account-menu-signout .tiziban
   }
 }
 
-/* Final desktop sidebar sizing correction: match Create a Post exactly,
-   but let every destination hug its own content instead of filling the rail.
-   Kept above the mobile breakpoint; no mobile controls are selected here. */
-@media (min-width: 821px) {
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link,
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a {
-    display: inline-flex !important;
-    flex: 0 0 auto !important;
-    align-self: flex-start !important;
-    justify-self: start !important;
-    width: fit-content !important;
-    max-width: calc(100% - 2px) !important;
-    min-width: 0 !important;
-    min-height: 42px !important;
-    height: auto !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    gap: 7px !important;
-    padding: 0 12px !important;
-    border: 1px solid rgba(255,255,255,.5) !important;
-    border-radius: 11px !important;
-    color: #fff !important;
-    -webkit-text-fill-color: #fff !important;
-    background: #402957 !important;
-    box-shadow: 0 9px 19px rgba(111, 68, 122, .22), 0 1px 0 rgba(255,255,255,.22) inset !important;
-    font: 750 12px/1.2 Inter, sans-serif !important;
-    text-align: left !important;
-    text-decoration: none !important;
-    text-shadow: none !important;
-    white-space: nowrap !important;
-    transition: transform .16s ease, box-shadow .16s ease, filter .16s ease !important;
-  }
-
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link > *,
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a > * {
-    color: #fff !important;
-    -webkit-text-fill-color: #fff !important;
-  }
-
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link .tizibane-nav-icon,
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a svg {
-    flex: 0 0 16px !important;
-    width: 16px !important;
-    height: 16px !important;
-    color: #fff !important;
-    stroke: currentColor !important;
-  }
-
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link:hover,
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link:focus-visible,
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a:hover,
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a:focus-visible {
-    color: #fff !important;
-    -webkit-text-fill-color: #fff !important;
-    filter: none !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 12px 24px rgba(111,68,122,.28), 0 1px 0 rgba(255,255,255,.28) inset !important;
-    outline-offset: 2px !important;
-  }
-
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-link[aria-current="page"],
-  body .app-layout > .tizibane-sidebar .tizibane-nav-groups .tizibane-nav-submenu > a[aria-current="page"] {
-    border-color: rgba(255,255,255,.5) !important;
-    color: #fff !important;
-    -webkit-text-fill-color: #fff !important;
-    background: #402957 !important;
-    box-shadow: 0 9px 19px rgba(111, 68, 122, .22), 0 1px 0 rgba(255,255,255,.22) inset !important;
-  }
-}
-
-/* Desktop sidebar breathing room: distribute the seven primary destinations
-   down the available rail instead of stacking them at the top. The footer stays
-   anchored below the flexible navigation region. On short screens, the nav
-   keeps its natural content height and scrolls rather than compressing items.
-   Mobile navigation is intentionally untouched. */
+/* Desktop sidebar breathing room and equal-width rail.
+   All direct destinations and disclosure wrappers stretch to the same rail width.
+   The footer remains separate; mobile navigation is intentionally untouched. */
 @media (min-width: 821px) {
   body .app-layout > .tizibane-sidebar .tizibane-nav-groups {
     display: flex !important;
     flex-direction: column !important;
     justify-content: flex-start !important;
-    align-items: flex-start !important;
+    align-items: stretch !important;
     gap: 8px !important;
   }
 
   body .app-layout > .tizibane-sidebar .tizibane-nav-groups > * {
     flex: 0 0 auto !important;
-  }
-}
-
-
-/* Theme switch icon only: keep the control surface and all other header controls unchanged. */
-body .app-layout .tizibane-shell-actions .tizibane-shell-theme > svg {
-  color: #000 !important;
-  stroke: #000 !important;
-}
-
-
-
-/* Mobile/tablet glass compositing guard.
-   Keep the approved translucent fills, gradients, borders and shadows; cap only
-   backdrop sampling on compact touch devices to avoid repeatedly blurring large
-   moving surfaces during scroll. Desktop rendering is deliberately unchanged. */
-@media (max-width: 1366px) and (pointer: coarse) {
-  body .app-layout :is(
-    .post-card,.composer,.home-composer,.profile-editor,.person-card,.notification-card,
-    .conversation-card,.conversation-heading,.group-card,.event-card,.empty-state,
-    .module-section,.module,.theme-settings-card,.people-search-panel,.request-row,
-    .spotlight-audit-card,.feature-admin-item,.reference-stories-strip,.reference-right-rail,
-    .reference-rail-card,.social-profile-editor,.stories-intro,.stories-create-panel,
-    .immersive-story-card,.social-profile-stats,.messages-titlebar,.messages-workspace,
-    .messages-sidebar,.messages-chat-pane,.messages-selected-heading,.messages-chat-placeholder,
-    .messages-start-hero,.messages-list-empty,.premium-hero,.premium-audience-card,
-    .premium-individual-card,.premium-package,.premium-process,.premium-bottom-cta,
-    .premium-product-card,.premium-empty-market,.premium-admin-heading,.premium-admin-form,
-    .premium-admin-list,.premium-admin-item,.premium-admin-shortcut,.reference-profile-card,
-    .reference-community-cta,.reference-story-empty,.reference-topbar,.reference-search,
-    .tizibane-shell-topbar,.tizibane-sidebar,.tizibane-mobile-bar,.tizibane-mobile-more-panel,
-    aside[aria-label="TIZIBANE navigation"],.sidebar
-  ) {
-    -webkit-backdrop-filter: blur(7px) saturate(148%) !important;
-    backdrop-filter: blur(7px) saturate(148%) !important;
-  }
-
-  html[data-theme="dark"] body .app-layout :is(
-    .post-card,.composer,.home-composer,.profile-editor,.person-card,.notification-card,
-    .conversation-card,.conversation-heading,.group-card,.event-card,.empty-state,
-    .module-section,.module,.theme-settings-card,.people-search-panel,.request-row,
-    .spotlight-audit-card,.feature-admin-item,.reference-stories-strip,.reference-right-rail,
-    .reference-rail-card,.social-profile-editor,.stories-intro,.stories-create-panel,
-    .immersive-story-card,.social-profile-stats,.messages-titlebar,.messages-workspace,
-    .messages-sidebar,.messages-chat-pane,.messages-selected-heading,.messages-chat-placeholder,
-    .messages-start-hero,.messages-list-empty,.premium-hero,.premium-audience-card,
-    .premium-individual-card,.premium-package,.premium-process,.premium-bottom-cta,
-    .premium-product-card,.premium-empty-market,.premium-admin-heading,.premium-admin-form,
-    .premium-admin-list,.premium-admin-item,.premium-admin-shortcut,.reference-profile-card,
-    .reference-community-cta,.reference-story-empty,.reference-topbar,.reference-search,
-    .tizibane-shell-topbar,.tizibane-sidebar,.tizibane-mobile-bar,.tizibane-mobile-more-panel,
-    aside[aria-label="TIZIBANE navigation"],.sidebar
-  ) {
-    -webkit-backdrop-filter: blur(8px) saturate(158%) !important;
-    backdrop-filter: blur(8px) saturate(158%) !important;
+    width: 100% !important;
+    align-self: stretch !important;
   }
 }
