@@ -29,12 +29,6 @@ html:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-
   position: relative;
   z-index: 1;
 }
-html[data-theme="dark"]:is([data-performance="full"],[data-performance="lite"]) body:not(.tizibane-call-active) .app-layout {
-  background-color: #110d17 !important;
-  background-image:
-    linear-gradient(rgba(12, 10, 18, .95), rgba(12, 10, 18, .95)),
-    url("/images/TIZIBANE%20mian%20background.jpg") !important;
-}
 
 /* Keep the image treatment independent from page surfaces. The Dark Full
    visibility level is applied to the dedicated artwork layer above; this rule
