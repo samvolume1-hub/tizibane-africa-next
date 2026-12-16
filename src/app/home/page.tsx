@@ -433,11 +433,11 @@ export default async function Home({
                 kind: "suggested" as const,
               })),
             ]} shortcuts={[
-              { href: "/home/connect", label: "SPOTLIGHT", symbol: "✦", detail: "Stories & topics" },
-              { href: "/home/people", label: "EXPLORE", symbol: "⌕", detail: "People & ideas" },
-              { href: "/home/premium", label: "BUSINESS", symbol: "◇", detail: "Business hub" },
-              { href: "/home/groups", label: "GROUPS", symbol: "◎", detail: "Find your people" },
-              { href: "/home/events", label: "FUNZONE", symbol: "✧", detail: "Things to do" },
+              { href: "/home/connect", label: "SPOTLIGHT", icon: "spotlight", detail: "Stories & topics" },
+              { href: "/home/people", label: "EXPLORE", icon: "explore", detail: "People & ideas" },
+              { href: "/home/premium", label: "BUSINESS", icon: "business", detail: "Business hub" },
+              { href: "/home/groups", label: "GROUPS", icon: "groups", detail: "Find your people" },
+              { href: "/home/events", label: "FUNZONE", icon: "funzone", detail: "Things to do" },
             ]} />
           </section>
           <div className="reference-home-columns">
