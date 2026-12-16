@@ -6,6 +6,18 @@ const home = await readFile(new URL("../src/app/home/page.tsx", import.meta.url)
 const rail = await readFile(new URL("../src/components/member-discovery-rail.tsx", import.meta.url), "utf8");
 const railStyles = await readFile(new URL("../src/components/member-discovery-rail.module.css", import.meta.url), "utf8");
 const dashboardStyles = await readFile(new URL("../src/app/home/bolt-dashboard.module.css", import.meta.url), "utf8");
+const performanceStyles = await readFile(new URL("../src/app/performance-mode.css", import.meta.url), "utf8");
+
+test("Full and Lite retain global effect suppression while allowing only marked Discover circle shadows", () => {
+  assert.match(performanceStyles, /data-performance="full"\],\[data-performance="lite"\]\) body:not\(\.tizibane-call-active\) \.app-layout \*:not\(\.tz-discover-shadow\)[\s\S]*?box-shadow: none !important/);
+  assert.match(performanceStyles, /\.app-layout \*::before,[\s\S]*?\.app-layout \*::after \{\s*box-shadow: none !important/);
+  assert.match(performanceStyles, /backdrop-filter: none !important/);
+  assert.match(performanceStyles, /filter: none !important/);
+  assert.match(performanceStyles, /animation: none !important/);
+  assert.match(rail, /className=\{`\$\{styles\.avatar\} tz-discover-shadow`\}/);
+  assert.match(rail, /className=\{`\$\{styles\.shortcutIcon\} tz-discover-shadow`\}/);
+  assert.equal((rail.match(/tz-discover-shadow/g) ?? []).length, 2, "Only member avatars and shortcut circles may bypass the shadow reset");
+});
 
 test("Home Feed discovers the newest eligible members using existing profile visibility RLS", () => {
   assert.match(home, /\.gte\("created_at", new Date\(Date\.now\(\) - 14 \* 24 \* 60 \* 60 \* 1000\)/);

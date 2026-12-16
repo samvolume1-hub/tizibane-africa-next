@@ -21,7 +21,7 @@ function DiscoveryAvatar({ member }: { member: DiscoveryMember }) {
   const showPhoto = Boolean(member.avatarUrl) && !imageFailed;
 
   return (
-    <span className={styles.avatar}>
+    <span className={`${styles.avatar} tz-discover-shadow`}>
       {showPhoto ? (
         <img
           src={member.avatarUrl!}
@@ -119,7 +119,7 @@ export function MemberDiscoveryRail({ members, shortcuts = [] }: { members: Disc
         ))}
         {shortcuts.map((item) => (
           <Link className={styles.shortcut} href={item.href} key={item.label} aria-label={item.label + ": " + item.detail} title={item.detail}>
-            <span className={styles.shortcutIcon}><ShortcutIcon name={item.icon} /></span>
+            <span className={`${styles.shortcutIcon} tz-discover-shadow`}><ShortcutIcon name={item.icon} /></span>
             <span className={styles.shortcutLabel}>{item.label}</span>
           </Link>
         ))}
