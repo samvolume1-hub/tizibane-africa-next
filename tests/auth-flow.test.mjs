@@ -119,8 +119,9 @@ test("login and registration authentication controls retain readable contrast af
   assert.ok(authStyleImport > responsiveNavigationImport);
   assert.ok(authStyleImport < contentButtonImport);
   const cssImports = layout.trim().split(/\r?\n/).filter((line) => line.startsWith('import "./') && line.endsWith('.css";'));
-  assert.equal(cssImports.at(-2), 'import "./africa-watermark.css";');
-  assert.equal(cssImports.at(-1), 'import "./appearance-control-polish.css";');
+  assert.equal(cssImports.at(-3), 'import "./africa-watermark.css";');
+  assert.equal(cssImports.at(-2), 'import "./appearance-control-polish.css";');
+  assert.equal(cssImports.at(-1), 'import "./component-style-ownership.css";');
   assert.match(authStyles, /\.auth-wrap \.auth-card form > button\.btn-primary/);
   assert.match(authStyles, /linear-gradient\(135deg, #80558f 0%, #684276 54%, #50315f 100%\)/);
   assert.match(authStyles, /-webkit-text-fill-color: #ffffff !important/);

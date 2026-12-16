@@ -24,6 +24,8 @@ import "./content-button-system.css";
 // narrowly scoped Appearance selector layer without touching the shared app shell.
 import "./africa-watermark.css";
 import "./appearance-control-polish.css";
+// Final cascade owner for component-level layout contracts; keep this last.
+import "./component-style-ownership.css";
 import { NotificationSoundListener } from "@/components/notification-sound-listener";
 import { DropdownMenuPlacement } from "@/components/dropdown-menu-placement";
 
