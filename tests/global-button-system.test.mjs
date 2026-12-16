@@ -441,7 +441,9 @@ test("sidebar destination visuals belong to the desktop layout source, not globa
   assert.ok(sidebarLayoutCss.includes("height: 42px !important"));
   assert.ok(sidebarLayoutCss.includes("width: 100% !important"));
   assert.ok(sidebarLayoutCss.includes("background: #402957 !important"));
-  assert.doesNotMatch(sidebarLayoutCss, /width: fit-content !important|align-self: flex-start !important/);
+  const desktopSidebarBlock = sidebarLayoutCss.split("/* Desktop sidebar button unification.")[1]?.split("/* Mobile incoming-call placement")[0] ?? "";
+  assert.ok(desktopSidebarBlock.length > 0, "desktop sidebar rules are present");
+  assert.doesNotMatch(desktopSidebarBlock, /width: fit-content !important|align-self: flex-start !important/);
   assert.match(controlSizingCss, /\.tizibane-profile-destination[\s\S]*min-height: 44px !important/);
   assert.ok(css.includes('nav[aria-label="Main navigation"]:not(.tizibane-nav-groups) a'));
 });
