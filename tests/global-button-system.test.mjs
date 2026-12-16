@@ -434,14 +434,17 @@ test("selected-state styling excludes destructive controls on the same element",
 });
 
 
-test("sidebar destination visuals belong to the purple-glass layout source, not global sizing", () => {
+test("sidebar destination visuals belong to the desktop layout source, not global sizing", () => {
   const sidebarLayoutCss = readFileSync(resolve(root, "src/app/reference-layout.css"), "utf8");
   assert.doesNotMatch(controlSizingCss, /\.tizibane-nav-link/);
-  assert.ok(sidebarLayoutCss.includes("Purple sidebar button unification"));
-  assert.ok(sidebarLayoutCss.includes("Final desktop sidebar sizing correction"));
-  assert.ok(sidebarLayoutCss.includes("linear-gradient(110deg, #9b66a3, #75447f)"));
+  assert.ok(sidebarLayoutCss.includes("Desktop sidebar button unification"));
+  assert.ok(sidebarLayoutCss.includes("height: 42px !important"));
+  assert.ok(sidebarLayoutCss.includes("width: 100% !important"));
+  assert.ok(sidebarLayoutCss.includes("background: #402957 !important"));
+  const desktopSidebarBlock = sidebarLayoutCss.split("/* Desktop sidebar button unification.")[1]?.split("/* Mobile incoming-call placement")[0] ?? "";
+  assert.ok(desktopSidebarBlock.length > 0, "desktop sidebar rules are present");
+  assert.doesNotMatch(desktopSidebarBlock, /width: fit-content !important|align-self: flex-start !important/);
   assert.match(controlSizingCss, /\.tizibane-profile-destination[\s\S]*min-height: 44px !important/);
-  assert.match(controlSizingCss, /\.tizibane-create-post[\s\S]*min-height: 44px !important/);
   assert.ok(css.includes('nav[aria-label="Main navigation"]:not(.tizibane-nav-groups) a'));
 });
 
