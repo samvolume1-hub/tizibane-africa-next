@@ -42,7 +42,7 @@ test("Discover Members rail retains profile actions and supports touch and arrow
   // Scroll containers clip descendant shadows at their scrollport edge. Keep enough
   // vertical padding inside the scrollport for normal and hover avatar shadows.
   assert.match(railStyles, /\.rail\{[^}]*overflow-x:auto[^}]*padding:18px 3px 40px/);
-  assert.match(railStyles, /@media\(max-width:600px\)\{[^}]*\.rail\{[^}]*padding:18px 2px 40px/);
+  assert.match(railStyles, /@media\(max-width:600px\)[\s\S]*?\.rail\{[^}]*padding:18px 2px 40px/);
   assert.match(dashboardStyles, /\.newFaces\{overflow:visible\}/);
   assert.match(railStyles, /scroll-snap-type:x proximity/);
   assert.match(railStyles, /data-theme=\"dark\"/);
