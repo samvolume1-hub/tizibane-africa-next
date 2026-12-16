@@ -175,6 +175,8 @@ test("Light and Dark toolbar button source styles own the separated black 3D bac
   const toolbarActionsCss = readFileSync(resolve(root, "src/app/responsive-navigation-actions.css"), "utf8");
   assert.match(referenceCss, /body \.app-layout \.tizibane-shell-topbar \.tizibane-shell-theme\s*\{[^}]*box-shadow:\s*3px 8px 0 -3px #050507,\s*0 10px 12px rgba\(0,0,0,\.32\),\s*0 1px 0 rgba\(255,255,255,\.86\) inset !important/s);
   assert.match(referenceCss, /html\[data-theme="dark"\] body \.app-layout \.tizibane-shell-topbar \.tizibane-shell-theme\s*\{[^}]*box-shadow:\s*3px 8px 0 -3px #050507,\s*0 10px 12px rgba\(0,0,0,\.38\),\s*0 1px 0 rgba\(255,255,255,\.18\) inset !important/s);
+  assert.match(performanceCss, /body \.app-layout \.tizibane-shell-performance\[data-performance-mode="full"\][\s\S]*?box-shadow:\s*3px 8px 0 -3px #050507/);
+  assert.match(performanceCss, /html\[data-theme="dark"\] body \.app-layout \.tizibane-shell-performance\[data-performance-mode="full"\][\s\S]*?box-shadow:\s*3px 8px 0 -3px #050507/);
   assert.match(performanceCss, /body \.app-layout \.tizibane-shell-performance\[data-performance-mode="lite"\][\s\S]*?box-shadow:\s*3px 8px 0 -3px #050507/);
   assert.match(performanceCss, /html\[data-theme="dark"\] body \.app-layout \.tizibane-shell-performance\[data-performance-mode="lite"\][\s\S]*?box-shadow:\s*3px 8px 0 -3px #050507/);
   assert.doesNotMatch(performanceCss, /tizibane-shell-performance\[data-performance-mode="lite"\][^}]*box-shadow:\s*none\s*!important/);
