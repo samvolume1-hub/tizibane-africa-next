@@ -62,8 +62,8 @@ test("Discover More keeps all five routes, avatar-sized circles and colourful il
   assert.match(railStyles, /\.shortcutIcon\{[^}]*width:84px;height:84px/);
   assert.match(railStyles, /\.shortcutIcon\{[^}]*box-shadow:0 8px 18px/);
   assert.match(railStyles, /\.shortcut:hover \.shortcutIcon\{[^}]*box-shadow:0 11px 23px/);
-  assert.match(railStyles, /data-theme="dark"\) \.shortcutIcon\{[^}]*box-shadow:0 9px 21px/);
-  assert.match(railStyles, /data-theme="dark"\) \.shortcut:hover \.shortcutIcon\{[^}]*box-shadow:0 12px 26px/);
+  assert.match(railStyles, /data-theme="dark"\]\) \.shortcutIcon\{[^}]*box-shadow:0 9px 21px/);
+  assert.match(railStyles, /data-theme="dark"\]\) \.shortcut:hover \.shortcutIcon\{[^}]*box-shadow:0 12px 26px/);
   assert.match(railStyles, /\.avatar\{width:92px;height:92px\}/);
   assert.match(railStyles, /\.shortcutIcon\{width:92px;height:92px\}/);
   assert.match(railStyles, /\.shortcutGlyph\{display:block;width:48px;height:48px/);
