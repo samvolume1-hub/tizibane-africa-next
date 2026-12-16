@@ -16,8 +16,7 @@ test("authenticated app renders one independent African artwork layer", () => {
   assert.equal((watermarkCss.match(/url\("\/images\/TIZIBANE%20mian%20background\.jpg"\)/g) ?? []).length, 1);
   assert.match(watermarkCss, /\.app-layout::before[\s\S]*?position: absolute/);
   assert.match(watermarkCss, /\.app-layout::before[\s\S]*?pointer-events: none/);
-  assert.match(watermarkCss, /\.app-layout > \*[\s\S]*?z-index: 1/);
-  assert.match(watermarkCss, /body:not\(\.tizibane-call-active\) \.app-layout/);
+  assert.match(watermarkCss, /\.app-layout::before[\\s\\S]*?z-index: -1/);\n  assert.match(watermarkCss, /body:not\(\.tizibane-call-active\) \.app-layout/);
   assert.match(watermarkCss, /data-performance="full"/);
   assert.match(watermarkCss, /data-performance="lite"/);
 });
