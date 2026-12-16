@@ -1,0 +1,137 @@
+/* TIZIBANE component style ownership registry.
+   This file is the sole final authority for desktop left-rail control geometry.
+   Earlier legacy selectors may remain for other layouts, but this file is loaded
+   last and owns the rendered desktop sidebar controls. Do not add sidebar sizing
+   overrides elsewhere; update this contract and its regression test together. */
+
+@media (min-width: 821px) {
+  body .app-layout > aside.tizibane-sidebar {
+    --tz-sidebar-control-height: 42px;
+    --tz-sidebar-control-radius: 11px;
+    --tz-sidebar-control-gap: 9px;
+    --tz-sidebar-control-inline-padding: 12px;
+    --tz-sidebar-control-font: 750 12px/1.2 Inter, sans-serif;
+    --tz-sidebar-control-bg: #402957;
+    --tz-sidebar-control-text: #fff;
+    --tz-sidebar-control-border: rgba(255,255,255,.5);
+    --tz-sidebar-control-shadow: 0 5px 12px rgba(111,68,122,.18), 0 1px 0 rgba(255,255,255,.22) inset;
+  }
+
+  body .app-layout > aside.tizibane-sidebar .tizibane-create-post,
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-groups > .tizibane-nav-link,
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-groups > .tizibane-nav-disclosure-wrap > .tizibane-nav-link,
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-submenu > a {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex: 0 0 var(--tz-sidebar-control-height) !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: var(--tz-sidebar-control-height) !important;
+    min-height: var(--tz-sidebar-control-height) !important;
+    max-height: var(--tz-sidebar-control-height) !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: var(--tz-sidebar-control-gap) !important;
+    margin: 0 !important;
+    padding: 0 var(--tz-sidebar-control-inline-padding) !important;
+    border: 1px solid var(--tz-sidebar-control-border) !important;
+    border-radius: var(--tz-sidebar-control-radius) !important;
+    color: var(--tz-sidebar-control-text) !important;
+    -webkit-text-fill-color: var(--tz-sidebar-control-text) !important;
+    background: var(--tz-sidebar-control-bg) !important;
+    box-shadow: var(--tz-sidebar-control-shadow) !important;
+    font: var(--tz-sidebar-control-font) !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    text-shadow: none !important;
+    white-space: nowrap !important;
+    transform: none;
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease !important;
+  }
+
+  body .app-layout > aside.tizibane-sidebar .tizibane-create-post {
+    margin-bottom: 8px !important;
+  }
+
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-groups {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+  }
+
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-groups > *,
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-disclosure-wrap,
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-submenu {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    align-self: stretch !important;
+  }
+
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-disclosure-wrap,
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-submenu {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+  }
+
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-icon,
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-submenu > a svg {
+    box-sizing: border-box !important;
+    flex: 0 0 16px !important;
+    width: 16px !important;
+    height: 16px !important;
+    color: var(--tz-sidebar-control-text) !important;
+    stroke: currentColor !important;
+  }
+
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-link > span:not(.tizibane-nav-chevron),
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-submenu > a > span {
+    min-width: 0 !important;
+    color: var(--tz-sidebar-control-text) !important;
+    -webkit-text-fill-color: var(--tz-sidebar-control-text) !important;
+  }
+
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-chevron {
+    margin-left: auto !important;
+    color: var(--tz-sidebar-control-text) !important;
+    opacity: .95 !important;
+  }
+
+  body .app-layout > aside.tizibane-sidebar .tizibane-create-post:hover,
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-link:hover,
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-link:focus-visible,
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-submenu > a:hover,
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-submenu > a:focus-visible {
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 8px 16px rgba(111,68,122,.25), 0 1px 0 rgba(255,255,255,.28) inset !important;
+    outline-offset: 2px !important;
+  }
+
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-link[aria-current="page"],
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-submenu > a[aria-current="page"] {
+    border-color: rgba(255,255,255,.82) !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    background: #402957 !important;
+    box-shadow: 0 6px 15px rgba(92,48,105,.30), 0 1px 0 rgba(255,255,255,.24) inset !important;
+  }
+}
+
+@media (max-width: 820px) {
+  body .app-layout > aside.tizibane-sidebar .tizibane-create-post,
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-groups,
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-link,
+  body .app-layout > aside.tizibane-sidebar .tizibane-nav-submenu,
+  body .app-layout > aside.tizibane-sidebar .tizibane-mobile-bar,
+  body .app-layout > aside.tizibane-sidebar .tizibane-mobile-more-panel {
+    /* Explicitly leave the established phone/tablet navigation to its existing owner. */
+  }
+}
