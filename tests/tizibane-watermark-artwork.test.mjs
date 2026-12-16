@@ -15,6 +15,12 @@ test("authenticated app uses one canonical African-pattern image in both themes 
   assert.match(css, /body:not\(\.tizibane-call-active\) \.app-layout/);
 });
 
+test("Dark Full reveals the African watermark while Dark Ultra Lite keeps its established tint", () => {
+  assert.match(css, /html\[data-theme="dark"\]\[data-performance="full"\][\s\S]*?linear-gradient\(rgba\(12, 10, 18, \.82\), rgba\(12, 10, 18, \.82\)\)/);
+  assert.match(css, /html\[data-theme="dark"\]:is\(\[data-performance="full"\],\[data-performance="lite"\]\)[\s\S]*?linear-gradient\(rgba\(12, 10, 18, \.95\), rgba\(12, 10, 18, \.95\)\)/);
+  assert.match(css, /@media \(max-width: 820px\)/);
+});
+
 test("watermark remains static, correctly sized, and excluded from public auth and active calls", () => {
   assert.match(css, /background-repeat: no-repeat/);
   assert.match(css, /background-size: cover, cover/);
