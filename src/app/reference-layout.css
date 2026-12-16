@@ -2716,10 +2716,9 @@ body .app-layout .tizibane-shell-topbar .tizibane-shell-theme {
     linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,.10) 58%),
     linear-gradient(145deg, #e5d8f2, #bba5d8 62%, #9b82bf) !important;
   box-shadow:
-    0 4px 0 rgba(76, 53, 106, .17),
-    0 7px 15px rgba(64, 43, 91, .17),
-    0 1px 0 rgba(255,255,255,.82) inset,
-    0 -1px 0 rgba(74, 50, 105, .12) inset !important;
+    3px 8px 0 -3px #050507,
+    0 10px 12px rgba(0,0,0,.32),
+    0 1px 0 rgba(255,255,255,.86) inset !important;
   opacity: 1 !important;
 }
 
@@ -2752,10 +2751,9 @@ html[data-theme="dark"] body .app-layout .tizibane-shell-topbar .tizibane-shell-
     linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,.05) 56%),
     linear-gradient(145deg, #a68bcf, #755b9f 58%, #594579) !important;
   box-shadow:
-    0 5px 0 rgba(20,14,42,.30),
-    0 8px 17px rgba(0,0,0,.30),
-    0 1px 0 rgba(255,255,255,.42) inset,
-    0 -2px 0 rgba(39,26,65,.20) inset !important;
+    3px 8px 0 -3px #050507,
+    0 10px 12px rgba(0,0,0,.38),
+    0 1px 0 rgba(255,255,255,.18) inset !important;
 }
 
 html[data-theme="dark"] body .app-layout .tizibane-shell-topbar .tizibane-shell-theme:hover,
