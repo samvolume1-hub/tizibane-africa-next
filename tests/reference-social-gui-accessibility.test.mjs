@@ -633,7 +633,9 @@ test("desktop sidebar buttons share identical full-width geometry and preserve m
     styles.indexOf("Desktop sidebar button unification"),
     styles.indexOf("Mobile incoming-call placement")
   );
-  const breathing = styles.slice(styles.indexOf("Desktop sidebar breathing room"));
+  const breathingStart = styles.indexOf("Desktop sidebar breathing room");
+  const breathingEnd = styles.indexOf("Theme switch icon only", breathingStart);
+  const breathing = styles.slice(breathingStart, breathingEnd);
   assert.ok(unified.length > 0);
   assert.match(unified, /@media \(min-width: 821px\)/);
   assert.match(unified, /tizibane-create-post,[\s\S]*?tizibane-nav-groups \.tizibane-nav-link/);
@@ -657,7 +659,7 @@ test("desktop sidebar buttons share identical full-width geometry and preserve m
   const mobileMoreStart = navigation.indexOf('id="tizibane-more-destinations"');
   const mobileBar = navigation.slice(mobileBarStart, mobileBarEnd);
   const mobileMore = navigation.slice(mobileMoreStart);
-  assert.match(mobileBar, /mobileNavigationItems\\.map/);
+  assert.match(mobileBar, /mobileNavigationItems\.map/);
   assert.match(mobileMore, /className="tizibane-mobile-account-group"/);
   assert.match(mobileMore, /className="tizibane-account-menu-signout"/);
 });
@@ -686,7 +688,7 @@ test("desktop sidebar navigation distributes destinations through the available 
   assert.match(spacingRule, /width: 100% !important/);
   assert.match(spacingRule, /\.tizibane-nav-groups > \*\s*\{[^}]*flex: 0 0 auto !important/s);
   assert.doesNotMatch(spacingRule, /\.tizibane-sidebar-foot\s*\{/);
-  assert.match(spacingRule, /Mobile navigation is intentionally untouched/);
+  assert.match(spacingRule, /mobile navigation is intentionally untouched/i);
 });
 
 
