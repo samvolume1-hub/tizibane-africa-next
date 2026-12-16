@@ -662,21 +662,21 @@ test("desktop sidebar buttons share identical full-width geometry and preserve m
   );
   const breathing = styles.slice(styles.indexOf("Desktop sidebar breathing room"));
   assert.ok(unified.length > 0);
-  assert.match(unified, /@media \\(min-width: 821px\\)/);
-  assert.match(unified, /tizibane-create-post,[\\s\\S]*?tizibane-nav-groups \\.tizibane-nav-link/);
+  assert.match(unified, /@media \(min-width: 821px\)/);
+  assert.match(unified, /tizibane-create-post,[\s\S]*?tizibane-nav-groups \.tizibane-nav-link/);
   assert.match(unified, /width: 100% !important/);
   assert.match(unified, /height: 42px !important/);
   assert.match(unified, /flex: 0 0 42px !important/);
   assert.match(unified, /border-radius: 11px !important/);
   assert.match(unified, /padding: 0 12px !important/);
-  assert.match(unified, /font: 750 12px\\/1\\.2 Inter, sans-serif !important/);
+  assert.match(unified, /font: 750 12px\/1\.2 Inter, sans-serif !important/);
   assert.match(unified, /background: #402957 !important/);
   assert.match(unified, /align-items: stretch !important/);
   assert.match(unified, /gap: 8px !important/);
   assert.doesNotMatch(unified, /width: fit-content !important|align-self: flex-start !important/);
   assert.match(breathing, /align-items: stretch !important/);
   assert.match(breathing, /width: 100% !important/);
-  assert.doesNotMatch(breathing, /@media \\(max-width:/);
+  assert.doesNotMatch(breathing, /@media \(max-width:/);
 
   const navigation = readFileSync(resolve(root, "src/components/community-navigation.tsx"), "utf8");
   const mobileBarStart = navigation.indexOf('<nav className="tizibane-mobile-bar"');
