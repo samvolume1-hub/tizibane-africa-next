@@ -118,11 +118,23 @@ html[data-theme="dark"] body .app-layout:has(> .tizibane-shell-topbar) .tizibane
 }
 
 
-/* Subtle 3D backing plates for the two persistent top-toolbar switches.
-   The offset black edge reads as a raised shadow plate without changing
-   control dimensions, spacing, icon colours, or interaction behaviour. */
-body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-performance,
-body .app-layout:has(> .tizibane-shell-topbar) .tizibane-shell-theme {
-  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .76))
-          drop-shadow(0 2px 4px rgba(0, 0, 0, .22));
+/* Real raised backing plates for the two persistent top-toolbar switches.
+   The pseudo-element is a separate near-black surface behind each control;
+   the button box, icon colours, labels, and toggle behaviour stay unchanged. */
+body .app-layout:has(> .tizibane-shell-topbar) :is(.tizibane-shell-performance, .tizibane-shell-theme) {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  filter: none;
+}
+body .app-layout:has(> .tizibane-shell-topbar) :is(.tizibane-shell-performance, .tizibane-shell-theme)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(145deg, #17171b 0%, #050507 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .28);
+  transform: translate(3px, 3px);
+  pointer-events: none;
 }

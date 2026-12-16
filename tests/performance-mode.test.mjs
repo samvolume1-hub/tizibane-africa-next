@@ -166,3 +166,14 @@ test("the large background remains the final app-shell layer after theme and per
   assert.match(africaWatermarkCss, /@media \(max-width: 820px\)/);
   assert.doesNotMatch(performanceCss, /Keep the single static TIZIBANE T artwork watermark/);
 });
+
+test("top toolbar switches use a separate offset black backing plate, not an icon-following filter", () => {
+  const toolbarActionsCss = readFileSync(resolve(root, "src/app/responsive-navigation-actions.css"), "utf8");
+  assert.match(toolbarActionsCss, /:is\(\.tizibane-shell-performance, \.tizibane-shell-theme\)::before/);
+  assert.match(toolbarActionsCss, /background:\s*linear-gradient\(145deg,\s*#17171b\s+0%,\s*#050507\s+100%\)/);
+  assert.match(toolbarActionsCss, /transform:\s*translate\(3px,\s*3px\)/);
+  assert.match(toolbarActionsCss, /border-radius:\s*inherit/);
+  assert.match(toolbarActionsCss, /isolation:\s*isolate/);
+  assert.match(toolbarActionsCss, /filter:\s*none/);
+  assert.match(toolbarActionsCss, /pointer-events:\s*none/);
+});
