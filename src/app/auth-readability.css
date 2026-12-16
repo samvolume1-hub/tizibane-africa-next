@@ -133,3 +133,11 @@
   filter: saturate(.82);
   cursor: wait;
 }
+
+/* Signup success: correct only the low-contrast label on the bottom resend link. */
+.auth-wrap .auth-card.signup-success-card > .signup-success-button,
+.auth-wrap .auth-card.signup-success-card > .signup-success-button:hover,
+.auth-wrap .auth-card.signup-success-card > .signup-success-button:focus-visible {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
