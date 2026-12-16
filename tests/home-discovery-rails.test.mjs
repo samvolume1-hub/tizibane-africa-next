@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 const home = await readFile(new URL("../src/app/home/page.tsx", import.meta.url), "utf8");
 const rail = await readFile(new URL("../src/components/member-discovery-rail.tsx", import.meta.url), "utf8");
 const railStyles = await readFile(new URL("../src/components/member-discovery-rail.module.css", import.meta.url), "utf8");
+const dashboardStyles = await readFile(new URL("../src/app/home/bolt-dashboard.module.css", import.meta.url), "utf8");
 
 test("Home Feed discovers the newest eligible members using existing profile visibility RLS", () => {
   assert.match(home, /\.gte\("created_at", new Date\(Date\.now\(\) - 14 \* 24 \* 60 \* 60 \* 1000\)/);
@@ -38,6 +39,11 @@ test("Discover Members rail retains profile actions and supports touch and arrow
   assert.match(railStyles, /\.member:hover \.avatar\{[^}]*box-shadow:0 11px 23px/);
   assert.match(railStyles, /data-theme="dark"\]\) \.avatar\{[^}]*box-shadow:0 9px 21px/);
   assert.match(railStyles, /data-theme="dark"\]\) \.member:hover \.avatar\{[^}]*box-shadow:0 12px 26px/);
+  // Scroll containers clip descendant shadows at their scrollport edge. Keep enough
+  // vertical padding inside the scrollport for normal and hover avatar shadows.
+  assert.match(railStyles, /\.rail\{[^}]*overflow-x:auto[^}]*padding:18px 3px 40px/);
+  assert.match(railStyles, /@media\(max-width:600px\)[\s\S]*?\.rail\{[^}]*padding:18px 2px 40px/);
+  assert.match(dashboardStyles, /\.newFaces\{overflow:visible\}/);
   assert.match(railStyles, /scroll-snap-type:x proximity/);
   assert.match(railStyles, /data-theme=\"dark\"/);
   assert.match(railStyles, /prefers-reduced-motion:reduce/);
