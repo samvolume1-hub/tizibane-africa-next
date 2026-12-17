@@ -29,3 +29,8 @@ Before enabling anonymous sign-ins in production, configure Supabase CAPTCHA / C
 5. Promote the migration and application PR only after those checks pass.
 
 The migration does not change Welcome/Login pages, disable RLS, expose service-role credentials, or change existing member policies. It adds restrictive policies that exclude anonymous identities from direct table and Storage access; the dedicated private functions return only destination-approved fields.
+
+## Registration and sign-in transition
+
+- Signing in with an existing account replaces the anonymous session with the normal authenticated session.
+- Creating an account first signs out the temporary anonymous identity, then uses the existing email/password signup and confirmation flow. Welcome and Login screens are unchanged.
