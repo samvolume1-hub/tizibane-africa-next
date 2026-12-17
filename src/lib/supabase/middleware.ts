@@ -8,6 +8,7 @@ export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
   const { url, key } = getSupabaseConfig();
   const requestPath = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
+  const isProtectedPath = requestPath === "/home" || requestPath.startsWith("/home/") || requestPath === "/spotlight" || requestPath.startsWith("/spotlight/") || requestPath === "/api" || requestPath.startsWith("/api/");
   const supabase = createServerClient(url, key, {
     global: { fetch: supabaseFetch },
     cookies: {
@@ -31,7 +32,7 @@ export async function updateSession(request: NextRequest) {
     const hasSupabaseAuthCookie = request.cookies.getAll().some(({ name }) =>
       /^sb-.+-auth-token(?:\.\d+)?$/.test(name),
     );
-    if (claimsError && hasSupabaseAuthCookie && (requestPath === "/api" || requestPath.startsWith("/api/"))) {
+    if (claimsError && hasSupabaseAuthCookie && isProtectedPath) {
       return withRefreshedCookies(NextResponse.json(
         { error: "The session could not be verified. Please retry." },
         { status: 503 },
@@ -86,7 +87,7 @@ export async function updateSession(request: NextRequest) {
     const hasSupabaseAuthCookie = request.cookies.getAll().some(({ name }) =>
       /^sb-.+-auth-token(?:\.\d+)?$/.test(name),
     );
-    if (hasSupabaseAuthCookie && (requestPath === "/api" || requestPath.startsWith("/api/"))) {
+    if (hasSupabaseAuthCookie && isProtectedPath) {
       return withRefreshedCookies(NextResponse.json(
         { error: "The session could not be verified. Please retry." },
         { status: 503 },
