@@ -40,8 +40,15 @@ export async function GET(request: NextRequest) {
       },
     });
 
-    const { data: { user }, error: userError } = await supabase.auth.getUser();
-    if (userError) return guestRedirect(request, "unavailable");
+    const { data: { session }, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError) return guestRedirect(request, "unavailable");
+
+    let user = session?.user ?? null;
+    if (user) {
+      const { data: verified, error: verifyError } = await supabase.auth.getUser();
+      if (verifyError || !verified.user) return guestRedirect(request, "unavailable");
+      user = verified.user;
+    }
 
     // Existing permanent members go straight to the real destination.
     if (user && !user.is_anonymous) return response;
@@ -60,9 +67,7 @@ export async function GET(request: NextRequest) {
     );
 
     if (bindingError || !boundDestination) return guestRedirect(request, "unavailable");
-    if (boundDestination !== destination) {
-      return guestRedirect(request, `session-bound&destination=${encodeURIComponent(boundDestination)}`);
-    }
+    if (boundDestination !== destination) return guestRedirect(request, "session-bound");
 
     return response;
   } catch {
