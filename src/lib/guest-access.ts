@@ -45,7 +45,7 @@ export type GuestDestination = keyof typeof GUEST_DESTINATIONS;
 
 export const GUEST_ROUTE_DESTINATIONS: Record<string, GuestDestination> = Object.fromEntries(
   Object.entries(GUEST_DESTINATIONS).map(([destination, config]) => [config.route, destination]),
-) as Record<string, GuestDestination>;
+ ) as unknown as Record<string, GuestDestination>;
 
 export function isGuestDestination(value: string): value is GuestDestination {
   return Object.prototype.hasOwnProperty.call(GUEST_DESTINATIONS, value);
