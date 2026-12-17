@@ -94,7 +94,8 @@ test("Hero carousel removes letterbox bars and navigation controls while keeping
   assert.match(styles, /object-fit:\s*cover/);
   assert.doesNotMatch(styles, /\.controls|\.dots/);
   assert.match(component, /CLICK TO EXPLORE ROYALTY MUSIC HUB/);
-  assert.match(styles, /background:\s*rgba\(118,\s*85,\s*143,\s*\.6\)/);
+  assert.match(styles, /background:\s*#d8c7f2/i);
+  assert.doesNotMatch(styles, /background:\s*rgba\(118,\s*85,\s*143,/i);
   assert.match(styles, /font:\s*850 9px\/1\.2 Inter, Arial, sans-serif/);
   assert.match(styles, /color:\s*#211727/);
 });
@@ -110,4 +111,14 @@ test("Home Hero stacks copy, T emblem and Royalty carousel without overlap on ph
   assert.match(mobile, /\.royaltyBrandMark\s*\{[^}]*order:\s*2/s);
   assert.match(mobile, /\.royaltyPromoArt\s*\{[^}]*order:\s*3/s);
   assert.match(mobile, /\.royaltyPromoArt\s*\{[^}]*margin:\s*0 auto/s);
+});
+
+
+test("phone Hero CSS places the emblem before the carousel after desktop positioning rules", async () => {
+  const styles = await read("../src/app/home/bolt-dashboard.module.css");
+  const finalMobile = styles.slice(styles.lastIndexOf("@media (max-width: 680px)"));
+  assert.match(finalMobile, /\.royaltyBrandMark\s*\{[^}]*position:\s*relative/s);
+  assert.match(finalMobile, /\.royaltyBrandMark\s*\{[^}]*order:\s*2/s);
+  assert.match(finalMobile, /\.royaltyPromoArt\s*\{[^}]*order:\s*3/s);
+  assert.match(finalMobile, /\.royaltyBrandMark\s*\{[^}]*transform:\s*none/s);
 });
