@@ -34,7 +34,7 @@ Before guest entry can work in the hosted project:
 4. Enable **Anonymous Sign-Ins** in Supabase Dashboard → Authentication → Sign In / Providers → Anonymous Sign-Ins.
 5. Review Supabase anonymous sign-in rate limits.
 
-The guest-start page renders Turnstile only for visitors who need a new anonymous identity. Existing anonymous sessions do not need to solve the challenge again. In production, the server action fails closed and does not create a new anonymous identity unless the public site key is configured. Do not enable Supabase CAPTCHA until the matching Render site key and Supabase secret are configured.
+The guest-start page renders Turnstile only for visitors who need a new anonymous identity. Existing anonymous sessions do not need to solve the challenge again. In production, the server action fails closed and does not create a new anonymous identity unless the public site key is configured. Keep Anonymous Sign-Ins disabled until the matching Render site key and Supabase secret are configured and Supabase Auth CAPTCHA verification is enabled.
 
 Supabase anonymous users use the `authenticated` Postgres role, so the restrictive policies in the migration are mandatory.
 
