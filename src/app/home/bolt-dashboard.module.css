@@ -554,3 +554,42 @@
   z-index: 2;
 }
 
+
+
+/* Final mobile ordering override: keep the T emblem in normal flow above the carousel. */
+@media (max-width: 680px) {
+  .royaltyBrandMark {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    order: 2;
+    flex: 0 0 auto;
+    width: clamp(92px, 25vw, 118px);
+    height: auto;
+    margin: 0 auto;
+    transform: none;
+    opacity: .94;
+  }
+
+  .royaltyBrandMark img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+
+  .royaltyPromoArt {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    order: 3;
+    width: min(100%, 250px);
+    margin: 0 auto;
+    transform: none;
+  }
+}

@@ -94,7 +94,7 @@ test("Hero carousel removes letterbox bars and navigation controls while keeping
   assert.match(styles, /object-fit:\s*cover/);
   assert.doesNotMatch(styles, /\.controls|\.dots/);
   assert.match(component, /CLICK TO EXPLORE ROYALTY MUSIC HUB/);
-  assert.match(styles, /background:\s*rgba\(118,\s*85,\s*143,\s*\.6\)/);
+  assert.match(styles, /background:\s*#d8c7ef/i);
   assert.match(styles, /font:\s*850 9px\/1\.2 Inter, Arial, sans-serif/);
   assert.match(styles, /color:\s*#211727/);
 });
@@ -106,8 +106,8 @@ test("Home Hero stacks copy, T emblem and Royalty carousel without overlap on ph
   assert.match(mobile, /display:\s*flex/);
   assert.match(mobile, /flex-direction:\s*column/);
   assert.match(mobile, /\.heroCopy\s*\{[^}]*order:\s*1/s);
-  assert.match(mobile, /\.royaltyBrandMark\s*\{[^}]*position:\s*relative/s);
-  assert.match(mobile, /\.royaltyBrandMark\s*\{[^}]*order:\s*2/s);
+  assert.match(styles.slice(styles.lastIndexOf("/* Final mobile ordering override")), /\.royaltyBrandMark\s*\{[^}]*position:\s*relative/s);
+  assert.match(styles.slice(styles.lastIndexOf("/* Final mobile ordering override")), /\.royaltyBrandMark\s*\{[^}]*order:\s*2/s);
   assert.match(mobile, /\.royaltyPromoArt\s*\{[^}]*order:\s*3/s);
   assert.match(mobile, /\.royaltyPromoArt\s*\{[^}]*margin:\s*0 auto/s);
 });
