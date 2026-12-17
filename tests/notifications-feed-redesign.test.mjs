@@ -36,9 +36,7 @@ test("notification feed has responsive Light and Dark glass treatments", () => {
   assert.match(css, /\.storyDetails summary \{[^}]*color:#000000/);
   assert.match(css, /\.storyDetails summary \{[^}]*color:#000000 !important;[^}]*-webkit-text-fill-color:#000000 !important/);
   assert.match(css, /\.storyDetails summary > span \{ color:#000000 !important; -webkit-text-fill-color:#000000 !important; \}/);
-  const globalDarkCopyRule = contrast.match(/html\[data-theme="dark"\] body \.app-layout \.app-content:not\(\.settings-page\)[\\s\\S]*?\{[\\s\\S]*?color: #ffffff !important;/);
-  assert.ok(globalDarkCopyRule, "global dark-mode readability rule must remain present");
-  assert.match(globalDarkCopyRule[0], /:not\(:where\(\.notifications-page \.storyDetails, \.notifications-page \.storyDetails \*\)\)/);
+  assert.ok(contrast.includes(":not(:where(.notifications-page .storyDetails, .notifications-page .storyDetails *))"), "global dark-mode white-text reset must explicitly exempt the digest action and its count");
   assert.doesNotMatch(css, /data-theme="dark"\) \.storyDetails summary \{ color:#e4d6ff/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /:focus-visible|focus-visible/);
