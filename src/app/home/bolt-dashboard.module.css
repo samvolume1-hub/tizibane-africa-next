@@ -6,9 +6,9 @@
   position: relative;
   isolation: isolate;
   display: block;
-  min-height: 198px;
-  margin: 14px 0 20px;
-  padding: 20px clamp(20px, 3vw, 34px);
+  min-height: 100px;
+  margin: 7px 0 10px;
+  padding: 9px clamp(16px, 2vw, 24px);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, .82);
   border-radius: 22px;
@@ -52,7 +52,7 @@
   top: 50%;
   left: 50%;
   right: auto;
-  width: clamp(320px, 34vw, 380px);
+  width: clamp(190px, 22vw, 230px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -76,10 +76,10 @@
 }
 
 .heroTitle {
-  margin: 0 0 8px;
+  margin: 0 0 3px;
   color: var(--tz-text);
   font-family: "Lora", Georgia, serif;
-  font-size: clamp(25px, 2.7vw, 36px);
+  font-size: clamp(19px, 2vw, 25px);
   font-weight: 700;
   letter-spacing: -.045em;
   line-height: 1.12;
@@ -94,17 +94,17 @@
   max-width: 460px;
   margin: 0;
   color: var(--tz-muted);
-  font-size: 12px;
-  line-height: 1.6;
+  font-size: 10px;
+  line-height: 1.35;
 }
 
 .heroAction {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  min-height: 38px;
-  margin-top: 12px;
-  padding: 0 15px;
+  min-height: 28px;
+  margin-top: 5px;
+  padding: 0 11px;
   border: 1px solid rgba(255, 255, 255, .46);
   border-radius: 12px;
   color: #fff !important;
@@ -369,8 +369,8 @@
 
 @media (max-width: 900px) {
   .hero {
-    min-height: clamp(154px, 21vw, 190px);
-    padding: 18px 22px;
+    min-height: 92px;
+    padding: 8px 16px;
   }
 
   .heroCopy {
@@ -378,7 +378,7 @@
   }
 
   .royaltyBrandMark {
-    width: clamp(280px, 34vw, 320px);
+    width: clamp(180px, 22vw, 210px);
   }
 
   .metrics {
@@ -388,9 +388,9 @@
 
 @media (max-width: 680px) {
   .hero {
-    min-height: clamp(150px, 25vw, 174px);
-    margin: 12px 0 18px;
-    padding: 17px 16px;
+    min-height: 88px;
+    margin: 6px 0 9px;
+    padding: 7px 12px;
   }
 
   .heroCopy {
@@ -402,26 +402,26 @@
   .heroTitle {
     max-width: 100%;
     margin: 0 0 7px;
-    font-size: clamp(21px, 5.5vw, 28px);
-    line-height: 1.12;
+    font-size: clamp(17px, 4.5vw, 21px);
+    line-height: 1.05;
     overflow-wrap: normal;
   }
 
   .heroDescription {
     max-width: 100%;
-    font-size: 11px;
-    line-height: 1.45;
+    font-size: 9px;
+    line-height: 1.2;
   }
 
   .heroAction {
-    min-height: 34px;
-    margin-top: 9px;
-    padding: 0 12px;
-    font-size: 10px;
+    min-height: 26px;
+    margin-top: 4px;
+    padding: 0 9px;
+    font-size: 9px;
   }
 
   .royaltyBrandMark {
-    width: clamp(230px, 52vw, 270px);
+    width: clamp(160px, 40vw, 190px);
   }
 
   .royaltyBrandMark img {
@@ -445,8 +445,8 @@
 
 @media (max-width: 360px) {
   .hero {
-    min-height: 132px;
-    padding: 14px 12px;
+    min-height: 78px;
+    padding: 6px 9px;
   }
 
   .heroCopy {
@@ -455,17 +455,17 @@
   }
 
   .heroTitle {
-    font-size: 20px;
+    font-size: 16px;
   }
 
   .heroAction {
-    min-height: 32px;
-    padding: 0 10px;
-    font-size: 9px;
+    min-height: 24px;
+    padding: 0 8px;
+    font-size: 8px;
   }
 
   .royaltyBrandMark {
-    width: 220px;
+    width: 150px;
   }
 
   .metric {
