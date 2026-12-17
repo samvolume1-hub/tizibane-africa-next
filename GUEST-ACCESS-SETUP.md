@@ -44,3 +44,7 @@ The migration does not change Welcome/Login pages, disable RLS, expose service-r
 5. Test all five destinations and the negative security cases before merging the Royalty Music Hub gateway.
 
 The GitHub application deployment does not automatically apply the SQL migration or deploy the Edge Function. Those are separate Supabase operations.
+
+## Anonymous account housekeeping
+
+The two-hour application session expiry does not itself delete the Supabase Auth anonymous user. The guest session row is removed when that Auth user is deleted. Monitor anonymous-user growth and periodically review stale anonymous identities for cleanup. For this initial low-cost implementation, do not add a paid scheduler solely for cleanup; use a reviewed maintenance process and retain CAPTCHA / rate limits to reduce abuse.
