@@ -16,7 +16,7 @@ test("Spotlight digests show compact summaries and category counts instead of du
   assert.match(page, /Your Spotlight catch-up is ready/);
   assert.match(page, /digestSummary/);
   assert.match(page, /topicChips/);
-  assert.match(page, /<details className=\{styles\.storyDetails\}>/);
+  assert.match(page, /<details className=\{styles\.storyDetails\} data-contrast="dark-ink">/);
   assert.match(page, /digestPreview\(/);
   assert.match(page, /seen\.has\(key\)/);
   assert.doesNotMatch(page, /<ul style=\{\{display:"grid"/);
@@ -36,7 +36,12 @@ test("notification feed has responsive Light and Dark glass treatments", () => {
   assert.match(css, /\.storyDetails summary \{[^}]*color:#000000/);
   assert.match(css, /\.storyDetails summary \{[^}]*color:#000000 !important;[^}]*-webkit-text-fill-color:#000000 !important/);
   assert.match(css, /\.storyDetails summary > span \{ color:#000000 !important; -webkit-text-fill-color:#000000 !important; \}/);
-  assert.ok(contrast.includes(":not(:where(.notifications-page .storyDetails, .notifications-page .storyDetails *))"), "global dark-mode white-text reset must explicitly exempt the digest action and its count");
+  assert.ok(page.includes('<details className={styles.storyDetails} data-contrast="dark-ink">'), "rendered digest details must expose a stable, unhashed contrast hook");
+  assert.match(contrast, /:not\(:where\(\[data-contrast="dark-ink"\], \[data-contrast="dark-ink"\] \*\)\)/, "global dark-mode reset must exempt the stable hook and every descendant");
+  assert.ok(contrast.includes('html[data-theme="light"] body .app-layout.notifications-page [data-contrast="dark-ink"] > summary,') && contrast.includes('html[data-theme="dark"] body .app-layout.notifications-page [data-contrast="dark-ink"] > summary,'), "stable selector must target the rendered summary in both themes");
+  assert.ok(contrast.includes("color: #000000 !important;") && contrast.includes("-webkit-text-fill-color: #000000 !important;"), "stable selector must force pure-black text fill");
+  assert.ok(contrast.includes('html[data-theme="dark"] body .app-layout.notifications-page [data-contrast="dark-ink"] > summary > span'), "stable hook must explicitly cover the story-count span in Dark Mode");
+  assert.doesNotMatch(contrast, /notifications-page \.storyDetails/, "global stylesheet must not depend on a CSS Module's unhashed local class name");
   assert.doesNotMatch(css, /data-theme="dark"\) \.storyDetails summary \{ color:#e4d6ff/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /:focus-visible|focus-visible/);
