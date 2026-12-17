@@ -7,5 +7,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/home/:path*", "/api/:path*"],
+  matcher: ["/home/:path*", "/api/:path*", "/spotlight/:path*"],
 };
