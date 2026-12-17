@@ -52,7 +52,7 @@
   top: 50%;
   left: 50%;
   right: auto;
-  width: clamp(220px, 28vw, 280px);
+  width: clamp(320px, 34vw, 380px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -378,7 +378,7 @@
   }
 
   .royaltyBrandMark {
-    width: clamp(204px, 27vw, 244px);
+    width: clamp(280px, 34vw, 320px);
   }
 
   .metrics {
@@ -421,7 +421,7 @@
   }
 
   .royaltyBrandMark {
-    width: clamp(174px, 43vw, 214px);
+    width: clamp(230px, 52vw, 270px);
   }
 
   .royaltyBrandMark img {
@@ -465,7 +465,7 @@
   }
 
   .royaltyBrandMark {
-    width: 166px;
+    width: 220px;
   }
 
   .metric {
