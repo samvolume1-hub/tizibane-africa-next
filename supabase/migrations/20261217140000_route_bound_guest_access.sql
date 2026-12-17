@@ -303,6 +303,32 @@ GRANT SELECT (id, title, category, body, image_paths, status, expires_at)
 -- They must not create, edit or delete submissions.
 REVOKE INSERT, UPDATE, DELETE ON public.spotlight_submissions FROM anon;
 
+-- Anonymous roles need no write privileges on application or Storage tables.
+-- Existing RLS policies contain no anonymous write rules; revoke grants as a
+-- second barrier so future policy mistakes cannot enable guest mutations.
+DO $guest_anon_write_privileges$
+DECLARE
+  t record;
+BEGIN
+  FOR t IN
+    SELECT n.nspname AS schema_name, c.relname AS table_name
+    FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    WHERE n.nspname IN ('public', 'storage')
+      AND c.relkind IN ('r', 'p')
+  LOOP
+    EXECUTE pg_catalog.format(
+      'REVOKE INSERT, UPDATE, DELETE ON TABLE %I.%I FROM anon',
+      t.schema_name, t.table_name
+    );
+  END LOOP;
+END;
+$guest_anon_write_privileges$;
+
+-- Bucket metadata is not part of the public guest experience. Public artwork
+-- remains readable only through the existing approved-artwork object policy.
+REVOKE SELECT ON storage.buckets, storage.buckets_analytics FROM anon;
+
 -- Restrictive policies are ANDed with the existing member policies.
 -- Permanent users are unchanged; anonymous users cannot read or mutate base tables.
 do $guest_rls$
@@ -313,8 +339,8 @@ begin
     select n.nspname as schema_name, c.relname as table_name
     from pg_class c
     join pg_namespace n on n.oid = c.relnamespace
-    where n.nspname = 'public'
-      and c.relkind = 'r'
+    where n.nspname in ('public', 'storage')
+      and c.relkind in ('r', 'p')
       and c.relrowsecurity
   loop
     execute pg_catalog.format(
@@ -329,13 +355,7 @@ begin
 end;
 $guest_rls$;
 
--- Guests cannot read, upload, update or delete Storage objects directly.
--- The guest projections intentionally omit private storage paths and images.
-drop policy if exists guest_access_member_only on storage.objects;
-create policy guest_access_member_only on storage.objects
-  as restrictive for all to authenticated
-  using (coalesce((select (auth.jwt() ->> 'is_anonymous')::boolean), false) = false)
-  with check (coalesce((select (auth.jwt() ->> 'is_anonymous')::boolean), false) = false);
+-- The same restrictive member-only policy above also covers every Storage table.
 
 comment on table private.guest_access_sessions is
   'Short-lived route-bound guest sessions. Only private security-definer functions may read or write this table.';
