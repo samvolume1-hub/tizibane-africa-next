@@ -398,19 +398,15 @@ export default async function Home({
             <Link href="/home#post-body" className="tizibane-page-create">＋ <span>Create Post</span></Link>
           </section>
           <section className={dashboardStyles.hero} aria-labelledby="community-hero-title">
+            <span className={dashboardStyles.royaltyBrandMark} aria-hidden="true">
+              <img src="/images/tizibane-golden-t-emblem.svg" alt="" />
+            </span>
             <div className={dashboardStyles.heroCopy}>
               <h2 className={dashboardStyles.heroTitle} id="community-hero-title">Connect and grow.</h2>
               <Link href="/home/people" className={dashboardStyles.heroAction}>Find people <span aria-hidden="true">↗</span></Link>
             </div>
             <div className={`${dashboardStyles.heroArt} ${dashboardStyles.royaltyPromoArt}`}>
               <RoyaltyMusicHubCarousel />
-              <span
-                className={`${dashboardStyles.brandMark} ${dashboardStyles.royaltyBrandMark}`}
-                role="img"
-                aria-label="TIZIBANE brand mark"
-              >
-                T
-              </span>
             </div>
           </section>
           <section className={dashboardStyles.newFaces} aria-labelledby="discover-members-title">

@@ -54,12 +54,16 @@ test("mobile Home Hero restores carousel visibility while preserving the existin
 });
 
 
-test("Home Hero preserves the TIZIBANE brand mark above the carousel", async () => {
+test("Home Hero places the restored oversized golden T emblem at the exact centre", async () => {
   const page = await read("../src/app/home/page.tsx");
   const styles = await read("../src/app/home/bolt-dashboard.module.css");
-  assert.match(page, /TIZIBANE brand mark/);
-  assert.match(page, /dashboardStyles.brandMark/);
-  assert.match(styles, /\.royaltyBrandMark/);
+  const emblem = await read("../public/images/tizibane-golden-t-emblem.svg");
+  assert.match(page, /tizibane-golden-t-emblem\.svg/);
+  assert.match(styles, /\.royaltyBrandMark\s*\{[^}]*top:\s*50%[^}]*left:\s*50%[^}]*translate\(-50%,\s*-50%\)/s);
+  assert.match(styles, /width:\s*clamp\(170px,\s*24vw,\s*226px\)/);
+  assert.match(emblem, /ellipse/);
+  assert.match(emblem, /gold/);
+  assert.match(emblem, /<path/);
 });
 
 test("Home Hero carousel uses a lightweight 200ms pop-up and six-second interval", async () => {
