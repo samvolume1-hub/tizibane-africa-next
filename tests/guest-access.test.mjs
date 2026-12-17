@@ -135,3 +135,14 @@ test("guest Spotlight links are restricted to safe HTTP(S) destinations", async 
   assert.match(component, /parsed\.protocol === "https:" \|\| parsed\.protocol === "http:"/);
   assert.match(component, /const avatarColor = \/\^#\[0-9a-f\]\{3,8\}\$\/i/);
 });
+
+test("existing public Official Spotlight detail page retains only its safe anonymous columns", async () => {
+  const sql = await read("../supabase/migrations/20261217140000_route_bound_guest_access.sql");
+  const officialPage = await read("../src/app/spotlight/official/[id]/page.tsx");
+  assert.match(sql, /REVOKE SELECT, INSERT, UPDATE, DELETE ON public\.spotlight_company_reviews FROM anon/);
+  assert.match(sql, /GRANT SELECT \(id, title, category, body, image_paths, status, expires_at\)/);
+  assert.match(sql, /REVOKE INSERT, UPDATE, DELETE ON public\.spotlight_submissions FROM anon/);
+  assert.match(officialPage, /select\("id,title,category,body,image_paths"\)/);
+  assert.match(officialPage, /eq\("status", "published"\)/);
+  assert.match(officialPage, /expires_at/);
+});
