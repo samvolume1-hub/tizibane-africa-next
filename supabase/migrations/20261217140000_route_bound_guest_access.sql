@@ -321,6 +321,38 @@ BEGIN
 END;
 $guest_anon_privileges$;
 
+-- Remove pre-existing column-level INSERT / UPDATE grants as well; table-level
+-- REVOKE alone does not cancel PostgreSQL column grants.
+DO $guest_anon_column_writes$
+DECLARE
+  t record;
+BEGIN
+  FOR t IN
+    SELECT n.nspname AS schema_name,
+           c.relname AS table_name,
+           string_agg(pg_catalog.quote_ident(a.attname), ', ' ORDER BY a.attnum) AS columns
+    FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    JOIN pg_attribute a ON a.attrelid = c.oid
+    WHERE n.nspname IN ('public', 'storage')
+      AND c.relkind IN ('r', 'p')
+      AND a.attnum > 0
+      AND NOT a.attisdropped
+    GROUP BY n.nspname, c.relname
+  LOOP
+    EXECUTE pg_catalog.format(
+      'REVOKE INSERT (%s) ON TABLE %I.%I FROM anon',
+      t.columns, t.schema_name, t.table_name
+    );
+    EXECUTE pg_catalog.format(
+      'REVOKE UPDATE (%s) ON TABLE %I.%I FROM anon',
+      t.columns, t.schema_name, t.table_name
+    );
+  END LOOP;
+END;
+$guest_anon_column_writes$;
+
+
 GRANT SELECT (id, title, category, body, image_paths, status, expires_at)
   ON public.spotlight_company_reviews TO anon;
 GRANT SELECT (id, category, title, public_url, note, image_paths, created_at, status)
