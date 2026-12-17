@@ -143,7 +143,7 @@ export async function GuestDestinationView({ destination }: { destination: Guest
   return (
     <main className={styles.page}>
       <header className={styles.header}>
-        <Link href="/" className={styles.brand}><Brand /></Link>
+        <Brand className={styles.brand} />
         <span className={styles.guestPill}>READ-ONLY GUEST PREVIEW</span>
       </header>
 
@@ -166,7 +166,7 @@ export async function GuestDestinationView({ destination }: { destination: Guest
         ) : (
           <div className={styles.grid}>
             {rows.map((row, index) => (
-              <GuestCard key={textValue(row.id) || textValue(row.handle) || textValue(row.name) || textValue(row.product_name) || String(index)} destination={destination} row={row} />
+              <GuestCard key={`${textValue(row.id) || textValue(row.handle) || textValue(row.name) || textValue(row.product_name) || "item"}-${index}`} destination={destination} row={row} />
             ))}
           </div>
         )}
