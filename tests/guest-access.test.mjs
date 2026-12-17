@@ -68,6 +68,7 @@ test("guest pages are read-only and lead to the existing registration and login 
   assert.match(component, /Guest access is limited to this destination/);
   assert.match(register, /href="\/signup"/);
   assert.match(register, /href="\/login"/);
+  assert.match(register, /This area is reserved for TIZIBANE members/);
 });
 
 test("the service-role account-management Edge Function rejects anonymous identities", async () => {
