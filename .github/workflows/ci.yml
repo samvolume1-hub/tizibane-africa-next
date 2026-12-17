@@ -145,6 +145,9 @@ jobs:
       - name: Test Royalty Music Hub discovery placements and centered CTAs
         run: npm run test:royalty-promo
 
+      - name: Test route-bound read-only guest access and RLS boundaries
+        run: npm run test:guest-access
+
       - name: Build production app
         run: npm run build
         env:
