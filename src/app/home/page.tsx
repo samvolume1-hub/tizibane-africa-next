@@ -404,6 +404,13 @@ export default async function Home({
             </div>
             <div className={`${dashboardStyles.heroArt} ${dashboardStyles.royaltyPromoArt}`}>
               <RoyaltyMusicHubCarousel />
+              <span
+                className={`${dashboardStyles.brandMark} ${dashboardStyles.royaltyBrandMark}`}
+                role="img"
+                aria-label="TIZIBANE brand mark"
+              >
+                T
+              </span>
             </div>
           </section>
           <section className={dashboardStyles.newFaces} aria-labelledby="discover-members-title">
