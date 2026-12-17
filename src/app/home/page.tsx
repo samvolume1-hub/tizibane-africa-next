@@ -11,7 +11,6 @@ import { ReportControl } from "./report-control";
 import { PendingIconButton } from "@/components/pending-icon-button";
 import { PostReactionPicker } from "@/components/post-reaction-picker";
 import { MemberDiscoveryRail } from "@/components/member-discovery-rail";
-import { RoyaltyMusicHubCarousel } from "@/components/royalty-music-hub-carousel";
 import { CompressedImageForm } from "@/components/compressed-image-form";
 import { PostCaptionField } from "@/components/post-caption-field";
 import styles from "./post-more-menu.module.css";
@@ -404,9 +403,6 @@ export default async function Home({
             <div className={dashboardStyles.heroCopy}>
               <h2 className={dashboardStyles.heroTitle} id="community-hero-title">Connect and grow.</h2>
               <Link href="/home/people" className={dashboardStyles.heroAction}>Find people <span aria-hidden="true">↗</span></Link>
-            </div>
-            <div className={`${dashboardStyles.heroArt} ${dashboardStyles.royaltyPromoArt}`}>
-              <RoyaltyMusicHubCarousel />
             </div>
           </section>
           <section className={dashboardStyles.newFaces} aria-labelledby="discover-members-title">

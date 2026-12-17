@@ -426,8 +426,7 @@
     object-fit: contain;
   }
 
-  .heroArt,
-  .royaltyPromoArt {
+  .heroArt {
     position: relative;
     inset: auto;
     order: 3;
@@ -510,26 +509,6 @@
 @media(prefers-reduced-motion:reduce){.newFaceAvatar,.discoverMoreIcon{transition:none}.newFace:hover .newFaceAvatar,.discoverMoreItem:hover .discoverMoreIcon{transform:none}}
 
 
-/* Royalty Music Hub discovery occupies the existing Home Hero artwork slot only. */
-.royaltyPromoArt {
-  width: min(100%, 270px);
-  aspect-ratio: 1.15;
-  opacity: 1;
-  pointer-events: auto;
-}
-@media (max-width: 680px) {
-  .royaltyPromoArt {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    width: min(100%, 250px);
-    margin: 12px auto 0;
-    opacity: 1;
-    pointer-events: auto;
-  }
-}
-
-
 /* Flat premium T emblem sits at the exact visual centre of the existing Hero. */
 .royaltyBrandMark {
   position: absolute;
@@ -549,8 +528,7 @@
   height: 100%;
   object-fit: contain;
 }
-.heroCopy,
-.royaltyPromoArt {
+.heroCopy {
   z-index: 2;
 }
 
@@ -580,16 +558,5 @@
     object-fit: contain;
   }
 
-  .heroArt,
-  .royaltyPromoArt {
-    position: relative;
-    z-index: 2;
-    inset: auto;
-    order: 3;
-    width: min(100%, 250px);
-    height: auto;
-    aspect-ratio: 1.15;
-    margin: 0 auto;
-    opacity: 1;
-  }
+
 }

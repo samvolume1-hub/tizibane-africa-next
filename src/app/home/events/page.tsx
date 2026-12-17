@@ -4,6 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createEvent, updateAttendance, cancelAttendance } from "../event-actions";
+import { RoyaltyMusicHubCarousel } from "@/components/royalty-music-hub-carousel";
 import { EventManagementMenu } from "./event-management-menu";
 import TimezoneOffsetField from "./timezone-offset-field";
 
@@ -140,6 +141,17 @@ export default async function EventsPage({
           {params.cancelled && <div className="notice" role="status">Your Funzone response has been removed.</div>}
           {params.updated && <div className="notice" role="status">Your Funzone activity has been updated.</div>}
           {params.deleted && <div className="notice" role="status">The Funzone activity has been cancelled.</div>}
+
+          <article className="module-section funzone-featured-post" aria-labelledby="funzone-featured-title">
+            <div className="section-title-row">
+              <div>
+                <span className="eyebrow">FEATURED PARTNER</span>
+                <h2 id="funzone-featured-title">Royalty Music Hub</h2>
+              </div>
+            </div>
+            <p>Discover music, live performances and a community built around the sound.</p>
+            <RoyaltyMusicHubCarousel />
+          </article>
 
           <section id="event-create" className="module-section events-create-section">
             <div className="section-title-row">
