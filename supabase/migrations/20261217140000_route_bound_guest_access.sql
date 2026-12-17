@@ -295,35 +295,10 @@ grant execute on function public.guest_read_funzone() to authenticated;
 -- Anonymous clients receive no table-wide privileges on application tables.
 -- Re-grant only the safe columns used by existing approved public Spotlight pages.
 -- Public artwork reads remain available through the existing approved Storage policy.
+-- Anonymous roles receive only the minimum privileges needed for explicitly
+-- public Spotlight pages and approved public artwork. This removes both table-
+-- level and column-level grants from private application data.
 DO $guest_anon_privileges$
-DECLARE
-  t record;
-BEGIN
-  FOR t IN
-    SELECT n.nspname AS schema_name, c.relname AS table_name
-    FROM pg_class c
-    JOIN pg_namespace n ON n.oid = c.relnamespace
-    WHERE n.nspname IN ('public', 'storage')
-      AND c.relkind IN ('r', 'p')
-  LOOP
-    IF t.schema_name = 'public' THEN
-      EXECUTE pg_catalog.format(
-        'REVOKE SELECT, INSERT, UPDATE, DELETE ON TABLE %I.%I FROM anon',
-        t.schema_name, t.table_name
-      );
-    ELSE
-      EXECUTE pg_catalog.format(
-        'REVOKE INSERT, UPDATE, DELETE ON TABLE %I.%I FROM anon',
-        t.schema_name, t.table_name
-      );
-    END IF;
-  END LOOP;
-END;
-$guest_anon_privileges$;
-
--- Remove pre-existing column-level INSERT / UPDATE grants as well; table-level
--- REVOKE alone does not cancel PostgreSQL column grants.
-DO $guest_anon_column_writes$
 DECLARE
   t record;
 BEGIN
@@ -341,6 +316,14 @@ BEGIN
     GROUP BY n.nspname, c.relname
   LOOP
     EXECUTE pg_catalog.format(
+      'REVOKE ALL PRIVILEGES ON TABLE %I.%I FROM anon',
+      t.schema_name, t.table_name
+    );
+    EXECUTE pg_catalog.format(
+      'REVOKE SELECT (%s) ON TABLE %I.%I FROM anon',
+      t.columns, t.schema_name, t.table_name
+    );
+    EXECUTE pg_catalog.format(
       'REVOKE INSERT (%s) ON TABLE %I.%I FROM anon',
       t.columns, t.schema_name, t.table_name
     );
@@ -350,16 +333,18 @@ BEGIN
     );
   END LOOP;
 END;
-$guest_anon_column_writes$;
+$guest_anon_privileges$;
 
-
+-- Preserve only the safe columns used by the two existing public Spotlight
+-- detail pages. Their existing RLS policies still restrict rows to approved
+-- submissions or published, unexpired official content.
 GRANT SELECT (id, title, category, body, image_paths, status, expires_at)
   ON public.spotlight_company_reviews TO anon;
 GRANT SELECT (id, category, title, public_url, note, image_paths, created_at, status)
   ON public.spotlight_submissions TO anon;
 
--- Bucket metadata is not part of the public guest experience.
-REVOKE SELECT ON storage.buckets, storage.buckets_analytics FROM anon;
+-- The Storage API may read approved public artwork only; RLS controls the rows.
+GRANT SELECT ON storage.objects TO anon;
 
 -- Restrictive policies are ANDed with the existing member policies.
 -- Permanent users are unchanged; anonymous users cannot read or mutate base tables.
