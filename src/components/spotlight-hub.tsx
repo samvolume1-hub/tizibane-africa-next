@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import styles from "./spotlight-hub.module.css";
 import { SpotlightVerticalFeed } from "./spotlight-vertical-feed";
 import { SpotlightCompanyReviews, SpotlightCommunityPicks, SpotlightSubmissionCentre } from "./spotlight-publishing";
@@ -26,7 +26,6 @@ function openContact(channel: "whatsapp" | "email", subject: string, body: strin
 }
 
 export function SpotlightHub() {
-  const rootRef = useRef<HTMLDivElement>(null);
   const [feeds, setFeeds] = useState<Feed[]>([]);
 
   const [question, setQuestion] = useState("");
@@ -34,8 +33,8 @@ export function SpotlightHub() {
 
 
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
+    const root = document.getElementById("spotlight-vertical-feed");
+    if (!(root instanceof HTMLElement)) return;
     let mounted = true;
     let sectionActive = !("IntersectionObserver" in window) || root.dataset.tizibaneActivity === "active";
     let inFlight = false;
@@ -98,7 +97,7 @@ export function SpotlightHub() {
   }
 
   return (
-    <div ref={rootRef} className={styles.spotlight} id="tizibane-spotlight-page" data-tizibane-dormancy-scope>
+    <div className={styles.spotlight} id="tizibane-spotlight-page">
       <SpotlightVerticalFeed feeds={feeds} afterSports={<><SpotlightCompanyReviews /><SpotlightCommunityPicks /></>} />
 
       <SpotlightSubmissionCentre />
