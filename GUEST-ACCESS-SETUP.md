@@ -34,3 +34,13 @@ The migration does not change Welcome/Login pages, disable RLS, expose service-r
 
 - Signing in with an existing account replaces the anonymous session with the normal authenticated session.
 - Creating an account first signs out the temporary anonymous identity, then uses the existing email/password signup and confirmation flow. Welcome and Login screens are unchanged.
+
+## Required deployment order
+
+1. Review and apply the SQL migration in a Supabase development environment.
+2. Deploy the updated `account-management` Edge Function from `supabase/functions/account-management`. It must reject anonymous identities before guest sign-ins are enabled.
+3. Deploy the TIZIBANE application branch after CI and security review.
+4. Configure CAPTCHA / Turnstile and enable Anonymous Sign-Ins in Supabase Auth.
+5. Test all five destinations and the negative security cases before merging the Royalty Music Hub gateway.
+
+The GitHub application deployment does not automatically apply the SQL migration or deploy the Edge Function. Those are separate Supabase operations.
