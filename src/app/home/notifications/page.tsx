@@ -168,7 +168,7 @@ export default async function NotificationsPage({ searchParams }: { searchParams
                   {n.kind === "spotlight_digest" && <div className={styles.digest}>
                     <div className={styles.digestSummary}><strong>{n.metadata?.item_count ?? digestItems.length} stories</strong><span>in your latest catch-up</span></div>
                     {categoryCounts.size > 0 && <div className={styles.topicChips}>{[...categoryCounts].map(([topic, count]) => <span key={topic}>{topic}<b>{count}</b></span>)}</div>}
-                    {digestItems.length > 0 && <details className={styles.storyDetails}>
+                    {digestItems.length > 0 && <details className={styles.storyDetails} data-contrast="dark-ink">
                       <summary>Browse the stories <span>{digestItems.length}</span></summary>
                       <ul>{digestItems.map((item, index) => <li key={item.article_url}><NotificationDestinationLink notificationId={n.id} href={spotlightHref(item.article_url, item.title, item.category)}>{item.title}</NotificationDestinationLink>{item.category && <small>{item.category}</small>}</li>)}</ul>
                     </details>}
