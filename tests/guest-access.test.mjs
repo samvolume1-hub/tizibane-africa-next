@@ -171,3 +171,12 @@ test("member unread-count view cannot expose data to anonymous identities", asyn
   assert.match(sql, /auth\.jwt\(\) ->> 'is_anonymous'/);
   assert.match(sql, /REVOKE SELECT ON public\.conversation_unread_counts FROM anon/);
 });
+
+test("owner-executed member aggregate views return no rows to anonymous identities", async () => {
+  const sql = await read("../supabase/migrations/20261217140000_route_bound_guest_access.sql");
+  for (const view of ["conversation_unread_counts", "group_member_counts", "profile_social_counts"]) {
+    assert.match(sql, new RegExp(`CREATE OR REPLACE VIEW public\\.${view}`));
+    assert.match(sql, new RegExp(`REVOKE SELECT ON public\\.${view} FROM anon`));
+  }
+  assert.equal((sql.match(/auth\\.jwt\\(\\) ->> 'is_anonymous'/g) || []).length >= 3, true);
+});
