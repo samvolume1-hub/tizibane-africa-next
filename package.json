@@ -35,7 +35,8 @@
     "test:notifications-feed": "node --test tests/notifications-feed-redesign.test.mjs",
     "audit:static-assets": "node scripts/audit-static-assets.mjs",
     "audit:unused-code": "node scripts/audit-unused-code.mjs",
-    "test:style-ownership": "node --test tests/component-style-ownership.test.mjs"
+    "test:style-ownership": "node --test tests/component-style-ownership.test.mjs",
+    "test:royalty-promo": "node --test tests/royalty-music-hub-promo.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",

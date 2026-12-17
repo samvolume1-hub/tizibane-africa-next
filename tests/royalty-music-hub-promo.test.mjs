@@ -1,0 +1,51 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+
+const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+
+test("authenticated Home Hero contains the three-image Royalty Music Hub carousel", async () => {
+  const page = await read("../src/app/home/page.tsx");
+  const component = await read("../src/components/royalty-music-hub-carousel.tsx");
+  assert.match(page, /RoyaltyMusicHubCarousel/);
+  assert.match(page, /dashboardStyles\.royaltyPromoArt/);
+  assert.match(component, /Royalty%20Music%20Hub%20Studio%20Banner\.webp/);
+  assert.match(component, /royalty-live-performance\.webp/);
+  assert.match(component, /royalty-music-community\.webp/);
+  assert.match(component, /LIVE PERFORMANCE/);
+  assert.match(component, /MUSIC BRINGS US TOGETHER/);
+});
+
+test("Home Hero carousel CTA is centred and links to the verified Royalty Music Hub site", async () => {
+  const component = await read("../src/components/royalty-music-hub-carousel.tsx");
+  const styles = await read("../src/components/royalty-music-hub-carousel.module.css");
+  assert.match(component, /https:\/\/royalty-music-hub-production\.samvolume1\.workers\.dev\//);
+  assert.match(component, /CLICK TO EXPLORE ROYALTY MUSIC HUB/);
+  assert.match(styles, /top:\s*50%/);
+  assert.match(styles, /left:\s*50%/);
+  assert.match(styles, /translate\(-50%,\s*-50%\)/);
+  assert.match(styles, /transition:\s*opacity\s+\.24s\s+ease/);
+  assert.match(styles, /max-width:\s*270px/);
+});
+
+test("Welcome page adds one clickable Royalty Music Hub thumbnail without editing Login", async () => {
+  const page = await read("../src/app/page.tsx");
+  const card = await read("../src/components/royalty-music-hub-welcome-card.tsx");
+  const styles = await read("../src/components/royalty-music-hub-welcome-card.module.css");
+  const login = await read("../src/app/login/page.tsx");
+  assert.match(page, /RoyaltyMusicHubWelcomeCard/);
+  assert.match(card, /https:\/\/royalty-music-hub-production\.samvolume1\.workers\.dev\//);
+  assert.match(card, /target="_blank"/);
+  assert.match(card, /Discover Royalty Music Hub/);
+  assert.match(styles, /top:\s*50%/);
+  assert.match(styles, /left:\s*50%/);
+  assert.match(styles, /translate\(-50%,\s*-50%\)/);
+  assert.doesNotMatch(login, /Royalty Music Hub/);
+});
+
+test("mobile Home Hero restores carousel visibility while preserving the existing compact slot", async () => {
+  const styles = await read("../src/app/home/bolt-dashboard.module.css");
+  assert.match(styles, /\.royaltyPromoArt\s*\{[^}]*width:\s*min\(100%,\s*270px\)/s);
+  assert.match(styles, /@media\s*\(max-width:\s*680px\)[\s\S]*?\.royaltyPromoArt\s*\{[^}]*width:\s*min\(100%,\s*250px\)/);
+  assert.match(styles, /\.royaltyPromoArt\s*\{[^}]*pointer-events:\s*auto/s);
+});

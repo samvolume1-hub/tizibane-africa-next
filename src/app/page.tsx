@@ -3,6 +3,7 @@ import { Brand } from "@/components/brand";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { LandingContacts } from "@/components/landing-contacts";
 import { WelcomeActions } from "@/components/welcome-actions";
+import { RoyaltyMusicHubWelcomeCard } from "@/components/royalty-music-hub-welcome-card";
 import { SpotlightCompanyReviews } from "@/components/spotlight-publishing";
 import { InstallationSection } from "@/components/installation-section";
 import styles from "./landing-page.module.css";
@@ -69,6 +70,8 @@ export default function LandingPage() {
           </div>
         </ScrollReveal>
       </section>
+
+      <RoyaltyMusicHubWelcomeCard />
 
       <InstallationSection />
 
