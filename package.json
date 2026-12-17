@@ -36,7 +36,8 @@
     "audit:static-assets": "node scripts/audit-static-assets.mjs",
     "audit:unused-code": "node scripts/audit-unused-code.mjs",
     "test:style-ownership": "node --test tests/component-style-ownership.test.mjs",
-    "test:royalty-promo": "node --test tests/royalty-music-hub-promo.test.mjs"
+    "test:royalty-promo": "node --test tests/royalty-music-hub-promo.test.mjs",
+    "test:guest-access": "node --test tests/guest-access.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
