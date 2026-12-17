@@ -314,7 +314,9 @@ BEGIN
   FOR t IN
     SELECT n.nspname AS schema_name,
            c.relname AS table_name,
-           string_agg(pg_catalog.quote_ident(a.attname), ', ' ORDER BY a.attnum) AS columns
+           string_agg(pg_catalog.quote_ident(a.attname), ', ' ORDER BY a.attnum) AS columns,
+           string_agg(pg_catalog.quote_ident(a.attname), ', ' ORDER BY a.attnum)
+             FILTER (WHERE a.attgenerated = '') AS writable_columns
     FROM pg_class c
     JOIN pg_namespace n ON n.oid = c.relnamespace
     JOIN pg_attribute a ON a.attrelid = c.oid
@@ -334,11 +336,11 @@ BEGIN
     );
     EXECUTE pg_catalog.format(
       'REVOKE INSERT (%s) ON TABLE %I.%I FROM anon',
-      t.columns, t.schema_name, t.table_name
+      t.writable_columns, t.schema_name, t.table_name
     );
     EXECUTE pg_catalog.format(
       'REVOKE UPDATE (%s) ON TABLE %I.%I FROM anon',
-      t.columns, t.schema_name, t.table_name
+      t.writable_columns, t.schema_name, t.table_name
     );
   END LOOP;
 END;
