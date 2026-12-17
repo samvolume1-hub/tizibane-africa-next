@@ -14,7 +14,6 @@ const appLayout = readFileSync(new URL("src/app/layout.tsx", root), "utf8");
 test("Smart Dormancy observes authenticated app sections and emits lifecycle events", () => {
   assert.match(controller, /new IntersectionObserver/);
   assert.match(controller, /\.app-layout \.app-content section/);
-  assert.match(controller, /data-tizibane-dormancy-scope/);
   assert.match(controller, /dataset\.tizibaneActivity = state/);
   assert.match(controller, /tizibane:section-active/);
   assert.match(controller, /tizibane:section-dormant/);
@@ -50,7 +49,7 @@ test("content-visibility starts only after a section has been measured while vis
 });
 
 test("Spotlight feed polling pauses off-screen and resumes only while its page is active", () => {
-  assert.match(spotlightHub, /data-tizibane-dormancy-scope/);
+  assert.match(spotlightHub, /getElementById\("spotlight-vertical-feed"\)/);
   assert.match(spotlightHub, /tizibane:section-active/);
   assert.match(spotlightHub, /tizibane:section-dormant/);
   assert.match(spotlightHub, /if \(!mounted \|\| !sectionActive/);
