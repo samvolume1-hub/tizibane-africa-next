@@ -46,6 +46,7 @@ test("content-visibility starts only after a section has been measured while vis
   assert.match(controller, /ResizeObserver/);
   assert.match(css, /content-visibility:\s*auto/);
   assert.match(css, /contain-intrinsic-size:\s*auto var\(--tizibane-intrinsic-size/);
+  assert.match(css, /body\.tizibane-call-active[\s\S]*?content-visibility:\s*visible/);
 });
 
 test("Spotlight feed polling pauses off-screen and resumes only while its page is active", () => {
