@@ -146,3 +146,11 @@ test("existing public Official Spotlight detail page retains only its safe anony
   assert.match(officialPage, /eq\("status", "published"\)/);
   assert.match(officialPage, /expires_at/);
 });
+
+test("anonymous roles cannot mutate app or Storage tables, and guest RLS covers Storage metadata", async () => {
+  const sql = await read("../supabase/migrations/20261217140000_route_bound_guest_access.sql");
+  assert.match(sql, /REVOKE INSERT, UPDATE, DELETE ON TABLE %I\.%I FROM anon/);
+  assert.match(sql, /n\.nspname in \('public', 'storage'\)/);
+  assert.match(sql, /REVOKE SELECT ON storage\.buckets, storage\.buckets_analytics FROM anon/);
+  assert.match(sql, /guest_access_member_only on %I\.%I/);
+});
