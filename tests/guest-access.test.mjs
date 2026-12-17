@@ -27,6 +27,8 @@ test("guest read RPCs expose only approved public content and omit member action
   assert.match(sql, /g\.visibility = 'public'/);
   assert.match(sql, /e\.is_public = true[\s\S]*?e\.ends_at >= pg_catalog\.now\(\)/);
   assert.match(sql, /p\.visibility = 'public'/);
+  assert.match(sql, /u\.deleted_at is null/);
+  assert.match(sql, /u\.banned_until is null/);
   assert.match(sql, /revoke all on table private\.guest_access_sessions from public, anon, authenticated/);
 });
 
