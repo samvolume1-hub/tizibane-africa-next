@@ -19,7 +19,7 @@ export async function updateSession(request: NextRequest) {
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(items, headers) {
-        items.forEach(({ name, value, options }) => request.cookies.set(name, value));
+        items.forEach(({ name, value }) => request.cookies.set(name, value));
         response = NextResponse.next({ request });
         items.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
         Object.entries(headers).forEach(([name, value]) => response.headers.set(name, value));
@@ -33,7 +33,7 @@ export async function updateSession(request: NextRequest) {
   };
 
   try {
-    const { data: { claims }, error: claimsError } = await supabase.auth.getClaims();
+    const { data: claims, error: claimsError } = await supabase.auth.getClaims();
     if (claimsError && request.nextUrl.pathname.startsWith("/api/")) {
       return withRefreshedCookies(NextResponse.json(
         { error: "The session could not be verified. Please retry." },
