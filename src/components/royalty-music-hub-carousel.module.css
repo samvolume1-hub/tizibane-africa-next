@@ -3,6 +3,7 @@
   isolation: isolate;
   width: 100%;
   max-width: 640px;
+  margin-inline: auto;
   height: auto;
   aspect-ratio: 16 / 9;
   min-height: 0;
