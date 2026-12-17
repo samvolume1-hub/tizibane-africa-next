@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const SECTION_SELECTOR = ".app-layout .app-content section";
+const SECTION_SELECTOR = ".app-layout .app-content section, .app-layout .app-content [data-tizibane-dormancy-scope]";
 const ESSENTIAL_SELECTOR = [
   "[data-tizibane-activity-essential]",
   ".messages-workspace",
@@ -45,7 +45,7 @@ export function SmartDormancyController() {
       activeState.set(section, state);
       section.dataset.tizibaneActivity = state;
 
-      if (state === "active" && canUseContentVisibility(section)) {
+      if (state === "active" && section.tagName === "SECTION" && canUseContentVisibility(section)) {
         const height = Math.max(1, Math.ceil(section.getBoundingClientRect().height));
         section.style.setProperty("--tizibane-intrinsic-size", height + "px");
         section.dataset.tizibaneContentReady = "true";
@@ -110,6 +110,8 @@ export function SmartDormancyController() {
       if (!(target instanceof Element)) return;
       const section = target.closest<HTMLElement>(SECTION_SELECTOR);
       if (section && observed.has(section)) setActivity(section, "active");
+      const scope = target.closest<HTMLElement>("[data-tizibane-dormancy-scope]");
+      if (scope && observed.has(scope)) setActivity(scope, "active");
     };
 
     const handleFocusOut = (event: FocusEvent) => {
@@ -117,6 +119,8 @@ export function SmartDormancyController() {
       if (!(target instanceof Element)) return;
       const section = target.closest<HTMLElement>(SECTION_SELECTOR);
       if (section && observed.has(section)) requestAnimationFrame(() => updateActivity(section));
+      const scope = target.closest<HTMLElement>("[data-tizibane-dormancy-scope]");
+      if (scope && observed.has(scope)) requestAnimationFrame(() => updateActivity(scope));
     };
 
     const handleVisibilityChange = () => observed.forEach(updateActivity);
