@@ -90,13 +90,24 @@ test("guest registration closes the temporary anonymous session before the exist
   assert.match(authActions, /supabase\.auth\.signInWithPassword\(/);
 });
 
-test("guest entry is read-only on GET and creates an anonymous session only from an explicit POST", async () => {
+test("guest entry uses one central destination policy and creates sessions only from explicit POST", async () => {
+  const policy = await read("../src/lib/guest-access.ts");
   const startPage = await read("../src/app/guest/start/page.tsx");
   const action = await read("../src/app/guest/start/actions.ts");
+  const middleware = await read("../src/lib/supabase/middleware.ts");
   const form = await read("../src/components/guest-start-form.tsx");
-  for (const destination of ["spotlight", "explore", "business", "groups", "funzone"]) {
-    assert.match(action, new RegExp(`${destination}: "\\/home\\/`));
+  const expected = {
+    spotlight: "/home/connect",
+    explore: "/home/people",
+    business: "/home/premium",
+    groups: "/home/groups",
+    funzone: "/home/events",
+  };
+  for (const [destination, route] of Object.entries(expected)) {
+    assert.match(policy, new RegExp(`${destination}:\\s*\\{[\\s\\S]*?route: "${route}"`));
   }
+  assert.match(policy, /GUEST_ROUTE_DESTINATIONS/);
+  assert.match(startPage, /GUEST_DESTINATIONS/);
   assert.doesNotMatch(startPage, /signInAnonymously/);
   assert.match(startPage, /GuestStartForm/);
   assert.match(startPage, /NEXT_PUBLIC_TURNSTILE_SITE_KEY/);
@@ -106,6 +117,7 @@ test("guest entry is read-only on GET and creates an anonymous session only from
   assert.match(action, /create_guest_access_session/);
   assert.match(action, /boundDestination !== destination/);
   assert.match(action, /!user\.is_anonymous/);
+  assert.match(middleware, /GUEST_ROUTE_DESTINATIONS\[pathname\]/);
   assert.match(form, /challenges\.cloudflare\.com\/turnstile/);
   assert.match(form, /name="captchaToken"/);
   assert.match(form, /disabled=\{Boolean\(siteKey\) && !captchaToken\}/);
