@@ -1,0 +1,192 @@
+import Link from "next/link";
+import { Brand } from "@/components/brand";
+import { createClient } from "@/lib/supabase/server";
+import styles from "./guest-destination.module.css";
+
+export type GuestDestination = "spotlight" | "explore" | "business" | "groups" | "funzone";
+
+type GuestRow = Record<string, string | number | boolean | null>;
+
+const DESTINATIONS: Record<GuestDestination, {
+  title: string;
+  subtitle: string;
+  rpc: string;
+  empty: string;
+}> = {
+  spotlight: {
+    title: "SPOTLIGHT",
+    subtitle: "Public stories, community highlights and ideas worth discovering.",
+    rpc: "guest_read_spotlight",
+    empty: "There are no approved Spotlight stories to show right now.",
+  },
+  explore: {
+    title: "EXPLORE",
+    subtitle: "Meet members who have chosen to make their profiles public.",
+    rpc: "guest_read_explore",
+    empty: "There are no public member profiles to show right now.",
+  },
+  business: {
+    title: "BUSINESS",
+    subtitle: "Discover published and approved local products and business listings.",
+    rpc: "guest_read_business",
+    empty: "There are no published business listings to show right now.",
+  },
+  groups: {
+    title: "GROUPS",
+    subtitle: "Discover public groups and the communities bringing people together.",
+    rpc: "guest_read_groups",
+    empty: "There are no public groups to show right now.",
+  },
+  funzone: {
+    title: "FUNZONE",
+    subtitle: "Find upcoming public events and activities around the community.",
+    rpc: "guest_read_funzone",
+    empty: "There are no upcoming public activities to show right now.",
+  },
+};
+
+function textValue(value: unknown) {
+  return typeof value === "string" || typeof value === "number" ? String(value) : "";
+}
+
+function dateValue(value: unknown) {
+  const date = new Date(textValue(value));
+  return Number.isNaN(date.getTime())
+    ? ""
+    : date.toLocaleString("en-ZM", { dateStyle: "medium", timeStyle: "short" });
+}
+
+function GuestCard({ destination, row }: { destination: GuestDestination; row: GuestRow }) {
+  if (destination === "explore") {
+    const name = textValue(row.display_name) || "TIZIBANE member";
+    const initials = textValue(row.initials) || name.slice(0, 1).toUpperCase();
+    return (
+      <article className={styles.item}>
+        <div className={styles.personAvatar} style={{ backgroundColor: textValue(row.avatar_color) || "#8c78b8" }}>
+          {initials.slice(0, 3)}
+        </div>
+        <div className={styles.itemCopy}>
+          <h3>{name}</h3>
+          {row.handle && <p className={styles.handle}>@{textValue(row.handle)}</p>}
+          {row.bio && <p>{textValue(row.bio)}</p>}
+          {row.location && <span className={styles.meta}>{textValue(row.location)}</span>}
+        </div>
+      </article>
+    );
+  }
+
+  if (destination === "business") {
+    const price = row.price_zmw === null ? "" : `K${Number(row.price_zmw).toLocaleString("en-ZM", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    return (
+      <article className={styles.item}>
+        <span className={styles.eyebrow}>{textValue(row.category) || "Local listing"}</span>
+        {row.is_featured === true && <span className={styles.featured}>FEATURED</span>}
+        <h3>{textValue(row.product_name)}</h3>
+        {price && <strong className={styles.price}>{price}</strong>}
+        {row.description && <p>{textValue(row.description)}</p>}
+        <span className={styles.meta}>
+          {[textValue(row.seller_label), textValue(row.seller_location)].filter(Boolean).join(" · ")}
+        </span>
+      </article>
+    );
+  }
+
+  if (destination === "funzone") {
+    return (
+      <article className={styles.item}>
+        <span className={styles.eyebrow}>{textValue(row.category) || "Community activity"}</span>
+        <h3>{textValue(row.name)}</h3>
+        {row.description && <p>{textValue(row.description)}</p>}
+        <span className={styles.meta}>
+          {[textValue(row.location), dateValue(row.starts_at)].filter(Boolean).join(" · ")}
+        </span>
+      </article>
+    );
+  }
+
+  if (destination === "groups") {
+    return (
+      <article className={styles.item}>
+        <span className={styles.eyebrow}>{textValue(row.category) || "Community group"}</span>
+        <h3>{textValue(row.name)}</h3>
+        {row.description && <p>{textValue(row.description)}</p>}
+        <span className={styles.meta}>Public group</span>
+      </article>
+    );
+  }
+
+  return (
+    <article className={styles.item}>
+      <span className={styles.eyebrow}>
+        {textValue(row.content_type) === "official" ? "TIZIBANE ORIGINALS" : textValue(row.category) || "COMMUNITY STORY"}
+      </span>
+      <h3>{textValue(row.title)}</h3>
+      {row.summary && <p>{textValue(row.summary)}</p>}
+      <div className={styles.itemFooter}>
+        {row.destination_url && (
+          <a href={textValue(row.destination_url)} target="_blank" rel="noopener noreferrer">
+            Explore story ↗
+          </a>
+        )}
+        {row.published_at && <span className={styles.meta}>{dateValue(row.published_at)}</span>}
+      </div>
+    </article>
+  );
+}
+
+export async function GuestDestinationView({ destination }: { destination: GuestDestination }) {
+  const config = DESTINATIONS[destination];
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc(config.rpc);
+  const rows = (Array.isArray(data) ? data : []) as GuestRow[];
+
+  return (
+    <main className={styles.page}>
+      <header className={styles.header}>
+        <Link href="/" className={styles.brand}><Brand /></Link>
+        <span className={styles.guestPill}>READ-ONLY GUEST PREVIEW</span>
+      </header>
+
+      <section className={styles.intro}>
+        <span className={styles.kicker}>TIZIBANE AFRICA · DISCOVER</span>
+        <h1>{config.title}</h1>
+        <p>{config.subtitle}</p>
+        <div className={styles.notice}>
+          You're exploring as a guest. You can view approved public content here; member features remain protected.
+        </div>
+      </section>
+
+      <section className={styles.content} aria-label={config.title + " public content"}>
+        {error ? (
+          <div className={styles.empty} role="status">
+            This public preview is temporarily unavailable. Please try again later.
+          </div>
+        ) : rows.length === 0 ? (
+          <div className={styles.empty}>{config.empty}</div>
+        ) : (
+          <div className={styles.grid}>
+            {rows.map((row, index) => (
+              <GuestCard key={textValue(row.id) || textValue(row.handle) || textValue(row.name) || textValue(row.product_name) || String(index)} destination={destination} row={row} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section className={styles.join}>
+        <div>
+          <span className={styles.kicker}>UNLOCK THE FULL EXPERIENCE</span>
+          <h2>Become part of TIZIBANE.</h2>
+          <p>Create your free account to connect, participate, publish and access the full community.</p>
+        </div>
+        <div className={styles.actions}>
+          <Link href="/signup" className={styles.primaryAction}>Create an account</Link>
+          <Link href="/login" className={styles.secondaryAction}>Already a member? Sign in</Link>
+        </div>
+      </section>
+      <footer className={styles.footer}>
+        <Link href="https://royalty-music-hub-spotlight-preview.onrender.com">← Back to Royalty Music Hub</Link>
+        <span>Guest access is limited to this destination for up to two hours.</span>
+      </footer>
+    </main>
+  );
+}
