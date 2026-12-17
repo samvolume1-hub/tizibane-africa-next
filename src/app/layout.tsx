@@ -19,6 +19,7 @@ import "./responsive-navigation-actions.css";
 import "./auth-readability.css";
 import "./legacy-webview-layout.css";
 import "./content-button-system.css";
+import "./smart-dormancy.css";
 
 // Keep the static watermark above theme/performance backgrounds, then load the final
 // narrowly scoped Appearance selector layer without touching the shared app shell.

@@ -595,3 +595,19 @@ Copy and complete this section after each work session.
 - CSS baseline after removal: 38 stylesheets, 1,105,721 bytes, 6,250 `!important` declarations, 338 media queries and 63 pseudo-element occurrences. The remaining large stylesheets and repeated selectors are active cascade layers; no broad purge was performed because responsive, theme, accessibility and performance overrides must be preserved until individually proven redundant and visually regression-tested.
 - The 10 approved TZ-LM design screenshots remain archived under `docs/design-references/tizibane/`, outside the public app asset directory.
 - No app page markup, runtime component logic, database content, user data, navigation, theme, responsive layout, Full/Ultra Lite behavior or Jitsi behavior was changed. This PR has not been merged or deployed to Render, and no production visual verification is claimed.
+
+
+## 2026-12-17 — TIZIBANE Smart Dormancy implementation (PR pending)
+
+- **Contributor:** ChatGPT
+- **Repository:** `samvolume1-hub/tizibane-africa-next`
+- **Branch:** `perf/tizibane-smart-dormancy` (created from the verified `main` branch at `c7e16a99d93c533a3f17005818e2439b7e3a2ae1`).
+- **Scope:** Add a viewport-based section lifecycle to the authenticated TIZIBANE app. Keep sections mounted and preserve state; do not alter page design, navigation geometry, themes, Welcome/Login, or production settings.
+- **Files added:** `src/components/smart-dormancy-controller.tsx`, `src/app/smart-dormancy.css`, `tests/smart-dormancy.test.mjs`.
+- **Files changed:** `src/app/home/layout.tsx` (mount controller in authenticated app layout only), `src/app/layout.tsx` (load narrowly scoped CSS), `src/components/spotlight-vertical-feed.tsx` (pause/resume carousel timers on parent section lifecycle), `src/components/spotlight-hub.tsx` (pause the 30-minute Spotlight feed refresh while the page is dormant), `package.json` (test script), and `.github/workflows/ci.yml` (run regression test).
+- **Implementation:** IntersectionObserver emits `tizibane:section-active` / `tizibane:section-dormant` for app content sections; MutationObserver handles route content replacement; focus keeps an active form section awake; ResizeObserver records a measured intrinsic size before enabling `content-visibility: auto`. Spotlight feed polling and its carousel timers pause while the Spotlight feed section is dormant and resume when visible. No DOM unmounting or clearing is used.
+- **Safety boundaries:** Messaging workspaces, dialogs, embedded audio/video/iframes, and sections during active Jitsi calls are excluded or kept active. The controller contains no audio/video pause calls. The global app-level notification listener remains outside managed sections. Spotlight carousel timers retain their existing slide indexes when paused/resumed.
+- **Verification:** TypeScript passed on the first CI run. The new regression test initially exposed two incorrect test regexes (not application failures); those assertions were corrected. The updated CI run is pending. No browser/device visual verification has been performed yet.
+- **Deployment:** No Render deployment was started or verified.
+- **Production/data impact:** No merge, deployment, hosting, environment, Supabase, database, or member-data changes. Welcome/Login and the legacy repository were not touched.
+- **Next step:** Run the new regression test, typecheck, full CI/build, inspect the final diff, and review the authenticated app on small phones and desktop before requesting merge approval.

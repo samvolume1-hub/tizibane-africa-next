@@ -1,0 +1,11 @@
+/* Smart Dormancy: keep DOM/state mounted while the browser skips off-screen rendering. */
+.app-layout .app-content section[data-tizibane-content-ready="true"] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--tizibane-intrinsic-size, 1px);
+}
+
+/* Keep all app sections fully rendered during a live Jitsi call. */
+body.tizibane-call-active .app-layout .app-content section[data-tizibane-content-ready="true"] {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+}

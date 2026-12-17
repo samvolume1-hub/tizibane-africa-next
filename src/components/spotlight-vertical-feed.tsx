@@ -63,6 +63,7 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
 
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const visibleFrames = new Set<HTMLElement>();
+    let sectionActive = root.dataset.tizibaneActivity !== "dormant";
     const HOLD_MS = 4600;
     const TRANSITION_MS = 700;
     const INTERACTION_PAUSE_MS = 7000;
@@ -97,7 +98,7 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
       clearTimer(frame);
       const timer = window.setTimeout(() => {
         timers.delete(frame);
-        if (motionPreference.matches || document.hidden || !visibleFrames.has(frame)) return;
+        if (!sectionActive || motionPreference.matches || document.hidden || !visibleFrames.has(frame)) return;
         const pauseRemaining = Number(frame.dataset.userPausedUntil || 0) - performance.now();
         if (pauseRemaining > 0) {
           schedule(frame, Math.min(pauseRemaining, RETRY_MS));
@@ -166,7 +167,7 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
         const frame = entry.target as HTMLElement;
         if (entry.isIntersecting) {
           visibleFrames.add(frame);
-          if (!timers.has(frame)) schedule(frame, HOLD_MS);
+          if (sectionActive && !timers.has(frame)) schedule(frame, HOLD_MS);
         } else {
           visibleFrames.delete(frame);
           clearTimer(frame);
@@ -179,7 +180,7 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
       frames.forEach((frame) => {
         frame.dataset.reducedMotion = motionPreference.matches ? "true" : "false";
         clearTimer(frame);
-        if (!motionPreference.matches && visibleFrames.has(frame)) schedule(frame, HOLD_MS);
+        if (sectionActive && !motionPreference.matches && visibleFrames.has(frame)) schedule(frame, HOLD_MS);
       });
     };
     const handleVisibilityChange = () => {
@@ -191,12 +192,26 @@ export function SpotlightVerticalFeed({ feeds, afterSports }: { feeds: Feed[]; a
         if (!motionPreference.matches && visibleFrames.has(frame)) schedule(frame, HOLD_MS);
       });
     };
+    const handleSectionActive = () => {
+      sectionActive = true;
+      frames.forEach((frame) => {
+        if (!motionPreference.matches && !document.hidden && visibleFrames.has(frame)) schedule(frame, HOLD_MS);
+      });
+    };
+    const handleSectionDormant = () => {
+      sectionActive = false;
+      frames.forEach(clearTimer);
+    };
+    root.addEventListener("tizibane:section-active", handleSectionActive);
+    root.addEventListener("tizibane:section-dormant", handleSectionDormant);
     motionPreference.addEventListener("change", handleMotionChange);
     document.addEventListener("visibilitychange", handleVisibilityChange);
     frames.forEach((frame) => { frame.dataset.reducedMotion = motionPreference.matches ? "true" : "false"; });
 
     return () => {
       observer.disconnect();
+      root.removeEventListener("tizibane:section-active", handleSectionActive);
+      root.removeEventListener("tizibane:section-dormant", handleSectionDormant);
       motionPreference.removeEventListener("change", handleMotionChange);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
       frames.forEach((frame) => {

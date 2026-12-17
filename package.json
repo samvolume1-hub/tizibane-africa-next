@@ -29,6 +29,7 @@
     "test:spotlight-moderation-layout": "node --test tests/spotlight-moderation-layout.test.mjs",
     "test:mobile-layout": "node --test tests/mobile-layout-regression.test.mjs",
     "test:performance-mode": "node --experimental-strip-types --test tests/performance-mode.test.mjs",
+    "test:smart-dormancy": "node --test tests/smart-dormancy.test.mjs",
     "test:spotlight-newsroom": "node --test tests/spotlight-newsroom-editorial.test.mjs",
     "test:settings-panel-text": "node --test tests/settings-panel-text.test.mjs",
     "test:notifications-feed": "node --test tests/notifications-feed-redesign.test.mjs",
