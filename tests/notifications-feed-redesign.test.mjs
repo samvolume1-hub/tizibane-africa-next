@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const page = readFileSync(new URL("../src/app/home/notifications/page.tsx", import.meta.url), "utf8");
 const css = readFileSync(new URL("../src/app/home/notifications/notifications.module.css", import.meta.url), "utf8");
+const contrast = readFileSync(new URL("../src/app/text-contrast-overrides.css", import.meta.url), "utf8");
 
 test("notifications are organised into All, Social, Spotlight and Account filters", () => {
   for (const category of ['"all"', '"social"', '"spotlight"', '"account"']) assert.ok(page.includes(category));
@@ -33,6 +34,9 @@ test("notification feed has responsive Light and Dark glass treatments", () => {
   assert.match(css, /@media \(max-width:600px\)/);
   assert.match(css, /data-theme="dark"/);
   assert.match(css, /\.storyDetails summary \{[^}]*color:#000000/);
+  assert.match(css, /\.storyDetails summary \{[^}]*color:#000000 !important;[^}]*-webkit-text-fill-color:#000000 !important/);
+  assert.match(css, /\.storyDetails summary > span \{ color:#000000 !important; -webkit-text-fill-color:#000000 !important; \}/);
+  assert.ok(contrast.includes(":not(:where(.notifications-page .storyDetails, .notifications-page .storyDetails *))"), "global dark-mode white-text reset must explicitly exempt the digest action and its count");
   assert.doesNotMatch(css, /data-theme="dark"\) \.storyDetails summary \{ color:#e4d6ff/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /:focus-visible|focus-visible/);
