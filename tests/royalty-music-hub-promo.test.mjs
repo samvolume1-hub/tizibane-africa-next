@@ -49,3 +49,22 @@ test("mobile Home Hero restores carousel visibility while preserving the existin
   assert.match(styles, /@media\s*\(max-width:\s*680px\)[\s\S]*?\.royaltyPromoArt\s*\{[^}]*width:\s*min\(100%,\s*250px\)/);
   assert.match(styles, /\.royaltyPromoArt\s*\{[^}]*pointer-events:\s*auto/s);
 });
+
+
+test("Home Hero preserves the TIZIBANE brand mark above the carousel", async () => {
+  const page = await read("../src/app/home/page.tsx");
+  const styles = await read("../src/app/home/bolt-dashboard.module.css");
+  assert.match(page, /TIZIBANE brand mark/);
+  assert.match(page, /dashboardStyles.brandMark/);
+  assert.match(styles, /\.royaltyBrandMark/);
+});
+
+test("Home Hero carousel uses a lightweight 200ms pop-up and six-second interval", async () => {
+  const component = await read("../src/components/royalty-music-hub-carousel.tsx");
+  const styles = await read("../src/components/royalty-music-hub-carousel.module.css");
+  assert.match(component, /6000/);
+  assert.match(styles, /opacity 200ms ease/);
+  assert.match(styles, /transform 200ms cubic-bezier/);
+  assert.match(styles, /scale\(\.985\)/);
+  assert.match(styles, /prefers-reduced-motion: reduce/);
+});
