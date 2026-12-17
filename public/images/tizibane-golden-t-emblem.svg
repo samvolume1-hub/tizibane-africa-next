@@ -1,16 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -150 900 900" role="img" aria-label="Light milky-purple T with enlarged golden rings and stars">
-  <g transform="translate(-375 -375) scale(2.25)" fill="none" stroke="#d7b45b" stroke-width="2.2" opacity=".82">
-    <ellipse cx="300" cy="300" rx="270" ry="112" transform="rotate(-24 300 300)"/>
-    <ellipse cx="300" cy="300" rx="248" ry="145" transform="rotate(28 300 300)" opacity=".68"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -150 900 900" role="img" aria-label="Milky-purple T surrounded by bold, fully visible golden circle rings and stars">
+  <g fill="none" stroke="#d7b45b" stroke-linecap="round">
+    <circle cx="300" cy="300" r="285" stroke-width="7"/>
+    <circle cx="300" cy="300" r="252" stroke-width="5.5"/>
   </g>
   <path transform="translate(-150 -150) scale(1.5)" fill="#d9cbea" d="M112 126 Q112 116 123 116 H477 Q488 116 488 127 V188 Q488 199 477 199 H354 V478 Q354 489 343 489 H257 Q246 489 246 478 V199 H123 Q112 199 112 188 Z"/>
-  <g transform="translate(-375 -375) scale(2.25)" fill="#d7b45b">
-    <path d="M300 34 307 54 327 61 307 68 300 88 293 68 273 61 293 54Z"/>
-    <path d="M83 248 88 263 103 268 88 273 83 288 78 273 63 268 78 263Z"/>
-    <path d="M514 212 519 227 534 232 519 237 514 252 509 237 494 232 509 227Z"/>
-    <path d="M485 424 490 438 504 443 490 448 485 462 480 448 466 443 480 438Z"/>
-    <circle cx="154" cy="390" r="3"/>
-    <circle cx="440" cy="155" r="2.6"/>
-    <circle cx="370" cy="535" r="2.5"/>
+  <g fill="#d7b45b">
+    <path d="M300 0 308 20 330 28 308 36 300 56 292 36 270 28 292 20Z"/>
+    <path d="M600 300 608 320 630 328 608 336 600 356 592 336 570 328 592 320Z"/>
+    <path d="M0 300 8 320 30 328 8 336 0 356 -8 336 -30 328 -8 320Z"/>
+    <path d="M300 600 308 620 330 628 308 636 300 656 292 636 270 628 292 620Z"/>
+    <path d="M82 518 88 534 105 540 88 546 82 562 76 546 59 540 76 534Z"/>
+    <path d="M518 82 524 98 541 104 524 110 518 126 512 110 495 104 512 98Z"/>
   </g>
 </svg>
