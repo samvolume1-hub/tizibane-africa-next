@@ -2,14 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { getSupabaseConfig } from "./config";
 import { supabaseFetch } from "./fetch";
-
-const GUEST_DESTINATIONS: Record<string, string> = {
-  "/home/connect": "spotlight",
-  "/home/people": "explore",
-  "/home/premium": "business",
-  "/home/groups": "groups",
-  "/home/events": "funzone",
-};
+import { GUEST_ROUTE_DESTINATIONS } from "@/lib/guest-access";
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -63,7 +56,7 @@ export async function updateSession(request: NextRequest) {
       }
 
       if (pathname.startsWith("/home")) {
-        const destination = GUEST_DESTINATIONS[pathname];
+        const destination = GUEST_ROUTE_DESTINATIONS[pathname];
         if (!destination) {
           return withRefreshedCookies(NextResponse.redirect(new URL("/guest/register?reason=restricted", request.url)));
         }
