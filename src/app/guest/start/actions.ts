@@ -26,6 +26,9 @@ export async function startGuestSession(formData: FormData) {
   // anonymous accounts just by requesting the gateway URL.
   if (!user) {
     const captchaToken = String(formData.get("captchaToken") ?? "");
+    if (process.env.NODE_ENV === "production" && !captchaToken) {
+      redirect("/guest/register?reason=captcha");
+    }
     const signInResult = captchaToken
       ? await supabase.auth.signInAnonymously({ options: { captchaToken } })
       : await supabase.auth.signInAnonymously();
