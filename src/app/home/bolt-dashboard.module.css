@@ -491,3 +491,24 @@
     pointer-events: auto;
   }
 }
+
+
+/* Keep the original TIZIBANE mark visible beside the Royalty carousel. */
+.royaltyBrandMark {
+  position: absolute;
+  z-index: 6;
+  top: -9px;
+  right: -9px;
+  width: 48px;
+  border-radius: 14px;
+  font-size: 32px;
+}
+@media (max-width: 680px) {
+  .royaltyBrandMark {
+    top: -8px;
+    right: -5px;
+    width: 42px;
+    border-radius: 12px;
+    font-size: 28px;
+  }
+}
