@@ -113,6 +113,9 @@ jobs:
       - name: Test independent Full/Lite performance preference
         run: npm run test:performance-mode
 
+      - name: Test Smart Dormancy lifecycle and protected app services
+        run: npm run test:smart-dormancy
+
       - name: Set up Deno for the Supabase Edge Function
         uses: denoland/setup-deno@v2
         with:
