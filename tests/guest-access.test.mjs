@@ -1,0 +1,68 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+
+test("guest sessions are anonymous, destination-bound and expire after two hours", async () => {
+  const sql = await read("../supabase/migrations/20261217140000_route_bound_guest_access.sql");
+  assert.match(sql, /auth\.jwt\(\)\s*->>\s*'is_anonymous'/);
+  assert.match(sql, /destination in \('spotlight', 'explore', 'business', 'groups', 'funzone'\)/);
+  assert.match(sql, /interval '2 hours'/);
+  assert.match(sql, /on conflict \(user_id\) do update[\s\S]*?where private\.guest_access_sessions\.expires_at <= pg_catalog\.now\(\)/);
+});
+
+test("anonymous users cannot query or mutate public tables or Storage directly", async () => {
+  const sql = await read("../supabase/migrations/20261217140000_route_bound_guest_access.sql");
+  assert.match(sql, /as restrictive for all to authenticated using/);
+  assert.match(sql, /auth\.jwt\(\)\s*->>\s*''is_anonymous''/);
+  assert.match(sql, /create policy guest_access_member_only on storage\.objects[\s\S]*?as restrictive for all to authenticated/);
+});
+
+test("guest read RPCs expose only approved public content and omit member actions", async () => {
+  const sql = await read("../supabase/migrations/20261217140000_route_bound_guest_access.sql");
+  assert.match(sql, /r\.status = 'published'/);
+  assert.match(sql, /s\.status = 'approved'/);
+  assert.match(sql, /p\.status = 'published'[\s\S]*?p\.payment_status = 'paid'/);
+  assert.match(sql, /g\.visibility = 'public'/);
+  assert.match(sql, /e\.is_public = true[\s\S]*?e\.ends_at >= pg_catalog\.now\(\)/);
+  assert.match(sql, /p\.visibility = 'public'/);
+  assert.match(sql, /revoke all on table private\.guest_access_sessions from public, anon, authenticated/);
+});
+
+test("the guest middleware permits only the selected GET destination and blocks APIs and POST actions", async () => {
+  const middleware = await read("../src/lib/supabase/middleware.ts");
+  for (const route of ["/home/connect", "/home/people", "/home/premium", "/home/groups", "/home/events"]) {
+    assert.ok(middleware.includes(route), `missing guest route ${route}`);
+  }
+  assert.match(middleware, /pathname\.startsWith\("\/api\/"\)/);
+  assert.match(middleware, /request\.method !== "GET" && request\.method !== "HEAD"/);
+  assert.match(middleware, /guest_session_allows/);
+});
+
+test("each existing destination renders a guest-only view before member queries", async () => {
+  const destinations = [
+    ["../src/app/home/connect/page.tsx", "spotlight"],
+    ["../src/app/home/people/page.tsx", "explore"],
+    ["../src/app/home/premium/page.tsx", "business"],
+    ["../src/app/home/groups/page.tsx", "groups"],
+    ["../src/app/home/events/page.tsx", "funzone"],
+  ];
+  for (const [path, destination] of destinations) {
+    const page = await read(path);
+    assert.match(page, /user\.is_anonymous/);
+    assert.ok(page.includes(`destination="${destination}"`), `wrong guest destination in ${path}`);
+    assert.match(page, /force-dynamic/);
+  }
+});
+
+test("guest pages are read-only and lead to the existing registration and login routes", async () => {
+  const component = await read("../src/components/guest-destination.tsx");
+  const register = await read("../src/app/guest/register/page.tsx");
+  assert.match(component, /href="\/signup"/);
+  assert.match(component, /href="\/login"/);
+  assert.match(component, /READ-ONLY GUEST PREVIEW/);
+  assert.match(component, /Guest access is limited to this destination/);
+  assert.match(register, /href="\/signup"/);
+  assert.match(register, /href="\/login"/);
+});
