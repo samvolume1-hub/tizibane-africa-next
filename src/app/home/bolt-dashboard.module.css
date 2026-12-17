@@ -5,23 +5,20 @@
 .hero {
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(190px, 290px);
-  align-items: center;
-  gap: 28px;
-  min-height: 244px;
-  margin: 22px 0 24px;
-  padding: clamp(24px, 3.2vw, 38px);
+  display: block;
+  min-height: 100px;
+  margin: 7px 0 10px;
+  padding: 9px clamp(16px, 2vw, 24px);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, .82);
-  border-radius: 26px;
+  border-radius: 22px;
   color: var(--tz-text);
   background:
     radial-gradient(ellipse at 88% 18%, rgba(180, 160, 220, .20), transparent 42%),
     linear-gradient(128deg, rgba(255, 255, 255, .88), rgba(247, 244, 252, .74) 54%, rgba(235, 239, 251, .78));
   box-shadow:
-    0 20px 42px rgba(73, 61, 104, .11),
-    0 5px 14px rgba(73, 61, 104, .06),
+    0 14px 30px rgba(73, 61, 104, .10),
+    0 4px 12px rgba(73, 61, 104, .05),
     0 1px 0 rgba(255, 255, 255, .96) inset,
     0 -1px 0 rgba(160, 146, 190, .12) inset;
   backdrop-filter: blur(18px) saturate(122%);
@@ -49,9 +46,23 @@
   pointer-events: none;
 }
 
+.royaltyBrandMark {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  width: clamp(190px, 22vw, 230px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: .98;
+}
+
 .heroCopy {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  width: min(62%, 590px);
   max-width: 590px;
 }
 
@@ -65,10 +76,10 @@
 }
 
 .heroTitle {
-  margin: 12px 0 10px;
+  margin: 0 0 3px;
   color: var(--tz-text);
   font-family: "Lora", Georgia, serif;
-  font-size: clamp(28px, 3.4vw, 42px);
+  font-size: clamp(19px, 2vw, 25px);
   font-weight: 700;
   letter-spacing: -.045em;
   line-height: 1.12;
@@ -83,23 +94,23 @@
   max-width: 460px;
   margin: 0;
   color: var(--tz-muted);
-  font-size: 13px;
-  line-height: 1.8;
+  font-size: 10px;
+  line-height: 1.35;
 }
 
 .heroAction {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 42px;
-  margin-top: 19px;
-  padding: 0 17px;
+  gap: 9px;
+  min-height: 28px;
+  margin-top: 5px;
+  padding: 0 11px;
   border: 1px solid rgba(255, 255, 255, .46);
-  border-radius: 13px;
+  border-radius: 12px;
   color: #fff !important;
   background: linear-gradient(135deg, #7a6696, #675184);
-  box-shadow: 0 9px 19px rgba(70, 54, 103, .20), 0 1px 0 rgba(255, 255, 255, .30) inset;
-  font-size: 12px;
+  box-shadow: 0 7px 15px rgba(70, 54, 103, .18), 0 1px 0 rgba(255, 255, 255, .30) inset;
+  font-size: 11px;
   font-weight: 700;
   text-decoration: none;
   transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
@@ -188,7 +199,7 @@
 .metric {
   display: grid;
   min-width: 0;
-  min-height: 132px;
+  min-height: 142px;
   align-content: start;
   padding: 16px;
   border: 1px solid rgba(255, 255, 255, .82);
@@ -358,12 +369,16 @@
 
 @media (max-width: 900px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) 210px;
-    min-height: 220px;
+    min-height: 92px;
+    padding: 8px 16px;
   }
 
-  .heroArt {
-    width: 210px;
+  .heroCopy {
+    width: 62%;
+  }
+
+  .royaltyBrandMark {
+    width: clamp(180px, 22vw, 210px);
   }
 
   .metrics {
@@ -373,49 +388,40 @@
 
 @media (max-width: 680px) {
   .hero {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 14px;
-    min-height: 0;
-    padding: 22px 18px 18px;
+    min-height: 88px;
+    margin: 6px 0 9px;
+    padding: 7px 12px;
   }
 
   .heroCopy {
-    order: 1;
-    max-width: 100%;
-    text-align: center;
+    width: 63%;
+    max-width: 63%;
+    text-align: left;
   }
 
   .heroTitle {
     max-width: 100%;
-    margin: 0 0 10px;
-    font-size: clamp(27px, 7vw, 35px);
-    line-height: 1.15;
-    overflow-wrap: anywhere;
+    margin: 0 0 7px;
+    font-size: clamp(17px, 4.5vw, 21px);
+    line-height: 1.05;
+    overflow-wrap: normal;
   }
 
   .heroDescription {
     max-width: 100%;
-    padding-right: 0;
-    margin-inline: auto;
+    font-size: 9px;
+    line-height: 1.2;
   }
 
   .heroAction {
-    justify-content: center;
-    margin-top: 14px;
+    min-height: 26px;
+    margin-top: 4px;
+    padding: 0 9px;
+    font-size: 9px;
   }
 
   .royaltyBrandMark {
-    position: relative;
-    inset: auto;
-    order: 2;
-    flex: 0 0 auto;
-    width: clamp(92px, 25vw, 118px);
-    height: auto;
-    margin: 0 auto;
-    transform: none;
-    opacity: .92;
+    width: clamp(160px, 40vw, 190px);
   }
 
   .royaltyBrandMark img {
@@ -424,18 +430,6 @@
     height: auto;
     aspect-ratio: 1;
     object-fit: contain;
-  }
-
-  .heroArt {
-    position: relative;
-    inset: auto;
-    order: 3;
-    width: min(100%, 270px);
-    height: auto;
-    aspect-ratio: 1.15;
-    margin: 0 auto;
-    opacity: 1;
-    pointer-events: auto;
   }
 
   .metrics {
@@ -451,8 +445,27 @@
 
 @media (max-width: 360px) {
   .hero {
-    padding-right: 17px;
-    padding-left: 17px;
+    min-height: 78px;
+    padding: 6px 9px;
+  }
+
+  .heroCopy {
+    width: 65%;
+    max-width: 65%;
+  }
+
+  .heroTitle {
+    font-size: 16px;
+  }
+
+  .heroAction {
+    min-height: 24px;
+    padding: 0 8px;
+    font-size: 8px;
+  }
+
+  .royaltyBrandMark {
+    width: 150px;
   }
 
   .metric {
@@ -507,56 +520,3 @@
 :global(html[data-theme="dark"]) .discoverMoreIcon{border-color:rgba(184,197,255,.44);color:#e0dcff;background:linear-gradient(145deg,rgba(137,157,235,.34),rgba(104,96,180,.32) 56%,rgba(69,116,190,.30));box-shadow:0 7px 17px rgba(0,0,0,.24),0 1px 0 rgba(255,255,255,.20) inset}
 @media(max-width:600px){.newFaces,.discoverMore{margin-right:0;margin-left:0;padding:14px 13px 12px;border-radius:17px}.newFacesRail{gap:13px}.newFace{flex-basis:76px}.newFaceAvatar{width:60px;height:60px}.discoverMoreRail{gap:8px}.discoverMoreItem{flex-basis:94px}.discoverMoreIcon{width:49px;height:49px;font-size:20px}}
 @media(prefers-reduced-motion:reduce){.newFaceAvatar,.discoverMoreIcon{transition:none}.newFace:hover .newFaceAvatar,.discoverMoreItem:hover .discoverMoreIcon{transform:none}}
-
-
-/* Flat premium T emblem sits at the exact visual centre of the existing Hero. */
-.royaltyBrandMark {
-  position: absolute;
-  z-index: 0;
-  top: 50%;
-  left: 50%;
-  display: block;
-  width: clamp(190px, 28vw, 260px);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  opacity: .94;
-}
-.royaltyBrandMark img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.heroCopy {
-  z-index: 2;
-}
-
-
-
-/* Mobile cascade fix: the centred desktop emblem must re-enter normal flow on phones. */
-@media (max-width: 680px) {
-  .royaltyBrandMark {
-    position: relative;
-    z-index: 1;
-    inset: auto;
-    top: auto;
-    left: auto;
-    order: 2;
-    flex: 0 0 auto;
-    width: clamp(92px, 25vw, 118px);
-    height: auto;
-    margin: 0 auto;
-    transform: none;
-    opacity: .94;
-  }
-
-  .royaltyBrandMark img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: contain;
-  }
-
-
-}
