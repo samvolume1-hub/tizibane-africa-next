@@ -1,4 +1,5 @@
 import { CommunityNavigation } from "@/components/community-navigation";
+import { GuestDestinationView } from "@/components/guest-destination";
 import { PendingIconButton } from "@/components/pending-icon-button";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -27,6 +28,8 @@ function dateLabel(value: string) {
   return new Date(value).toLocaleString("en-ZM", { dateStyle: "medium", timeStyle: "short" });
 }
 
+export const dynamic = "force-dynamic";
+
 export default async function EventsPage({
   searchParams,
 }: {
@@ -35,7 +38,8 @@ export default async function EventsPage({
   const params = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+  if (!user) redirect("/guest/start?destination=funzone");
+  if (user.is_anonymous) return <GuestDestinationView destination="funzone" />;
 
   const [
     { data: rows, error },
