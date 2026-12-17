@@ -24,7 +24,10 @@ test("Home Hero carousel CTA is centred and links to the verified Royalty Music 
   assert.match(styles, /top:\s*50%/);
   assert.match(styles, /left:\s*50%/);
   assert.match(styles, /translate\(-50%,\s*-50%\)/);
-  assert.match(styles, /transition:\s*opacity\s+\.24s\s+ease/);
+  // The Hero now uses a lightweight 200ms pop-up (scale + opacity), not the old 240ms fade.
+  assert.match(styles, /opacity 200ms ease/);
+  assert.match(styles, /transform 200ms cubic-bezier/);
+  assert.match(styles, /scale\(\.985\)/);
   assert.match(styles, /max-width:\s*270px/);
 });
 
@@ -48,4 +51,31 @@ test("mobile Home Hero restores carousel visibility while preserving the existin
   assert.match(styles, /\.royaltyPromoArt\s*\{[^}]*width:\s*min\(100%,\s*270px\)/s);
   assert.match(styles, /@media\s*\(max-width:\s*680px\)[\s\S]*?\.royaltyPromoArt\s*\{[^}]*width:\s*min\(100%,\s*250px\)/);
   assert.match(styles, /\.royaltyPromoArt\s*\{[^}]*pointer-events:\s*auto/s);
+});
+
+
+test("Home Hero preserves the TIZIBANE brand mark above the carousel", async () => {
+  const page = await read("../src/app/home/page.tsx");
+  const styles = await read("../src/app/home/bolt-dashboard.module.css");
+  assert.match(page, /TIZIBANE brand mark/);
+  assert.match(page, /dashboardStyles.brandMark/);
+  assert.match(styles, /\.royaltyBrandMark/);
+});
+
+test("Home Hero carousel uses a lightweight 200ms pop-up and six-second interval", async () => {
+  const component = await read("../src/components/royalty-music-hub-carousel.tsx");
+  const styles = await read("../src/components/royalty-music-hub-carousel.module.css");
+  assert.match(component, /6000/);
+  assert.match(styles, /opacity 200ms ease/);
+  assert.match(styles, /transform 200ms cubic-bezier/);
+  assert.match(styles, /scale\(\.985\)/);
+  assert.match(styles, /prefers-reduced-motion: reduce/);
+});
+
+test("Hero carousel images remain fully visible without cropping or aspect-ratio distortion", async () => {
+  const styles = await read("../src/components/royalty-music-hub-carousel.module.css");
+  assert.match(styles, /object-fit:\s*contain/);
+  assert.match(styles, /object-position:\s*center/);
+  assert.match(styles, /width:\s*100%/);
+  assert.match(styles, /height:\s*100%/);
 });

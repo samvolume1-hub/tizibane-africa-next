@@ -61,7 +61,7 @@ export function RoyaltyMusicHubCarousel() {
     if (paused || reducedMotion || !inView || !pageVisible) return;
     const timer = window.setInterval(() => {
       setCurrent((index) => (index + 1) % slides.length);
-    }, 5600);
+    }, 6000);
     return () => window.clearInterval(timer);
   }, [paused, reducedMotion, inView, pageVisible]);
 
