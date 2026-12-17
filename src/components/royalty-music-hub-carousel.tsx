@@ -65,17 +65,13 @@ export function RoyaltyMusicHubCarousel() {
     return () => window.clearInterval(timer);
   }, [paused, reducedMotion, inView, pageVisible]);
 
-  const move = (direction: number) => {
-    setCurrent((index) => (index + direction + slides.length) % slides.length);
-    setPaused(true);
-  };
-
   return (
     <section
       ref={rootRef}
       className={styles.carousel}
       aria-label="Royalty Music Hub promotional image carousel"
       onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
     >
       <div className={styles.slides} aria-live="off">
         {slides.map((slide, index) => {
