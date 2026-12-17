@@ -85,3 +85,20 @@ test("guest registration closes the temporary anonymous session before the exist
   assert.match(authActions, /supabase\.auth\.signOut\(\)/);
   assert.match(authActions, /supabase\.auth\.signInWithPassword\(/);
 });
+
+test("guest entry creates a Supabase anonymous identity and cannot reuse a different active route", async () => {
+  const startRoute = await read("../src/app/guest/start/route.ts");
+  for (const destination of ["spotlight", "explore", "business", "groups", "funzone"]) {
+    assert.match(startRoute, new RegExp(`${destination}: "\\/home\\/`));
+  }
+  assert.match(startRoute, /signInAnonymously\(\)/);
+  assert.match(startRoute, /create_guest_access_session/);
+  assert.match(startRoute, /boundDestination !== destination/);
+  assert.match(startRoute, /!user\.is_anonymous/);
+  assert.doesNotMatch(startRoute, /SUPABASE_SERVICE_ROLE_KEY|service_role/i);
+});
+
+test("guest projections do not expose seller contact details or private moderation fields", async () => {
+  const sql = await read("../supabase/migrations/20261217140000_route_bound_guest_access.sql");
+  assert.doesNotMatch(sql, /whatsapp_number|contact_email|admin_note|reviewed_by|organizer_id/);
+});
