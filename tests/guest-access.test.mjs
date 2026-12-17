@@ -173,6 +173,7 @@ test("anonymous roles receive only safe public Spotlight columns and approved ar
 test("member-only aggregate views return no rows to anonymous identities", async () => {
   const sql = await read("../supabase/migrations/20261217140000_route_bound_guest_access.sql");
   for (const view of ["conversation_unread_counts", "group_member_counts", "profile_social_counts"]) {
+    assert.match(sql, new RegExp(`CREATE OR REPLACE VIEW public\\.${view} WITH \\(security_invoker = true\\) AS`, "i"));
     assert.match(sql, new RegExp(`CREATE OR REPLACE VIEW public\\.${view}`));
     assert.match(sql, new RegExp(`REVOKE SELECT ON public\\.${view} FROM anon`));
   }
