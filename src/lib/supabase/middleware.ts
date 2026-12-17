@@ -48,6 +48,10 @@ export async function updateSession(request: NextRequest) {
         ));
       }
 
+      if (pathname.startsWith("/spotlight/")) {
+        return withRefreshedCookies(NextResponse.redirect(new URL("/guest/register?reason=restricted", request.url)));
+      }
+
       if (pathname.startsWith("/home")) {
         const destination = GUEST_DESTINATIONS[pathname];
         if (!destination) {
