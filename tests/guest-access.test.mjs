@@ -160,3 +160,10 @@ test("anonymous table privileges are limited to approved public Spotlight column
   assert.match(communityPage, /select\("id,category,title,public_url,note,image_paths,created_at"\)/);
   assert.match(communityPage, /eq\("status", "approved"\)/);
 });
+
+test("member unread-count view cannot expose data to anonymous identities", async () => {
+  const sql = await read("../supabase/migrations/20261217140000_route_bound_guest_access.sql");
+  assert.match(sql, /CREATE OR REPLACE VIEW public\.conversation_unread_counts/);
+  assert.match(sql, /auth\.jwt\(\) ->> 'is_anonymous'/);
+  assert.match(sql, /REVOKE SELECT ON public\.conversation_unread_counts FROM anon/);
+});
