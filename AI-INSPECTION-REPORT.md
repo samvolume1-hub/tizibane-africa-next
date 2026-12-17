@@ -611,3 +611,19 @@ Copy and complete this section after each work session.
 - **Deployment:** No Render deployment was started or verified.
 - **Production/data impact:** No merge, deployment, hosting, environment, Supabase, database, or member-data changes. Welcome/Login and the legacy repository were not touched.
 - **Next step:** Run the new regression test, typecheck, full CI/build, inspect the final diff, and review the authenticated app on small phones and desktop before requesting merge approval.
+
+
+## 2026-12-17 — Royalty Music Hub discovery placements (implementation in review)
+
+- **Contributor:** ChatGPT
+- **Repository:** `samvolume1-hub/tizibane-africa-next`
+- **Branch:** `feat/royalty-music-hub-discovery`, created from verified `main` commit `6069f1ec0d349381bc7befb77b9b023a16d828ef`.
+- **Agreed scope:** Add the three-image Royalty Music Hub carousel to the existing visual-art slot in the authenticated Home Hero, and add a separate clickable Royalty Music Hub thumbnail to the public Welcome page. Keep the carousel CTA exactly centred. Preserve existing Hero copy, overall dimensions, routes, Welcome design outside the insertion, Login, and all other app areas.
+- **Files added:** `src/components/royalty-music-hub-carousel.tsx`, `src/components/royalty-music-hub-carousel.module.css`, `src/components/royalty-music-hub-welcome-card.tsx`, `src/components/royalty-music-hub-welcome-card.module.css`, and `tests/royalty-music-hub-promo.test.mjs`.
+- **Files changed:** `src/app/home/page.tsx` (replace only the existing decorative Hero-art contents with the promo carousel), `src/app/home/bolt-dashboard.module.css` (keep the carousel visible and interactive in the existing compact art slot on phones), `src/app/page.tsx` (insert the Welcome thumbnail after the existing hero), `package.json` (test script), `.github/workflows/ci.yml` (run regression test), and this report.
+- **Assets and destination:** Reuse the three already-committed Royalty assets under `public/images/`. External destination is the canonical Royalty Music Hub URL published in the current Royalty homepage metadata: `https://royalty-music-hub-production.samvolume1.workers.dev/`.
+- **Implementation details:** The authenticated Home carousel uses a 0.24-second fade, 5.6-second automatic rotation, viewport-aware timer suspension, reduced-motion support, manual arrows/dots and an explicit pause/resume control. The Welcome thumbnail is a single clickable banner card with a gold CTA positioned at exactly 50%/50% using translate(-50%, -50%). Both open the external site in a new tab. The public Welcome page changes only by importing and inserting the approved card; Login source is untouched.
+- **Tests/checks:** A focused regression suite has been added and registered in CI. CI/typecheck/production build and visual viewport verification are pending on the PR head; no local build or browser screenshot is claimed.
+- **Deployment:** No merge or deployment performed or verified.
+- **Production/data impact:** No Render, Supabase, database, member-data, environment, authentication or hosting settings changed.
+- **Next safe step:** Run the new regression suite and full GitHub Actions checks, review the diff, then visually inspect Welcome and authenticated Home on small phones and desktop before any merge/deployment approval.

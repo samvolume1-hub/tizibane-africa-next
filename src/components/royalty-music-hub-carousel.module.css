@@ -1,0 +1,122 @@
+.carousel {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(224, 195, 151, .56);
+  border-radius: 16px;
+  background: #160f20;
+  box-shadow: 0 12px 28px rgba(9, 5, 17, .24), inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+.slides { position: absolute; inset: 0; overflow: hidden; }
+.slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .24s ease, visibility .24s ease;
+}
+.active { z-index: 1; opacity: 1; visibility: visible; }
+.slide img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 43%;
+  filter: saturate(1.08);
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(13, 7, 22, .48), rgba(18, 10, 28, .22) 55%, rgba(17, 10, 25, .32)), linear-gradient(0deg, rgba(12, 7, 19, .28), transparent 55%);
+}
+.caption {
+  position: absolute;
+  z-index: 2;
+  left: 10px;
+  bottom: 9px;
+  max-width: 58%;
+  color: #fff8ed;
+  font: 800 8px/1.3 Inter, Arial, sans-serif;
+  letter-spacing: .11em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .75);
+}
+.cta {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: max-content;
+  min-height: 42px;
+  max-width: calc(100% - 22px);
+  padding: 7px 10px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 239, 201, .92);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f4dba9 0%, #d3a967 48%, #a87945 100%);
+  color: #211727;
+  text-align: center;
+  text-decoration: none;
+  font: 850 9px/1.2 Inter, Arial, sans-serif;
+  letter-spacing: .035em;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .34), 0 3px 0 rgba(75, 48, 28, .55), inset 0 1px 0 rgba(255, 255, 255, .75);
+  transition: filter .2s ease, box-shadow .2s ease;
+}
+.cta:hover { filter: brightness(1.08); box-shadow: 0 11px 24px rgba(0, 0, 0, .4), 0 3px 0 rgba(75, 48, 28, .55), inset 0 1px 0 rgba(255, 255, 255, .75); }
+.cta:focus-visible, .controls button:focus-visible { outline: 2px solid #fff2cf; outline-offset: 3px; }
+.controls {
+  position: absolute;
+  z-index: 5;
+  right: 6px;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 999px;
+  background: rgba(16, 10, 23, .9);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .16);
+}
+.controls > button {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgba(232, 207, 158, .42);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .07);
+  color: #fff1d4;
+  font: 14px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.dots { display: flex; align-items: center; gap: 4px; }
+.dots button {
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .48);
+  cursor: pointer;
+}
+.dots .activeDot { width: 15px; background: #e6c58e; }
+@media (max-width: 680px) {
+  .carousel { border-radius: 14px; }
+  .cta { min-height: 40px; max-width: calc(100% - 18px); padding: 7px 8px; font-size: 8px; }
+  .caption { left: 8px; bottom: 8px; font-size: 7px; }
+  .controls { right: 5px; bottom: 5px; gap: 3px; padding: 3px 4px; }
+  .controls > button { width: 20px; height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .slide, .cta { transition: none; } }

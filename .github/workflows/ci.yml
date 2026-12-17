@@ -142,6 +142,9 @@ jobs:
       - name: Verify final component stylesheet ownership
         run: npm run test:style-ownership
 
+      - name: Test Royalty Music Hub discovery placements and centered CTAs
+        run: npm run test:royalty-promo
+
       - name: Build production app
         run: npm run build
         env:

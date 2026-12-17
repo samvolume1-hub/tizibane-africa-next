@@ -471,3 +471,23 @@
 :global(html[data-theme="dark"]) .discoverMoreIcon{border-color:rgba(184,197,255,.44);color:#e0dcff;background:linear-gradient(145deg,rgba(137,157,235,.34),rgba(104,96,180,.32) 56%,rgba(69,116,190,.30));box-shadow:0 7px 17px rgba(0,0,0,.24),0 1px 0 rgba(255,255,255,.20) inset}
 @media(max-width:600px){.newFaces,.discoverMore{margin-right:0;margin-left:0;padding:14px 13px 12px;border-radius:17px}.newFacesRail{gap:13px}.newFace{flex-basis:76px}.newFaceAvatar{width:60px;height:60px}.discoverMoreRail{gap:8px}.discoverMoreItem{flex-basis:94px}.discoverMoreIcon{width:49px;height:49px;font-size:20px}}
 @media(prefers-reduced-motion:reduce){.newFaceAvatar,.discoverMoreIcon{transition:none}.newFace:hover .newFaceAvatar,.discoverMoreItem:hover .discoverMoreIcon{transform:none}}
+
+
+/* Royalty Music Hub discovery occupies the existing Home Hero artwork slot only. */
+.royaltyPromoArt {
+  width: min(100%, 270px);
+  aspect-ratio: 1.15;
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (max-width: 680px) {
+  .royaltyPromoArt {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(100%, 250px);
+    margin: 12px auto 0;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
