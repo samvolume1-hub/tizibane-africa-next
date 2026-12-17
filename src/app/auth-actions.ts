@@ -116,19 +116,26 @@ export async function signUp(data: FormData) {
 
   // A guest is not converted into a member account. End the temporary
   // anonymous identity first, then use the existing email-confirmation flow.
+  let guestSessionCheckFailed = false;
+  let guestSessionFailureCode: string | null = null;
   try {
     const { data: { user: existingUser } } = await supabase.auth.getUser();
     if (existingUser?.is_anonymous) {
       const { error: guestSignOutError } = await supabase.auth.signOut();
       if (guestSignOutError) {
-        logAuthEvent("guest_session_signout_failed", requestId, { errorCode: guestSignOutError.code ?? null });
-        redirectWithError("/signup", "We could not safely close your guest preview. Please try again.");
+        guestSessionCheckFailed = true;
+        guestSessionFailureCode = guestSignOutError.code ?? null;
+      } else {
+        logAuthEvent("guest_session_closed_for_registration", requestId);
       }
-      logAuthEvent("guest_session_closed_for_registration", requestId);
     }
   } catch (error) {
+    guestSessionCheckFailed = true;
     logAuthEvent("guest_session_check_failed", requestId, { errorType: error instanceof Error ? error.name : "UnknownError" });
-    redirectWithError("/signup", "We could not verify your guest session. Please try again.");
+  }
+  if (guestSessionCheckFailed) {
+    logAuthEvent("guest_session_signout_failed", requestId, { errorCode: guestSessionFailureCode });
+    redirectWithError("/signup", "We could not safely close your guest preview. Please try again.");
   }
 
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://tizibane-africa-next.onrender.com").replace(/\/+$/, "");
