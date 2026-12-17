@@ -38,6 +38,7 @@ test("the guest middleware permits only the selected GET destination and blocks 
   assert.match(middleware, /pathname\.startsWith\("\/api\/"\)/);
   assert.match(middleware, /request\.method !== "GET" && request\.method !== "HEAD"/);
   assert.match(middleware, /guest_session_allows/);
+  assert.match(middleware, /pathname\.startsWith\("\/spotlight\/"\)/);
 });
 
 test("each existing destination renders a guest-only view before member queries", async () => {
@@ -65,4 +66,10 @@ test("guest pages are read-only and lead to the existing registration and login 
   assert.match(component, /Guest access is limited to this destination/);
   assert.match(register, /href="\/signup"/);
   assert.match(register, /href="\/login"/);
+});
+
+test("the service-role account-management Edge Function rejects anonymous identities", async () => {
+  const edgeFunction = await read("../supabase/functions/account-management/index.ts");
+  assert.match(edgeFunction, /authData\.user\.is_anonymous/);
+  assert.match(edgeFunction, /Guest sessions cannot use account management/);
 });
