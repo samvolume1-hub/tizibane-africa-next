@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
+// Regression coverage for the route-bound, read-only guest security boundary.
+
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
 test("guest sessions are anonymous, destination-bound and expire after two hours", async () => {
