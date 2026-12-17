@@ -4,17 +4,10 @@ import { Brand } from "@/components/brand";
 import { GuestStartForm } from "@/components/guest-start-form";
 import { createClient } from "@/lib/supabase/server";
 import { startGuestSession } from "./actions";
+import { GUEST_DESTINATIONS, isGuestDestination } from "@/lib/guest-access";
 import styles from "@/components/guest-destination.module.css";
 
 export const dynamic = "force-dynamic";
-
-const DESTINATIONS = {
-  spotlight: { title: "SPOTLIGHT", route: "/home/connect", description: "Stories, ideas and community highlights." },
-  explore: { title: "EXPLORE", route: "/home/people", description: "Meet members who have chosen to make their profiles public." },
-  business: { title: "BUSINESS", route: "/home/premium", description: "Discover published public business listings." },
-  groups: { title: "GROUPS", route: "/home/groups", description: "Discover public groups and shared interests." },
-  funzone: { title: "FUNZONE", route: "/home/events", description: "Find upcoming public events and activities." },
-} as const;
 
 export default async function GuestStartPage({
   searchParams,
@@ -22,9 +15,10 @@ export default async function GuestStartPage({
   searchParams: Promise<{ destination?: string }>;
 }) {
   const params = await searchParams;
-  const destination = params.destination as keyof typeof DESTINATIONS;
-  const config = DESTINATIONS[destination];
-  if (!config) redirect("/guest/register?reason=invalid");
+  const destinationParam = params.destination ?? "";
+  if (!isGuestDestination(destinationParam)) redirect("/guest/register?reason=invalid");
+  const destination = destinationParam;
+  const config = GUEST_DESTINATIONS[destination];
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
