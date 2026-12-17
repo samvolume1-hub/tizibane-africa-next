@@ -28,10 +28,12 @@ export function GuestStartForm({
   destination,
   action,
   siteKey,
+  disabled = false,
 }: {
   destination: GuestDestination;
   action: (formData: FormData) => void | Promise<void>;
   siteKey: string;
+  disabled?: boolean;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
@@ -71,7 +73,7 @@ export function GuestStartForm({
       <form action={action} className={styles.actions}>
         <input type="hidden" name="destination" value={destination} />
         <input type="hidden" name="captchaToken" value={captchaToken} />
-        <button type="submit" className={styles.primaryAction} disabled={Boolean(siteKey) && !captchaToken}>
+        <button type="submit" className={styles.primaryAction} disabled={disabled || (Boolean(siteKey) && !captchaToken)}>
           Continue as guest
         </button>
       </form>
