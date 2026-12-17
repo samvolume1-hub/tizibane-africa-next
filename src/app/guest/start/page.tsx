@@ -19,11 +19,11 @@ export default async function GuestStartPage({
   if (!isGuestDestination(destinationParam)) redirect("/guest/register?reason=invalid");
   const destination = destinationParam;
   const config = GUEST_DESTINATIONS[destination];
-  const siteKey = user ? "" : process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
-  const guestEntryUnavailable = !user && process.env.NODE_ENV === "production" && !siteKey;
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
+  const siteKey = user ? "" : process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+  const guestEntryUnavailable = !user && process.env.NODE_ENV === "production" && !siteKey;
 
   // Permanent members retain their normal authenticated access and skip the
   // guest confirmation step. A GET request never creates an anonymous user.
