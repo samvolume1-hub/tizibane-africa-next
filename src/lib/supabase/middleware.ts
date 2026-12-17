@@ -33,7 +33,7 @@ export async function updateSession(request: NextRequest) {
   };
 
   try {
-    const { data: claims, error: claimsError } = await supabase.auth.getClaims();
+    const { data: claimData, error: claimsError } = await supabase.auth.getClaims();
     const hasSupabaseAuthCookie = request.cookies.getAll().some(({ name }) =>
       /^sb-.+-auth-token(?:\\.\\d+)?$/.test(name),
     );
@@ -43,6 +43,7 @@ export async function updateSession(request: NextRequest) {
         { status: 503 },
       ));
     }
+    const claims = claimData?.claims as Record<string, unknown> | undefined;
     const isAnonymous = String(claims?.is_anonymous ?? "") === "true";
 
     if (isAnonymous) {
