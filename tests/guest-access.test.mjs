@@ -71,6 +71,7 @@ test("guest pages are read-only and lead to the existing registration and login 
   assert.match(register, /href="\/signup"/);
   assert.match(register, /href="\/login"/);
   assert.match(register, /This area is reserved for TIZIBANE members/);
+  assert.match(register, /Please complete the security check/);
 });
 
 test("the service-role account-management Edge Function rejects anonymous identities", async () => {
@@ -89,16 +90,23 @@ test("guest registration closes the temporary anonymous session before the exist
   assert.match(authActions, /supabase\.auth\.signInWithPassword\(/);
 });
 
-test("guest entry creates a Supabase anonymous identity and cannot reuse a different active route", async () => {
-  const startRoute = await read("../src/app/guest/start/route.ts");
+test("guest entry is read-only on GET and creates an anonymous session only from an explicit POST", async () => {
+  const startPage = await read("../src/app/guest/start/page.tsx");
+  const action = await read("../src/app/guest/start/actions.ts");
+  const form = await read("../src/components/guest-start-form.tsx");
   for (const destination of ["spotlight", "explore", "business", "groups", "funzone"]) {
-    assert.match(startRoute, new RegExp(`${destination}: "\\/home\\/`));
+    assert.match(action, new RegExp(`${destination}: "\\/home\\/`));
   }
-  assert.match(startRoute, /signInAnonymously\(\)/);
-  assert.match(startRoute, /create_guest_access_session/);
-  assert.match(startRoute, /boundDestination !== destination/);
-  assert.match(startRoute, /!user\.is_anonymous/);
-  assert.doesNotMatch(startRoute, /SUPABASE_SERVICE_ROLE_KEY|service_role/i);
+  assert.doesNotMatch(startPage, /signInAnonymously/);
+  assert.match(startPage, /A GET request never creates an anonymous user/);
+  assert.match(action, /signInAnonymously\(\)/);
+  assert.match(action, /captchaToken/);
+  assert.match(action, /create_guest_access_session/);
+  assert.match(action, /boundDestination !== destination/);
+  assert.match(action, /!user\.is_anonymous/);
+  assert.match(form, /challenges\.cloudflare\.com\/turnstile/);
+  assert.match(form, /name="captchaToken"/);
+  assert.doesNotMatch(action, /SUPABASE_SERVICE_ROLE_KEY|service_role/i);
 });
 
 test("guest projections do not expose seller contact details or private moderation fields", async () => {
