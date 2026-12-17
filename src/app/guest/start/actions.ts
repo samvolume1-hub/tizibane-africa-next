@@ -2,19 +2,13 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-
-const DESTINATION_ROUTES: Record<string, string> = {
-  spotlight: "/home/connect",
-  explore: "/home/people",
-  business: "/home/premium",
-  groups: "/home/groups",
-  funzone: "/home/events",
-};
+import { GUEST_DESTINATIONS, isGuestDestination } from "@/lib/guest-access";
 
 export async function startGuestSession(formData: FormData) {
-  const destination = String(formData.get("destination") ?? "");
-  const destinationRoute = DESTINATION_ROUTES[destination];
-  if (!destinationRoute) redirect("/guest/register?reason=invalid");
+  const destinationParam = String(formData.get("destination") ?? "");
+  if (!isGuestDestination(destinationParam)) redirect("/guest/register?reason=invalid");
+  const destination = destinationParam;
+  const destinationRoute = GUEST_DESTINATIONS[destination].route;
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
