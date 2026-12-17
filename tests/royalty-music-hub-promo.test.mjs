@@ -98,3 +98,16 @@ test("Hero carousel removes letterbox bars and navigation controls while keeping
   assert.match(styles, /font:\s*850 9px\/1\.2 Inter, Arial, sans-serif/);
   assert.match(styles, /color:\s*#211727/);
 });
+
+
+test("Home Hero stacks copy, T emblem and Royalty carousel without overlap on phones", async () => {
+  const styles = await read("../src/app/home/bolt-dashboard.module.css");
+  const mobile = styles.match(/@media \(max-width: 680px\) \{([\s\S]*?)\n\}/)?.[1] ?? "";
+  assert.match(mobile, /display:\s*flex/);
+  assert.match(mobile, /flex-direction:\s*column/);
+  assert.match(mobile, /\.heroCopy\s*\{[^}]*order:\s*1/s);
+  assert.match(mobile, /\.royaltyBrandMark\s*\{[^}]*position:\s*relative/s);
+  assert.match(mobile, /\.royaltyBrandMark\s*\{[^}]*order:\s*2/s);
+  assert.match(mobile, /\.royaltyPromoArt\s*\{[^}]*order:\s*3/s);
+  assert.match(mobile, /\.royaltyPromoArt\s*\{[^}]*margin:\s*0 auto/s);
+});
