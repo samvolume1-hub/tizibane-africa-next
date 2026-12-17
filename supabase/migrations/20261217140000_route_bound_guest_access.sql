@@ -159,6 +159,8 @@ as $function$
   where private.guest_has_destination('explore')
     and p.visibility = 'public'
     and coalesce(u.is_anonymous, false) = false
+    and u.deleted_at is null
+    and (u.banned_until is null or u.banned_until <= pg_catalog.now())
   order by p.created_at desc
   limit 48;
 $function$;
