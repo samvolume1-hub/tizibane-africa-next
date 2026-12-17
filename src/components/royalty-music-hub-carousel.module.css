@@ -1,4 +1,5 @@
 .carousel {
+  max-width: 270px;
   position: relative;
   isolation: isolate;
   width: 100%;

@@ -24,7 +24,7 @@ const slides = [
 ];
 
 export function RoyaltyMusicHubCarousel() {
-  const rootRef = useRef<HTMLElement>(null);
+  const rootRef = useRef<HTMLElement | null>(null);
   const [current, setCurrent] = useState(0);
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(true);
