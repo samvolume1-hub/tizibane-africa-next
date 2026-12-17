@@ -13,7 +13,7 @@ const appLayout = readFileSync(new URL("src/app/layout.tsx", root), "utf8");
 test("Smart Dormancy observes authenticated app sections and emits lifecycle events", () => {
   assert.match(controller, /new IntersectionObserver/);
   assert.match(controller, /\.app-layout \.app-content section/);
-  assert.match(controller, /data\.tizibaneActivity = state/);
+  assert.match(controller, /dataset\.tizibaneActivity = state/);
   assert.match(controller, /tizibane:section-active/);
   assert.match(controller, /tizibane:section-dormant/);
   assert.match(controller, /new MutationObserver/);
@@ -39,7 +39,7 @@ test("calls, messaging workspaces, dialogs and embedded media are excluded", () 
 });
 
 test("content-visibility starts only after a section has been measured while visible", () => {
-  assert.match(controller, /data\.tizibaneContentReady = "true"/);
+  assert.match(controller, /dataset\.tizibaneContentReady = "true"/);
   assert.match(controller, /getBoundingClientRect\(\)\.height/);
   assert.match(controller, /ResizeObserver/);
   assert.match(css, /content-visibility:\s*auto/);
