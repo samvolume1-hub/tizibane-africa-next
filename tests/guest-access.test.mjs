@@ -168,5 +168,5 @@ test("member-only aggregate views return no rows to anonymous identities", async
     assert.match(sql, new RegExp(`CREATE OR REPLACE VIEW public\\.${view}`));
     assert.match(sql, new RegExp(`REVOKE SELECT ON public\\.${view} FROM anon`));
   }
-  assert.equal((sql.match(/auth\\.jwt\\(\\) ->> 'is_anonymous'/g) || []).length >= 3, true);
+  assert.ok(sql.split("auth.jwt() ->> 'is_anonymous'").length - 1 >= 3);
 });
