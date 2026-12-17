@@ -404,12 +404,8 @@ export default async function Home({
             </div>
             <div className={`${dashboardStyles.heroArt} ${dashboardStyles.royaltyPromoArt}`}>
               <RoyaltyMusicHubCarousel />
-              <span
-                className={`${dashboardStyles.brandMark} ${dashboardStyles.royaltyBrandMark}`}
-                role="img"
-                aria-label="TIZIBANE brand mark"
-              >
-                T
+              <span className={dashboardStyles.royaltyBrandMark} aria-hidden="true">
+                <img src="/images/tizibane-golden-t-emblem.svg" alt="" />
               </span>
             </div>
           </section>
