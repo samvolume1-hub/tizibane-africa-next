@@ -98,6 +98,8 @@ test("guest entry is read-only on GET and creates an anonymous session only from
     assert.match(action, new RegExp(`${destination}: "\\/home\\/`));
   }
   assert.doesNotMatch(startPage, /signInAnonymously/);
+  assert.match(startPage, /GuestStartForm/);
+  assert.match(startPage, /NEXT_PUBLIC_TURNSTILE_SITE_KEY/);
   assert.match(startPage, /A GET request never creates an anonymous user/);
   assert.match(action, /signInAnonymously\(\)/);
   assert.match(action, /captchaToken/);
@@ -106,6 +108,7 @@ test("guest entry is read-only on GET and creates an anonymous session only from
   assert.match(action, /!user\.is_anonymous/);
   assert.match(form, /challenges\.cloudflare\.com\/turnstile/);
   assert.match(form, /name="captchaToken"/);
+  assert.match(form, /disabled=\{Boolean\(siteKey\) && !captchaToken\}/);
   assert.doesNotMatch(action, /SUPABASE_SERVICE_ROLE_KEY|service_role/i);
 });
 
