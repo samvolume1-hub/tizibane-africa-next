@@ -292,21 +292,10 @@ grant execute on function public.guest_read_business() to authenticated;
 grant execute on function public.guest_read_groups() to authenticated;
 grant execute on function public.guest_read_funzone() to authenticated;
 
--- Preserve the existing public Official Spotlight detail page while removing
--- table-wide anonymous access to internal metadata such as created_by.
--- The public page selects these fields and filters by status / expires_at.
-REVOKE SELECT, INSERT, UPDATE, DELETE ON public.spotlight_company_reviews FROM anon;
-GRANT SELECT (id, title, category, body, image_paths, status, expires_at)
-  ON public.spotlight_company_reviews TO anon;
-
--- Anonymous visitors may read only the existing safe public submission columns.
--- They must not create, edit or delete submissions.
-REVOKE INSERT, UPDATE, DELETE ON public.spotlight_submissions FROM anon;
-
--- Anonymous roles need no write privileges on application or Storage tables.
--- Existing RLS policies contain no anonymous write rules; revoke grants as a
--- second barrier so future policy mistakes cannot enable guest mutations.
-DO $guest_anon_write_privileges$
+-- Anonymous clients receive no table-wide privileges on application tables.
+-- Re-grant only the safe columns used by existing approved public Spotlight pages.
+-- Public artwork reads remain available through the existing approved Storage policy.
+DO $guest_anon_privileges$
 DECLARE
   t record;
 BEGIN
@@ -317,16 +306,27 @@ BEGIN
     WHERE n.nspname IN ('public', 'storage')
       AND c.relkind IN ('r', 'p')
   LOOP
-    EXECUTE pg_catalog.format(
-      'REVOKE INSERT, UPDATE, DELETE ON TABLE %I.%I FROM anon',
-      t.schema_name, t.table_name
-    );
+    IF t.schema_name = 'public' THEN
+      EXECUTE pg_catalog.format(
+        'REVOKE SELECT, INSERT, UPDATE, DELETE ON TABLE %I.%I FROM anon',
+        t.schema_name, t.table_name
+      );
+    ELSE
+      EXECUTE pg_catalog.format(
+        'REVOKE INSERT, UPDATE, DELETE ON TABLE %I.%I FROM anon',
+        t.schema_name, t.table_name
+      );
+    END IF;
   END LOOP;
 END;
-$guest_anon_write_privileges$;
+$guest_anon_privileges$;
 
--- Bucket metadata is not part of the public guest experience. Public artwork
--- remains readable only through the existing approved-artwork object policy.
+GRANT SELECT (id, title, category, body, image_paths, status, expires_at)
+  ON public.spotlight_company_reviews TO anon;
+GRANT SELECT (id, category, title, public_url, note, image_paths, created_at, status)
+  ON public.spotlight_submissions TO anon;
+
+-- Bucket metadata is not part of the public guest experience.
 REVOKE SELECT ON storage.buckets, storage.buckets_analytics FROM anon;
 
 -- Restrictive policies are ANDed with the existing member policies.
