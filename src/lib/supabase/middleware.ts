@@ -7,7 +7,7 @@ import { GUEST_ROUTE_DESTINATIONS } from "@/lib/guest-access";
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
   const { url, key } = getSupabaseConfig();
-  const requestPath = request.nextUrl.pathname.replace(/\\/+$/, "") || "/";
+  const requestPath = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
   const supabase = createServerClient(url, key, {
     global: { fetch: supabaseFetch },
     cookies: {
@@ -41,7 +41,7 @@ export async function updateSession(request: NextRequest) {
     const isAnonymous = String(claims?.is_anonymous ?? "") === "true";
 
     if (isAnonymous) {
-      const pathname = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
+      const pathname = requestPath;
 
       // Anonymous identities are never allowed to invoke app API routes.
       // Guest pages use the five destination-scoped read RPCs directly.
@@ -86,7 +86,7 @@ export async function updateSession(request: NextRequest) {
     const hasSupabaseAuthCookie = request.cookies.getAll().some(({ name }) =>
       /^sb-.+-auth-token(?:\.\d+)?$/.test(name),
     );
-    if (hasSupabaseAuthCookie && request.nextUrl.pathname.startsWith("/api/")) {
+    if (hasSupabaseAuthCookie && (requestPath === "/api" || requestPath.startsWith("/api/"))) {
       return withRefreshedCookies(NextResponse.json(
         { error: "The session could not be verified. Please retry." },
         { status: 503 },
