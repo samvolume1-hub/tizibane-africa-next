@@ -33,11 +33,11 @@ export function SmartDormancyController() {
       : null;
 
     const isEssential = (section: HTMLElement) =>
-      document.body.classList.contains("tizibane-call-active") ||
       Boolean(section.matches(ESSENTIAL_SELECTOR) || section.querySelector(ESSENTIAL_SELECTOR)) ||
       Boolean(section.closest("[data-tizibane-dormancy-ignore]"));
 
     const canUseContentVisibility = (section: HTMLElement) =>
+      !document.body.classList.contains("tizibane-call-active") &&
       !isEssential(section) && !section.querySelector("form, input, textarea, select, [contenteditable='true']");
 
     const setActivity = (section: HTMLElement, state: ActivityState) => {
