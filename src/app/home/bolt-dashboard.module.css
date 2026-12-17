@@ -493,15 +493,15 @@
 }
 
 
-/* Large restored T emblem sits at the exact visual centre of the existing Hero. */
+/* Flat premium T emblem sits at the exact visual centre of the existing Hero. */
 .royaltyBrandMark {
   position: absolute;
   z-index: 0;
   top: 50%;
   left: 50%;
   display: block;
-  width: clamp(170px, 24vw, 226px);
-  aspect-ratio: 540 / 665;
+  width: clamp(190px, 28vw, 260px);
+  aspect-ratio: 1;
   transform: translate(-50%, -50%);
   pointer-events: none;
   opacity: .94;
@@ -518,7 +518,7 @@
 }
 @media (max-width: 680px) {
   .royaltyBrandMark {
-    width: clamp(145px, 43vw, 190px);
-    opacity: .78;
+    width: clamp(155px, 46vw, 210px);
+    opacity: .82;
   }
 }

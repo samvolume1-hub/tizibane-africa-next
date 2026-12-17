@@ -60,10 +60,12 @@ test("Home Hero places the restored oversized golden T emblem at the exact centr
   const emblem = await read("../public/images/tizibane-golden-t-emblem.svg");
   assert.match(page, /tizibane-golden-t-emblem\.svg/);
   assert.match(styles, /\.royaltyBrandMark\s*\{[^}]*top:\s*50%[^}]*left:\s*50%[^}]*translate\(-50%,\s*-50%\)/s);
-  assert.match(styles, /width:\s*clamp\(170px,\s*24vw,\s*226px\)/);
+  assert.match(styles, /width:\s*clamp\(190px,\s*28vw,\s*260px\)/);
   assert.match(emblem, /ellipse/);
-  assert.match(emblem, /gold/);
+  assert.match(emblem, /#d7b45b/);
+  assert.match(emblem, /fill="#76558f"/);
   assert.match(emblem, /<path/);
+  assert.doesNotMatch(emblem, /<image|linearGradient|radialGradient|<filter|feGaussianBlur/);
 });
 
 test("Home Hero carousel uses a lightweight 200ms pop-up and six-second interval", async () => {
