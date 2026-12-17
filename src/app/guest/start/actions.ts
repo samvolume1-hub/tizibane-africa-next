@@ -16,6 +16,11 @@ export async function startGuestSession(formData: FormData) {
   // Permanent members keep their account and are sent straight to the page.
   if (user && !user.is_anonymous) redirect(destinationRoute);
 
+  // Production guest creation fails closed until Turnstile is configured.
+  if (!user && process.env.NODE_ENV === "production" && !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) {
+    redirect("/guest/register?reason=unavailable");
+  }
+
   // Only a deliberate POST from the Continue as guest form can create a new
   // anonymous identity. This prevents link previews and crawlers from creating
   // anonymous accounts just by requesting the gateway URL.
