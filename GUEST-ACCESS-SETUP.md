@@ -18,7 +18,7 @@ Guests receive only the read-only projection for their bound destination. They c
 
 Before guest entry can work in the hosted project:
 
-1. Register the TIZIBANE Render hostname with Cloudflare Turnstile (free).
+1. Register the production hostname `tizibane-africa-next.onrender.com` (and any separate preview hostname used for testing) with Cloudflare Turnstile (free).
 2. Add the Turnstile **site key** to Render as `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
 3. Configure the matching Turnstile **secret key** in Supabase Dashboard → Authentication → CAPTCHA.
 4. Enable **Anonymous Sign-Ins** in Supabase Dashboard → Authentication → Sign In / Providers → Anonymous Sign-Ins.
