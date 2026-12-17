@@ -46,7 +46,7 @@ export default async function GuestStartPage({
         <div className={styles.notice}>
           Continue as a guest to view approved public content in this section. Guest access is read-only, limited to this destination and expires after two hours.
         </div>
-        <GuestStartForm destination={destination} action={startGuestSession} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""} />
+        <GuestStartForm destination={destination} action={startGuestSession} siteKey={user ? "" : process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""} />
         <div className={styles.actions}>
           <Link href="/signup" className={styles.secondaryAction}>Create an account</Link>
           <Link href="/login" className={styles.secondaryAction}>Already a member? Sign in</Link>
