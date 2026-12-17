@@ -13,17 +13,13 @@ const GUEST_DESTINATIONS: Record<string, string> = {
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
-  const refreshedCookies: { name: string; value: string; options?: Record<string, unknown> }[] = [];
   const { url, key } = getSupabaseConfig();
   const supabase = createServerClient(url, key, {
     global: { fetch: supabaseFetch },
     cookies: {
       getAll: () => request.cookies.getAll(),
       setAll(items, headers) {
-        items.forEach(({ name, value, options }) => {
-          request.cookies.set(name, value);
-          refreshedCookies.push({ name, value, options });
-        });
+        items.forEach(({ name, value, options }) => request.cookies.set(name, value));
         response = NextResponse.next({ request });
         items.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
         Object.entries(headers).forEach(([name, value]) => response.headers.set(name, value));
@@ -31,19 +27,17 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
+  const withRefreshedCookies = (next: NextResponse) => {
+    response.cookies.getAll().forEach((cookie) => next.cookies.set(cookie));
+    return next;
+  };
+
   try {
     const { data: { claims } } = await supabase.auth.getClaims();
     const isAnonymous = String(claims?.is_anonymous ?? "") === "true";
 
     if (isAnonymous) {
       const pathname = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
-
-      const withRefreshedCookies = (next: NextResponse) => {
-        refreshedCookies.forEach(({ name, value, options }) => {
-          next.cookies.set(name, value, options as never);
-        });
-        return next;
-      };
 
       // Anonymous identities are never allowed to invoke app API routes.
       // Guest pages use the five destination-scoped read RPCs directly.
@@ -80,7 +74,8 @@ export async function updateSession(request: NextRequest) {
     }
   } catch {
     // A transient auth-network failure must not turn every /home navigation
-    // into an opaque middleware 500. Page-level auth checks remain in place.
+    // into an opaque middleware 500. Page-level auth checks and database RLS
+    // remain authoritative.
   }
 
   return response;
