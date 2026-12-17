@@ -19,6 +19,8 @@ export default async function GuestStartPage({
   if (!isGuestDestination(destinationParam)) redirect("/guest/register?reason=invalid");
   const destination = destinationParam;
   const config = GUEST_DESTINATIONS[destination];
+  const siteKey = user ? "" : process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+  const guestEntryUnavailable = !user && process.env.NODE_ENV === "production" && !siteKey;
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -40,7 +42,8 @@ export default async function GuestStartPage({
         <div className={styles.notice}>
           Continue as a guest to view approved public content in this section. Guest access is read-only, limited to this destination and expires after two hours.
         </div>
-        <GuestStartForm destination={destination} action={startGuestSession} siteKey={user ? "" : process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ""} />
+        <GuestStartForm destination={destination} action={startGuestSession} siteKey={siteKey} disabled={guestEntryUnavailable} />
+        {guestEntryUnavailable && <p className={styles.meta}>Guest preview is temporarily unavailable while security verification is being configured. You can still create an account or sign in.</p>}
         <div className={styles.actions}>
           <Link href="/signup" className={styles.secondaryAction}>Create an account</Link>
           <Link href="/login" className={styles.secondaryAction}>Already a member? Sign in</Link>
