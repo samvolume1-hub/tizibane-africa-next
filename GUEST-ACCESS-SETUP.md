@@ -2,7 +2,7 @@
 
 ## Design
 
-Royalty Music Hub opens one of five real TIZIBANE routes through `/guest/start?destination=...`. The entry handler creates a Supabase anonymous identity and binds it to one destination for two hours. An active session cannot switch destinations.
+Royalty Music Hub opens one of five real TIZIBANE entry URLs through `/guest/start?destination=...`. A safe GET page checks whether the visitor is already a permanent member. Permanent members go straight to the destination. New visitors explicitly press **Continue as guest**, which submits a server action (POST) to create a Supabase anonymous identity and bind it to one destination for two hours. Link previews and crawlers cannot create guest accounts just by requesting the URL.
 
 | Destination | Existing TIZIBANE route |
 |---|---|
@@ -12,38 +12,38 @@ Royalty Music Hub opens one of five real TIZIBANE routes through `/guest/start?d
 | Groups | `/home/groups` |
 | Funzone | `/home/events` |
 
-Guests receive only the read-only projection for their bound destination. They cannot access base tables or Storage directly, invoke TIZIBANE API routes, submit Server Actions, or open other `/home` routes. Existing permanent users continue through the existing member pages and policies.
+Guests receive only the read-only projection for their bound destination. They cannot access base tables or Storage directly, invoke TIZIBANE API routes, submit member Server Actions, or open other `/home` or Spotlight-detail routes. Existing permanent users continue through the existing member pages and policies.
 
-## Required Supabase Auth setting
+## Supabase Auth and Turnstile configuration
 
-Before guest entry can work in the hosted project, enable **Anonymous Sign-Ins** in Supabase Dashboard → Authentication → Sign In / Providers → Anonymous Sign-Ins. The current code intentionally fails closed if anonymous sign-in is disabled.
+Before guest entry can work in the hosted project:
 
-Before enabling anonymous sign-ins in production, configure Supabase CAPTCHA / Cloudflare Turnstile and review the project's anonymous sign-in rate limits. Supabase anonymous users use the `authenticated` Postgres role, so the restrictive policies in the migration are mandatory.
+1. Register the TIZIBANE Render hostname with Cloudflare Turnstile (free).
+2. Add the Turnstile **site key** to Render as `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
+3. Configure the matching Turnstile **secret key** in Supabase Dashboard → Authentication → CAPTCHA.
+4. Enable **Anonymous Sign-Ins** in Supabase Dashboard → Authentication → Sign In / Providers → Anonymous Sign-Ins.
+5. Review Supabase anonymous sign-in rate limits.
 
-## Deployment sequence
+The guest-start page renders Turnstile only for visitors who need a new anonymous identity. Existing anonymous sessions do not need to solve the challenge again. If the site key is not configured, the guest form works only while Supabase CAPTCHA is disabled. Do not enable Supabase CAPTCHA until the matching Render site key and Supabase secret are configured.
+
+Supabase anonymous users use the `authenticated` Postgres role, so the restrictive policies in the migration are mandatory.
+
+## Deployment order
 
 1. Review the migration and the five destination projections.
-2. Apply the migration to a Supabase development branch first; do not apply directly to production.
-3. Enable Anonymous Sign-Ins and CAPTCHA in the intended environment.
-4. Verify one guest per destination, wrong-destination denial, expiry, direct REST access, Storage access, API calls, Server Action POSTs, and existing permanent-member/admin regression tests.
-5. Promote the migration and application PR only after those checks pass.
+2. Apply the migration to a Supabase development environment first; do not apply directly to production.
+3. Deploy the updated `account-management` Edge Function from `supabase/functions/account-management`; it must reject anonymous identities before guest sign-ins are enabled.
+4. Set the Turnstile site key in Render and the matching secret in Supabase Auth.
+5. Deploy the TIZIBANE application branch after CI and security review.
+6. Enable Anonymous Sign-Ins and verify the five destinations, route switching denial, expiry, direct REST/Storage denial, API/Edge Function denial, and member/admin regression.
+7. Promote the migration and application PR only after those checks pass.
 
-The migration does not change Welcome/Login pages, disable RLS, expose service-role credentials, or change existing member policies. It adds restrictive policies that exclude anonymous identities from direct table and Storage access; the dedicated private functions return only destination-approved fields.
+The GitHub application deployment does not automatically apply the SQL migration or deploy the Edge Function. Those are separate Supabase operations. The migration does not change Welcome/Login pages, disable RLS, expose service-role credentials, or replace existing member policies.
 
 ## Registration and sign-in transition
 
 - Signing in with an existing account replaces the anonymous session with the normal authenticated session.
 - Creating an account first signs out the temporary anonymous identity, then uses the existing email/password signup and confirmation flow. Welcome and Login screens are unchanged.
-
-## Required deployment order
-
-1. Review and apply the SQL migration in a Supabase development environment.
-2. Deploy the updated `account-management` Edge Function from `supabase/functions/account-management`. It must reject anonymous identities before guest sign-ins are enabled.
-3. Deploy the TIZIBANE application branch after CI and security review.
-4. Configure CAPTCHA / Turnstile and enable Anonymous Sign-Ins in Supabase Auth.
-5. Test all five destinations and the negative security cases before merging the Royalty Music Hub gateway.
-
-The GitHub application deployment does not automatically apply the SQL migration or deploy the Edge Function. Those are separate Supabase operations.
 
 ## Anonymous account housekeeping
 
