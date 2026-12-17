@@ -65,17 +65,13 @@ export function RoyaltyMusicHubCarousel() {
     return () => window.clearInterval(timer);
   }, [paused, reducedMotion, inView, pageVisible]);
 
-  const move = (direction: number) => {
-    setCurrent((index) => (index + direction + slides.length) % slides.length);
-    setPaused(true);
-  };
-
   return (
     <section
       ref={rootRef}
       className={styles.carousel}
       aria-label="Royalty Music Hub promotional image carousel"
       onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
     >
       <div className={styles.slides} aria-live="off">
         {slides.map((slide, index) => {
@@ -113,33 +109,6 @@ export function RoyaltyMusicHubCarousel() {
         CLICK TO EXPLORE ROYALTY MUSIC HUB <span aria-hidden="true">↗</span>
       </a>
 
-      <div className={styles.controls} aria-label="Carousel controls">
-        <button type="button" onClick={() => move(-1)} aria-label="Previous image">‹</button>
-        <div className={styles.dots} role="group" aria-label="Choose image">
-          {slides.map((slide, index) => (
-            <button
-              type="button"
-              key={slide.src}
-              className={index === current ? styles.activeDot : undefined}
-              aria-label={`Show image ${index + 1}`}
-              aria-current={index === current ? "true" : undefined}
-              onClick={() => {
-                setCurrent(index);
-                setPaused(true);
-              }}
-            />
-          ))}
-        </div>
-        <button
-          type="button"
-          onClick={() => setPaused((value) => !value)}
-          aria-label={paused || reducedMotion ? "Resume automatic slideshow" : "Pause automatic slideshow"}
-          title={paused || reducedMotion ? "Resume slideshow" : "Pause slideshow"}
-        >
-          {paused || reducedMotion ? "▶" : "Ⅱ"}
-        </button>
-        <button type="button" onClick={() => move(1)} aria-label="Next image">›</button>
-      </div>
     </section>
   );
 }

@@ -78,10 +78,36 @@ test("Home Hero carousel uses a lightweight 200ms pop-up and six-second interval
   assert.match(styles, /prefers-reduced-motion: reduce/);
 });
 
-test("Hero carousel images remain fully visible without cropping or aspect-ratio distortion", async () => {
+test("Hero carousel images fill the frame without letterbox bars", async () => {
   const styles = await read("../src/components/royalty-music-hub-carousel.module.css");
-  assert.match(styles, /object-fit:\s*contain/);
+  assert.match(styles, /object-fit:\s*cover/);
   assert.match(styles, /object-position:\s*center/);
   assert.match(styles, /width:\s*100%/);
   assert.match(styles, /height:\s*100%/);
+});
+
+
+test("Hero carousel removes letterbox bars and navigation controls while keeping the CTA text unchanged", async () => {
+  const component = await read("../src/components/royalty-music-hub-carousel.tsx");
+  const styles = await read("../src/components/royalty-music-hub-carousel.module.css");
+  assert.doesNotMatch(component, /styles\.controls|Previous image|Next image|Choose image|Pause automatic slideshow/);
+  assert.match(styles, /object-fit:\s*cover/);
+  assert.doesNotMatch(styles, /\.controls|\.dots/);
+  assert.match(component, /CLICK TO EXPLORE ROYALTY MUSIC HUB/);
+  assert.match(styles, /background:\s*rgba\(118,\s*85,\s*143,\s*\.6\)/);
+  assert.match(styles, /font:\s*850 9px\/1\.2 Inter, Arial, sans-serif/);
+  assert.match(styles, /color:\s*#211727/);
+});
+
+
+test("Home Hero stacks copy, T emblem and Royalty carousel without overlap on phones", async () => {
+  const styles = await read("../src/app/home/bolt-dashboard.module.css");
+  const mobile = styles.match(/@media \(max-width: 680px\) \{([\s\S]*?)\n\}/)?.[1] ?? "";
+  assert.match(mobile, /display:\s*flex/);
+  assert.match(mobile, /flex-direction:\s*column/);
+  assert.match(mobile, /\.heroCopy\s*\{[^}]*order:\s*1/s);
+  assert.match(mobile, /\.royaltyBrandMark\s*\{[^}]*position:\s*relative/s);
+  assert.match(mobile, /\.royaltyBrandMark\s*\{[^}]*order:\s*2/s);
+  assert.match(mobile, /\.royaltyPromoArt\s*\{[^}]*order:\s*3/s);
+  assert.match(mobile, /\.royaltyPromoArt\s*\{[^}]*margin:\s*0 auto/s);
 });
