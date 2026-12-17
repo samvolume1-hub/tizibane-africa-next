@@ -292,6 +292,17 @@ grant execute on function public.guest_read_business() to authenticated;
 grant execute on function public.guest_read_groups() to authenticated;
 grant execute on function public.guest_read_funzone() to authenticated;
 
+-- Preserve the existing public Official Spotlight detail page while removing
+-- table-wide anonymous access to internal metadata such as created_by.
+-- The public page selects these fields and filters by status / expires_at.
+REVOKE SELECT, INSERT, UPDATE, DELETE ON public.spotlight_company_reviews FROM anon;
+GRANT SELECT (id, title, category, body, image_paths, status, expires_at)
+  ON public.spotlight_company_reviews TO anon;
+
+-- Anonymous visitors may read only the existing safe public submission columns.
+-- They must not create, edit or delete submissions.
+REVOKE INSERT, UPDATE, DELETE ON public.spotlight_submissions FROM anon;
+
 -- Restrictive policies are ANDed with the existing member policies.
 -- Permanent users are unchanged; anonymous users cannot read or mutate base tables.
 do $guest_rls$
