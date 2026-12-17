@@ -69,5 +69,5 @@ test("Home Hero keeps its right-aligned milky-purple golden T emblem without car
   assert.equal((emblem.match(/<path d="M/g) || []).length, 6);
   assert.match(emblem, /aria-label="[^"]*fully visible golden circle rings and stars"/);
   assert.doesNotMatch(emblem, /translate\(-375 -375\) scale\(2\.25\)/);
-  assert.match(emblem, /#d9cbea/i);
+  assert.match(emblem, /transform="translate\(300 300\) scale\(0\.4\) translate\(-300 -300\) translate\(-150 -150\) scale\(1\.5\)" fill="#d9cbea"/);
 });
