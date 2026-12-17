@@ -13,9 +13,11 @@ export default async function GuestRegistrationPage({
     ? "This guest session is already limited to one TIZIBANE destination. Create an account or sign in to explore the full community."
     : params.reason === "expired"
       ? "Your two-hour guest preview has expired. Return to Royalty Music Hub to start a new preview, or join TIZIBANE."
-      : params.reason === "restricted"
-        ? "This area is reserved for TIZIBANE members. Create your free account to unlock the full community."
-        : params.reason === "invalid"
+      : params.reason === "captcha"
+        ? "Please complete the security check to start a guest preview. If the check does not load, try again or create an account."
+        : params.reason === "restricted"
+          ? "This area is reserved for TIZIBANE members. Create your free account to unlock the full community."
+          : params.reason === "invalid"
           ? "That guest destination is not available."
           : "Guest preview could not be started right now. You can still create an account or sign in.";
 
