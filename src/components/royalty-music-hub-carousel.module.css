@@ -83,7 +83,7 @@
   transition: filter .2s ease, box-shadow .2s ease;
 }
 .cta:hover { filter: brightness(1.08); box-shadow: 0 8px 20px rgba(20, 10, 30, .26), inset 0 1px 0 rgba(255, 255, 255, .22); }
-.cta:focus-visible, .controls button:focus-visible { outline: 2px solid #fff2cf; outline-offset: 3px; }
+.cta:focus-visible { outline: 2px solid #fff2cf; outline-offset: 3px; }
 @media (max-width: 680px) {
   .carousel { max-width: 250px; border-radius: 14px; }
   .cta { min-height: 40px; max-width: calc(100% - 18px); padding: 7px 8px; font-size: 8px; }
