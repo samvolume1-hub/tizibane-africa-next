@@ -45,6 +45,8 @@ test("guest middleware permits only the selected GET destination and blocks APIs
   assert.match(middleware, /request\.method !== "GET" && request\.method !== "HEAD"/);
   assert.match(middleware, /guest_session_allows/);
   assert.match(middleware, /hasSupabaseAuthCookie/);
+  assert.match(middleware, /isProtectedPath/);
+  assert.match(middleware, /claimsError && hasSupabaseAuthCookie && isProtectedPath/);
   assert.match(middleware, /sb-\.\+-auth-token/);
   assert.match(middleware, /pathname\.startsWith\("\/spotlight\/"\)/);
 });
