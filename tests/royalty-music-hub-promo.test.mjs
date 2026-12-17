@@ -78,7 +78,7 @@ test("Home Hero carousel uses a lightweight 200ms pop-up and six-second interval
   assert.match(styles, /prefers-reduced-motion: reduce/);
 });
 
-test("Hero carousel images remain fully visible without cropping or aspect-ratio distortion", async () => {
+test("Hero carousel images fill the frame without letterbox bars", async () => {
   const styles = await read("../src/components/royalty-music-hub-carousel.module.css");
   assert.match(styles, /object-fit:\s*cover/);
   assert.match(styles, /object-position:\s*center/);
