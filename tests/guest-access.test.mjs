@@ -38,6 +38,9 @@ test("guest read RPCs expose only approved public content", async () => {
 test("guest middleware permits only the selected GET destination and blocks APIs and POST actions", async () => {
   const middleware = await read("../src/lib/supabase/middleware.ts");
   assert.match(middleware, /GUEST_ROUTE_DESTINATIONS\[pathname\]/);
+  assert.match(middleware, /pathname === "\/api"/);
+  assert.match(middleware, /pathname === "\/home"/);
+  assert.match(middleware, /pathname === "\/spotlight"/);
   assert.match(middleware, /pathname\.startsWith\("\/api\/"\)/);
   assert.match(middleware, /request\.method !== "GET" && request\.method !== "HEAD"/);
   assert.match(middleware, /guest_session_allows/);
