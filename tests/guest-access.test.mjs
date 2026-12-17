@@ -151,9 +151,11 @@ test("anonymous table privileges are limited to approved public Spotlight column
   const sql = await read("../supabase/migrations/20261217140000_route_bound_guest_access.sql");
   const officialPage = await read("../src/app/spotlight/official/[id]/page.tsx");
   const communityPage = await read("../src/app/spotlight/[id]/page.tsx");
-  assert.match(sql, /REVOKE SELECT, INSERT, UPDATE, DELETE ON TABLE %I\.%I FROM anon/);
-  assert.match(sql, /REVOKE INSERT, UPDATE, DELETE ON TABLE %I\.%I FROM anon/);
-  assert.match(sql, /GRANT SELECT \(id, title, category, body, image_paths, status, expires_at\)/);
+  assert.match(sql, /REVOKE ALL PRIVILEGES ON TABLE %I\.%I FROM anon/);
+  assert.match(sql, /REVOKE SELECT \(%s\) ON TABLE %I\.%I FROM anon/);
+  assert.match(sql, /REVOKE INSERT \(%s\) ON TABLE %I\.%I FROM anon/);
+  assert.match(sql, /REVOKE UPDATE \(%s\) ON TABLE %I\.%I FROM anon/);
+  assert.match(sql, /GRANT SELECT ON storage\.objects TO anon/);
   assert.match(sql, /GRANT SELECT \(id, category, title, public_url, note, image_paths, created_at, status\)/);
   assert.match(sql, /REVOKE SELECT ON storage\.buckets, storage\.buckets_analytics FROM anon/);
   assert.match(officialPage, /select\("id,title,category,body,image_paths"\)/);
