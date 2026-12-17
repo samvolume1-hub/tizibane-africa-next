@@ -14,6 +14,16 @@ Royalty Music Hub opens one of five real TIZIBANE entry URLs through `/guest/sta
 
 Guests receive only the read-only projection for their bound destination. They cannot access base tables or Storage directly, invoke TIZIBANE API routes, submit member Server Actions, or open other `/home` or Spotlight-detail routes. Existing permanent users continue through the existing member pages and policies.
 
+## Existing public data surfaces reviewed
+
+- All public and Storage tables currently have RLS enabled.
+- Anonymous table-wide grants are reset by the migration. Only the safe public Spotlight columns used by the existing public detail pages are re-granted, along with the Storage object read permission needed for approved public artwork.
+- Anonymous table and column-level INSERT / UPDATE / DELETE grants are removed. The existing public Spotlight read policies remain limited to approved submissions and published, unexpired official content.
+- The member-only `conversation_unread_counts`, `group_member_counts` and `profile_social_counts` views explicitly return no rows for anonymous identities; permanent members retain their existing results.
+- The existing public Spotlight detail pages were checked to confirm they select only the re-granted safe columns.
+- Existing admin-only SECURITY DEFINER functions retain their platform-admin checks. Public invoker wrappers continue to rely on RLS.
+- The deployed worker Edge Functions require their existing cron token or are closed. The live `account-management` Edge Function still needs the branch's explicit anonymous-user rejection deployed before anonymous sign-ins are enabled.
+
 ## Supabase Auth and Turnstile configuration
 
 Before guest entry can work in the hosted project:
