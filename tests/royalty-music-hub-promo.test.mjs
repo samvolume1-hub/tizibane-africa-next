@@ -62,7 +62,7 @@ test("Home Hero keeps its right-aligned milky-purple golden T emblem without car
   assert.doesNotMatch(home, /RoyaltyMusicHubCarousel|royaltyPromoArt/);
   assert.doesNotMatch(styles, /royaltyPromoArt/);
   assert.match(styles, /\.royaltyBrandMark\s*\{[^}]*top:\s*50%[^}]*left:\s*auto[^}]*right:\s*0[^}]*translateY\(-50%\)/s);
-  assert.match(emblem, /ellipse/);
+  assert.equal((emblem.match(/<circle cx=/g) || []).length, 2);
   assert.match(emblem, /#d7b45b/);
   assert.match(emblem, /<circle cx="300" cy="300" r="285" stroke-width="7"\/>/);
   assert.match(emblem, /<circle cx="300" cy="300" r="252" stroke-width="5\.5"\/>/);
