@@ -59,6 +59,10 @@ export function SmartDormancyController() {
     };
 
     const updateActivity = (section: HTMLElement) => {
+      if (document.body.classList.contains("tizibane-call-active")) {
+        setActivity(section, "active");
+        return;
+      }
       const focused = !document.hidden && section.contains(document.activeElement);
       const isVisible = Boolean(visible.get(section)) && !document.hidden;
       setActivity(section, focused || isVisible ? "active" : "dormant");
@@ -124,7 +128,7 @@ export function SmartDormancyController() {
         record.addedNodes.forEach((node) => collectSections(node).forEach(observeSection));
       });
     });
-    mutations.observe(document.body, { childList: true, subtree: true });
+    mutations.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     document.addEventListener("focusin", handleFocusIn);
     document.addEventListener("focusout", handleFocusOut);
     document.addEventListener("visibilitychange", handleVisibilityChange);
