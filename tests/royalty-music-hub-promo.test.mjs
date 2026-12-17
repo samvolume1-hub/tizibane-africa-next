@@ -64,10 +64,10 @@ test("Home Hero keeps its right-aligned milky-purple golden T emblem without car
   assert.match(styles, /\.royaltyBrandMark\s*\{[^}]*top:\s*50%[^}]*left:\s*auto[^}]*right:\s*0[^}]*translateY\(-50%\)/s);
   assert.equal((emblem.match(/<circle cx=/g) || []).length, 2);
   assert.match(emblem, /#d7b45b/);
-  assert.match(emblem, /<circle cx="300" cy="300" r="285" stroke-width="7"\/>/);
-  assert.match(emblem, /<circle cx="300" cy="300" r="252" stroke-width="5\.5"\/>/);
-  assert.equal((emblem.match(/<path d="M/g) || []).length, 6);
-  assert.match(emblem, /aria-label="[^"]*fully visible golden circle rings and stars"/);
+  assert.match(emblem, /<circle cx="300" cy="300" r="285" stroke-width="7" transform="matrix\(1 0 0 0\.7071 0 87\.87\)"\/>/);
+  assert.match(emblem, /<circle cx="300" cy="300" r="252" stroke-width="5\.5" transform="matrix\(0\.7071 0 0 1 87\.87 0\)"\/>/);
+  assert.equal((emblem.match(/<path transform="translate\(/g) || []).length, 6);
+  assert.match(emblem, /aria-label="[^"]*oppositely tilted three-dimensional golden rings and stars"/);
   assert.doesNotMatch(emblem, /translate\(-375 -375\) scale\(2\.25\)/);
   assert.match(emblem, /transform="translate\(300 300\) scale\(0\.4\) translate\(-300 -300\) translate\(-150 -150\) scale\(1\.5\)" fill="#d9cbea"/);
 });
