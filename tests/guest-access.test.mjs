@@ -122,7 +122,7 @@ test("guest entry uses one central destination policy and creates sessions only 
   assert.match(middleware, /GUEST_ROUTE_DESTINATIONS\[pathname\]/);
   assert.match(form, /challenges\.cloudflare\.com\/turnstile/);
   assert.match(form, /name="captchaToken"/);
-  assert.match(form, /disabled=\{disabled \\|\\| \\(Boolean\\(siteKey\\) && !captchaToken\\)\\}/);
+  assert.match(form, /disabled=\{disabled \|\| \(Boolean\(siteKey\) && !captchaToken\)\}/);
   assert.doesNotMatch(action, /SUPABASE_SERVICE_ROLE_KEY|service_role/i);
 });
 
