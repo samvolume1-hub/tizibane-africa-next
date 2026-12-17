@@ -114,6 +114,8 @@ test("guest entry uses one central destination policy and creates sessions only 
   assert.match(startPage, /A GET request never creates an anonymous user/);
   assert.match(action, /signInAnonymously\(\)/);
   assert.match(action, /captchaToken/);
+  assert.match(action, /NODE_ENV === "production"/);
+  assert.match(action, /NEXT_PUBLIC_TURNSTILE_SITE_KEY/);
   assert.match(action, /create_guest_access_session/);
   assert.match(action, /boundDestination !== destination/);
   assert.match(action, /!user\.is_anonymous/);
