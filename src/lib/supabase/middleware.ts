@@ -35,7 +35,7 @@ export async function updateSession(request: NextRequest) {
   try {
     const { data: claimData, error: claimsError } = await supabase.auth.getClaims();
     const hasSupabaseAuthCookie = request.cookies.getAll().some(({ name }) =>
-      /^sb-.+-auth-token(?:\\.\\d+)?$/.test(name),
+      /^sb-.+-auth-token(?:\.\d+)?$/.test(name),
     );
     if (claimsError && hasSupabaseAuthCookie && request.nextUrl.pathname.startsWith("/api/")) {
       return withRefreshedCookies(NextResponse.json(
@@ -90,7 +90,7 @@ export async function updateSession(request: NextRequest) {
     // Keep unauthenticated public API requests working, but fail closed when
     // a request carrying a Supabase session cannot be verified.
     const hasSupabaseAuthCookie = request.cookies.getAll().some(({ name }) =>
-      /^sb-.+-auth-token(?:\\.\\d+)?$/.test(name),
+      /^sb-.+-auth-token(?:\.\d+)?$/.test(name),
     );
     if (hasSupabaseAuthCookie && request.nextUrl.pathname.startsWith("/api/")) {
       return withRefreshedCookies(NextResponse.json(
