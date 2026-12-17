@@ -357,5 +357,21 @@ $guest_rls$;
 
 -- The same restrictive member-only policy above also covers every Storage table.
 
+-- This existing view is used for member unread counts. It is owner-executed,
+-- so explicitly exclude anonymous identities and remove the unauthenticated grant.
+CREATE OR REPLACE VIEW public.conversation_unread_counts AS
+SELECT cm.conversation_id,
+       count(m.id)::integer AS unread_count
+FROM public.conversation_members cm
+LEFT JOIN public.messages m
+  ON m.conversation_id = cm.conversation_id
+ AND m.sender_id <> cm.user_id
+ AND m.created_at > COALESCE(cm.last_read_at, '1970-01-01 00:00:00+00'::timestamptz)
+WHERE cm.user_id = (SELECT auth.uid())
+  AND COALESCE((SELECT (auth.jwt() ->> 'is_anonymous')::boolean), false) = false
+GROUP BY cm.conversation_id;
+
+REVOKE SELECT ON public.conversation_unread_counts FROM anon;
+
 comment on table private.guest_access_sessions is
   'Short-lived route-bound guest sessions. Only private security-definer functions may read or write this table.';
