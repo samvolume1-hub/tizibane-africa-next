@@ -32,7 +32,7 @@ export async function updateSession(request: NextRequest) {
     const hasSupabaseAuthCookie = request.cookies.getAll().some(({ name }) =>
       /^sb-.+-auth-token(?:\.\d+)?$/.test(name),
     );
-    if (claimsError && hasSupabaseAuthCookie && isProtectedPath) {
+    if ((claimsError || !claimData?.claims) && hasSupabaseAuthCookie && isProtectedPath) {
       return withRefreshedCookies(NextResponse.json(
         { error: "The session could not be verified. Please retry." },
         { status: 503 },
