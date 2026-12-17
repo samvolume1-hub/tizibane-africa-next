@@ -36,7 +36,11 @@ test("notification feed has responsive Light and Dark glass treatments", () => {
   assert.match(css, /\.storyDetails summary \{[^}]*color:#000000/);
   assert.match(css, /\.storyDetails summary \{[^}]*color:#000000 !important;[^}]*-webkit-text-fill-color:#000000 !important/);
   assert.match(css, /\.storyDetails summary > span \{ color:#000000 !important; -webkit-text-fill-color:#000000 !important; \}/);
-  assert.ok(contrast.includes(":not(:where(.notifications-page .storyDetails, .notifications-page .storyDetails *))"), "global dark-mode white-text reset must explicitly exempt the digest action and its count");
+  assert.match(page, /<details className=\{styles\\.storyDetails\} data-contrast="dark-ink">/, "rendered digest details must expose a stable, unhashed contrast hook");
+  assert.match(contrast, /:not\(:where\(\[data-contrast="dark-ink"\], \[data-contrast="dark-ink"\] \*\)\)/, "global dark-mode reset must exempt the stable hook and every descendant");
+  assert.match(contrast, /html\\[data-theme="light"\\] body \\.app-layout\\.notifications-page \\[data-contrast="dark-ink"\\] > summary,[\\s\\S]*?color: #000000 !important;[\\s\\S]*?-webkit-text-fill-color: #000000 !important;/, "stable hook must enforce black summary text in both themes");
+  assert.match(contrast, /html\\[data-theme="dark"\\] body \\.app-layout\\.notifications-page \\[data-contrast="dark-ink"\\] > summary > span/, "stable hook must explicitly cover the story-count span in Dark Mode");
+  assert.doesNotMatch(contrast, /notifications-page \.storyDetails/, "global stylesheet must not depend on a CSS Module's unhashed local class name");
   assert.doesNotMatch(css, /data-theme="dark"\) \.storyDetails summary \{ color:#e4d6ff/);
   assert.match(css, /prefers-reduced-motion:reduce/);
   assert.match(css, /:focus-visible|focus-visible/);
