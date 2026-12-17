@@ -6,7 +6,7 @@
   position: relative;
   isolation: isolate;
   display: block;
-  min-height: 166px;
+  min-height: 198px;
   margin: 14px 0 20px;
   padding: 20px clamp(20px, 3vw, 34px);
   overflow: hidden;
@@ -186,7 +186,7 @@
 .metric {
   display: grid;
   min-width: 0;
-  min-height: 132px;
+  min-height: 142px;
   align-content: start;
   padding: 16px;
   border: 1px solid rgba(255, 255, 255, .82);
@@ -356,7 +356,7 @@
 
 @media (max-width: 900px) {
   .hero {
-    min-height: 154px;
+    min-height: clamp(154px, 21vw, 190px);
     padding: 18px 22px;
   }
 
@@ -366,7 +366,7 @@
 
   .royaltyBrandMark {
     right: 10px;
-    width: clamp(176px, 26vw, 220px);
+    width: clamp(176px, 22vw, 206px);
   }
 
   .metrics {
@@ -376,7 +376,7 @@
 
 @media (max-width: 680px) {
   .hero {
-    min-height: 142px;
+    min-height: clamp(150px, 25vw, 174px);
     margin: 12px 0 18px;
     padding: 17px 16px;
   }
@@ -412,7 +412,7 @@
     top: 50%;
     right: 2px;
     left: auto;
-    width: clamp(132px, 39vw, 184px);
+    width: clamp(132px, 36vw, 170px);
     height: auto;
     margin: 0;
     transform: translateY(-50%);
