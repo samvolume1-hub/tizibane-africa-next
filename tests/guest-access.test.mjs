@@ -73,3 +73,13 @@ test("the service-role account-management Edge Function rejects anonymous identi
   assert.match(edgeFunction, /authData\.user\.is_anonymous/);
   assert.match(edgeFunction, /Guest sessions cannot use account management/);
 });
+
+test("guest registration closes the temporary anonymous session before the existing signup flow", async () => {
+  const authActions = await read("../src/app/auth-actions.ts");
+  const guestClose = authActions.indexOf("guest_session_closed_for_registration");
+  const signupCall = authActions.indexOf("supabase.auth.signUp({");
+  assert.ok(guestClose >= 0 && signupCall > guestClose, "guest session must be closed before creating a permanent account");
+  assert.match(authActions, /existingUser\?\.is_anonymous/);
+  assert.match(authActions, /supabase\.auth\.signOut\(\)/);
+  assert.match(authActions, /supabase\.auth\.signInWithPassword\(/);
+});
