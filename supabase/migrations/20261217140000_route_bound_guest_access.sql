@@ -387,7 +387,7 @@ $guest_rls$;
 
 -- This existing view is used for member unread counts. It is owner-executed,
 -- so explicitly exclude anonymous identities and remove the unauthenticated grant.
-CREATE OR REPLACE VIEW public.conversation_unread_counts AS
+CREATE OR REPLACE VIEW public.conversation_unread_counts WITH (security_invoker = true) AS
 SELECT cm.conversation_id,
        count(m.id)::integer AS unread_count
 FROM public.conversation_members cm
@@ -403,7 +403,7 @@ REVOKE SELECT ON public.conversation_unread_counts FROM anon;
 
 -- These owner-executed aggregate views are member-only as well. Keep their
 -- existing results for permanent members but return no rows to anonymous users.
-CREATE OR REPLACE VIEW public.group_member_counts AS
+CREATE OR REPLACE VIEW public.group_member_counts WITH (security_invoker = true) AS
 SELECT g.id AS group_id,
        count(m.user_id) AS members_count
 FROM public.groups g
@@ -415,7 +415,7 @@ GROUP BY g.id;
 
 REVOKE SELECT ON public.group_member_counts FROM anon;
 
-CREATE OR REPLACE VIEW public.profile_social_counts AS
+CREATE OR REPLACE VIEW public.profile_social_counts WITH (security_invoker = true) AS
 SELECT p.id AS profile_id,
        (SELECT count(DISTINCT CASE
           WHEN f.requester_id = p.id THEN f.recipient_id
