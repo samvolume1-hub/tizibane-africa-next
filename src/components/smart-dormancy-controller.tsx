@@ -128,13 +128,16 @@ export function SmartDormancyController() {
         record.addedNodes.forEach((node) => collectSections(node).forEach(observeSection));
       });
     });
-    mutations.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+    const bodyClassObserver = new MutationObserver(() => observed.forEach(updateActivity));
+    mutations.observe(document.body, { childList: true, subtree: true });
+    bodyClassObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
     document.addEventListener("focusin", handleFocusIn);
     document.addEventListener("focusout", handleFocusOut);
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
       mutations.disconnect();
+      bodyClassObserver.disconnect();
       observer.disconnect();
       resizeObserver?.disconnect();
       document.removeEventListener("focusin", handleFocusIn);
