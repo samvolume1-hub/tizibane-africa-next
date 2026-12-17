@@ -33,7 +33,13 @@ export async function updateSession(request: NextRequest) {
   };
 
   try {
-    const { data: { claims } } = await supabase.auth.getClaims();
+    const { data: { claims }, error: claimsError } = await supabase.auth.getClaims();
+    if (claimsError && request.nextUrl.pathname.startsWith("/api/")) {
+      return withRefreshedCookies(NextResponse.json(
+        { error: "The session could not be verified. Please retry." },
+        { status: 503 },
+      ));
+    }
     const isAnonymous = String(claims?.is_anonymous ?? "") === "true";
 
     if (isAnonymous) {
