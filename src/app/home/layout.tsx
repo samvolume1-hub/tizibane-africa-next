@@ -10,6 +10,9 @@ export default async function HomeLayout({ children }: { children: React.ReactNo
   const dismissalCookie = user ? cookieStore.get(`tizibane_push_onboarding_dismissed_${user.id}`)?.value === "1" : false;
   const hasDismissedPushOnboarding = user?.user_metadata?.tizibane_push_onboarding_dismissed === true || dismissalCookie;
 
+  // Guest previews are read-only and must not mount member-only controllers.
+  if (user?.is_anonymous) return <>{children}</>;
+
   return (
     <>
       <SmartDormancyController />

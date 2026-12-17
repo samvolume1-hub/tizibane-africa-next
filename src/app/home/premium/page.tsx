@@ -1,4 +1,5 @@
 import { CommunityNavigation } from "@/components/community-navigation";
+import { GuestDestinationView } from "@/components/guest-destination";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -13,10 +14,13 @@ const individualMessage = "Hello Royalty, I am advertising as an INDIVIDUAL on T
 
 type PremiumProduct = { id: string; seller_type: string; product_name: string; category: string; description: string; price_zmw: number | null; seller_name: string; business_name: string | null; seller_location: string; whatsapp_number: string; contact_email: string | null; image_paths: string[]; is_featured: boolean; published_at: string | null };
 
+export const dynamic = "force-dynamic";
+
 export default async function PremiumPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+  if (!user) redirect("/guest/start?destination=business");
+  if (user.is_anonymous) return <GuestDestinationView destination="business" />;
   const [{ data: isPremiumAdmin }, { data: productRows }] = await Promise.all([
     supabase.rpc("is_current_platform_admin"),
     supabase.from("premium_products")

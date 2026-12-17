@@ -1,4 +1,5 @@
 import { CommunityNavigation } from "@/components/community-navigation";
+import { GuestDestinationView } from "@/components/guest-destination";
 import styles from "./people.module.css";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -36,6 +37,8 @@ function safeSearch(value: string) {
   return value.slice(0, 50).replace(/[^a-zA-Z0-9_ -]/g, "").trim();
 }
 
+export const dynamic = "force-dynamic";
+
 export default async function PeoplePage({
   searchParams,
 }: {
@@ -45,7 +48,8 @@ export default async function PeoplePage({
   const q = safeSearch(params.q ?? "");
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+  if (!user) redirect("/guest/start?destination=explore");
+  if (user.is_anonymous) return <GuestDestinationView destination="explore" />;
 
   const [
     discoverySignalsResult, friendResult, followResult, blockedResult,
