@@ -24,7 +24,7 @@ test("Home Hero carousel CTA is centred and links to the verified Royalty Music 
   assert.match(styles, /top:\s*50%/);
   assert.match(styles, /left:\s*50%/);
   assert.match(styles, /translate\(-50%,\s*-50%\)/);
-  assert.match(styles, /opacity:\s*0\.24s/);
+  assert.match(styles, /transition:\s*opacity\s+\.24s\s+ease/);
   assert.match(styles, /max-width:\s*270px/);
 });
 
