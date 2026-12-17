@@ -18,9 +18,19 @@
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
-  transition: opacity .24s ease, visibility .24s ease;
+  transform: scale(.985);
+  transition:
+    opacity 200ms ease,
+    transform 200ms cubic-bezier(.2, .8, .2, 1.12),
+    visibility 200ms ease;
+  will-change: transform, opacity;
 }
-.active { z-index: 1; opacity: 1; visibility: visible; }
+.active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
 .slide img {
   position: absolute;
   inset: 0;
@@ -120,4 +130,4 @@
   .controls { right: 5px; bottom: 5px; gap: 3px; padding: 3px 4px; }
   .controls > button { width: 20px; height: 20px; }
 }
-@media (prefers-reduced-motion: reduce) { .slide, .cta { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .slide, .cta { transition: none; transform: none; will-change: auto; } }
