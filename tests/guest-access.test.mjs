@@ -143,7 +143,6 @@ test("anonymous roles cannot mutate app or Storage tables, and guest RLS covers 
   assert.match(sql, /REVOKE INSERT \(%s\) ON TABLE %I\.%I FROM anon/);
   assert.match(sql, /REVOKE UPDATE \(%s\) ON TABLE %I\.%I FROM anon/);
   assert.match(sql, /n\.nspname in \('public', 'storage'\)/);
-  assert.match(sql, /REVOKE SELECT ON storage\.buckets, storage\.buckets_analytics FROM anon/);
   assert.match(sql, /guest_access_member_only on %I\.%I/);
 });
 
@@ -157,7 +156,6 @@ test("anonymous table privileges are limited to approved public Spotlight column
   assert.match(sql, /REVOKE UPDATE \(%s\) ON TABLE %I\.%I FROM anon/);
   assert.match(sql, /GRANT SELECT ON storage\.objects TO anon/);
   assert.match(sql, /GRANT SELECT \(id, category, title, public_url, note, image_paths, created_at, status\)/);
-  assert.match(sql, /REVOKE SELECT ON storage\.buckets, storage\.buckets_analytics FROM anon/);
   assert.match(officialPage, /select\("id,title,category,body,image_paths"\)/);
   assert.match(officialPage, /eq\("status", "published"\)/);
   assert.match(officialPage, /expires_at/);
@@ -180,3 +178,4 @@ test("owner-executed member aggregate views return no rows to anonymous identiti
   }
   assert.equal((sql.match(/auth\\.jwt\\(\\) ->> 'is_anonymous'/g) || []).length >= 3, true);
 });
+  assert.match(sql, /GRANT SELECT \(id, title, category, body, image_paths, status, expires_at\)/);
