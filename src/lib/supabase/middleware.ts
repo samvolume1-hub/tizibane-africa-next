@@ -34,7 +34,10 @@ export async function updateSession(request: NextRequest) {
 
   try {
     const { data: claims, error: claimsError } = await supabase.auth.getClaims();
-    if (claimsError && request.nextUrl.pathname.startsWith("/api/")) {
+    const hasSupabaseAuthCookie = request.cookies.getAll().some(({ name }) =>
+      /^sb-.+-auth-token(?:\\.\\d+)?$/.test(name),
+    );
+    if (claimsError && hasSupabaseAuthCookie && request.nextUrl.pathname.startsWith("/api/")) {
       return withRefreshedCookies(NextResponse.json(
         { error: "The session could not be verified. Please retry." },
         { status: 503 },
@@ -83,9 +86,17 @@ export async function updateSession(request: NextRequest) {
       }
     }
   } catch {
-    // A transient auth-network failure must not turn every /home navigation
-    // into an opaque middleware 500. Page-level auth checks and database RLS
-    // remain authoritative.
+    // Keep unauthenticated public API requests working, but fail closed when
+    // a request carrying a Supabase session cannot be verified.
+    const hasSupabaseAuthCookie = request.cookies.getAll().some(({ name }) =>
+      /^sb-.+-auth-token(?:\\.\\d+)?$/.test(name),
+    );
+    if (hasSupabaseAuthCookie && request.nextUrl.pathname.startsWith("/api/")) {
+      return withRefreshedCookies(NextResponse.json(
+        { error: "The session could not be verified. Please retry." },
+        { status: 503 },
+      ));
+    }
   }
 
   return response;
