@@ -49,6 +49,15 @@ function textValue(value: unknown) {
   return typeof value === "string" || typeof value === "number" ? String(value) : "";
 }
 
+function safeExternalUrl(value: unknown) {
+  try {
+    const parsed = new URL(textValue(value).trim());
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
 function dateValue(value: unknown) {
   const date = new Date(textValue(value));
   return Number.isNaN(date.getTime())
@@ -60,9 +69,11 @@ function GuestCard({ destination, row }: { destination: GuestDestination; row: G
   if (destination === "explore") {
     const name = textValue(row.display_name) || "TIZIBANE member";
     const initials = textValue(row.initials) || name.slice(0, 1).toUpperCase();
+    const suppliedAvatarColor = textValue(row.avatar_color);
+    const avatarColor = /^#[0-9a-f]{3,8}$/i.test(suppliedAvatarColor) ? suppliedAvatarColor : "#8c78b8";
     return (
       <article className={styles.item}>
-        <div className={styles.personAvatar} style={{ backgroundColor: textValue(row.avatar_color) || "#8c78b8" }}>
+        <div className={styles.personAvatar} style={{ backgroundColor: avatarColor }}>
           {initials.slice(0, 3)}
         </div>
         <div className={styles.itemCopy}>
@@ -115,6 +126,7 @@ function GuestCard({ destination, row }: { destination: GuestDestination; row: G
     );
   }
 
+  const destinationUrl = safeExternalUrl(row.destination_url);
   return (
     <article className={styles.item}>
       <span className={styles.eyebrow}>
@@ -123,8 +135,8 @@ function GuestCard({ destination, row }: { destination: GuestDestination; row: G
       <h3>{textValue(row.title)}</h3>
       {row.summary && <p>{textValue(row.summary)}</p>}
       <div className={styles.itemFooter}>
-        {row.destination_url && (
-          <a href={textValue(row.destination_url)} target="_blank" rel="noopener noreferrer">
+        {destinationUrl && (
+          <a href={destinationUrl} target="_blank" rel="noopener noreferrer">
             Explore story ↗
           </a>
         )}
