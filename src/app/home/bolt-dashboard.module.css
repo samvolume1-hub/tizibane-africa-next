@@ -50,11 +50,11 @@
   position: absolute;
   z-index: 1;
   top: 50%;
-  left: 50%;
-  right: auto;
+  left: auto;
+  right: 0;
   width: clamp(190px, 22vw, 230px);
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
+  transform: translateY(-50%);
   pointer-events: none;
   opacity: .98;
 }
@@ -378,6 +378,7 @@
   }
 
   .royaltyBrandMark {
+    right: 0;
     width: clamp(180px, 22vw, 210px);
   }
 
@@ -394,8 +395,8 @@
   }
 
   .heroCopy {
-    width: 63%;
-    max-width: 63%;
+    width: 57%;
+    max-width: 57%;
     text-align: left;
   }
 
@@ -421,7 +422,8 @@
   }
 
   .royaltyBrandMark {
-    width: clamp(160px, 40vw, 190px);
+    right: -5px;
+    width: clamp(135px, 43vw, 180px);
   }
 
   .royaltyBrandMark img {
@@ -450,8 +452,8 @@
   }
 
   .heroCopy {
-    width: 65%;
-    max-width: 65%;
+    width: 57%;
+    max-width: 57%;
   }
 
   .heroTitle {
@@ -465,7 +467,8 @@
   }
 
   .royaltyBrandMark {
-    width: 150px;
+    right: -7px;
+    width: 128px;
   }
 
   .metric {

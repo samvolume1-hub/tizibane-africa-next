@@ -54,14 +54,16 @@ test("Welcome page keeps its clickable Royalty Music Hub thumbnail without chang
   assert.doesNotMatch(login, /Royalty Music Hub/);
 });
 
-test("Home Hero keeps its centred golden T emblem but contains no carousel placement rules", async () => {
+test("Home Hero keeps its right-aligned milky-purple golden T emblem without carousel placement rules", async () => {
   const home = await read("../src/app/home/page.tsx");
   const styles = await read("../src/app/home/bolt-dashboard.module.css");
   const emblem = await read("../public/images/tizibane-golden-t-emblem.svg");
   assert.match(home, /tizibane-golden-t-emblem\.svg/);
   assert.doesNotMatch(home, /RoyaltyMusicHubCarousel|royaltyPromoArt/);
   assert.doesNotMatch(styles, /royaltyPromoArt/);
-  assert.match(styles, /\.royaltyBrandMark\s*\{[^}]*top:\s*50%[^}]*left:\s*50%[^}]*translate\(-50%,\s*-50%\)/s);
+  assert.match(styles, /\.royaltyBrandMark\s*\{[^}]*top:\s*50%[^}]*left:\s*auto[^}]*right:\s*0[^}]*translateY\(-50%\)/s);
   assert.match(emblem, /ellipse/);
   assert.match(emblem, /#d7b45b/);
+  assert.match(emblem, /scale\(2\.25\)/);
+  assert.match(emblem, /#d9cbea/i);
 });
