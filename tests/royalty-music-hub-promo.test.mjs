@@ -27,7 +27,7 @@ test("Home Hero carousel CTA is centred and links to the verified Royalty Music 
   // The Hero now uses a lightweight 200ms pop-up (scale + opacity), not the old 240ms fade.
   assert.match(styles, /opacity 200ms ease/);
   assert.match(styles, /transform 200ms cubic-bezier/);
-  assert.match(styles, /scale\\(\\.985\\)/);
+  assert.match(styles, /scale\(\.985\)/);
   assert.match(styles, /max-width:\s*270px/);
 });
 
