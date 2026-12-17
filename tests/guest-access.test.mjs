@@ -105,3 +105,10 @@ test("guest projections do not expose seller contact details or private moderati
   const sql = await read("../supabase/migrations/20261217140000_route_bound_guest_access.sql");
   assert.doesNotMatch(sql, /whatsapp_number|contact_email|admin_note|reviewed_by|organizer_id/);
 });
+
+test("guest Spotlight links are restricted to safe HTTP(S) destinations", async () => {
+  const component = await read("../src/components/guest-destination.tsx");
+  assert.match(component, /function safeExternalUrl/);
+  assert.match(component, /parsed\.protocol === "https:" \|\| parsed\.protocol === "http:"/);
+  assert.match(component, /const avatarColor = \/\^#\[0-9a-f\]\{3,8\}\$\/i/);
+});
