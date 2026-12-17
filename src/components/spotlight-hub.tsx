@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import styles from "./spotlight-hub.module.css";
 import { SpotlightVerticalFeed } from "./spotlight-vertical-feed";
 import { SpotlightCompanyReviews, SpotlightCommunityPicks, SpotlightSubmissionCentre } from "./spotlight-publishing";
@@ -26,6 +26,7 @@ function openContact(channel: "whatsapp" | "email", subject: string, body: strin
 }
 
 export function SpotlightHub() {
+  const rootRef = useRef<HTMLDivElement>(null);
   const [feeds, setFeeds] = useState<Feed[]>([]);
 
   const [question, setQuestion] = useState("");
@@ -33,30 +34,58 @@ export function SpotlightHub() {
 
 
   useEffect(() => {
-    let active = true;
+    const root = rootRef.current;
+    if (!root) return;
+    let mounted = true;
+    let sectionActive = !("IntersectionObserver" in window) || root.dataset.tizibaneActivity === "active";
     let inFlight = false;
+    let interval: number | null = null;
     const refreshFeeds = async () => {
-      if (inFlight || document.visibilityState === "hidden") return;
+      if (!mounted || !sectionActive || inFlight || document.visibilityState === "hidden") return;
       inFlight = true;
       try {
         const response = await fetch("/api/spotlight-feed", { headers: { Accept: "application/json" }, cache: "no-store" });
         if (!response.ok) throw new Error("Feed unavailable");
         const data = await response.json() as FeedResponse;
-        if (active) setFeeds(data.feeds ?? []);
+        if (mounted) setFeeds(data.feeds ?? []);
       } catch {
         // Keep the last successfully loaded stories visible if a news source is temporarily unavailable.
       } finally {
         inFlight = false;
       }
     };
-    void refreshFeeds();
-    const interval = window.setInterval(() => { void refreshFeeds(); }, 30 * 60 * 1000);
-    const onFocus = () => { if (document.visibilityState === "visible") void refreshFeeds(); };
+    const stopPolling = () => {
+      if (interval !== null) window.clearInterval(interval);
+      interval = null;
+    };
+    const startPolling = () => {
+      if (!sectionActive || interval !== null) return;
+      void refreshFeeds();
+      interval = window.setInterval(() => { void refreshFeeds(); }, 30 * 60 * 1000);
+    };
+    const onSectionActive = (event: Event) => {
+      if (event.target !== root) return;
+      sectionActive = true;
+      startPolling();
+    };
+    const onSectionDormant = (event: Event) => {
+      if (event.target !== root) return;
+      sectionActive = false;
+      stopPolling();
+    };
+    const onFocus = () => {
+      if (sectionActive && document.visibilityState === "visible") void refreshFeeds();
+    };
+    root.addEventListener("tizibane:section-active", onSectionActive);
+    root.addEventListener("tizibane:section-dormant", onSectionDormant);
     window.addEventListener("focus", onFocus);
     document.addEventListener("visibilitychange", onFocus);
+    if (sectionActive) startPolling();
     return () => {
-      active = false;
-      window.clearInterval(interval);
+      mounted = false;
+      stopPolling();
+      root.removeEventListener("tizibane:section-active", onSectionActive);
+      root.removeEventListener("tizibane:section-dormant", onSectionDormant);
       window.removeEventListener("focus", onFocus);
       document.removeEventListener("visibilitychange", onFocus);
     };
@@ -69,7 +98,7 @@ export function SpotlightHub() {
   }
 
   return (
-    <div className={styles.spotlight} id="tizibane-spotlight-page">
+    <div ref={rootRef} className={styles.spotlight} id="tizibane-spotlight-page" data-tizibane-dormancy-scope>
       <SpotlightVerticalFeed feeds={feeds} afterSports={<><SpotlightCompanyReviews /><SpotlightCommunityPicks /></>} />
 
       <SpotlightSubmissionCentre />
