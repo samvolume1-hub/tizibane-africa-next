@@ -32,6 +32,7 @@ test("Dormancy never unmounts sections, clears content, or pauses media", () => 
 test("calls, messaging workspaces, dialogs and embedded media are excluded", () => {
   assert.match(controller, /tizibane-call-active/);
   assert.match(controller, /setActivity\(section, "active"\)/);
+  assert.match(controller, /!document\.body\.classList\.contains\("tizibane-call-active"\)/);
   assert.match(controller, /messages-workspace/);
   assert.match(controller, /messages-chat-pane/);
   assert.match(controller, /audio/);
