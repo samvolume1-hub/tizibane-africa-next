@@ -426,8 +426,7 @@
     object-fit: contain;
   }
 
-  .heroArt,
-  .royaltyPromoArt {
+  .heroArt {
     position: relative;
     inset: auto;
     order: 3;
