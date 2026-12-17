@@ -390,5 +390,39 @@ GROUP BY cm.conversation_id;
 
 REVOKE SELECT ON public.conversation_unread_counts FROM anon;
 
+-- These owner-executed aggregate views are member-only as well. Keep their
+-- existing results for permanent members but return no rows to anonymous users.
+CREATE OR REPLACE VIEW public.group_member_counts AS
+SELECT g.id AS group_id,
+       count(m.user_id) AS members_count
+FROM public.groups g
+LEFT JOIN public.group_members m
+  ON m.group_id = g.id
+ AND m.status = 'active'::text
+WHERE COALESCE((SELECT (auth.jwt() ->> 'is_anonymous')::boolean), false) = false
+GROUP BY g.id;
+
+REVOKE SELECT ON public.group_member_counts FROM anon;
+
+CREATE OR REPLACE VIEW public.profile_social_counts AS
+SELECT p.id AS profile_id,
+       (SELECT count(DISTINCT CASE
+          WHEN f.requester_id = p.id THEN f.recipient_id
+          ELSE f.requester_id
+        END)
+        FROM public.friendships f
+        WHERE f.status = 'accepted'::public.friendship_status
+          AND (f.requester_id = p.id OR f.recipient_id = p.id)) AS friends_count,
+       (SELECT count(*)
+        FROM public.follows fo
+        WHERE fo.followed_id = p.id) AS followers_count,
+       (SELECT count(*)
+        FROM public.follows fo
+        WHERE fo.follower_id = p.id) AS following_count
+FROM public.profiles p
+WHERE COALESCE((SELECT (auth.jwt() ->> 'is_anonymous')::boolean), false) = false;
+
+REVOKE SELECT ON public.profile_social_counts FROM anon;
+
 comment on table private.guest_access_sessions is
   'Short-lived route-bound guest sessions. Only private security-definer functions may read or write this table.';
