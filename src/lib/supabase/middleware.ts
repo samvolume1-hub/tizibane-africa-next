@@ -7,6 +7,7 @@ import { GUEST_ROUTE_DESTINATIONS } from "@/lib/guest-access";
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
   const { url, key } = getSupabaseConfig();
+  const requestPath = request.nextUrl.pathname.replace(/\\/+$/, "") || "/";
   const supabase = createServerClient(url, key, {
     global: { fetch: supabaseFetch },
     cookies: {
@@ -30,7 +31,7 @@ export async function updateSession(request: NextRequest) {
     const hasSupabaseAuthCookie = request.cookies.getAll().some(({ name }) =>
       /^sb-.+-auth-token(?:\.\d+)?$/.test(name),
     );
-    if (claimsError && hasSupabaseAuthCookie && request.nextUrl.pathname.startsWith("/api/")) {
+    if (claimsError && hasSupabaseAuthCookie && (requestPath === "/api" || requestPath.startsWith("/api/"))) {
       return withRefreshedCookies(NextResponse.json(
         { error: "The session could not be verified. Please retry." },
         { status: 503 },
@@ -44,18 +45,18 @@ export async function updateSession(request: NextRequest) {
 
       // Anonymous identities are never allowed to invoke app API routes.
       // Guest pages use the five destination-scoped read RPCs directly.
-      if (pathname.startsWith("/api/")) {
+      if (pathname === "/api" || pathname.startsWith("/api/")) {
         return withRefreshedCookies(NextResponse.json(
           { error: "Guest access is read-only. Sign in to use member services." },
           { status: 403 },
         ));
       }
 
-      if (pathname.startsWith("/spotlight/")) {
+      if (pathname === "/spotlight" || pathname.startsWith("/spotlight/")) {
         return withRefreshedCookies(NextResponse.redirect(new URL("/guest/register?reason=restricted", request.url)));
       }
 
-      if (pathname.startsWith("/home")) {
+      if (pathname === "/home" || pathname.startsWith("/home/")) {
         const destination = GUEST_ROUTE_DESTINATIONS[pathname];
         if (!destination) {
           return withRefreshedCookies(NextResponse.redirect(new URL("/guest/register?reason=restricted", request.url)));
