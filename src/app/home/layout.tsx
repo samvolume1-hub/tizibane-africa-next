@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { PushNotificationOnboarding } from "@/components/push-notification-onboarding";
+import { SmartDormancyController } from "@/components/smart-dormancy-controller";
 
 export default async function HomeLayout({ children }: { children: React.ReactNode }) {
   const supabase = await createClient();
@@ -11,6 +12,7 @@ export default async function HomeLayout({ children }: { children: React.ReactNo
 
   return (
     <>
+      <SmartDormancyController />
       {user && !hasDismissedPushOnboarding && (
         <PushNotificationOnboarding
           userId={user.id}
