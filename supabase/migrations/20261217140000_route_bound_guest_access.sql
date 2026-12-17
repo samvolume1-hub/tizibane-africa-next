@@ -240,6 +240,15 @@ as $function$
   where private.guest_has_destination('funzone')
     and e.is_public = true
     and e.ends_at >= pg_catalog.now()
+    and (
+      e.group_id is null
+      or exists (
+        select 1
+        from public.groups g
+        where g.id = e.group_id
+          and g.visibility = 'public'
+      )
+    )
   order by e.starts_at
   limit 40;
 $function$;
