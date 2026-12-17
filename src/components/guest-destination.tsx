@@ -1,49 +1,12 @@
 import Link from "next/link";
 import { Brand } from "@/components/brand";
 import { createClient } from "@/lib/supabase/server";
+import { GUEST_DESTINATIONS, type GuestDestination } from "@/lib/guest-access";
 import styles from "./guest-destination.module.css";
 
-export type GuestDestination = "spotlight" | "explore" | "business" | "groups" | "funzone";
+export type { GuestDestination } from "@/lib/guest-access";
 
 type GuestRow = Record<string, string | number | boolean | null>;
-
-const DESTINATIONS: Record<GuestDestination, {
-  title: string;
-  subtitle: string;
-  rpc: string;
-  empty: string;
-}> = {
-  spotlight: {
-    title: "SPOTLIGHT",
-    subtitle: "Public stories, community highlights and ideas worth discovering.",
-    rpc: "guest_read_spotlight",
-    empty: "There are no approved Spotlight stories to show right now.",
-  },
-  explore: {
-    title: "EXPLORE",
-    subtitle: "Meet members who have chosen to make their profiles public.",
-    rpc: "guest_read_explore",
-    empty: "There are no public member profiles to show right now.",
-  },
-  business: {
-    title: "BUSINESS",
-    subtitle: "Discover published and approved local products and business listings.",
-    rpc: "guest_read_business",
-    empty: "There are no published business listings to show right now.",
-  },
-  groups: {
-    title: "GROUPS",
-    subtitle: "Discover public groups and the communities bringing people together.",
-    rpc: "guest_read_groups",
-    empty: "There are no public groups to show right now.",
-  },
-  funzone: {
-    title: "FUNZONE",
-    subtitle: "Find upcoming public events and activities around the community.",
-    rpc: "guest_read_funzone",
-    empty: "There are no upcoming public activities to show right now.",
-  },
-};
 
 function textValue(value: unknown) {
   return typeof value === "string" || typeof value === "number" ? String(value) : "";
@@ -147,7 +110,7 @@ function GuestCard({ destination, row }: { destination: GuestDestination; row: G
 }
 
 export async function GuestDestinationView({ destination }: { destination: GuestDestination }) {
-  const config = DESTINATIONS[destination];
+  const config = GUEST_DESTINATIONS[destination];
   const supabase = await createClient();
   const { data, error } = await supabase.rpc(config.rpc);
   const rows = (Array.isArray(data) ? data : []) as GuestRow[];
