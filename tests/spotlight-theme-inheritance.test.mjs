@@ -125,3 +125,9 @@ test("Spotlight layout refinement improves official and community showcase hiera
   assert.match(feed, /data-carousel-step/);
   assert.equal((feed.match(/id: "(?:music-reviews|sports-feed|chipata-activities|zambian-politics|learn-trading|business-hub)"/g) ?? []).length, 6);
 });
+
+
+test("a single community Spotlight artwork image expands proportionally without cropping or padding", async () => {
+  const hub = await read("src/components/spotlight-hub.module.css");
+  assert.match(hub, /\\.spotlight \\.communityPickImages img:only-child\\{[^}]*width:100%;height:auto;aspect-ratio:auto;object-fit:contain;padding:0\\}/);
+});
