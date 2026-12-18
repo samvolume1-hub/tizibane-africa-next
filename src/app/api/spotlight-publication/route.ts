@@ -52,7 +52,13 @@ async function signedImageUrls(supabase: Awaited<ReturnType<typeof createClient>
     : { data: [], error: null };
   if (error) throw new Error("Submission artwork could not be loaded securely.");
   const urls = new Map((data ?? []).map(item => [item.path, item.signedUrl]));
-  return Object.fromEntries(rows.map(row => [row.id, (row.image_paths ?? []).map(path => urls.get(path)).filter((url): url is string => Boolean(url))]));
+  // Never silently omit a failed image: return the complete gallery or fail the response.
+  // This keeps image order and the database path list in exact one-to-one alignment.
+  return Object.fromEntries(rows.map(row => [row.id, (row.image_paths ?? []).map(path => {
+    const url = urls.get(path);
+    if (!url) throw new Error("One or more Spotlight images could not be signed.");
+    return url;
+  })]));
 }
 
 export async function GET(request: Request) {
