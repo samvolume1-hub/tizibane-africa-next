@@ -47,7 +47,7 @@ test("PREMIUM adds all four One Creative Family cards and preserves the marketpl
   assert.ok(component.includes('id: "deals" as const, cardIndex: 3, offset: 1350'));
   assert.ok(component.includes('id: "boutique" as const, cardIndex: 2, offset: 2700'));
   assert.ok(component.includes('id: "photo" as const, cardIndex: 1, offset: 4050'));
-  assert.match(component, /gallerySizes = \\{ studio: 5, photo: 7, boutique: 9, deals: 9 \\}/);
+  assert.ok(component.includes("const gallerySizes = { studio: 5, photo: 7, boutique: 9, deals: 9 } as const;"));
   assert.match(component, /data-inner-gallery/);
   assert.ok(component.includes("width <= 680 ? 1 : 2"));
 });
