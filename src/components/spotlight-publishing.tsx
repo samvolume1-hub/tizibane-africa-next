@@ -310,6 +310,21 @@ export function ShareSpotlightButton({ id, title, note = "", sharePath }: { id: 
   </div>;
 }
 
+function CommunityPickArtwork({ item }: { item: CommunityPick }) {
+  const [failedImages, setFailedImages] = useState<string[]>([]);
+  const images = item.image_urls ?? [];
+  if (!images.length) return null;
+
+  return <div className={styles.communityPickImages} aria-label={`${images.length} artwork image${images.length === 1 ? "" : "s"}`}>
+    {images.map((url, index) => failedImages.includes(url)
+      ? <div className={styles.communityPickImageFallback} key={url} role="img" aria-label={`${item.title} artwork ${index + 1} unavailable`}>
+          <span>Image {index + 1} temporarily unavailable</span>
+        </div>
+      : <img key={url} src={url} alt={`${item.title} — artwork ${index + 1} of ${images.length}`} loading={index === 0 ? "eager" : "lazy"} decoding="async"
+          onError={() => setFailedImages(current => current.includes(url) ? current : [...current, url])}/>)}
+  </div>;
+}
+
 function CommunitySpotlight({ items, loading, error, onRetry }: { items: CommunityPick[]; loading: boolean; error: string; onRetry: () => void }) {
   return <section className={styles.communitySpotlight} aria-labelledby="community-spotlight-title">
     {loading ? <p className={styles.companyEmpty} role="status">Loading approved community work…</p> :
@@ -317,7 +332,7 @@ function CommunitySpotlight({ items, loading, error, onRetry }: { items: Communi
       items.length === 0 ? <p className={styles.companyEmpty}>Approved member submissions will appear here.</p> :
       <div className={styles.communityPicks}>{items.map(item => <article className={styles.communityPick} key={item.id}>
         <span>{item.category}</span><h3>{item.title}</h3>
-        {item.image_urls?.length ? <div className={styles.communityPickImages}>{item.image_urls.map((url,index)=><img key={url} src={url} alt={`${item.title} — artwork ${index+1}`} loading="lazy"/> )}</div> : null}
+        <CommunityPickArtwork item={item}/>
         {item.note && <p>{item.note}</p>}
         {item.public_url && item.public_url !== "https://tizibane-africa-next.onrender.com/home/connect" && <SpotlightEmbeddedMedia url={item.public_url} title={item.title}/>}
         <ShareSpotlightButton id={item.id} title={item.title} note={item.note}/>
