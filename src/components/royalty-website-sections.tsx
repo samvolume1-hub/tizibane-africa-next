@@ -249,7 +249,7 @@ const familyCards: FamilyCard[] = [
   },
 ];
 
-const gallerySizes = { photo: 7, boutique: 9 } as const;
+const gallerySizes = { studio: 5, photo: 7, boutique: 9, deals: 9 } as const;
 
 export function OneCreativeFamilySection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -271,7 +271,7 @@ export function OneCreativeFamilySection() {
   const interactionTimer = useRef<number | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [motionOverride, setMotionOverride] = useState(false);
-  const [galleryIndex, setGalleryIndex] = useState<Record<string, number>>({ photo: 0, boutique: 0 });
+  const [galleryIndex, setGalleryIndex] = useState<Record<string, number>>({ studio: 0, photo: 0, boutique: 0, deals: 0 });
   const maxIndex = Math.max(0, familyCards.length - perView);
   const motionEnabled = !reducedMotion || motionOverride;
   const canAutoplay = visible && pageVisible && !hovered && !focused && !paused && !interactionPaused && motionEnabled;
@@ -364,16 +364,23 @@ export function OneCreativeFamilySection() {
   useEffect(() => {
     if (!canAutoplay) return;
     const timers: number[] = [];
-    const schedule = (id: "photo" | "boutique", delay: number) => {
+    const galleries = [
+      { id: "studio" as const, cardIndex: 0, offset: 0 },
+      { id: "deals" as const, cardIndex: 3, offset: 1350 },
+      { id: "boutique" as const, cardIndex: 2, offset: 2700 },
+      { id: "photo" as const, cardIndex: 1, offset: 4050 },
+    ];
+    const schedule = (gallery: (typeof galleries)[number], delay: number) => {
       const timer = window.setTimeout(() => {
-        const cardVisible = id === "photo" ? 1 >= index && 1 < index + perView : 2 >= index && 2 < index + perView;
-        if (cardVisible) setGalleryIndex((current) => ({ ...current, [id]: ((current[id] ?? 0) + 1) % gallerySizes[id] }));
-        schedule(id, 5400);
+        const cardVisible = gallery.cardIndex >= index && gallery.cardIndex < index + perView;
+        if (cardVisible) {
+          setGalleryIndex((current) => ({ ...current, [gallery.id]: ((current[gallery.id] ?? 0) + 1) % gallerySizes[gallery.id] }));
+        }
+        schedule(gallery, 5400);
       }, delay);
       timers.push(timer);
     };
-    schedule("boutique", 8100);
-    schedule("photo", 9450);
+    galleries.forEach((gallery) => schedule(gallery, gallery.offset));
     return () => timers.forEach((timer) => window.clearTimeout(timer));
   }, [canAutoplay, index, perView]);
 
@@ -454,8 +461,10 @@ export function OneCreativeFamilySection() {
                   ) : (
                     <a className={`${styles.featureImage} ${styles[card.layout]}`} href={card.href} target="_blank" rel="noopener noreferrer" aria-label={card.title}>
                       {card.layout === "studio" || card.layout === "deals" ? (
-                        <div className={card.layout === "studio" ? styles.studioGallery : styles.dealsGallery}>
-                          {card.images.map((image) => <img key={image.path + image.alt} src={asset(image.path)} alt={image.alt} loading="lazy" decoding="async" onError={image.fallback ? (event) => { event.currentTarget.onerror = null; event.currentTarget.src = asset(image.fallback!); } : undefined} />)}
+                        <div className={card.layout === "studio" ? styles.studioGallery : styles.dealsGallery} data-inner-gallery>
+                          <div className={styles.galleryTrack} style={{ width: `${card.images.length * 100}%`, transform: `translate3d(-${galleryPosition * (100 / card.images.length)}%,0,0)` }}>
+                            {card.images.map((image) => <img key={image.path + image.alt} src={asset(image.path)} alt={image.alt} loading="lazy" decoding="async" style={{ flex: `0 0 ${100 / card.images.length}%`, width: `${100 / card.images.length}%` }} onError={image.fallback ? (event) => { event.currentTarget.onerror = null; event.currentTarget.src = asset(image.fallback!); } : undefined} />)}
+                          </div>
                         </div>
                       ) : (
                         <div

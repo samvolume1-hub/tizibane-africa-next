@@ -43,8 +43,12 @@ test("PREMIUM adds all four One Creative Family cards and preserves the marketpl
   assert.ok(component.indexOf("styles.photoControls") < component.indexOf("styles.featureContent"));
   assert.match(component, /9000/);
   assert.ok(component.includes("pauseFor(1600)"));
-  assert.ok(component.includes('schedule("boutique", 8100)'));
-  assert.ok(component.includes('schedule("photo", 9450)'));
+  assert.ok(component.includes('id: "studio" as const, cardIndex: 0, offset: 0'));
+  assert.ok(component.includes('id: "deals" as const, cardIndex: 3, offset: 1350'));
+  assert.ok(component.includes('id: "boutique" as const, cardIndex: 2, offset: 2700'));
+  assert.ok(component.includes('id: "photo" as const, cardIndex: 1, offset: 4050'));
+  assert.ok(component.includes("const gallerySizes = { studio: 5, photo: 7, boutique: 9, deals: 9 } as const;"));
+  assert.match(component, /data-inner-gallery/);
   assert.ok(component.includes("width <= 680 ? 1 : 2"));
 });
 

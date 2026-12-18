@@ -644,3 +644,17 @@ Copy and complete this section after each work session.
 - **Production, hosting, Supabase, or data changes:** None. No environment variables, hosting configuration, Supabase settings, migrations, database tables or member data were changed. The Royalty Music Hub repository was not modified.
 - **Blockers/risks:** Browser-based visual and playback verification across phone, tablet and desktop remains outstanding. The original artwork is served from the Royalty Music Hub static site, so those images depend on that site remaining available. Wait for Android TWA verification and user review before merge.
 - **Next safe step:** Review PR #527 and visually test both embedded sections across devices. Merge and deploy only after separate explicit user approval.
+
+ 
+### 18 December 2026 — Restore full One Creative Family autoplay parity in PREMIUM
+
+- **Contributor:** ChatGPT
+- **Repository:** `samvolume1-hub/tizibane-africa-next`
+- **Branch:** `fix/premium-family-carousel-autoplay-parity`, created from current verified `main`.
+- **Scope:** Fix the PREMIUM One Creative Family carousel's motion only. FUNZONE's YouTube showcase was explicitly confirmed by the user as wonderful and functioning exactly as intended; it remains untouched. No Royalty Music Hub repo changes.
+- **Finding:** The TIZIBANE adaptation had autoplay state for only the Photo/Video and Boutique galleries. Studio and Music Deals/Contracts galleries were rendered as static image mosaics, unlike the original site, which mounts autoplay galleries for all four service cards. The outer carousel had a 9.8s initial delay instead of the intended 7.2s master cadence.
+- **Implementation:** Converted Studio and Music Deals/Contracts from static mosaics into horizontally animated inner galleries; added all four inner galleries to a shared visibility-aware scheduler at 5.4s cadence with stagger offsets of 0, 1.35, 2.7 and 4.05 seconds; adjusted outer autoplay's initial delay to 7.2s to align with its 7.2s repeat interval. Retained manual outer arrows/dots, Photo/Video gallery controls, touch handling, hover/focus and interaction pauses, page/section visibility gates, and reduced-motion handling. Updated the scoped CSS and regression test assertions.
+- **Files changed:** `src/components/royalty-website-sections.tsx`, `src/components/royalty-website-sections.module.css`, `tests/royalty-website-sections.test.mjs`, and this report.
+- **Verification:** Changes are staged on a dedicated PR branch. CI and production build must pass before considering merge/deployment. Browser visual verification remains pending.
+- **Deployment:** Not merged or deployed. Explicit user approval is required after checks and review.
+- **Next safe step:** Run the focused regression test and full CI on this PR head; inspect phone, tablet, and desktop behavior before merging.
