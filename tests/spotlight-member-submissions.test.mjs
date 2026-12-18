@@ -213,3 +213,17 @@ test("member Spotlight submissions validate the configured public origin behind 
   assert.equal(isTrustedRequestOrigin(proxiedRequest, undefined, true), false);
   assert.equal(isTrustedRequestOrigin(new Request(proxiedRequest.url, { method: "POST" }), "https://tizibane-africa-next.onrender.com", true), false);
 });
+
+test("Spotlight image delivery preserves every requested image and never silently drops a failed URL", async () => {
+  const route = await readFile("src/app/api/spotlight-publication/route.ts", "utf8");
+  const component = await readFile("src/components/spotlight-publishing.tsx", "utf8");
+  const styles = await readFile("src/components/spotlight-hub.module.css", "utf8");
+  assert.match(route, /One or more Spotlight images could not be signed/);
+  assert.match(route, /image_paths \\?\\? \\[\\]\\)\\.map\\(path =>/);
+  assert.doesNotMatch(route, /filter\\(\\(url\\): url is string => Boolean\\(url\\)\\)/);
+  assert.match(component, /function CommunityPickArtwork/);
+  assert.match(component, /images\\.map\\(\\(url, index\\)/);
+  assert.match(component, /onError=\\{\\(\\) => setFailedImages/);
+  assert.match(component, /temporarily unavailable/);
+  assert.match(styles, /\\.communityPickImageFallback/);
+});
