@@ -1,0 +1,162 @@
+/* TIZIBANE dark-mode liquid glass treatment. Authenticated app only. */
+/* -------------------------------------------------------------------------
+   DARK MODE — luminous liquid-glass atmosphere.
+   Authenticated workspace only. Preserve all page geometry and behavior.
+   ------------------------------------------------------------------------- */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
+  --tz-page: #090d28;
+  --tz-surface: rgba(20, 25, 66, .76);
+  --tz-surface-raised: rgba(29, 31, 82, .64);
+  --tz-border: rgba(186, 181, 255, .24);
+  --tz-text: #fbfaff;
+  --tz-muted: #d1cafa;
+  --tz-accent: #c5a8ff;
+  --tz-accent-strong: #f0d8ff;
+  --tz-accent-soft: rgba(111, 89, 205, .24);
+  --tz-focus: #f0b7f3;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(54, 91, 214, .48) 0%, transparent 34%),
+    radial-gradient(ellipse at 82% 5%, rgba(130, 54, 187, .40) 0%, transparent 32%),
+    radial-gradient(ellipse at 68% 82%, rgba(203, 63, 159, .20) 0%, transparent 35%),
+    linear-gradient(135deg, #080d29 0%, #11113f 48%, #21113d 100%) !important;
+  background-attachment: fixed !important;
+  color: var(--tz-text);
+}
+
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout > .app-main,
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout > .app-main > .app-content {
+  background: transparent !important;
+  color: var(--tz-text);
+}
+
+/* Navigation: deeper, more opaque glass with a fine cool illuminated rim. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  .topbar, .sidebar, .secondaryRail, .reference-right-rail,
+  .community-nav-section, .mobile-bottom-nav, .mobile-more-panel,
+  .mobileMorePanel, .reference-topbar
+) {
+  background: linear-gradient(150deg, rgba(34, 43, 105, .88), rgba(22, 19, 67, .90)) !important;
+  border: 1px solid rgba(180, 185, 255, .27) !important;
+  box-shadow:
+    0 16px 38px rgba(2, 5, 28, .34),
+    0 1px 0 rgba(255, 255, 255, .15) inset,
+    0 -1px 0 rgba(104, 104, 224, .10) inset !important;
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  backdrop-filter: blur(22px) saturate(145%);
+}
+
+/* Content cards: translucent layers, controlled reflections and real separation. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  .welcome, .profile-editor, .post-card, .person-card, .notification-card,
+  .conversation-card, .conversation-heading, .group-card, .event-card,
+  .empty-state, .premium-admin-form, .premium-admin-list, .message-composer,
+  .module-section, .module, .theme-settings-card, .people-search-panel,
+  .composer, .home-composer, .profile-card, .settings-card, .spotlight-card,
+  .spotlight-item, .premium-package, .premium-audience-card, .company-link-card,
+  .company-site-row, .reference-profile-card, .reference-rail-card,
+  .reference-story-empty
+) {
+  background:
+    linear-gradient(145deg, rgba(91, 99, 190, .22), rgba(34, 29, 91, .58)) !important;
+  border: 1px solid rgba(185, 180, 255, .23) !important;
+  box-shadow:
+    0 18px 42px rgba(3, 5, 30, .34),
+    0 1px 0 rgba(255, 255, 255, .13) inset,
+    0 -1px 0 rgba(104, 95, 205, .10) inset !important;
+  -webkit-backdrop-filter: blur(18px) saturate(138%);
+  backdrop-filter: blur(18px) saturate(138%);
+}
+
+/* Selected navigation gets a restrained violet-to-pink glass wash, not a glow halo. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  .primaryLink[aria-current="page"],
+  .side-nav a[aria-current="page"],
+  .mobileLink[aria-current="page"],
+  .moreLink[aria-current="page"],
+  nav[aria-label="Main navigation"] a[aria-current="page"],
+  nav[aria-label="Mobile navigation"] a[aria-current="page"]
+) {
+  background: linear-gradient(115deg, rgba(79, 105, 220, .48), rgba(147, 75, 190, .42), rgba(203, 81, 164, .30)) !important;
+  color: #fffaff !important;
+  border: 1px solid rgba(221, 190, 255, .38) !important;
+  box-shadow: 0 5px 16px rgba(12, 8, 55, .22), 0 1px 0 rgba(255,255,255,.16) inset !important;
+}
+
+/* Dark-mode copy: bright primary text, readable lavender secondary text. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout {
+  color: #fbfaff;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  h1, h2, h3, h4, p, label, strong, b, small, li, time, span, legend,
+  .muted, .eyebrow, .field-help, .sectionLabel, .section-label,
+  .sidebarFoot, .sidebar-foot
+) {
+  text-shadow: none;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  .muted, .eyebrow, .field-help, .sectionLabel, .section-label,
+  .sidebarFoot, .sidebar-foot, time
+) {
+  color: #d1cafa !important;
+  -webkit-text-fill-color: #d1cafa;
+}
+
+/* Settings is the first contrast acceptance page: no dim labels on glass. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .settings-page :is(
+  h1, h2, h3, h4, p, label, strong, b, small, span, legend, li
+) {
+  color: #fbfaff !important;
+  -webkit-text-fill-color: #fbfaff;
+  opacity: 1;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .settings-page :is(
+  .eyebrow, .field-help, .muted, small
+) {
+  color: #ddd5ff !important;
+  -webkit-text-fill-color: #ddd5ff;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .settings-page :is(
+  input:not([type="checkbox"]):not([type="radio"]),
+  select, textarea
+) {
+  color: #fffaff !important;
+  -webkit-text-fill-color: #fffaff;
+  background: rgba(12, 15, 48, .76) !important;
+  border-color: rgba(194, 185, 255, .34) !important;
+}
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout .settings-page :is(
+  input, textarea, select
+)::placeholder {
+  color: #c9c2ed !important;
+  -webkit-text-fill-color: #c9c2ed;
+  opacity: 1;
+}
+
+/* Keep buttons and controls legible without applying a blanket glow treatment. */
+html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+  input, select, textarea, button, a[role="button"], [role="button"],
+  [role="tab"], [role="switch"]
+):focus-visible {
+  outline: 2px solid #efb7ef !important;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-theme="dark"] body:not(.tizibane-call-active) .app-layout :is(
+    .topbar, .sidebar, .secondaryRail, .reference-right-rail,
+    .community-nav-section, .mobile-bottom-nav, .mobile-more-panel,
+    .mobileMorePanel, .reference-topbar, .welcome, .profile-editor,
+    .post-card, .person-card, .notification-card, .conversation-card,
+    .conversation-heading, .group-card, .event-card, .empty-state,
+    .premium-admin-form, .premium-admin-list, .message-composer,
+    .module-section, .module, .theme-settings-card, .people-search-panel,
+    .composer, .home-composer, .profile-card, .settings-card, .spotlight-card,
+    .spotlight-item, .premium-package, .premium-audience-card,
+    .company-link-card, .company-site-row, .reference-profile-card,
+    .reference-rail-card, .reference-story-empty
+  ) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: #171744 !important;
+  }
+}
