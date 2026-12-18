@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createEvent, updateAttendance, cancelAttendance } from "../event-actions";
 import { RoyaltyMusicHubCarousel } from "@/components/royalty-music-hub-carousel";
+import { RoyaltyYouTubeShowcase } from "@/components/royalty-website-sections";
 import { EventManagementMenu } from "./event-management-menu";
 import TimezoneOffsetField from "./timezone-offset-field";
 
@@ -152,6 +153,8 @@ export default async function EventsPage({
             <p>Discover music, live performances and a community built around the sound.</p>
             <RoyaltyMusicHubCarousel />
           </article>
+
+          <RoyaltyYouTubeShowcase />
 
           <section id="event-create" className="module-section events-create-section">
             <div className="section-title-row">

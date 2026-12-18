@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import PremiumProductCarousel from "./ProductCarousel";
+import { OneCreativeFamilySection } from "@/components/royalty-website-sections";
 
 const whatsapp = (number: string, message: string) =>
   `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
@@ -54,6 +55,7 @@ export default async function PremiumPage() {
             </div>
           </section>
 
+          <OneCreativeFamilySection />
 
           <section className="premium-live-marketplace">
             <div className="feed-heading">
