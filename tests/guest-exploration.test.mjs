@@ -30,6 +30,17 @@ test("guest routes are separate from protected member routes", () => {
   ]) assert.match(read(path), /if\s*\(!user\)\s*redirect\("\/login"\)/, path + " must remain protected");
 });
 
+test("guest routes require a short-lived signed scope cookie", () => {
+  const middleware = read("middleware.ts");
+  const issuer = read("src/app/api/guest-session/route.ts");
+  assert.match(middleware, /GUEST_SESSION_SECRET/);
+  assert.match(middleware, /crypto\.subtle\.verify/);
+  assert.match(middleware, /\/api\/guest-session/);
+  assert.match(issuer, /SESSION_SECONDS = 30 \* 60/);
+  assert.match(issuer, /httpOnly:\s*true/);
+  assert.match(issuer, /ALLOWED_SECTIONS/);
+});
+
 test("guest client never restores or persists a member session", () => {
   const source = read("src/lib/supabase/guest.ts");
   assert.match(source, /persistSession:\s*false/);
