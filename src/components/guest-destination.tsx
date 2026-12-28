@@ -7,6 +7,9 @@ import styles from "./guest-destination.module.css";
 export type { GuestDestination } from "@/lib/guest-access";
 
 type GuestRow = Record<string, string | number | boolean | null>;
+const guestSections = Object.entries(GUEST_DESTINATIONS) as Array<
+  [GuestDestination, (typeof GUEST_DESTINATIONS)[GuestDestination]]
+>;
 
 function textValue(value: unknown) {
   return typeof value === "string" || typeof value === "number" ? String(value) : "";
@@ -26,6 +29,24 @@ function dateValue(value: unknown) {
   return Number.isNaN(date.getTime())
     ? ""
     : date.toLocaleString("en-ZM", { dateStyle: "medium", timeStyle: "short" });
+}
+
+function GuestSectionNavigation({ active }: { active?: GuestDestination }) {
+  return (
+    <nav className={styles.sectionNav} aria-label="Guest preview sections">
+      <Link href="/home" className={styles.sectionLink} aria-current={!active ? "page" : undefined}>Overview</Link>
+      {guestSections.map(([destination, config]) => (
+        <Link
+          key={destination}
+          href={config.route}
+          className={styles.sectionLink}
+          aria-current={active === destination ? "page" : undefined}
+        >
+          {config.title}
+        </Link>
+      ))}
+    </nav>
+  );
 }
 
 function GuestCard({ destination, row }: { destination: GuestDestination; row: GuestRow }) {
@@ -109,6 +130,60 @@ function GuestCard({ destination, row }: { destination: GuestDestination; row: G
   );
 }
 
+function GuestJoinSection() {
+  return (
+    <section className={styles.join}>
+      <div>
+        <span className={styles.kicker}>UNLOCK THE FULL EXPERIENCE</span>
+        <h2>Become part of TIZIBANE.</h2>
+        <p>Create your free account to connect, participate, publish and access the full community.</p>
+      </div>
+      <div className={styles.actions}>
+        <Link href="/signup" className={styles.primaryAction}>Create an account</Link>
+        <Link href="/login" className={styles.secondaryAction}>Already a member? Sign in</Link>
+      </div>
+    </section>
+  );
+}
+
+export function GuestCommunityHub() {
+  return (
+    <main className={styles.page}>
+      <header className={styles.header}>
+        <Brand className={styles.brand} />
+        <span className={styles.guestPill}>READ-ONLY GUEST PREVIEW</span>
+      </header>
+      <GuestSectionNavigation />
+      <section className={styles.intro}>
+        <span className={styles.kicker}>WELCOME TO TIZIBANE AFRICA</span>
+        <h1>Explore the community.</h1>
+        <p>Take a look around TIZIBANE. Browse public people profiles, local business listings, groups, upcoming activities and Spotlight stories.</p>
+        <div className={styles.notice}>
+          You're exploring as a guest. You can move between these public sections freely. Joining, posting, commenting, messaging, reacting and other member actions require a free account.
+        </div>
+      </section>
+      <section className={styles.content} aria-label="Explore public TIZIBANE sections">
+        <div className={styles.destinationGrid}>
+          {guestSections.map(([destination, config], index) => (
+            <Link key={destination} href={config.route} className={styles.destinationCard}>
+              <span className={styles.destinationNumber}>{String(index + 1).padStart(2, "0")}</span>
+              <span className={styles.eyebrow}>PUBLIC PREVIEW</span>
+              <h2>{config.title}</h2>
+              <p>{config.description}</p>
+              <span className={styles.destinationAction}>Explore section <span aria-hidden="true">↗</span></span>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <GuestJoinSection />
+      <footer className={styles.footer}>
+        <Link href="/">← Back to TIZIBANE home</Link>
+        <span>Read-only guest access expires after two hours.</span>
+      </footer>
+    </main>
+  );
+}
+
 export async function GuestDestinationView({ destination }: { destination: GuestDestination }) {
   const config = GUEST_DESTINATIONS[destination];
   const supabase = await createClient();
@@ -121,13 +196,13 @@ export async function GuestDestinationView({ destination }: { destination: Guest
         <Brand className={styles.brand} />
         <span className={styles.guestPill}>READ-ONLY GUEST PREVIEW</span>
       </header>
-
+      <GuestSectionNavigation active={destination} />
       <section className={styles.intro}>
         <span className={styles.kicker}>TIZIBANE AFRICA · DISCOVER</span>
         <h1>{config.title}</h1>
         <p>{config.subtitle}</p>
         <div className={styles.notice}>
-          You're exploring as a guest. You can view approved public content here; member features remain protected.
+          You're exploring as a guest. Browse this section and move to another public area using the navigation above. Member features remain protected.
         </div>
       </section>
 
@@ -147,20 +222,10 @@ export async function GuestDestinationView({ destination }: { destination: Guest
         )}
       </section>
 
-      <section className={styles.join}>
-        <div>
-          <span className={styles.kicker}>UNLOCK THE FULL EXPERIENCE</span>
-          <h2>Become part of TIZIBANE.</h2>
-          <p>Create your free account to connect, participate, publish and access the full community.</p>
-        </div>
-        <div className={styles.actions}>
-          <Link href="/signup" className={styles.primaryAction}>Create an account</Link>
-          <Link href="/login" className={styles.secondaryAction}>Already a member? Sign in</Link>
-        </div>
-      </section>
+      <GuestJoinSection />
       <footer className={styles.footer}>
-        <Link href="https://royalty-music-hub-spotlight-preview.onrender.com">← Back to Royalty Music Hub</Link>
-        <span>Guest access is limited to this destination for up to two hours.</span>
+        <Link href="/home">← TIZIBANE guest overview</Link>
+        <span>Read-only guest access expires after two hours.</span>
       </footer>
     </main>
   );
