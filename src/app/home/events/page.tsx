@@ -1,4 +1,5 @@
 import { CommunityNavigation } from "@/components/community-navigation";
+import { GuestDestinationView } from "@/components/guest-destination";
 import { PendingIconButton } from "@/components/pending-icon-button";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -8,6 +9,8 @@ import { RoyaltyMusicHubCarousel } from "@/components/royalty-music-hub-carousel
 import { RoyaltyYouTubeShowcase } from "@/components/royalty-website-sections";
 import { EventManagementMenu } from "./event-management-menu";
 import TimezoneOffsetField from "./timezone-offset-field";
+
+export const dynamic = "force-dynamic";
 
 type Event = {
   id: string;
@@ -36,7 +39,8 @@ export default async function EventsPage({
   const params = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+  if (!user) redirect("/guest/start?destination=community");
+  if (user.is_anonymous) return <GuestDestinationView destination="funzone" />;
 
   const [
     { data: rows, error },
