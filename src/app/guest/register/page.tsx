@@ -31,6 +31,7 @@ export default async function GuestRegistrationPage({
         <div style={{ display: "grid", gap: 10 }}>
           <Link href="/signup" style={{ display: "grid", placeItems: "center", minHeight: 44, padding: "10px 16px", borderRadius: 11, background: "linear-gradient(135deg,#8d70b2,#6f568f)", color: "#fff", fontWeight: 800, textDecoration: "none" }}>Create an account</Link>
           <Link href="/login" style={{ display: "grid", placeItems: "center", minHeight: 44, padding: "10px 16px", borderRadius: 11, border: "1px solid rgba(126,102,164,.28)", color: "inherit", fontWeight: 750, textDecoration: "none" }}>Already a member? Sign in</Link>
+          <Link href="/guest/start?destination=community" style={{ display: "grid", placeItems: "center", minHeight: 42, padding: "9px 16px", borderRadius: 11, border: "1px solid rgba(126,102,164,.22)", color: "#76589a", fontWeight: 750, textDecoration: "none" }}>Continue exploring as guest</Link>
         </div>
         <p style={{ margin: "20px 0 0", fontSize: 11, color: "var(--muted-foreground, #756a7f)" }}>Guest access is read-only. Posting, commenting, messaging, joining and other member actions require an account.</p>
         <p style={{ margin: "16px 0 0" }}><Link href="/" style={{ color: "#76589a", fontSize: 12, fontWeight: 800, textDecoration: "none" }}>← Return to TIZIBANE home</Link></p>
