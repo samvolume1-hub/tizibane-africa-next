@@ -44,7 +44,7 @@ function GuestNavigation({ active = "" }: { active?: string }) {
   return (
     <header className={styles.topbar}>
       <Link href="/" className={styles.brand} aria-label="TIZIBANE home">
-        <span className={styles.brandMark}>T</span>
+        <span className={styles.brandMark}><img src="/images/tizibane-app-icon-192.png" alt="" width="42" height="42" /></span>
         <span><strong>TIZIBANE</strong><small>AFRICA · CONNECT · GROW</small></span>
       </Link>
       <nav className={styles.navigation} aria-label="Guest exploration">
@@ -90,6 +90,7 @@ export async function GuestExplore({ section }: { section?: GuestSection }) {
       supabase.from("premium_products").select("id").limit(100),
       supabase.from("spotlight_company_reviews").select("id").eq("status", "published").or("expires_at.is.null,expires_at.gt." + now).limit(100),
     ]);
+    const overviewHasError = [peopleResult, groupsResult, eventsResult, productsResult, reviewsResult].some((result) => Boolean(result.error));
     const counts: Record<GuestSection, number> = {
       spotlight: reviewsResult.data?.length ?? 0,
       people: peopleResult.data?.length ?? 0,
@@ -102,6 +103,7 @@ export async function GuestExplore({ section }: { section?: GuestSection }) {
         <GuestNavigation />
         <div className={styles.content}>
           <GuestNotice />
+          {overviewHasError && <p className={styles.loadingNote}>Some public previews are being prepared. You can still explore the available sections.</p>}
           <section className={styles.hero}>
             <span className={styles.eyebrow}>A COMMUNITY WITHOUT BORDERS</span>
             <h1>Welcome to TIZIBANE.</h1>
@@ -174,7 +176,7 @@ export async function GuestExplore({ section }: { section?: GuestSection }) {
             </article>;
           })}
         </div>
-        {reviews.length + picks.length === 0 && <EmptyState message="There are no public Spotlight features to show right now. Check back soon." />}
+        {reviews.length + picks.length === 0 && <EmptyState message={reviewsResult.error || picksResult.error ? "The public Spotlight preview is temporarily unavailable. Please try again shortly." : "There are no public Spotlight features to show right now. Check back soon."} />}
       </>
     );
   } else if (section === "people") {
@@ -195,7 +197,7 @@ export async function GuestExplore({ section }: { section?: GuestSection }) {
             </article>;
           })}
         </div>
-        {people.length === 0 && <EmptyState message="No public member profiles are available yet." />}
+        {people.length === 0 && <EmptyState message={result.error ? "The public people directory is temporarily unavailable. Please try again shortly." : "No public member profiles are available yet."} />}
       </>
     );
   } else if (section === "business") {
@@ -219,7 +221,7 @@ export async function GuestExplore({ section }: { section?: GuestSection }) {
             </article>;
           })}
         </div>
-        {products.length === 0 && <EmptyState message="There are no active public business listings to show right now." />}
+        {products.length === 0 && <EmptyState message={result.error ? "The public Business Hub preview is temporarily unavailable. Please try again shortly." : "There are no active public business listings to show right now."} />}
       </>
     );
   } else if (section === "groups") {
@@ -237,7 +239,7 @@ export async function GuestExplore({ section }: { section?: GuestSection }) {
             <JoinPrompt action="join this group" />
           </article>)}
         </div>
-        {groups.length === 0 && <EmptyState message="No public groups are available yet. Be among the first to build a community." />}
+        {groups.length === 0 && <EmptyState message={result.error ? "The public Groups preview is temporarily unavailable. Please try again shortly." : "No public groups are available yet. Be among the first to build a community."} />}
       </>
     );
   } else {
@@ -256,7 +258,7 @@ export async function GuestExplore({ section }: { section?: GuestSection }) {
             <JoinPrompt action="RSVP for this event" />
           </article>)}
         </div>
-        {events.length === 0 && <EmptyState message="There are no upcoming public activities to show right now." />}
+        {events.length === 0 && <EmptyState message={result.error ? "The public FUNZONE preview is temporarily unavailable. Please try again shortly." : "There are no upcoming public activities to show right now."} />}
       </>
     );
   }
