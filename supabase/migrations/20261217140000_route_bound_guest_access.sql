@@ -1,11 +1,11 @@
--- Route-bound, read-only guest access for the five TIZIBANE destinations.
+-- App-wide, read-only guest access across five approved TIZIBANE public destinations.
 -- Guest identities are Supabase anonymous users; they are never member accounts.
 -- Every exposed public table and Storage object remains inaccessible directly to guests.
 -- Guest data is returned only by narrowly scoped, server-owned read functions.
 
 create table if not exists private.guest_access_sessions (
   user_id uuid primary key references auth.users(id) on delete cascade,
-  destination text not null check (destination in ('spotlight', 'explore', 'business', 'groups', 'funzone')),
+  destination text not null check (destination in ('community', 'spotlight', 'explore', 'business', 'groups', 'funzone')),
   created_at timestamptz not null default now(),
   expires_at timestamptz not null
 );
@@ -27,7 +27,13 @@ as $function$
       select 1
       from private.guest_access_sessions s
       where s.user_id = (select auth.uid())
-        and s.destination = p_destination
+        and (
+          s.destination = p_destination
+          or (
+            s.destination = 'community'
+            and p_destination in ('spotlight', 'explore', 'business', 'groups', 'funzone')
+          )
+        )
         and s.expires_at > pg_catalog.now()
     );
 $function$;
