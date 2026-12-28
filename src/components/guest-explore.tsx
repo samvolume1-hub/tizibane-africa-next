@@ -207,7 +207,7 @@ export async function GuestExplore({ section }: { section?: GuestSection }) {
     const products = (result.data ?? []) as PublicProduct[];
     content = (
       <>
-        <div className={styles.sectionHeading}><span className={styles.eyebrow}>PUBLIC BUSINESS LISTINGS</span><h1>Business Hub</h1><p>Browse approved, paid listings from businesses and sellers. Seller contact details are reserved for members.</p></div>
+        <div className={styles.sectionHeading}><span className={styles.eyebrow}>PUBLIC BUSINESS LISTINGS</span><h1>Business Hub</h1><p>Browse published demo listings from businesses and sellers. Seller contact details are reserved for members.</p></div>
         <div className={styles.cardGrid}>
           {products.map((product) => {
             const seller = product.seller_type === "business" ? (product.business_name || product.seller_name) : product.seller_name;
