@@ -91,6 +91,7 @@ test("guest pages remain read-only and lead to existing registration and login r
   assert.match(component, /Member features remain protected/);
   assert.match(register, /href="\/signup"/);
   assert.match(register, /href="\/login"/);
+  assert.match(register, /Continue exploring as guest/);
   assert.match(register, /This area is reserved for TIZIBANE members/);
   assert.match(register, /Please complete the security check/);
 });
