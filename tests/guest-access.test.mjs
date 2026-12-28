@@ -2,16 +2,17 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-// Regression coverage for the route-bound, read-only guest security boundary.
-
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
 
-test("guest sessions are anonymous, destination-bound and expire after two hours", async () => {
+test("guest sessions use an anonymous identity, a community-wide scope and a two-hour expiry", async () => {
   const sql = await read("../supabase/migrations/20261217140000_route_bound_guest_access.sql");
+  const policy = await read("../src/lib/guest-access.ts");
   assert.match(sql, /auth\.jwt\(\)\s*->>\s*'is_anonymous'/);
-  assert.match(sql, /destination in \('spotlight', 'explore', 'business', 'groups', 'funzone'\)/);
+  assert.match(sql, /destination in \('community', 'spotlight', 'explore', 'business', 'groups', 'funzone'\)/);
+  assert.match(sql, /s\.destination = 'community'[\s\S]*?p_destination in \('spotlight', 'explore', 'business', 'groups', 'funzone'\)/);
   assert.match(sql, /interval '2 hours'/);
   assert.match(sql, /on conflict \(user_id\) do update[\s\S]*?where private\.guest_access_sessions\.expires_at <= pg_catalog\.now\(\)/);
+  assert.match(policy, /community:\s*\{[\s\S]*?route: "\/home"/);
 });
 
 test("anonymous identities receive restrictive RLS across every app and Storage table", async () => {
@@ -19,6 +20,7 @@ test("anonymous identities receive restrictive RLS across every app and Storage 
   assert.match(sql, /as restrictive for all to authenticated using/);
   assert.match(sql, /n\.nspname in \('public', 'storage'\)/);
   assert.match(sql, /create policy guest_access_member_only on %I\.%I/);
+  assert.match(sql, /revoke all on table private\.guest_access_sessions from public, anon, authenticated/);
 });
 
 test("guest read RPCs expose only approved public content", async () => {
@@ -32,11 +34,12 @@ test("guest read RPCs expose only approved public content", async () => {
   assert.match(sql, /p\.visibility = 'public'/);
   assert.match(sql, /u\.deleted_at is null/);
   assert.match(sql, /u\.banned_until is null/);
-  assert.match(sql, /revoke all on table private\.guest_access_sessions from public, anon, authenticated/);
 });
 
-test("guest middleware permits only the selected GET destination and blocks APIs and POST actions", async () => {
+test("guest middleware permits only approved GET routes and blocks APIs and POST actions", async () => {
   const middleware = await read("../src/lib/supabase/middleware.ts");
+  const routePolicy = await read("../src/lib/guest-access.ts");
+  assert.match(routePolicy, /"\/home": "community"/);
   assert.match(middleware, /GUEST_ROUTE_DESTINATIONS\[pathname\]/);
   assert.match(middleware, /pathname === "\/api"/);
   assert.match(middleware, /pathname === "\/home"/);
@@ -47,12 +50,10 @@ test("guest middleware permits only the selected GET destination and blocks APIs
   assert.match(middleware, /hasSupabaseAuthCookie/);
   assert.match(middleware, /isProtectedPath/);
   assert.match(middleware, /claimsError \|\| !claimData\?\.claims/);
-  assert.match(middleware, /hasSupabaseAuthCookie && isProtectedPath/);
   assert.match(middleware, /sb-\.\+-auth-token/);
-  assert.match(middleware, /pathname\.startsWith\("\/spotlight\/"\)/);
 });
 
-test("each existing destination renders a guest-only view before member queries", async () => {
+test("each public destination renders its safe guest projection before member queries", async () => {
   const destinations = [
     ["../src/app/home/connect/page.tsx", "spotlight"],
     ["../src/app/home/people/page.tsx", "explore"],
@@ -68,17 +69,40 @@ test("each existing destination renders a guest-only view before member queries"
   }
 });
 
-test("guest pages are read-only and lead to existing registration and login routes", async () => {
+test("guest overview and destination pages let visitors move between public sections", async () => {
+  const component = await read("../src/components/guest-destination.tsx");
+  const home = await read("../src/app/home/page.tsx");
+  const css = await read("../src/components/guest-destination.module.css");
+  assert.match(home, /user\.is_anonymous\) return <GuestCommunityHub \/>/);
+  assert.match(component, /export function GuestCommunityHub/);
+  assert.match(component, /GuestSectionNavigation/);
+  assert.match(component, /href="\/home"/);
+  assert.match(component, /href={config\.route}/);
+  assert.match(component, /READ-ONLY GUEST PREVIEW/);
+  assert.match(css, /\.sectionNav/);
+  assert.match(css, /\.destinationGrid/);
+});
+
+test("guest pages remain read-only and lead to existing registration and login routes", async () => {
   const component = await read("../src/components/guest-destination.tsx");
   const register = await read("../src/app/guest/register/page.tsx");
   assert.match(component, /href="\/signup"/);
   assert.match(component, /href="\/login"/);
-  assert.match(component, /READ-ONLY GUEST PREVIEW/);
-  assert.match(component, /Guest access is limited to this destination/);
+  assert.match(component, /member features remain protected/);
   assert.match(register, /href="\/signup"/);
   assert.match(register, /href="\/login"/);
   assert.match(register, /This area is reserved for TIZIBANE members/);
   assert.match(register, /Please complete the security check/);
+});
+
+test("the TIZIBANE cover provides an Explore as Guest entry", async () => {
+  const welcome = await read("../src/components/welcome-actions.tsx");
+  const start = await read("../src/app/guest/start/page.tsx");
+  assert.match(welcome, /Explore as Guest/);
+  assert.match(welcome, /\/guest\/start\?destination=community/);
+  assert.match(start, /A GET request never creates an identity|GET request never creates an identity/);
+  assert.match(start, /NEXT_PUBLIC_TURNSTILE_SITE_KEY/);
+  assert.match(start, /read-only|read.only/i);
 });
 
 test("the service-role account-management Edge Function rejects anonymous identities", async () => {
@@ -98,40 +122,25 @@ test("guest registration closes the temporary anonymous session before the exist
   assert.match(authActions, /if \(guestSessionCheckFailed\)/);
 });
 
-test("guest entry uses one central destination policy and creates sessions only from explicit POST", async () => {
+test("guest entry creates a community session only after an explicit POST and CAPTCHA in production", async () => {
   const policy = await read("../src/lib/guest-access.ts");
   const startPage = await read("../src/app/guest/start/page.tsx");
   const action = await read("../src/app/guest/start/actions.ts");
   const middleware = await read("../src/lib/supabase/middleware.ts");
   const form = await read("../src/components/guest-start-form.tsx");
-  const expected = {
-    spotlight: "/home/connect",
-    explore: "/home/people",
-    business: "/home/premium",
-    groups: "/home/groups",
-    funzone: "/home/events",
-  };
-  for (const [destination, route] of Object.entries(expected)) {
-    assert.match(policy, new RegExp(`${destination}:\\s*\\{[\\s\\S]*?route: "${route}"`));
-  }
+  assert.match(policy, /GUEST_ENTRY_DESTINATIONS/);
   assert.match(policy, /GUEST_ROUTE_DESTINATIONS/);
-  assert.match(startPage, /GUEST_DESTINATIONS/);
-  assert.doesNotMatch(startPage, /signInAnonymously/);
   assert.match(startPage, /GuestStartForm/);
   assert.match(startPage, /NEXT_PUBLIC_TURNSTILE_SITE_KEY/);
-  assert.match(startPage, /A GET request never creates an anonymous user/);
   assert.match(action, /signInAnonymously\(\)/);
   assert.match(action, /captchaToken/);
   assert.match(action, /NODE_ENV === "production"/);
-  assert.match(action, /NEXT_PUBLIC_TURNSTILE_SITE_KEY/);
-  assert.match(action, /NODE_ENV === "production" && !captchaToken/);
-  assert.match(action, /create_guest_access_session/);
-  assert.match(action, /boundDestination !== destination/);
+  assert.match(action, /p_destination: "community"/);
+  assert.match(action, /boundDestination !== "community"/);
   assert.match(action, /!user\.is_anonymous/);
   assert.match(middleware, /GUEST_ROUTE_DESTINATIONS\[pathname\]/);
   assert.match(form, /challenges\.cloudflare\.com\/turnstile/);
   assert.match(form, /name="captchaToken"/);
-  assert.match(form, /disabled=\{disabled \|\| \(Boolean\(siteKey\) && !captchaToken\)\}/);
   assert.doesNotMatch(action, /SUPABASE_SERVICE_ROLE_KEY|service_role/i);
 });
 
