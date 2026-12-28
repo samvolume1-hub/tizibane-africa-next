@@ -43,10 +43,24 @@ export const GUEST_DESTINATIONS = {
 
 export type GuestDestination = keyof typeof GUEST_DESTINATIONS;
 
-export const GUEST_ROUTE_DESTINATIONS: Record<string, GuestDestination> = Object.fromEntries(
-  Object.entries(GUEST_DESTINATIONS).map(([destination, config]) => [config.route, destination]),
- ) as unknown as Record<string, GuestDestination>;
+export const GUEST_ENTRY_DESTINATIONS = {
+  community: {
+    title: "EXPLORE TIZIBANE",
+    route: "/home",
+    description: "Discover the public side of TIZIBANE. Browse people, businesses, groups, events and Spotlight.",
+  },
+  ...GUEST_DESTINATIONS,
+} as const;
 
-export function isGuestDestination(value: string): value is GuestDestination {
-  return Object.prototype.hasOwnProperty.call(GUEST_DESTINATIONS, value);
+export type GuestEntryDestination = keyof typeof GUEST_ENTRY_DESTINATIONS;
+
+export const GUEST_ROUTE_DESTINATIONS: Record<string, GuestDestination | "community"> = {
+  "/home": "community",
+  ...Object.fromEntries(
+    Object.entries(GUEST_DESTINATIONS).map(([destination, config]) => [config.route, destination]),
+  ),
+};
+
+export function isGuestDestination(value: string): value is GuestEntryDestination {
+  return Object.prototype.hasOwnProperty.call(GUEST_ENTRY_DESTINATIONS, value);
 }
