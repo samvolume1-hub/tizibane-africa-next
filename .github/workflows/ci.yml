@@ -47,6 +47,9 @@ jobs:
       - name: Test navigation destination contract
         run: npm run test:navigation
 
+      - name: Test safety report reasons and server-side validation boundaries
+        run: npm run test:safety-reports
+
       - name: Test anonymous guest exploration and read-only access boundaries
         run: npm run test:guest-exploration
 
