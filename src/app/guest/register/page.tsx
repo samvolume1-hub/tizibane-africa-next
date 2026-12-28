@@ -10,16 +10,16 @@ export default async function GuestRegistrationPage({
 }) {
   const params = await searchParams;
   const message = params.reason === "session-bound"
-    ? "This guest session is already limited to one TIZIBANE destination. Create an account or sign in to explore the full community."
+    ? "Your current guest preview is already active. Return to TIZIBANE home to continue exploring, or create an account to unlock member features."
     : params.reason === "expired"
-      ? "Your two-hour guest preview has expired. Return to Royalty Music Hub to start a new preview, or join TIZIBANE."
+      ? "Your two-hour guest preview has expired. Start a new preview or join TIZIBANE."
       : params.reason === "captcha"
         ? "Please complete the security check to start a guest preview. If the check does not load, try again or create an account."
         : params.reason === "restricted"
           ? "This area is reserved for TIZIBANE members. Create your free account to unlock the full community."
           : params.reason === "invalid"
-          ? "That guest destination is not available."
-          : "Guest preview could not be started right now. You can still create an account or sign in.";
+            ? "That guest destination is not available."
+            : "Guest preview could not be started right now. You can still create an account or sign in.";
 
   return (
     <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: 24 }}>
@@ -32,8 +32,8 @@ export default async function GuestRegistrationPage({
           <Link href="/signup" style={{ display: "grid", placeItems: "center", minHeight: 44, padding: "10px 16px", borderRadius: 11, background: "linear-gradient(135deg,#8d70b2,#6f568f)", color: "#fff", fontWeight: 800, textDecoration: "none" }}>Create an account</Link>
           <Link href="/login" style={{ display: "grid", placeItems: "center", minHeight: 44, padding: "10px 16px", borderRadius: 11, border: "1px solid rgba(126,102,164,.28)", color: "inherit", fontWeight: 750, textDecoration: "none" }}>Already a member? Sign in</Link>
         </div>
-        <p style={{ margin: "20px 0 0", fontSize: 11, color: "var(--muted-foreground, #756a7f)" }}>Guest access is read-only and limited to one selected destination. Member features require an account.</p>
-        <p style={{ margin: "16px 0 0" }}><Link href="https://royalty-music-hub-spotlight-preview.onrender.com" style={{ color: "#76589a", fontSize: 12, fontWeight: 800, textDecoration: "none" }}>← Return to Royalty Music Hub</Link></p>
+        <p style={{ margin: "20px 0 0", fontSize: 11, color: "var(--muted-foreground, #756a7f)" }}>Guest access is read-only. Posting, commenting, messaging, joining and other member actions require an account.</p>
+        <p style={{ margin: "16px 0 0" }}><Link href="/" style={{ color: "#76589a", fontSize: 12, fontWeight: 800, textDecoration: "none" }}>← Return to TIZIBANE home</Link></p>
       </section>
     </main>
   );
