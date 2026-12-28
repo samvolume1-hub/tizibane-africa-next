@@ -1,11 +1,11 @@
 import { CommunityNavigation } from "@/components/community-navigation";
-import { GuestDestinationView } from "@/components/guest-destination";
 import { PendingIconButton } from "@/components/pending-icon-button";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { createEvent, updateAttendance, cancelAttendance } from "../event-actions";
 import { RoyaltyMusicHubCarousel } from "@/components/royalty-music-hub-carousel";
+import { RoyaltyYouTubeShowcase } from "@/components/royalty-website-sections";
 import { EventManagementMenu } from "./event-management-menu";
 import TimezoneOffsetField from "./timezone-offset-field";
 
@@ -28,8 +28,6 @@ function dateLabel(value: string) {
   return new Date(value).toLocaleString("en-ZM", { dateStyle: "medium", timeStyle: "short" });
 }
 
-export const dynamic = "force-dynamic";
-
 export default async function EventsPage({
   searchParams,
 }: {
@@ -38,8 +36,7 @@ export default async function EventsPage({
   const params = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/guest/start?destination=funzone");
-  if (user.is_anonymous) return <GuestDestinationView destination="funzone" />;
+  if (!user) redirect("/login");
 
   const [
     { data: rows, error },
@@ -156,6 +153,8 @@ export default async function EventsPage({
             <p>Discover music, live performances and a community built around the sound.</p>
             <RoyaltyMusicHubCarousel />
           </article>
+
+          <RoyaltyYouTubeShowcase />
 
           <section id="event-create" className="module-section events-create-section">
             <div className="section-title-row">
