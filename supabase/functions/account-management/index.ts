@@ -171,6 +171,7 @@ Deno.serve(async (req: Request) => {
     const admin = context.supabaseAdmin as AdminClient;
     const { data: authData, error: authError } = await userClient.auth.getUser();
     if (authError || !authData.user) return json({ error: "Your session could not be verified. Please sign in again." }, 401, origin);
+    if (authData.user.is_anonymous) return json({ error: "Guest sessions cannot use account management." }, 403, origin);
     const actor = authData.user;
     const { data: isAdmin, error: adminCheckError } = await userClient.rpc("is_current_platform_admin");
     if (adminCheckError) throw new Error("Could not verify administrator permissions.");

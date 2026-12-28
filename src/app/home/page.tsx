@@ -1,4 +1,5 @@
 import { CommunityNavigation } from "@/components/community-navigation";
+import { GuestCommunityHub } from "@/components/guest-destination";
 import Link from "next/link";
 import { Suspense } from "react";
 import { HomeOpportunityRail } from "@/components/home-opportunity-rail";
@@ -62,7 +63,8 @@ export default async function Home({
   if (authError) {
     throw new Error("TIZIBANE could not verify your session. Please retry when your connection is stable.");
   }
-  if (!user) redirect("/login");
+  if (!user) redirect("/guest/start?destination=community");
+  if (user.is_anonymous) return <GuestCommunityHub />;
 
   const [
     { data: ownProfile },

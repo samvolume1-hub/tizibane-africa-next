@@ -148,6 +148,9 @@ jobs:
       - name: Test the original Royalty website sections embedded in TIZIBANE
         run: npm run test:royalty-website-sections
 
+      - name: Test app-wide read-only guest access and security boundaries
+        run: npm run test:guest-access
+
       - name: Build production app
         run: npm run build
         env:

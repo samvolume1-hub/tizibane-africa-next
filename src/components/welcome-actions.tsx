@@ -6,6 +6,9 @@ export function WelcomeActions() {
       className="actions welcome-top-actions"
       aria-label="Account access"
     >
+      <Link className="btn btn-primary guest-entry-button" href="/guest/start?destination=community">
+        Explore as Guest
+      </Link>
       <Link className="btn" href="/login">
         Log in
       </Link>

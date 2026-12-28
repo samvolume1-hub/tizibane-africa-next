@@ -425,3 +425,22 @@
   border-color: rgba(229, 207, 241, .88) !important;
   background: #241a2e !important;
 }
+
+/* Make the new guest entry obvious while preserving the existing cover actions. */
+.page :global(.welcome-top-actions) { flex-wrap: wrap !important; }
+.page :global(.welcome-top-actions .guest-entry-button) {
+  border-color: #6e4c82 !important;
+  background: linear-gradient(135deg, #704d83, #50305f) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: 0 7px 18px rgba(57, 38, 72, .22) !important;
+}
+.page :global(.welcome-top-actions .guest-entry-button:hover) {
+  background: linear-gradient(135deg, #805d94, #5a376d) !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+@media (max-width: 640px) {
+  .page :global(.welcome-top-actions) { gap: 7px !important; }
+  .page :global(.welcome-top-actions .btn) { min-height: 38px !important; padding: 8px 12px !important; font-size: 12px !important; }
+}
