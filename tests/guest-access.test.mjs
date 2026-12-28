@@ -88,7 +88,7 @@ test("guest pages remain read-only and lead to existing registration and login r
   const register = await read("../src/app/guest/register/page.tsx");
   assert.match(component, /href="\/signup"/);
   assert.match(component, /href="\/login"/);
-  assert.match(component, /member features remain protected/);
+  assert.match(component, /Member features remain protected/);
   assert.match(register, /href="\/signup"/);
   assert.match(register, /href="\/login"/);
   assert.match(register, /This area is reserved for TIZIBANE members/);
