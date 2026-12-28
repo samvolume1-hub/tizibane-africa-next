@@ -1,60 +1,59 @@
-# TIZIBANE route-bound guest access
+# TIZIBANE app-wide guest exploration
 
-## Design
+## Experience
 
-Royalty Music Hub opens one of five real TIZIBANE entry URLs through `/guest/start?destination=...`. A safe GET page checks whether the visitor is already a permanent member. Permanent members go straight to the destination. New visitors explicitly press **Continue as guest**, which submits a server action (POST) to create a Supabase anonymous identity and bind it to one destination for two hours. Link previews and crawlers cannot create guest accounts just by requesting the URL.
+The TIZIBANE cover includes **Explore as Guest**. A visitor deliberately chooses this option, completes the security check when required, and enters the read-only guest overview at `/home`.
 
-| Destination | Existing TIZIBANE route |
+Guests can move between five approved public sections:
+
+| Public section | Existing TIZIBANE route |
 |---|---|
 | Spotlight | `/home/connect` |
-| Explore | `/home/people` |
-| Business | `/home/premium` |
-| Groups | `/home/groups` |
-| Funzone | `/home/events` |
+| Explore people | `/home/people` |
+| Business listings | `/home/premium` |
+| Public groups | `/home/groups` |
+| Funzone events | `/home/events` |
 
-Guests receive only the read-only projection for their bound destination. They cannot access base tables or Storage directly, invoke TIZIBANE API routes, submit member Server Actions, or open other `/home` or Spotlight-detail routes. Existing permanent users continue through the existing member pages and policies.
+The guest session is bound to the community scope for two hours, allowing navigation among those five read-only projections. Private member routes remain unavailable. Guest pages use narrowly scoped database read functions; they do not query member tables directly.
 
-## Existing public data surfaces reviewed
+Guests can browse approved public information, but cannot post, comment, react, message, follow, send friend requests, join groups, RSVP, contact sellers through private details, or use member APIs and Server Actions. A restricted action or route leads to the existing registration/sign-in boundary.
 
-- All public and Storage tables currently have RLS enabled.
-- Anonymous table-wide grants are reset by the migration. Only the safe public Spotlight columns used by the existing public detail pages are re-granted, along with the Storage object read permission needed for approved public artwork.
-- Anonymous table and column-level INSERT / UPDATE / DELETE grants are removed. The existing public Spotlight read policies remain limited to approved submissions and published, unexpired official content.
-- The member-only `conversation_unread_counts`, `group_member_counts` and `profile_social_counts` views explicitly return no rows for anonymous identities; permanent members retain their existing results.
-- The existing public Spotlight detail pages were checked to confirm they select only the re-granted safe columns.
-- Existing admin-only SECURITY DEFINER functions retain their platform-admin checks. Public invoker wrappers continue to rely on RLS.
-- The deployed worker Edge Functions require their existing cron token or are closed. The live `account-management` Edge Function still needs the branch's explicit anonymous-user rejection deployed before anonymous sign-ins are enabled.
+## Security design
+
+- Guest identities are Supabase anonymous users, never permanent member accounts.
+- A GET request only displays the guest entry page. Anonymous identity creation happens only after an explicit POST from **Continue as guest**.
+- Production guest creation fails closed until Cloudflare Turnstile is configured and Supabase Auth CAPTCHA verification is enabled.
+- The database binds the anonymous identity to a two-hour community session.
+- Middleware permits only the five approved GET destinations plus the guest overview. It blocks app API routes and all POST requests for anonymous users.
+- A restrictive RLS policy is ANDed with existing member policies. Guest base-table access and anonymous writes remain denied.
+- Five SECURITY DEFINER read projections expose only approved public fields; no private IDs, contact details, moderation fields or member-only signals are returned.
+- The account-management Edge Function explicitly rejects anonymous identities.
+- Signing in replaces the guest session with the member session. Registration closes the temporary anonymous session before using the existing email-confirmation flow.
 
 ## Supabase Auth and Turnstile configuration
 
 Before guest entry can work in the hosted project:
 
-1. Register the production hostname `tizibane-africa-next.onrender.com` (and any separate preview hostname used for testing) with Cloudflare Turnstile (free).
+1. Register the production hostname `tizibane-africa-next.onrender.com` (and any separate preview hostname used for testing) with Cloudflare Turnstile.
 2. Add the Turnstile **site key** to Render as `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
 3. Configure the matching Turnstile **secret key** in Supabase Dashboard → Authentication → CAPTCHA.
 4. Enable **Anonymous Sign-Ins** in Supabase Dashboard → Authentication → Sign In / Providers → Anonymous Sign-Ins.
 5. Review Supabase anonymous sign-in rate limits.
 
-The guest-start page renders Turnstile only for visitors who need a new anonymous identity. Existing anonymous sessions do not need to solve the challenge again. In production, the server action fails closed and does not create a new anonymous identity unless the public site key is configured. Keep Anonymous Sign-Ins disabled until the matching Render site key and Supabase secret are configured and Supabase Auth CAPTCHA verification is enabled.
-
-Supabase anonymous users use the `authenticated` Postgres role, so the restrictive policies in the migration are mandatory.
+Keep Anonymous Sign-Ins disabled until the matching Render site key and Supabase secret are configured and CAPTCHA verification is enabled. Supabase anonymous users use the `authenticated` Postgres role, so the restrictive RLS migration is mandatory.
 
 ## Deployment order
 
-1. Review the migration and the five destination projections.
-2. Apply the migration to a Supabase development environment first; do not apply directly to production.
-3. Deploy the updated `account-management` Edge Function from `supabase/functions/account-management`; it must reject anonymous identities before guest sign-ins are enabled.
-4. Set the Turnstile site key in Render and the matching secret in Supabase Auth.
-5. Deploy the TIZIBANE application branch after CI and security review.
-6. Enable Anonymous Sign-Ins and verify the five destinations, route switching denial, expiry, direct REST/Storage denial, API/Edge Function denial, and member/admin regression.
-7. Promote the migration and application PR only after those checks pass.
+1. Review the application code, read projections, middleware and SQL migration.
+2. Apply the migration in a separate development Supabase environment first. Do not apply it directly to production.
+3. Deploy the updated `account-management` Edge Function; it must reject anonymous identities before guest sign-ins are enabled.
+4. Configure the Turnstile site key in the TIZIBANE Render service and the matching secret in Supabase Auth.
+5. Deploy the application to a preview environment after CI and security review.
+6. Verify the cover entry, all five guest sections, two-hour expiry, route switching, direct REST/Storage denial, API/Server Action denial, and permanent-member/admin regression.
+7. Promote the migration and application only after those checks pass and production deployment is separately approved.
 
-The GitHub application deployment does not automatically apply the SQL migration or deploy the Edge Function. Those are separate Supabase operations. The migration does not change Welcome/Login pages, disable RLS, expose service-role credentials, or replace existing member policies.
-
-## Registration and sign-in transition
-
-- Signing in with an existing account replaces the anonymous session with the normal authenticated session.
-- Creating an account first signs out the temporary anonymous identity, then uses the existing email/password signup and confirmation flow. Welcome and Login screens are unchanged.
+The application deployment does not automatically apply the SQL migration or deploy the Edge Function. These are separate Supabase operations. No production Supabase settings, policies, or data should be changed as part of code-only review.
 
 ## Anonymous account housekeeping
 
-The two-hour application session expiry does not itself delete the Supabase Auth anonymous user. The guest session row is removed when that Auth user is deleted. Monitor anonymous-user growth and periodically review stale anonymous identities for cleanup. For this initial low-cost implementation, do not add a paid scheduler solely for cleanup; use a reviewed maintenance process and retain CAPTCHA / rate limits to reduce abuse.
+The two-hour application session expiry does not itself delete the Supabase Auth anonymous user. Monitor anonymous-user growth and periodically review stale identities for cleanup. Do not add a paid scheduler solely for cleanup; use a reviewed maintenance process and retain CAPTCHA and rate limits to reduce abuse.
