@@ -1,9 +1,12 @@
 import { CommunityNavigation } from "@/components/community-navigation";
+import { GuestDestinationView } from "@/components/guest-destination";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import PremiumProductCarousel from "./ProductCarousel";
 import { OneCreativeFamilySection } from "@/components/royalty-website-sections";
+
+export const dynamic = "force-dynamic";
 
 const whatsapp = (number: string, message: string) =>
   `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
@@ -17,7 +20,8 @@ type PremiumProduct = { id: string; seller_type: string; product_name: string; c
 export default async function PremiumPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+  if (!user) redirect("/guest/start?destination=community");
+  if (user.is_anonymous) return <GuestDestinationView destination="business" />;
   const [{ data: isPremiumAdmin }, { data: productRows }] = await Promise.all([
     supabase.rpc("is_current_platform_admin"),
     supabase.from("premium_products")
