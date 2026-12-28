@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import styles from "./guest-destination.module.css";
-import type { GuestDestination } from "@/lib/guest-access";
+import type { GuestEntryDestination } from "@/lib/guest-access";
 
 type TurnstileApi = {
   render: (
@@ -30,7 +30,7 @@ export function GuestStartForm({
   siteKey,
   disabled = false,
 }: {
-  destination: GuestDestination;
+  destination: GuestEntryDestination;
   action: (formData: FormData) => void | Promise<void>;
   siteKey: string;
   disabled?: boolean;
