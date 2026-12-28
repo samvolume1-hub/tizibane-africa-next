@@ -27,7 +27,6 @@ create policy premium_products_guest_public_read
   on public.premium_products for select to anon
   using (
     status = 'published'
-    and payment_status = 'paid'
     and (expires_at is null or expires_at > now())
   );
 
