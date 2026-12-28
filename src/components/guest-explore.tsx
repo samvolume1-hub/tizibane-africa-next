@@ -6,7 +6,7 @@ import styles from "./guest-explore.module.css";
 export const GUEST_SECTIONS = [
   { slug: "spotlight", title: "Spotlight", label: "Discover", description: "Ideas, public highlights and approved community picks." },
   { slug: "people", title: "People", label: "People", description: "Meet members who have chosen to make their profiles public." },
-  { slug: "business", title: "Business Hub", label: "Business", description: "Browse published, paid business and product listings." },
+  { slug: "business", title: "Business Hub", label: "Business", description: "Browse published business and product listings." },
   { slug: "groups", title: "Groups", label: "Groups", description: "Find public communities and shared interests." },
   { slug: "funzone", title: "FUNZONE", label: "FUNZONE", description: "See public events and upcoming community activities." },
 ] as const;
