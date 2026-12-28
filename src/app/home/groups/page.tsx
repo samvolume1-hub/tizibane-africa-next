@@ -16,7 +16,7 @@ type Profile={id:string;display_name:string;handle:string|null};
 export const dynamic = "force-dynamic";
 
 export default async function GroupsPage({searchParams}:{searchParams:Promise<{error?:string;created?:string;joined?:string;requested?:string;left?:string;managed?:string;q?:string;category?:string}>}){
- const params=await searchParams,supabase=await createClient(),{data:{user}}=await supabase.auth.getUser();if(!user)redirect("/guest/start?destination=groups");if(user.is_anonymous)return <GuestDestinationView destination="groups"/>;
+ const params=await searchParams,supabase=await createClient(),{data:{user}}=await supabase.auth.getUser();if(!user)redirect("/guest/start?destination=community");if(user.is_anonymous)return <GuestDestinationView destination="groups"/>;
  const [groupResult,membershipResult,ownedResult]=await Promise.all([
   supabase.from("groups").select("id,owner_id,name,description,category,visibility,join_policy,rules,cover_path,created_at").order("created_at",{ascending:false}).limit(60),
   supabase.from("group_members").select("group_id,role,status").eq("user_id",user.id),
