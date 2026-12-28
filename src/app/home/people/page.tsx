@@ -48,7 +48,7 @@ export default async function PeoplePage({
   const q = safeSearch(params.q ?? "");
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) redirect("/guest/start?destination=explore");
+  if (!user) redirect("/guest/start?destination=community");
   if (user.is_anonymous) return <GuestDestinationView destination="explore" />;
 
   const [
