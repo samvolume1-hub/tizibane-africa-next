@@ -61,7 +61,8 @@ test("guest RLS migration grants read-only, column-scoped public access", () => 
   assert.doesNotMatch(sql, /grant\s+(?:insert|update|delete|all)[\s\S]*?to\s+anon/i);
   assert.match(sql, /visibility::text = 'public'/);
   assert.match(sql, /is_public = true/);
-  assert.match(sql, /payment_status = 'paid'/);
+  assert.match(sql, /status = 'published'/);
+  assert.doesNotMatch(sql, /payment_status\s*=\s*'paid'/);
   assert.match(sql, /status = 'published'/);
   assert.doesNotMatch(sql, /public\.(posts|comments|messages|friendships|group_members|event_attendance)/);
 });
