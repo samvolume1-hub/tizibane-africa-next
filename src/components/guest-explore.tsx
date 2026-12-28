@@ -4,11 +4,11 @@ import { createGuestClient } from "@/lib/supabase/guest";
 import styles from "./guest-explore.module.css";
 
 export const GUEST_SECTIONS = [
-  { slug: "spotlight", title: "Spotlight", label: "Discover", description: "Ideas, public highlights and approved community picks." },
-  { slug: "people", title: "People", label: "People", description: "Meet members who have chosen to make their profiles public." },
-  { slug: "business", title: "Business Hub", label: "Business", description: "Browse published business and product listings." },
-  { slug: "groups", title: "Groups", label: "Groups", description: "Find public communities and shared interests." },
-  { slug: "funzone", title: "FUNZONE", label: "FUNZONE", description: "See public events and upcoming community activities." },
+  { slug: "spotlight", title: "Spotlight", label: "Discover", icon: "✦", accent: "gold", description: "Ideas, stories and community highlights worth discovering." },
+  { slug: "people", title: "People", label: "People", icon: "◎", accent: "rose", description: "Meet members who have chosen to make their profiles public." },
+  { slug: "business", title: "Business Hub", label: "Business", icon: "↗", accent: "green", description: "Discover local businesses, products and opportunities." },
+  { slug: "groups", title: "Groups", label: "Groups", icon: "◇", accent: "violet", description: "Find communities, shared interests and your people." },
+  { slug: "funzone", title: "FUNZONE", label: "FUNZONE", icon: "✺", accent: "blue", description: "Explore public events and what is happening around you." },
 ] as const;
 
 export type GuestSection = (typeof GUEST_SECTIONS)[number]["slug"];
@@ -121,9 +121,9 @@ export async function GuestExplore({ section }: { section?: GuestSection }) {
           <div className={styles.sectionGrid}>
             {GUEST_SECTIONS.map((item) => (
               <Link className={styles.sectionCard} href={"/explore/" + item.slug} key={item.slug}>
-                <span className={styles.sectionNumber}>{String(GUEST_SECTIONS.indexOf(item) + 1).padStart(2, "0")}</span>
-                <div><span className={styles.sectionLabel}>{item.label}</span><h3>{item.title}</h3><p>{item.description}</p></div>
-                <span className={styles.sectionFooter}><span>{counts[item.slug]} public {counts[item.slug] === 1 ? "item" : "items"}</span><strong>Explore ↗</strong></span>
+                <span className={styles.sectionCardTop}><span className={styles.sectionIcon} data-accent={item.accent} aria-hidden="true">{item.icon}</span><span className={styles.sectionNumber}>{String(GUEST_SECTIONS.indexOf(item) + 1).padStart(2, "0")}</span></span>
+                <div className={styles.sectionCardCopy}><span className={styles.sectionLabel}>{item.label}</span><h3>{item.title}</h3><p>{item.description}</p></div>
+                <span className={styles.sectionFooter}><span>{counts[item.slug]} public {counts[item.slug] === 1 ? "item" : "items"}</span><strong>Explore section <span aria-hidden="true">↗</span></strong></span>
               </Link>
             ))}
           </div>

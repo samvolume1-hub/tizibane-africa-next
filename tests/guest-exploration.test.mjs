@@ -77,3 +77,19 @@ test("guest RLS migration grants read-only, column-scoped public access", () => 
   assert.match(sql, /status = 'published'/);
   assert.doesNotMatch(sql, /public\.(posts|comments|messages|friendships|group_members|event_attendance)/);
 });
+
+
+test("guest exploration cards expose all five sections with TIZIBANE theme styling", () => {
+  const component = read("src/components/guest-explore.tsx");
+  const styles = read("src/components/guest-explore.module.css");
+  for (const section of ["spotlight", "people", "business", "groups", "funzone"]) {
+    assert.match(component, new RegExp('slug: "' + section + '"'));
+    assert.match(component, new RegExp('href={"/explore/" \\+ item.slug}'));
+  }
+  assert.match(component, /sectionIcon/);
+  assert.match(component, /Explore section/);
+  assert.match(styles, /--guest-accent:#59327f/);
+  assert.match(styles, /data-theme="dark"/);
+  assert.match(styles, /focus-visible/);
+  assert.match(styles, /prefers-reduced-motion/);
+});
