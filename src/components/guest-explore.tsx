@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { createGuestClient } from "@/lib/supabase/guest";
 import styles from "./guest-explore.module.css";
 
@@ -133,8 +134,7 @@ export async function GuestExplore({ section }: { section?: GuestSection }) {
     );
   }
 
-  const meta = GUEST_SECTIONS.find((item) => item.slug === section)!;
-  let content;
+  let content: ReactNode;
 
   if (section === "spotlight") {
     const [reviewsResult, picksResult] = await Promise.all([
