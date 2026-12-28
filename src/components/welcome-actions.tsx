@@ -9,6 +9,7 @@ export function WelcomeActions() {
       <Link className="btn" href="/login">
         Log in
       </Link>
+      <Link className="btn" href="/explore">Explore as Guest</Link>
       <Link className="btn btn-primary" href="/signup">
         Create account
       </Link>

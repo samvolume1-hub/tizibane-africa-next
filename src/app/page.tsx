@@ -14,7 +14,7 @@ const destinations = [
     description: "Meet people across Zambia, discover shared interests and grow your circle.",
     image: "/images/connct%20with%20friends.jpg",
     alt: "Friends connecting and enjoying time together",
-    href: "/home/people",
+    href: "/explore/people",
     number: "01",
   },
   {
@@ -22,7 +22,7 @@ const destinations = [
     description: "Keep meaningful conversations going and stay close to the people who matter.",
     image: "/images/message%20chats.jpg",
     alt: "A visual about messaging and conversations",
-    href: "/home/messages",
+    href: "/signup",
     number: "02",
   },
   {
@@ -30,7 +30,7 @@ const destinations = [
     description: "Find your community, share interests and build something together.",
     image: "/images/pmk15GT61_wYTbn3s_j9Ad-Bcmtk7NBKVFFpUNjADRlSPoAQoQDnbq6y6c7BmAVstSEKFNHDw0qt8WpTizMYFIfccjg_hstZcIj0kkl8oVL0K8BGe7DEfHB5ZGVizSgbwLFqory92nRuMIet_EL-ETSHnv4fM_5V69qL_O9qlramfoiXnItHGKSd0s-eiIQr.jpg",
     alt: "People connecting through social networks",
-    href: "/home/groups",
+    href: "/explore/groups",
     number: "03",
   },
   {
@@ -38,7 +38,7 @@ const destinations = [
     description: "Discover what's happening, meet up and make more memories together.",
     image: "/images/EVENTS.jpg",
     alt: "Community events and activities",
-    href: "/home/events",
+    href: "/explore/funzone",
     number: "04",
   },
   {
@@ -46,7 +46,7 @@ const destinations = [
     description: "Explore fresh ideas, community highlights and things worth discovering.",
     image: "/images/always%20find%20something%20new.jpg",
     alt: "A visual invitation to discover something new",
-    href: "/home/connect",
+    href: "/explore/spotlight",
     number: "05",
   },
 ];
@@ -58,7 +58,7 @@ export default function LandingPage() {
         <Brand />
         <nav className={styles.topbarNav} aria-label="Main navigation">
           <Link className={styles.signInButton} href="/login">Sign in</Link>
-          <Link className={styles.spotlightButton} href="/home/connect">Spotlight</Link>
+          <Link className={styles.spotlightButton} href="/explore/spotlight">Spotlight</Link>
         </nav>
       </header>
 
