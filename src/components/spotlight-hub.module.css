@@ -598,3 +598,15 @@
   .spotlight .spotlightShareTrigger{min-height:32px;padding:6px 11px;font-size:10px}
   .spotlight .officialFeatureLink{min-height:32px;margin-top:0;padding:7px 12px;font-size:10px}
 }
+
+/* A failed image remains visible as a clear, accessible gallery slot instead of disappearing. */
+.spotlight .communityPickImageFallback{
+  display:grid;place-items:center;min-width:0;min-height:150px;padding:16px;
+  border:1px dashed #b9a5c8;border-radius:12px;
+  background:linear-gradient(145deg,#f7f2fa,#eee7f4);
+  color:#5c456c;font-size:12px;font-weight:750;text-align:center;
+}
+:global(html[data-theme="dark"]) .spotlight .communityPickImageFallback{
+  border-color:var(--tz-border);background:var(--tz-surface);
+  color:var(--tz-muted);
+}
