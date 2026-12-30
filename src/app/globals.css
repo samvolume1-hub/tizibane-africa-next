@@ -8374,19 +8374,21 @@ body .app-layout.profile-page .social-profile-tabs a:focus-visible {
 }
 
 
-/* Messages: keep the soft grey glass controls, with crisp black iconography. */
-.app-layout .messages-workspace-live .message-call-button,
-.app-layout .messages-workspace-live .message-action-trigger {
-  color: #17151b !important;
-  -webkit-text-fill-color: #17151b !important;
+/* Messages: preserve the grey glass surfaces and force the icon glyphs to black.
+   Scope to the rendered chat pane and action wrappers so broad theme rules cannot recolor them. */
+.app-layout .messages-workspace-live .messages-chat-pane .message-live-panel .message-chat-toolbar .message-call-actions .message-call-button,
+.app-layout .messages-workspace-live .messages-chat-pane .message-live-panel .message-thread .message-bubble .message-bubble-meta .message-action-wrap .message-action-trigger {
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
 }
-.app-layout .messages-workspace-live .message-call-button svg {
+.app-layout .messages-workspace-live .messages-chat-pane .message-live-panel .message-chat-toolbar .message-call-actions .message-call-button svg,
+.app-layout .messages-workspace-live .messages-chat-pane .message-live-panel .message-chat-toolbar .message-call-actions .message-call-button svg path {
   fill: none !important;
-  stroke: #17151b !important;
+  stroke: #111111 !important;
 }
-.app-layout .messages-workspace-live .message-action-trigger span {
-  color: #17151b !important;
-  -webkit-text-fill-color: #17151b !important;
+.app-layout .messages-workspace-live .messages-chat-pane .message-live-panel .message-thread .message-bubble .message-bubble-meta .message-action-wrap .message-action-trigger span {
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
 }
 
 
